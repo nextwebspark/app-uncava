@@ -11,6 +11,7 @@ import type {
   ProposedColumnMapping,
 } from "../api/importTypes";
 import { companiesWording } from "../wording";
+import { formatNumber } from "../../../lib/language/format";
 
 const PROGRESS_EVERY_MS = 3000;
 
@@ -95,7 +96,7 @@ export function ImportEnrichmentChoice({
       {isOverAllowance && !error && (
         <p className="ml-6.5 mt-1.5 font-mono text-meta text-u-offlimits">
           {companiesWording.text("importEnrichmentChoice.onlyLookupsAreLeftThis", {
-            allowanceLeft: (offer.allowanceLeft ?? 0).toLocaleString(),
+            allowanceLeft: formatNumber(offer.allowanceLeft ?? 0),
           })}
         </p>
       )}

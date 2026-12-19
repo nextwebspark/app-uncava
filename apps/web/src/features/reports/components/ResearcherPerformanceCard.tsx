@@ -16,6 +16,7 @@ import { CoverageDonut, type DonutSegment } from "./CoverageDonut";
 import { ReportCard } from "./ReportCard";
 import { CoverageCompanyDrawer, ResearcherDrawer } from "./TeamDrawers";
 import { reportsWording } from "../wording";
+import { compareWords } from "../../../lib/language/format";
 
 // The mock's four researcher hues first, then the categorical ramp; the palette has no ninth.
 const SERIES = [
@@ -347,7 +348,7 @@ function seriesByResearcher(team: TeamPerformance): Map<string, { fill: string; 
   const covered = team.coverage.map((share) => share.userId);
   const rest = team.researchers
     .filter((row) => !covered.includes(row.userId))
-    .sort((left, right) => left.name.localeCompare(right.name))
+    .sort((left, right) => compareWords(left.name, right.name))
     .map((row) => row.userId);
   return new Map([...covered, ...rest].map((userId, index) => [userId, SERIES[index] ?? TAIL]));
 }

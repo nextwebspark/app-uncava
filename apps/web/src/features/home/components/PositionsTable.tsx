@@ -10,6 +10,7 @@ import { useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
 import { nextMilestoneOf } from "../lib/milestone";
 import { CardEmpty, HomeCard } from "./HomeCard";
 import { homeWording } from "../wording";
+import { compareCodes } from "../../../lib/language/format";
 
 const HEALTH_RANK = { OFF: 0, RISK: 1, OK: 2, DONE: 3 } as const;
 
@@ -32,7 +33,7 @@ export function PositionsTable({
   const rows = [...positions].sort(
     (left, right) =>
       HEALTH_RANK[left.health] - HEALTH_RANK[right.health] ||
-      (deadlineOf(left) ?? "9999").localeCompare(deadlineOf(right) ?? "9999"),
+      compareCodes(deadlineOf(left) ?? "9999", deadlineOf(right) ?? "9999"),
   );
   const atRisk = positions.filter((project) => project.health === "RISK" || project.health === "OFF").length;
 

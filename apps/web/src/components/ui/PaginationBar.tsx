@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Icon, ICONS } from "../layout/Icon";
 import { PAGE_SIZE_OPTIONS } from "../../lib/paging";
+import { formatNumber } from "../../lib/language/format";
 
 /**
  * The mockup's pagination row, wired. An undefined {@code totalCount} is "not known yet", never "0 results".
@@ -46,7 +47,7 @@ export function PaginationBar({
     if (totalCount === 0) return "0 results";
     const first = page * size + 1;
     const last = Math.min((page + 1) * size, totalCount);
-    return `${first} - ${last} of ${totalCount.toLocaleString()}`;
+    return `${first} - ${last} of ${formatNumber(totalCount)}`;
   };
 
   return (

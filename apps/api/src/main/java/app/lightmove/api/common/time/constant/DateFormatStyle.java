@@ -6,6 +6,7 @@ public enum DateFormatStyle {
     DD_MMM_YYYY("dd MMM yyyy"),
     MMM_D_YYYY("MMM d, yyyy"),
     DD_MM_YYYY("dd/MM/yyyy"),
+    DD_MM_YYYY_DOT("dd.MM.yyyy"),
     MM_DD_YYYY("MM/dd/yyyy"),
     YYYY_MM_DD("yyyy-MM-dd");
 

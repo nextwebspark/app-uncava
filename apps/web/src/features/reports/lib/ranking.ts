@@ -1,5 +1,6 @@
 import { partOfPanel } from "../../candidates/lib/scorecardScoring";
 import type { CompetencyPanel, RankedCandidate, Ranking, RankingCriterion } from "../api/types";
+import { compareCodes, compareWords } from "../../../lib/language/format";
 
 /**
  * The Ranking chapter's arithmetic, the same as the drawer's Assessment tab (`ScorecardScoring` on the server,
@@ -147,9 +148,9 @@ export function compareStandings(a: Standing, b: Standing): number {
   if (reviewed !== 0) return reviewed;
   const scored = b.candidate.assessment.scoredCount - a.candidate.assessment.scoredCount;
   if (scored !== 0) return scored;
-  const byName = a.candidate.fullName.localeCompare(b.candidate.fullName);
+  const byName = compareWords(a.candidate.fullName, b.candidate.fullName);
   if (byName !== 0) return byName;
-  return a.candidate.candidateId.localeCompare(b.candidate.candidateId);
+  return compareCodes(a.candidate.candidateId, b.candidate.candidateId);
 }
 
 export function rankStandings(

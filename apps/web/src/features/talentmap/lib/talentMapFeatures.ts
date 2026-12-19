@@ -1,4 +1,5 @@
 import type { MappingTree, TreeCompany, TreeExecutive } from "./talentMapTree";
+import { compareCodes } from "../../../lib/language/format";
 
 /**
  * The tree as GeoJSON for the globe. Places are centroids, so `spreadPoints` fans shared points on a sunflower spiral
@@ -72,7 +73,7 @@ export function spreadPoints(rows: Placed[]): Map<string, [number, number]> {
 
   const placed = new Map<string, [number, number]>();
   for (const group of groups.values()) {
-    group.sort((a, b) => a.id.localeCompare(b.id));
+    group.sort((a, b) => compareCodes(a.id, b.id));
     group.forEach((row, index) => {
       if (index === 0) {
         placed.set(row.id, [row.longitude, row.latitude]);
@@ -96,7 +97,7 @@ export function spreadPoints(rows: Placed[]): Map<string, [number, number]> {
   for (const [parentId, ring] of siblings) {
     const centre = placed.get(parentId);
     if (!centre) continue;
-    ring.sort((a, b) => a.id.localeCompare(b.id));
+    ring.sort((a, b) => compareCodes(a.id, b.id));
     ring.forEach((row, index) => {
       const angle = (index / ring.length) * 2 * Math.PI - Math.PI / 2;
       placed.set(row.id, [

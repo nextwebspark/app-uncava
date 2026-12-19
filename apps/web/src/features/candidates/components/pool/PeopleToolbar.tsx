@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Icon, ICONS } from "../../../../components/layout/Icon";
 import { ToolbarButton } from "../../../../components/ui/ToolbarButton";
+import { formatNumber } from "../../../../lib/language/format";
 
 /**
  * The People view's strip: the view switch, the search, the Filter button and Columns menu every grid
@@ -50,7 +51,7 @@ export function PeopleToolbar({
         {columns}
         {shown !== null && pool !== null && (
           <span className="text-meta text-u-text3">
-            {shown.toLocaleString()} of {pool.toLocaleString()} people
+            {formatNumber(shown)} of {formatNumber(pool)} people
           </span>
         )}
         {canExportView && (

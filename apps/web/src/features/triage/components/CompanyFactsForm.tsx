@@ -14,6 +14,7 @@ import { FacetCombobox } from "../../../components/ui/FacetCombobox";
 import type { FacetCount, FacetOption } from "../../strategy/api/types";
 import type { CaptureCompanyPayload, EditCompanyPayload, TriageCompany } from "../api/types";
 import { companiesWording } from "../wording";
+import { compareWords } from "../../../lib/language/format";
 
 /**
  * Only the name is required, matching the server. The plugin reads whatever a page publishes and a
@@ -123,7 +124,7 @@ export function CompanyFactsForm({
   // need the headings a box you scroll does.
   const industries: FacetCount[] = (facets.data?.sectorGroups ?? [])
     .flatMap((group) => group.industries)
-    .sort((first, second) => first.label.localeCompare(second.label));
+    .sort((first, second) => compareWords(first.label, second.label));
 
   const saving = useMutation({
     mutationFn: (parsed: ParsedCompanyFacts) => save(parsed, customFields),

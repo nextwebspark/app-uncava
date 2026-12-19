@@ -5,6 +5,7 @@ import { currentLanguage, currentWorkspaceMode, translationOf } from "../languag
 import { ENGLISH, PSEUDO, type LanguageSpec } from "../language/languages";
 import { pseudoOf } from "../language/pseudo";
 import { editedText } from "./wordingStore";
+import { compareCodes } from "../language/format";
 
 /** Text a super admin may reword without a release: the shipped default, or a published edit once fetched. */
 export type WordingKind = "error" | "toast" | "empty-state" | "description" | "help" | "dialog" | "banner";
@@ -135,7 +136,7 @@ export function textInLanguage(key: string): { text: string; language: LanguageS
 }
 
 export function cataloguedTexts(): CataloguedText[] {
-  return [...catalogue.values()].sort((a, b) => a.key.localeCompare(b.key));
+  return [...catalogue.values()].sort((a, b) => compareCodes(a.key, b.key));
 }
 
 /** How a text with braces reads: its arguments, and whether it chooses words; null when it is no message we serve. */

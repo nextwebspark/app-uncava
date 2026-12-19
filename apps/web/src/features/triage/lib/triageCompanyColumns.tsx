@@ -32,6 +32,9 @@ import { AddExecutiveChoice } from "../components/AddExecutiveChoice";
 import { SHORTLIST_OFFERED } from "./triageStages";
 import { lineMoves, removeTooltip, SOURCE_STYLES } from "./triageVocabulary";
 import type { TriageCompanyRow } from "./triageRows";
+import { formatNumber } from "../../../lib/language/format";
+
+const numberOrNull = (value: number | null | undefined) => (value == null ? null : formatNumber(value));
 
 /**
  * A line's Country and City: the executive's own location, else the company HQ — taken as a unit, so a
@@ -436,7 +439,7 @@ const BUILT_IN_COLUMNS = helper.columns([
     id: "employees",
     header: "Employees",
     meta: { share: 9, min: 74, sortKind: "number" },
-    cell: (info) => <DataGridCell value={info.getValue()?.toLocaleString() ?? null} />,
+    cell: (info) => <DataGridCell value={numberOrNull(info.getValue())} />,
   }),
 
   // Keeps the old Note column's id, so a grid that hid or widened it still does. Staff-only, as the notes are.

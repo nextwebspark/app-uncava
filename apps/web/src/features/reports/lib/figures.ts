@@ -1,4 +1,5 @@
 import { formatShortDate as formatShortDateOf } from "../../../lib/datetime";
+import { formatNumber } from "../../../lib/language/format";
 
 /** The report's small formatting vocabulary — shared so every chapter states a figure the same way. */
 
@@ -6,7 +7,7 @@ import { formatShortDate as formatShortDateOf } from "../../../lib/datetime";
 export function formatCompactMoney(currency: string, amount: number): string {
   if (amount >= 1_000_000) return `${currency} ${trim(amount / 1_000_000)}M`;
   if (amount >= 1_000) return `${currency} ${Math.round(amount / 1_000)}K`;
-  return `${currency} ${amount.toLocaleString("en-US")}`;
+  return `${currency} ${formatNumber(amount)}`;
 }
 
 function trim(value: number): string {

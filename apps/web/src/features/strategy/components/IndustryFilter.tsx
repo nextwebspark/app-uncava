@@ -3,6 +3,7 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import type { FacetCount, SectorGroup } from "../api/types";
 import { TagCombobox } from "./TagCombobox";
 import { strategyWording } from "../wording";
+import { compareWords } from "../../../lib/language/format";
 
 const SPARKLE =
   "M9.9 2.6 11 5.9a2 2 0 0 0 1.3 1.3l3.3 1.1-3.3 1.1a2 2 0 0 0-1.3 1.3L9.9 14l-1.1-3.3a2 2 0 0 0-1.3-1.3L4.2 8.3l3.3-1.1a2 2 0 0 0 1.3-1.3ZM18 14l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6Z";
@@ -39,7 +40,7 @@ export function IndustryFilter({
     () =>
       groups
         .flatMap((group) => group.industries)
-        .sort((a, b) => a.label.localeCompare(b.label)),
+        .sort((a, b) => compareWords(a.label, b.label)),
     [groups],
   );
   const leafOf = useMemo(() => {

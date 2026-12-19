@@ -1,4 +1,5 @@
 import type { PersonDocument, PersonDocumentCategory } from "../api/types";
+import { compareCodes } from "../../../lib/language/format";
 
 export const MAX_DOCUMENT_BYTES = 20 * 1024 * 1024;
 
@@ -95,6 +96,6 @@ export function groupDocuments(
     category,
     documents: documents
       .filter((document) => document.category === category.value)
-      .sort((a, b) => Number(b.primaryCv) - Number(a.primaryCv) || latest(b).localeCompare(latest(a))),
+      .sort((a, b) => Number(b.primaryCv) - Number(a.primaryCv) || compareCodes(latest(b), latest(a))),
   })).filter((group) => group.documents.length > 0);
 }

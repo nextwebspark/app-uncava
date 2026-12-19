@@ -5,6 +5,14 @@ import {
   formatInstantDateTime,
   formatInstantTime,
 } from "./datetime";
+import {
+  formatAgo,
+  formatDollars,
+  formatJustNow,
+  formatList,
+  formatNumber,
+  formatYesterday,
+} from "./language/format";
 
 /** Tiny display helpers shared across features — the roster, drawers and tables all speak these. */
 
@@ -66,10 +74,7 @@ export function describeDue(
   return { label: formatInstantDateTime(due) ?? "", tone: "plain" };
 }
 
-/** 450000 → "450,000". The money shape a package reads in, where the exact figure is the point. */
-export function formatNumber(value: number): string {
-  return value.toLocaleString("en-GB");
-}
+export { formatCompactNumber, formatNumber } from "./language/format";
 
 /** "Sara Al-Mansour" → "SA". */
 export function initials(fullName: string): string {
@@ -91,34 +96,33 @@ export function formatRelativeTime(isoInstant: string): string {
   if (Number.isNaN(elapsedMs)) return "—";
 
   const minutes = Math.floor(elapsedMs / 60_000);
-  if (minutes < 5) return "active now";
-  if (minutes < 60) return `${minutes} minutes ago`;
+  if (minutes < 5) return formatJustNow("active now");
+  if (minutes < 60) return formatAgo(minutes, "minute");
 
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
+  if (hours < 24) return formatAgo(hours, "hour");
 
-  const days = Math.floor(hours / 24);
-  return days === 1 ? "1 day ago" : `${days} days ago`;
+  return formatAgo(Math.floor(hours / 24), "day");
 }
 
 /** An instant → "just now" / "5 minutes ago" / "yesterday", for a key's or an AI app's last use. */
 export function formatTimeAgo(isoInstant: string, now: Date = new Date()): string {
   const minutes = Math.floor((now.getTime() - new Date(isoInstant).getTime()) / 60_000);
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return minutes === 1 ? "1 minute ago" : `${minutes} minutes ago`;
+  if (minutes < 1) return formatJustNow("just now");
+  if (minutes < 60) return formatAgo(minutes, "minute");
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
+  if (hours < 24) return formatAgo(hours, "hour");
   const days = Math.floor(hours / 24);
-  return days === 1 ? "yesterday" : `${days} days ago`;
+  return days === 1 ? formatYesterday() : formatAgo(days, "day");
 }
 
 /** {@link formatTimeAgo} for a chip: "24m ago", "3h ago", "2d ago". */
 export function formatTimeAgoShort(isoInstant: string, now: Date = new Date()): string {
   const minutes = Math.max(1, Math.floor((now.getTime() - new Date(isoInstant).getTime()) / 60_000));
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 60) return formatAgo(minutes, "minute", "narrow");
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.floor(hours / 24)}d ago`;
+  if (hours < 24) return formatAgo(hours, "hour", "narrow");
+  return formatAgo(Math.floor(hours / 24), "day", "narrow");
 }
 
 /**
@@ -127,10 +131,7 @@ export function formatTimeAgoShort(isoInstant: string, now: Date = new Date()): 
  * "1200000000" under Companies is the same fact told twice.
  */
 export function formatMoney(amount: number | null): string {
-  if (amount === null) return "—";
-  if (amount >= 1_000_000_000) return `$${trimAmount(amount / 1_000_000_000)}B`;
-  if (amount >= 1_000_000) return `$${trimAmount(amount / 1_000_000)}M`;
-  return `$${amount.toLocaleString()}`;
+  return amount === null ? "—" : formatDollars(amount);
 }
 
 /** An empty list is nothing to show, not an empty string in a cell that looks like a blank value. */
@@ -145,10 +146,5 @@ export function countOf(count: number, noun: string): string {
 
 /** "a", "a and b", "a, b and c". */
 export function joinNames(names: readonly string[]): string {
-  if (names.length < 2) return names.join("");
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
-
-function trimAmount(value: number): string {
-  return value >= 10 ? String(Math.round(value)) : value.toFixed(1).replace(/\.0$/, "");
+  return formatList(names);
 }

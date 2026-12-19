@@ -2,6 +2,7 @@ import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { SelectionCheckbox } from "../../../../components/ui/SelectionCheckbox";
 import type { PersonResult } from "../../api/types";
 import { PersonCard, PersonCardSkeleton } from "./PersonCard";
+import { formatNumber } from "../../../../lib/language/format";
 
 const SKELETON_CARDS = 8;
 
@@ -53,7 +54,7 @@ export function PersonCardGrid({
             }
           />
           <span>
-            {people.length.toLocaleString()} of {total.toLocaleString()} people
+            {formatNumber(people.length)} of {formatNumber(total)} people
           </span>
         </div>
       )}

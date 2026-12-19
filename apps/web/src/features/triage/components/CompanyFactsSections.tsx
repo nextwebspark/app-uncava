@@ -2,6 +2,7 @@ import { DetailGrid, DetailTile, DrawerSection } from "../../../components/ui/De
 import { ExpandableText } from "../../../components/ui/ExpandableText";
 import { formatMoney } from "../../../lib/format";
 import { companiesWording } from "../wording";
+import { formatNumber } from "../../../lib/language/format";
 
 /**
  * The facts about a company itself, as opposed to what a mandate has decided about it. Structural
@@ -40,7 +41,7 @@ export function CompanyFactsSections({
       <DrawerSection title="Scale snapshot">
         <DetailGrid>
           <DetailTile label="Revenue" value={formatMoney(company.annualRevenue)} />
-          <DetailTile label="Employees" value={company.numEmployees?.toLocaleString() ?? null} />
+          <DetailTile label="Employees" value={company.numEmployees == null ? null : formatNumber(company.numEmployees)} />
           <DetailTile label="Founded" value={company.foundedYear?.toString() ?? null} />
           <DetailTile label="Sector" value={company.industry} />
         </DetailGrid>

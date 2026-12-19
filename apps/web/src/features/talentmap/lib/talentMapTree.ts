@@ -2,6 +2,7 @@ import { SENIORITY_TOKENS } from "../../../lib/seniority";
 import type { Candidate } from "../../candidates/api/types";
 import type { TriageCompany } from "../../triage/api/types";
 import type { MapLocation, TalentMapPage } from "../api/types";
+import { compareWords } from "../../../lib/language/format";
 
 /**
  * The mapping panel's tree: country → company → executives, plus executives at no mandate company and unplaced rows.
@@ -146,7 +147,7 @@ export function buildTree(page: TalentMapPage): MappingTree {
   }
 
   const ordered = [...countries.values()].sort(
-    (a, b) => b.companyCount - a.companyCount || a.name.localeCompare(b.name),
+    (a, b) => b.companyCount - a.companyCount || compareWords(a.name, b.name),
   );
 
   const unlocated = { companies: unlocatedCompanies, executives: unlocatedExecutives };
@@ -235,7 +236,7 @@ export function pathTo(tree: MappingTree, id: string): { country: string | null;
 export const UNLOCATED_KEY = "__unlocated";
 
 function byName(a: TriageCompany, b: TriageCompany): number {
-  return a.companyName.localeCompare(b.companyName, undefined, { sensitivity: "base" });
+  return compareWords(a.companyName, b.companyName, { sensitivity: "base" });
 }
 
 function bySeniorityThenName(a: TreeExecutive, b: TreeExecutive): number {
@@ -247,6 +248,6 @@ function bySeniorityThenName(a: TreeExecutive, b: TreeExecutive): number {
   };
   return (
     rank(a) - rank(b) ||
-    a.candidate.fullName.localeCompare(b.candidate.fullName, undefined, { sensitivity: "base" })
+    compareWords(a.candidate.fullName, b.candidate.fullName, { sensitivity: "base" })
   );
 }

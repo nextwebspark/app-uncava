@@ -1113,3 +1113,7 @@ follows the workspace's, filled from V1's `locale` wherever that was not its def
 a code naming no language shown in the deployment reads as not chosen. `locale` stays, unread, for the revision serving
 during that deploy, and goes in a later migration. `app_lm_workspace.language` is added, null being English. Both hold
 a lower-case code; which codes exist is the `Language` enum, never data.
+
+V290 adds `DD_MM_YYYY_DOT` (04.12.2026, German and much of Europe) to the date formats V211's two checks allow, on
+`app_lm_workspace.date_format` and `app_lm_user.date_format`. It is offered to every workspace and person; nobody's
+format changes.

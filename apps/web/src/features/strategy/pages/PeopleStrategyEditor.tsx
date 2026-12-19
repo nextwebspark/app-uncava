@@ -43,6 +43,7 @@ import { PersonResultsTable } from "../components/people/PersonResultsTable";
 import { samePeopleFilter } from "../lib/peopleFilterIdentity";
 import { usePeopleView, type PeopleView } from "../lib/usePeopleView";
 import { strategyWording } from "../wording";
+import { formatNumber } from "../../../lib/language/format";
 
 export const PERSON_PARAM = "person";
 
@@ -427,7 +428,7 @@ export function PeopleStrategyEditor({
           </div>
           <div className="flex items-center justify-between gap-3 px-1">
             <span className="text-meta text-u-text3">
-              {results.data ? `Showing ${people.length.toLocaleString()} of ${total.toLocaleString()}` : ""}
+              {results.data ? `Showing ${formatNumber(people.length)} of ${formatNumber(total)}` : ""}
             </span>
             <div className="flex items-center gap-3">
               {results.hasNextPage && (

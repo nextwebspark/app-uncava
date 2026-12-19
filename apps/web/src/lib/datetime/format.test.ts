@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { showTranslations } from "../language/languageStore";
+import { ENGLISH, languageOf } from "../language/languages";
 import {
   formatClock,
   formatDate,
@@ -14,13 +16,17 @@ import { dayKeyOf } from "./zone";
 
 const MOMENT = "2026-12-04T10:30:00Z";
 
-afterEach(() => setDateTimePreferences(null));
+afterEach(() => {
+  setDateTimePreferences(null);
+  showTranslations(ENGLISH, {});
+});
 
 describe("every date the app draws, in the person's zone and formats", () => {
   it.each<[DateFormatStyle, string, string, string]>([
     ["DD_MMM_YYYY", "04 Dec 2026", "4 Dec", "Fri 4 Dec"],
     ["MMM_D_YYYY", "Dec 4, 2026", "Dec 4", "Fri, Dec 4"],
     ["DD_MM_YYYY", "04/12/2026", "4 Dec", "Fri 4 Dec"],
+    ["DD_MM_YYYY_DOT", "04.12.2026", "4 Dec", "Fri 4 Dec"],
     ["MM_DD_YYYY", "12/04/2026", "Dec 4", "Fri, Dec 4"],
     ["YYYY_MM_DD", "2026-12-04", "4 Dec", "Fri 4 Dec"],
   ])("%s reads %s, and its shorter forms follow its order", (dateFormat, full, short, weekday) => {
@@ -30,6 +36,19 @@ describe("every date the app draws, in the person's zone and formats", () => {
     expect(formatShortDate(MOMENT)).toBe(short);
     expect(formatWeekdayDate(MOMENT)).toBe(weekday);
     expect(formatMonthYear(MOMENT)).toBe("Dec 2026");
+  });
+
+  it("names the month and weekday in the reader's language, in its own order", () => {
+    showTranslations(languageOf("de")!, {});
+    setDateTimePreferences({ timeZone: "Asia/Dubai", dateFormat: "DD_MMM_YYYY", timeFormat: "H24" });
+
+    expect(formatDate(MOMENT)).toBe("04. Dez. 2026");
+    expect(formatShortDate(MOMENT)).toBe("4. Dez.");
+    expect(formatWeekdayDate(MOMENT)).toBe("Fr., 4. Dez.");
+    expect(formatInstantDateTime(MOMENT)).toBe("04. Dez. 2026, 14:30");
+
+    setDateTimePreferences({ timeZone: "Asia/Dubai", dateFormat: "DD_MM_YYYY_DOT", timeFormat: "H24" });
+    expect(formatDate(MOMENT)).toBe("04.12.2026");
   });
 
   it("reads the clock in 24 or 12 hours", () => {

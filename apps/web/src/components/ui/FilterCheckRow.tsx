@@ -1,4 +1,5 @@
 import { cn } from "../../lib/cn";
+import { formatNumber } from "../../lib/language/format";
 
 /**
  * One checkbox row in a filter panel. Only the box changes when checked, so the checkmarks are the one signal;
@@ -40,7 +41,7 @@ export function FilterCheckRow({
       </span>
       {count !== undefined && (
         <span className="font-sans text-[12px] font-medium text-u-text3">
-          {count.toLocaleString()}
+          {formatNumber(count)}
         </span>
       )}
     </button>

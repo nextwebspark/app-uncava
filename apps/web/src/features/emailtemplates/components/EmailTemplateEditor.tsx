@@ -12,6 +12,7 @@ import * as emailTemplatesApi from "../api/emailTemplatesApi";
 import type { EmailTemplate } from "../api/emailTemplatesApi";
 import { templateVocabulary, variableProblemOf } from "../lib/templateVariables";
 import { emailTemplatesWording } from "../wording";
+import { formatNumber } from "../../../lib/language/format";
 
 const NAME_MAX_LENGTH = 80;
 const SUBJECT_MAX_LENGTH = 200;
@@ -55,7 +56,7 @@ export function EmailTemplateEditor({
   const bodyProblem =
     variableProblemOf(body, vocabulary) ??
     (body.length > BODY_MAX_LENGTH ? emailTemplatesWording.text("emailTemplateEditor.tooLongShortenItTo", {
-      bodyMaxLength: BODY_MAX_LENGTH.toLocaleString("en-GB"),
+      bodyMaxLength: formatNumber(BODY_MAX_LENGTH),
     }) : null) ??
     serverErrors.body ??
     null;
