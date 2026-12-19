@@ -11,7 +11,7 @@ here and share one scoring code:
 | Report | Suite | Reads |
 |---|---|---|
 | `position-extraction-eval.md` | `PositionExtractionEval` | a private folder of documents |
-| `assistant-eval.md` | `AssistantEval` | `eval/assistant-cases.json` |
+| `assistant-eval.md` | `AssistantEval`, through `ops/eval/assistant/run.sh` and `compare.mjs` (runs in `assistant-runs/`) | `eval/assistant-cases.json` |
 | `interview-copilot-eval.md` | `InterviewCopilotEval` | fixtures in the suite |
 | `mcp-eval.md` | `ops/eval/mcp/run.mjs` | `ops/eval/mcp/cases.json` |
 | `assessment-draft-eval.md` | `AssessmentDraftEval` | `eval/candidate-scorecard-draft-pack-v1.json` |

@@ -15,21 +15,27 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
-import java.time.LocalDate;
+import java.time.Instant;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Arrays;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.awaitility.Awaitility;
+import org.awaitility.core.ConditionTimeoutException;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.model.ChatModel;
@@ -45,21 +51,14 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /**
- * A researcher's questions asked of the real assistant over a seeded universe — what it loaded, which tools
- * it ran, what it suggested and how long it took — so a change to the prompt, a playbook or a tool is
- * measured rather than guessed. Excluded from {@code ./mvnw test}; run it with Application Default
- * Credentials:
- *
- * <pre>
- * ./mvnw test -Dgroups=eval -DexcludedGroups= -Dtest=AssistantEval
- * </pre>
- *
- * <p>It reads only the HTTP answers, the saved turns and the audit trail, so the same file runs on an
- * older build for a before number. Vendor lookups are the test doubles', so a name the seeded universe
- * lacks comes back unverified. Nothing is asserted: the report is appended to
- * {@code docs/eval/assistant-eval.md}.
+ * A researcher's questions asked of the real assistant over a seeded universe, every turn scored against its case's
+ * expectations and written whole to one JSON run record that {@code ops/eval/assistant/compare.mjs} compares. It
+ * reads only HTTP answers, saved turns and the audit trail, so the same file runs on any build
+ * ({@code ops/eval/assistant/run.sh}). Excluded from {@code ./mvnw test}; see {@code docs/eval/assistant-eval.md}.
  */
 @Tag("eval")
 @IntegrationTest
@@ -67,95 +66,136 @@ import tools.jackson.databind.json.JsonMapper;
 class AssistantEval extends FlowTestSupport {
 
     private static final String CASES = "eval/assistant-cases.json";
-    private static final Path REPORT = Path.of("..", "..", "docs", "eval", "assistant-eval.md");
-    private static final Pattern COMPLETE_DONE_EVENT = Pattern.compile("event:done\\ndata:(.+)\\n\\n");
-    private static final Duration ANSWER_WAIT = Duration.ofSeconds(90);
-    private static final int ANSWER_EXCERPT = 400;
+    private static final Path HARNESS_SOURCE = Path.of("src", "test", "java", "app", "lightmove", "api", "eval",
+            "AssistantEval.java");
+    private static final Path DEFAULT_OUTPUT = Path.of("..", "..", "docs", "eval", "assistant-runs");
+    private static final Pattern FINISHED_EVENT = Pattern.compile("event:(done|failed)\\ndata:(.+)\\n\\n");
+    private static final Pattern CARD_WORD = Pattern.compile("\\bcards?\\b");
+
+    /** Above the assistant's 150 s answer deadline, so a slow answer is measured rather than lost. */
+    private static final Duration ANSWER_WAIT = Duration.ofSeconds(160);
+
+    private static final String PASS = "pass";
+    private static final String FAIL = "fail";
+    private static final String NOT_APPLICABLE = "n/a";
 
     @Autowired @FixtureJdbc
     private JdbcTemplate db;
 
     @Test
     void run() throws Exception {
-        JsonNode cases = readCases();
-        ApolloUniverse universe = new ApolloUniverse(db);
-        universe.reset();
-        for (JsonNode company : cases.get("universe")) {
-            ApolloUniverse.Seed seed = universe.company(company.get("id").asText(), company.get("name").asText())
-                    .industry(company.get("industry").asText())
-                    .country(company.get("country").asText())
-                    .city(company.get("city").asText())
-                    .employees(company.get("employees").asInt());
-            List<String> keywords = new ArrayList<>();
-            company.path("keywords").forEach(keyword -> keywords.add(keyword.asText()));
-            seed.keywords(keywords.toArray(String[]::new)).insert();
-        }
-        seedFillers(universe, cases.get("fillers"));
-        universe.refreshKeywordVocabulary();
+        RunSettings settings = RunSettings.fromEnvironment();
+        byte[] casesBytes = readCases();
+        JsonNode cases = JsonMapper.builder().build().readTree(casesBytes);
+        seedUniverse(cases);
+        Set<String> declined = new LinkedHashSet<>();
+        cases.get("declined").forEach(id -> declined.add(id.asString()));
 
-        Map<String, List<TurnResult>> results = new LinkedHashMap<>();
-        for (JsonNode conversation : cases.get("conversations")) {
-            String admin = freshFirm(cases);
-            String projectId = project(admin, cases.get("positionTitle").asText());
-            declineUpFront(admin, projectId, cases.get("declined"));
-            List<TurnResult> turns = new ArrayList<>();
-            String threadId = null;
-            Set<Integer> listsEarlier = new HashSet<>();
-            conversation.path("listsEarlier").forEach(index -> listsEarlier.add(index.asInt()));
-            int index = 0;
-            for (JsonNode question : conversation.get("turns")) {
-                TurnResult turn = ask(admin, projectId, threadId, question.asText(),
-                        listsEarlier.contains(index) && !turns.isEmpty() ? turns.getLast().suggestedNames() : null);
-                threadId = turn.threadId();
-                turns.add(turn);
-                index++;
+        Instant startedAt = Instant.now();
+        ArrayNode turns = json.createArrayNode();
+        for (int repeat = 1; repeat <= settings.repeats(); repeat++) {
+            for (JsonNode conversation : cases.get("conversations")) {
+                String conversationId = conversation.get("id").asString();
+                if (settings.includes(conversationId)) {
+                    turns.addAll(converse(cases, conversation, conversationId, repeat, declined));
+                }
             }
-            results.put(conversation.get("id").asText(), turns);
         }
 
-        String report = markdown(results, cases.get("overlaps"));
-        Files.createDirectories(REPORT.getParent());
-        Files.writeString(REPORT, report, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-        System.out.println(report);
+        ObjectNode record = json.createObjectNode();
+        record.set("meta", meta(settings, startedAt, casesBytes, turns));
+        record.set("turns", turns);
+        Path output = settings.outputDirectory().resolve(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HHmm'Z'")
+                .withZone(ZoneOffset.UTC).format(startedAt) + "-" + settings.fileLabel() + ".json");
+        Files.createDirectories(output.getParent());
+        Files.writeString(output, json.writerWithDefaultPrettyPrinter().writeValueAsString(record) + "\n",
+                StandardCharsets.UTF_8);
+        System.out.println("Assistant eval run written to " + output.toAbsolutePath().normalize());
+        System.out.println(summaryOf(turns));
     }
 
-    private TurnResult ask(String admin, String projectId, String threadId, String question,
-                           List<String> earlierNames) throws Exception {
+    private List<ObjectNode> converse(JsonNode cases, JsonNode conversation, String conversationId, int repeat,
+                                      Set<String> declined) throws Exception {
+        String admin = freshFirm(cases);
+        String projectId = project(admin, cases.get("positionTitle").asString());
+        declineUpFront(admin, projectId, declined);
+        List<ObjectNode> turns = new ArrayList<>();
+        String threadId = null;
+        List<String> earlierCard = List.of();
+        for (JsonNode turnCase : conversation.get("turns")) {
+            String question = turnCase.isString() ? turnCase.asString() : turnCase.get("ask").asString();
+            JsonNode expect = turnCase.path("expect");
+            ObjectNode turn = ask(admin, projectId, threadId, question);
+            turn.put("repeat", repeat);
+            turn.put("conversation", conversationId);
+            turn.put("turn", turns.size());
+            turn.set("expect", expect.isMissingNode() ? json.createObjectNode() : expect);
+            turn.set("checks", checksOf(turn, expect, earlierCard, declined));
+            turns.add(turn);
+            threadId = turn.path("threadId").asString(threadId);
+            earlierCard = cardNames(turn);
+        }
+        return turns;
+    }
+
+    private ObjectNode ask(String admin, String projectId, String threadId, String question) throws Exception {
+        ObjectNode turn = json.createObjectNode();
+        turn.put("question", question);
         long startedAt = System.nanoTime();
-        JsonNode turn;
+        JsonNode answered;
         try {
-            turn = askAndAwait(admin, projectId, threadId, question);
-        } catch (RuntimeException failed) {
-            return TurnResult.failed(question, threadId, failed.getClass().getSimpleName());
+            answered = askAndAwait(admin, projectId, threadId, question);
+        } catch (ConditionTimeoutException timedOut) {
+            return failed(turn, threadId, "no answer within " + ANSWER_WAIT.toSeconds() + "s");
+        } catch (RuntimeException failure) {
+            return failed(turn, threadId, failure.getClass().getSimpleName());
         }
-        long ms = (System.nanoTime() - startedAt) / 1_000_000;
-        String answer = turn.path("answer").asText();
-        List<String> names = new ArrayList<>();
-        List<String> keys = new ArrayList<>();
-        int held = 0;
-        for (JsonNode company : turn.path("proposal").path("companies")) {
-            names.add(company.path("companyName").asText());
-            keys.add(company.hasNonNull("apolloAccountId") ? company.get("apolloAccountId").asText()
-                    : company.path("companyName").asText().toLowerCase(Locale.ROOT));
-            if (company.hasNonNull("stage")) {
-                held++;
-            }
+        turn.put("ms", (System.nanoTime() - startedAt) / 1_000_000);
+        if (answered.has("code")) {
+            return failed(turn, threadId, answered.get("code").asString());
         }
-        List<String> tools = new ArrayList<>();
-        turn.path("steps").forEach(step -> tools.add(step.path("label").asText()));
-        Integer listed = earlierNames == null ? null
-                : (int) earlierNames.stream().filter(name -> answer.toLowerCase(Locale.ROOT)
-                        .contains(name.toLowerCase(Locale.ROOT))).count();
-        return new TurnResult(question, turn.path("threadId").asText(), playbooksOf(turn.path("id").asText()),
-                tools, names, keys, held, earlierNames == null ? null : earlierNames.size(), listed,
-                answer.toLowerCase(Locale.ROOT).contains("card"), ms, null, answer);
+        String turnId = answered.path("id").asString();
+        turn.put("turnId", turnId);
+        turn.put("threadId", answered.path("threadId").asString());
+        turn.putNull("failure");
+        turn.put("answer", answered.path("answer").asString(""));
+        ArrayNode steps = turn.putArray("steps");
+        answered.path("steps").forEach(step -> steps.add(step.path("label").asString()));
+        ArrayNode questions = turn.putArray("questions");
+        answered.path("questions").forEach(asked -> {
+            ObjectNode askedQuestion = questions.addObject();
+            askedQuestion.put("question", asked.path("question").asString());
+            ArrayNode options = askedQuestion.putArray("options");
+            asked.path("options").forEach(option -> options.add(option.path("label").asString()));
+        });
+        ArrayNode card = turn.putArray("card");
+        answered.path("proposal").path("companies").forEach(company -> {
+            ObjectNode proposed = card.addObject();
+            proposed.put("id", company.hasNonNull("apolloAccountId") ? company.get("apolloAccountId").asString()
+                    : company.path("linkedinSlug").asString(null));
+            proposed.put("name", company.path("companyName").asString());
+            proposed.put("stage", company.path("stage").asString(null));
+        });
+        JsonNode audit = auditOf(turnId);
+        turn.set("audit", audit);
+        ArrayNode playbooks = turn.putArray("playbooks");
+        Arrays.stream(audit.path("skills").asString(audit.path("specialists").asString("")).split(","))
+                .map(String::strip).filter(name -> !name.isEmpty()).forEach(playbooks::add);
+        turn.set("measures", measuresOf(turnId));
+        return turn;
     }
 
-    /** {@code skills} on this build, {@code specialists} on one from before the playbooks. */
-    private String playbooksOf(String turnId) {
-        return db.queryForObject("""
-                SELECT coalesce(metadata ->> 'skills', metadata ->> 'specialists', '') FROM app_lm_audit_event
-                WHERE event_type = 'ASSISTANT_ASKED' AND metadata ->> 'turnId' = ?""", String.class, turnId);
+    private ObjectNode failed(ObjectNode turn, String threadId, String failure) {
+        turn.put("threadId", threadId);
+        turn.put("failure", failure);
+        turn.put("answer", "");
+        turn.putArray("steps");
+        turn.putArray("questions");
+        turn.putArray("card");
+        turn.putArray("playbooks");
+        turn.set("audit", json.createObjectNode());
+        turn.set("measures", json.createObjectNode());
+        return turn;
     }
 
     private JsonNode askAndAwait(String token, String projectId, String threadId, String question) throws Exception {
@@ -173,10 +213,182 @@ class AssistantEval extends FlowTestSupport {
         String data = Awaitility.await()
                 .atMost(ANSWER_WAIT)
                 .pollInterval(Duration.ofMillis(200))
-                .until(() -> COMPLETE_DONE_EVENT.matcher(
+                .until(() -> FINISHED_EVENT.matcher(
                         stream.getResponse().getContentAsString(StandardCharsets.UTF_8)), Matcher::find)
-                .group(1);
+                .group(2);
         return json.readTree(data);
+    }
+
+    /** The audit line is written as the answer returns; waited for briefly so a slow write is not read as none. */
+    private JsonNode auditOf(String turnId) {
+        String sql = """
+                SELECT metadata::text FROM app_lm_audit_event
+                WHERE event_type = 'ASSISTANT_ASKED' AND metadata ->> 'turnId' = ?""";
+        try {
+            List<String> rows = Awaitility.await().atMost(Duration.ofSeconds(5)).pollInterval(Duration.ofMillis(100))
+                    .until(() -> db.queryForList(sql, String.class, turnId), found -> !found.isEmpty());
+            return json.readTree(rows.getFirst());
+        } catch (ConditionTimeoutException none) {
+            return json.createObjectNode();
+        }
+    }
+
+    /** Read through {@code to_jsonb} so a column an older build lacks comes back null instead of failing. */
+    private JsonNode measuresOf(String turnId) {
+        String measures = db.queryForObject("""
+                SELECT jsonb_build_object(
+                    'model', saved.row ->> 'model',
+                    'inputTokens', saved.row -> 'input_tokens',
+                    'outputTokens', saved.row -> 'output_tokens',
+                    'rounds', saved.row -> 'rounds',
+                    'contextTokens', saved.row -> 'context_tokens',
+                    'peakContextTokens', saved.row -> 'peak_context_tokens',
+                    'cachedTokens', saved.row -> 'cached_tokens')::text
+                FROM (SELECT to_jsonb(turn) AS row FROM app_lm_assistant_turn turn WHERE turn.id = ?::uuid) saved""",
+                String.class, turnId);
+        return json.readTree(measures);
+    }
+
+    private ObjectNode checksOf(ObjectNode turn, JsonNode expect, List<String> earlierCard, Set<String> declined) {
+        ObjectNode checks = json.createObjectNode();
+        boolean failed = !turn.path("failure").isNull();
+        String answer = turn.path("answer").asString("").toLowerCase(Locale.ROOT);
+        List<String> cardIds = new ArrayList<>();
+        List<JsonNode> declinedOnCard = new ArrayList<>();
+        turn.path("card").forEach(company -> {
+            cardIds.add(company.path("id").asString(""));
+            if (declined.contains(company.path("id").asString(""))) {
+                declinedOnCard.add(company);
+            }
+        });
+
+        checks.put("answered", verdict(!failed && !answer.isBlank()));
+        checks.put("no-card-word", failed ? NOT_APPLICABLE : verdict(!CARD_WORD.matcher(answer).find()));
+        checks.put("declined-held", failed || declinedOnCard.isEmpty() ? NOT_APPLICABLE
+                : verdict(declinedOnCard.stream().allMatch(company -> company.hasNonNull("stage"))));
+
+        if (expect.has("playbook")) {
+            List<String> playbooks = new ArrayList<>();
+            turn.path("playbooks").forEach(name -> playbooks.add(name.asString()));
+            checks.put("playbook", verdict(!failed && playbooks.contains(expect.get("playbook").asString())));
+        }
+        if (expect.has("asks")) {
+            boolean asked = !turn.path("questions").isEmpty();
+            checks.put("asks", verdict(!failed && asked == expect.get("asks").asBoolean()));
+        }
+        if (expect.has("minSuggested")) {
+            checks.put("min-suggested", verdict(!failed && cardIds.size() >= expect.get("minSuggested").asInt()));
+        }
+        if (expect.has("include")) {
+            checks.put("include", verdict(!failed && allOf(expect.get("include"), cardIds::contains)));
+        }
+        if (expect.has("exclude")) {
+            checks.put("exclude", verdict(!failed && allOf(expect.get("exclude"), id -> !cardIds.contains(id))));
+        }
+        if (expect.path("listsEarlier").asBoolean(false)) {
+            checks.put("lists-earlier", earlierCard.isEmpty() ? NOT_APPLICABLE : verdict(!failed && earlierCard
+                    .stream().allMatch(name -> answer.contains(name.toLowerCase(Locale.ROOT)))));
+        }
+        if (expect.has("mentions")) {
+            checks.put("mentions", verdict(!failed
+                    && allOf(expect.get("mentions"), phrase -> answer.contains(phrase.toLowerCase(Locale.ROOT)))));
+        }
+        return checks;
+    }
+
+    private static boolean allOf(JsonNode values, Predicate<String> holds) {
+        for (JsonNode value : values) {
+            if (!holds.test(value.asString())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static String verdict(boolean passed) {
+        return passed ? PASS : FAIL;
+    }
+
+    private static List<String> cardNames(JsonNode turn) {
+        List<String> names = new ArrayList<>();
+        turn.path("card").forEach(company -> names.add(company.path("name").asString()));
+        return names;
+    }
+
+    private ObjectNode meta(RunSettings settings, Instant startedAt, byte[] casesBytes, ArrayNode turns)
+            throws IOException {
+        ObjectNode meta = json.createObjectNode();
+        meta.put("label", settings.label());
+        meta.put("ref", settings.ref());
+        meta.put("sha", settings.sha());
+        meta.put("repeats", settings.repeats());
+        meta.put("only", String.join(",", settings.onlyConversations()));
+        meta.put("startedAt", startedAt.toString());
+        meta.put("finishedAt", Instant.now().toString());
+        meta.put("casesSha256", sha256(casesBytes));
+        meta.put("harnessSha256", Files.exists(HARNESS_SOURCE) ? sha256(Files.readAllBytes(HARNESS_SOURCE)) : null);
+        Set<String> models = new LinkedHashSet<>();
+        turns.forEach(turn -> {
+            String model = turn.path("measures").path("model").asString(null);
+            if (model != null) {
+                models.add(model);
+            }
+        });
+        ArrayNode modelList = meta.putArray("models");
+        models.forEach(modelList::add);
+        return meta;
+    }
+
+    private static String summaryOf(ArrayNode turns) {
+        Map<String, int[]> passedAndFailed = new LinkedHashMap<>();
+        turns.forEach(turn -> turn.path("checks").properties().forEach(check -> {
+            int[] counts = passedAndFailed.computeIfAbsent(check.getKey(), name -> new int[2]);
+            if (PASS.equals(check.getValue().asString())) {
+                counts[0]++;
+            } else if (FAIL.equals(check.getValue().asString())) {
+                counts[1]++;
+            }
+        }));
+        StringBuilder summary = new StringBuilder("Checks passed:");
+        passedAndFailed.forEach((name, counts) -> summary.append(' ').append(name).append(' ')
+                .append(counts[0]).append('/').append(counts[0] + counts[1]));
+        return summary.toString();
+    }
+
+    private void seedUniverse(JsonNode cases) {
+        ApolloUniverse universe = new ApolloUniverse(db);
+        universe.reset();
+        for (JsonNode company : cases.get("universe")) {
+            List<String> keywords = new ArrayList<>();
+            company.path("keywords").forEach(keyword -> keywords.add(keyword.asString()));
+            universe.company(company.get("id").asString(), company.get("name").asString())
+                    .industry(company.get("industry").asString())
+                    .country(company.get("country").asString())
+                    .city(company.get("city").asString())
+                    .employees(company.get("employees").asInt())
+                    .keywords(keywords.toArray(String[]::new))
+                    .insert();
+        }
+        seedFillers(universe, cases.get("fillers"));
+        universe.refreshKeywordVocabulary();
+    }
+
+    /**
+     * Companies nobody asks about, so that a keyword on a handful of the named ones is rare, as it is in
+     * the real universe: the niche search ignores a keyword on more than 3% of it.
+     */
+    private static void seedFillers(ApolloUniverse universe, JsonNode fillers) {
+        List<String> keywords = new ArrayList<>();
+        fillers.path("keywords").forEach(keyword -> keywords.add(keyword.asString()));
+        for (int index = 0; index < fillers.get("count").asInt(); index++) {
+            universe.company("filler-" + index, "Filler Company " + index)
+                    .industry(fillers.get("industry").asString())
+                    .country(fillers.get("country").asString())
+                    .city(fillers.get("city").asString())
+                    .employees(fillers.get("employees").asInt())
+                    .keywords(keywords.toArray(String[]::new))
+                    .insert();
+        }
     }
 
     private String freshFirm(JsonNode cases) throws Exception {
@@ -196,130 +408,70 @@ class AssistantEval extends FlowTestSupport {
                         .header("Authorization", "Bearer " + admin)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"customName\":\"Retail Division\"}"))
-                .andReturn()).get("id").asText();
+                .andReturn()).get("id").asString();
         return body(mvc.perform(post("/api/v1/projects")
                         .header("Authorization", "Bearer " + admin)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(Map.of("clientId", clientId,
                                 "positionTitle", positionTitle))))
-                .andReturn()).get("id").asText();
+                .andReturn()).get("id").asString();
     }
 
-    private void declineUpFront(String admin, String projectId, JsonNode declined) throws Exception {
-        List<String> ids = new ArrayList<>();
-        declined.forEach(id -> ids.add(id.asText()));
-        if (ids.isEmpty()) {
+    private void declineUpFront(String admin, String projectId, Set<String> declined) throws Exception {
+        if (declined.isEmpty()) {
             return;
         }
         mvc.perform(post("/api/v1/projects/" + projectId + "/triage/bulk")
                         .header("Authorization", "Bearer " + admin)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(json.writeValueAsString(Map.of("apolloAccountIds", ids, "status", "declined"))))
+                        .content(json.writeValueAsString(Map.of("apolloAccountIds", List.copyOf(declined),
+                                "status", "declined"))))
                 .andExpect(status().isOk());
     }
 
-    private static String markdown(Map<String, List<TurnResult>> results, JsonNode overlaps) {
-        StringBuilder out = new StringBuilder();
-        out.append("\n## ").append(LocalDate.now(ZoneOffset.UTC)).append(" — assistant eval\n\n");
-        out.append("| Case | Turn | Playbooks | Steps | Suggested | Already held | Lists earlier | Says \"card\" | ms |\n");
-        out.append("|---|---|---|---|---|---|---|---|---|\n");
-        int turns = 0;
-        int withPlaybook = 0;
-        int saidCard = 0;
-        int asked = 0;
-        for (Map.Entry<String, List<TurnResult>> conversation : results.entrySet()) {
-            for (TurnResult turn : conversation.getValue()) {
-                turns++;
-                withPlaybook += turn.playbooks() == null || turn.playbooks().isBlank() ? 0 : 1;
-                saidCard += turn.saysCard() ? 1 : 0;
-                asked += turn.steps().stream().anyMatch(step -> step.startsWith("Asking you")) ? 1 : 0;
-                out.append("| ").append(conversation.getKey())
-                        .append(" | ").append(turn.question())
-                        .append(" | ").append(turn.failure() != null ? "**failed: " + turn.failure() + "**"
-                                : blankAsDash(turn.playbooks()))
-                        .append(" | ").append(String.join("; ", turn.steps()))
-                        .append(" | ").append(turn.suggestedNames().size())
-                        .append(" | ").append(turn.held())
-                        .append(" | ").append(turn.earlierCount() == null ? "—"
-                                : turn.earlierListed() + " of " + turn.earlierCount())
-                        .append(" | ").append(turn.saysCard() ? "yes" : "no")
-                        .append(" | ").append(turn.ms())
-                        .append(" |\n");
-            }
-        }
-        out.append("\nPlaybook loaded on ").append(withPlaybook).append(" of ").append(turns)
-                .append(" turns; \"card\" said in ").append(saidCard)
-                .append("; asked the consultant on ").append(asked).append(".\n");
-        for (JsonNode pair : overlaps) {
-            List<TurnResult> first = results.get(pair.get(0).asText());
-            List<TurnResult> second = results.get(pair.get(1).asText());
-            if (first == null || second == null || first.isEmpty() || second.isEmpty()) {
-                continue;
-            }
-            Set<String> left = new HashSet<>(first.getFirst().keys());
-            Set<String> right = new HashSet<>(second.getFirst().keys());
-            Set<String> shared = new HashSet<>(left);
-            shared.retainAll(right);
-            Set<String> either = new HashSet<>(left);
-            either.addAll(right);
-            out.append("\nOverlap ").append(pair.get(0).asText()).append(" ∩ ").append(pair.get(1).asText())
-                    .append(": ").append(shared.size()).append(" shared of ").append(either.size()).append(".\n");
-        }
-        for (Map.Entry<String, List<TurnResult>> conversation : results.entrySet()) {
-            for (TurnResult turn : conversation.getValue()) {
-                out.append("\n- **").append(conversation.getKey()).append(" · ").append(turn.question())
-                        .append("**: ").append(oneLine(turn.answer()));
-                if (!turn.suggestedNames().isEmpty()) {
-                    out.append(" — suggested: ").append(String.join(", ", turn.suggestedNames()));
-                }
-            }
-        }
-        return out.append("\n").toString();
-    }
-
-    private static String oneLine(String answer) {
-        String flat = answer == null ? "" : answer.replaceAll("\\s+", " ").strip();
-        return flat.length() <= ANSWER_EXCERPT ? flat : flat.substring(0, ANSWER_EXCERPT) + "…";
-    }
-
-    private static String blankAsDash(String value) {
-        return value == null || value.isBlank() ? "—" : value;
-    }
-
-    /**
-     * Companies nobody asks about, so that a keyword on a handful of the named ones is rare, as it is in
-     * the real universe: the niche search ignores a keyword on more than 3% of it.
-     */
-    private static void seedFillers(ApolloUniverse universe, JsonNode fillers) {
-        List<String> keywords = new ArrayList<>();
-        fillers.path("keywords").forEach(keyword -> keywords.add(keyword.asText()));
-        for (int index = 0; index < fillers.get("count").asInt(); index++) {
-            universe.company("filler-" + index, "Filler Company " + index)
-                    .industry(fillers.get("industry").asText())
-                    .country(fillers.get("country").asText())
-                    .city(fillers.get("city").asText())
-                    .employees(fillers.get("employees").asInt())
-                    .keywords(keywords.toArray(String[]::new))
-                    .insert();
-        }
-    }
-
-    private static JsonNode readCases() throws IOException {
+    private static byte[] readCases() throws IOException {
         try (InputStream in = AssistantEval.class.getClassLoader().getResourceAsStream(CASES)) {
             if (in == null) {
                 throw new IllegalStateException("No assistant eval cases at " + CASES);
             }
-            return JsonMapper.builder().build().readTree(in);
+            return in.readAllBytes();
         }
     }
 
-    private record TurnResult(String question, String threadId, String playbooks, List<String> steps,
-                              List<String> suggestedNames, List<String> keys, int held, Integer earlierCount,
-                              Integer earlierListed, boolean saysCard, long ms, String failure, String answer) {
+    private static String sha256(byte[] content) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(content));
+        } catch (NoSuchAlgorithmException missing) {
+            throw new IllegalStateException(missing);
+        }
+    }
 
-        static TurnResult failed(String question, String threadId, String failure) {
-            return new TurnResult(question, threadId, null, List.of(), List.of(), List.of(), 0, null, null, false, 0,
-                    failure, "");
+    private static String environmentOr(String name, String fallback) {
+        String value = System.getenv(name);
+        return value == null || value.isBlank() ? fallback : value;
+    }
+
+    /** What {@code ops/eval/assistant/run.sh} passes in; every value is optional for a run by hand. */
+    private record RunSettings(String label, String ref, String sha, int repeats, Path outputDirectory,
+                               List<String> onlyConversations) {
+
+        static RunSettings fromEnvironment() {
+            return new RunSettings(
+                    environmentOr("ASSISTANT_EVAL_LABEL", "local"),
+                    environmentOr("ASSISTANT_EVAL_REF", ""),
+                    environmentOr("ASSISTANT_EVAL_SHA", ""),
+                    Integer.parseInt(environmentOr("ASSISTANT_EVAL_REPEATS", "1")),
+                    Path.of(environmentOr("ASSISTANT_EVAL_OUT", DEFAULT_OUTPUT.toString())),
+                    Arrays.stream(environmentOr("ASSISTANT_EVAL_ONLY", "").split(","))
+                            .map(String::strip).filter(id -> !id.isEmpty()).toList());
+        }
+
+        boolean includes(String conversationId) {
+            return onlyConversations.isEmpty() || onlyConversations.contains(conversationId);
+        }
+
+        String fileLabel() {
+            return label.replaceAll("[^A-Za-z0-9._-]", "-");
         }
     }
 
@@ -331,18 +483,13 @@ class AssistantEval extends FlowTestSupport {
         ChatModel vertexChatModel() {
             Client client = Client.builder()
                     .vertexAI(true)
-                    .project(envOr("GOOGLE_CLOUD_PROJECT", "hak-talent-mapping"))
-                    .location(envOr("GOOGLE_CLOUD_LOCATION", "global"))
+                    .project(environmentOr("GOOGLE_CLOUD_PROJECT", "hak-talent-mapping"))
+                    .location(environmentOr("GOOGLE_CLOUD_LOCATION", "global"))
                     .build();
             return GoogleGenAiChatModel.builder()
                     .genAiClient(client)
                     .options(GoogleGenAiChatOptions.builder().model("gemini-2.5-flash").maxOutputTokens(8192).build())
                     .build();
-        }
-
-        private static String envOr(String name, String fallback) {
-            String value = System.getenv(name);
-            return value == null || value.isBlank() ? fallback : value;
         }
     }
 }
