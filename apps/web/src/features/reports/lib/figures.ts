@@ -1,17 +1,11 @@
 import { formatShortDate as formatShortDateOf } from "../../../lib/datetime";
-import { formatNumber } from "../../../lib/language/format";
+import { formatCompactAmount } from "../../../lib/language/format";
 
 /** The report's small formatting vocabulary — shared so every chapter states a figure the same way. */
 
 /** 1,100,000 in USD → "USD 1.1M"; 320,000 → "USD 320K". Whole units in; the compact figure a finding reads. */
 export function formatCompactMoney(currency: string, amount: number): string {
-  if (amount >= 1_000_000) return `${currency} ${trim(amount / 1_000_000)}M`;
-  if (amount >= 1_000) return `${currency} ${Math.round(amount / 1_000)}K`;
-  return `${currency} ${formatNumber(amount)}`;
-}
-
-function trim(value: number): string {
-  return value.toFixed(value >= 10 ? 0 : 1).replace(/\.0$/, "");
+  return formatCompactAmount(currency, amount);
 }
 
 /** "2026-07-21" → "21 Jul" (or "Jul 21"). Chart labels and findings, where the year is the mandate's own. */

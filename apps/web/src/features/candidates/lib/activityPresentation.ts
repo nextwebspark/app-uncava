@@ -21,6 +21,7 @@ import { answerMarkOf, consentAnswerPhraseOf } from "./consentChoice";
 import { noteKindOf } from "./noteKinds";
 import { noteOutcomeOf } from "./noteOutcomes";
 import { isOutOfProcess } from "./pipelineStatus";
+import { formatAgo, formatJustNow } from "../../../lib/language/format";
 
 /**
  * The executive drawer's Activity tab, worked out in data: which kind of event a line is, how it is drawn, who did it
@@ -767,8 +768,8 @@ export function cardTimeOf(isoInstant: string, now: Date = new Date()): string {
   const at = new Date(isoInstant);
   if (Number.isNaN(at.getTime())) return "—";
   const minutes = Math.floor((now.getTime() - at.getTime()) / 60_000);
-  if (minutes >= 0 && minutes < 1) return "just now";
-  if (minutes >= 1 && minutes < 60) return `${minutes} min ago`;
+  if (minutes >= 0 && minutes < 1) return formatJustNow("just now");
+  if (minutes >= 1 && minutes < 60) return formatAgo(minutes, "minute", "short");
   return formatInstantTime(at) ?? "—";
 }
 

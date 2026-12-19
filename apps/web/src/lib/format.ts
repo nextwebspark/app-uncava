@@ -7,11 +7,11 @@ import {
 } from "./datetime";
 import {
   formatAgo,
+  formatDaysAgo,
   formatDollars,
   formatJustNow,
   formatList,
   formatNumber,
-  formatYesterday,
 } from "./language/format";
 
 /** Tiny display helpers shared across features — the roster, drawers and tables all speak these. */
@@ -76,6 +76,11 @@ export function describeDue(
 
 export { formatCompactNumber, formatNumber } from "./language/format";
 
+/** A figure that may be unknown: null stays null, so a cell shows its own blank. */
+export function formatOptionalNumber(value: number | null | undefined): string | null {
+  return value === null || value === undefined ? null : formatNumber(value);
+}
+
 /** "Sara Al-Mansour" → "SA". */
 export function initials(fullName: string): string {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
@@ -83,6 +88,14 @@ export function initials(fullName: string): string {
   const first = parts[0][0];
   const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
   return (first + last).toUpperCase();
+}
+
+const ACTIVE_NOW_MINUTES = 5;
+
+/** Whether {@link formatRelativeTime} calls this instant "active now", so a caller can phrase that moment itself. */
+export function isActiveNow(isoInstant: string, now: number = Date.now()): boolean {
+  const elapsedMs = now - new Date(isoInstant).getTime();
+  return !Number.isNaN(elapsedMs) && elapsedMs < ACTIVE_NOW_MINUTES * 60_000;
 }
 
 /**
@@ -96,7 +109,7 @@ export function formatRelativeTime(isoInstant: string): string {
   if (Number.isNaN(elapsedMs)) return "—";
 
   const minutes = Math.floor(elapsedMs / 60_000);
-  if (minutes < 5) return formatJustNow("active now");
+  if (minutes < ACTIVE_NOW_MINUTES) return formatJustNow("active now");
   if (minutes < 60) return formatAgo(minutes, "minute");
 
   const hours = Math.floor(minutes / 60);
@@ -113,7 +126,7 @@ export function formatTimeAgo(isoInstant: string, now: Date = new Date()): strin
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return formatAgo(hours, "hour");
   const days = Math.floor(hours / 24);
-  return days === 1 ? formatYesterday() : formatAgo(days, "day");
+  return days === 1 ? formatDaysAgo(1) : formatAgo(days, "day");
 }
 
 /** {@link formatTimeAgo} for a chip: "24m ago", "3h ago", "2d ago". */

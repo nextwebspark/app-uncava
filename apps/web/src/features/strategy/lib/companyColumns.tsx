@@ -15,11 +15,8 @@ import { DataGridCell, type DataGridColumnLayout } from "../../../components/ui/
 import { TruncatedText } from "../../../components/ui/TruncatedText";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { NetworkMark } from "../../../components/ui/NetworkMark";
-import { formatMoney, joined } from "../../../lib/format";
+import { formatMoney, formatOptionalNumber, joined } from "../../../lib/format";
 import type { CompanyResult, CompanySortField } from "../api/types";
-import { formatNumber } from "../../../lib/language/format";
-
-const numberOrNull = (value: number | null | undefined) => (value == null ? null : formatNumber(value));
 
 /**
  * No pagination, filtering or sorted row model: all three are the server's. Row selection is registered — keyed by
@@ -133,7 +130,7 @@ export const companyColumns = helper.columns([
     id: "employees",
     header: "Employees",
     meta: { share: 9, min: 74 },
-    cell: (info) => <DataGridCell value={numberOrNull(unknownWhenZero(info.getValue()))} />,
+    cell: (info) => <DataGridCell value={formatOptionalNumber(unknownWhenZero(info.getValue()))} />,
   }),
 
   helper.accessor("foundedYear", {
@@ -221,7 +218,7 @@ export const companyColumns = helper.columns([
     header: "Retail locations",
     enableSorting: false,
     meta: { share: 9, min: 120 },
-    cell: (info) => <DataGridCell value={numberOrNull(info.getValue())} />,
+    cell: (info) => <DataGridCell value={formatOptionalNumber(info.getValue())} />,
   }),
 
   helper.accessor("keywords", {

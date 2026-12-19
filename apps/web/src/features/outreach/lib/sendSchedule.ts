@@ -7,21 +7,22 @@ import {
   type WallClock,
 } from "../../../lib/datetime";
 import type { SequenceSchedule, SequenceStep, StartMode, Weekday } from "../api/sequenceApi";
+import { weekdayName } from "../../../lib/language/format";
 
 /**
  * A sequence's sending schedule as the editor and Start show it: the days and hours in the sender's
  * mailbox zone, and the dates its emails would go. Mirrors the server's `SendingWindow`, which decides.
  */
 
-export const WEEKDAYS: readonly { day: Weekday; label: string }[] = [
-  { day: "MONDAY", label: "Mon" },
-  { day: "TUESDAY", label: "Tue" },
-  { day: "WEDNESDAY", label: "Wed" },
-  { day: "THURSDAY", label: "Thu" },
-  { day: "FRIDAY", label: "Fri" },
-  { day: "SATURDAY", label: "Sat" },
-  { day: "SUNDAY", label: "Sun" },
-];
+// The label is read when drawn: at import the reader's language is not yet known.
+export const WEEKDAYS: readonly { day: Weekday; readonly label: string }[] = (
+  ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"] as const
+).map((day) => ({
+  day,
+  get label() {
+    return weekdayName(day);
+  },
+}));
 
 export const MONDAY_TO_FRIDAY: Weekday[] = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"];
 export const SUNDAY_TO_THURSDAY: Weekday[] = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY"];

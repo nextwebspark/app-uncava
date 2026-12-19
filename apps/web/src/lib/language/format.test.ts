@@ -3,14 +3,18 @@ import {
   compareCodes,
   compareWords,
   formatAgo,
+  formatCompactAmount,
   formatCompactNumber,
+  formatDaysAgo,
   formatDollars,
   formatJustNow,
   formatList,
   formatNumber,
-  formatYesterday,
   monthName,
   namedDate,
+  ONE_DECIMAL,
+  plainFigure,
+  sentenceCase,
   weekdayName,
 } from "./format";
 import { showTranslations } from "./languageStore";
@@ -38,6 +42,18 @@ describe("English keeps its shapes", () => {
     expect(formatNumber(12.5, { maximumFractionDigits: 0 })).toBe("13");
     expect([950, 12_345, 1_234_567, 1_200_000_000].map(formatCompactNumber)).toEqual(["950", "12.3K", "1.2M", "1.2B"]);
     expect([1_200_000_000, 45_000_000, 12_345].map(formatDollars)).toEqual(["$1.2B", "$45M", "$12,345"]);
+    expect([1_100_000, 320_000, 950].map((amount) => formatCompactAmount("USD", amount))).toEqual([
+      "USD 1.1M",
+      "USD 320K",
+      "USD 950",
+    ]);
+    expect(formatNumber(1.5, ONE_DECIMAL)).toBe("1.5");
+    expect(formatNumber(2, ONE_DECIMAL)).toBe("2.0");
+  });
+
+  it("reads back a figure it formatted", () => {
+    expect(plainFigure("420,000")).toBe("420000");
+    expect(plainFigure(" 1,234.5 ")).toBe("1234.5");
   });
 
   it("joins lists and counts back in time", () => {
@@ -49,7 +65,9 @@ describe("English keeps its shapes", () => {
     expect(formatAgo(5, "minute")).toBe("5 minutes ago");
     expect(formatAgo(24, "minute", "narrow")).toBe("24m ago");
     expect(formatAgo(2, "day", "narrow")).toBe("2d ago");
-    expect(formatYesterday()).toBe("yesterday");
+    expect(formatAgo(12, "minute", "short")).toBe("12 min ago");
+    expect([0, 1, 3].map(formatDaysAgo)).toEqual(["today", "yesterday", "3 days ago"]);
+    expect(sentenceCase(formatDaysAgo(1))).toBe("Yesterday");
     expect(formatJustNow("active now")).toBe("active now");
   });
 
@@ -82,6 +100,19 @@ describe("German", () => {
     expect(plain(formatDollars(1_200_000_000))).toBe("1,2 Mrd. $");
     expect(plain(formatDollars(45_000_000))).toBe("45 Mio. $");
     expect(plain(formatDollars(12_345))).toBe("12.345 $");
+    expect([1_000_000, 9_960_000, 123_000_000_000, 1_500_000_000_000].map((amount) => plain(formatDollars(amount)))).toEqual(
+      ["1 Mio. $", "10 Mio. $", "123 Mrd. $", "1,5 Bio. $"],
+    );
+    expect(plain(formatCompactAmount("USD", 1_100_000))).toBe("1,1 Mio. USD");
+    expect(plain(formatCompactAmount("??", 1_100_000))).toBe("?? 1,1 Mio.");
+    expect(formatNumber(1.5, ONE_DECIMAL)).toBe("1,5");
+  });
+
+  it("reads back a figure typed in German marks", () => {
+    show("de");
+    expect(plainFigure(formatNumber(1_234_567))).toBe("1234567");
+    expect(plainFigure("420.000")).toBe("420000");
+    expect(plainFigure("1,5")).toBe("1.5");
   });
 
   it("joins lists and counts back in time in German", () => {
@@ -89,7 +120,9 @@ describe("German", () => {
     expect(formatList(["Ana", "Ben", "Chloé"])).toBe("Ana, Ben und Chloé");
     expect(formatAgo(5, "minute")).toBe("vor 5 Minuten");
     expect(formatAgo(1, "hour")).toBe("vor 1 Stunde");
-    expect(formatYesterday()).toBe("gestern");
+    expect(formatAgo(5, "minute", "narrow")).toBe("vor 5 Min.");
+    expect([0, 1, 2].map(formatDaysAgo)).toEqual(["heute", "gestern", "vorgestern"]);
+    expect(sentenceCase(formatDaysAgo(1))).toBe("Gestern");
     expect(formatJustNow("active now")).toBe("jetzt");
   });
 
@@ -122,7 +155,9 @@ describe("French", () => {
     expect(plain(formatNumber(450000))).toBe("450 000");
     expect(formatList(["Ana", "Ben", "Chloé"])).toBe("Ana, Ben et Chloé");
     expect(formatAgo(5, "minute")).toBe("il y a 5 minutes");
-    expect(formatYesterday()).toBe("hier");
+    expect(formatDaysAgo(1)).toBe("hier");
+    expect(plainFigure(formatNumber(1_234_567.5))).toBe("1234567.5");
+    expect(plainFigure("1,5")).toBe("1.5");
     expect(monthName(12)).toBe("déc.");
     expect(namedDate(DAY, "date", false)).toBe("04 déc. 2026");
     expect(namedDate(DAY, "weekdayDayMonth", false)).toBe("ven. 4 déc.");
@@ -136,6 +171,14 @@ describe("French", () => {
       "Eric",
       "Zoé",
     ]);
+  });
+});
+
+describe("a language that writes a short month as digits", () => {
+  it("still names the month in a month-named date", () => {
+    showTranslations(languageOf("pt")!, {});
+    expect(namedDate(DAY, "date", false)).toBe(`04 ${monthName(12)} 2026`);
+    expect(namedDate(DAY, "longMonthYear", false)).not.toMatch(/^\d/);
   });
 });
 

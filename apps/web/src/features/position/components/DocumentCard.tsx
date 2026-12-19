@@ -6,6 +6,7 @@ import { formatInstantDate } from "../../../lib/format";
 import type { PositionDocument } from "../api/types";
 import { BriefButton } from "./BriefFields";
 import { briefWording } from "../wording";
+import { formatNumber, ONE_DECIMAL } from "../../../lib/language/format";
 
 const ACCEPT = ".pdf,.doc,.docx,.txt";
 
@@ -118,5 +119,5 @@ function fileSizeOf(bytes: number): string {
   const kilobytes = bytes / KILOBYTE;
   return kilobytes < KILOBYTE
     ? `${Math.max(1, Math.round(kilobytes))} KB`
-    : `${(kilobytes / KILOBYTE).toFixed(1)} MB`;
+    : `${formatNumber(kilobytes / KILOBYTE, ONE_DECIMAL)} MB`;
 }

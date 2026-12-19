@@ -19,6 +19,9 @@ export type NumberShape = Pick<Intl.NumberFormatOptions, "minimumFractionDigits"
 
 export type CollationShape = Pick<Intl.CollatorOptions, "numeric" | "sensitivity">;
 
+/** One place after the point, always: "1.5", "2.0". */
+export const ONE_DECIMAL: NumberShape = { minimumFractionDigits: 1, maximumFractionDigits: 1 };
+
 const ENGLISH_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const ENGLISH_LONG_MONTHS = [
   "January",
@@ -89,7 +92,7 @@ function dateFormatOf(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat 
   );
 }
 
-function relativeFormatOf(style: "long" | "narrow", numeric: "always" | "auto"): Intl.RelativeTimeFormat {
+function relativeFormatOf(style: "long" | "short", numeric: "always" | "auto"): Intl.RelativeTimeFormat {
   const locale = localeOf();
   return cached(`relative|${locale}|${style}|${numeric}`, () => new Intl.RelativeTimeFormat(locale, { style, numeric }));
 }
@@ -101,6 +104,26 @@ function collatorOf(locale: string, options: CollationShape): Intl.Collator {
 /** 450000 → "450,000", "450.000", "450 000". */
 export function formatNumber(value: number, shape: NumberShape = {}): string {
   return numberFormatOf(localeOf(), shape).format(value);
+}
+
+/**
+ * A figure typed in the reader's own marks, as the plain digits and point `Number` reads: "420,000" and, in German,
+ * "420.000" → "420000"; German "1,5" → "1.5". Every field that shows a {@link formatNumber} figure reads it back here.
+ */
+export function plainFigure(typed: string): string {
+  const { group, decimal } = numberMarksOf(localeOf());
+  const digits = typed.replace(/\s/g, "").split(group).join("");
+  return decimal === "." ? digits : digits.split(decimal).join(".");
+}
+
+function numberMarksOf(locale: string): { group: string; decimal: string } {
+  return cached(`marks|${locale}`, () => {
+    const parts = numberFormatOf(locale, {}).formatToParts(1234567.5);
+    return {
+      group: parts.find((part) => part.type === "group")?.value ?? ",",
+      decimal: parts.find((part) => part.type === "decimal")?.value ?? ".",
+    };
+  });
 }
 
 /** 1234567 → "1.2M", "1,2 Mio.", "1,2 M". */
@@ -116,17 +139,37 @@ export function formatDollars(amount: number): string {
     if (amount >= 1_000_000) return `$${trimAmount(amount / 1_000_000)}M`;
     return `$${formatNumber(amount)}`;
   }
-  const scaled = amount >= 1_000_000_000 ? amount / 1_000_000_000 : amount / 1_000_000;
-  return numberFormatOf(localeOf(), {
-    style: "currency",
-    currency: "USD",
-    ...(amount >= 1_000_000 ? { notation: "compact", maximumFractionDigits: scaled >= 10 ? 0 : 1 } : {}),
-    ...(amount < 1_000_000 ? { maximumFractionDigits: 0 } : {}),
-  }).format(amount);
+  return compactCurrency(amount, "USD", "symbol", 1_000_000);
+}
+
+/** A report's figure in its currency: "USD 1.1M", "USD 320K", "USD 950"; "1,1 Mio. USD" in German. */
+export function formatCompactAmount(currency: string, amount: number): string {
+  if (formatsInEnglish()) {
+    if (amount >= 1_000_000) return `${currency} ${trimAmount(amount / 1_000_000)}M`;
+    if (amount >= 1_000) return `${currency} ${Math.round(amount / 1_000)}K`;
+    return `${currency} ${formatNumber(amount)}`;
+  }
+  // Intl refuses a code that is not three letters; a stored one that is not still reads.
+  if (!/^[A-Z]{3}$/.test(currency)) return `${currency} ${formatCompactNumber(amount)}`;
+  return compactCurrency(amount, currency, "code", 1_000);
 }
 
 function trimAmount(value: number): string {
   return value >= 10 ? String(Math.round(value)) : value.toFixed(1).replace(/\.0$/, "");
+}
+
+/** Compact from `compactFrom` up, whole units below it; one place after the point only under ten of a unit. */
+function compactCurrency(amount: number, currency: string, display: "symbol" | "code", compactFrom: number): string {
+  const whole = { minimumFractionDigits: 0, maximumFractionDigits: 0 };
+  return numberFormatOf(localeOf(), {
+    style: "currency",
+    currency,
+    currencyDisplay: display,
+    ...whole,
+    ...(amount >= compactFrom
+      ? { notation: "compact", maximumSignificantDigits: 2, roundingPriority: "morePrecision" }
+      : {}),
+  }).format(amount);
 }
 
 /** "a", "a and b", "a, b and c"; "a, b und c"; "a, b et c". */
@@ -137,17 +180,27 @@ export function formatList(items: readonly string[]): string {
   );
 }
 
-/** "5 minutes ago" or, `narrow`, "5m ago"; "vor 5 Minuten", "il y a 5 minutes". */
-export function formatAgo(amount: number, unit: "minute" | "hour" | "day", style: "long" | "narrow" = "long"): string {
-  if (formatsInEnglish()) {
-    return style === "narrow" ? `${amount}${unit[0]} ago` : `${amount} ${unit}${amount === 1 ? "" : "s"} ago`;
-  }
-  return relativeFormatOf(style, "always").format(-amount, unit);
+/**
+ * "5 minutes ago", `short` "5 min ago", `narrow` "5m ago"; "vor 5 Minuten", "vor 5 Min.". CLDR's narrow forms
+ * ("-5 min") read badly outside English, so another language's narrow is its short.
+ */
+export function formatAgo(
+  amount: number,
+  unit: "minute" | "hour" | "day",
+  style: "long" | "short" | "narrow" = "long",
+): string {
+  if (style === "narrow" && formatsInEnglish()) return `${amount}${unit[0]} ago`;
+  return relativeFormatOf(style === "long" ? "long" : "short", "always").format(-amount, unit);
 }
 
-/** "yesterday", "gestern", "hier". */
-export function formatYesterday(): string {
-  return formatsInEnglish() ? "yesterday" : relativeFormatOf("long", "auto").format(-1, "day");
+/** 0 → "today", 1 → "yesterday", 3 → "3 days ago"; "heute", "gestern", "vorgestern". */
+export function formatDaysAgo(days: number): string {
+  return relativeFormatOf("long", "auto").format(-days, "day");
+}
+
+/** "yesterday" → "Yesterday", "gestern" → "Gestern": a phrase standing at the start of a line. */
+export function sentenceCase(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /** A moment too recent to count: English says it its own way in each place, another language says "now". */
@@ -174,20 +227,25 @@ export function weekdayName(weekday: Weekday): string {
  */
 export function namedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: boolean): string {
   if (formatsInEnglish()) return englishNamedDate(day, shape, monthFirst);
-  const moment = Date.UTC(day.year, day.month - 1, day.day);
-  switch (shape) {
-    case "date":
-      return dateFormatOf({ day: monthFirst ? "numeric" : "2-digit", month: "short", year: "numeric" }).format(moment);
-    case "dayMonth":
-      return dateFormatOf({ day: "numeric", month: "short" }).format(moment);
-    case "weekdayDayMonth":
-      return dateFormatOf({ weekday: "short", day: "numeric", month: "short" }).format(moment);
-    case "monthYear":
-      return dateFormatOf({ month: "short", year: "numeric" }).format(moment);
-    case "longMonthYear":
-      return dateFormatOf({ month: "long", year: "numeric" }).format(moment);
+  const options = NAMED_DATE_OPTIONS[shape](monthFirst);
+  const parts = dateFormatOf(options).formatToParts(Date.UTC(day.year, day.month - 1, day.day));
+  // Some languages write a short month as digits beside a day (Portuguese "04/12/2026"); a named date names it.
+  if (!/^\d/.test(parts.find((part) => part.type === "month")?.value ?? "")) {
+    return parts.map((part) => part.value).join("");
   }
+  return parts
+    .filter((part) => part.type !== "literal")
+    .map((part) => (part.type === "month" ? monthName(day.month, options.month === "long" ? "long" : "short") : part.value))
+    .join(" ");
 }
+
+const NAMED_DATE_OPTIONS: Record<NamedDateShape, (monthFirst: boolean) => Intl.DateTimeFormatOptions> = {
+  date: (monthFirst) => ({ day: monthFirst ? "numeric" : "2-digit", month: "short", year: "numeric" }),
+  dayMonth: () => ({ day: "numeric", month: "short" }),
+  weekdayDayMonth: () => ({ weekday: "short", day: "numeric", month: "short" }),
+  monthYear: () => ({ month: "short", year: "numeric" }),
+  longMonthYear: () => ({ month: "long", year: "numeric" }),
+};
 
 function englishNamedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: boolean): string {
   const month = ENGLISH_MONTHS[day.month - 1];

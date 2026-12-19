@@ -26,6 +26,7 @@ import type {
 } from "../api/types";
 import { NOTE_MAX_STORED } from "../../tasks/lib/mentions";
 import { candidatesWording } from "../wording";
+import { plainFigure } from "../../../lib/language/format";
 
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -211,7 +212,7 @@ export const candidateSchema = z.object({
 function money(label: string) {
   return z
     .string()
-    .transform((value) => value.replace(/[,\s]/g, ""))
+    .transform((value) => plainFigure(value))
     .pipe(optionalWholeNumber(label, Number.MAX_SAFE_INTEGER));
 }
 
@@ -226,7 +227,7 @@ function textUpTo(longest: number) {
 function bonusFigure() {
   return z
     .string()
-    .transform((value) => value.replace(/[,\s%]/g, ""))
+    .transform((value) => plainFigure(value.replace(/%/g, "")))
     .pipe(optionalNumber("Bonus", Number.MAX_SAFE_INTEGER));
 }
 
@@ -428,7 +429,7 @@ function compensationFormOf(
     baseCadence: "annual",
     bonus:
       bonusBasis === "percent" && baseSalary && bonus !== null
-        ? `${bonusPercentOf(baseSalary, bonus)}%`
+        ? `${formatNumber(bonusPercentOf(baseSalary, bonus))}%`
         : amountOf(bonus),
     bonusBasis,
     allowanceLines:

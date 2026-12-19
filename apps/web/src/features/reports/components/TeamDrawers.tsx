@@ -8,6 +8,7 @@ import { roleLabel, sinceLabel } from "../lib/teamLabels";
 import { STATUS_TONES, stageTone } from "../lib/statusTone";
 import { DrawerKpi, DrawerKpis, DrawerSection, ReportDrawer, StatusPill } from "./ReportDrawer";
 import { reportsWording } from "../wording";
+import { formatNumber, ONE_DECIMAL } from "../../../lib/language/format";
 
 const SPARK_WIDTH = 340;
 const SPARK_HEIGHT = 46;
@@ -39,7 +40,7 @@ export function ResearcherDrawer({
           <DrawerKpi value={researcher.executives} label="Executives" />
           <DrawerKpi value={researcher.companies} label="Companies" />
           <DrawerKpi value={`${researcher.sharePct}%`} label="Share" />
-          <DrawerKpi value={researcher.perDay.toFixed(1)} label="Per day" />
+          <DrawerKpi value={formatNumber(researcher.perDay, ONE_DECIMAL)} label="Per day" />
         </DrawerKpis>
       </DrawerSection>
       {researcher.executives === 0 ? (

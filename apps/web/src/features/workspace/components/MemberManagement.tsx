@@ -12,6 +12,7 @@ import { PROJECTS_KEY } from "../../projects/api/projectsApi";
 import * as workspaceApi from "../api/workspaceApi";
 import type { Invitation, Member } from "../api/types";
 import { workspaceWording } from "../wording";
+import { formatDaysAgo } from "../../../lib/language/format";
 
 /** Reloads what a roster change touches: yourself first when it was you, since your token's claims moved. */
 function useRosterRefresh(member: Member) {
@@ -305,7 +306,5 @@ function InvitationRow({ invitation }: { invitation: Invitation }) {
 
 export function sentAgo(createdAt: string, now: number = Date.now()): string {
   const days = Math.floor((now - new Date(createdAt).getTime()) / 86_400_000);
-  if (days <= 0) return "today";
-  if (days === 1) return "yesterday";
-  return `${days} days ago`;
+  return formatDaysAgo(Math.max(0, days));
 }

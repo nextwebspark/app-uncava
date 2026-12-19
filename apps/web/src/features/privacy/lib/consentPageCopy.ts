@@ -1,5 +1,6 @@
 import { withArticle } from "../../candidates/lib/consentPreview";
 import type { PrivacyPageAsk, PrivacyPageChoice, PrivacyPageConsentPurpose } from "../api/privacyPageApi";
+import { formatList } from "../../../lib/language/format";
 
 /** The consent request and manage screens' words (`Privacy.dc.html`, #1267); the firm speaks, Uncava is the software. */
 
@@ -35,7 +36,7 @@ export function choiceLabelOf(ask: PrivacyPageAsk, choice: PrivacyPageChoice): s
 function theRolesOf(roles: string[]): string {
   if (roles.length === 0) return "this role";
   if (roles.length === 1) return `the ${roles[0]} role`;
-  return `the ${roles.slice(0, -1).join(", ")} and ${roles[roles.length - 1]} roles`;
+  return `the ${formatList(roles)} roles`;
 }
 
 function aRoleOf(roles: string[]): string {

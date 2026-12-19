@@ -4,6 +4,7 @@ import { squarify } from "../lib/treemap";
 import { ChartEmpty } from "./ChartEmpty";
 import { ReportPanel } from "./ReportCard";
 import { reportsWording } from "../wording";
+import { formatNumber, ONE_DECIMAL } from "../../../lib/language/format";
 
 /** The block's shape: wide enough that a row of sectors reads, short enough to sit in a chapter. */
 const ASPECT = 16 / 9;
@@ -110,5 +111,5 @@ export function SectorTreemap({ rows, universeCount }: { rows: Breakdown[]; univ
  * sectors are all "2%" to the nearest point and the tile is drawn at the difference.
  */
 function share1(part: number, whole: number): string {
-  return whole === 0 ? "0.0" : ((part / whole) * 100).toFixed(1);
+  return formatNumber(whole === 0 ? 0 : (part / whole) * 100, ONE_DECIMAL);
 }

@@ -3,7 +3,7 @@ import { DetailGrid, DetailTile } from "../../../components/ui/DetailList";
 import type { PersonResearchDetails } from "../api/types";
 import type { ProfileSection } from "../lib/useProfileSections";
 import { ProfileItemList, type ProfileListItem } from "./ProfileParts";
-import { formatNumber } from "../../../lib/language/format";
+import { formatOptionalNumber } from "../../../lib/format";
 
 export interface ProfileFold {
   id: ProfileSection;
@@ -49,8 +49,8 @@ export function researchedProfileFacts(details: PersonResearchDetails): [string,
     ["Job function", details.jobFunction],
     ["Seniority", details.seniority],
     ["Work status", details.workStatus],
-    ["Followers", details.followers == null ? null : formatNumber(details.followers)],
-    ["Connections", details.connections == null ? null : formatNumber(details.connections)],
+    ["Followers", formatOptionalNumber(details.followers)],
+    ["Connections", formatOptionalNumber(details.connections)],
   ]);
 }
 
