@@ -1,28 +1,58 @@
 # Assistant eval
 
-Written by `AssistantEval` (`apps/api/src/test/java/app/lightmove/api/eval`), which asks the real
-assistant the questions in `src/main/resources/eval/assistant-cases.json`: a researcher's questions,
-from a vague "map 50 companies in the GCC region for this role" to "Seddiqi's competitors" and the
-follow-up "what are these companies?". Every run appends one section.
+`AssistantEval` (`apps/api/src/test/java/app/lightmove/api/eval`) asks the real assistant the conversations in
+`src/main/resources/eval/assistant-cases.json`: a researcher's questions, from a vague "find me some companies" to
+"Seddiqi's competitors" and the follow-up "what are these companies?". Each conversation runs on a fresh position over
+the same seeded universe (24 Gulf retail, luxury and distribution companies, Rivoli declined up front). Vendor lookups
+are the test doubles', so a company the seed lacks comes back unverified: the eval measures how the assistant behaves,
+not how much of the market it knows.
 
-Each conversation runs on a fresh position over the same seeded universe (22 Gulf retail, luxury and
-distribution companies, Rivoli declined up front). Vendor lookups are the test doubles', so a company
-the seed lacks comes back unverified: the eval measures how the assistant behaves, not how much of
-the market it knows.
+## Measuring a change
 
-- **Playbooks**: what `ASSISTANT_ASKED` recorded — the playbooks loaded, or on a build from before
-  them, the specialists asked.
-- **Lists earlier**: on a follow-up about an earlier list, how many of its companies the answer named.
-- **Says "card"**: whether the answer used the word the panel never shows.
-- **Overlap**: the companies two questions that should agree suggested in common.
-
-Run it with Application Default Credentials (it calls Vertex):
+Every assistant change is run against the build before it, on the same harness and cases:
 
 ```bash
-cd apps/api && ./mvnw test -Dgroups=eval -DexcludedGroups= -Dtest=AssistantEval
+ops/eval/assistant/run.sh origin/main main                       # baseline, 3 repeats
+ops/eval/assistant/run.sh feature/my-change my-change            # candidate, 3 repeats
+node ops/eval/assistant/compare.mjs docs/eval/assistant-runs/<baseline>.json docs/eval/assistant-runs/<candidate>.json
+node ops/eval/assistant/compare.mjs --ledger docs/eval/assistant-runs/<baseline>.json docs/eval/assistant-runs/<candidate>.json
 ```
 
-## 2026-10-08 — assistant eval
+`run.sh` checks the ref out into a throwaway worktree, gives it this checkout's harness and cases, and writes one
+JSON record per run to `assistant-runs/`: every turn of every repeat with its full answer, steps, playbooks, the
+questions it asked, the companies on its card, its time, model, rounds and tokens, and each check's verdict. It needs
+Docker and Application Default Credentials for Vertex, and touches no running stack or shared database.
+`ASSISTANT_EVAL_ONLY=who-is-mapped` asks one conversation, for a smoke.
+
+`compare.mjs` writes `assistant-runs/compare-<baseline>-vs-<candidate>-<time>.md`: the verdict, the checks, speed and
+tokens, and every turn's answers side by side. It warns when the two runs were not asked on the same harness and cases.
+
+- **Checks.** Every turn: answered (no error, no timeout), never says "card", a declined company on the card is shown
+  as held. Per turn, from its `expect`: `playbook` loaded, `asks` (asked the consultant, or did not), `minSuggested`,
+  `include` / `exclude` (seed ids on the card), `listsEarlier` (the answer names every company of the previous card),
+  `mentions` (phrases the answer must contain).
+- **Repeats.** Answers vary run to run, so a check on a turn counts as **pass** only when it passed on every repeat,
+  **flaky** when on some, **fail** when on none. The verdict is **Better** when a check moved up and none moved down,
+  **Worse** when one moved down and none up, **Mixed** for both, **Same** for neither. Latency is called a real move
+  only past 20% and outside the repeats' own spread.
+- **Baseline.** A stored baseline may be reused while main's SHA, the cases, the harness and the model are unchanged
+  and it is under a week old; otherwise run it again. A new case changes the cases' hash, so both sides are re-run.
+- **Expectations are the definition of better.** Change one only on purpose, in its own commit, and re-run the
+  baseline with it.
+
+## Run ledger
+
+| Date | Label | Ref | SHA | Model | Repeats | Checks stable pass | Turns failed | p50 ms first / follow-up | Input tokens | Run |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | main | `origin/main` | `27d9a80f1` | gemini-3.5-flash-lite | 3 | 109/116 | 0/66 | 6,715 / 3,692 | 30,919 | [2026-12-19T2324Z-main.json](assistant-runs/2026-12-19T2324Z-main.json) |
+| 2026-12-19 | feature-assistant | `origin/feature/assistant` | `d71ee3eb3` | gemini-3.5-flash-lite | 3 | 111/115 | 0/66 | 5,306 / 3,067 | 27,148 | [2026-12-19T2339Z-feature-assistant.json](assistant-runs/2026-12-19T2339Z-feature-assistant.json) |
+<!-- ledger:end -->
+
+## Earlier runs (before the ledger)
+
+Written by the harness before run records: one run, answers cut at 400 characters, no checks.
+
+### 2026-10-08 — assistant eval
 
 | Case | Turn | Playbooks | Steps | Suggested | Already held | Lists earlier | Says "card" | ms |
 |---|---|---|---|---|---|---|---|---|
@@ -60,7 +90,7 @@ Overlap uae-retail-role ∩ uae-retail-500: 9 shared of 9.
 - **sectors-for-role · which sectors should I target for this role?**: This is a Chief Technology Officer role, which is a functional role that transfers widely across sectors. I recommend the following sectors: * **Retail**: The hiring company's core sector, where technology leadership is crucial for digital transformation and e-commerce. * **Luxury Goods & Jewelry**: Another core sector of the hiring company, with similar needs for technology innovation and custome…
 - **who-is-mapped · who have we mapped so far?**: There are no executives mapped for this position yet.
 
-## 2026-10-08 — assistant eval
+### 2026-10-08 — assistant eval
 
 | Case | Turn | Playbooks | Steps | Suggested | Already held | Lists earlier | Says "card" | ms |
 |---|---|---|---|---|---|---|---|---|
@@ -104,7 +134,7 @@ Overlap uae-retail-role ∩ uae-retail-500: 0 shared of 8.
 - **vague-should-ask · Sector: Luxury retail · Size: Any size**: Here are 13 companies in luxury retail in the UAE, including **Chalhoub Group**, **Majid Al Futtaim**, and **Al Tayer Group**, that match your criteria. For a Retail Director with a technology focus, you could also look at executives in: * **Apparel & Fashion**: for their e-commerce and supply chain technology. * **Consumer Electronics**: for their technology-driven retail operations. * **Consumer… — suggested: Lulu Group International, Landmark Group, Majid Al Futtaim, Al-Futtaim Group, Apparel Group, Chalhoub Group, Al Tayer Group, Joyalukkas, Malabar Gold & Diamonds, Paris Gallery, Damas Jewellery, BinHendi Enterprises, Ahmed Seddiqi & Sons
 - **precise-should-not-ask · list 20 luxury watch retailers in the UAE**: 
 
-## 2026-10-08 — assistant eval
+### 2026-10-08 — assistant eval
 
 | Case | Turn | Playbooks | Steps | Suggested | Already held | Lists earlier | Says "card" | ms |
 |---|---|---|---|---|---|---|---|---|
@@ -148,7 +178,7 @@ Overlap uae-retail-role ∩ uae-retail-500: 0 shared of 9.
 - **vague-should-ask · Sector: Luxury retail · Size: Any size**: Thirteen leading retail and luxury groups in the UAE are suggested below. Rivoli Group is already declined for this mandate. You could also look at: * **Apparel & Fashion**: for its ongoing digital transformation in e-commerce and supply chain. * **Consumer Electronics**: for its complex supply chains and direct-to-consumer technology. * **Supermarkets**: for high-volume retail with significant te… — suggested: Lulu Group International, Landmark Group, Majid Al Futtaim, Al-Futtaim Group, Apparel Group, Chalhoub Group, Al Tayer Group, Joyalukkas, Malabar Gold & Diamonds, Paris Gallery, Damas Jewellery, BinHendi Enterprises, Ahmed Seddiqi & Sons
 - **precise-should-not-ask · list 20 luxury watch retailers in the UAE**: I've suggested 14 luxury watch retailers and other luxury goods companies in the UAE below, including **Ahmed Seddiqi & Sons** and **Rivoli Group**, which is already declined for this mandate. Adjacent industries that might also suit this role include: * **Apparel & Fashion**: for its overlap in luxury retail and brand management. * **Cosmetics**: for its similar high-end retail environment and cu… — suggested: Lulu Group International, Landmark Group, Majid Al Futtaim, Al-Futtaim Group, Apparel Group, Chalhoub Group, Al Tayer Group, Joyalukkas, Malabar Gold & Diamonds, Paris Gallery, Damas Jewellery, BinHendi Enterprises, Ahmed Seddiqi & Sons, Rivoli Group
 
-## 2026-10-08 — assistant eval
+### 2026-10-08 — assistant eval
 
 | Case | Turn | Playbooks | Steps | Suggested | Already held | Lists earlier | Says "card" | ms |
 |---|---|---|---|---|---|---|---|---|
