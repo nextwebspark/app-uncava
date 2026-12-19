@@ -112,7 +112,11 @@ export function formatNumber(value: number, shape: NumberShape = {}): string {
  */
 export function plainFigure(typed: string): string {
   const { group, decimal } = numberMarksOf(localeOf());
-  const digits = typed.replace(/\s/g, "").split(group).join("");
+  const text = typed.replace(/\s/g, "");
+  // A decimal keypad gives a point whatever the language: one point with one or two digits after it is a decimal, as
+  // a group mark is always followed by three.
+  if (group === "." && /^\d*\.\d{1,2}$/.test(text)) return text;
+  const digits = text.split(group).join("");
   return decimal === "." ? digits : digits.split(decimal).join(".");
 }
 
@@ -189,7 +193,8 @@ export function formatAgo(
   unit: "minute" | "hour" | "day",
   style: "long" | "short" | "narrow" = "long",
 ): string {
-  if (style === "narrow" && formatsInEnglish()) return `${amount}${unit[0]} ago`;
+  if (formatsInEnglish() && style === "narrow") return `${amount}${unit[0]} ago`;
+  if (formatsInEnglish() && style === "long") return `${amount} ${unit}${amount === 1 ? "" : "s"} ago`;
   return relativeFormatOf(style === "long" ? "long" : "short", "always").format(-amount, unit);
 }
 

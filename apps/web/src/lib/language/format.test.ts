@@ -64,6 +64,7 @@ describe("English keeps its shapes", () => {
     expect(formatAgo(1, "hour")).toBe("1 hour ago");
     expect(formatAgo(5, "minute")).toBe("5 minutes ago");
     expect(formatAgo(24, "minute", "narrow")).toBe("24m ago");
+    expect(formatAgo(1500, "day")).toBe("1500 days ago");
     expect(formatAgo(2, "day", "narrow")).toBe("2d ago");
     expect(formatAgo(12, "minute", "short")).toBe("12 min ago");
     expect([0, 1, 3].map(formatDaysAgo)).toEqual(["today", "yesterday", "3 days ago"]);
@@ -113,6 +114,8 @@ describe("German", () => {
     expect(plainFigure(formatNumber(1_234_567))).toBe("1234567");
     expect(plainFigure("420.000")).toBe("420000");
     expect(plainFigure("1,5")).toBe("1.5");
+    expect(plainFigure("12.5")).toBe("12.5");
+    expect(plainFigure("1.234.567")).toBe("1234567");
   });
 
   it("joins lists and counts back in time in German", () => {

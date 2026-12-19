@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { showTranslations } from "../../../lib/language/languageStore";
 import { ENGLISH, languageOf } from "../../../lib/language/languages";
+import { formatNumber } from "../../../lib/format";
 import { amountOf, candidateSchema } from "./candidateForm";
 import {
   allowanceTotalOf,
@@ -143,5 +144,7 @@ describe("a figure in the reader's own marks", () => {
     expect(shareTyped("12,5%")).toBe(12.5);
     expect(candidateSchema.shape.baseSalary.parse(amountOf(1_234_567))).toBe(1_234_567);
     expect(candidateSchema.shape.bonus.parse("12,5%")).toBe(12.5);
+    expect(shareTyped(`${formatNumber(12.5)}%`)).toBe(12.5);
+    expect(shareTyped("12.5%")).toBe(12.5);
   });
 });

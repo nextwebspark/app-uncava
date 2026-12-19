@@ -349,7 +349,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
       const restated =
         next === "fixed"
           ? bonusAmount === null ? "" : formatNumber(bonusAmount)
-          : annualBase ? `${bonusPercentOf(annualBase, typed)}%` : "";
+          : annualBase ? `${formatNumber(bonusPercentOf(annualBase, typed))}%` : "";
       setValue("bonus", restated, { shouldDirty: true });
     }
     setValue("bonusBasis", next, { shouldDirty: true });
@@ -446,7 +446,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
                 onBlur={(event) => {
                   void bonusPercentField.onBlur(event);
                   const share = shareTyped(event.target.value);
-                  if (share !== null) setValue("bonus", `${share}%`);
+                  if (share !== null) setValue("bonus", `${formatNumber(share)}%`);
                 }}
               />
             </CompensationField>
