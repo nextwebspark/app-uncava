@@ -36,7 +36,7 @@ export function signedPoints(value: number): string {
 
 export function rankShiftLabel(shift: number): string {
   if (shift > 0) return reportsWording.text("rankingWording.upShift", { shift });
-  if (shift < 0) return reportsWording.text("rankingWording.downShift", { value: -shift });
+  if (shift < 0) return reportsWording.text("rankingWording.downShift", { shift: -shift });
   return reportsWording.text("rankingWording.noChange");
 }
 
@@ -216,9 +216,7 @@ export function differentiatorsOf(a: RankedCandidate, b: RankedCandidate, criter
       });
   const sides = [side(a, forA), side(b, forB)].filter(Boolean);
   const lines = sides.length > 0 ? sides.join(" ") : reportsWording.text("rankingWording.theyScoreAlikeOnEvery");
-  return notCompared > 0
-    ? reportsWording.text("rankingWording.notCompared", { lines, notCompared })
-    : lines;
+  return sentences(lines, notCompared > 0 ? reportsWording.text("rankingWording.notComparedCount", { notCompared }) : null);
 }
 
 export function validateOf(pair: readonly [RankedRow, RankedRow], baselineLeader: RankedCandidate): string {
@@ -233,7 +231,7 @@ export function validateOf(pair: readonly [RankedRow, RankedRow], baselineLeader
 export function unscoredLabel(unscored: number, unconfirmed: number): string {
   return unconfirmed > 0
     ? reportsWording.text("rankingWording.unscoredWithDrafts", { unscored, unconfirmed })
-    : reportsWording.text("rankingWording.unscoredUnscored", { unscored });
+    : reportsWording.text("rankingWording.unscoredCount", { unscored });
 }
 
 export function evidenceContextOf(candidate: RankedCandidate, formatDate: (iso: string) => string): string {

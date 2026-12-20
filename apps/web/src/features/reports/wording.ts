@@ -402,7 +402,7 @@ export const reportsWording = defineWording(
       text: "{count, plural, one {# executive} other {# executives}} mapped{companies, plural, =0 {} other { · # companies}}",
     },
     "marketSliceDrawer.noExecutivesIdentifiedInThis": {
-      kind: "control",
+      kind: "empty-state",
       area: "Market slice drawer",
       text: "No executives identified in this slice yet.",
     },
@@ -410,7 +410,7 @@ export const reportsWording = defineWording(
     "marketSliceDrawer.interestInThisSliceSampled": {
       kind: "control",
       area: "Market slice drawer",
-      text: "Interest in this slice{sampled}",
+      text: "Interest in this slice{sampled, select, yes { · first {shown} of {count}} other {}}",
     },
     "marketSliceDrawer.interested": { kind: "control", area: "Market slice drawer", text: "Interested" },
     "marketSliceDrawer.notYet": { kind: "control", area: "Market slice drawer", text: "Not yet" },
@@ -418,7 +418,7 @@ export const reportsWording = defineWording(
     "marketSliceDrawer.executivesInThisSliceSampled": {
       kind: "control",
       area: "Market slice drawer",
-      text: "Executives in this slice{sampled}",
+      text: "Executives in this slice{sampled, select, yes { · first {shown} of {count}} other {}}",
     },
     "marketSliceDrawer.noEmployerOnFile": { kind: "control", area: "Market slice drawer", text: "No employer on file" },
     "marketSliceDrawer.companiesContributing": {
@@ -457,7 +457,7 @@ export const reportsWording = defineWording(
     "rankingTable.candidate": { kind: "control", area: "Ranking table", text: "Candidate" },
     "rankingTable.nameTitleOrCompany": { kind: "control", area: "Ranking table", text: "Name, title or company" },
     "rankingTable.filterByCandidate": { kind: "control", area: "Ranking table", text: "Filter by candidate" },
-    "rankingTable.fullNameFullName2ComparedBelow": {
+    "rankingTable.comparedBelow": {
       kind: "control",
       area: "Ranking table",
       text: "{fullName} + {fullName2} · compared below",
@@ -469,13 +469,13 @@ export const reportsWording = defineWording(
       text: "How the shortlist changes",
     },
     "rankingTable.backToRankingOrder": { kind: "control", area: "Ranking table", text: "Back to ranking order" },
-    "rankingTable.shownCountOfRowsCountCandidates": {
+    "rankingTable.shownOfCandidates": {
       kind: "control",
       area: "Ranking table",
       text: "{shownCount} of {rowsCount} candidates",
     },
     "rankingTable.candidateRanking": { kind: "control", area: "Ranking table", text: "Candidate ranking" },
-    "rankingTable.selectedCountSelected": { kind: "control", area: "Ranking table", text: "{selectedCount} selected" },
+    "rankingTable.selectedCount": { kind: "control", area: "Ranking table", text: "{selectedCount} selected" },
     "rankingTable.clearSelection": { kind: "control", area: "Ranking table", text: "Clear selection" },
     "common.openAssessment": { kind: "control", area: "Shared", text: "Open assessment" },
     "rankingTable.draft": { kind: "control", area: "Ranking table", text: "Draft" },
@@ -487,11 +487,7 @@ export const reportsWording = defineWording(
     "rankingWeighting.baselineSplit": { kind: "control", area: "Ranking weighting", text: "Baseline {splitLabel}" },
     "rankingWeighting.technicalWeight": { kind: "control", area: "Ranking weighting", text: "Technical weight" },
     "common.competencyWeights": { kind: "control", area: "Shared", text: "Competency weights" },
-    "rankingWeighting.changedCountChanged": {
-      kind: "control",
-      area: "Ranking weighting",
-      text: "{changedCount} changed",
-    },
+    "rankingWeighting.changedCount": { kind: "control", area: "Ranking weighting", text: "{changedCount} changed" },
     "rankingWeighting.hideCompetencyWeights": {
       kind: "control",
       area: "Ranking weighting",
@@ -502,10 +498,10 @@ export const reportsWording = defineWording(
       area: "Ranking weighting",
       text: "Show competency weights",
     },
-    "rankingWeighting.adjustmentsStayActiveWhileHidden": {
+    "rankingWeighting.adjustmentsStayActive": {
       kind: "description",
       area: "Ranking weighting",
-      text: "Adjustments stay active while hidden. {filter}.",
+      text: "Adjustments stay active while hidden. {weights}.",
     },
     "rankingWeighting.effectiveOverallPercent": {
       kind: "control",
@@ -532,7 +528,7 @@ export const reportsWording = defineWording(
       area: "Shared",
       text: "Researcher performance",
     },
-    "researcherPerformanceCard.eachExecutiveCountsForB": {
+    "researcherPerformanceCard.eachExecutiveCounts": {
       kind: "description",
       area: "Researcher performance card",
       text: "Each executive counts for <b>whoever filed it</b>, and a company for whoever filed its <b2>first</b2>. Quality is what is on file — a contact, a verified one, a base salary — and a status is where someone stands now, not a step they converted through.",
@@ -644,13 +640,13 @@ export const reportsWording = defineWording(
     },
     "researcherPerformanceCard.good": { kind: "control", area: "Researcher performance card", text: "Good" },
     "researcherPerformanceCard.attention": { kind: "control", area: "Researcher performance card", text: "Attention" },
-    "researcherPerformanceCard.executivesExecs": {
+    "researcherPerformanceCard.executives": {
       kind: "control",
       area: "Researcher performance card",
       text: "{executives} execs",
     },
-    "researcherPerformanceCard.companiesCompanies": {
-      kind: "description",
+    "researcherPerformanceCard.companies": {
+      kind: "control",
       area: "Researcher performance card",
       text: "{companies, plural, one {# company} other {# companies}}",
     },
@@ -706,7 +702,7 @@ export const reportsWording = defineWording(
       area: "Shortlist comparison",
       text: "Review source evidence before recording a hiring decision. Baseline is {splitLabel}.",
     },
-    "shortlistComparison.competencyScoresSpan10Span": {
+    "shortlistComparison.competencyScores": {
       kind: "control",
       area: "Shortlist comparison",
       text: "Competency scores <span>/ 10</span>",
@@ -728,7 +724,7 @@ export const reportsWording = defineWording(
       text: "Where their executives stand",
     },
     "teamDrawers.sparkCountDayActivity": { kind: "control", area: "Team drawers", text: "{sparkCount}-day activity" },
-    "teamDrawers.activeActiveDaysOfSparkCountDays": {
+    "teamDrawers.activeDays": {
       kind: "control",
       area: "Team drawers",
       text: "Active {activeDays} of {sparkCount} days",
@@ -751,11 +747,10 @@ export const reportsWording = defineWording(
     },
     "teamDrawers.mappedExecutives": { kind: "control", area: "Team drawers", text: "Mapped executives" },
     "teamDrawers.recentSourcingActivity": { kind: "control", area: "Team drawers", text: "Recent sourcing activity" },
-    "teamDrawers.someone": { kind: "control", area: "Team drawers", text: "Someone" },
     "teamDrawers.bAddedByNameBAddedName": {
-      kind: "control",
+      kind: "description",
       area: "Team drawers",
-      text: "<b>{addedByName}</b> added {name}<span>{relativeTime}</span>",
+      text: "<b>{named, select, yes {{addedByName}} other {Someone}}</b> added {name}",
     },
     "teamDrawers.contactCaptured": { kind: "control", area: "Team drawers", text: "Contact captured" },
     "teamDrawers.verifiedContact": { kind: "control", area: "Team drawers", text: "Verified contact" },
@@ -765,13 +760,13 @@ export const reportsWording = defineWording(
     "common.uaeNationals": { kind: "control", area: "Shared", text: "UAE nationals" },
     "common.ksaNationals": { kind: "control", area: "Shared", text: "KSA nationals" },
     "diversityStats.otherGccNationals": { kind: "control", area: "Diversity stats", text: "Other GCC nationals" },
-    "figures.countCount": {
-      kind: "description",
+    "figures.countries": {
+      kind: "control",
       area: "Figures",
       text: "{count, plural, one {# country} other {# countries}}",
     },
     "rankingWording.upShift": { kind: "control", area: "Ranking wording", text: "Up {shift}" },
-    "rankingWording.downShift": { kind: "control", area: "Ranking wording", text: "Down {value}" },
+    "rankingWording.downShift": { kind: "control", area: "Ranking wording", text: "Down {shift}" },
     "rankingWording.noChange": { kind: "control", area: "Ranking wording", text: "No change" },
     "rankingWording.firstNameLeadsUnderThesePriorities": {
       kind: "control",
@@ -784,7 +779,7 @@ export const reportsWording = defineWording(
       text: "{firstName} is the only candidate assessed so far.",
     },
     "rankingWording.splitLabelCompetencyWeightChanges": {
-      kind: "description",
+      kind: "control",
       area: "Ranking wording",
       text: "{splitLabel} + COMPETENCY WEIGHT CHANGES",
     },
@@ -815,17 +810,12 @@ export const reportsWording = defineWording(
       area: "Ranking wording",
       text: "They score alike on every competency both have scored.",
     },
-    "rankingWording.notCompared": {
-      kind: "description",
-      area: "Ranking wording",
-      text: "{lines} {notCompared, plural, one {# competency is} other {# competencies are}} not compared, being unscored on one side.",
-    },
     "rankingWording.unscoredWithDrafts": {
       kind: "control",
       area: "Ranking wording",
       text: "{unscored} unscored ({unconfirmed, plural, one {# AI draft} other {# AI drafts}})",
     },
-    "rankingWording.unscoredUnscored": { kind: "control", area: "Ranking wording", text: "{unscored} unscored" },
+    "rankingWording.unscoredCount": { kind: "control", area: "Ranking wording", text: "{unscored} unscored" },
     "rankingWording.retiredNotCounted": {
       kind: "control",
       area: "Ranking wording",
@@ -926,7 +916,7 @@ export const reportsWording = defineWording(
       area: "Diversity section",
       text: "Gender is recorded on an executive's profile by your team and is never guessed, so this chart stays empty until somebody records one. Set it in the Background section of a profile and this fills in.",
     },
-    "diversitySection.bCrossMandateDiversityBenchmark": {
+    "diversitySection.benchmarkNotBuilt": {
       kind: "description",
       area: "Diversity section",
       text: "<b>Cross-mandate diversity benchmark — not built.</b> Every figure above is this mandate's own pool, so nothing here says whether that mix is normal for the sector and seniority. Comparing across mandates is a later piece of work.",
@@ -954,7 +944,7 @@ export const reportsWording = defineWording(
     "marketSection.emptyPockets": { kind: "control", area: "Market section", text: "Empty pockets" },
     "marketSection.sectorSeniorityPairs": { kind: "control", area: "Market section", text: "sector × seniority pairs" },
     "marketSection.boardLevelTotal": { kind: "control", area: "Market section", text: "Board-level total" },
-    "marketSection.acrossAllSectorsCountSectors": {
+    "marketSection.acrossAllSectors": {
       kind: "control",
       area: "Market section",
       text: "across all {sectorsCount} sectors",
@@ -998,7 +988,7 @@ export const reportsWording = defineWording(
     "progressSection.acrossWeeks": {
       kind: "control",
       area: "Progress section",
-      text: "{weeks, plural, one {in the first week} other {across # weeks}}",
+      text: "{weeks, plural, =1 {in the first week} other {across # weeks}}",
     },
     "progressSection.vsTargetPaceWkNeeded": {
       kind: "control",
@@ -1054,13 +1044,9 @@ export const reportsWording = defineWording(
       text: "Daily counts are noisy on their own — the GCC weekend (Fri–Sat) shows near-zero every week by design, not as a signal. The <b>7-day rolling average</b> is what shows the trend.",
     },
     "progressSection.atOrAboveAverage": { kind: "control", area: "Progress section", text: "At or above average" },
-    "progressSection.belowAverageRoundWk": {
-      kind: "control",
-      area: "Progress section",
-      text: "Below average ({round}/wk)",
-    },
+    "progressSection.belowAverage": { kind: "control", area: "Progress section", text: "Below average ({average}/wk)" },
     "progressSection.dailyCount": { kind: "control", area: "Progress section", text: "Daily count" },
-    "progressSection.7DayRollingAverage": { kind: "control", area: "Progress section", text: "7-day rolling average" },
+    "progressSection.rollingAverage": { kind: "control", area: "Progress section", text: "7-day rolling average" },
     "progressSection.everyCompanyOfTheScoped": {
       kind: "description",
       area: "Progress section",
@@ -1076,7 +1062,7 @@ export const reportsWording = defineWording(
       area: "Progress section",
       text: "Projected from the average pace of the <b>last 3 weeks</b> ({pace}/wk). A slowdown this recent would be masked by blending it with the faster early weeks — switch to “Full-mandate avg” to see how much difference that makes.",
     },
-    "progressSection.projectedFromTheBFull": {
+    "progressSection.projectedFromFullAverage": {
       kind: "description",
       area: "Progress section",
       text: "Projected from the <b>full-mandate average</b> ({pace}/wk). This blends in the early weeks and understates any recent slowdown. “Last 3 weeks” is the more honest basis for a live decision.",
@@ -1150,7 +1136,7 @@ export const reportsWording = defineWording(
       area: "Remuneration section",
       text: "Priced above our band",
     },
-    "remunerationSection.nTotalNamedExecutivesScope": {
+    "remunerationSection.namedExecutivesCaption": {
       kind: "control",
       area: "Remuneration section",
       text: "n = {total} named executives{scoped, select, yes { (in {country})} other {}} · click a dot for detail",
@@ -1172,12 +1158,12 @@ export const reportsWording = defineWording(
       area: "Remuneration section",
       text: "total package · all {disclosuresCount} disclosures · a fixed comparison, independent of the filters above",
     },
-    "remunerationSection.inThisPoolBExecutives": {
+    "remunerationSection.notLocalPremium": {
       kind: "description",
       area: "Remuneration section",
       text: "In this pool, <b>executives who are not local nationals command a {gapPct}% premium</b> over GCC nationals. Worth confirming at scale before pricing a localisation requirement.",
     },
-    "remunerationSection.bGccNationalsCommandA": {
+    "remunerationSection.gccPremium": {
       kind: "description",
       area: "Remuneration section",
       text: "<b>GCC nationals command a {gapPct}% premium</b> over executives who are not local nationals in this pool — worth pricing in explicitly if this mandate needs a GCC national.",
@@ -1202,7 +1188,7 @@ export const reportsWording = defineWording(
       area: "Remuneration section",
       text: "n = {notLocalCount} disclosures",
     },
-    "remunerationSection.bCrossMandateCompensationBenchmark": {
+    "remunerationSection.benchmarkNotBuilt": {
       kind: "description",
       area: "Remuneration section",
       text: "<b>Cross-mandate compensation benchmark — not built.</b> The percentile above ranks our band against the executives <em>this</em> mandate has spoken to, not against the market. Aggregating verified packages across mandates is a later piece of work.",
@@ -1280,7 +1266,7 @@ export const reportsWording = defineWording(
     "diversitySection.feasibilityNote": {
       kind: "description",
       area: "Diversity section",
-      text: "A client requiring <b>{requirement, select, gcc {a GCC national} uae {a UAE national} ksa {a KSA national} other {a GCC national from outside the UAE and KSA}}</b> at {all, select, yes {any level} other {{level}}} can realistically draw from <b>{qualifying}</b> of the {scope} executives in that scope with local-national status confirmed.{unconfirmed, plural, =0 {} other { <b># not confirmed</b> — not counted until your team confirms them.}}{heldBack, plural, =0 {} other { # more sit at levels too small to show even folded together, held back so no one is identifiable.}}",
+      text: "A client requiring <b>{requirement, select, gcc {a GCC national} uae {a UAE national} ksa {a KSA national} otherGcc {a GCC national from outside the UAE and KSA} other {a GCC national}}</b> at {all, select, yes {any level} other {{level}}} can realistically draw from <b>{qualifying}</b> of the {scope} executives in that scope with local-national status confirmed.{unconfirmed, plural, =0 {} other { <b># not confirmed</b> — not counted until your team confirms them.}}{heldBack, plural, =0 {} other { # more sit at levels too small to show even folded together, held back so no one is identifiable.}}",
     },
     "diversitySection.nationalityNote": {
       kind: "description",
@@ -1403,7 +1389,6 @@ export const reportsWording = defineWording(
       area: "Ranking wording",
       text: "evidence on {evidenced} of {count}",
     },
-    "rankingTable.columnCandidate": { kind: "control", area: "Ranking table", text: "Candidate" },
     "rankingTable.columnRank": { kind: "control", area: "Ranking table", text: "Rank" },
     "rankingTable.columnBaseline": { kind: "control", area: "Ranking table", text: "Baseline" },
     "rankingTable.columnScenario": { kind: "control", area: "Ranking table", text: "Scenario" },
@@ -1414,7 +1399,6 @@ export const reportsWording = defineWording(
       area: "Ranking table",
       text: "{filtered, select, yes {{shown} of } other {}}{total, plural, one {# candidate} other {# candidates}} · Baseline vs scenario{notAssessed, plural, =0 {} other { · # not assessed}}",
     },
-    "rankingTable.outOfProcess": { kind: "control", area: "Ranking table", text: "Out of process" },
     "rankingTable.processingRestricted": { kind: "control", area: "Ranking table", text: "Processing restricted" },
     "rankingWeighting.withinGroup": {
       kind: "control",
@@ -1433,7 +1417,11 @@ export const reportsWording = defineWording(
     },
     "rankingSection.allAssessed": { kind: "control", area: "Ranking section", text: "All assessed" },
     "rankingSection.reviewedOnly": { kind: "control", area: "Ranking section", text: "Reviewed only" },
-    "saveScenarioDialog.baselineSplit": { kind: "control", area: "Save scenario dialog", text: " · baseline {split}" },
+    "saveScenarioDialog.splitAgainstBaseline": {
+      kind: "control",
+      area: "Save scenario dialog",
+      text: "<value>{split}</value><dim> · baseline {baseline}</dim>",
+    },
     "reportsPage.footer": {
       kind: "description",
       area: "Reports page",
@@ -1458,10 +1446,33 @@ export const reportsWording = defineWording(
     "teamDrawers.stageUniverse": { kind: "control", area: "Team drawers", text: "Universe" },
     "teamDrawers.addedBy": { kind: "control", area: "Team drawers", text: "added by {name}" },
     "researcherPerformanceCard.complete": { kind: "control", area: "Researcher performance card", text: "Complete" },
-    "researcherPerformanceCard.perWeekValue": {
+    "researcherPerformanceCard.perWeek": { kind: "control", area: "Researcher performance card", text: "{pace}/wk" },
+    "coverageChart.target": { kind: "control", area: "Report charts", text: "TARGET" },
+    "coverageChart.projected": { kind: "control", area: "Report charts", text: "PROJECTED" },
+    "genderPyramid.female": { kind: "control", area: "Report charts", text: "FEMALE" },
+    "genderPyramid.male": { kind: "control", area: "Report charts", text: "MALE" },
+    "competencyBars.score": { kind: "control", area: "Report charts", text: "SCORE" },
+    "competencyBars.technical": { kind: "control", area: "Report charts", text: "TECHNICAL" },
+    "competencyBars.behavioural": { kind: "control", area: "Report charts", text: "BEHAVIOURAL" },
+    "compensationStrip.median": { kind: "control", area: "Report charts", text: "MEDIAN {amount}" },
+    "researcherPerformanceCard.qualityTitle": {
       kind: "control",
       area: "Researcher performance card",
-      text: "{pace}/wk",
+      text: "Contact {contact}% · verified {verified}% · comp {comp}%",
     },
+    "researcherPerformanceCard.donutLabel": {
+      kind: "control",
+      area: "Researcher performance card",
+      text: "{centre} mapped",
+    },
+    "rankingWording.notComparedCount": {
+      kind: "description",
+      area: "Ranking wording",
+      text: "{notCompared, plural, one {# competency is} other {# competencies are}} not compared, being unscored on one side.",
+    },
+    "diversityStats.shortAE": { kind: "control", area: "Diversity stats", text: "UAE" },
+    "diversityStats.shortSA": { kind: "control", area: "Diversity stats", text: "KSA" },
+    "diversityStats.shortGB": { kind: "control", area: "Diversity stats", text: "UK" },
+    "diversityStats.shortUS": { kind: "control", area: "Diversity stats", text: "USA" },
   },
 );

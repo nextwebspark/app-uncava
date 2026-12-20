@@ -21,11 +21,14 @@ export function CoverageDonut({
   total,
   centre,
   centreLabel,
+  label,
 }: {
   segments: DonutSegment[];
   total: number;
   centre: string;
   centreLabel: string;
+  /** The chart's accessible name. */
+  label: string;
 }) {
   let consumed = 0;
   const arcs = segments.map((segment) => {
@@ -38,7 +41,7 @@ export function CoverageDonut({
   return (
     <>
       <div className="mt-3 flex justify-center">
-        <svg width={150} height={150} viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`${centre} ${centreLabel.toLowerCase()}`}>
+        <svg width={150} height={150} viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={label}>
           <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" strokeWidth={THICKNESS} className="stroke-u-sunken" />
           <g transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}>
             {arcs.map((arc) => (

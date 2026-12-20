@@ -101,7 +101,12 @@ export function nationalityStats(diversity: ReportDiversity): NationalityStats {
   };
 }
 
-const SHORT_COUNTRY: Record<string, string> = { AE: "UAE", SA: "KSA", GB: "UK", US: "USA" };
+const SHORT_COUNTRY: Record<string, string> = {
+  get AE() { return reportsWording.text("diversityStats.shortAE"); },
+  get SA() { return reportsWording.text("diversityStats.shortSA"); },
+  get GB() { return reportsWording.text("diversityStats.shortGB"); },
+  get US() { return reportsWording.text("diversityStats.shortUS"); },
+};
 
 /** The ring's centre is narrow: the four names the mockup shortens, shortened. */
 export function shortNameOf(row: NationalityRow): string {

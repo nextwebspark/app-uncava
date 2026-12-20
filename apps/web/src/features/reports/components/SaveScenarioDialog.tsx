@@ -52,8 +52,14 @@ export function SaveScenarioDialog({
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 rounded-lg bg-u-raised px-4 py-3 text-body">
         <dt className="text-u-text3">{reportsWording.text("saveScenarioDialog.technicalBehavioural")}</dt>
         <dd className="text-right">
-          <span className="font-u-num">{splitLabel(weighting.share)}</span>
-          <span className="text-u-text3">{reportsWording.text("saveScenarioDialog.baselineSplit", { split: splitLabel(baseline.share) })}</span>
+          {reportsWording.rich(
+            "saveScenarioDialog.splitAgainstBaseline",
+            { split: splitLabel(weighting.share), baseline: splitLabel(baseline.share) },
+            {
+              value: (chunks) => <span className="font-u-num">{chunks}</span>,
+              dim: (chunks) => <span className="text-u-text3">{chunks}</span>,
+            },
+          )}
         </dd>
         <dt className="text-u-text3">{reportsWording.text("common.competencyWeights")}</dt>
         <dd className="text-right">

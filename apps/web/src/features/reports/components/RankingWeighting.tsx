@@ -106,7 +106,7 @@ export function CompetencyWeights({ criteria, weighting, onChange }: Omit<Weight
       <WeightingHeader title={reportsWording.text("common.competencyWeights")}>
         {changed.length > 0 && (
           <span className="rounded-full bg-u-signal-tint px-2.5 py-1 text-meta text-u-signal">
-            {reportsWording.text("rankingWeighting.changedCountChanged", { changedCount: changed.length })}
+            {reportsWording.text("rankingWeighting.changedCount", { changedCount: changed.length })}
           </span>
         )}
         <button
@@ -120,8 +120,8 @@ export function CompetencyWeights({ criteria, weighting, onChange }: Omit<Weight
         </button>
       </WeightingHeader>
       <p className="mt-3 text-note text-u-text2">
-        {reportsWording.text("rankingWeighting.adjustmentsStayActiveWhileHidden", {
-          filter: PANELS.map((panel) =>
+        {reportsWording.text("rankingWeighting.adjustmentsStayActive", {
+          weights: PANELS.map((panel) =>
           criteriaOf(criteria, panel).length === 0
             ? null
             : `${PANEL_LABEL[panel]} ${criteriaOf(criteria, panel)

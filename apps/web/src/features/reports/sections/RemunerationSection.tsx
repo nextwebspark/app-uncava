@@ -131,7 +131,7 @@ export function RemunerationSection({ project, remuneration }: { project: Projec
 
       <ReportCard
         title={reportsWording.text("common.disclosedCompensation")}
-        caption={reportsWording.text("remunerationSection.nTotalNamedExecutivesScope", { total, ...scope })}
+        caption={reportsWording.text("remunerationSection.namedExecutivesCaption", { total, ...scope })}
         action={
           <>
             <SegmentedControl variant="uncava" label={reportsWording.text("remunerationSection.compensationMeasure")} options={MEASURE_OPTIONS} value={measure} onChange={setMeasure} />
@@ -180,13 +180,13 @@ export function RemunerationSection({ project, remuneration }: { project: Projec
               <>
                 {gap.higherSide === "notLocal" ? (
                   <>
-                    {reportsWording.rich("remunerationSection.inThisPoolBExecutives", { gapPct: gap.gapPct }, {
+                    {reportsWording.rich("remunerationSection.notLocalPremium", { gapPct: gap.gapPct }, {
                       b: (chunks) => <b>{chunks}</b>,
                     })}
                   </>
                 ) : (
                   <>
-                    {reportsWording.rich("remunerationSection.bGccNationalsCommandA", { gapPct: gap.gapPct }, {
+                    {reportsWording.rich("remunerationSection.gccPremium", { gapPct: gap.gapPct }, {
                       b: (chunks) => <b>{chunks}</b>,
                     })}
                   </>
@@ -219,7 +219,7 @@ export function RemunerationSection({ project, remuneration }: { project: Projec
       )}
 
       <LockedBenchmarkCard>
-        {reportsWording.rich("remunerationSection.bCrossMandateCompensationBenchmark", {}, {
+        {reportsWording.rich("remunerationSection.benchmarkNotBuilt", {}, {
           b: (chunks) => <b>{chunks}</b>,
           em: (chunks) => <i>{chunks}</i>,
         })}

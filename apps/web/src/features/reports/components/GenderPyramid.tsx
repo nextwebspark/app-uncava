@@ -21,10 +21,10 @@ export function GenderPyramid({ stats }: { stats: GenderStats }) {
     <div className="mt-2 overflow-x-auto">
       <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={reportsWording.text("genderPyramid.femaleAndMaleExecutivesBy")} className="block h-auto w-full min-w-[520px]">
         <text x={CENTER - 10} y={14} textAnchor="end" className="fill-u-accent text-[10px] font-bold tracking-[0.06em]">
-          FEMALE
+          {reportsWording.text("genderPyramid.female")}
         </text>
         <text x={CENTER + 10} y={14} className="fill-u-text3 text-[10px] font-bold tracking-[0.06em]">
-          MALE
+          {reportsWording.text("genderPyramid.male")}
         </text>
         <line x1={CENTER} x2={CENTER} y1={20} y2={height - 4} className="stroke-u-border-strong" strokeWidth={1} strokeDasharray="2 3" />
         {stats.levels.map((level, index) => {

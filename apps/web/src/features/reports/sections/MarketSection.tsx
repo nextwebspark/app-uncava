@@ -85,7 +85,7 @@ export function MarketSection({
           sub={stats.deepest ? reportsWording.text("marketSection.sectorLevel", { sector: stats.deepest.sector, level: stats.deepest.level }) : reportsWording.text("marketSection.nothingPlacedYet")}
         />
         <KpiTile label={reportsWording.text("marketSection.emptyPockets")} value={stats.emptyCells} unit={`/${stats.totalCells}`} sub={reportsWording.text("marketSection.sectorSeniorityPairs")} />
-        <KpiTile tone="alarm" label={reportsWording.text("marketSection.boardLevelTotal")} value={stats.boardTotal} sub={reportsWording.text("marketSection.acrossAllSectorsCountSectors", { sectorsCount: market.sectors.length })} />
+        <KpiTile tone="alarm" label={reportsWording.text("marketSection.boardLevelTotal")} value={stats.boardTotal} sub={reportsWording.text("marketSection.acrossAllSectors", { sectorsCount: market.sectors.length })} />
         <KpiTile
           tone="positive"
           label={reportsWording.text("marketSection.placedInTheMatrix")}

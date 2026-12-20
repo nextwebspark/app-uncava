@@ -94,7 +94,7 @@ export function ShortlistComparison({
 
       <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
         <div className="text-body font-semibold">
-          {reportsWording.rich("shortlistComparison.competencyScoresSpan10Span", {}, {
+          {reportsWording.rich("shortlistComparison.competencyScores", {}, {
             span: (chunks) => <span className="font-normal text-u-text3">{chunks}</span>,
           })}
         </div>

@@ -176,13 +176,12 @@ function compactCurrency(amount: number, currency: string, display: "symbol" | "
   }).format(amount);
 }
 
-/** "a", "a and b", "a, b and c"; "a, b und c"; "a, b et c". */
-/** "one", "two", "few" or "other": which ordinal ending a number takes in the reader's language (1st, 2nd, 3rd, 4th). */
-export function ordinalCategory(n: number): Intl.LDMLPluralRule {
-  const locale = localeOf();
-  return cached(`ordinal|${locale}`, () => new Intl.PluralRules(locale, { type: "ordinal" })).select(n);
+/** "one", "two", "few" or "other": which ordinal ending a number takes in a language (1st, 2nd, 3rd, 4th). */
+export function ordinalCategory(n: number, formatLocale: string): Intl.LDMLPluralRule {
+  return cached(`ordinal|${formatLocale}`, () => new Intl.PluralRules(formatLocale, { type: "ordinal" })).select(n);
 }
 
+/** "a", "a and b", "a, b and c"; "a, b und c"; "a, b et c". */
 export function formatList(items: readonly string[]): string {
   const locale = localeOf();
   return cached(`list|${locale}`, () => new Intl.ListFormat(locale, { style: "long", type: "conjunction" })).format(

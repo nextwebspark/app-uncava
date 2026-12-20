@@ -34,7 +34,7 @@ export function MarketSliceDrawer({
   const interest = sliceInterest(executives, catalog);
   // The server lists a capped number of a cell's executives but counts them all, so a big slice is
   // said to be a sample rather than letting the bar and the roster pass for the whole of it.
-  const sampled = executives.length < count ? ` · first ${executives.length} of ${count}` : "";
+  const sample = { sampled: executives.length < count ? "yes" : "no", shown: executives.length, count };
 
   return (
     <ReportDrawer
@@ -61,7 +61,7 @@ export function MarketSliceDrawer({
         <>
           {executives.length > 0 && (
             <>
-              <DrawerSection label={reportsWording.text("marketSliceDrawer.interestInThisSliceSampled", { sampled })}>
+              <DrawerSection label={reportsWording.text("marketSliceDrawer.interestInThisSliceSampled", sample)}>
                 <StackedBar
                   segments={[
                     { label: reportsWording.text("marketSliceDrawer.interested"), count: interest.interested, fillClass: "bg-u-direct" },
@@ -70,7 +70,7 @@ export function MarketSliceDrawer({
                   ]}
                 />
               </DrawerSection>
-              <DrawerSection label={reportsWording.text("marketSliceDrawer.executivesInThisSliceSampled", { sampled })}>
+              <DrawerSection label={reportsWording.text("marketSliceDrawer.executivesInThisSliceSampled", sample)}>
                 {executives.map((e) => (
                   <DrawerPersonRow key={e.id} name={e.fullName} detail={`${e.company ?? reportsWording.text("marketSliceDrawer.noEmployerOnFile")} · ${level}`} status={e} />
                 ))}

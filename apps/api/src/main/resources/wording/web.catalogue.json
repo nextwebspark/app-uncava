@@ -25096,6 +25096,13 @@
       "text": "UAE nationals"
     },
     {
+      "key": "reports.compensationStrip.median",
+      "page": "Reports",
+      "area": "Report charts",
+      "kind": "control",
+      "text": "MEDIAN {amount}"
+    },
+    {
       "key": "reports.compensationStrip.ourOfferedBand",
       "page": "Reports",
       "area": "Compensation strip",
@@ -25103,11 +25110,32 @@
       "text": "OUR OFFERED BAND"
     },
     {
+      "key": "reports.competencyBars.behavioural",
+      "page": "Reports",
+      "area": "Report charts",
+      "kind": "control",
+      "text": "BEHAVIOURAL"
+    },
+    {
+      "key": "reports.competencyBars.score",
+      "page": "Reports",
+      "area": "Report charts",
+      "kind": "control",
+      "text": "SCORE"
+    },
+    {
       "key": "reports.competencyBars.sharedPerformanceScale",
       "page": "Reports",
       "area": "Competency bars",
       "kind": "control",
       "text": "Shared performance scale"
+    },
+    {
+      "key": "reports.competencyBars.technical",
+      "page": "Reports",
+      "area": "Report charts",
+      "kind": "control",
+      "text": "TECHNICAL"
     },
     {
       "key": "reports.coverageChart.companiesCoveredPerWeekAgainst",
@@ -25122,6 +25150,20 @@
       "area": "Coverage chart",
       "kind": "control",
       "text": "FULL COVERAGE ({targetCompanies})"
+    },
+    {
+      "key": "reports.coverageChart.projected",
+      "page": "Reports",
+      "area": "Report charts",
+      "kind": "control",
+      "text": "PROJECTED"
+    },
+    {
+      "key": "reports.coverageChart.target",
+      "page": "Reports",
+      "area": "Report charts",
+      "kind": "control",
+      "text": "TARGET"
     },
     {
       "key": "reports.coverageChart.today",
@@ -25152,7 +25194,7 @@
       "text": "A requirement can only be checked against local-national status your team confirmed. Confirm it on the executives already mapped and this answers a client's question directly."
     },
     {
-      "key": "reports.diversitySection.bCrossMandateDiversityBenchmark",
+      "key": "reports.diversitySection.benchmarkNotBuilt",
       "page": "Reports",
       "area": "Diversity section",
       "kind": "description",
@@ -25177,7 +25219,7 @@
       "page": "Reports",
       "area": "Diversity section",
       "kind": "description",
-      "text": "A client requiring <b>{requirement, select, gcc {a GCC national} uae {a UAE national} ksa {a KSA national} other {a GCC national from outside the UAE and KSA}}</b> at {all, select, yes {any level} other {{level}}} can realistically draw from <b>{qualifying}</b> of the {scope} executives in that scope with local-national status confirmed.{unconfirmed, plural, =0 {} other { <b># not confirmed</b> — not counted until your team confirms them.}}{heldBack, plural, =0 {} other { # more sit at levels too small to show even folded together, held back so no one is identifiable.}}"
+      "text": "A client requiring <b>{requirement, select, gcc {a GCC national} uae {a UAE national} ksa {a KSA national} otherGcc {a GCC national from outside the UAE and KSA} other {a GCC national}}</b> at {all, select, yes {any level} other {{level}}} can realistically draw from <b>{qualifying}</b> of the {scope} executives in that scope with local-national status confirmed.{unconfirmed, plural, =0 {} other { <b># not confirmed</b> — not counted until your team confirms them.}}{heldBack, plural, =0 {} other { # more sit at levels too small to show even folded together, held back so no one is identifiable.}}"
     },
     {
       "key": "reports.diversitySection.femaleLevel",
@@ -25467,10 +25509,38 @@
       "text": "Other GCC nationals"
     },
     {
-      "key": "reports.figures.countCount",
+      "key": "reports.diversityStats.shortAE",
+      "page": "Reports",
+      "area": "Diversity stats",
+      "kind": "control",
+      "text": "UAE"
+    },
+    {
+      "key": "reports.diversityStats.shortGB",
+      "page": "Reports",
+      "area": "Diversity stats",
+      "kind": "control",
+      "text": "UK"
+    },
+    {
+      "key": "reports.diversityStats.shortSA",
+      "page": "Reports",
+      "area": "Diversity stats",
+      "kind": "control",
+      "text": "KSA"
+    },
+    {
+      "key": "reports.diversityStats.shortUS",
+      "page": "Reports",
+      "area": "Diversity stats",
+      "kind": "control",
+      "text": "USA"
+    },
+    {
+      "key": "reports.figures.countries",
       "page": "Reports",
       "area": "Figures",
-      "kind": "description",
+      "kind": "control",
       "text": "{count, plural, one {# country} other {# countries}}"
     },
     {
@@ -25479,6 +25549,13 @@
       "area": "Figures",
       "kind": "control",
       "text": "{category, select, one {{n}st} two {{n}nd} few {{n}rd} other {{n}th}}"
+    },
+    {
+      "key": "reports.genderPyramid.female",
+      "page": "Reports",
+      "area": "Report charts",
+      "kind": "control",
+      "text": "FEMALE"
     },
     {
       "key": "reports.genderPyramid.femaleAndMaleExecutivesBy",
@@ -25493,6 +25570,13 @@
       "area": "Gender pyramid",
       "kind": "control",
       "text": "{folded, select, yes {{levels} folded together · } other {}}{femalePct}% female{other, plural, =0 {} other { · # other}}"
+    },
+    {
+      "key": "reports.genderPyramid.male",
+      "page": "Reports",
+      "area": "Report charts",
+      "kind": "control",
+      "text": "MALE"
     },
     {
       "key": "reports.genderPyramid.noneRecorded",
@@ -25614,7 +25698,7 @@
       "text": "/wk"
     },
     {
-      "key": "reports.marketSection.acrossAllSectorsCountSectors",
+      "key": "reports.marketSection.acrossAllSectors",
       "page": "Reports",
       "area": "Market section",
       "kind": "control",
@@ -25786,7 +25870,7 @@
       "page": "Reports",
       "area": "Market slice drawer",
       "kind": "control",
-      "text": "Executives in this slice{sampled}"
+      "text": "Executives in this slice{sampled, select, yes { · first {shown} of {count}} other {}}"
     },
     {
       "key": "reports.marketSliceDrawer.interested",
@@ -25800,7 +25884,7 @@
       "page": "Reports",
       "area": "Market slice drawer",
       "kind": "control",
-      "text": "Interest in this slice{sampled}"
+      "text": "Interest in this slice{sampled, select, yes { · first {shown} of {count}} other {}}"
     },
     {
       "key": "reports.marketSliceDrawer.isInScopeButHas",
@@ -25834,7 +25918,7 @@
       "key": "reports.marketSliceDrawer.noExecutivesIdentifiedInThis",
       "page": "Reports",
       "area": "Market slice drawer",
-      "kind": "control",
+      "kind": "empty-state",
       "text": "No executives identified in this slice yet."
     },
     {
@@ -25901,18 +25985,11 @@
       "text": "none qualifying"
     },
     {
-      "key": "reports.progressSection.7DayRollingAverage",
-      "page": "Reports",
-      "area": "Progress section",
-      "kind": "control",
-      "text": "7-day rolling average"
-    },
-    {
       "key": "reports.progressSection.acrossWeeks",
       "page": "Reports",
       "area": "Progress section",
       "kind": "control",
-      "text": "{weeks, plural, one {in the first week} other {across # weeks}}"
+      "text": "{weeks, plural, =1 {in the first week} other {across # weeks}}"
     },
     {
       "key": "reports.progressSection.actual",
@@ -25943,11 +26020,11 @@
       "text": "At the current pace"
     },
     {
-      "key": "reports.progressSection.belowAverageRoundWk",
+      "key": "reports.progressSection.belowAverage",
       "page": "Reports",
       "area": "Progress section",
       "kind": "control",
-      "text": "Below average ({round}/wk)"
+      "text": "Below average ({average}/wk)"
     },
     {
       "key": "reports.progressSection.companiesMapped",
@@ -26139,18 +26216,18 @@
       "text": "Projected"
     },
     {
+      "key": "reports.progressSection.projectedFromFullAverage",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Projected from the <b>full-mandate average</b> ({pace}/wk). This blends in the early weeks and understates any recent slowdown. “Last 3 weeks” is the more honest basis for a live decision."
+    },
+    {
       "key": "reports.progressSection.projectedFromTheAveragePace",
       "page": "Reports",
       "area": "Progress section",
       "kind": "description",
       "text": "Projected from the average pace of the <b>last 3 weeks</b> ({pace}/wk). A slowdown this recent would be masked by blending it with the faster early weeks — switch to “Full-mandate avg” to see how much difference that makes."
-    },
-    {
-      "key": "reports.progressSection.projectedFromTheBFull",
-      "page": "Reports",
-      "area": "Progress section",
-      "kind": "description",
-      "text": "Projected from the <b>full-mandate average</b> ({pace}/wk). This blends in the early weeks and understates any recent slowdown. “Last 3 weeks” is the more honest basis for a live decision."
     },
     {
       "key": "reports.progressSection.projectionBasis",
@@ -26179,6 +26256,13 @@
       "area": "Progress section",
       "kind": "control",
       "text": "Resolution"
+    },
+    {
+      "key": "reports.progressSection.rollingAverage",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "7-day rolling average"
     },
     {
       "key": "reports.progressSection.sinceLastNewExecutive",
@@ -26447,13 +26531,6 @@
       "text": "Baseline"
     },
     {
-      "key": "reports.rankingTable.columnCandidate",
-      "page": "Reports",
-      "area": "Ranking table",
-      "kind": "control",
-      "text": "Candidate"
-    },
-    {
       "key": "reports.rankingTable.columnRank",
       "page": "Reports",
       "area": "Ranking table",
@@ -26482,6 +26559,13 @@
       "text": "Score shift"
     },
     {
+      "key": "reports.rankingTable.comparedBelow",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "{fullName} + {fullName2} · compared below"
+    },
+    {
       "key": "reports.rankingTable.compareFullName",
       "page": "Reports",
       "area": "Ranking table",
@@ -26501,13 +26585,6 @@
       "area": "Ranking table",
       "kind": "control",
       "text": "Filter by candidate"
-    },
-    {
-      "key": "reports.rankingTable.fullNameFullName2ComparedBelow",
-      "page": "Reports",
-      "area": "Ranking table",
-      "kind": "control",
-      "text": "{fullName} + {fullName2} · compared below"
     },
     {
       "key": "reports.rankingTable.howTheShortlistChanges",
@@ -26531,13 +26608,6 @@
       "text": "No candidate matches these filters."
     },
     {
-      "key": "reports.rankingTable.outOfProcess",
-      "page": "Reports",
-      "area": "Ranking table",
-      "kind": "control",
-      "text": "Out of process"
-    },
-    {
       "key": "reports.rankingTable.processingRestricted",
       "page": "Reports",
       "area": "Ranking table",
@@ -26545,14 +26615,14 @@
       "text": "Processing restricted"
     },
     {
-      "key": "reports.rankingTable.selectedCountSelected",
+      "key": "reports.rankingTable.selectedCount",
       "page": "Reports",
       "area": "Ranking table",
       "kind": "control",
       "text": "{selectedCount} selected"
     },
     {
-      "key": "reports.rankingTable.shownCountOfRowsCountCandidates",
+      "key": "reports.rankingTable.shownOfCandidates",
       "page": "Reports",
       "area": "Ranking table",
       "kind": "control",
@@ -26587,11 +26657,11 @@
       "text": "Tick two candidates to compare them"
     },
     {
-      "key": "reports.rankingWeighting.adjustmentsStayActiveWhileHidden",
+      "key": "reports.rankingWeighting.adjustmentsStayActive",
       "page": "Reports",
       "area": "Ranking weighting",
       "kind": "description",
-      "text": "Adjustments stay active while hidden. {filter}."
+      "text": "Adjustments stay active while hidden. {weights}."
     },
     {
       "key": "reports.rankingWeighting.baselineSplit",
@@ -26608,7 +26678,7 @@
       "text": "Behavioural"
     },
     {
-      "key": "reports.rankingWeighting.changedCountChanged",
+      "key": "reports.rankingWeighting.changedCount",
       "page": "Reports",
       "area": "Ranking weighting",
       "kind": "control",
@@ -26731,7 +26801,7 @@
       "page": "Reports",
       "area": "Ranking wording",
       "kind": "control",
-      "text": "Down {value}"
+      "text": "Down {shift}"
     },
     {
       "key": "reports.rankingWording.evidenceOn",
@@ -26797,11 +26867,11 @@
       "text": "No change"
     },
     {
-      "key": "reports.rankingWording.notCompared",
+      "key": "reports.rankingWording.notComparedCount",
       "page": "Reports",
       "area": "Ranking wording",
       "kind": "description",
-      "text": "{lines} {notCompared, plural, one {# competency is} other {# competencies are}} not compared, being unscored on one side."
+      "text": "{notCompared, plural, one {# competency is} other {# competencies are}} not compared, being unscored on one side."
     },
     {
       "key": "reports.rankingWording.onlyOneGroupOfCompetencies",
@@ -26891,7 +26961,7 @@
       "key": "reports.rankingWording.splitLabelCompetencyWeightChanges",
       "page": "Reports",
       "area": "Ranking wording",
-      "kind": "description",
+      "kind": "control",
       "text": "{splitLabel} + COMPETENCY WEIGHT CHANGES"
     },
     {
@@ -26902,7 +26972,7 @@
       "text": "They score alike on every competency both have scored."
     },
     {
-      "key": "reports.rankingWording.unscoredUnscored",
+      "key": "reports.rankingWording.unscoredCount",
       "page": "Reports",
       "area": "Ranking wording",
       "kind": "control",
@@ -26944,18 +27014,11 @@
       "text": "All countries"
     },
     {
-      "key": "reports.remunerationSection.bCrossMandateCompensationBenchmark",
+      "key": "reports.remunerationSection.benchmarkNotBuilt",
       "page": "Reports",
       "area": "Remuneration section",
       "kind": "description",
       "text": "<b>Cross-mandate compensation benchmark — not built.</b> The percentile above ranks our band against the executives <em>this</em> mandate has spoken to, not against the market. Aggregating verified packages across mandates is a later piece of work."
-    },
-    {
-      "key": "reports.remunerationSection.bGccNationalsCommandA",
-      "page": "Reports",
-      "area": "Remuneration section",
-      "kind": "description",
-      "text": "<b>GCC nationals command a {gapPct}% premium</b> over executives who are not local nationals in this pool — worth pricing in explicitly if this mandate needs a GCC national."
     },
     {
       "key": "reports.remunerationSection.compensationMeasure",
@@ -27028,6 +27091,13 @@
       "text": "GCC nationals, median"
     },
     {
+      "key": "reports.remunerationSection.gccPremium",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "<b>GCC nationals command a {gapPct}% premium</b> over executives who are not local nationals in this pool — worth pricing in explicitly if this mandate needs a GCC national."
+    },
+    {
       "key": "reports.remunerationSection.inCountry",
       "page": "Reports",
       "area": "Remuneration section",
@@ -27040,13 +27110,6 @@
       "area": "Remuneration section",
       "kind": "control",
       "text": "in {currency}{otherCurrency, plural, =0 {} other { · # in other currencies not shown}}"
-    },
-    {
-      "key": "reports.remunerationSection.inThisPoolBExecutives",
-      "page": "Reports",
-      "area": "Remuneration section",
-      "kind": "description",
-      "text": "In this pool, <b>executives who are not local nationals command a {gapPct}% premium</b> over GCC nationals. Worth confirming at scale before pricing a localisation requirement."
     },
     {
       "key": "reports.remunerationSection.median",
@@ -27068,6 +27131,13 @@
       "area": "Remuneration section",
       "kind": "control",
       "text": "most of the market pays more"
+    },
+    {
+      "key": "reports.remunerationSection.namedExecutivesCaption",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "n = {total} named executives{scoped, select, yes { (in {country})} other {}} · click a dot for detail"
     },
     {
       "key": "reports.remunerationSection.nGccCountDisclosures",
@@ -27112,18 +27182,18 @@
       "text": "Not local nationals, median"
     },
     {
+      "key": "reports.remunerationSection.notLocalPremium",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "In this pool, <b>executives who are not local nationals command a {gapPct}% premium</b> over GCC nationals. Worth confirming at scale before pricing a localisation requirement."
+    },
+    {
       "key": "reports.remunerationSection.nTooSmallToCompute",
       "page": "Reports",
       "area": "Remuneration section",
       "kind": "control",
       "text": "n too small to compute"
-    },
-    {
-      "key": "reports.remunerationSection.nTotalNamedExecutivesScope",
-      "page": "Reports",
-      "area": "Remuneration section",
-      "kind": "control",
-      "text": "n = {total} named executives{scoped, select, yes { (in {country})} other {}} · click a dot for detail"
     },
     {
       "key": "reports.remunerationSection.ofDisclosedPackages",
@@ -27315,10 +27385,10 @@
       "text": "at the last 3 weeks' pace"
     },
     {
-      "key": "reports.researcherPerformanceCard.companiesCompanies",
+      "key": "reports.researcherPerformanceCard.companies",
       "page": "Reports",
       "area": "Researcher performance card",
-      "kind": "description",
+      "kind": "control",
       "text": "{companies, plural, one {# company} other {# companies}}"
     },
     {
@@ -27343,7 +27413,14 @@
       "text": "Complete"
     },
     {
-      "key": "reports.researcherPerformanceCard.eachExecutiveCountsForB",
+      "key": "reports.researcherPerformanceCard.donutLabel",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "{centre} mapped"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.eachExecutiveCounts",
       "page": "Reports",
       "area": "Researcher performance card",
       "kind": "description",
@@ -27364,7 +27441,7 @@
       "text": "every company is covered"
     },
     {
-      "key": "reports.researcherPerformanceCard.executivesExecs",
+      "key": "reports.researcherPerformanceCard.executives",
       "page": "Reports",
       "area": "Researcher performance card",
       "kind": "control",
@@ -27476,7 +27553,7 @@
       "text": "Overall sourcing coverage"
     },
     {
-      "key": "reports.researcherPerformanceCard.perWeekValue",
+      "key": "reports.researcherPerformanceCard.perWeek",
       "page": "Reports",
       "area": "Researcher performance card",
       "kind": "control",
@@ -27495,6 +27572,13 @@
       "area": "Researcher performance card",
       "kind": "control",
       "text": "Quality"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.qualityTitle",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Contact {contact}% · verified {verified}% · comp {comp}%"
     },
     {
       "key": "reports.researcherPerformanceCard.range",
@@ -27595,13 +27679,6 @@
       "text": "As the brief"
     },
     {
-      "key": "reports.saveScenarioDialog.baselineSplit",
-      "page": "Reports",
-      "area": "Save scenario dialog",
-      "kind": "control",
-      "text": " · baseline {split}"
-    },
-    {
       "key": "reports.saveScenarioDialog.cancel",
       "page": "Reports",
       "area": "Save scenario dialog",
@@ -27649,6 +27726,13 @@
       "area": "Save scenario dialog",
       "kind": "description",
       "text": "Shared with everyone on this position. The brief's weights are unchanged."
+    },
+    {
+      "key": "reports.saveScenarioDialog.splitAgainstBaseline",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": "<value>{split}</value><dim> · baseline {baseline}</dim>"
     },
     {
       "key": "reports.saveScenarioDialog.technicalBehavioural",
@@ -27728,7 +27812,7 @@
       "text": "Biggest differentiators"
     },
     {
-      "key": "reports.shortlistComparison.competencyScoresSpan10Span",
+      "key": "reports.shortlistComparison.competencyScores",
       "page": "Reports",
       "area": "Shortlist comparison",
       "kind": "control",
@@ -27812,7 +27896,7 @@
       "text": "Interested or further"
     },
     {
-      "key": "reports.teamDrawers.activeActiveDaysOfSparkCountDays",
+      "key": "reports.teamDrawers.activeDays",
       "page": "Reports",
       "area": "Team drawers",
       "kind": "control",
@@ -27829,8 +27913,8 @@
       "key": "reports.teamDrawers.bAddedByNameBAddedName",
       "page": "Reports",
       "area": "Team drawers",
-      "kind": "control",
-      "text": "<b>{addedByName}</b> added {name}<span>{relativeTime}</span>"
+      "kind": "description",
+      "text": "<b>{named, select, yes {{addedByName}} other {Someone}}</b> added {name}"
     },
     {
       "key": "reports.teamDrawers.companies",
@@ -27936,13 +28020,6 @@
       "area": "Team drawers",
       "kind": "control",
       "text": "Share"
-    },
-    {
-      "key": "reports.teamDrawers.someone",
-      "page": "Reports",
-      "area": "Team drawers",
-      "kind": "control",
-      "text": "Someone"
     },
     {
       "key": "reports.teamDrawers.sourcingDataQuality",

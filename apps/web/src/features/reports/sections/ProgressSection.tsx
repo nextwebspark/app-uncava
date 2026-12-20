@@ -158,7 +158,7 @@ export function ProgressSection({
               className="mb-1 mt-2.5"
               items={[
                 { label: reportsWording.text("progressSection.atOrAboveAverage"), swatchClass: "bg-u-direct", shape: "dot" },
-                { label: reportsWording.text("progressSection.belowAverageRoundWk", { round: Math.round(pace.average) }), swatchClass: "bg-u-offlimits", shape: "dot" },
+                { label: reportsWording.text("progressSection.belowAverage", { average: Math.round(pace.average) }), swatchClass: "bg-u-offlimits", shape: "dot" },
               ]}
             />
             <WeeklyMomentumChart progress={progress} average={pace.average} />
@@ -169,7 +169,7 @@ export function ProgressSection({
               className="mb-1 mt-2.5"
               items={[
                 { label: reportsWording.text("progressSection.dailyCount"), swatchClass: "border border-u-border-strong bg-u-sunken", shape: "dot" },
-                { label: reportsWording.text("progressSection.7DayRollingAverage"), swatchClass: "bg-u-accent", shape: "line" },
+                { label: reportsWording.text("progressSection.rollingAverage"), swatchClass: "bg-u-accent", shape: "line" },
               ]}
             />
             <DailyMomentumChart progress={progress} />
@@ -214,7 +214,7 @@ function CoverageNote({ basis, projection, complete }: { basis: ProjectionBasis;
     </>
   ) : (
     <>
-      {reportsWording.rich("progressSection.projectedFromTheBFull", { pace: formatNumber(projection.pace, ONE_DECIMAL) }, {
+      {reportsWording.rich("progressSection.projectedFromFullAverage", { pace: formatNumber(projection.pace, ONE_DECIMAL) }, {
         b: (chunks) => <b>{chunks}</b>,
       })}
     </>

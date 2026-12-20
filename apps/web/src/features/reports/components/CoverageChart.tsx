@@ -99,7 +99,7 @@ export function CoverageChart({ progress, projection }: { progress: ReportProgre
           <>
             <line x1={targetX} x2={targetX} y1={PAD_TOP} y2={H - PAD_BOTTOM} className="stroke-u-border-strong" strokeWidth={1} strokeDasharray="3 3" />
             <text x={targetX} y={PAD_TOP - 10} textAnchor="middle" className={`fill-u-text3 ${LABEL}`}>
-              TARGET
+              {reportsWording.text("coverageChart.target")}
             </text>
             <text x={targetX} y={PAD_TOP + 1} textAnchor="middle" className="fill-u-text3 text-[10px]">
               {formatShortDate(progress.targetDate)}
@@ -130,7 +130,7 @@ export function CoverageChart({ progress, projection }: { progress: ReportProgre
               textAnchor={projectedLabel.anchor}
               className="fill-u-offlimits text-[10px] font-bold tracking-[0.04em]"
             >
-              PROJECTED
+              {reportsWording.text("coverageChart.projected")}
             </text>
             <text
               x={projectedLabel.x}

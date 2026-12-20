@@ -34,7 +34,7 @@ const rankingColumns = () =>
   helper.columns([
   helper.accessor((row) => row.candidate.fullName, {
     id: "candidate",
-    header: reportsWording.text("rankingTable.columnCandidate"),
+    header: reportsWording.text("rankingTable.candidate"),
     enableHiding: false,
     meta: { share: 2, min: 160, sortKind: "text" },
     cell: (info) => <CandidateCell row={info.row.original} meta={info.table.options.meta} />,
@@ -166,7 +166,7 @@ export function RankingTable({
   const selected = rows.filter((row) => selectedIds.includes(row.candidate.candidateId));
   const selectionText =
     selected.length === 2
-      ? reportsWording.text("rankingTable.fullNameFullName2ComparedBelow", {
+      ? reportsWording.text("rankingTable.comparedBelow", {
         fullName: selected[0].candidate.fullName,
         fullName2: selected[1].candidate.fullName,
       })
@@ -210,7 +210,7 @@ export function RankingTable({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <GridFilterButton filters={columnFilters} resultLabel={reportsWording.text("rankingTable.shownCountOfRowsCountCandidates", {
+          <GridFilterButton filters={columnFilters} resultLabel={reportsWording.text("rankingTable.shownOfCandidates", {
             shownCount: shown.length,
             rowsCount: rows.length,
           })} />
@@ -236,7 +236,7 @@ export function RankingTable({
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-note">
         <span className="font-semibold text-u-inferred">
-          {reportsWording.text("rankingTable.selectedCountSelected", {
+          {reportsWording.text("rankingTable.selectedCount", {
             selectedCount: selected.length,
           })}
         </span>
@@ -297,7 +297,7 @@ function flagsOf(row: RankedRow): string {
   const { processingRestricted, outOfProcess } = row.candidate;
   return [
     row.unscoredCount > 0 ? unscoredLabel(row.unscoredCount, row.candidate.assessment.unconfirmedCount) : null,
-    outOfProcess ? reportsWording.text("rankingTable.outOfProcess") : null,
+    outOfProcess ? reportsWording.text("common.outOfProcess") : null,
     processingRestricted ? reportsWording.text("rankingTable.processingRestricted") : null,
   ]
     .filter(Boolean)

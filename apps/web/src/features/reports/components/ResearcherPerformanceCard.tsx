@@ -36,13 +36,12 @@ const EYEBROW = "text-[9.5px] font-semibold uppercase tracking-[0.07em] text-u-t
 
 type OpenDrawer = { kind: "researcher"; id: string } | { kind: "company"; id: string } | null;
 
+/** The caption chooses the range's own words by its key. */
+const RANGE_WORD: Record<TeamRangeKey, string> = { all: "all", week: "week", "7d": "sevenDays", "30d": "thirtyDays", custom: "custom" };
 /**
  * Who on the team is mapping the mandate, and how fully — staff-only, so it has its own read the
  * report's client-visible one never carries. Every figure is attributed by who filed the executive.
  */
-/** The caption chooses the range's own words by its key. */
-const RANGE_WORD: Record<TeamRangeKey, string> = { all: "all", week: "week", "7d": "sevenDays", "30d": "thirtyDays", custom: "custom" };
-
 export function ResearcherPerformanceCard({ projectId, progress }: { projectId: string; progress: ReportProgress }) {
   const [rangeKey, setRangeKey] = useState<TeamRangeKey>(DEFAULT_TEAM_RANGE);
   const [custom, setCustom] = useState<TeamRange>({ from: progress.kickoff, to: progress.asOf });
@@ -86,7 +85,7 @@ export function ResearcherPerformanceCard({ projectId, progress }: { projectId: 
       note={
         team ? (
           <>
-            {reportsWording.rich("researcherPerformanceCard.eachExecutiveCountsForB", {}, {
+            {reportsWording.rich("researcherPerformanceCard.eachExecutiveCounts", {}, {
               b: (chunks) => <b>{chunks}</b>,
               b2: (chunks) => <b>{chunks}</b>,
             })}
@@ -146,7 +145,7 @@ function TeamBody({
   return (
     <>
       <div className="mt-[18px] grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <TeamKpi label={reportsWording.text("common.recentPace")} value={reportsWording.text("researcherPerformanceCard.perWeekValue", { pace: formatNumber(kpis.rangePerWeek, ONE_DECIMAL) })} sub={reportsWording.text("researcherPerformanceCard.vsMandatePerWeekWkAcrossThe", {
+        <TeamKpi label={reportsWording.text("common.recentPace")} value={reportsWording.text("researcherPerformanceCard.perWeek", { pace: formatNumber(kpis.rangePerWeek, ONE_DECIMAL) })} sub={reportsWording.text("researcherPerformanceCard.vsMandatePerWeekWkAcrossThe", {
           mandatePerWeek: formatNumber(kpis.mandatePerWeek, ONE_DECIMAL),
         })} />
         <TeamKpi
@@ -187,6 +186,7 @@ function TeamBody({
             segments={segments}
             total={Math.max(kpis.targetCompanies, kpis.coveredCompanies)}
             centre={`${percent(kpis.coveredCompanies, kpis.targetCompanies)}%`}
+            label={reportsWording.text("researcherPerformanceCard.donutLabel", { centre: `${percent(kpis.coveredCompanies, kpis.targetCompanies)}%` })}
             centreLabel={reportsWording.text("researcherPerformanceCard.mapped")}
           />
         </div>
@@ -301,7 +301,11 @@ function QualityBadge({ researcher }: { researcher: Researcher }) {
   const good = researcher.quality.level === "GOOD";
   return (
     <span
-      title={`Contact ${researcher.quality.contactPct}% · verified ${researcher.quality.verifiedPct}% · comp ${researcher.quality.compPct}%`}
+      title={reportsWording.text("researcherPerformanceCard.qualityTitle", {
+        contact: researcher.quality.contactPct,
+        verified: researcher.quality.verifiedPct,
+        comp: researcher.quality.compPct,
+      })}
       className={cn(
         "w-fit rounded-full px-[9px] py-[3px] text-[10.5px] font-semibold",
         good ? "bg-u-direct-tint text-u-direct" : "bg-u-signal-tint text-u-signal",
@@ -336,7 +340,7 @@ function CompanyCoverageGrid({
             <span className="flex justify-between gap-1.5 text-xs font-semibold">
               <span className="truncate">{company.name}</span>
               <span className="flex-none font-medium text-u-text3">
-                {reportsWording.text("researcherPerformanceCard.executivesExecs", {
+                {reportsWording.text("researcherPerformanceCard.executives", {
                   executives: company.executives,
                 })}
               </span>
@@ -380,7 +384,7 @@ function formatProjectedDate(isoDate: string, asOf: string): string {
 
 function researcherMeta(row: Researcher): string {
   const role = row.role === "FORMER" ? `${roleLabel(row.role)} · ` : "";
-  const companies = reportsWording.text("researcherPerformanceCard.companiesCompanies", { companies: row.companies });
+  const companies = reportsWording.text("researcherPerformanceCard.companies", { companies: row.companies });
   return `${role}${companies} · ${sinceLabel(row.lastAddedAt)}`;
 }
 

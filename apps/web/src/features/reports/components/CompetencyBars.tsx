@@ -4,7 +4,10 @@ import { reportsWording } from "../wording";
 
 const COLUMNS = "grid-cols-[minmax(0,110px)_minmax(0,1fr)_64px] @min-[640px]:grid-cols-[minmax(0,200px)_minmax(0,1fr)_80px]";
 const TICKS = [0, 2, 4, 6, 8, 10];
-const PANEL_NAME = { technical: "TECHNICAL", behavioural: "BEHAVIOURAL" } as const;
+const PANEL_NAME = {
+  get technical() { return reportsWording.text("competencyBars.technical"); },
+  get behavioural() { return reportsWording.text("competencyBars.behavioural"); },
+};
 
 /**
  * Two candidates' competency scores on one 0–10 scale, A over B, grouped by panel. The weighting moves neither bar:
@@ -28,7 +31,7 @@ export function CompetencyBars({
             <span key={tick}>{tick}</span>
           ))}
         </div>
-        <span>SCORE</span>
+        <span>{reportsWording.text("competencyBars.score")}</span>
       </div>
       {PANELS.map((panel) => {
         const panelCriteria = criteriaOf(criteria, panel);

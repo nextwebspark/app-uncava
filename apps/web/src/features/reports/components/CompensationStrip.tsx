@@ -80,7 +80,7 @@ export function CompensationStrip({
             <PulseRings cx={medianX} cy={PAD_TOP - 4} r={5} strokeClass="stroke-u-offlimits" />
             <circle cx={medianX} cy={PAD_TOP - 4} r={5} className="fill-u-offlimits stroke-u-surface" strokeWidth={2} />
             <text x={medianX} y={MEDIAN_LABEL_Y} textAnchor="middle" className="fill-u-offlimits text-[9.5px] font-bold tracking-[0.03em]">
-              MEDIAN {formatCompactMoney(currency, stats.median)}
+              {reportsWording.text("compensationStrip.median", { amount: formatCompactMoney(currency, stats.median) })}
             </text>
           </>
         )}

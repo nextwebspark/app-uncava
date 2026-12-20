@@ -290,7 +290,7 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
       </ReportCard>
 
       <LockedBenchmarkCard>
-        {reportsWording.rich("diversitySection.bCrossMandateDiversityBenchmark", {}, {
+        {reportsWording.rich("diversitySection.benchmarkNotBuilt", {}, {
           b: (chunks) => <b>{chunks}</b>,
         })}
       </LockedBenchmarkCard>
