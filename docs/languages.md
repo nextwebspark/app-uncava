@@ -69,7 +69,8 @@ functions it is given, so a sentence split by a link or a bold name moves into t
 anywhere else, and a bare `toLocaleString()` or `localeCompare`). Numbers, compact figures, dollars, lists, "5 minutes
 ago", month and weekday names and alphabetical order follow the reader's language, through `Intl` and the manifest's
 format locale. English keeps its long-standing shapes ("Sep", "24m ago", "$1.2B"); compact figures read "1.2K", "1.2M"
-in English. A month-named date takes the language's own order and marks ("04. Dez. 2026", "04 déc. 2026"); a date of
+in English. A day-first month-named date takes the language's own order and marks ("04. Dez. 2026", "04 déc. 2026");
+a month-first format is the person's own choice and keeps its order with the language's names ("Dez 4, 2026"); a date of
 digits only follows the person's date format, which since V290 includes the dotted 04.12.2026. Keys, ids and ISO dates
 sort by `compareCodes`, the same in every language. A field that shows a `formatNumber` figure reads what is typed back
 through `plainFigure`, so a German "420.000" stays 420000. A format runs when drawn, never at import, which is before the
