@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CompanyProgress, SourcingRun } from "../api/sourcingApi";
-import { searchingIdsOf, secondsLeftOf, stepLineOf, timeLeftLine } from "./searchProgress";
+import { searchingIdsOf, secondsLeftOf, stepLineOf, timeLeftOf } from "./searchProgress";
 
 const T0 = Date.parse("2026-11-12T10:00:00Z");
 const at = (seconds: number) => new Date(T0 + seconds * 1000).toISOString();
@@ -55,7 +55,7 @@ describe("searchProgress", () => {
 
   it("guesses nothing until a company has finished", () => {
     expect(secondsLeftOf(runOf(["a", "b"], [step("a", 0), step("b", 0)], []), 4, T0 + 10_000)).toBeNull();
-    expect(timeLeftLine(null)).toBe("Usually a minute or two");
+    expect(timeLeftOf(null).left).toBe("unknown");
   });
 
   it("judges what is left from how long a company took: the running ones' remainder, then the waiting in rounds", () => {
@@ -68,9 +68,9 @@ describe("searchProgress", () => {
   });
 
   it("rounds the line so it does not flicker", () => {
-    expect(timeLeftLine(8)).toBe("Almost done");
-    expect(timeLeftLine(44)).toBe("About 40 s left");
-    expect(timeLeftLine(130)).toBe("About 2 min left");
+    expect(timeLeftOf(8).left).toBe("almost");
+    expect(timeLeftOf(44)).toMatchObject({ left: "seconds", seconds: 40 });
+    expect(timeLeftOf(130)).toMatchObject({ left: "minutes", minutes: 2 });
   });
 
   it("names each step without naming where people are read from", () => {

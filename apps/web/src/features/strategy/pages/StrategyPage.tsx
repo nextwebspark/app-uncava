@@ -1,3 +1,4 @@
+import { lazily } from "../../../lib/lazily";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { RowSelectionState } from "@tanstack/react-table";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -31,7 +32,7 @@ import type {
 } from "../api/types";
 import { CompanyResultsTable } from "../components/CompanyResultsTable";
 import { MarketCompanyDrawer } from "../components/MarketCompanyDrawer";
-import { DEFAULT_COLUMN_VISIBILITY, companyColumns } from "../lib/companyColumns";
+import { DEFAULT_COLUMN_VISIBILITY, companyColumnsOf } from "../lib/companyColumns";
 import { useColumnVisibility } from "../../../lib/useColumnVisibility";
 import { EMPTY_GRID_LAYOUT, layoutColumnsOf, useGridLayout } from "../../../lib/useGridLayout";
 import { useGridSort } from "../../../lib/useGridSort";
@@ -46,7 +47,7 @@ import { canExecuteProjectWork } from "../../projects/lib/access";
 import { PERSON_PARAM, PeopleStrategyEditor } from "./PeopleStrategyEditor";
 import { strategyWording } from "../wording";
 
-const COMPANY_LAYOUT_COLUMNS = layoutColumnsOf(companyColumns);
+const companyLayoutColumns = lazily(() => layoutColumnsOf(companyColumnsOf()));
 
 const DEFAULT_SORT: CompanySort = { field: "employees", direction: "desc" };
 
@@ -134,7 +135,7 @@ function StrategyEditor({ toggle }: { toggle: ReactNode }) {
     project.id,
     DEFAULT_COLUMN_VISIBILITY,
   );
-  const [layout, setLayout] = useGridLayout("strategy", COMPANY_LAYOUT_COLUMNS);
+  const [layout, setLayout] = useGridLayout("strategy", companyLayoutColumns());
   const [isFullscreen, toggleFullscreen] = useFullscreen();
 
   /*
@@ -373,8 +374,11 @@ function StrategyEditor({ toggle }: { toggle: ReactNode }) {
       // Every one skipped is a company the mandate already holds, and it keeps the stage it is at —
       // so saying so is the difference between "nothing happened" and "they were already there".
       toast(
-        `${result.added} ${result.added === 1 ? "company" : "companies"} moved to ${stageByStatus(status).label}` +
-          (result.skipped > 0 ? `, ${result.skipped} already in this mandate` : ""),
+        strategyWording.text("strategyPage.companiesMovedToast", {
+          added: result.added,
+          label: stageByStatus(status).label,
+          skipped: result.skipped,
+        }),
       );
     },
     onError: (error) => toast.error(messageFor(error)),
@@ -455,8 +459,8 @@ function StrategyEditor({ toggle }: { toggle: ReactNode }) {
           {selectedIds.length > 0 && (
             <SelectionActionBar
               count={selectedIds.length}
-              noun="company"
-              plural="companies"
+              noun={strategyWording.text("strategyPage.company")}
+              plural={strategyWording.text("strategyPage.companies")}
               onClear={clearSelection}
             >
               {OFFERED_TRIAGE_STAGES.map((stage) => (

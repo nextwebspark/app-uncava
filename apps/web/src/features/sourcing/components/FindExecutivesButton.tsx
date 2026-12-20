@@ -5,6 +5,7 @@ import { Popover } from "../../../components/ui/Popover";
 import { useToast } from "../../../components/ui/Toast";
 import { cn } from "../../../lib/cn";
 import type { FindButtonState } from "../lib/useSourcingRun";
+import { sourcingWording } from "../wording";
 
 /** The position's latest search, as the button's menu names it. */
 export interface LastSearch {
@@ -37,12 +38,12 @@ export function FindExecutivesButton({
   const title =
     unavailable ??
     (state.kind === "running"
-      ? "Open the search in progress"
+      ? sourcingWording.text("findExecutivesButton.openTheSearchInProgress")
       : state.kind === "ready"
-        ? `${state.count} found — review them`
+        ? sourcingWording.text("findExecutivesButton.countFoundReviewThem", { count: state.count })
         : state.kind === "failed"
-          ? "The last search stopped before it finished"
-          : "Find executives at the ticked companies");
+          ? sourcingWording.text("findExecutivesButton.theLastSearchStoppedBefore")
+          : sourcingWording.text("findExecutivesButton.findExecutivesAtTheTicked"));
   return (
     <span className="relative inline-flex">
       <button
@@ -60,7 +61,7 @@ export function FindExecutivesButton({
         ) : (
           <Icon d={ICONS.search} size={15} className="flex-none" />
         )}
-        <ToolbarLabel>{state.kind === "running" ? `Finding… ${state.progress}`.trimEnd() : "Find executives"}</ToolbarLabel>
+        <ToolbarLabel>{state.kind === "running" ? sourcingWording.text("findExecutivesButton.finding", { hasProgress: state.progress ? "yes" : "no", progress: state.progress }) : sourcingWording.text("common.findExecutives")}</ToolbarLabel>
         {state.kind === "ready" && (
           <span className="rounded-full bg-white px-[7px] py-px text-meta font-bold tabular-nums text-u-accent-solid">
             {state.count}
@@ -72,7 +73,7 @@ export function FindExecutivesButton({
       </button>
       {last && (
         <Popover
-          label="Find executives options"
+          label={sourcingWording.text("findExecutivesButton.findExecutivesOptions")}
           align="right"
           width={280}
           hasPopup="menu"
@@ -80,7 +81,7 @@ export function FindExecutivesButton({
           trigger={() => <Icon d={ICONS.chevronDown} size={13} />}
         >
           {(close) => (
-            <div role="menu" aria-label="Find executives options">
+            <div role="menu" aria-label={sourcingWording.text("findExecutivesButton.findExecutivesOptions")}>
               <button
                 type="button"
                 role="menuitem"
@@ -90,7 +91,9 @@ export function FindExecutivesButton({
                 }}
                 className="flex w-full flex-col items-start gap-0.5 rounded px-2 py-1.5 text-left hover:bg-u-raised"
               >
-                <span className="text-body font-medium text-u-text">Open the last search</span>
+                <span className="text-body font-medium text-u-text">
+                  {sourcingWording.text("findExecutivesButton.openTheLastSearch")}
+                </span>
                 <span className="text-note text-u-text3">{last.summary}</span>
               </button>
             </div>
@@ -99,7 +102,7 @@ export function FindExecutivesButton({
       )}
       {state.kind === "failed" && (
         <span
-          aria-label="Stopped before it finished"
+          aria-label={sourcingWording.text("findExecutivesButton.stoppedBeforeItFinished")}
           className="absolute -right-1 -top-1 size-2.5 rounded-full border-2 border-u-surface bg-u-signal"
         />
       )}

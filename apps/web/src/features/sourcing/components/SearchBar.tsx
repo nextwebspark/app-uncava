@@ -6,7 +6,6 @@ import { cn } from "../../../lib/cn";
 import type { Country } from "../../../lib/countries";
 import type { CompanyCount, SavedCriteria, SearchCriteria, SearchLevel, SourcingCounts } from "../api/sourcingApi";
 import { LEVEL_OPTIONS, levelsSummary } from "../lib/searchLevels";
-import { companiesOf } from "../lib/sourcingSummary";
 import { sourcingWording } from "../wording";
 
 const FIELD =
@@ -73,17 +72,21 @@ export function SearchBar({
   const countLine = !criteria
     ? ""
     : counting && !counts
-      ? "Counting…"
+      ? sourcingWording.text("searchBar.counting")
       : counts?.counted
-        ? `≈ ${sum(included, "match")} match · ${sum(included, "toBuy")} to buy · ${sum(included, "onFile")} already on file`
+        ? sourcingWording.text("searchBar.matchAndToBuy", {
+          match: sum(included, "match"),
+          toBuy: sum(included, "toBuy"),
+          onFile: sum(included, "onFile"),
+        })
         : "";
   const summary = criteria
     ? [
         levelsSummary(criteria.levels),
-        listed(titleWordsOf(criteria), "No title words", 3),
+        listed(titleWordsOf(criteria), sourcingWording.text("searchBar.noTitleWords"), 3),
         whereOf(criteria, countryName),
-        `${included.length} of ${companiesOf(companies.length)}`,
-        `${criteria.perCompany} per company`,
+        sourcingWording.text("searchBar.ofCompanies", { included: included.length, total: companies.length }),
+        sourcingWording.text("searchBar.perCompanyCount", { count: criteria.perCompany }),
       ].join(" · ")
     : null;
 
@@ -105,7 +108,7 @@ export function SearchBar({
               onClick={onReset}
               className="flex-none text-note font-medium text-u-accent hover:text-u-accent-hover"
             >
-              Reset
+              {sourcingWording.text("searchBar.reset")}
             </button>
           )}
           <span className="min-w-0 flex-1 truncate text-note text-u-text2">{!expanded && summary}</span>
@@ -119,7 +122,7 @@ export function SearchBar({
             onClick={() => setExpanded(!expanded)}
             className={QUIET_BUTTON}
           >
-            {expanded ? "Hide search" : "Edit search"}
+            {expanded ? sourcingWording.text("searchBar.hideSearch") : sourcingWording.text("searchBar.editSearch")}
             <Icon
               d={ICONS.chevronDown}
               size={12}
@@ -146,10 +149,10 @@ export function SearchBar({
                 <LevelField criteria={criteria} onChange={onChange} counts={counts} companyCount={included.length} />
                 <TitlesField criteria={criteria} onChange={onChange} counts={counts} />
                 <WordListField
-                  label="Leave out"
+                  label={sourcingWording.text("searchBar.leaveOut")}
                   words={criteria.excludedWords}
                   max={MAX_EXCLUDED}
-                  placeholder="A word that marks support to the role…"
+                  placeholder={sourcingWording.text("searchBar.aWordThatMarksSupport")}
                   hint={sourcingWording.text("searchBar.aTitleHoldingOneOf")}
                   onChange={(excludedWords) => onChange({ ...criteria, excludedWords })}
                 />
@@ -182,7 +185,7 @@ export function SearchBar({
 
 function noteOf(source: SavedCriteria["source"] | null, briefChanged: boolean): string {
   if (briefChanged) return sourcingWording.text("searchBar.theBriefHasChangedSince");
-  if (source === "EDITED") return "Your search";
+  if (source === "EDITED") return sourcingWording.text("searchBar.yourSearch");
   if (source === "DEFAULT") return sourcingWording.text("searchBar.fromTheRoleTitle");
   return sourcingWording.text("searchBar.suggestedFromTheBrief");
 }
@@ -195,13 +198,13 @@ function sum(companies: CompanyCount[], field: "match" | "toBuy" | "onFile"): nu
 function listed(items: readonly string[], none: string, shown = 2): string {
   if (items.length === 0) return none;
   const head = items.slice(0, shown).join(", ");
-  return items.length > shown ? `${head} +${items.length - shown}` : head;
+  return items.length > shown ? sourcingWording.text("searchBar.moreCount", { head, more: items.length - shown }) : head;
 }
 
 const titleWordsOf = (criteria: SearchCriteria) => [...criteria.functionTerms, ...criteria.standaloneTitles];
 
 function whereOf(criteria: SearchCriteria, countryName: (code: string) => string): string {
-  return listed(criteria.countryCodes.map(countryName), "Anywhere", 1);
+  return listed(criteria.countryCodes.map(countryName), sourcingWording.text("searchBar.anywhere"), 1);
 }
 
 function FieldFace({ label, value, icon }: { label: string; value: ReactNode; icon?: ReactNode }) {
@@ -238,13 +241,13 @@ function LevelField({
     <Popover
       width={360}
       hasPopup="listbox"
-      label="Levels to search"
+      label={sourcingWording.text("searchBar.levelsToSearch")}
       triggerClassName={FIELD}
-      trigger={() => <FieldFace label="Level" value={levelsSummary(criteria.levels)} />}
+      trigger={() => <FieldFace label={sourcingWording.text("searchBar.level")} value={levelsSummary(criteria.levels)} />}
     >
       {() => (
         <div className="p-1">
-          <div className={POPOVER_HEADING}>Levels to search</div>
+          <div className={POPOVER_HEADING}>{sourcingWording.text("searchBar.levelsToSearch")}</div>
           {LEVEL_OPTIONS.map((option) => (
             <FilterCheckRow
               key={option.level}
@@ -256,7 +259,7 @@ function LevelField({
           ))}
           <p className="mx-1 mt-1.5 border-t border-u-border pt-2 text-note text-u-text3">
             {sourcingWording.text("searchBar.countsArePeopleAtWith", {
-              companies: companiesOf(companyCount),
+              companies: companyCount,
             })}
           </p>
         </div>
@@ -295,25 +298,25 @@ function TitlesField({
     <Popover
       width={440}
       hasPopup="dialog"
-      label="Title words"
+      label={sourcingWording.text("searchBar.titleWords")}
       triggerClassName={FIELD}
-      trigger={() => <FieldFace label="Titles" value={listed(words, "None yet")} />}
+      trigger={() => <FieldFace label={sourcingWording.text("searchBar.titles")} value={listed(words, sourcingWording.text("searchBar.noneYet"))} />}
     >
       {() => (
         <div className="p-1">
           <div className={POPOVER_HEADING}>
-            <span className="flex-1">Title words</span>
+            <span className="flex-1">{sourcingWording.text("searchBar.titleWords")}</span>
             {words.length > 0 && (
               <button
                 type="button"
                 onClick={() => setWords([])}
                 className="normal-case tracking-normal text-u-accent hover:text-u-accent-hover"
               >
-                Clear all
+                {sourcingWording.text("searchBar.clearAll")}
               </button>
             )}
           </div>
-          <WordsEditor words={words} onChange={setWords} ariaLabel="Add a title word" placeholder="Add a title word…" />
+          <WordsEditor words={words} onChange={setWords} ariaLabel={sourcingWording.text("searchBar.addATitleWord")} placeholder={sourcingWording.text("searchBar.addATitleWordPlaceholder")} />
           <p className="mt-1.5 px-1 text-note text-u-text3">
             {full
               ? sourcingWording.text("searchBar.wordsAtMostBesidesC", { maxTerms: MAX_TERMS })
@@ -322,7 +325,7 @@ function TitlesField({
           {suggestions.length > 0 && (
             <>
               <div className={cn(POPOVER_HEADING, "mt-2.5 border-t border-u-border pt-2.5")}>
-                Suggested for this role
+                {sourcingWording.text("searchBar.suggestedForThisRole")}
               </div>
               <div className="flex flex-wrap gap-1.5 px-1">
                 {suggestions.map((word) => (
@@ -371,7 +374,7 @@ function WordListField({
       hasPopup="dialog"
       label={label}
       triggerClassName={FIELD}
-      trigger={() => <FieldFace label={label} value={listed(words, "Nothing")} />}
+      trigger={() => <FieldFace label={label} value={listed(words, sourcingWording.text("searchBar.nothing"))} />}
     >
       {() => (
         <div className="p-1">
@@ -383,7 +386,7 @@ function WordListField({
                 onClick={() => onChange([])}
                 className="normal-case tracking-normal text-u-accent hover:text-u-accent-hover"
               >
-                Clear all
+                {sourcingWording.text("searchBar.clearAll")}
               </button>
             )}
           </div>
@@ -391,7 +394,7 @@ function WordListField({
             words={words}
             onChange={onChange}
             full={words.length >= max}
-            ariaLabel={`Add a word to ${label.toLowerCase()}`}
+            ariaLabel={sourcingWording.text("searchBar.addAWordToLeaveOut")}
             placeholder={placeholder}
           />
           <p className="mt-1.5 px-1 text-note text-u-text3">
@@ -418,21 +421,21 @@ function WhereField({
     <Popover
       width={340}
       hasPopup="dialog"
-      label="Where people may live"
+      label={sourcingWording.text("searchBar.wherePeopleMayLive")}
       triggerClassName={FIELD}
-      trigger={() => <FieldFace label="Where" value={whereOf(criteria, countryName)} />}
+      trigger={() => <FieldFace label={sourcingWording.text("searchBar.where")} value={whereOf(criteria, countryName)} />}
     >
       {() => (
         <div className="p-1">
           <div className={POPOVER_HEADING}>
-            <span className="flex-1">Where people may live</span>
+            <span className="flex-1">{sourcingWording.text("searchBar.wherePeopleMayLiveHeading")}</span>
             {criteria.countryCodes.length > 0 && (
               <button
                 type="button"
                 onClick={() => onChange({ ...criteria, countryCodes: [] })}
                 className="normal-case tracking-normal text-u-accent hover:text-u-accent-hover"
               >
-                Clear all
+                {sourcingWording.text("searchBar.clearAll")}
               </button>
             )}
           </div>
@@ -451,7 +454,7 @@ function WhereField({
             ))}
           </div>
           <select
-            aria-label="Add a country"
+            aria-label={sourcingWording.text("searchBar.addACountry")}
             value=""
             onChange={(event) =>
               event.target.value &&
@@ -462,7 +465,7 @@ function WhereField({
             }
             className="mt-2 h-8 w-full rounded-md border border-u-border-strong bg-u-surface px-2 text-note"
           >
-            <option value="">Add a country…</option>
+            <option value="">{sourcingWording.text("searchBar.addACountryPlaceholder")}</option>
             {countries
               .filter((country) => !criteria.countryCodes.includes(country.code))
               .map((country) => (
@@ -497,34 +500,37 @@ function CompaniesField({
     <Popover
       width={420}
       hasPopup="listbox"
-      label="Companies to search"
+      label={sourcingWording.text("searchBar.companiesToSearch")}
       triggerClassName={FIELD}
-      trigger={() => <FieldFace label="Companies" value={`${included} of ${companies.length}`} />}
+      trigger={() => <FieldFace label={sourcingWording.text("searchBar.companies")} value={sourcingWording.text("searchBar.includedOf", { included, total: companies.length })} />}
     >
       {() => (
         <div className="p-1">
           <div className={POPOVER_HEADING}>
-            <span className="flex-1">Companies</span>
+            <span className="flex-1">{sourcingWording.text("searchBar.companies")}</span>
             <button type="button" onClick={() => onAll(true)} className="normal-case tracking-normal text-u-accent">
-              All
+              {sourcingWording.text("searchBar.all")}
             </button>
             <span className="px-1">·</span>
             <button type="button" onClick={() => onAll(false)} className="normal-case tracking-normal text-u-accent">
-              None
+              {sourcingWording.text("searchBar.none")}
             </button>
           </div>
           {companies.map((company) =>
             company.searchable ? (
               <FilterCheckRow
                 key={company.triageCompanyId}
-                label={`${company.companyName} — ${company.match} match · ${company.toBuy} to buy`}
+                label={sourcingWording.text("searchBar.companyMatchAndToBuy", {
+                  companyName: company.companyName,
+                  match: company.match,
+                  toBuy: company.toBuy,
+                })}
                 checked={isIncluded(company.triageCompanyId)}
                 onToggle={() => onToggle(company.triageCompanyId)}
               />
             ) : (
               <p key={company.triageCompanyId} className="px-2 py-1.5 text-note text-u-text3">
-                {company.companyName}{" "}
-                <span className="text-u-signal">— no LinkedIn page; add it with Edit company</span>
+                {sourcingWording.rich("searchBar.noLinkedInPage", { company: company.companyName }, { signal: (chunks) => <span className="text-u-signal">{chunks}</span> })}
               </p>
             ),
           )}
@@ -547,14 +553,14 @@ function PerCompanyField({
     <Popover
       width={300}
       hasPopup="listbox"
-      label="Profiles bought per company"
+      label={sourcingWording.text("searchBar.profilesBoughtPerCompany")}
       triggerClassName={FIELD}
-      trigger={() => <FieldFace label="Per company" value={`${value} profiles`} />}
+      trigger={() => <FieldFace label={sourcingWording.text("searchBar.perCompany")} value={sourcingWording.text("searchBar.profilesCount", { count: value })} />}
     >
       {(close) => (
         <div className="p-1">
-          <div className={POPOVER_HEADING}>Profiles bought per company</div>
-          <div role="listbox" aria-label="Profiles bought per company">
+          <div className={POPOVER_HEADING}>{sourcingWording.text("searchBar.profilesBoughtPerCompanyHeading")}</div>
+          <div role="listbox" aria-label={sourcingWording.text("searchBar.profilesBoughtPerCompany")}>
             {choices.map((choice) => (
               <button
                 key={choice}
@@ -570,7 +576,7 @@ function PerCompanyField({
                 <span className="flex w-4 flex-none justify-center">
                   {choice === value && <Icon d={ICONS.check} size={13} className="text-u-accent" />}
                 </span>
-                {choice} at most
+                {sourcingWording.text("searchBar.atMost", { count: choice })}
               </button>
             ))}
           </div>
@@ -637,7 +643,7 @@ function Pill({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
     <span className="inline-flex items-center gap-1 rounded bg-u-accent-tint py-0.5 pe-1 ps-2 text-note font-medium text-u-text">
       {label}
-      <button type="button" onClick={onRemove} aria-label={`Remove ${label}`} className="text-u-text3">
+      <button type="button" onClick={onRemove} aria-label={sourcingWording.text("searchBar.removeLabel", { label })} className="text-u-text3">
         <Icon d={ICONS.close} size={11} />
       </button>
     </span>

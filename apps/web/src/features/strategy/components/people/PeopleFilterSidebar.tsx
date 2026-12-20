@@ -43,27 +43,26 @@ type ListAxis =
   | "contactTypes";
 
 const TITLE_MATCHES = [
-  { value: "current", label: "Current" },
-  { value: "past", label: "Past" },
-  { value: "both", label: "Either" },
+  { value: "current", get label() { return strategyWording.text("peopleFilterSidebar.current"); } },
+  { value: "past", get label() { return strategyWording.text("peopleFilterSidebar.past"); } },
+  { value: "both", get label() { return strategyWording.text("peopleFilterSidebar.either"); } },
 ] as const satisfies readonly { value: TitleMatch; label: string }[];
 
 const COMPANY_MATCHES = [
-  { value: "current", label: "Current" },
-  { value: "both", label: "Either" },
-  { value: "past_only", label: "Past only" },
+  { value: "current", get label() { return strategyWording.text("peopleFilterSidebar.current"); } },
+  { value: "both", get label() { return strategyWording.text("peopleFilterSidebar.either"); } },
+  { value: "past_only", get label() { return strategyWording.text("peopleFilterSidebar.pastOnly"); } },
 ] as const satisfies readonly { value: CompanyMatch; label: string }[];
 
 const CONTACT_TYPES: readonly FacetOption[] = [
-  { value: "work_email", label: "Has a work email" },
-  { value: "personal_email", label: "Has a personal email" },
-  { value: "phone", label: "Has a phone" },
+  { value: "work_email", get label() { return strategyWording.text("peopleFilterSidebar.hasAWorkEmail"); } },
+  { value: "personal_email", get label() { return strategyWording.text("peopleFilterSidebar.hasAPersonalEmail"); } },
+  { value: "phone", get label() { return strategyWording.text("peopleFilterSidebar.hasAPhone"); } },
 ];
 
 const EXCLUDED_TAG = "not:";
 
 /** How a title or skill box explains its Boolean: ContactOut reads upper-case operators only. */
-const BOOLEAN_HINT = "AND, OR and NOT in capitals combine terms: (CFO OR \"Finance Director\") NOT Assistant";
 
 /**
  * The People rail: ContactOut's People Search filter in its dashboard's order, only parameters its API lists. The count
@@ -111,22 +110,22 @@ export function PeopleFilterSidebar({
 
   const industryTags: SelectedTag[] = [
     ...tagsOf(filter.industries),
-    ...filter.excludedIndustries.map((value) => ({ value: `${EXCLUDED_TAG}${value}`, label: `Not ${value}` })),
+    ...filter.excludedIndustries.map((value) => ({ value: `${EXCLUDED_TAG}${value}`, label: strategyWording.text("peopleFilterSidebar.notValue", { value }) })),
   ];
 
   const industryOptions = (facets?.industries ?? []).map((industry) => ({ value: industry, label: industry }));
   const isEmpty = isEmptyFilter(filter);
 
   return (
-    <FilterRail label="People filters" onClose={onClose}>
+    <FilterRail label={strategyWording.text("peopleFilterSidebar.peopleFilters")} onClose={onClose}>
       <MatchCount count={count} pending={countPending} isEmpty={isEmpty} />
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <FilterAccordion
-          label="Job title"
+          label={strategyWording.text("peopleFilterSidebar.jobTitle")}
           selected={[
             ...tagsOf(filter.jobTitles),
-            ...filter.excludedJobTitles.map((value) => ({ value: `${EXCLUDED_TAG}${value}`, label: `Not ${value}` })),
+            ...filter.excludedJobTitles.map((value) => ({ value: `${EXCLUDED_TAG}${value}`, label: strategyWording.text("peopleFilterSidebar.notValue", { value }) })),
           ]}
           onRemove={(value) => {
             if (value.startsWith(EXCLUDED_TAG)) removeFrom("excludedJobTitles", value.slice(EXCLUDED_TAG.length));
@@ -149,24 +148,24 @@ export function PeopleFilterSidebar({
             <TagListInput
               values={filter.jobTitles}
               onChange={(jobTitles) => onChange({ ...filter, jobTitles })}
-              placeholder="CFO, Head of Finance…"
-              ariaLabel="Job titles"
+              placeholder={strategyWording.text("peopleFilterSidebar.cfoHeadOfFinance")}
+              ariaLabel={strategyWording.text("peopleFilterSidebar.jobTitles")}
               maxItems={50}
             />
-            <Hint>{BOOLEAN_HINT}</Hint>
+            <Hint>{strategyWording.text("peopleFilterSidebar.booleanHint")}</Hint>
             <SegmentedControl
-              label="Match titles held"
+              label={strategyWording.text("peopleFilterSidebar.matchTitlesHeld")}
               options={TITLE_MATCHES}
               value={filter.titleMatch ?? "current"}
               onChange={(titleMatch) => onChange({ ...filter, titleMatch: titleMatch === "current" ? null : titleMatch })}
             />
             <FilterCheckRow
-              label="Include related titles"
+              label={strategyWording.text("peopleFilterSidebar.includeRelatedTitles")}
               checked={filter.includeRelatedTitles}
               onToggle={() => onChange({ ...filter, includeRelatedTitles: !filter.includeRelatedTitles })}
             />
             <FilterCheckRow
-              label="Changed jobs in the last 3 months"
+              label={strategyWording.text("peopleFilterSidebar.changedJobsInTheLast")}
               checked={filter.recentlyChangedJobs}
               onToggle={() =>
                 // ContactOut refuses this beside years in current role, so choosing one clears the other.
@@ -177,19 +176,19 @@ export function PeopleFilterSidebar({
                 })
               }
             />
-            <Label>Exclude titles</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.excludeTitles")}</Label>
             <TagListInput
               values={filter.excludedJobTitles}
               onChange={(excludedJobTitles) => onChange({ ...filter, excludedJobTitles })}
-              placeholder="Assistant, Intern…"
-              ariaLabel="Excluded job titles"
+              placeholder={strategyWording.text("peopleFilterSidebar.assistantIntern")}
+              ariaLabel={strategyWording.text("peopleFilterSidebar.excludedJobTitles")}
               maxItems={50}
             />
           </Stack>
         </FilterAccordion>
 
         <VocabularyAccordion
-          label="Seniority"
+          label={strategyWording.text("peopleFilterSidebar.seniority")}
           options={facets?.seniorities}
           unavailable={facetsError}
           selected={filter.seniorities}
@@ -200,7 +199,7 @@ export function PeopleFilterSidebar({
         />
 
         <VocabularyAccordion
-          label="Job function"
+          label={strategyWording.text("peopleFilterSidebar.jobFunction")}
           options={facets?.jobFunctions}
           unavailable={facetsError}
           selected={filter.jobFunctions}
@@ -211,7 +210,7 @@ export function PeopleFilterSidebar({
         />
 
         <FilterAccordion
-          label="Location"
+          label={strategyWording.text("peopleFilterSidebar.location")}
           selected={tagsOf(filter.locations)}
           onRemove={(value) => removeFrom("locations", value)}
           open={open === "location"}
@@ -226,12 +225,12 @@ export function PeopleFilterSidebar({
         </FilterAccordion>
 
         <FilterAccordion
-          label="Company"
+          label={strategyWording.text("peopleFilterSidebar.company")}
           selected={[
             ...tagsOf(filter.companies),
             ...tagsOf(filter.domains),
             ...tagsOf(filter.companySizes, facets?.companySizes),
-            ...filter.excludedCompanies.map((value) => ({ value: `${EXCLUDED_TAG}${value}`, label: `Not ${value}` })),
+            ...filter.excludedCompanies.map((value) => ({ value: `${EXCLUDED_TAG}${value}`, label: strategyWording.text("peopleFilterSidebar.notValue", { value }) })),
           ]}
           onRemove={(value) => {
             if (value.startsWith(EXCLUDED_TAG)) removeFrom("excludedCompanies", value.slice(EXCLUDED_TAG.length));
@@ -253,7 +252,7 @@ export function PeopleFilterSidebar({
           }
         >
           <Stack>
-            <Label>From the market</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.fromTheMarket")}</Label>
             <CompanySearchCombobox
               listId="people-company-picker"
               excludedIds={EMPTY_IDS}
@@ -267,40 +266,40 @@ export function PeopleFilterSidebar({
               }}
             />
             <Hint>{strategyWording.text("peopleFilterSidebar.aCompanyPickedHereIs")}</Hint>
-            <Label>By name</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.byName")}</Label>
             <TagListInput
               values={filter.companies}
               onChange={(companies) => onChange({ ...filter, companies })}
-              placeholder="Any company, by name…"
-              ariaLabel="Companies"
+              placeholder={strategyWording.text("peopleFilterSidebar.anyCompanyByName")}
+              ariaLabel={strategyWording.text("peopleFilterSidebar.companies")}
               maxItems={50}
             />
             {filter.domains.length > 0 && (
               <TagListInput
                 values={filter.domains}
                 onChange={(domains) => onChange({ ...filter, domains })}
-                ariaLabel="Company websites"
+                ariaLabel={strategyWording.text("peopleFilterSidebar.companyWebsites")}
                 maxItems={50}
               />
             )}
             <SegmentedControl
-              label="Match companies"
+              label={strategyWording.text("peopleFilterSidebar.matchCompanies")}
               options={COMPANY_MATCHES}
               value={filter.companyMatch ?? "current"}
               onChange={(companyMatch) =>
                 onChange({ ...filter, companyMatch: companyMatch === "current" ? null : companyMatch })
               }
             />
-            <Label>Exclude companies</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.excludeCompanies")}</Label>
             <TagListInput
               values={filter.excludedCompanies}
               onChange={(excludedCompanies) => onChange({ ...filter, excludedCompanies })}
-              placeholder="Current employers to leave out…"
-              ariaLabel="Excluded companies"
+              placeholder={strategyWording.text("peopleFilterSidebar.currentEmployersToLeaveOut")}
+              ariaLabel={strategyWording.text("peopleFilterSidebar.excludedCompanies")}
               maxItems={50}
             />
             <Hint>{strategyWording.text("peopleFilterSidebar.companiesThisMandateAlreadyRuled")}</Hint>
-            <Label>Company size</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.companySize")}</Label>
             <CheckRows
               options={facets?.companySizes}
               unavailable={facetsError}
@@ -311,7 +310,7 @@ export function PeopleFilterSidebar({
         </FilterAccordion>
 
         <FilterAccordion
-          label="Industry"
+          label={strategyWording.text("peopleFilterSidebar.industry")}
           selected={industryTags}
           onRemove={(value) => {
             if (value.startsWith(EXCLUDED_TAG)) removeFrom("excludedIndustries", value.slice(EXCLUDED_TAG.length));
@@ -329,33 +328,33 @@ export function PeopleFilterSidebar({
                 values={filter.industries}
                 options={industryOptions}
                 onChange={(industries) => onChange({ ...filter, industries })}
-                ariaLabel="Industries"
+                ariaLabel={strategyWording.text("peopleFilterSidebar.industries")}
                 listId="people-industries"
-                placeholder="Software Development…"
+                placeholder={strategyWording.text("peopleFilterSidebar.softwareDevelopment")}
               />
-              <Label>Exclude industries</Label>
+              <Label>{strategyWording.text("peopleFilterSidebar.excludeIndustries")}</Label>
               <VocabularyTags
                 values={filter.excludedIndustries}
                 options={industryOptions}
                 onChange={(excludedIndustries) => onChange({ ...filter, excludedIndustries })}
-                ariaLabel="Excluded industries"
+                ariaLabel={strategyWording.text("peopleFilterSidebar.excludedIndustries")}
                 listId="people-excluded-industries"
-                placeholder="Staffing and Recruiting…"
+                placeholder={strategyWording.text("peopleFilterSidebar.staffingAndRecruiting")}
               />
             </Stack>
           )}
         </FilterAccordion>
 
         <FilterAccordion
-          label="Experience"
+          label={strategyWording.text("peopleFilterSidebar.experience")}
           selected={[
             ...tagsOf(filter.yearsInCurrentRole, facets?.yearsInCurrentRole).map((tag) => ({
               ...tag,
-              label: `In role ${tag.label.toLowerCase()}`,
+              label: strategyWording.text("peopleFilterSidebar.inRoleLabel", { label: tag.label.toLowerCase() }),
             })),
             ...tagsOf(filter.yearsOfExperience, facets?.yearsOfExperience).map((tag) => ({
               value: `total:${tag.value}`,
-              label: `Career ${tag.label.toLowerCase()}`,
+              label: strategyWording.text("peopleFilterSidebar.careerLabel", { label: tag.label.toLowerCase() }),
             })),
           ]}
           onRemove={(value) =>
@@ -368,7 +367,7 @@ export function PeopleFilterSidebar({
           onReset={() => onChange({ ...filter, yearsInCurrentRole: [], yearsOfExperience: [] })}
         >
           <Stack>
-            <Label>Years in current role</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.yearsInCurrentRole")}</Label>
             {filter.recentlyChangedJobs ? (
               <Hint>{strategyWording.text("peopleFilterSidebar.notWithChangedJobsIn")}</Hint>
             ) : (
@@ -379,7 +378,7 @@ export function PeopleFilterSidebar({
                 onToggle={(value) => toggleValue("yearsInCurrentRole", value)}
               />
             )}
-            <Label>Total years of experience</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.totalYearsOfExperience")}</Label>
             <CheckRows
               options={facets?.yearsOfExperience}
               unavailable={facetsError}
@@ -390,7 +389,7 @@ export function PeopleFilterSidebar({
         </FilterAccordion>
 
         <FilterAccordion
-          label="Skills & keyword"
+          label={strategyWording.text("peopleFilterSidebar.skillsKeyword")}
           selected={[...tagsOf(filter.skills), ...(filter.keyword ? [{ value: "keyword", label: filter.keyword }] : [])]}
           onRemove={(value) => (value === "keyword" ? onChange({ ...filter, keyword: null }) : removeFrom("skills", value))}
           open={open === "skills"}
@@ -401,25 +400,25 @@ export function PeopleFilterSidebar({
             <TagListInput
               values={filter.skills}
               onChange={(skills) => onChange({ ...filter, skills })}
-              placeholder="IFRS, Treasury…"
-              ariaLabel="Skills"
+              placeholder={strategyWording.text("peopleFilterSidebar.ifrsTreasury")}
+              ariaLabel={strategyWording.text("peopleFilterSidebar.skills")}
               maxItems={50}
             />
-            <Label>Keyword anywhere on the profile</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.keywordAnywhereOnTheProfile")}</Label>
             <input
               value={filter.keyword ?? ""}
               onChange={(event) => onChange({ ...filter, keyword: event.target.value || null })}
-              placeholder="e.g. IPO"
-              aria-label="Keyword"
+              placeholder={strategyWording.text("peopleFilterSidebar.keywordPlaceholder")}
+              aria-label={strategyWording.text("peopleFilterSidebar.keyword")}
               maxLength={500}
               className="h-8 w-full rounded-md border border-u-border-strong bg-u-raised px-[10px] text-note text-u-text outline-none placeholder:text-u-text3"
             />
-            <Hint>{BOOLEAN_HINT}</Hint>
+            <Hint>{strategyWording.text("peopleFilterSidebar.booleanHint")}</Hint>
           </Stack>
         </FilterAccordion>
 
         <FilterAccordion
-          label="Languages & education"
+          label={strategyWording.text("peopleFilterSidebar.languagesEducation")}
           selected={[
             ...filter.languages.map((language) => ({ value: `lang:${language.language}`, label: language.language })),
             ...tagsOf(filter.education),
@@ -437,7 +436,7 @@ export function PeopleFilterSidebar({
           onReset={() => onChange({ ...filter, languages: [], education: [] })}
         >
           <Stack>
-            <Label>Languages spoken</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.languagesSpoken")}</Label>
             <TagListInput
               values={filter.languages.map((language) => language.language)}
               onChange={(names) =>
@@ -452,23 +451,23 @@ export function PeopleFilterSidebar({
                   ),
                 })
               }
-              placeholder="Arabic, French…"
-              ariaLabel="Languages"
+              placeholder={strategyWording.text("peopleFilterSidebar.arabicFrench")}
+              ariaLabel={strategyWording.text("peopleFilterSidebar.languages")}
               maxItems={20}
             />
-            <Label>School or degree</Label>
+            <Label>{strategyWording.text("peopleFilterSidebar.schoolOrDegree")}</Label>
             <TagListInput
               values={filter.education}
               onChange={(education) => onChange({ ...filter, education })}
-              placeholder="INSEAD, MBA…"
-              ariaLabel="Schools or degrees"
+              placeholder={strategyWording.text("peopleFilterSidebar.inseadMba")}
+              ariaLabel={strategyWording.text("peopleFilterSidebar.schoolsOrDegrees")}
               maxItems={50}
             />
           </Stack>
         </FilterAccordion>
 
         <FilterAccordion
-          label="Contact on file"
+          label={strategyWording.text("peopleFilterSidebar.contactOnFile")}
           selected={tagsOf(filter.contactTypes, CONTACT_TYPES)}
           onRemove={(value) => removeFrom("contactTypes", value)}
           open={open === "contact"}
@@ -495,10 +494,10 @@ export function PeopleFilterSidebar({
           className="flex w-full items-center justify-center gap-2 rounded-[7px] bg-u-accent-solid px-4 py-2.5 text-note font-semibold text-white transition hover:brightness-105 disabled:opacity-40"
         >
           <Icon d={ICONS.search} size={14} />
-          {searching ? "Searching…" : "Search"}
+          {searching ? strategyWording.text("peopleFilterSidebar.searching") : strategyWording.text("peopleFilterSidebar.search")}
         </button>
         <p className="mt-1.5 text-center text-meta text-u-text3">
-          The top 25
+          {strategyWording.text("peopleFilterSidebar.theTop25")}
         </p>
       </div>
     </FilterRail>
@@ -521,8 +520,12 @@ function MatchCount({ count, pending, isEmpty }: { count: PeopleCount | undefine
       ) : (
         <>
           <div className="flex items-center justify-between gap-2">
-            <span className="type-summary-label text-u-text3">People match</span>
-            {pending && <span className="text-meta text-u-text3">Updating…</span>}
+            <span className="type-summary-label text-u-text3">
+              {strategyWording.text("peopleFilterSidebar.peopleMatch")}
+            </span>
+            {pending && <span className="text-meta text-u-text3">
+              {strategyWording.text("peopleFilterSidebar.updating")}
+            </span>}
           </div>
           <p
             className={cn(
@@ -535,11 +538,11 @@ function MatchCount({ count, pending, isEmpty }: { count: PeopleCount | undefine
           {count && count.total > 0 && (
             <dl
               className="mt-2.5 grid grid-cols-3 gap-1.5"
-              title="ContactOut's estimate of how many of them it holds each contact for"
+              title={strategyWording.text("peopleFilterSidebar.contactOutsEstimateOfHowMany")}
             >
-              <ContactStat icon={ICONS.mail} label="Work email" value={count.estimatedWorkEmails} />
-              <ContactStat icon={ICONS.mail} label="Personal" value={count.estimatedPersonalEmails} />
-              <ContactStat icon={ICONS.phone} label="Phone" value={count.estimatedPhones} />
+              <ContactStat icon={ICONS.mail} label={strategyWording.text("peopleFilterSidebar.workEmail")} value={count.estimatedWorkEmails} />
+              <ContactStat icon={ICONS.mail} label={strategyWording.text("peopleFilterSidebar.personal")} value={count.estimatedPersonalEmails} />
+              <ContactStat icon={ICONS.phone} label={strategyWording.text("peopleFilterSidebar.phone")} value={count.estimatedPhones} />
             </dl>
           )}
         </>

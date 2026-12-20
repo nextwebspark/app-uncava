@@ -11,6 +11,7 @@ import { KeywordFilter } from "./KeywordFilter";
 import { OffLimitsFilter } from "./OffLimitsFilter";
 import { RangeFilter } from "./RangeFilter";
 import { appliedRange } from "../lib/filterRanges";
+import { strategyWording } from "../wording";
 
 /** Which accordion keys exist, in the order the rail renders them. */
 type AccordionKey = "location" | "employees" | "revenue" | "industry" | "segments" | "offlimits";
@@ -118,10 +119,10 @@ export function FilterSidebar({
   };
 
   return (
-    <FilterRail label="Filters" onClose={onClose} width="narrow">
+    <FilterRail label={strategyWording.text("filterSidebar.filters")} onClose={onClose} width="narrow">
       <div className="min-h-0 flex-1 overflow-y-auto">
         <FilterAccordion
-          label="Location"
+          label={strategyWording.text("filterSidebar.location")}
           selected={tagsOf("countries")}
           onRemove={(value) => toggleValue("countries", value)}
           open={open === "location"}
@@ -147,7 +148,7 @@ export function FilterSidebar({
         </FilterAccordion>
 
         <FilterAccordion
-          label="# Employees"
+          label={strategyWording.text("filterSidebar.employees")}
           selected={[...rangeTag(filter.employeeRange), ...tagsOf("employeeBands")]}
           onRemove={(value) => removeBandOrRange("employee", value)}
           open={open === "employees"}
@@ -165,7 +166,7 @@ export function FilterSidebar({
         </FilterAccordion>
 
         <FilterAccordion
-          label="Revenue"
+          label={strategyWording.text("filterSidebar.revenue")}
           selected={[...rangeTag(filter.revenueRange), ...tagsOf("revenueBands")]}
           onRemove={(value) => removeBandOrRange("revenue", value)}
           open={open === "revenue"}
@@ -179,21 +180,22 @@ export function FilterSidebar({
             range={filter.revenueRange}
             onToggleBand={(value) => toggleValue("revenueBands", value)}
             onRangeChange={(range) => setRange("revenue", range)}
-            minPlaceholder="Min $"
-            maxPlaceholder="Max $"
+            minPlaceholder={strategyWording.text("filterSidebar.min")}
+            maxPlaceholder={strategyWording.text("filterSidebar.max")}
             footnote={
               /* Nine companies in ten publish no revenue figure, so any band silently drops them.
                  The Unknown row is the only way to reach those, and this line is why it exists. */
               <p className="font-sans text-[11px] leading-relaxed text-u-text3">
-                Most companies publish no revenue figure. Tick{" "}
-                <b className="text-u-text2">Unknown</b> to keep them in scope.
+                {strategyWording.rich("filterSidebar.mostCompaniesPublishNoRevenue", {}, {
+                  b: (chunks) => <b className="text-u-text2">{chunks}</b>,
+                })}
               </p>
             }
           />
         </FilterAccordion>
 
         <FilterAccordion
-          label="Industry & Keywords"
+          label={strategyWording.text("filterSidebar.industryKeywords")}
           selected={industryTags()}
           onRemove={removeIndustryOrKeyword}
           open={open === "industry"}
@@ -222,7 +224,7 @@ export function FilterSidebar({
         </FilterAccordion>
 
         <FilterAccordion
-          label="Market Segments"
+          label={strategyWording.text("filterSidebar.marketSegments")}
           selected={tagsOf("marketSegments")}
           onRemove={(value) => toggleValue("marketSegments", value)}
           open={open === "segments"}
@@ -249,7 +251,7 @@ export function FilterSidebar({
         </FilterAccordion>
 
         <FilterAccordion
-          label="Off-limits"
+          label={strategyWording.text("filterSidebar.offLimits")}
           selected={offLimits.map((company) => ({
             value: company.apolloAccountId,
             label: company.companyName,

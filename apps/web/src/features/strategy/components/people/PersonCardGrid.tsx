@@ -3,6 +3,7 @@ import { SelectionCheckbox } from "../../../../components/ui/SelectionCheckbox";
 import type { PersonResult } from "../../api/types";
 import { PersonCard, PersonCardSkeleton } from "./PersonCard";
 import { formatNumber } from "../../../../lib/language/format";
+import { strategyWording } from "../../wording";
 
 const SKELETON_CARDS = 8;
 
@@ -44,7 +45,7 @@ export function PersonCardGrid({
           <SelectionCheckbox
             checked={tickable.length > 0 && tickedCount === tickable.length}
             indeterminate={tickedCount > 0 && tickedCount < tickable.length}
-            label="Select everyone on this list"
+            label={strategyWording.text("common.selectEveryoneOnThisList")}
             onChange={() =>
               onRowSelectionChange(
                 tickedCount === tickable.length
@@ -54,11 +55,14 @@ export function PersonCardGrid({
             }
           />
           <span>
-            {formatNumber(people.length)} of {formatNumber(total)} people
+            {strategyWording.text("personCardGrid.peopleCountOfTotalPeople", {
+              peopleCount: formatNumber(people.length),
+              total: formatNumber(total),
+            })}
           </span>
         </div>
       )}
-      <ul aria-label="People" className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3 px-1 pb-3">
+      <ul aria-label={strategyWording.text("personCardGrid.people")} className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3 px-1 pb-3">
         {people.map((person) => (
           <li key={person.linkedinSlug} className="flex">
             <PersonCard

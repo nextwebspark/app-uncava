@@ -63,7 +63,7 @@ export function SaveSearchMenu({
   return (
     <Popover
       width={360}
-      title="Save Search"
+      title={strategyWording.text("saveSearchMenu.saveSearch")}
       triggerClassName={TOOLBAR_MENU}
       trigger={() => (
         <>
@@ -72,7 +72,7 @@ export function SaveSearchMenu({
             size={15}
             className="flex-none"
           />
-          <ToolbarLabel>Save Search</ToolbarLabel>
+          <ToolbarLabel>{strategyWording.text("saveSearchMenu.saveSearch")}</ToolbarLabel>
           {searches.length > 0 && <span className={TOOLBAR_COUNT_ACCENT}>{searches.length}</span>}
         </>
       )}
@@ -84,8 +84,8 @@ export function SaveSearchMenu({
               value={name}
               onChange={(event) => setName(event.target.value)}
               onKeyDown={(event) => event.key === "Enter" && submit()}
-              placeholder="Name this search…"
-              aria-label="Name this search"
+              placeholder={strategyWording.text("saveSearchMenu.nameThisSearch")}
+              aria-label={strategyWording.text("saveSearchMenu.nameThisSearchLabel")}
               maxLength={120}
               className="w-full rounded-[7px] border border-u-border-strong bg-u-raised px-2.5 py-[7px] font-sans text-[13px] text-u-text outline-none placeholder:text-u-text3 focus:border-u-text3"
             />
@@ -95,11 +95,11 @@ export function SaveSearchMenu({
               disabled={saving || name.trim().length === 0}
               className="flex-none rounded-[7px] border border-u-accent bg-u-accent-tint px-2.5 py-[7px] font-sans text-[12.5px] font-semibold text-u-accent transition hover:brightness-105 disabled:opacity-40"
             >
-              Save
+              {strategyWording.text("saveSearchMenu.save")}
             </button>
           </div>
 
-          <div className="flex items-center gap-1 px-1 pb-1" role="radiogroup" aria-label="Who can see it">
+          <div className="flex items-center gap-1 px-1 pb-1" role="radiogroup" aria-label={strategyWording.text("saveSearchMenu.whoCanSeeIt")}>
             {(["SHARED", "PRIVATE"] as const).map((tier) => (
               <button
                 key={tier}
@@ -114,7 +114,7 @@ export function SaveSearchMenu({
                 )}
               >
                 <Icon d={tier === "PRIVATE" ? ICONS.lock : ICONS.members} size={12} />
-                {tier === "PRIVATE" ? "Only me" : "The team"}
+                {tier === "PRIVATE" ? strategyWording.text("saveSearchMenu.onlyMe") : strategyWording.text("saveSearchMenu.theTeam")}
               </button>
             ))}
           </div>
@@ -124,7 +124,7 @@ export function SaveSearchMenu({
           {/* A radiogroup, not a tablist: it is the same two-chip control as the tier picker above,
               and a tablist owes the reader aria-controls, a labelled panel and arrow-key movement
               that a pair of chips in a dropdown does not otherwise need. */}
-          <div className="flex items-center gap-1 px-1 pb-1.5" role="radiogroup" aria-label="Which searches">
+          <div className="flex items-center gap-1 px-1 pb-1.5" role="radiogroup" aria-label={strategyWording.text("saveSearchMenu.whichSearches")}>
             {(["mine", "shared"] as const).map((id) => (
               <button
                 key={id}
@@ -138,7 +138,7 @@ export function SaveSearchMenu({
                   selected === id ? "bg-u-raised font-semibold text-u-text" : "text-u-text3 hover:text-u-text2",
                 )}
               >
-                {id === "mine" ? "Mine" : "Shared"} ({id === "mine" ? mine.length : shared.length})
+                {strategyWording.text("saveSearchMenu.tab", { tab: id, count: id === "mine" ? mine.length : shared.length })}
               </button>
             ))}
           </div>

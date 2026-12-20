@@ -1,13 +1,13 @@
+import { contactLookupWording } from "../wording";
 import { useQuery } from "@tanstack/react-query";
 import { CONTACT_LOOKUP_CONFIG_KEY, getContactLookupConfig, type ContactLookupConfig } from "../api/contactLookupApi";
 
-export const LOOKUP_TURNED_OFF_REASON =
-  "Contact lookup is turned off for this workspace. An admin can turn it on in Settings → Data & retention.";
+export const lookupTurnedOffReason = () => contactLookupWording.text("useContactLookupConfig.turnedOff");
 
 /** Why the Find buttons are drawn disabled (#1480), or null while lookup runs here or is not offered at all. */
 export function lookupOffReasonOf(config: ContactLookupConfig | undefined): string | null {
   if (!config?.offered || config.enabled) return null;
-  return LOOKUP_TURNED_OFF_REASON;
+  return lookupTurnedOffReason();
 }
 
 /**

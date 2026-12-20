@@ -1,3 +1,4 @@
+import { lazily } from "../../../lib/lazily";
 import {
   columnOrderingFeature,
   columnPinningFeature,
@@ -16,6 +17,7 @@ import { DetailPill } from "../../../components/ui/DetailList";
 import { TruncatedText } from "../../../components/ui/TruncatedText";
 import type { PersonResult } from "../api/types";
 import { ContactAvailabilityMarks, PersonLinks } from "../components/people/PersonLinks";
+import { strategyWording } from "../wording";
 
 /** Registered for the shared grid's shape only: nothing sorts, since ContactOut states no order but its own. */
 export const personTableFeatures = tableFeatures({
@@ -34,10 +36,11 @@ const helper = createColumnHelper<typeof personTableFeatures, PersonResult>();
  * universe grid puts the executive, their employer with its logo, and the LinkedIn marks in a Links
  * column rather than beside a name — the same reading, before and after someone is filed.
  */
-export const personColumns = helper.columns([
+export const personColumnsOf = lazily(() =>
+  helper.columns([
   helper.accessor((person) => person.fullName ?? person.linkedinSlug, {
     id: "name",
-    header: "Person",
+    header: strategyWording.text("personColumns.person"),
     enableHiding: false,
     enableSorting: false,
     meta: { share: 20, min: 220 },
@@ -51,7 +54,7 @@ export const personColumns = helper.columns([
 
   helper.display({
     id: "links",
-    header: "Links",
+    header: strategyWording.text("personColumns.links"),
     enableSorting: false,
     meta: { share: 0, min: 88 },
     cell: (info) => <PersonLinks person={info.row.original} reserve />,
@@ -59,7 +62,7 @@ export const personColumns = helper.columns([
 
   helper.accessor("title", {
     id: "title",
-    header: "Title",
+    header: strategyWording.text("personColumns.title"),
     enableSorting: false,
     meta: { share: 18, min: 160 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
@@ -67,7 +70,7 @@ export const personColumns = helper.columns([
 
   helper.accessor("companyName", {
     id: "company",
-    header: "Company",
+    header: strategyWording.text("personColumns.company"),
     enableSorting: false,
     meta: { share: 20, min: 200 },
     cell: (info) => {
@@ -90,7 +93,7 @@ export const personColumns = helper.columns([
 
   helper.accessor("location", {
     id: "location",
-    header: "Location",
+    header: strategyWording.text("personColumns.location"),
     enableSorting: false,
     meta: { share: 16, min: 150 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
@@ -98,15 +101,15 @@ export const personColumns = helper.columns([
 
   helper.accessor((person) => person.career.length, {
     id: "experience",
-    header: "Experience",
+    header: strategyWording.text("personColumns.experience"),
     enableSorting: false,
     meta: { share: 8, min: 96 },
-    cell: (info) => <DataGridCell value={info.getValue() > 0 ? `${info.getValue()} roles` : null} />,
+    cell: (info) => <DataGridCell value={info.getValue() > 0 ? strategyWording.text("personColumns.roleCount", { count: info.getValue() }) : null} />,
   }),
 
   helper.display({
     id: "contact",
-    header: "Contact",
+    header: strategyWording.text("personColumns.contact"),
     enableSorting: false,
     meta: { share: 0, min: 96 },
     cell: (info) => <ContactAvailabilityMarks person={info.row.original} />,
@@ -114,12 +117,13 @@ export const personColumns = helper.columns([
 
   helper.accessor("held", {
     id: "held",
-    header: "Status",
+    header: strategyWording.text("personColumns.status"),
     enableSorting: false,
     meta: { share: 0, min: 104 },
     cell: (info) =>
-      info.getValue() ? <DetailPill label="In mandate" className="bg-u-accent-tint text-u-accent" /> : null,
+      info.getValue() ? <DetailPill label={strategyWording.text("common.inMandate")} className="bg-u-accent-tint text-u-accent" /> : null,
   }),
-]);
+  ]),
+);
 
 export const PERSON_COLUMN_PINNING: ColumnPinningState = { start: ["name"], end: [] };

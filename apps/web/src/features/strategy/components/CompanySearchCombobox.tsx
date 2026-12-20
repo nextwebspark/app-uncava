@@ -61,8 +61,8 @@ export function CompanySearchCombobox({
         aria-autocomplete="list"
         aria-activedescendant={showList ? `${listId}-${list.active}` : undefined}
         value={draft}
-        placeholder="Search companies…"
-        aria-label="Search companies"
+        placeholder={strategyWording.text("companySearchCombobox.searchCompanies")}
+        aria-label={strategyWording.text("common.searchCompaniesLabel")}
         onChange={(event) => {
           setDraft(event.target.value);
           list.setActive(0);

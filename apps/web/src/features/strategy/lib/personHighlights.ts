@@ -1,6 +1,7 @@
 import type { CandidateCareerEntry } from "../../candidates/api/types";
 import { isCurrent, parsePeriod, tenureOf } from "../../candidates/lib/careerTimeline";
 import type { PersonResult } from "../api/types";
+import { strategyWording } from "../wording";
 
 /**
  * What a People card says at a glance, read from the profile a search already bought. Built on the
@@ -57,6 +58,6 @@ export function signalsOf(person: PersonResult, limit = 3): PersonSignals {
   );
   all.push(...languages);
   const certifications = person.details?.certifications.length ?? 0;
-  if (certifications > 0) all.push(`${certifications} ${certifications === 1 ? "certification" : "certifications"}`);
+  if (certifications > 0) all.push(strategyWording.text("personHighlights.certificationCount", { certifications }));
   return { chips: all.slice(0, limit), overflow: Math.max(0, all.length - limit) };
 }

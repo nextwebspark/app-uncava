@@ -8,6 +8,7 @@ import { cn } from "../../../../lib/cn";
 import type { PersonResult } from "../../api/types";
 import { currentTenure, previousRoles, signalsOf, totalYears } from "../../lib/personHighlights";
 import { ContactAvailabilityMarks, PersonLinks } from "./PersonLinks";
+import { strategyWording } from "../../wording";
 
 /**
  * One person as a card: a face large enough to recognise, the seat held now and for how long, where
@@ -36,7 +37,7 @@ export function PersonCard({
   const signals = signalsOf(person);
   const candidateFacts: { icon: string; text: string | null }[] = [
     { icon: ICONS.mapPin, text: person.location },
-    { icon: ICONS.briefcase, text: years === null ? null : `${years} yrs experience` },
+    { icon: ICONS.briefcase, text: years === null ? null : strategyWording.text("personCard.yearsExperience", { years }) },
     { icon: ICONS.trendingUp, text: person.details?.seniority ?? null },
   ];
   const facts = candidateFacts.filter((fact): fact is { icon: string; text: string } => Boolean(fact.text));
@@ -57,14 +58,14 @@ export function PersonCard({
               !selected && "opacity-100 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100",
             )}
           >
-            <SelectionCheckbox checked={selected} label={`Select ${name}`} onChange={onToggle} />
+            <SelectionCheckbox checked={selected} label={strategyWording.text("personCard.selectName", { name })} onChange={onToggle} />
           </span>
         ) : (
           <span />
         )}
         <span className="flex items-center gap-2">
           <ContactAvailabilityMarks person={person} />
-          {person.held && <DetailPill label="In mandate" className="bg-u-accent-tint text-u-accent" />}
+          {person.held && <DetailPill label={strategyWording.text("common.inMandate")} className="bg-u-accent-tint text-u-accent" />}
         </span>
       </div>
 
@@ -105,8 +106,7 @@ export function PersonCard({
           </div>
           {tenure && (
             <p className="mt-1 font-mono text-[11px] text-u-text3">
-              In role since {tenure.since}
-              {tenure.length && ` · ${tenure.length}`}
+              {strategyWording.text("personCard.inRoleSince", { since: tenure.since, hasLength: tenure.length ? "yes" : "no", length: tenure.length ?? "" })}
             </p>
           )}
         </div>
@@ -126,7 +126,7 @@ export function PersonCard({
       {previous.length > 0 && (
         <div className="mt-3">
           <div className="mb-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-u-text3">
-            Previously
+            {strategyWording.text("personCard.previously")}
           </div>
           <ul className="flex flex-col gap-0.5">
             {previous.map((post, index) => (
@@ -159,7 +159,7 @@ export function PersonCard({
           <PersonLinks person={person} />
         </span>
         <span aria-hidden className="inline-flex items-center gap-0.5 text-[12px] font-medium text-u-accent">
-          View profile
+          {strategyWording.text("personCard.viewProfile")}
           <Icon d={ICONS.chevronRight} size={13} />
         </span>
       </div>

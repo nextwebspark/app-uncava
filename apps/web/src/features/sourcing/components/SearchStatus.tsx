@@ -1,8 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 import type { SourcingRun } from "../api/sourcingApi";
-import { consideredOf, secondsLeftOf, timeLeftLine } from "../lib/searchProgress";
-import { peopleOf } from "../lib/sourcingSummary";
+import { consideredOf, secondsLeftOf, timeLeftOf } from "../lib/searchProgress";
 import { sourcingWording } from "../wording";
 
 /** What the panel is doing now, in the order it happens. */
@@ -61,17 +60,22 @@ function PhaseLine({ phase }: { phase: SearchPhase }) {
             onClick={phase.onRetry}
             className="ml-1 h-6 rounded-md border border-u-border-strong px-2 text-note font-medium hover:bg-u-raised"
           >
-            Try again
+            {sourcingWording.text("searchStatus.tryAgain")}
           </button>
         </>
       );
     case "counting":
       return (
         <span className="text-u-text2">
-          <span className="font-medium">Counting who matches at each company</span>
-          <span className="text-u-text3"> · free, nothing is bought</span>
-          {elapsed >= 3 && <span className="font-mono tabular-nums text-u-text3"> · {elapsed}s</span>}
-          {elapsed >= 20 && <span className="text-u-text3"> · still working</span>}
+          {sourcingWording.rich(
+            "searchStatus.countingLine",
+            { showElapsed: elapsed >= 3 ? "yes" : "no", elapsed, slow: elapsed >= 20 ? "yes" : "no" },
+            {
+              strong: (chunks) => <span className="font-medium">{chunks}</span>,
+              mono: (chunks) => <span className="font-mono tabular-nums text-u-text3">{chunks}</span>,
+              dim: (chunks) => <span className="text-u-text3">{chunks}</span>,
+            },
+          )}
         </span>
       );
     case "searching": {
@@ -80,27 +84,33 @@ function PhaseLine({ phase }: { phase: SearchPhase }) {
       return (
         <>
           <span className="text-u-text2">
-            <span className="font-medium text-u-text">
-              Searching · {run.companiesDone} of {run.companiesTotal} done
-            </span>
-            <span className="font-mono text-u-text3">
-              {" "}
-              · {peopleOf(run.suggested)} fit so far
-              {considered > 0 && ` · ${considered} looked at`}
-            </span>
-            <span className="text-u-text3"> · {timeLeftLine(secondsLeftOf(run, phase.parallelism, now))}</span>
+            {sourcingWording.rich(
+              "searchStatus.searchingLine",
+              {
+                done: run.companiesDone,
+                total: run.companiesTotal,
+                people: run.suggested,
+                considered,
+                ...timeLeftOf(secondsLeftOf(run, phase.parallelism, now)),
+              },
+              {
+                strong: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
+                mono: (chunks) => <span className="font-mono text-u-text3">{chunks}</span>,
+                dim: (chunks) => <span className="text-u-text3">{chunks}</span>,
+              },
+            )}
           </span>
           <button
             type="button"
             onClick={phase.onStop}
             disabled={phase.stopping}
-            title="Companies already being searched finish; the rest are left"
+            title={sourcingWording.text("searchStatus.companiesAlreadyBeingSearchedFinish")}
             className={cn(
               "ml-1 h-6 rounded-md border border-u-border-strong px-2 text-note font-medium hover:bg-u-raised",
               "disabled:opacity-50",
             )}
           >
-            {phase.stopping ? "Stopping…" : "Stop"}
+            {phase.stopping ? sourcingWording.text("searchStatus.stopping") : sourcingWording.text("searchStatus.stop")}
           </button>
         </>
       );
@@ -108,8 +118,7 @@ function PhaseLine({ phase }: { phase: SearchPhase }) {
     case "found":
       return (
         <span className="font-mono text-u-text3">
-          {phase.fits} fit the role
-          {phase.more > 0 && ` · ${phase.more} more found`}
+          {sourcingWording.text("searchStatus.found", { fits: phase.fits, more: phase.more })}
         </span>
       );
     case "ready":

@@ -29,7 +29,6 @@ import { PERSON_FILING_STAGES } from "../../../triage/lib/triageStages";
 import type { PersonDetails, PersonResult } from "../../api/types";
 import { PersonLinks } from "./PersonLinks";
 import { strategyWording } from "../../wording";
-import { formatList } from "../../../../lib/language/format";
 
 /**
  * A search hit read in the candidate drawer's own shape, from the page already bought, so opening it
@@ -52,7 +51,7 @@ export function PersonPreviewDrawer({
   adding: boolean;
 }) {
   return (
-    <Drawer open={person !== null} onClose={onClose} wide label={person?.fullName ?? "Person"}>
+    <Drawer open={person !== null} onClose={onClose} wide label={person?.fullName ?? strategyWording.text("personPreviewDrawer.person")}>
       {person && (
         <PersonProfile projectId={projectId} person={person} onClose={onClose} onAdd={onAdd} adding={adding} />
       )}
@@ -83,12 +82,12 @@ function PersonProfile({
 
   const companyFacts = company
     ? presentFacts([
-        ["Industry", company.industry],
-        ["Size", company.size],
-        ["Headquarters", company.headquarter],
-        ["Country", company.country],
-        ["Founded", company.foundedYear?.toString() ?? null],
-        ["Revenue", company.revenue],
+        [strategyWording.text("personPreviewDrawer.industryFact"), company.industry],
+        [strategyWording.text("personPreviewDrawer.sizeFact"), company.size],
+        [strategyWording.text("personPreviewDrawer.headquartersFact"), company.headquarter],
+        [strategyWording.text("personPreviewDrawer.countryFact"), company.country],
+        [strategyWording.text("personPreviewDrawer.foundedFact"), company.foundedYear?.toString() ?? null],
+        [strategyWording.text("personPreviewDrawer.revenueFact"), company.revenue],
       ])
     : [];
   const hasCompanyFold =
@@ -119,10 +118,12 @@ function PersonProfile({
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <DetailPill label={source.label} className={source.className} />
-              {person.held && <DetailPill label="In mandate" className="bg-u-accent-tint text-u-accent" />}
+              {person.held && <DetailPill label={strategyWording.text("common.inMandate")} className="bg-u-accent-tint text-u-accent" />}
               {details?.updatedAt && (
                 <span className="font-mono text-[11px] text-u-text3">
-                  Profile updated {details.updatedAt.slice(0, 10)}
+                  {strategyWording.text("personPreviewDrawer.profileUpdated", {
+                    updatedAt: details.updatedAt.slice(0, 10),
+                  })}
                 </span>
               )}
             </div>
@@ -132,8 +133,8 @@ function PersonProfile({
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5">
         <div className="-mb-1 flex justify-end gap-3 pt-2.5">
-          <FoldAllButton label="Expand all" onClick={() => sections.setAll(true)} />
-          <FoldAllButton label="Collapse all" onClick={() => sections.setAll(false)} />
+          <FoldAllButton label={strategyWording.text("personPreviewDrawer.expandAll")} onClick={() => sections.setAll(true)} />
+          <FoldAllButton label={strategyWording.text("personPreviewDrawer.collapseAll")} onClick={() => sections.setAll(false)} />
         </div>
 
         {person.companyName && (
@@ -151,17 +152,17 @@ function PersonProfile({
         )}
 
         {hasCompanyFold && (
-          <CollapsibleSection {...fold("company")} title="Company" summary={company?.industry ?? null}>
+          <CollapsibleSection {...fold("company")} title={strategyWording.text("personPreviewDrawer.company")} summary={company?.industry ?? null}>
             {companyFacts.length > 0 && <FactGrid facts={companyFacts} />}
             {company?.overview && (
               <p className="mt-3 whitespace-pre-line text-[13px]/[1.6] text-u-text2">{company.overview}</p>
             )}
-            {company && company.specialties.length > 0 && <PillRow label="Specialties" values={company.specialties} />}
+            {company && company.specialties.length > 0 && <PillRow label={strategyWording.text("personPreviewDrawer.specialties")} values={company.specialties} />}
           </CollapsibleSection>
         )}
 
         {person.about && (
-          <CollapsibleSection {...fold("summary")} title="Summary" summary={person.about.slice(0, 100)}>
+          <CollapsibleSection {...fold("summary")} title={strategyWording.text("personPreviewDrawer.summary")} summary={person.about.slice(0, 100)}>
             <p className="whitespace-pre-line text-[13px]/[1.6] text-u-text2">{person.about}</p>
           </CollapsibleSection>
         )}
@@ -169,7 +170,7 @@ function PersonProfile({
         {person.career.length > 0 && (
           <CollapsibleSection
             {...fold("experience")}
-            title="Experience"
+            title={strategyWording.text("personPreviewDrawer.experience")}
             count={person.career.length}
             summary={careerSummary(person.career)}
           >
@@ -180,7 +181,7 @@ function PersonProfile({
         {person.education.length > 0 && (
           <CollapsibleSection
             {...fold("education")}
-            title="Education"
+            title={strategyWording.text("personPreviewDrawer.education")}
             count={person.education.length}
             summary={person.education[0].school ?? person.education[0].degree}
           >
@@ -194,11 +195,11 @@ function PersonProfile({
         {(person.languages.length > 0 || person.skills.length > 0) && (
           <CollapsibleSection
             {...fold("background")}
-            title="Skills & languages"
+            title={strategyWording.text("personPreviewDrawer.skillsLanguages")}
             summary={[...person.languages, ...person.skills].slice(0, 3).join(", ")}
           >
-            {person.languages.length > 0 && <PillRow label="Languages" values={person.languages} />}
-            {person.skills.length > 0 && <PillRow label="Skills" values={person.skills} />}
+            {person.languages.length > 0 && <PillRow label={strategyWording.text("personPreviewDrawer.languages")} values={person.languages} />}
+            {person.skills.length > 0 && <PillRow label={strategyWording.text("personPreviewDrawer.skills")} values={person.skills} />}
           </CollapsibleSection>
         )}
 
@@ -247,12 +248,14 @@ function ContactSection({ projectId, person, fold }: { projectId: string; person
   });
   const lookup = useContactLookupConfig(candidateId !== null);
 
-  const availability = availabilityLine(person.details);
-  if (candidateId === null && !availability) return null;
+  const contacts = heldContactsOf(person.details);
+  if (candidateId === null && !contacts) return null;
 
   let body: ReactNode;
   if (candidateId === null) {
-    body = <p className="text-[13px]/[1.6] text-u-text2">{availability} Add them to the mandate to find it.</p>;
+    body = contacts && (
+      <p className="text-[13px]/[1.6] text-u-text2">{strategyWording.text("personPreviewDrawer.contactsHeldAddToFind", contacts)}</p>
+    );
   } else if (candidate.data) {
     body = (
       <ContactPanel
@@ -267,28 +270,26 @@ function ContactSection({ projectId, person, fold }: { projectId: string; person
   } else {
     body = (
       <p className="font-mono text-[12px] text-u-text3">
-        {candidate.isError ? strategyWording.text("personPreviewDrawer.theirContactsCouldNotBe") : "Loading contacts…"}
+        {candidate.isError ? strategyWording.text("personPreviewDrawer.theirContactsCouldNotBe") : strategyWording.text("personPreviewDrawer.loadingContacts")}
       </p>
     );
   }
 
   return (
-    <CollapsibleSection {...fold} title="Contact" summary={candidateId === null ? availability : null}>
+    <CollapsibleSection {...fold} title={strategyWording.text("personPreviewDrawer.contact")} summary={candidateId === null && contacts ? strategyWording.text("personPreviewDrawer.contactsHeld", contacts) : null}>
       {body}
     </CollapsibleSection>
   );
 }
 
-function availabilityLine(details: PersonDetails | null): string | null {
+/** @untranslated `held` is a select key naming the channels ContactOut holds. */
+function heldContactsOf(details: PersonDetails | null): { held: string; count: number } | null {
   const flags = details?.contactAvailability;
   if (!flags) return null;
-  const held = [
-    flags.workEmail && "a work email",
-    flags.personalEmail && "a personal email",
-    flags.phone && "a phone number",
-  ].filter((kind): kind is string => Boolean(kind));
+  const held = (["work", "personal", "phone"] as const).filter((channel) =>
+    channel === "work" ? flags.workEmail : channel === "personal" ? flags.personalEmail : flags.phone,
+  );
   if (held.length === 0) return null;
-  const listed = formatList(held);
-  return `ContactOut has ${listed} for this person.`;
+  return { held: held.join("And").replace(/And(\w)/g, (_, first: string) => `And${first.toUpperCase()}`), count: held.length };
 }
 

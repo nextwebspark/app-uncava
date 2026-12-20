@@ -81,7 +81,7 @@ export function IndustryFilter({
     <div className="flex flex-col gap-2.5">
       <TagCombobox
         listId={LIST_ID}
-        noun="industries"
+        kind="industries"
         tags={selected.map((value) => ({ value, label: leafOf(value)?.label ?? value }))}
         options={offered}
         emptyText={strategyWording.text("industryFilter.noIndustryMatchesThat")}
@@ -98,7 +98,7 @@ export function IndustryFilter({
             <span className="flex items-center gap-1.5">
               <Icon d={SPARKLE} size={13} className="flex-none text-u-accent" />
               <span className="font-sans text-[12px] font-semibold text-u-text">
-                Adjacent Industries
+                {strategyWording.text("industryFilter.adjacentIndustries")}
               </span>
             </span>
             <span className="font-sans text-[11px] text-u-text3">
@@ -106,7 +106,7 @@ export function IndustryFilter({
             </span>
           </div>
 
-          <div role="group" aria-label="Adjacent Industries" className="flex flex-wrap gap-[6px]">
+          <div role="group" aria-label={strategyWording.text("industryFilter.adjacentIndustries")} className="flex flex-wrap gap-[6px]">
             {(showAllAdjacent ? adjacent : adjacent.slice(0, ADJACENT_SHOWN)).map((industry) => (
               <button
                 key={industry.value}
@@ -126,7 +126,9 @@ export function IndustryFilter({
               onClick={() => setShowAllAdjacent((shown) => !shown)}
               className="self-start font-sans text-[11px] text-u-text3 transition hover:text-u-text"
             >
-              {showAllAdjacent ? "Show fewer" : `+ ${adjacent.length - ADJACENT_SHOWN} more industries`}
+              {showAllAdjacent ? strategyWording.text("industryFilter.showFewer") : strategyWording.text("industryFilter.adjacentCountMoreIndustries", {
+                adjacentCount: adjacent.length - ADJACENT_SHOWN,
+              })}
             </button>
           )}
         </div>

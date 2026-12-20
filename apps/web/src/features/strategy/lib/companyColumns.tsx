@@ -1,3 +1,4 @@
+import { lazily } from "../../../lib/lazily";
 import {
   columnOrderingFeature,
   columnPinningFeature,
@@ -17,6 +18,7 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { NetworkMark } from "../../../components/ui/NetworkMark";
 import { formatMoney, formatOptionalNumber, joined } from "../../../lib/format";
 import type { CompanyResult, CompanySortField } from "../api/types";
+import { strategyWording } from "../wording";
 
 /**
  * No pagination, filtering or sorted row model: all three are the server's. Row selection is registered — keyed by
@@ -39,10 +41,11 @@ const helper = createColumnHelper<typeof companyTableFeatures, CompanyResult>();
  * they are unsortable by construction and the server's ORDER BY allowlist stays the eight it was
  * written for.
  */
-export const companyColumns = helper.columns([
+export const companyColumnsOf = lazily(() =>
+  helper.columns([
   helper.accessor("companyName", {
     id: "name",
-    header: "Company",
+    header: strategyWording.text("companyColumns.company"),
     enableHiding: false,
     // The floor covers a twenty-odd-character name: the tick box, logo and gutters eat 80px before a
     // letter draws.
@@ -60,14 +63,14 @@ export const companyColumns = helper.columns([
 
   helper.display({
     id: "links",
-    header: "Links",
+    header: strategyWording.text("companyColumns.links"),
     enableSorting: false,
     meta: { share: 0, min: 112 },
     cell: (info) => {
       const company = info.row.original;
       return (
         <span className="flex justify-start gap-1">
-          <CompanyLink url={company.website} icon={<Icon d={ICONS.globe} size={13} />} label="website" companyName={company.companyName} reserve />
+          <CompanyLink url={company.website} icon={<Icon d={ICONS.globe} size={13} />} label={strategyWording.text("companyColumns.website")} companyName={company.companyName} reserve />
           <CompanyLink
             url={company.companyLinkedinUrl}
             icon={<NetworkMark network="linkedin" size={14} />}
@@ -78,7 +81,7 @@ export const companyColumns = helper.columns([
           <CompanyLink
             url={company.facebookUrl}
             icon={<NetworkMark network="facebook" size={14} />}
-            label="Facebook"
+            label={strategyWording.text("companyColumns.facebook")}
             companyName={company.companyName}
             reserve
           />
@@ -90,7 +93,7 @@ export const companyColumns = helper.columns([
 
   helper.display({
     id: "fit",
-    header: "Fit",
+    header: strategyWording.text("companyColumns.fit"),
     enableSorting: false,
     meta: { share: 0, min: 44 },
     // No score yet; it fills in when AI Research lands.
@@ -99,28 +102,28 @@ export const companyColumns = helper.columns([
 
   helper.accessor("companyCountry", {
     id: "country",
-    header: "Country",
+    header: strategyWording.text("companyColumns.country"),
     meta: { share: 12, min: 82 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
   }),
 
   helper.accessor("industry", {
     id: "sector",
-    header: "Sector",
+    header: strategyWording.text("companyColumns.sector"),
     meta: { share: 18, min: 100 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
   }),
 
   helper.accessor("companyCity", {
     id: "location",
-    header: "City",
+    header: strategyWording.text("companyColumns.city"),
     meta: { share: 11, min: 82 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
   }),
 
   helper.accessor("annualRevenue", {
     id: "revenue",
-    header: "Revenue",
+    header: strategyWording.text("companyColumns.revenue"),
     meta: { share: 11, min: 82 },
     // 0 is Apollo's "unknown": the filter files it under Unknown and the sort sinks it, so the cell says so too.
     cell: (info) => <DataGridCell value={formatMoney(unknownWhenZero(info.getValue()))} />,
@@ -128,21 +131,21 @@ export const companyColumns = helper.columns([
 
   helper.accessor("numEmployees", {
     id: "employees",
-    header: "Employees",
+    header: strategyWording.text("companyColumns.employees"),
     meta: { share: 9, min: 74 },
     cell: (info) => <DataGridCell value={formatOptionalNumber(unknownWhenZero(info.getValue()))} />,
   }),
 
   helper.accessor("foundedYear", {
     id: "founded",
-    header: "Founded",
+    header: strategyWording.text("companyColumns.founded"),
     meta: { share: 5, min: 84 },
     cell: (info) => <DataGridCell value={info.getValue()?.toString() ?? null} />,
   }),
 
   helper.accessor("shortDescription", {
     id: "notes",
-    header: "Notes",
+    header: strategyWording.text("companyColumns.notes"),
     // Not in the server's sort allowlist: alphabetising a description answers no question.
     enableSorting: false,
     meta: { share: 12, min: 108 },
@@ -151,7 +154,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("companyPhone", {
     id: "phone",
-    header: "Phone",
+    header: strategyWording.text("companyColumns.phone"),
     enableSorting: false,
     meta: { share: 10, min: 120 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
@@ -159,7 +162,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("companyState", {
     id: "state",
-    header: "State",
+    header: strategyWording.text("companyColumns.state"),
     enableSorting: false,
     meta: { share: 10, min: 96 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
@@ -167,7 +170,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("companyAddress", {
     id: "address",
-    header: "Address",
+    header: strategyWording.text("companyColumns.address"),
     enableSorting: false,
     meta: { share: 16, min: 160 },
     cell: (info) => <DataGridCell value={info.getValue()} muted />,
@@ -175,7 +178,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("parentCompany", {
     id: "parent",
-    header: "Parent company",
+    header: strategyWording.text("companyColumns.parentCompany"),
     enableSorting: false,
     meta: { share: 12, min: 108 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
@@ -183,7 +186,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("totalFunding", {
     id: "totalFunding",
-    header: "Total funding",
+    header: strategyWording.text("companyColumns.totalFunding"),
     enableSorting: false,
     meta: { share: 10, min: 110 },
     cell: (info) => <DataGridCell value={formatMoney(info.getValue())} />,
@@ -191,7 +194,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("latestFunding", {
     id: "latestFunding",
-    header: "Latest funding",
+    header: strategyWording.text("companyColumns.latestFunding"),
     enableSorting: false,
     meta: { share: 11, min: 120 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
@@ -199,7 +202,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("latestFundingAmount", {
     id: "latestFundingAmount",
-    header: "Latest round",
+    header: strategyWording.text("companyColumns.latestRound"),
     enableSorting: false,
     meta: { share: 10, min: 110 },
     cell: (info) => <DataGridCell value={formatMoney(info.getValue())} />,
@@ -207,7 +210,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("lastRaisedAt", {
     id: "lastRaised",
-    header: "Last raised",
+    header: strategyWording.text("companyColumns.lastRaised"),
     enableSorting: false,
     meta: { share: 9, min: 104 },
     cell: (info) => <DataGridCell value={info.getValue()} />,
@@ -215,7 +218,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("numberOfRetailLocations", {
     id: "retailLocations",
-    header: "Retail locations",
+    header: strategyWording.text("companyColumns.retailLocations"),
     enableSorting: false,
     meta: { share: 9, min: 120 },
     cell: (info) => <DataGridCell value={formatOptionalNumber(info.getValue())} />,
@@ -223,7 +226,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("keywords", {
     id: "keywords",
-    header: "Keywords",
+    header: strategyWording.text("companyColumns.keywords"),
     enableSorting: false,
     meta: { share: 18, min: 160 },
     cell: (info) => <DataGridCell value={joined(info.getValue())} muted />,
@@ -231,7 +234,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("technologies", {
     id: "technologies",
-    header: "Technologies",
+    header: strategyWording.text("companyColumns.technologies"),
     enableSorting: false,
     meta: { share: 18, min: 160 },
     cell: (info) => <DataGridCell value={joined(info.getValue())} muted />,
@@ -239,7 +242,7 @@ export const companyColumns = helper.columns([
 
   helper.accessor("sicCodes", {
     id: "sicCodes",
-    header: "SIC codes",
+    header: strategyWording.text("companyColumns.sicCodes"),
     enableSorting: false,
     meta: { share: 10, min: 110 },
     cell: (info) => <DataGridCell value={joined(info.getValue())} />,
@@ -247,12 +250,13 @@ export const companyColumns = helper.columns([
 
   helper.accessor("naicsCodes", {
     id: "naicsCodes",
-    header: "NAICS codes",
+    header: strategyWording.text("companyColumns.naicsCodes"),
     enableSorting: false,
     meta: { share: 10, min: 120 },
     cell: (info) => <DataGridCell value={joined(info.getValue())} />,
   }),
-]);
+  ]),
+);
 
 /**
  * The sortable columns, in the order the table lays them out. Each token is a column id above and the

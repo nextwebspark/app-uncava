@@ -13,7 +13,6 @@ import type {
 } from "../api/sourcingApi";
 import { LEVEL_TABS } from "../lib/searchLevels";
 import { searchingIdsOf, stepOf } from "../lib/searchProgress";
-import { companiesOf, peopleOf } from "../lib/sourcingSummary";
 import { titleLevelOf } from "../lib/suggestionReasons";
 import { useSearchCriteria } from "../lib/useSearchCriteria";
 import { useDraftingStep } from "../lib/useDraftingStep";
@@ -245,18 +244,20 @@ export function FindExecutivesPanel({
   }
   const phase = phaseOf();
   const searchLabel = sourcing.isRunning
-    ? "Searching…"
+    ? sourcingWording.text("findExecutivesPanel.searching")
     : hasResults
-      ? "Search again"
+      ? sourcingWording.text("findExecutivesPanel.searchAgain")
       : companies.length === 0
-        ? "Search"
-        : `Search ${companiesOf(searchIds.length || companies.length)}`;
+        ? sourcingWording.text("findExecutivesPanel.search")
+        : sourcingWording.text("findExecutivesPanel.searchCompanies", {
+          companies: searchIds.length || companies.length,
+        });
 
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title="Find executives"
+      title={sourcingWording.text("common.findExecutives")}
       subtitle={subtitle}
       closeButton
       fills
@@ -267,7 +268,11 @@ export function FindExecutivesPanel({
       )}
       footer={
         <div className="flex items-center gap-3">
-          {pickedCount > 0 && <span className="text-body font-semibold">{pickedCount} selected</span>}
+          {pickedCount > 0 && <span className="text-body font-semibold">
+            {sourcingWording.text("findExecutivesPanel.pickedCountSelected", {
+              pickedCount,
+            })}
+          </span>}
           <span className="font-mono text-note text-u-text3">
             {pickedCount > 0
               ? sourcingWording.text("findExecutivesPanel.addedAtInUniverseFrom")
@@ -276,7 +281,7 @@ export function FindExecutivesPanel({
           <span className="flex-1" />
           {pickedCount > 0 && (
             <button type="button" onClick={() => setTicked(new Map())} className="px-2.5 text-body text-u-text2">
-              Clear
+              {sourcingWording.text("findExecutivesPanel.clear")}
             </button>
           )}
           <button
@@ -285,7 +290,7 @@ export function FindExecutivesPanel({
             disabled={pickedCount === 0 || suggestions.adding}
             className="inline-flex h-[34px] items-center rounded-md bg-u-accent-solid px-3.5 text-body font-semibold text-white hover:bg-u-accent-solid-hover disabled:opacity-50"
           >
-            {suggestions.adding ? "Adding…" : `Add ${pickedCount || ""} to In universe`.replace("  ", " ")}
+            {suggestions.adding ? sourcingWording.text("findExecutivesPanel.adding") : sourcingWording.text("findExecutivesPanel.addToInUniverse", { count: pickedCount })}
           </button>
         </div>
       }
@@ -326,7 +331,7 @@ export function FindExecutivesPanel({
           tabs={
             people.length > 0 && (
               <>
-                <LevelTab label="All" count={fitCount} active={levelTab === null} onSelect={() => setPickedTab(null)} />
+                <LevelTab label={sourcingWording.text("findExecutivesPanel.all")} count={fitCount} active={levelTab === null} onSelect={() => setPickedTab(null)} />
                 {tabs.map((tab) => (
                   <LevelTab
                     key={tab.key}
@@ -350,10 +355,10 @@ export function FindExecutivesPanel({
               <div className="mx-[18px] mt-3.5 flex flex-wrap items-center gap-2.5 rounded-lg border border-dashed border-u-border-strong px-3 py-2.5">
                 <span className="text-body font-medium">
                   {sourcingWording.text("findExecutivesPanel.foundNobodyWhoFits", {
-                    companies: companiesOf(nobodyFits.length),
+                    companies: nobodyFits.length,
                   })}
                 </span>
-                <span className="text-note text-u-text2">Try</span>
+                <span className="text-note text-u-text2">{sourcingWording.text("findExecutivesPanel.try")}</span>
                 {tryWords.map(({ word, count }) => (
                   <button
                     key={word}
@@ -385,7 +390,9 @@ export function FindExecutivesPanel({
                   disabled={retryWords.size === 0}
                   className="h-[30px] rounded-md bg-u-accent-solid px-3 text-note font-semibold text-white disabled:opacity-50"
                 >
-                  Retry {companiesOf(nobodyFits.length)}
+                  {sourcingWording.text("findExecutivesPanel.retryCompanies", {
+                    companies: nobodyFits.length,
+                  })}
                 </button>
               </div>
             )}
@@ -412,7 +419,7 @@ export function FindExecutivesPanel({
             {hasResults && run && (
               <p className="px-[18px] pt-3 font-mono text-note text-u-text3">
                 {sourcingWording.text("findExecutivesPanel.lastSearchFitProfilesBought", {
-                  people: peopleOf(run.suggested),
+                  people: run.suggested,
                   profilesBought: run.profilesBought,
                   profilesCached: run.profilesCached,
                 })}

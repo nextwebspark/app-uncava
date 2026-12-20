@@ -8,7 +8,7 @@ import { SelectionCheckbox } from "../../../components/ui/SelectionCheckbox";
 import { useDataGridTable } from "../../../lib/useDataGridTable";
 import type { GridLayout } from "../../../lib/useGridLayout";
 import type { CompanyResult, CompanySort, CompanySortField } from "../api/types";
-import { COLUMN_PINNING, companyColumns, companyTableFeatures } from "../lib/companyColumns";
+import { COLUMN_PINNING, companyColumnsOf, companyTableFeatures } from "../lib/companyColumns";
 import { strategyWording } from "../wording";
 
 /**
@@ -51,7 +51,7 @@ export function CompanyResultsTable({
 }) {
   const table = useDataGridTable<typeof companyTableFeatures, CompanyResult, CompanySortField>({
     features: companyTableFeatures,
-    columns: companyColumns,
+    columns: companyColumnsOf(),
     data: companies,
     getRowId: (company) => company.apolloAccountId,
     pinning: COLUMN_PINNING,
@@ -76,7 +76,7 @@ export function CompanyResultsTable({
   return (
     <DataGrid
       table={table}
-      label="Companies"
+      label={strategyWording.text("companyResultsTable.companies")}
       layout={layout}
       onLayoutChange={onLayoutChange}
       loading={loading}
@@ -88,7 +88,7 @@ export function CompanyResultsTable({
         <SelectionCheckbox
           checked={allOnPageSelected}
           indeterminate={!allOnPageSelected && table.getIsSomePageRowsSelected()}
-          label="Select all companies on this page"
+          label={strategyWording.text("companyResultsTable.selectAllCompaniesOnThis")}
           onChange={table.getToggleAllPageRowsSelectedHandler()}
         />
       }
@@ -97,7 +97,7 @@ export function CompanyResultsTable({
         return (
           <SelectionCheckbox
             checked={row.getIsSelected()}
-            label={`Select ${company.companyName}`}
+            label={strategyWording.text("companyResultsTable.selectCompanyName", { companyName: company.companyName })}
             onChange={row.getToggleSelectedHandler()}
           />
         );

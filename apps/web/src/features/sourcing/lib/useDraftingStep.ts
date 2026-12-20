@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DRAFTING_STEPS } from "./searchProgress";
+import { draftingSteps } from "./searchProgress";
 
 const STEP_EVERY_MS = 2_500;
 
@@ -12,10 +12,10 @@ export function useDraftingStep(drafting: boolean): string {
       return;
     }
     const timer = window.setInterval(
-      () => setStep((current) => Math.min(current + 1, DRAFTING_STEPS.length - 1)),
+      () => setStep((current) => Math.min(current + 1, draftingSteps().length - 1)),
       STEP_EVERY_MS,
     );
     return () => window.clearInterval(timer);
   }, [drafting]);
-  return DRAFTING_STEPS[step];
+  return draftingSteps()[step];
 }

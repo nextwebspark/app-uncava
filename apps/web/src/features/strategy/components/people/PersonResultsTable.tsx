@@ -1,3 +1,4 @@
+import { lazily } from "../../../../lib/lazily";
 import type { ColumnVisibilityState, OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { DataGrid } from "../../../../components/ui/DataGrid";
 import { SelectionCheckbox } from "../../../../components/ui/SelectionCheckbox";
@@ -5,10 +6,10 @@ import { useDataGridTable } from "../../../../lib/useDataGridTable";
 import { layoutColumnsOf, useGridLayout } from "../../../../lib/useGridLayout";
 import type { PersonResult } from "../../api/types";
 import { PersonCard } from "./PersonCard";
-import { PERSON_COLUMN_PINNING, personColumns, personTableFeatures } from "../../lib/personColumns";
+import { PERSON_COLUMN_PINNING, personColumnsOf, personTableFeatures } from "../../lib/personColumns";
 import { strategyWording } from "../../wording";
 
-const PERSON_LAYOUT_COLUMNS = layoutColumnsOf(personColumns);
+const personLayoutColumns = lazily(() => layoutColumnsOf(personColumnsOf()));
 
 /** ContactOut's order is the only order: the grid takes a sort it never changes. */
 const UNSORTED = { field: "name", direction: "asc" } as const;
@@ -33,10 +34,10 @@ export function PersonResultsTable({
   /** Reads the whole profile, from the page already fetched. */
   onOpen: (person: PersonResult) => void;
 }) {
-  const [layout, setLayout] = useGridLayout("strategyPeople", PERSON_LAYOUT_COLUMNS);
+  const [layout, setLayout] = useGridLayout("strategyPeople", personLayoutColumns());
   const table = useDataGridTable<typeof personTableFeatures, PersonResult, string>({
     features: personTableFeatures,
-    columns: personColumns,
+    columns: personColumnsOf(),
     data: people,
     getRowId: (person) => person.linkedinSlug,
     pinning: PERSON_COLUMN_PINNING,
@@ -56,7 +57,7 @@ export function PersonResultsTable({
   return (
     <DataGrid
       table={table}
-      label="People"
+      label={strategyWording.text("personResultsTable.people")}
       layout={layout}
       onLayoutChange={setLayout}
       loading={loading}
@@ -76,7 +77,7 @@ export function PersonResultsTable({
         <SelectionCheckbox
           checked={tickable.length > 0 && tickedCount === tickable.length}
           indeterminate={tickedCount > 0 && tickedCount < tickable.length}
-          label="Select everyone on this list"
+          label={strategyWording.text("common.selectEveryoneOnThisList")}
           onChange={() =>
             onRowSelectionChange(
               tickedCount === tickable.length
@@ -92,7 +93,9 @@ export function PersonResultsTable({
         ) : (
           <SelectionCheckbox
             checked={Boolean(rowSelection[person.linkedinSlug])}
-            label={`Select ${person.fullName ?? person.linkedinSlug}`}
+            label={strategyWording.text("personResultsTable.selectFullName", {
+              fullName: person.fullName ?? person.linkedinSlug,
+            })}
             onChange={table.getRow(person.linkedinSlug).getToggleSelectedHandler()}
           />
         )

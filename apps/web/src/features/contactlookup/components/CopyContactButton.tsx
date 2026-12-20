@@ -11,6 +11,7 @@ export function CopyContactButton({
   className,
   onPress,
 }: {
+  /** @untranslated Which value this copies; the texts choose their words by it. */
   what: "Email" | "Phone";
   value: string;
   size?: number;
@@ -28,8 +29,8 @@ export function CopyContactButton({
     <button
       type="button"
       onClick={() => (onPress ? onPress(() => void copy()) : void copy())}
-      aria-label={`Copy ${what.toLowerCase()}`}
-      title="Copy"
+      aria-label={contactLookupWording.text("copyContactButton.copyWhat", { what })}
+      title={contactLookupWording.text("copyContactButton.copy")}
       className={cn(
         "flex flex-none rounded-md p-1 text-u-text3 transition hover:bg-u-raised hover:text-u-text",
         className,

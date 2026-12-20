@@ -48,7 +48,7 @@ export function SavedSearchRow({
           autoFocus
           value={draft}
           maxLength={120}
-          aria-label={`Rename ${search.name}`}
+          aria-label={strategyWording.text("savedSearchRow.renameName", { name: search.name })}
           onChange={(event) => setDraft(event.target.value)}
           // Enter is the only thing that commits. Clicking away has to mean one thing, and it cannot
           // mean "save": a click outside the popover unmounts this input on mousedown, before any
@@ -79,8 +79,8 @@ export function SavedSearchRow({
   const provenance =
     tab === "mine"
       ? search.visibility === "PRIVATE"
-        ? "Only me"
-        : "Shared"
+        ? strategyWording.text("savedSearchRow.onlyMe")
+        : strategyWording.text("savedSearchRow.shared")
       : (search.createdByName ?? strategyWording.text("savedSearchRow.someoneOnTheTeam"));
 
   return (
@@ -100,16 +100,19 @@ export function SavedSearchRow({
             on the first line whether or not they are visible, and a badge on top of them left the
             name — the only thing identifying the row — truncated to about a dozen characters. */}
         <span className="mt-[1px] block truncate font-sans text-[11px] text-u-text3">
-          {isActive && <span className="font-semibold text-u-accent">Active · </span>}
-          {provenance} · {formatInstantDate(search.updatedAt)}
+          {strategyWording.rich(
+            "savedSearchRow.provenanceLine",
+            { current: isActive ? "yes" : "no", provenance, date: formatInstantDate(search.updatedAt) ?? "" },
+            { active: (chunks) => <span className="font-semibold text-u-accent">{chunks}</span> },
+          )}
         </span>
       </button>
 
       <button
         type="button"
-        aria-label={`Update ${search.name} to the current filter`}
+        aria-label={strategyWording.text("savedSearchRow.updateNameToTheCurrent", { name: search.name })}
         disabled={isActive}
-        title={isActive ? "Already the filter on screen" : undefined}
+        title={isActive ? strategyWording.text("savedSearchRow.alreadyTheFilterOnScreen") : undefined}
         onClick={() => onOverwrite(search.id)}
         // twMerge resolves the later group-hover against ROW_ACTION's, so the dimming does not
         // depend on which variant Tailwind happens to emit first.
@@ -125,8 +128,8 @@ export function SavedSearchRow({
           type="button"
           aria-label={
             search.visibility === "PRIVATE"
-              ? `Share ${search.name} with the team`
-              : `Make ${search.name} private`
+              ? strategyWording.text("savedSearchRow.shareNameWithTheTeam", { name: search.name })
+              : strategyWording.text("savedSearchRow.makeNamePrivate", { name: search.name })
           }
           onClick={() =>
             onSetVisibility(search.id, search.visibility === "PRIVATE" ? "SHARED" : "PRIVATE")
@@ -138,7 +141,7 @@ export function SavedSearchRow({
       )}
       <button
         type="button"
-        aria-label={`Rename ${search.name}`}
+        aria-label={strategyWording.text("savedSearchRow.renameName", { name: search.name })}
         onClick={() => setDraft(search.name)}
         className={cn(ROW_ACTION, "hover:text-u-text")}
       >
@@ -146,7 +149,7 @@ export function SavedSearchRow({
       </button>
       <button
         type="button"
-        aria-label={`Delete ${search.name}`}
+        aria-label={strategyWording.text("savedSearchRow.deleteName", { name: search.name })}
         onClick={() => onDelete(search.id)}
         className={cn(ROW_ACTION, "hover:text-u-offlimits")}
       >

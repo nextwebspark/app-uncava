@@ -9,6 +9,7 @@ import { CompanyFactsSections } from "../../triage/components/CompanyFactsSectio
 import type { TriageCompanyStatus } from "../../triage/api/types";
 import { OFFERED_TRIAGE_STAGES } from "../../triage/lib/triageStages";
 import type { CompanyResult } from "../api/types";
+import { strategyWording } from "../wording";
 
 /** Beyond this the tag rows stop being a summary and start being the whole panel. */
 const TAG_LIMIT = 12;
@@ -56,35 +57,35 @@ export function MarketCompanyDrawer({
       <div className="min-h-0 flex-1 overflow-y-auto px-5">
         <CompanyFactsSections company={company} />
 
-        <DrawerSection title="Where it sits">
+        <DrawerSection title={strategyWording.text("marketCompanyDrawer.whereItSits")}>
           <DetailGrid>
-            <DetailTile label="State" value={company.companyState} />
-            <DetailTile label="Phone" value={company.companyPhone} />
-            <DetailTile label="Address" value={company.companyAddress} full />
-            <DetailTile label="Parent company" value={company.parentCompany} full />
+            <DetailTile label={strategyWording.text("marketCompanyDrawer.state")} value={company.companyState} />
+            <DetailTile label={strategyWording.text("marketCompanyDrawer.phone")} value={company.companyPhone} />
+            <DetailTile label={strategyWording.text("marketCompanyDrawer.address")} value={company.companyAddress} full />
+            <DetailTile label={strategyWording.text("marketCompanyDrawer.parentCompany")} value={company.parentCompany} full />
           </DetailGrid>
         </DrawerSection>
 
         {hasFunding && (
-          <DrawerSection title="Funding">
+          <DrawerSection title={strategyWording.text("marketCompanyDrawer.funding")}>
             <DetailGrid>
-              <DetailTile label="Total raised" value={formatMoney(company.totalFunding)} />
-              <DetailTile label="Latest round" value={company.latestFunding} />
-              <DetailTile label="Latest amount" value={formatMoney(company.latestFundingAmount)} />
-              <DetailTile label="Last raised" value={formatDate(company.lastRaisedAt)} />
+              <DetailTile label={strategyWording.text("marketCompanyDrawer.totalRaised")} value={formatMoney(company.totalFunding)} />
+              <DetailTile label={strategyWording.text("marketCompanyDrawer.latestRound")} value={company.latestFunding} />
+              <DetailTile label={strategyWording.text("marketCompanyDrawer.latestAmount")} value={formatMoney(company.latestFundingAmount)} />
+              <DetailTile label={strategyWording.text("marketCompanyDrawer.lastRaised")} value={formatDate(company.lastRaisedAt)} />
             </DetailGrid>
           </DrawerSection>
         )}
 
         {tags.length > 0 && (
-          <DrawerSection title="Tags">
+          <DrawerSection title={strategyWording.text("marketCompanyDrawer.tags")}>
             <div className="flex flex-wrap gap-1.5">
               {tags.slice(0, TAG_LIMIT).map((tag) => (
                 <DetailPill key={tag} label={tag} />
               ))}
               {tags.length > TAG_LIMIT && (
                 <span className="font-mono text-[11px] text-u-text3">
-                  +{tags.length - TAG_LIMIT} more
+                  {strategyWording.text("marketCompanyDrawer.tagsCountMore", { tagsCount: tags.length - TAG_LIMIT })}
                 </span>
               )}
             </div>
@@ -116,7 +117,7 @@ export function MarketCompanyDrawer({
           onClick={() => onOffLimits(company)}
         >
           <Icon d={ICONS.lock} size={14} />
-          Off limits
+          {strategyWording.text("marketCompanyDrawer.offLimits")}
         </Button>
       </div>
     </Drawer>
