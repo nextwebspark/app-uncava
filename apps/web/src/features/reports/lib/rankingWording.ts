@@ -148,7 +148,7 @@ export function whyOrderOf(
   const scenarioEyebrow = atBaseline
     ? reportsWording.text("rankingWording.agreedBaselineEyebrow", { split: splitLabel(baseline.share) })
     : changed
-      ? reportsWording.text("rankingWording.splitLabelCompetencyWeightChanges", {
+      ? reportsWording.text("rankingWording.splitWithWeightChanges", {
         splitLabel: splitLabel(scenario.share),
       })
       : splitLabel(scenario.share);

@@ -48,7 +48,7 @@ export function MarketSliceDrawer({
       })}
     >
       {count === 0 ? (
-        <ReportGap icon={ICONS.searchX} title={reportsWording.text("marketSliceDrawer.noExecutivesIdentifiedInThis")}>
+        <ReportGap icon={ICONS.searchX} title={reportsWording.text("marketSliceDrawer.noExecutives")}>
           <DrawerContext label={reportsWording.text("marketSliceDrawer.context")}>
             {reportsWording.text("marketSliceDrawer.isInScopeButHas", {
               sector,
@@ -61,7 +61,7 @@ export function MarketSliceDrawer({
         <>
           {executives.length > 0 && (
             <>
-              <DrawerSection label={reportsWording.text("marketSliceDrawer.interestInThisSliceSampled", sample)}>
+              <DrawerSection label={reportsWording.text("marketSliceDrawer.interestHeading", sample)}>
                 <StackedBar
                   segments={[
                     { label: reportsWording.text("marketSliceDrawer.interested"), count: interest.interested, fillClass: "bg-u-direct" },
@@ -70,7 +70,7 @@ export function MarketSliceDrawer({
                   ]}
                 />
               </DrawerSection>
-              <DrawerSection label={reportsWording.text("marketSliceDrawer.executivesInThisSliceSampled", sample)}>
+              <DrawerSection label={reportsWording.text("marketSliceDrawer.executivesHeading", sample)}>
                 {executives.map((e) => (
                   <DrawerPersonRow key={e.id} name={e.fullName} detail={`${e.company ?? reportsWording.text("marketSliceDrawer.noEmployerOnFile")} · ${level}`} status={e} />
                 ))}
@@ -85,7 +85,7 @@ export function MarketSliceDrawer({
             </DrawerSection>
           )}
           <DrawerLink to={`/projects/${projectId}/companies/universe`}>
-            {reportsWording.text("marketSliceDrawer.openTheseCountExecutivesIn", {
+            {reportsWording.text("marketSliceDrawer.openInCandidates", {
               count,
             })}
           </DrawerLink>

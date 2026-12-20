@@ -175,7 +175,7 @@ export default function HubGlobe({
     map.fitBounds(bounds, { padding: FIT_PADDING, maxZoom: MAX_FIT_ZOOM, duration: 0 });
   }, [hubs, styleReady]);
 
-  return <div ref={containerRef} className="size-full" aria-label={reportsWording.text("hubGlobe.talentByCountryOnA")} />;
+  return <div ref={containerRef} className="size-full" aria-label={reportsWording.text("hubGlobe.mapLabel")} />;
 }
 
 const pointOf = (hub: PlacedHub): [number, number] => [hub.point.longitude, hub.point.latitude];

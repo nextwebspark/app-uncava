@@ -363,7 +363,7 @@ export const reportsWording = defineWording(
       text: "FULL COVERAGE ({targetCompanies})",
     },
     "coverageChart.today": { kind: "control", area: "Coverage chart", text: "today" },
-    "genderPyramid.femaleAndMaleExecutivesBy": {
+    "genderPyramid.chartLabel": {
       kind: "control",
       area: "Gender pyramid",
       text: "Female and male executives by seniority level",
@@ -394,20 +394,20 @@ export const reportsWording = defineWording(
     "hubDrawer.talentDepthByLevel": { kind: "control", area: "Hub drawer", text: "Talent depth by level" },
     "hubDrawer.topEmployersMappedHere": { kind: "control", area: "Hub drawer", text: "Top employers mapped here" },
     "hubDrawer.openCountryOnTheMap": { kind: "control", area: "Hub drawer", text: "Open {country} on the map" },
-    "hubGlobe.talentByCountryOnA": { kind: "control", area: "Hub globe", text: "Talent by country on a map" },
+    "hubGlobe.mapLabel": { kind: "control", area: "Hub globe", text: "Talent by country on a map" },
     "marketSliceDrawer.marketSlice": { kind: "control", area: "Market slice drawer", text: "Market slice" },
     "marketSliceDrawer.mappedCount": {
       kind: "control",
       area: "Market slice drawer",
       text: "{count, plural, one {# executive} other {# executives}} mapped{companies, plural, =0 {} other { · # companies}}",
     },
-    "marketSliceDrawer.noExecutivesIdentifiedInThis": {
+    "marketSliceDrawer.noExecutives": {
       kind: "empty-state",
       area: "Market slice drawer",
       text: "No executives identified in this slice yet.",
     },
     "marketSliceDrawer.context": { kind: "control", area: "Market slice drawer", text: "Context" },
-    "marketSliceDrawer.interestInThisSliceSampled": {
+    "marketSliceDrawer.interestHeading": {
       kind: "control",
       area: "Market slice drawer",
       text: "Interest in this slice{sampled, select, yes { · first {shown} of {count}} other {}}",
@@ -415,7 +415,7 @@ export const reportsWording = defineWording(
     "marketSliceDrawer.interested": { kind: "control", area: "Market slice drawer", text: "Interested" },
     "marketSliceDrawer.notYet": { kind: "control", area: "Market slice drawer", text: "Not yet" },
     "common.outOfProcess": { kind: "control", area: "Shared", text: "Out of process" },
-    "marketSliceDrawer.executivesInThisSliceSampled": {
+    "marketSliceDrawer.executivesHeading": {
       kind: "control",
       area: "Market slice drawer",
       text: "Executives in this slice{sampled, select, yes { · first {shown} of {count}} other {}}",
@@ -426,7 +426,7 @@ export const reportsWording = defineWording(
       area: "Market slice drawer",
       text: "Companies contributing",
     },
-    "marketSliceDrawer.openTheseCountExecutivesIn": {
+    "marketSliceDrawer.openInCandidates": {
       kind: "control",
       area: "Market slice drawer",
       text: "Open these {count} executives in the grid",
@@ -441,7 +441,7 @@ export const reportsWording = defineWording(
       area: "Momentum chart",
       text: "{identified} executives in the week ending {shortDate}",
     },
-    "momentumChart.executivesIdentifiedPerDayWith": {
+    "momentumChart.dailyChartLabel": {
       kind: "control",
       area: "Momentum chart",
       text: "Executives identified per day with a seven-day rolling average",
@@ -548,7 +548,7 @@ export const reportsWording = defineWording(
       area: "Shared",
       text: "Recent pace",
     },
-    "researcherPerformanceCard.vsMandatePerWeekWkAcrossThe": {
+    "researcherPerformanceCard.vsMandatePace": {
       kind: "control",
       area: "Researcher performance card",
       text: "vs {mandatePerWeek}/wk across the mandate",
@@ -593,7 +593,7 @@ export const reportsWording = defineWording(
       area: "Researcher performance card",
       text: "every company is covered",
     },
-    "researcherPerformanceCard.needsASecondWeekOf": {
+    "researcherPerformanceCard.needsSecondWeek": {
       kind: "control",
       area: "Researcher performance card",
       text: "needs a second week of pace",
@@ -747,7 +747,7 @@ export const reportsWording = defineWording(
     },
     "teamDrawers.mappedExecutives": { kind: "control", area: "Team drawers", text: "Mapped executives" },
     "teamDrawers.recentSourcingActivity": { kind: "control", area: "Team drawers", text: "Recent sourcing activity" },
-    "teamDrawers.bAddedByNameBAddedName": {
+    "teamDrawers.addedExecutive": {
       kind: "description",
       area: "Team drawers",
       text: "<b>{named, select, yes {{addedByName}} other {Someone}}</b> added {name}",
@@ -778,7 +778,7 @@ export const reportsWording = defineWording(
       area: "Ranking wording",
       text: "{firstName} is the only candidate assessed so far.",
     },
-    "rankingWording.splitLabelCompetencyWeightChanges": {
+    "rankingWording.splitWithWeightChanges": {
       kind: "control",
       area: "Ranking wording",
       text: "{splitLabel} + COMPETENCY WEIGHT CHANGES",
@@ -901,7 +901,7 @@ export const reportsWording = defineWording(
       area: "Diversity section",
       text: "citizenship by country, n={total} with a nationality recorded",
     },
-    "diversitySection.nationalityIsCitizenshipRecordedOn": {
+    "diversitySection.nationalityEmptyNote": {
       kind: "description",
       area: "Diversity section",
       text: "Nationality is citizenship, recorded on an executive's profile, so this ring stays empty until somebody records one. Set it in the Background section of a profile and this fills in.",
@@ -1038,7 +1038,7 @@ export const reportsWording = defineWording(
       area: "Progress section",
       text: "A cumulative chart would still be climbing and look healthy through a slowdown. This view is what catches one <b>before</b> it costs a missed company milestone.",
     },
-    "progressSection.dailyCountsAreNoisyOn": {
+    "progressSection.dailyNote": {
       kind: "description",
       area: "Progress section",
       text: "Daily counts are noisy on their own — the GCC weekend (Fri–Sat) shows near-zero every week by design, not as a signal. The <b>7-day rolling average</b> is what shows the trend.",
@@ -1052,7 +1052,7 @@ export const reportsWording = defineWording(
       area: "Progress section",
       text: "Every company of the scoped universe has at least one executive mapped — the line has reached <b>full coverage</b>, so there is nothing left to project.",
     },
-    "progressSection.nothingIsProjectedOnThis": {
+    "progressSection.nothingProjected": {
       kind: "description",
       area: "Progress section",
       text: "Nothing is projected: on this basis the mandate covered <b>no new company at all</b>, and a zero pace never reaches full coverage. The line stops at today.",
@@ -1095,7 +1095,7 @@ export const reportsWording = defineWording(
     "rankingSection.hideOutOfProcess": { kind: "control", area: "Ranking section", text: "Hide out of process" },
     "remunerationSection.totalPackage": { kind: "control", area: "Remuneration section", text: "Total package" },
     "remunerationSection.totalFixed": { kind: "control", area: "Remuneration section", text: "Total fixed" },
-    "remunerationSection.everyPointBelowIsA": {
+    "remunerationSection.lede": {
       kind: "description",
       area: "Remuneration section",
       text: "Every point below is a <b>named executive</b> whose package is on file — evidence from this mandate's own conversations, not a market survey. Click one for the full picture.",
@@ -1474,5 +1474,10 @@ export const reportsWording = defineWording(
     "diversityStats.shortSA": { kind: "control", area: "Diversity stats", text: "KSA" },
     "diversityStats.shortGB": { kind: "control", area: "Diversity stats", text: "UK" },
     "diversityStats.shortUS": { kind: "control", area: "Diversity stats", text: "USA" },
+    "rankingWeighting.panelWeights": {
+      kind: "control",
+      area: "Ranking weighting",
+      text: "{panel, select, technical {Technical} other {Behavioural}} {weights}",
+    },
   },
 );

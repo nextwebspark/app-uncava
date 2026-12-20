@@ -221,7 +221,7 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
         note={
           nothingRecorded && nationality.heldBack === 0 ? (
             <>
-              {reportsWording.text("diversitySection.nationalityIsCitizenshipRecordedOn")}
+              {reportsWording.text("diversitySection.nationalityEmptyNote")}
             </>
           ) : (
             <>

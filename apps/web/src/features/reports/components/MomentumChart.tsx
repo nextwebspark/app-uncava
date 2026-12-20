@@ -72,7 +72,7 @@ export function DailyMomentumChart({ progress }: { progress: ReportProgress }) {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={reportsWording.text("momentumChart.executivesIdentifiedPerDayWith")}
+        aria-label={reportsWording.text("momentumChart.dailyChartLabel")}
         className="block h-auto w-full min-w-[560px]"
       >
         {[0, 0.5, 1].map((f) => (

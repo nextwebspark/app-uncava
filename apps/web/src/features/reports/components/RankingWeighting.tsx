@@ -121,15 +121,16 @@ export function CompetencyWeights({ criteria, weighting, onChange }: Omit<Weight
       </WeightingHeader>
       <p className="mt-3 text-note text-u-text2">
         {reportsWording.text("rankingWeighting.adjustmentsStayActive", {
-          weights: PANELS.map((panel) =>
-          criteriaOf(criteria, panel).length === 0
-            ? null
-            : `${PANEL_LABEL[panel]} ${criteriaOf(criteria, panel)
-                .map((criterion) => weighting.weights[criterion.key])
-                .join("/")}`,
-        )
-          .filter(Boolean)
-          .join(" · "),
+          weights: PANELS.flatMap((panel) =>
+            criteriaOf(criteria, panel).length === 0
+              ? []
+              : [
+                reportsWording.text("rankingWeighting.panelWeights", {
+                  panel,
+                  weights: criteriaOf(criteria, panel).map((criterion) => weighting.weights[criterion.key]).join("/"),
+                }),
+              ],
+          ).join(" · "),
         })}
       </p>
       {showWeights && (

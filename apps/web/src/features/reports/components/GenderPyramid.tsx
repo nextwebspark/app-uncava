@@ -19,7 +19,7 @@ export function GenderPyramid({ stats }: { stats: GenderStats }) {
 
   return (
     <div className="mt-2 overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={reportsWording.text("genderPyramid.femaleAndMaleExecutivesBy")} className="block h-auto w-full min-w-[520px]">
+      <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={reportsWording.text("genderPyramid.chartLabel")} className="block h-auto w-full min-w-[520px]">
         <text x={CENTER - 10} y={14} textAnchor="end" className="fill-u-accent text-[10px] font-bold tracking-[0.06em]">
           {reportsWording.text("genderPyramid.female")}
         </text>

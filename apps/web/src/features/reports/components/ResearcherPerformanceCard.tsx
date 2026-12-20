@@ -38,6 +38,7 @@ type OpenDrawer = { kind: "researcher"; id: string } | { kind: "company"; id: st
 
 /** The caption chooses the range's own words by its key. */
 const RANGE_WORD: Record<TeamRangeKey, string> = { all: "all", week: "week", "7d": "sevenDays", "30d": "thirtyDays", custom: "custom" };
+
 /**
  * Who on the team is mapping the mandate, and how fully — staff-only, so it has its own read the
  * report's client-visible one never carries. Every figure is attributed by who filed the executive.
@@ -142,10 +143,11 @@ function TeamBody({
     ...(remaining > 0 ? [{ key: "unmapped", label: reportsWording.text("researcherPerformanceCard.notYetMapped"), value: remaining, series: UNMAPPED }] : []),
   ];
 
+  const coveredShare = `${percent(kpis.coveredCompanies, kpis.targetCompanies)}%`;
   return (
     <>
       <div className="mt-[18px] grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <TeamKpi label={reportsWording.text("common.recentPace")} value={reportsWording.text("researcherPerformanceCard.perWeek", { pace: formatNumber(kpis.rangePerWeek, ONE_DECIMAL) })} sub={reportsWording.text("researcherPerformanceCard.vsMandatePerWeekWkAcrossThe", {
+        <TeamKpi label={reportsWording.text("common.recentPace")} value={reportsWording.text("researcherPerformanceCard.perWeek", { pace: formatNumber(kpis.rangePerWeek, ONE_DECIMAL) })} sub={reportsWording.text("researcherPerformanceCard.vsMandatePace", {
           mandatePerWeek: formatNumber(kpis.mandatePerWeek, ONE_DECIMAL),
         })} />
         <TeamKpi
@@ -171,7 +173,7 @@ function TeamBody({
             projection.remaining === 0
               ? reportsWording.text("researcherPerformanceCard.everyCompanyIsCovered")
               : firstWeek
-                ? reportsWording.text("researcherPerformanceCard.needsASecondWeekOf")
+                ? reportsWording.text("researcherPerformanceCard.needsSecondWeek")
                 : projection.projectedDate === null
                   ? reportsWording.text("researcherPerformanceCard.noRecentPaceToProject")
                   : reportsWording.text("researcherPerformanceCard.atTheLast3Weeks")
@@ -185,8 +187,8 @@ function TeamBody({
           <CoverageDonut
             segments={segments}
             total={Math.max(kpis.targetCompanies, kpis.coveredCompanies)}
-            centre={`${percent(kpis.coveredCompanies, kpis.targetCompanies)}%`}
-            label={reportsWording.text("researcherPerformanceCard.donutLabel", { centre: `${percent(kpis.coveredCompanies, kpis.targetCompanies)}%` })}
+            centre={coveredShare}
+            label={reportsWording.text("researcherPerformanceCard.donutLabel", { centre: coveredShare })}
             centreLabel={reportsWording.text("researcherPerformanceCard.mapped")}
           />
         </div>

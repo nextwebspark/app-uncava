@@ -145,7 +145,7 @@ export function ProgressSection({
             </>
           ) : (
             <>
-              {reportsWording.rich("progressSection.dailyCountsAreNoisyOn", {}, {
+              {reportsWording.rich("progressSection.dailyNote", {}, {
                 b: (chunks) => <b>{chunks}</b>,
               })}
             </>
@@ -200,7 +200,7 @@ function CoverageNote({ basis, projection, complete }: { basis: ProjectionBasis;
   if (projection.projectedDate === null) {
     return (
       <>
-        {reportsWording.rich("progressSection.nothingIsProjectedOnThis", {}, {
+        {reportsWording.rich("progressSection.nothingProjected", {}, {
           b: (chunks) => <b>{chunks}</b>,
         })}
       </>

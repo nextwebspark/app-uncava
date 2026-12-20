@@ -87,7 +87,7 @@ export function RemunerationSection({ project, remuneration }: { project: Projec
       }
       lede={
         <>
-          {reportsWording.rich("remunerationSection.everyPointBelowIsA", {}, {
+          {reportsWording.rich("remunerationSection.lede", {}, {
             b: (chunks) => <b>{chunks}</b>,
           })}
         </>

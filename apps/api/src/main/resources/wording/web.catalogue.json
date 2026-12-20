@@ -25327,7 +25327,7 @@
       "text": "Local-national requirement"
     },
     {
-      "key": "reports.diversitySection.nationalityIsCitizenshipRecordedOn",
+      "key": "reports.diversitySection.nationalityEmptyNote",
       "page": "Reports",
       "area": "Diversity section",
       "kind": "description",
@@ -25551,18 +25551,18 @@
       "text": "{category, select, one {{n}st} two {{n}nd} few {{n}rd} other {{n}th}}"
     },
     {
+      "key": "reports.genderPyramid.chartLabel",
+      "page": "Reports",
+      "area": "Gender pyramid",
+      "kind": "control",
+      "text": "Female and male executives by seniority level"
+    },
+    {
       "key": "reports.genderPyramid.female",
       "page": "Reports",
       "area": "Report charts",
       "kind": "control",
       "text": "FEMALE"
-    },
-    {
-      "key": "reports.genderPyramid.femaleAndMaleExecutivesBy",
-      "page": "Reports",
-      "area": "Gender pyramid",
-      "kind": "control",
-      "text": "Female and male executives by seniority level"
     },
     {
       "key": "reports.genderPyramid.levelCaption",
@@ -25677,7 +25677,7 @@
       "text": "Top employers mapped here"
     },
     {
-      "key": "reports.hubGlobe.talentByCountryOnA",
+      "key": "reports.hubGlobe.mapLabel",
       "page": "Reports",
       "area": "Hub globe",
       "kind": "control",
@@ -25866,7 +25866,7 @@
       "text": "Context"
     },
     {
-      "key": "reports.marketSliceDrawer.executivesInThisSliceSampled",
+      "key": "reports.marketSliceDrawer.executivesHeading",
       "page": "Reports",
       "area": "Market slice drawer",
       "kind": "control",
@@ -25880,7 +25880,7 @@
       "text": "Interested"
     },
     {
-      "key": "reports.marketSliceDrawer.interestInThisSliceSampled",
+      "key": "reports.marketSliceDrawer.interestHeading",
       "page": "Reports",
       "area": "Market slice drawer",
       "kind": "control",
@@ -25915,7 +25915,7 @@
       "text": "No employer on file"
     },
     {
-      "key": "reports.marketSliceDrawer.noExecutivesIdentifiedInThis",
+      "key": "reports.marketSliceDrawer.noExecutives",
       "page": "Reports",
       "area": "Market slice drawer",
       "kind": "empty-state",
@@ -25929,7 +25929,7 @@
       "text": "Not yet"
     },
     {
-      "key": "reports.marketSliceDrawer.openTheseCountExecutivesIn",
+      "key": "reports.marketSliceDrawer.openInCandidates",
       "page": "Reports",
       "area": "Market slice drawer",
       "kind": "control",
@@ -25943,7 +25943,7 @@
       "text": "{count} on day {day}"
     },
     {
-      "key": "reports.momentumChart.executivesIdentifiedPerDayWith",
+      "key": "reports.momentumChart.dailyChartLabel",
       "page": "Reports",
       "area": "Momentum chart",
       "kind": "control",
@@ -26069,7 +26069,7 @@
       "text": "Daily count"
     },
     {
-      "key": "reports.progressSection.dailyCountsAreNoisyOn",
+      "key": "reports.progressSection.dailyNote",
       "page": "Reports",
       "area": "Progress section",
       "kind": "description",
@@ -26195,7 +26195,7 @@
       "text": "no target date set"
     },
     {
-      "key": "reports.progressSection.nothingIsProjectedOnThis",
+      "key": "reports.progressSection.nothingProjected",
       "page": "Reports",
       "area": "Progress section",
       "kind": "description",
@@ -26720,6 +26720,13 @@
       "text": "Overall = 10 × ({technical}% × Technical + {behavioural}% × Behavioural)"
     },
     {
+      "key": "reports.rankingWeighting.panelWeights",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "{panel, select, technical {Technical} other {Behavioural}} {weights}"
+    },
+    {
       "key": "reports.rankingWeighting.scenarioSplit",
       "page": "Reports",
       "area": "Ranking weighting",
@@ -26958,7 +26965,7 @@
       "text": "{sign, select, plus {+{points} pts} minus {−{points} pts} other {0 pts}}"
     },
     {
-      "key": "reports.rankingWording.splitLabelCompetencyWeightChanges",
+      "key": "reports.rankingWording.splitWithWeightChanges",
       "page": "Reports",
       "area": "Ranking wording",
       "kind": "control",
@@ -27056,13 +27063,6 @@
       "text": "Disclosed packages"
     },
     {
-      "key": "reports.remunerationSection.everyPointBelowIsA",
-      "page": "Reports",
-      "area": "Remuneration section",
-      "kind": "description",
-      "text": "Every point below is a <b>named executive</b> whose package is on file — evidence from this mandate's own conversations, not a market survey. Click one for the full picture."
-    },
-    {
       "key": "reports.remunerationSection.findingCeiling",
       "page": "Reports",
       "area": "Remuneration section",
@@ -27110,6 +27110,13 @@
       "area": "Remuneration section",
       "kind": "control",
       "text": "in {currency}{otherCurrency, plural, =0 {} other { · # in other currencies not shown}}"
+    },
+    {
+      "key": "reports.remunerationSection.lede",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "Every point below is a <b>named executive</b> whose package is on file — evidence from this mandate's own conversations, not a market survey. Click one for the full picture."
     },
     {
       "key": "reports.remunerationSection.median",
@@ -27511,7 +27518,7 @@
       "text": "Mapped"
     },
     {
-      "key": "reports.researcherPerformanceCard.needsASecondWeekOf",
+      "key": "reports.researcherPerformanceCard.needsSecondWeek",
       "page": "Reports",
       "area": "Researcher performance card",
       "kind": "control",
@@ -27665,7 +27672,7 @@
       "text": "Velocity"
     },
     {
-      "key": "reports.researcherPerformanceCard.vsMandatePerWeekWkAcrossThe",
+      "key": "reports.researcherPerformanceCard.vsMandatePace",
       "page": "Reports",
       "area": "Researcher performance card",
       "kind": "control",
@@ -27910,7 +27917,7 @@
       "text": "added by {name}"
     },
     {
-      "key": "reports.teamDrawers.bAddedByNameBAddedName",
+      "key": "reports.teamDrawers.addedExecutive",
       "page": "Reports",
       "area": "Team drawers",
       "kind": "description",

@@ -120,10 +120,10 @@ export function CoverageCompanyDrawer({ company, onClose }: { company: CompanyCo
             <li key={executive.id} className="flex gap-2.5">
               <span aria-hidden className="mt-[5px] size-2 flex-none rounded-full bg-u-direct" />
               <span className="text-xs leading-[1.5] text-u-text2">
-                {reportsWording.rich("teamDrawers.bAddedByNameBAddedName", { named: executive.addedByName ? "yes" : "no", addedByName: executive.addedByName ?? "", name: executive.name }, {
+                {reportsWording.rich("teamDrawers.addedExecutive", { named: executive.addedByName ? "yes" : "no", addedByName: executive.addedByName ?? "", name: executive.name }, {
                   b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
                 })}
-              <span className="block text-[10.5px] text-u-text3">{formatRelativeTime(executive.addedAt)}</span>
+                <span className="block text-[10.5px] text-u-text3">{formatRelativeTime(executive.addedAt)}</span>
               </span>
             </li>
           ))}
