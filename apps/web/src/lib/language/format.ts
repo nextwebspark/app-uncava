@@ -198,6 +198,13 @@ export function currencyName(code: string, english: string | null | undefined): 
   return names.of(code) ?? english ?? null;
 }
 
+/** Names side by side, not a sentence: "Admin, Member" in English, each language's own short list elsewhere. */
+export function formatNameList(items: readonly string[]): string {
+  if (formatsInEnglish()) return items.join(", ");
+  const locale = localeOf();
+  return cached(`nameList|${locale}`, () => new Intl.ListFormat(locale, { type: "unit", style: "short" })).format(items);
+}
+
 /** "a", "a and b", "a, b and c"; "a, b und c"; "a, b et c". */
 export function formatList(items: readonly string[]): string {
   const locale = localeOf();

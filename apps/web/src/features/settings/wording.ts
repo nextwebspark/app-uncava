@@ -3230,7 +3230,7 @@ export const settingsWording = defineWording(
     "settingsGeneralPage.planMembers": {
       kind: "control",
       area: "Settings general page",
-      text: "{plan} plan · {count, plural, one {# member} other {# members}}",
+      text: "{plan, select, FREE {free} CORE {core} PRO {pro} PROFESSIONAL {professional} ENTERPRISE {enterprise} other {{plan}}} plan · {count, plural, one {# member} other {# members}}",
     },
     "settingsMeetingsPage.emailsPerMailboxUpTo": {
       kind: "control",
@@ -3245,12 +3245,12 @@ export const settingsWording = defineWording(
     "settingsWorkspacesPage.inviterInvitedYouAs": {
       kind: "control",
       area: "Settings workspaces page",
-      text: "{inviter} invited you as {role}",
+      text: "{inviter} invited you as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}}",
     },
     "settingsWorkspacesPage.youWereInvitedAs": {
       kind: "control",
       area: "Settings workspaces page",
-      text: "You were invited as {role}",
+      text: "You were invited as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}}",
     },
     "createApiKeyModal.readOnly": { kind: "control", area: "Create API key modal", text: "Read-only." },
     "createApiKeyModal.workspaceKeyChangesAsItsOwnAccount": {

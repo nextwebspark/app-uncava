@@ -764,7 +764,7 @@ function floorOf<TData extends RowData>(column: GridColumn<TData>): number {
 
 function titleOf<TData extends RowData>(column: GridColumn<TData>): string {
   const header = column.columnDef.header;
-  return typeof header === "string" && header.length > 0 ? header : column.id;
+  return typeof header === "string" && header.length > 0 ? header : uiWording.text("dataGrid.untitledColumn");
 }
 
 /**

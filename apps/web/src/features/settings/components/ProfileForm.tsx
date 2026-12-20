@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { Button, Field, FormError, Input } from "../../../components/ui";
 import { ListboxSelect, type ListboxOption } from "../../../components/ui/ListboxSelect";
 import { ApiRequestError } from "../../../lib/apiClient";
-import { formatList } from "../../../lib/language/format";
+import { formatNameList } from "../../../lib/language/format";
 import { workspaceRoleLabel } from "../../workspace/lib/vocabulary";
 import { messageFor } from "../../../lib/errorCodes";
 import type { WorkspaceRole } from "../../auth/api/types";
@@ -188,7 +188,7 @@ export function ProfileForm({
         </Field>
 
         <Field label={settingsWording.text("profileForm.role")}>
-          <ReadOnlyValue>{settingsWording.text("profileForm.rolesSetByWorkspaceOwner", { roles: formatList(roles.map(workspaceRoleLabel)) })}</ReadOnlyValue>
+          <ReadOnlyValue>{settingsWording.text("profileForm.rolesSetByWorkspaceOwner", { roles: formatNameList(roles.map(workspaceRoleLabel)) })}</ReadOnlyValue>
         </Field>
 
         <div>

@@ -10,6 +10,7 @@ import {
   formatDollars,
   formatJustNow,
   formatList,
+  formatNameList,
   formatNumber,
   monthName,
   namedDate,
@@ -217,5 +218,16 @@ describe("currencyName", () => {
     expect(currencyName("USD", "US Dollar")).toBe("US-Dollar");
     expect(currencyName("AE", "Stored")).toBe("Stored");
     expect(currencyName("US$", null)).toBeNull();
+  });
+});
+
+describe("formatNameList", () => {
+  it("lists names with commas in English, never with a conjunction", () => {
+    expect(formatNameList(["Admin", "Member", "Client"])).toBe("Admin, Member, Client");
+  });
+
+  it("uses the language's own short list elsewhere", () => {
+    show("de");
+    expect(formatNameList(["Admin", "Mitglied"])).toBe("Admin, Mitglied");
   });
 });

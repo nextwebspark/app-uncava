@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import { Avatar, Button } from "../../../components/ui";
 import { formatMonthYear } from "../../../lib/format";
-import { formatList } from "../../../lib/language/format";
+import { formatNameList } from "../../../lib/language/format";
 import { workspaceRoleLabel } from "../../workspace/lib/vocabulary";
 import type { WorkspaceRole } from "../../auth/api/types";
 import { settingsWording } from "../wording";
@@ -107,7 +107,7 @@ export function ProfileIdentityRow({
 function membershipMeta(roles: WorkspaceRole[], joinedAt: string | null): string {
   const joined = formatMonthYear(joinedAt);
   return settingsWording.text("profileIdentityRow.membership", {
-    roles: formatList(roles.map(workspaceRoleLabel)),
+    roles: formatNameList(roles.map(workspaceRoleLabel)),
     dated: joined ? "yes" : "no",
     date: joined ?? "",
   });

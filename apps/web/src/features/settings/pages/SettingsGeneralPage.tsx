@@ -103,7 +103,7 @@ export function SettingsGeneralPage() {
             )}
             <div className="mt-0.5 font-mono text-[11.5px] text-u-text3">
               {settingsWording.text("settingsGeneralPage.planMembers", {
-                plan: workspace.plan.toLowerCase(),
+                plan: workspace.plan,
                 count: workspace.memberCount,
               })}
             </div>

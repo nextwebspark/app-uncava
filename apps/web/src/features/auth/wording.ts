@@ -302,7 +302,7 @@ export const signInWording = defineWording(
     "invitationLabel.invitedAsRoleHere": {
       kind: "control",
       area: "Invitation label",
-      text: "Invited as {role} here",
+      text: "Invited as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}} here",
     },
     "invitationLabel.invitedToWorkspaceName": {
       kind: "control",

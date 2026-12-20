@@ -44882,7 +44882,7 @@
       "page": "Settings",
       "area": "Settings general page",
       "kind": "control",
-      "text": "{plan} plan · {count, plural, one {# member} other {# members}}"
+      "text": "{plan, select, FREE {free} CORE {core} PRO {pro} PROFESSIONAL {professional} ENTERPRISE {enterprise} other {{plan}}} plan · {count, plural, one {# member} other {# members}}"
     },
     {
       "key": "settings.settingsGeneralPage.regionEurope",
@@ -45603,7 +45603,7 @@
       "page": "Settings",
       "area": "Settings workspaces page",
       "kind": "control",
-      "text": "{inviter} invited you as {role}"
+      "text": "{inviter} invited you as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}}"
     },
     {
       "key": "settings.settingsWorkspacesPage.open",
@@ -45638,7 +45638,7 @@
       "page": "Settings",
       "area": "Settings workspaces page",
       "kind": "control",
-      "text": "You were invited as {role}"
+      "text": "You were invited as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}}"
     },
     {
       "key": "settings.statusAutomationCard.admin",
@@ -46915,11 +46915,18 @@
       "text": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel."
     },
     {
-      "key": "shared.sortable.moved",
+      "key": "shared.sortable.movedTo",
       "page": "Across the app",
       "area": "Sortable lists",
       "kind": "description",
-      "text": "The item was moved."
+      "text": "Moved to position {position} of {total}."
+    },
+    {
+      "key": "shared.sortable.notOver",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "The item is outside the list."
     },
     {
       "key": "shared.sortable.pickedUp",
@@ -48438,7 +48445,7 @@
       "page": "Sign-in",
       "area": "Invitation label",
       "kind": "control",
-      "text": "Invited as {role} here"
+      "text": "Invited as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}} here"
     },
     {
       "key": "signIn.invitationLabel.invitedToWorkspaceName",
@@ -55460,6 +55467,13 @@
       "area": "Data grid",
       "kind": "control",
       "text": "Unfreeze column"
+    },
+    {
+      "key": "ui.dataGrid.untitledColumn",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Untitled"
     },
     {
       "key": "ui.dateInput.selectDate",

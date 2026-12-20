@@ -10,7 +10,6 @@ import { CreditChip } from "../../features/billing/components/CreditChip";
 import { useHelp } from "../../features/help/HelpProvider";
 import { NotificationBell } from "../../features/notifications/components/NotificationBell";
 import { WorkspaceMark } from "../../features/workspace/components/WorkspaceMark";
-import { useWorkspaceVocabulary } from "../../features/workspace/lib/vocabulary";
 import { AppIcon, Avatar, useToast } from "../ui";
 import { cn } from "../../lib/cn";
 import { messageFor } from "../../lib/errorCodes";
@@ -132,7 +131,6 @@ function WorkspaceMenu() {
   const navigate = useNavigate();
   const toast = useToast();
   const menu = useDropdownMenu();
-  const vocabulary = useWorkspaceVocabulary();
   const [busy, setBusy] = useState(false);
   const once = useSingleFlight();
 
@@ -232,7 +230,7 @@ function WorkspaceMenu() {
                 <MenuItem key={invitation.id} disabled={busy} onClick={() => void handleAccept(invitation)}>
                   <Icon d={ICONS.userPlus} size={15} className="flex-none" />
                   <span className="min-w-0 flex-1 truncate">
-                    {invitationLabel(invitation, workspace.id, vocabulary)}
+                    {invitationLabel(invitation, workspace.id)}
                   </span>
                   <span className="flex-none text-meta font-medium text-u-accent">
                     {appShellWording.text("topbar.accept")}

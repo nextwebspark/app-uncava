@@ -1,4 +1,3 @@
-import { sortableAttributes } from "../../../lib/sortableSensors";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { ReactNode } from "react";
@@ -18,6 +17,7 @@ import {
 } from "../lib/taskPresetView";
 import { DragHandle } from "./PipelineRowControls";
 import { settingsWording } from "../wording";
+import { sortableAttributes } from "../../../lib/sortableSensors";
 
 const MORE_VERTICAL = "M12 5h.01M12 12h.01M12 19h.01";
 

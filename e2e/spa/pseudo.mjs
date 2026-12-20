@@ -22,28 +22,43 @@ const REPORT = new URL("./screenshots/pseudo/unmarked.txt", import.meta.url).pat
 const CASES = process.env.RUN_DIR ? `${process.env.RUN_DIR}/cases.tsv` : null;
 
 /** Names no language translates: the product, the vendors, codes and units printed as they are. */
-const NAMES = new Set(["Uncava", "LinkedIn", "Gmail", "Outlook", "Google", "Microsoft", "Zoom", "WhatsApp", "ContactOut", "Apollo",
-  "Stripe", "Recall", "AED", "USD", "GBP", "EUR", "SAR", "QAR", "KWD", "BHD", "OMR", "CSV", "PDF", "AI", "OK", "GCC", "MENA",
-  "HH", "MM", "DD", "MMM", "YYYY", "AM", "PM", "GMT", "UTC", "UNCAVA", "Capture",
+const NAMES = new Set(["Uncava", "UNCAVA", "LinkedIn", "Gmail", "Outlook", "Google", "Microsoft", "Zoom", "WhatsApp", "ContactOut",
+  "Apollo", "Stripe", "Recall", "AED", "USD", "GBP", "EUR", "SAR", "QAR", "KWD", "BHD", "OMR", "CSV", "PDF", "AI", "GCC", "MENA",
+  "HH", "MM", "DD", "MMM", "YYYY", "AM", "PM", "GMT", "UTC",
+  // The build's own name, drawn beside the version.
+  "dev",
   // A language's own name is the same in every language.
-  "English", "Deutsch", "Français", "Español", "Italiano", "Nederlands", "Polski", "Português",
+  "English", "Deutsch", "Français", "Español", "Italiano", "Nederlands", "Polski", "Português"]);
+/** Whole phrases that are not the catalogue's to translate. */
+const PHRASES = [
+  // The product's own name.
+  "UNCAVA Capture",
   // English's currency names: pseudo formats as English, as it does dates.
-  "UAE", "Dirham", "Saudi", "Riyal", "Qatari", "Kuwaiti", "Dinar", "Bahraini", "Omani", "Rial", "US", "Dollar", "British", "Pound", "Euro"]);
+  "UAE Dirham", "Saudi Riyal", "Qatari Riyal", "Kuwaiti Dinar", "Bahraini Dinar", "Omani Rial", "US Dollar", "British Pound", "Euro",
+  // The statuses a workspace is seeded with: its own data, drawn before its catalogue loads, never translated.
+  "Identified", "Contacted", "Engaged", "Interested", "Not interested", "Off-limits", "Out of scope", "Declined",
+];
 /** A letter only the pseudo language draws: a word holding one was catalogued. */
 const ACCENTED = /[áéíöüçñšýžÅÉÍÖÜÇÑŠÝŽ]/;
 /** A word with no letter pseudo accents ("wk", "hr") reads the same either way, so it proves nothing. */
 const ACCENTABLE = /[aeioucnsyzAEIOUCNSYZ]/;
 
-/** The statuses a workspace is seeded with: its own data, drawn before its catalogue loads, never translated. */
-const SEEDED_STATUSES = ["Identified", "Contacted", "Engaged", "Interested", "Not interested", "Off-limits", "Out of scope", "Declined"];
-const served = new Set(SEEDED_STATUSES);
+/** What the stub served for the screen being read; emptied before each screen. */
+const served = new Set();
 /** "YH" for Yara Haddad: the avatars draw the initials of the people the stub served. */
 const initials = new Set();
+/** "Yara" for Yara Haddad: a greeting or a list draws a person's first name alone. */
+const firstNames = new Set();
+const PERSON = /^\p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){1,3}$/u;
 function remember(value) {
   if (typeof value === "string") {
     if (value.trim()) served.add(value.trim());
-    const words = value.trim().split(/\s+/).filter((word) => /^[A-Za-z]/.test(word));
-    if (words.length >= 2) initials.add(`${words[0][0]}${words[words.length - 1][0]}`.toUpperCase());
+    // A person's name, for the avatars' initials: "Yara Haddad" → "YH".
+    if (PERSON.test(value.trim())) {
+      const words = value.trim().split(" ");
+      initials.add(`${words[0][0]}${words[words.length - 1][0]}`);
+      firstNames.add(words[0]);
+    }
   } else if (Array.isArray(value)) {
     value.forEach(remember);
   } else if (value && typeof value === "object") {
@@ -74,34 +89,41 @@ const FORMATTED = [
   /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\b/gi,
   /\b\d+[smhdw] ago\b/g,
   /\b\d+ (?:second|minute|hour|day|week|month|year)s? ago\b/g,
-  /^(?:yesterday|just now|active now)$/gi,
+  /\b\d+ (?:sec|min|hr|wk|mo|yr)s? ago\b/g,
+  /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b/g,
+  // The formats module's own words, lower-case: a capitalised one was typed by hand.
+  /^(?:yesterday|just now|active now)$/g,
 ];
 /** An example address, link or host in a placeholder is not words. */
 const ADDRESS = /^\S*(?:@|\.com|\.io|localhost)\S*$/;
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** What is left of a string once the catalogue's words and the API's data are taken out: English, if any. */
+/** A wire code or a one-word key ("ADMIN", "work") is not data a screen draws as words. */
+const CODE = /^[A-Z0-9_]+$|^[a-z0-9_]+$/;
+/** An id: a uuid or hex run, or a long token mixing letters and digits without a hyphen. */
+const ID = /^[0-9a-f-]{8,}$|^(?=.*\d)(?=.*[A-Za-z])[A-Za-z0-9]{4,}$/i;
+
+/**
+ * The English left in a string: every word without a pseudo accent, once the stub's data, dates and names are set
+ * aside. A catalogued text's own words carry accents; what it was given as an argument does not, and is checked too.
+ */
 function englishIn(text) {
-  if (ADDRESS.test(text)) return [];
-  // A list's joiner between two catalogued texts is the formats module's, English in pseudo as dates are.
-  let rest = text.replace(/⟧(?:,| and) ⟦/g, "⟧ ⟦");
-  // Innermost first: a catalogued text can hold others.
-  for (let before = ""; before !== rest; ) {
-    before = rest;
-    rest = rest.replace(/⟦[^⟦⟧]*⟧/g, " ");
+  // A whole string the stub served is data, even a one-word slug or key.
+  if (ADDRESS.test(text) || served.has(text)) return [];
+  let rest = text;
+  for (const shape of FORMATTED) rest = rest.replace(shape, "⟦⟧");
+  const data = [...served, ...PHRASES].filter((value) => value.length >= 3 && !CODE.test(value)).sort((a, b) => b.length - a.length);
+  for (const value of data) {
+    if (rest.includes(value)) rest = rest.replace(new RegExp(`(^|[^A-Za-z])${escape(value)}(?![A-Za-z])`, "g"), "$1⟦⟧");
   }
-  for (const shape of FORMATTED) rest = rest.replace(shape, " ");
-  // A value the stub served, whole words only and long enough to be data rather than a code like "en" or "M".
-  for (const value of [...served].filter((one) => one.length >= 3).sort((a, b) => b.length - a.length)) {
-    if (rest.includes(value)) rest = rest.replace(new RegExp(`(^|[^A-Za-z])${escape(value)}(?![A-Za-z])`, "g"), "$1 ");
-  }
+  // A list's joiner between catalogued texts, data or dates is the formats module's, English in pseudo as dates are.
+  rest = rest.replace(/⟧(?:,| and) ⟦/g, "⟧ ⟦").replace(/[⟦⟧·]/g, " ");
   return rest
-    .split(/[\s·,;:()/…]+/)
-    // A token holding a digit is an id, a key or a figure, not a word.
-    .filter((token) => token && !/\d/.test(token))
-    .flatMap((token) => token.match(/[A-Za-zÀ-ÿ]{2,}/g) ?? [])
-    .filter((word) => ACCENTABLE.test(word) && !ACCENTED.test(word) && !NAMES.has(word) && !initials.has(word));
+    .split(/[\s,;:()/…]+/)
+    .filter((token) => token && !ID.test(token))
+    .flatMap((token) => token.replace(/\d+/g, " ").match(/[A-Za-zÀ-ÿ]{2,}/g) ?? [])
+    .filter((word) => ACCENTABLE.test(word) && !ACCENTED.test(word) && !NAMES.has(word) && !initials.has(word) && !firstNames.has(word));
 }
 
 const browser = await chromium.launch(EXECUTABLE_PATH ? { executablePath: EXECUTABLE_PATH } : {});
@@ -114,6 +136,7 @@ try {
     await stubApi(context, { signedIn: !anonymous });
     const page = await context.newPage();
     for (const route of ROUTES.filter((one) => Boolean(one.anonymous) === anonymous)) {
+      served.clear();
       const url = new URL(route.path, WEB);
       url.searchParams.set("pseudo", "1");
       await page.goto(url.href, { waitUntil: "networkidle" });
@@ -134,7 +157,7 @@ try {
           if (visible(parent) || parent.closest("option, title")) add(node.textContent);
         }
         add(document.title);
-        const ATTRIBUTES = ["aria-label", "aria-description", "aria-valuetext", "aria-roledescription", "placeholder", "title", "alt"];
+        const ATTRIBUTES = ["aria-label", "aria-description", "aria-valuetext", "aria-roledescription", "placeholder", "title", "alt", "label"];
         for (const element of document.querySelectorAll(ATTRIBUTES.map((name) => `[${name}]`).join(", "))) {
           for (const name of ATTRIBUTES) add(element.getAttribute(name));
         }

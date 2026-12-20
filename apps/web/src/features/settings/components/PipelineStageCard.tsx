@@ -1,4 +1,3 @@
-import { sortableAttributes } from "../../../lib/sortableSensors";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useState } from "react";
@@ -18,6 +17,7 @@ import { PipelineRetireDialog } from "./PipelineRetireDialog";
 import { ColourDot, ColourSwatches, DragHandle, RenameActions, RenameForm } from "./PipelineRowControls";
 import { PipelineStatusList } from "./PipelineStatusList";
 import { settingsWording } from "../wording";
+import { sortableAttributes } from "../../../lib/sortableSensors";
 
 /** One stage as a row that opens onto its statuses. A stage given no `onStep` is not reordered: a member's view. */
 export function PipelineStageCard({

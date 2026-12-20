@@ -153,5 +153,6 @@ export const uiWording = defineWording(
     "listboxSelect.search": { kind: "control", area: "Listbox select", text: "Search" },
     "listboxSelect.nothingMatches": { kind: "control", area: "Listbox select", text: "Nothing matches" },
     "pickList.nothingToChoose": { kind: "control", area: "Pick list", text: "Nothing to choose" },
+    "dataGrid.untitledColumn": { kind: "control", area: "Data grid", text: "Untitled" },
   },
 );

@@ -27,7 +27,12 @@ export function sortableAccessibility(): { screenReaderInstructions: ScreenReade
     screenReaderInstructions: { draggable: sharedWording.text("sortable.instructions") },
     announcements: {
       onDragStart: () => sharedWording.text("sortable.pickedUp"),
-      onDragOver: () => sharedWording.text("sortable.moved"),
+      onDragOver: ({ over }) => {
+        const place = over?.data.current?.sortable as { index: number; items: unknown[] } | undefined;
+        return place
+          ? sharedWording.text("sortable.movedTo", { position: place.index + 1, total: place.items.length })
+          : sharedWording.text("sortable.notOver");
+      },
       onDragEnd: () => sharedWording.text("sortable.dropped"),
       onDragCancel: () => sharedWording.text("sortable.cancelled"),
     },

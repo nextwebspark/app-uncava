@@ -100,7 +100,6 @@ export const sharedWording = defineWording(
       text: "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
     },
     "sortable.pickedUp": { kind: "description", area: "Sortable lists", text: "Picked up an item." },
-    "sortable.moved": { kind: "description", area: "Sortable lists", text: "The item was moved." },
     "sortable.dropped": { kind: "description", area: "Sortable lists", text: "The item was dropped." },
     "sortable.cancelled": {
       kind: "description",
@@ -108,5 +107,11 @@ export const sharedWording = defineWording(
       text: "Dragging was cancelled. The item was dropped.",
     },
     "sortable.role": { kind: "control", area: "Sortable lists", text: "sortable" },
+    "sortable.movedTo": {
+      kind: "description",
+      area: "Sortable lists",
+      text: "Moved to position {position} of {total}.",
+    },
+    "sortable.notOver": { kind: "description", area: "Sortable lists", text: "The item is outside the list." },
   },
 );
