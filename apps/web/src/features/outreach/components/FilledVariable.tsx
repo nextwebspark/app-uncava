@@ -10,7 +10,8 @@ export function FilledVariable({ part, forWhom }: { part: RenderedPart; forWhom?
     return (
       <span
         title={outreachWording.text("filledVariable.nothingOnFileForForWhom", {
-          forWhom: forWhom ?? outreachWording.text("filledVariable.thisExecutive"),
+          forWhom: forWhom ?? "",
+          named: forWhom ? "yes" : "no",
         })}
         className="font-mono text-u-offlimits"
       >

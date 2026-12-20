@@ -45,7 +45,8 @@ export function DirectBookingForm({ slug, consultantName }: { slug: string; cons
         <div className="text-[15px] font-semibold">{outreachWording.text("directBookingForm.youreBooked")}</div>
         <p className="mt-2 text-[13px] text-u-text2">
           {outreachWording.text("directBookingForm.bookedSummary", {
-            day: day ? slotDayLabelOf(day.date) : outreachWording.text("directBookingForm.yourCall"),
+            day: day ? slotDayLabelOf(day.date) : "",
+            dayKnown: day ? "yes" : "no",
             time: slotTimeOf(slot, timeZone),
             timeZone,
             minutes,

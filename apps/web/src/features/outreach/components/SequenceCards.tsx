@@ -91,5 +91,5 @@ function sequenceMetaOf(sequence: Sequence): string {
   const days = sequence.steps.map((step, index) => (index === 0 ? outreachWording.text("sequenceCards.dayZero") : `+${step.delayWorkingDays}`)).join(", ");
   const timing = sequence.steps.length > 1 ? ` · ${outreachWording.text("sequenceCards.sendingDays", { days })}` : "";
   const schedule = ` · ${scheduleLabelOf(sequence.schedule)}`;
-  return `${steps}${timing}${schedule}${sequence.createdByName ? ` · by ${sequence.createdByName}` : ""}`;
+  return `${steps}${timing}${schedule}${sequence.createdByName ? ` · ${outreachWording.text("sequenceCards.byName", { name: sequence.createdByName })}` : ""}`;
 }

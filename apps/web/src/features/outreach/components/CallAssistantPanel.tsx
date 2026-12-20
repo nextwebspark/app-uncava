@@ -231,7 +231,7 @@ export function CallAssistantPanel({
           <ConfirmDialog
             open={confirming === "remove"}
             title={outreachWording.text("callAssistantPanel.removeAndDiscard")}
-            confirmLabel={outreachWording.text("callAssistantPanel.removeAndDiscard2")}
+            confirmLabel={outreachWording.text("callAssistantPanel.removeAndDiscardButton")}
             cancelLabel={outreachWording.text("callAssistantPanel.keepRecording")}
             pending={actions.remove.isPending}
             onConfirm={() =>
@@ -295,7 +295,8 @@ function OpenMeetingLink({ meeting }: { meeting: Meeting }) {
     >
       <Icon d={ICONS.video} size={12} />
       {outreachWording.text("callAssistantPanel.openVideoProvider", {
-        videoProvider: meeting.videoProvider ?? outreachWording.text("callAssistantPanel.meeting"),
+        videoProvider: meeting.videoProvider ?? "",
+        named: meeting.videoProvider ? "yes" : "no",
       })}
     </a>
   );

@@ -196,7 +196,7 @@ function SequenceEditor({
   const navigate = useNavigate();
   const toast = useToast();
   const queryClient = useQueryClient();
-  const [name, setName] = useState(saved?.name ?? outreachWording.text("common.newSequence"));
+  const [name, setName] = useState(saved?.name ?? outreachWording.text("sequenceEditorPage.newSequenceName"));
   const [steps, setSteps] = useState<SequenceStep[]>(saved?.steps ?? DEFAULT_STEPS);
   const [schedule, setSchedule] = useState<SequenceSchedule>(() => (saved ? savedScheduleOf(saved) : DEFAULT_SCHEDULE));
   const [baseline, setBaseline] = useState(() => editedSnapshotOf(name, steps, schedule));
@@ -855,7 +855,8 @@ function SequencePreview({
         {selectedStep > 0 && (
           <div className="mt-3.5 border-s-2 border-u-border ps-2.5 text-[12px]/[1.5] text-u-text3">
             {outreachWording.text("sequenceEditorPage.yourEarlierEmailToFirstName", {
-              firstName: tokens.firstName ?? outreachWording.text("sequenceEditorPage.them"),
+              firstName: tokens.firstName ?? "",
+              named: tokens.firstName ? "yes" : "no",
             })}
           </div>
         )}

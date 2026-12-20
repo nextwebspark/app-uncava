@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Popover } from "../../../components/ui/Popover";
 import { cn } from "../../../lib/cn";
-import { countOf, formatInstantDateTime } from "../../../lib/format";
+import { formatInstantDateTime } from "../../../lib/format";
 import type { NotetakerRecording } from "../api/notetakerApi";
 import { elapsedSince } from "../lib/copilotWords";
 import { callMarkOf, failureWordsOf } from "../lib/notetakerChip";
@@ -112,7 +112,7 @@ export function CallMenu({
                 {bot && changes?.action && (
                   <MenuItem icon={ICONS.sparkle} onSelect={choose(() => onShowChanges(bot.id))}>
                     {changes.action === "review"
-                      ? outreachWording.text("callMenu.reviewCount", { count: countOf(bot.pendingSuggestions, "change") })
+                      ? outreachWording.text("callMenu.reviewCount", { count: bot.pendingSuggestions })
                       : changes.action === "view"
                         ? outreachWording.text("common.changesFromTheCall")
                         : outreachWording.text("callMenu.suggestChanges")}
@@ -198,7 +198,7 @@ function CallState({ recording, changesWords }: { recording: NotetakerRecording;
       }
       return (
         <MenuHead icon={<span aria-hidden="true" className="size-1.5 animate-pulse rounded-full bg-u-offlimits" />}>
-          {outreachWording.text("callMenu.recording")} <ElapsedClock since={recording.recordingStartedAt ?? recording.startsAt} />
+          {outreachWording.text("callMenu.recordingNow")} <ElapsedClock since={recording.recordingStartedAt ?? recording.startsAt} />
         </MenuHead>
       );
     case "PROCESSING":

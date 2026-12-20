@@ -34,7 +34,7 @@ const LENGTHS: { value: string; label: string }[] = [
   { value: "30", get label() { return outreachWording.text("bookCallDialog.30Min"); } },
   { value: "45", get label() { return outreachWording.text("bookCallDialog.45Min"); } },
   { value: "60", get label() { return outreachWording.text("bookCallDialog.1Hr"); } },
-  { value: "90", get label() { return outreachWording.text("bookCallDialog.15Hr"); } },
+  { value: "90", get label() { return outreachWording.text("bookCallDialog.oneAndAHalfHours"); } },
   { value: "other", get label() { return outreachWording.text("bookCallDialog.other"); } },
 ];
 

@@ -117,8 +117,11 @@ export function ReplyComposer({
   );
 }
 
-/** A first email opens greeting the executive by name; it is ordinary text, deleted like any other. */
-/** @untranslated Starter text the composer seeds, a variable included; L6 seeds it in the reader's language. */
+/**
+ * A first email opens greeting the executive by name; it is ordinary text, deleted like any other.
+ *
+ * @untranslated Starter text the composer seeds, a variable included; L6 seeds it in the reader's language.
+ */
 const GREETING = "Hi {{firstName}},";
 
 function OpenComposer({

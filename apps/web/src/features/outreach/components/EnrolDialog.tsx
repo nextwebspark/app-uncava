@@ -548,7 +548,7 @@ function ChooseStep({
             >
               {(sequences ?? []).map((option) => (
                 <option key={option.id} value={option.id}>
-                  {option.name} · {option.steps.length} {outreachWording.text("enrolDialog.stepsCount", { stepsCount: option.steps.length })}
+                  {outreachWording.text("enrolDialog.sequenceSteps", { name: option.name, count: option.steps.length })}
                 </option>
               ))}
             </select>
@@ -780,7 +780,7 @@ function ReviewStep({
         {sequence.steps.length > 1 && (
           <p className="mt-3 border-t border-u-border pt-2.5 font-mono text-[11.5px] text-u-text3">
             {outreachWording.text("enrolDialog.followUpLineEachOnlyIfFirstName", {
-              followUpLine: followUpLine(sequence),
+              ...followUpValues(sequence),
               firstName,
             })}
           </p>
@@ -913,17 +913,12 @@ function StartStep({
             <dd>
               {followUps.length > 0
                 ? outreachWording.text("enrolDialog.mapForAnyoneWhoHasnt", {
-                  map: followUps
-                    .map((due, index) =>
-                      outreachWording.text(index === 0 ? "enrolDialog.firstStepOn" : "enrolDialog.stepOn", {
-                        step: index + 2,
-                        when: whenLabelOf(due, timeZone),
-                      }),
-                    )
-                    .join(", "),
+                  steps: followUps.length > 1 ? "two" : "one",
+                  when2: whenLabelOf(followUps[0], timeZone),
+                  when3: followUps[1] ? whenLabelOf(followUps[1], timeZone) : "",
                 })
                 : outreachWording.text("enrolDialog.followUpLineForAnyoneWhoHasnt", {
-                  followUpLine: followUpLine(sequence),
+                  ...followUpValues(sequence),
                 })}
             </dd>
           </>
@@ -934,7 +929,7 @@ function StartStep({
           <>
             <dt className="text-u-text3">{outreachWording.text("enrolDialog.skipped")}</dt>
             <dd>
-              {skipped.length} {outreachWording.text("enrolDialog.skippedCount", { skippedCount: skipped.length })}: {reasons.join(", ")}
+              {outreachWording.text("enrolDialog.peopleSkipped", { count: skipped.length, reasons: reasons.join(", ") })}
             </dd>
           </>
         )}
@@ -1047,12 +1042,9 @@ function approachedSummaryOf(approached: EnrollmentCandidate[], chosen: Enrollme
       ? outreachWording.text("enrolDialog.isIncludedSomeoneOnYour", { fullName: only.fullName })
       : outreachWording.text("enrolDialog.isLeftOutSomeoneOn", { fullName: only.fullName });
   }
-  return outreachWording.text("enrolDialog.partsSomeoneOnYourTeam", {
-    included,
-    leftOut,
-    both: included > 0 && leftOut > 0 ? "yes" : "no",
-    hint: leftOut > 0 ? "yes" : "no",
-  });
+  if (included > 0 && leftOut > 0) return outreachWording.text("enrolDialog.bothRecentlyApproached", { included, leftOut });
+  if (leftOut > 0) return outreachWording.text("enrolDialog.leftOutRecentlyApproached", { leftOut });
+  return outreachWording.text("enrolDialog.includedRecentlyApproached", { included });
 }
 
 function skipNoteOf(person: EnrollmentCandidate): string {
@@ -1063,26 +1055,19 @@ function skipNoteOf(person: EnrollmentCandidate): string {
   return SKIP_NOTES[person.skipReason];
 }
 
-function followUpLine(sequence: Sequence): string {
-  return sequence.steps
-    .slice(1)
-    .map((step, index) =>
-      index === 0
-        ? outreachWording.text("enrolDialog.step2AfterDelayWorkingDaysSending", {
-          delayWorkingDays: step.delayWorkingDays,
-          timed: step.sendTime ? "yes" : "no",
-          time: step.sendTime ? clockOf(step.sendTime) : "",
-        })
-        : outreachWording.text("enrolDialog.stepIndexAfterDelayWorkingDaysMore", {
-          index: index + 2,
-          delayWorkingDays: step.delayWorkingDays,
-          timed: step.sendTime ? "yes" : "no",
-          time: step.sendTime ? clockOf(step.sendTime) : "",
-        }),
-    )
-    .join(", ");
+/** The follow-ups' delays and times, for the sentence that says them all: a sequence holds at most three steps. */
+function followUpValues(sequence: Sequence) {
+  const [second, third] = sequence.steps.slice(1);
+  return {
+    steps: third ? "two" : "one",
+    d2: second?.delayWorkingDays ?? 0,
+    t2: second?.sendTime ? "yes" : "no",
+    time2: second?.sendTime ? clockOf(second.sendTime) : "",
+    d3: third?.delayWorkingDays ?? 0,
+    t3: third?.sendTime ? "yes" : "no",
+    time3: third?.sendTime ? clockOf(third.sendTime) : "",
+  };
 }
-
 
 function withEach(
   current: Record<string, ReviewedEmail>,

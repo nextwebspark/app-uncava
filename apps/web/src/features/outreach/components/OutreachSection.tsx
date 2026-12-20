@@ -8,12 +8,13 @@ import { cn } from "../../../lib/cn";
 import type { CandidateStatus } from "../../candidates/api/types";
 import * as runApi from "../api/runApi";
 import type { OutreachRun, OutreachStep, RunStatus } from "../api/runApi";
-import { isLive, RUN_STATES, sendTimeOf, STOP_NOTES, STOP_PHRASES } from "../lib/runVocabulary";
+import { isLive, RUN_STATES, sendTimeOf, STOP_NOTES } from "../lib/runVocabulary";
 import { useStopRun } from "../lib/useStopRun";
 import { findStatus } from "../../candidates/lib/pipelineStatus";
 import { usePipelineCatalog, useStatusStyle } from "../../workspace/lib/usePipelineCatalog";
 import { StopRunDialog } from "./StopRunDialog";
 import { outreachWording } from "../wording";
+import { formatList } from "../../../lib/language/format";
 
 /** What a reply asks the consultant to record — three built-in statuses. Uncava never infers it from what they wrote. */
 const REPLY_CHOICES: CandidateStatus[] = ["engaged", "interested", "notInterested"];
@@ -330,7 +331,7 @@ function whereItStandsOf(run: OutreachRun, firstName: string): string {
     case "ACTIVE":
       return run.nextSendAt
         ? outreachWording.text("outreachSection.stepGoes", { step: run.sentCount + 1, when: sendTimeOf(run.nextSendAt) })
-        : outreachWording.text("outreachSection.sentOfTotal", { sent: run.sentCount, total: run.stepCount });
+        : outreachWording.text("common.sentCountOfStepCountSent", { sentCount: run.sentCount, stepCount: run.stepCount });
     case "REPLIED":
       return outreachWording.text("outreachSection.endedWithReply", { step: run.sentCount });
     case "BOOKED":
@@ -345,8 +346,7 @@ function whereItStandsOf(run: OutreachRun, firstName: string): string {
     case "STOPPED":
       return outreachWording.text("outreachSection.stoppedAfterStep", {
         step: run.sentCount,
-        reasoned: run.stopReason ? "yes" : "no",
-        reason: run.stopReason ? STOP_PHRASES[run.stopReason] : "",
+        reason: run.stopReason ?? "none",
       });
     case "COMPLETED":
       return outreachWording.text("outreachSection.allEmailsSent", { count: run.stepCount });
@@ -363,14 +363,18 @@ interface Ending {
 /** Why the rest of the sequence never went, said once rather than under every step. */
 function endingOf(run: OutreachRun, steps: readonly OutreachStep[], firstName: string): Ending | null {
   const unsent = steps.filter((step) => step.state === "NOT_SENT").map((step) => step.number);
-  const rest = unsent.length === 0 ? outreachWording.text("outreachSection.theirSequenceStopped") : outreachWording.text("outreachSection.unsentPhraseNotSent", { unsentPhrase: unsentPhraseOf(unsent) });
-  const when = run.endedAt ? ` ${sendTimeOf(run.endedAt)}.` : ".";
+  const rest = unsent.length === 0
+    ? outreachWording.text("outreachSection.theirSequenceStopped")
+    : outreachWording.text("outreachSection.stepsNotSent", { count: unsent.length, list: formatList(unsent.map(String)) });
+  const dated = { dated: run.endedAt ? "yes" : "no", when: run.endedAt ? sendTimeOf(run.endedAt) : "" };
   switch (run.status) {
     case "BOOKED":
       return {
         tone: "bg-u-direct-tint",
         leadClassName: "text-u-direct",
-        lead: `${run.bookedViaLink ? outreachWording.text("outreachSection.firstNameBookedACallThrough", { firstName }) : outreachWording.text("outreachSection.aCallWasBookedWith", { firstName })}${when}`,
+        lead: run.bookedViaLink
+          ? outreachWording.text("outreachSection.firstNameBookedACallThrough", { firstName, ...dated })
+          : outreachWording.text("outreachSection.aCallWasBookedWith", { firstName, ...dated }),
         rest,
       };
     case "BOUNCED":
@@ -379,20 +383,16 @@ function endingOf(run: OutreachRun, steps: readonly OutreachStep[], firstName: s
       return {
         tone: "bg-u-signal-tint",
         leadClassName: "text-u-signal",
-        lead: `${run.stopReason ? STOP_NOTES[run.stopReason] : outreachWording.text("outreachSection.stopped")}${when}`,
+        lead: outreachWording.text("outreachSection.stoppedLead", {
+          label: run.stopReason ? STOP_NOTES[run.stopReason] : outreachWording.text("outreachSection.stopped"),
+          ...dated,
+        }),
         rest,
       };
     default:
       return null;
   }
 }
-
-function unsentPhraseOf(numbers: readonly number[]): string {
-  if (numbers.length === 1) return outreachWording.text("outreachSection.stepNumbersWas", { numbers: numbers[0] });
-  const head = numbers.slice(0, -1).join(", ");
-  return outreachWording.text("outreachSection.stepsHeadAndNumbersWere", { head, numbers: numbers[numbers.length - 1] });
-}
-
 
 const TILES: Record<RunStatus, { icon: string; tone: string }> = {
   SCHEDULED: { icon: ICONS.clock, tone: "bg-u-raised text-u-text2" },

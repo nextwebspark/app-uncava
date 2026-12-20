@@ -225,17 +225,8 @@ function ConnectedChip({
 
 /** "2 live sequences (5 people) will stop sending, and 1 scheduled email won't go unless you reconnect before it is due." */
 function stoppedLine({ liveSequences, livePeople, scheduledEmails }: ConnectedMailbox): string {
-  const parts: string[] = [];
-  if (liveSequences > 0) {
-    parts.push(
-      `${liveSequences} live ${outreachWording.text("mailboxChip.liveSequences", { liveSequences })} ` +
-        outreachWording.text("mailboxChip.livePeopleLivePeopleWillStopSending", { livePeople }),
-    );
-  }
-  if (scheduledEmails > 0) {
-    parts.push(
-      outreachWording.text("mailboxChip.scheduledEmailsWontGo", { count: scheduledEmails }),
-    );
-  }
-  return `${parts.join(", and ")}.`;
+  const counts = { sequences: liveSequences, people: livePeople, emails: scheduledEmails };
+  if (liveSequences > 0 && scheduledEmails > 0) return outreachWording.text("mailboxChip.stopsLiveAndScheduled", counts);
+  if (liveSequences > 0) return outreachWording.text("mailboxChip.stopsLive", counts);
+  return outreachWording.text("mailboxChip.stopsScheduled", counts);
 }
