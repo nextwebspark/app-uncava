@@ -7,12 +7,14 @@ import app.lightmove.api.enrichment.company.model.VendorCompanyRecord;
 import app.lightmove.api.strategy.model.CompanyRow;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
 import app.lightmove.api.triagecompany.model.CapturedCompanyDetails;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 
 /** One company as a ranking reads it: what it does, where, how big, and where the mandate already has it. */
 public record CompanyDetail(String apolloAccountId, String linkedinSlug, String companyName, String industry,
                             String sectorGroup, String country, String city, Integer employees,
-                            Integer foundedYear, String about, List<String> niche, String mandateStage) {
+                            Integer foundedYear, String about, List<String> niche, String mandateStage,
+                            @JsonInclude(JsonInclude.Include.NON_DEFAULT) boolean offLimits) {
 
     public static final int MAX_ABOUT = 160;
     public static final int NICHE_SHOWN = 8;
@@ -21,7 +23,7 @@ public record CompanyDetail(String apolloAccountId, String linkedinSlug, String 
         return new CompanyDetail(row.apolloAccountId(), LinkedInUrls.companySlugOrNull(row.companyLinkedinUrl()),
                 row.companyName(), row.industry(), sectorOf(row.industry()), row.companyCountry(),
                 row.companyCity(), row.numEmployees(), row.foundedYear(), shortened(row.shortDescription()), niche,
-                null);
+                null, false);
     }
 
     /** The industry as a capture files it: the vendor's V2 leaf canonicalised to the universe's label. */
@@ -31,25 +33,30 @@ public record CompanyDetail(String apolloAccountId, String linkedinSlug, String 
                 : page.keywords().stream().limit(NICHE_SHOWN).toList();
         return new CompanyDetail(null, page.linkedinSlug(), page.companyName(), industry, sectorOf(industry),
                 page.companyCountry(), page.companyCity(), page.employeesInLinkedin(), page.foundedYear(),
-                shortened(page.about()), specialties, null);
+                shortened(page.about()), specialties, null, false);
     }
 
     public static CompanyDetail ofKept(String linkedinSlug, CapturedCompanyDetails kept) {
         return new CompanyDetail(null, linkedinSlug, kept.companyName(), kept.industry(), sectorOf(kept.industry()),
                 kept.companyCountry(), kept.companyCity(), kept.numEmployees(), kept.foundedYear(),
-                shortened(kept.shortDescription()), List.of(), null);
+                shortened(kept.shortDescription()), List.of(), null, false);
     }
 
     public static CompanyDetail ofFiled(TriageCompanyResponse filed, List<String> niche, String stageToken) {
         return new CompanyDetail(filed.apolloAccountId(), LinkedInUrls.companySlugOrNull(filed.companyLinkedinUrl()),
                 filed.companyName(), filed.industry(), sectorOf(filed.industry()), filed.companyCountry(),
                 filed.companyCity(), filed.numEmployees(), filed.foundedYear(), shortened(filed.shortDescription()),
-                niche, stageToken);
+                niche, stageToken, false);
     }
 
     public CompanyDetail inMandateAs(String stageToken) {
         return new CompanyDetail(apolloAccountId, linkedinSlug, companyName, industry, sectorGroup, country, city,
-                employees, foundedYear, about, niche, stageToken);
+                employees, foundedYear, about, niche, stageToken, offLimits);
+    }
+
+    public CompanyDetail asOffLimits() {
+        return new CompanyDetail(apolloAccountId, linkedinSlug, companyName, industry, sectorGroup, country, city,
+                employees, foundedYear, about, niche, mandateStage, true);
     }
 
     private static String sectorOf(String industry) {

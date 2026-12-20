@@ -15,8 +15,11 @@ import static org.mockito.Mockito.when;
 import app.lightmove.api.enrichment.company.model.VendorCompanyRecord;
 import app.lightmove.api.core.security.rbac.ProjectAudience;
 import app.lightmove.api.enrichment.company.service.CompanyResearch;
+import app.lightmove.api.strategy.model.CompanyExclusion;
 import app.lightmove.api.strategy.model.CompanyRow;
+import app.lightmove.api.strategy.model.CompanyScope;
 import app.lightmove.api.strategy.service.ApolloCompanyQueryService;
+import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.dto.TriageCompaniesResponse;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
@@ -31,6 +34,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.model.ToolContext;
@@ -43,11 +47,12 @@ class CompanyDetailToolsTest {
     private final ApolloCompanyQueryService market = mock(ApolloCompanyQueryService.class);
     private final CompanyResearch research = mock(CompanyResearch.class);
     private final TriageCompanyReadService triaged = mock(TriageCompanyReadService.class);
+    private final StrategyService strategies = mock(StrategyService.class);
     private final TurnRecorder recorder = new TurnRecorder(step -> { });
     private final AssistantToolContext context = new AssistantToolContext(UUID.randomUUID(), UUID.randomUUID(),
             UUID.randomUUID(), recorder);
     private final CompanyDetailTools tools =
-            new CompanyDetailTools(new CompanyDetailToolkit(market, research, triaged));
+            new CompanyDetailTools(new CompanyDetailToolkit(market, research, strategies, triaged));
 
     @Test
     @DisplayName("an earlier answer's keys come back in the order given — database rows with their niche, a "
@@ -131,6 +136,51 @@ class CompanyDetailToolsTest {
             assertThat(step.label()).isEqualTo("Reading the shortlisted companies");
             assertThat(step.detail()).isEqualTo("The first 2 of 140");
         });
+    }
+
+    @Test
+    @DisplayName("a company the client ruled off limits is read with offLimits set, and the step says how many")
+    void marksAnOffLimitsCompanyRead() {
+        barred("a2");
+        when(market.byAccountIds(anyList())).thenReturn(List.of(
+                row("a1", "Ahmed Seddiqi & Sons", "luxury goods & jewelry", 950, List.of()),
+                row("a2", "Barred Holdings", "luxury goods & jewelry", 400, List.of())));
+        when(triaged.stagesOf(any(), any(), anyList(), anyList())).thenReturn(MandateStages.NONE);
+
+        CompanyDetails details = tools.readCompanyDetails(List.of("a1", "a2", "rivoli-group"), toolContext());
+
+        assertThat(details.companies()).extracting(CompanyDetail::companyName, CompanyDetail::offLimits)
+                .containsExactly(tuple("Ahmed Seddiqi & Sons", false), tuple("Barred Holdings", true));
+        assertThat(recorder.steps()).singleElement().extracting(step -> step.detail())
+                .isEqualTo("2 read · 1 not found · 1 off limits");
+    }
+
+    @Test
+    @DisplayName("a filed company the client has since ruled off limits is listed with offLimits set")
+    void marksAnOffLimitsCompanyOfAStage() {
+        barred("a1");
+        TriageCompanyResponse seddiqi = filed("a1", "Ahmed Seddiqi & Sons", "luxury goods & jewelry");
+        TriageCompanyResponse typed = filed(null, "Hand-typed Boutique", "retail");
+        when(triaged.listAllOfStage(any(), any(), eq(TriageCompanyStatus.IN_UNIVERSE), any(), eq(100), any()))
+                .thenReturn(new TriageCompaniesResponse(List.of(seddiqi, typed), 2, 0, 100, null));
+
+        MandateCompanies universe = tools.listMandateCompanies("inUniverse", toolContext());
+
+        assertThat(universe.companies()).extracting(CompanyDetail::companyName, CompanyDetail::offLimits)
+                .containsExactly(tuple("Ahmed Seddiqi & Sons", true), tuple("Hand-typed Boutique", false));
+        assertThat(recorder.steps()).singleElement().extracting(step -> step.detail())
+                .isEqualTo("2 companies · 1 off limits");
+    }
+
+    @BeforeEach
+    void nothingBarredYet() {
+        when(strategies.scopeOf(any(), any())).thenReturn(CompanyScope.unfiltered());
+    }
+
+    private void barred(String... apolloAccountIds) {
+        when(strategies.scopeOf(context.workspaceId(), context.projectId())).thenReturn(new CompanyScope(List.of(),
+                List.of(), List.of(), List.of(), List.of(), List.of(), null, null, List.of(apolloAccountIds),
+                CompanyExclusion.NONE, null));
     }
 
     private ToolContext toolContext() {

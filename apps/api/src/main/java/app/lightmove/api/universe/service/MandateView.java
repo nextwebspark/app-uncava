@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 /** What the context's mandate says about companies an operation found: off limits, or already filed at a stage. */
 final class MandateView {
@@ -18,6 +19,33 @@ final class MandateView {
 
     static Set<String> offLimits(StrategyService strategies, UniverseToolContext context) {
         return Set.copyOf(strategies.scopeOf(context.workspaceId(), context.projectId()).offLimitsAccountIds());
+    }
+
+    /** Each company the off-limits list bars marked so, by account id; one with no account id is never matched. */
+    static <T> List<T> markedOffLimits(StrategyService strategies, UniverseToolContext context, List<T> companies,
+                                       Function<T, String> accountIdOf, UnaryOperator<T> asOffLimits) {
+        if (companies.isEmpty()) {
+            return companies;
+        }
+        Set<String> barred = offLimits(strategies, context);
+        return companies.stream()
+                .map(company -> isBarred(barred, accountIdOf.apply(company)) ? asOffLimits.apply(company) : company)
+                .toList();
+    }
+
+    /** The companies among these the off-limits list bars, by account id, in the order given. */
+    static <T> List<T> barredAmong(StrategyService strategies, UniverseToolContext context, List<T> companies,
+                                   Function<T, String> accountIdOf) {
+        if (companies.isEmpty()) {
+            return List.of();
+        }
+        Set<String> barred = offLimits(strategies, context);
+        return companies.stream().filter(company -> isBarred(barred, accountIdOf.apply(company))).toList();
+    }
+
+    // Set.copyOf answers contains(null) with a NullPointerException, not false.
+    static boolean isBarred(Set<String> barred, String accountId) {
+        return accountId != null && barred.contains(accountId);
     }
 
     static <T> MandateStages stagesOf(TriageCompanyReadService triaged, UniverseToolContext context,

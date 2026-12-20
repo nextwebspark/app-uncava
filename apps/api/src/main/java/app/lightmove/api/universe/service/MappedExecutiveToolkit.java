@@ -8,6 +8,7 @@ import app.lightmove.api.candidate.service.CandidateService;
 import app.lightmove.api.core.config.LightMoveProperties;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
+import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
 import app.lightmove.api.triagecompany.model.TriageCompanyMatches;
@@ -36,13 +37,16 @@ public class MappedExecutiveToolkit {
 
     private final CandidateService candidates;
     private final CandidatePipelineCatalog pipeline;
+    private final StrategyService strategies;
     private final TriageCompanyReadService triaged;
     private final int maxRows;
 
     public MappedExecutiveToolkit(CandidateService candidates, CandidatePipelineCatalog pipeline,
-                                  TriageCompanyReadService triaged, LightMoveProperties properties) {
+                                  StrategyService strategies, TriageCompanyReadService triaged,
+                                  LightMoveProperties properties) {
         this.candidates = candidates;
         this.pipeline = pipeline;
+        this.strategies = strategies;
         this.triaged = triaged;
         this.maxRows = properties.assistant().toolRowLimit();
     }
@@ -98,9 +102,14 @@ public class MappedExecutiveToolkit {
                 TriageCompanyStatus.IN_UNIVERSE, mapped, maxRows);
         long inUniverse = triaged.countOfStage(context.workspaceId(), context.projectId(),
                 TriageCompanyStatus.IN_UNIVERSE);
-        listener.finishStep(step, unmapped.totalCount() + " of " + inUniverse + " with nobody mapped");
+        List<String> barred = MandateView.barredAmong(strategies, context, unmapped.companies(),
+                        TriageCompanyResponse::apolloAccountId).stream()
+                .map(TriageCompanyResponse::companyName)
+                .toList();
+        listener.finishStep(step, unmapped.totalCount() + " of " + inUniverse + " with nobody mapped"
+                + (barred.isEmpty() ? "" : " · " + barred.size() + " off limits"));
         return new UnmappedCompanies(unmapped.totalCount(), inUniverse,
-                unmapped.companies().stream().map(TriageCompanyResponse::companyName).toList());
+                unmapped.companies().stream().map(TriageCompanyResponse::companyName).toList(), barred);
     }
 
     private static String describeList(String companyName, String executiveName) {

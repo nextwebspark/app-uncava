@@ -5,6 +5,7 @@ import app.lightmove.api.common.location.service.Countries;
 import app.lightmove.api.strategy.model.CompanyExclusion;
 import app.lightmove.api.strategy.model.CompanyScope;
 import app.lightmove.api.strategy.model.NumericRange;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.UnaryOperator;
@@ -24,10 +25,11 @@ final class MarketQuery {
     }
 
     static CompanyScope scopeOf(List<String> countries, List<String> industries, String keyword,
-                                String companyName, Long minEmployees, Long maxEmployees) {
+                                String companyName, Long minEmployees, Long maxEmployees,
+                                Collection<String> offLimitsAccountIds) {
         return new CompanyScope(cleaned(industries), listOf(keyword), List.of(), cleaned(countries),
                 List.of(), List.of(), rangeOf(minEmployees, maxEmployees), null,
-                List.of(), CompanyExclusion.NONE, companyName);
+                List.copyOf(offLimitsAccountIds), CompanyExclusion.NONE, companyName);
     }
 
     /** Stripped, blanks dropped, repeats dropped, capped — what the search and its label both read. */
