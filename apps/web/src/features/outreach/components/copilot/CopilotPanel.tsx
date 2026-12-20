@@ -9,7 +9,6 @@ import { useEscapeKey } from "../../../../lib/useEscapeKey";
 import type { Copilot, CopilotLine } from "../../api/notetakerApi";
 import * as notetakerApi from "../../api/notetakerApi";
 import {
-  COVERAGE_LABEL,
   copilotNoticeOf,
   elapsedSince,
   GAP_LABEL,
@@ -236,7 +235,7 @@ export function CopilotPanel({
           className="grid grid-cols-3 rounded-u-control border border-u-border bg-u-raised p-0.5"
         >
           <ViewButton current={tab} value="live" onSelect={setTab}>
-            {outreachWording.text("sequenceStatePill.live")}
+            {outreachWording.text("copilotPanel.liveTab")}
           </ViewButton>
           <ViewButton current={tab} value="plan" onSelect={setTab}>
             {outreachWording.text("copilotPanel.plan")}
@@ -361,7 +360,7 @@ function LiveTab({
                 key={`${line.panel}-${line.competency}`}
                 type="button"
                 aria-expanded={openCompetency === line.competency}
-                title={outreachWording.text("copilotPanel.competencyCoverageTitle", { competency: line.competency, coverage: COVERAGE_LABEL[line.state] })}
+                title={outreachWording.text("copilotPanel.competencyCoverageTitle", { competency: line.competency, state: line.state })}
                 onClick={() => setOpenCompetency((open) => (open === line.competency ? null : line.competency))}
                 className={cn(
                   "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-note font-medium transition-colors",

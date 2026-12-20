@@ -1,4 +1,4 @@
-import type { Copilot, CoverageState, RecordGap } from "../api/notetakerApi";
+import type { Copilot, RecordGap } from "../api/notetakerApi";
 import { outreachWording } from "../wording";
 
 /** What each of the record's gaps is called on the copilot's checklist and in the plan. */
@@ -11,11 +11,6 @@ export const GAP_LABEL: Record<RecordGap, string> = {
   get EXPECTED_PACKAGE() { return outreachWording.text("copilotWords.expected"); },
 };
 
-export const COVERAGE_LABEL: Record<CoverageState, string> = {
-  get NOT_YET() { return outreachWording.text("copilotWords.notYet"); },
-  get TOUCHED() { return outreachWording.text("copilotWords.touchedNoExample"); },
-  get EVIDENCED() { return outreachWording.text("copilotWords.evidenced"); },
-};
 
 /** Whether the call is still on for the copilot: the bot is in it, or on its way. */
 export function isCallOn(copilot: Copilot): boolean {

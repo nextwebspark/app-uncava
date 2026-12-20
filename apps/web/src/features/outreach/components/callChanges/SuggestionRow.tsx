@@ -45,7 +45,7 @@ export function SuggestionRow({
         <SelectionCheckbox
           checked={kept}
           disabled={disabled || !suggestion.available}
-          label={outreachWording.text("suggestionRow.applyLabel", { label: field.noun })}
+          label={outreachWording.text("suggestionRow.applyLabel", { field: suggestion.kind })}
           onChange={() => onChange(withKept(suggestion, choice, !choice.kept))}
         />
       </div>
@@ -98,16 +98,14 @@ function NowAndSuggested({
   const isTask = suggestion.kind === "TASK";
   const isLong = suggestion.kind === "MOTIVATION" || suggestion.kind === "EXPECTED_PACKAGE" || isTask;
   const now = valueTextOf(suggestion.kind, suggestion.current);
-  const noun = SUGGESTION_FIELD[suggestion.kind].noun;
-
   return (
     <div className={cn("mt-2 grid gap-x-4 gap-y-2", !isTask && "md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.4fr)]")}>
       {!isTask && (
         <>
           <div className="min-w-0">
-            <div className="text-meta text-u-text3">{outreachWording.text("enrolDialog.now")}</div>
+            <div className="text-meta text-u-text3">{outreachWording.text("suggestionRow.currentValue")}</div>
             <div className={cn("mt-0.5 break-words text-body", now ? "text-u-text2" : "italic text-u-text3")}>
-              {now ?? outreachWording.text("callMenu.notRecorded")}
+              {now ?? outreachWording.text("suggestionRow.notOnFile")}
             </div>
           </div>
           <div aria-hidden="true" className="hidden pt-5 text-u-text3 md:block">
@@ -121,7 +119,7 @@ function NowAndSuggested({
           {isEditable(suggestion) && !disabled && (
             <button
               type="button"
-              aria-label={choice.edit ? outreachWording.text("suggestionRow.useTheSuggestedLabel", { label: noun }) : outreachWording.text("suggestionRow.editLabel", { label: noun })}
+              aria-label={choice.edit ? outreachWording.text("suggestionRow.useTheSuggestedLabel", { field: suggestion.kind }) : outreachWording.text("suggestionRow.editLabel", { field: suggestion.kind })}
               onClick={() =>
                 onChange(
                   choice.edit ? { ...choice, edit: null } : { ...choice, kept: true, edit: editOf(suggestion) },
@@ -241,7 +239,7 @@ function PackageFigures({
   return (
     <div className="mt-2">
       <div className="text-meta text-u-text3">
-        {outreachWording.rich("suggestionRow.nowValue", { now: now ?? outreachWording.text("callMenu.notRecorded") }, {
+        {outreachWording.rich("suggestionRow.nowValue", { recorded: now === null ? "no" : "yes", now: now ?? "" }, {
           span: (chunks) => <span className={now ? "text-u-text2" : "italic"}>{chunks}</span>,
         })}
       </div>

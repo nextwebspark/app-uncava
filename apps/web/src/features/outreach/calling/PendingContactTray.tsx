@@ -54,7 +54,7 @@ export function PendingContactTray() {
               onClick={() => setIsExpanded(true)}
               className="self-end rounded-full border border-u-border bg-u-surface px-3 py-1 text-note font-medium text-u-text2 shadow-u-e2 hover:text-u-text"
             >
-              {outreachWording.text("pendingContactTray.cardsCountMoreToLog", { cardsCount: cards.length - 1 })}
+              {outreachWording.text("pendingContactTray.moreToLog", { cardsCount: cards.length - 1 })}
             </button>
           )}
           {shown.map((card) => (
@@ -123,7 +123,7 @@ function PendingCard({
                 ? outreachWording.text("pendingContactTray.notNowDontLogTheWhatsApp", { personName: card.personName })
                 : outreachWording.text("pendingContactTray.notNowDontLogTheCall", { personName: card.personName })
           }
-          title={isWrong ? undefined : outreachWording.text("callChangesDialog.notNow")}
+          title={isWrong ? undefined : outreachWording.text("pendingContactTray.notNow")}
           className={cn(
             "-my-0.5 flex-none rounded text-u-text3 hover:bg-u-raised hover:text-u-text focus-visible:outline-2 focus-visible:outline-u-accent",
             isWrong ? "px-1.5 py-0.5 text-note font-medium" : "p-1",

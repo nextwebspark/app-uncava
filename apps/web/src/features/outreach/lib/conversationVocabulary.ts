@@ -132,7 +132,7 @@ export function eventFaceOf(event: ConversationEvent, firstName: string, project
       const message = event.message;
       const context =
         message.sequenceName && message.stepNumber
-          ? outreachWording.text("conversationVocabulary.sequenceNameStepStepNumberOfStepCount", {
+          ? outreachWording.text("conversationVocabulary.sequenceStep", {
             sequenceName: message.sequenceName,
             stepNumber: message.stepNumber,
             stepCount: message.stepCount ?? message.stepNumber,
@@ -406,7 +406,7 @@ export function keyDateOf(isoInstant: string | null): string {
 
 /** "05 OCT 2026 · CONNECTED" — Key dates' Last call, its outcome beside the day when the call named one. */
 export function lastCallKeyDateOf(call: LastCall): string {
-  return [keyDateOf(call.at), call.outcome ? outcomeLabel(call.outcome).toUpperCase() : null]
+  return [keyDateOf(call.at), call.outcome ? outcomeLabel(call.outcome) : null]
     .filter(Boolean)
     .join(" · ");
 }

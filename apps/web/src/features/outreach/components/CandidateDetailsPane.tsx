@@ -139,7 +139,7 @@ export function CandidateDetailsPane({
         </DetailRow>
         {keyDates.lastCall && (
           <DetailRow label={outreachWording.text("candidateDetailsPane.lastCall")} mono>
-            <span title={lastCallTitle(keyDates.lastCall)}>{lastCallKeyDateOf(keyDates.lastCall)}</span>
+            <span className="uppercase" title={lastCallTitle(keyDates.lastCall)}>{lastCallKeyDateOf(keyDates.lastCall)}</span>
           </DetailRow>
         )}
       </DetailBlock>

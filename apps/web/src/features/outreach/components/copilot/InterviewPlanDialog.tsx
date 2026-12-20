@@ -180,7 +180,7 @@ export function InterviewPlanDialog({
             </>
           ) : isReading ? (
             <Button variant="secondary" size="sm" onClick={onClose}>
-              {outreachWording.text("sequenceEditorPage.cancel")}
+              {outreachWording.text("interviewPlanDialog.cancel")}
             </Button>
           ) : (
             <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
@@ -267,7 +267,7 @@ export function InterviewPlanDialog({
 
 /** Drafting is one model call with no progress of its own; the steps say what it is doing, paced on a clock. */
 function DraftingProgress({ firstName }: { firstName: string }) {
-  const steps = [outreachWording.text("interviewPlanDialog.readingTheBrief"), outreachWording.text("interviewPlanDialog.checkingFirstNameSRecordFor", { firstName }), outreachWording.text("interviewPlanDialog.writingTheQuestions")];
+  const steps = [outreachWording.text("interviewPlanDialog.readingTheBrief"), outreachWording.text("interviewPlanDialog.checkingRecord", { firstName }), outreachWording.text("interviewPlanDialog.writingTheQuestions")];
   const [current, setCurrent] = useState(0);
   useEffect(() => {
     const timers = [setTimeout(() => setCurrent(1), 2_500), setTimeout(() => setCurrent(2), 6_000)];
@@ -362,7 +362,7 @@ function PlanBody({
             <div className="flex items-baseline gap-2 border-b border-u-border pb-1.5">
               <h3 className="type-heading">{title}</h3>
               <span className="ms-auto text-note text-u-text3">
-                {under.length === 0 ? outreachWording.text("callChangesDialog.none") : outreachWording.text("interviewPlanDialog.askingOfUnderCountToAsk", {
+                {under.length === 0 ? outreachWording.text("interviewPlanDialog.noQuestions") : outreachWording.text("interviewPlanDialog.askingOfCount", {
                   asking,
                   underCount: under.length,
                 })}

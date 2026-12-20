@@ -6,7 +6,7 @@ import { outreachWording } from "../wording";
 /** A run's chip, worded and coloured as `Outreach.dc.html`'s `STATE` table. */
 export const RUN_STATES: Record<RunStatus, { label: string; className: string }> = {
   SCHEDULED: {
-    get label() { return outreachWording.text("conversationListPane.scheduled"); },
+    get label() { return outreachWording.text("runVocabulary.scheduled"); },
     className: "bg-u-raised text-u-text2",
   },
   ACTIVE: {
@@ -14,7 +14,7 @@ export const RUN_STATES: Record<RunStatus, { label: string; className: string }>
     className: "bg-u-signal-tint text-u-signal",
   },
   REPLIED: {
-    get label() { return outreachWording.text("candidateDetailsPane.replied"); },
+    get label() { return outreachWording.text("runVocabulary.replied"); },
     className: "bg-u-direct-tint text-u-direct",
   },
   BOUNCED: {
@@ -59,7 +59,7 @@ export type RunFilter = "all" | "inFlight" | "replied" | "booked" | "bounced" | 
 export const RUN_FILTERS: { key: RunFilter; label: string }[] = [
   { key: "all", get label() { return outreachWording.text("conversationListPane.all"); } },
   { key: "inFlight", get label() { return outreachWording.text("peopleInOutreach.inFlight"); } },
-  { key: "replied", get label() { return outreachWording.text("candidateDetailsPane.replied"); } },
+  { key: "replied", get label() { return outreachWording.text("runVocabulary.replied"); } },
   { key: "booked", get label() { return outreachWording.text("runVocabulary.bookedACall"); } },
   { key: "bounced", get label() { return outreachWording.text("peopleInOutreach.bounced"); } },
   { key: "stopped", get label() { return outreachWording.text("outreachSection.stopped"); } },
