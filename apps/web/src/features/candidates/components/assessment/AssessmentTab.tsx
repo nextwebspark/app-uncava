@@ -411,7 +411,7 @@ function DecidedLine({ decision }: { decision: AssessmentAiDecision }) {
       {candidatesWording.text("assessmentTab.decidedAsByDecidedByNameInstantDate", {
         outcome: decision.outcome,
         decidedByName: decision.decidedByName ?? "", named: decision.decidedByName ? "yes" : "no",
-        instantDate: formatInstantDate(decision.decidedAt),
+        instantDate: formatInstantDate(decision.decidedAt) ?? "",
       })}
     </p>
   );

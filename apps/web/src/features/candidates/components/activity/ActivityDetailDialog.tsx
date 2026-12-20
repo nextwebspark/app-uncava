@@ -418,7 +418,7 @@ function EmailBody({ message, executive }: { message: ConversationMessage; execu
         <dd className="font-mono text-meta text-u-text">{fullDateTime(message.at)}</dd>
         {message.sequenceName && (
           <>
-            <dt className="text-u-text3">{candidatesWording.text("recordActionRow.sequence")}</dt>
+            <dt className="text-u-text3">{candidatesWording.text("activityDetailDialog.sequenceLabel")}</dt>
             <dd className="text-u-text2">
               {message.sequenceName}
               {message.stepNumber
@@ -671,7 +671,7 @@ function TaskDetail({
 
 const TASK_STATES: Record<string, string> = {
   get open() { return candidatesWording.text("activityDetailDialog.open"); },
-  get done() { return candidatesWording.text("exitReasonDialog.done"); },
+  get done() { return candidatesWording.text("activityItems.taskDone"); },
   get cancelled() { return candidatesWording.text("activityDetailDialog.cancelled"); },
 };
 

@@ -174,7 +174,7 @@ export function AssessmentReviewDialog({
               })}
             </p>
             <span aria-hidden="true" className="hidden text-meta text-u-text3 md:inline">
-              {candidatesWording.rich("assessmentReviewDialog.keyboardLegend", {}, { k: (chunks) => <Kbd>{chunks}</Kbd> })}
+              {candidatesWording.rich("assessmentReviewDialog.keyboardLegend", { keep: "K", change: "C", clear: "X" }, { k: (chunks) => <Kbd>{chunks}</Kbd> })}
             </span>
           </div>
           <div

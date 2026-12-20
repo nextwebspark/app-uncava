@@ -2248,6 +2248,13 @@
       "text": "<span>{name}</span> made {entriesCount, plural, one {# change} other {# changes}}"
     },
     {
+      "key": "candidates.activityItems.taskDone",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Done"
+    },
+    {
       "key": "candidates.activityItems.thisNoteWasDeleted",
       "page": "Candidates",
       "area": "Activity items",
@@ -2987,7 +2994,7 @@
       "page": "Candidates",
       "area": "Assessment review dialog",
       "kind": "control",
-      "text": "<k>K</k> keep · <k>C</k> change · <k>X</k> clear · <k>↑</k><k>↓</k> move"
+      "text": "<k>{keep}</k> keep · <k>{change}</k> change · <k>{clear}</k> clear · <k>↑</k><k>↓</k> move"
     },
     {
       "key": "candidates.assessmentReviewDialog.leftEmptyForYouTo",
@@ -3140,7 +3147,7 @@
       "key": "candidates.assessmentTab.aiDraftAsDrafted",
       "page": "Candidates",
       "area": "Assessment tab",
-      "kind": "description",
+      "kind": "control",
       "text": "AI draft → as drafted"
     },
     {
@@ -3161,14 +3168,14 @@
       "key": "candidates.assessmentTab.aiDraftRemoved",
       "page": "Candidates",
       "area": "Assessment tab",
-      "kind": "description",
+      "kind": "control",
       "text": "AI draft → removed"
     },
     {
       "key": "candidates.assessmentTab.aiDraftRewritten",
       "page": "Candidates",
       "area": "Assessment tab",
-      "kind": "description",
+      "kind": "control",
       "text": "AI draft → rewritten"
     },
     {
@@ -5912,7 +5919,7 @@
       "key": "candidates.consentPopup.noConsentYet",
       "page": "Candidates",
       "area": "Consent popup",
-      "kind": "control",
+      "kind": "description",
       "text": "No consent yet."
     },
     {
@@ -6108,35 +6115,35 @@
       "key": "candidates.consentPopup.whatTheyAgreedToAnd",
       "page": "Candidates",
       "area": "Consent popup",
-      "kind": "description",
+      "kind": "control",
       "text": "What they agreed to, and how you know…"
     },
     {
       "key": "candidates.consentPopup.whatTheySaidOnLinkedIn",
       "page": "Candidates",
       "area": "Consent popup",
-      "kind": "description",
+      "kind": "control",
       "text": "What they said on LinkedIn; paste a screenshot if you have one…"
     },
     {
       "key": "candidates.consentPopup.whatTheySaidOnThe",
       "page": "Candidates",
       "area": "Consent popup",
-      "kind": "description",
+      "kind": "control",
       "text": "What they said on the call, in their words if you can…"
     },
     {
       "key": "candidates.consentPopup.whatTheySaidOnWhatsApp",
       "page": "Candidates",
       "area": "Consent popup",
-      "kind": "description",
+      "kind": "control",
       "text": "What they said on WhatsApp; paste a screenshot if you have one…"
     },
     {
       "key": "candidates.consentPopup.whatTheyWroteOrQuote",
       "page": "Candidates",
       "area": "Consent popup",
-      "kind": "description",
+      "kind": "control",
       "text": "What they wrote, or quote their reply…"
     },
     {
@@ -6150,7 +6157,7 @@
       "key": "candidates.consentPopup.whereYouMetAndWhat",
       "page": "Candidates",
       "area": "Consent popup",
-      "kind": "description",
+      "kind": "control",
       "text": "Where you met, and what they agreed to…"
     },
     {
@@ -6228,7 +6235,7 @@
       "page": "Candidates",
       "area": "Consent proof",
       "kind": "control",
-      "text": "Recorded by {author}"
+      "text": "{named, select, yes {Recorded by {author}} other {Recorded by someone}}"
     },
     {
       "key": "candidates.consentProof.seeProof",
@@ -6306,6 +6313,13 @@
       "area": "Document card",
       "kind": "control",
       "text": "Category"
+    },
+    {
+      "key": "candidates.documentCard.currentVersion",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Current"
     },
     {
       "key": "candidates.documentCard.deleteDocument",
@@ -9965,7 +9979,7 @@
       "key": "candidates.subjectAccessExportDialog.aiProposals",
       "page": "Candidates",
       "area": "Subject access export dialog",
-      "kind": "control",
+      "kind": "description",
       "text": "What the AI proposed about them, and how it works"
     },
     {
@@ -9986,7 +10000,7 @@
       "key": "candidates.subjectAccessExportDialog.emailsMeetings",
       "page": "Candidates",
       "area": "Subject access export dialog",
-      "kind": "control",
+      "kind": "description",
       "text": "Emails, meetings, call recordings' transcripts and the timeline"
     },
     {
@@ -10007,7 +10021,7 @@
       "key": "candidates.subjectAccessExportDialog.notesDocuments",
       "page": "Candidates",
       "area": "Subject access export dialog",
-      "kind": "control",
+      "kind": "description",
       "text": "Notes, including deleted ones not yet purged, and documents"
     },
     {
@@ -10021,14 +10035,14 @@
       "key": "candidates.subjectAccessExportDialog.positions",
       "page": "Candidates",
       "area": "Subject access export dialog",
-      "kind": "control",
+      "kind": "description",
       "text": "Every position they are on, with its status, scorecard and tasks"
     },
     {
       "key": "candidates.subjectAccessExportDialog.profileContacts",
       "page": "Candidates",
       "area": "Subject access export dialog",
-      "kind": "control",
+      "kind": "description",
       "text": "Their profile, contacts and where each one came from"
     },
     {

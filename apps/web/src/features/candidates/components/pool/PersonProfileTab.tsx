@@ -54,7 +54,7 @@ export function PersonProfileTab({
       </CollapsibleSection>
       <CollapsibleSection
         {...fold("experience")}
-        title={candidatesWording.text("poolFilters.experience")}
+        title={candidatesWording.text("candidateProfile.experience")}
         count={person.career.length > 0 ? person.career.length : undefined}
         summary={
           current

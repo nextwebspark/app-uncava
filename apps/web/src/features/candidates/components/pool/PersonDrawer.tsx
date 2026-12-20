@@ -406,7 +406,7 @@ function PersonDrawerBody({
                   named: doNotContact.setByName ? "yes" : "no",
                   name: doNotContact.setByName ?? "",
                   dated: doNotContact.setAt ? "yes" : "no",
-                  when: doNotContact.setAt ? formatInstantDateTime(doNotContact.setAt) : "",
+                  when: (doNotContact.setAt ? formatInstantDateTime(doNotContact.setAt) : null) ?? "",
                 })}
               </span>
             </div>

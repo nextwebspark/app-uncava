@@ -387,7 +387,7 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
 
 const TASK_STATE_WORDS: Record<TaskState, string | null> = {
   open: null,
-  get done() { return candidatesWording.text("exitReasonDialog.done"); },
+  get done() { return candidatesWording.text("activityItems.taskDone"); },
   get cancelled() { return candidatesWording.text("activityItems.cancelled"); },
 };
 

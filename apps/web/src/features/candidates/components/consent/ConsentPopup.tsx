@@ -257,7 +257,7 @@ export function ConsentPopup({
   const termsLine = consentTermsOf(state);
   const nowTitle =
     now === "all"
-      ? `${CONSENT_LABELS.all}. ${termsLine}.`
+      ? candidatesWording.text("consentPopup.labelAndTerms", { label: CONSENT_LABELS.all, terms: termsLine })
       : now === "role"
         ? position
           ? candidatesWording.text("consentPopup.labelAndTerms", { label: nowLabel, terms: termsLine })

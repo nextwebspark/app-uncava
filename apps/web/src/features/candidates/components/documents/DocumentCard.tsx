@@ -286,7 +286,7 @@ export function DocumentCard({
                   <span className="min-w-0 truncate text-[12.5px] font-medium text-u-text">{version.fileName}</span>
                   {index === 0 && (
                     <span className="type-micro-label flex-none text-[9.5px] text-u-direct">
-                      {candidatesWording.text("careerTimeline.current")}
+                      {candidatesWording.text("documentCard.currentVersion")}
                     </span>
                   )}
                 </div>

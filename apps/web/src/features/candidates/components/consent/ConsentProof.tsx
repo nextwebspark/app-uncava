@@ -54,7 +54,7 @@ export function ConsentProof({
     );
   }
   const tag = note.consentProof ? CONSENT_PROOF_TAGS[note.consentProof] : null;
-  const author = note.authorName ?? candidatesWording.text("personPositions.someoneOnItsOwn");
+  const author = note.authorName ?? "";
   return (
     <section id={id} aria-label={candidatesWording.text("consentProof.proofOfConsent")} className={cn(frame, "flex flex-col gap-2.5", className)}>
       {showsAnswer && tag && <ConsentChip kind={tag.kind} label={tag.label} size="sm" className="self-start" />}
@@ -66,7 +66,7 @@ export function ConsentProof({
         </span>
         <span className="flex items-center gap-1.5 text-u-text3">
           <Avatar id={note.authorUserId} name={author} src={note.authorAvatarUrl} size="xs" />
-          {candidatesWording.text("consentProof.recordedByAuthor", { author })}
+          {candidatesWording.text("consentProof.recordedByAuthor", { author, named: note.authorName ? "yes" : "no" })}
         </span>
       </div>
       {note.body.trim() ? (
