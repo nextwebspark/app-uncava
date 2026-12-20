@@ -23,7 +23,7 @@ export function TemplateLeftoversBlock({
     <section aria-label={confidentialReportsWording.text("templateLeftoversBlock.leftAsTheTemplateHas")} className="rounded-u-card border border-u-border bg-u-raised p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="type-heading text-u-text">
-          {confidentialReportsWording.text("templateLeftoversBlock.leftAsTheTemplateHasIt")}
+          {confidentialReportsWording.text("templateLeftoversBlock.leftAsTheTemplateHas")}
         </span>
         {undecided.length > 0 && (
           <TemplatePill tone="inferred">
@@ -40,7 +40,7 @@ export function TemplateLeftoversBlock({
             onClick={() => onDecide(undecided.map((leftover) => leftover.paragraph), "remove")}
             className="ms-auto"
           >
-            {confidentialReportsWording.text("templateLeftoversBlock.removeAllUndecidedCount", {
+            {confidentialReportsWording.text("templateLeftoversBlock.removeAllUndecided", {
               undecidedCount: undecided.length,
             })}
           </Button>

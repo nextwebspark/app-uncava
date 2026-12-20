@@ -64,6 +64,6 @@ export function howAttachedOf(document: PersonDocument): string {
 
 export function attachLineOf(count: number): string {
   return count > 0
-    ? confidentialReportsWording.text("reportAttachments.addedAfterTheReportIn", { count: confidentialReportsWording.text("reportAttachments.count", { count }) })
+    ? confidentialReportsWording.text("reportAttachments.addedAfterTheReportIn", { count })
     : confidentialReportsWording.text("reportAttachments.nothingAttachedThePdfIs");
 }

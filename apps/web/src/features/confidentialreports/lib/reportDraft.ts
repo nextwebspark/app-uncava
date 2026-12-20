@@ -56,7 +56,7 @@ export function chipOf(
   if (state === "empty") return { label: confidentialReportsWording.text("reportDraft.needsInput"), tone: "signal", ai: false };
   switch (source) {
     case "cv":
-      return { label: "CV", tone: "cv", ai: false };
+      return { label: confidentialReportsWording.text("common.cv"), tone: "cv", ai: false };
     case "assessment":
       return { label: confidentialReportsWording.text("reportDraft.assessment"), tone: "inferred", ai: false };
     case "ai":

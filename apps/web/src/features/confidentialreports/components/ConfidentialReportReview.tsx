@@ -577,18 +577,12 @@ export function ConfidentialReportReview({
     scroller.current?.querySelector(`#cr-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const footLine = awaiting
-    ? confidentialReportsWording.text("confidentialReportReview.settleWhereTheSourcesDisagree", {
-      count: confidentialReportsWording.text("confidentialReportReview.awaiting", { awaiting }),
-    })
+    ? confidentialReportsWording.text("confidentialReportReview.settleWhereTheSourcesDisagree", { awaiting })
     : unnamed
       ? confidentialReportsWording.text("confidentialReportReview.giveTheCandidateAName")
       : !empty
         ? confidentialReportsWording.text("confidentialReportReview.changesHereGoIntoThis")
-        : empty === 1
-          ? confidentialReportsWording.text("confidentialReportReview.onePartIsEmpty")
-          : confidentialReportsWording.text("confidentialReportReview.partsAreEmpty", {
-            count: confidentialReportsWording.text("confidentialReportReview.empty", { empty }),
-          });
+        : confidentialReportsWording.text("confidentialReportReview.partsAreEmpty", { empty });
 
   return (
     <Modal
@@ -665,7 +659,7 @@ export function ConfidentialReportReview({
                 <span className="min-w-0 flex-1 truncate">{section.title}</span>
                 {waits > 0 && (
                   <span
-                    aria-label={confidentialReportsWording.text("confidentialReportReview.waitsWaitingOnYou", { waits })}
+                    aria-label={confidentialReportsWording.text("confidentialReportReview.waitingOnYou", { waits })}
                     className="flex-none rounded-full bg-u-signal-tint px-1.5 font-mono text-eyebrow font-bold text-u-signal"
                   >
                     {waits}

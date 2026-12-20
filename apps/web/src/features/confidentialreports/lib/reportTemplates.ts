@@ -37,7 +37,7 @@ export interface TemplateRefusal {
 }
 
 const TOO_LARGE: TemplateRefusal = {
-  get title() { return confidentialReportsWording.text("reportTemplates.thisFileIsOver10"); },
+  get title() { return confidentialReportsWording.text("reportTemplates.fileTooLargeTitle"); },
   get line() { return messageForCode("REPORT_TEMPLATE_TOO_LARGE"); },
 };
 
@@ -65,8 +65,10 @@ export const KEPT_AS_IS = "kept";
 /** Left out of every report: the part's words, and the lines it drops, are taken out of the template. */
 export const LEFT_OUT = "removed";
 
-/** What the AI is told for a part it writes, until the admin says better. */
-/** @untranslated Stored as the AI's own instruction for the part; AI prompts stay English until the AI phase. */
+/**
+ * What the AI is told for a part it writes, until the admin says better.
+ * @untranslated Stored as the AI's own instruction for the part; AI prompts stay English until the AI phase.
+ */
 export const DEFAULT_INSTRUCTION = "Write this part from the CV, the record, calls and notes, in the template's language.";
 
 const LONGEST_LABEL = 80;
@@ -230,11 +232,6 @@ export function repeatLineOf(repeat: TemplateRepeat): string | null {
     return confidentialReportsWording.text("reportTemplates.nothingInsideIsFilledYet");
   }
   if (repeat.examples === 0) return null;
-  if (repeat.examples === 1) {
-    return repeat.keepExamples
-      ? confidentialReportsWording.text("reportTemplates.oneMoreExampleBlockKept")
-      : confidentialReportsWording.text("reportTemplates.oneMoreExampleBlockTakenOut");
-  }
   return repeat.keepExamples
     ? confidentialReportsWording.text("reportTemplates.moreExampleBlocksKept", { examples: repeat.examples })
     : confidentialReportsWording.text("reportTemplates.moreExampleBlocksTakenOut", { examples: repeat.examples });
@@ -253,7 +250,6 @@ export function statusLineOf(template: ReportTemplateSummary): string {
       ? confidentialReportsWording.text("reportTemplates.fileNeedsYou", {
         ...file,
         parts: template.unconfirmed,
-        unconfirmed: template.unconfirmed,
       })
       : confidentialReportsWording.text("reportTemplates.fileReadyToPublish", file);
   }

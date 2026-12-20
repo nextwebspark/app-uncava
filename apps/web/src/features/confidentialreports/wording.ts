@@ -97,7 +97,7 @@ export const confidentialReportsWording = defineWording(
     "confidentialReportReview.settleWhereTheSourcesDisagree": {
       kind: "description",
       area: "Confidential report review",
-      text: "Settle {count} where the sources disagree to create the report.",
+      text: "Settle {awaiting, plural, one {# value} other {# values}} where the sources disagree to create the report.",
     },
     "confidentialReportReview.giveTheCandidateAName": {
       kind: "error",
@@ -117,7 +117,7 @@ export const confidentialReportsWording = defineWording(
     "confidentialReportReview.partsAreEmpty": {
       kind: "description",
       area: "Confidential report review",
-      text: "{count} are empty and will be left out. Changes here go into this report only — to correct the record, edit the Profile.",
+      text: "{empty, plural, one {# part is empty} other {# parts are empty}} and will be left out. Changes here go into this report only — to correct the record, edit the Profile.",
     },
     "confidentialReportReview.whatAsksTheAiTo": {
       kind: "help",
@@ -327,7 +327,7 @@ export const confidentialReportsWording = defineWording(
     "reportAttachments.addedAfterTheReportIn": {
       kind: "description",
       area: "Report attachments",
-      text: "{count} added after the report, in this order",
+      text: "{count, plural, one {# document} other {# documents}} added after the report, in this order",
     },
     "reportAttachments.nothingAttachedThePdfIs": {
       kind: "description",
@@ -352,12 +352,12 @@ export const confidentialReportsWording = defineWording(
     "reportTemplates.moreExampleBlocksKept": {
       kind: "description",
       area: "Report templates",
-      text: "{examples} more example blocks follow the first, and each report keeps them.",
+      text: "{examples, plural, one {# more example block follows the first, and each report keeps it.} other {# more example blocks follow the first, and each report keeps them.}}",
     },
     "reportTemplates.moreExampleBlocksTakenOut": {
       kind: "description",
       area: "Report templates",
-      text: "{examples} more example blocks follow the first, taken out of each report.",
+      text: "{examples, plural, one {# more example block follows the first, taken out of each report.} other {# more example blocks follow the first, taken out of each report.}}",
     },
     "reportTemplates.theTemplateHasMoreText": {
       kind: "description",
@@ -638,7 +638,7 @@ export const confidentialReportsWording = defineWording(
       text: "Deleted template",
     },
     "confidentialReportCard.docx": { kind: "control", area: "Confidential report card", text: "docx" },
-    "confidentialReportCard.pdfWithJoinNamesAtThe": {
+    "confidentialReportCard.pdfWithAttachments": {
       kind: "control",
       area: "Confidential report card",
       text: "PDF, with {joinNames} at the end",
@@ -825,16 +825,6 @@ export const confidentialReportsWording = defineWording(
       area: "Confidential report review",
       text: "Expected package",
     },
-    "confidentialReportReview.awaiting": {
-      kind: "control",
-      area: "Confidential report review",
-      text: "{awaiting, plural, one {# value} other {# values}}",
-    },
-    "confidentialReportReview.empty": {
-      kind: "control",
-      area: "Confidential report review",
-      text: "{empty, plural, one {# part} other {# parts}}",
-    },
     "confidentialReportReview.reviewConfidentialReport": {
       kind: "control",
       area: "Confidential report review",
@@ -842,7 +832,7 @@ export const confidentialReportsWording = defineWording(
     },
     "confidentialReportReview.previewPdf": { kind: "control", area: "Confidential report review", text: "Preview PDF" },
     "confidentialReportReview.theReportAsItStands": {
-      kind: "control",
+      kind: "help",
       area: "Confidential report review",
       text: "The report as it stands, your changes included; nothing is saved or filed",
     },
@@ -863,10 +853,10 @@ export const confidentialReportsWording = defineWording(
       area: "Confidential report review",
       text: "Report sections",
     },
-    "confidentialReportReview.waitsWaitingOnYou": {
+    "confidentialReportReview.waitingOnYou": {
       kind: "control",
       area: "Confidential report review",
-      text: "{waits} waiting on you",
+      text: "{waits, plural, other {# waiting on you}}",
     },
     "createConfidentialReportDialog.cancel": {
       kind: "control",
@@ -944,13 +934,13 @@ export const confidentialReportsWording = defineWording(
       text: "← Confidential report templates",
     },
     "standardPreview.cover": { kind: "control", area: "Standard preview", text: "Cover" },
-    "standardPreview.chiefFinancialOfficer": {
+    "standardPreview.samplePositionTitle": {
       kind: "control",
       area: "Standard preview",
       text: "Chief Financial Officer",
     },
-    "standardPreview.alexMorgan": { kind: "control", area: "Standard preview", text: "Alex Morgan" },
-    "standardPreview.datePreparedByConsultantName": {
+    "standardPreview.sampleCandidateName": { kind: "control", area: "Standard preview", text: "Alex Morgan" },
+    "standardPreview.preparedBy": {
       kind: "control",
       area: "Standard preview",
       text: "{date} · Prepared by {consultantName}",
@@ -958,7 +948,7 @@ export const confidentialReportsWording = defineWording(
     "common.lastPage": { kind: "control", area: "Shared", text: "Last page" },
     "standardPreview.yourConsultant": { kind: "control", area: "Standard preview", text: "Your consultant" },
     "standardPreview.preparedWithUncava": { kind: "control", area: "Standard preview", text: "Prepared with Uncava" },
-    "standardPreview.captionDrawnSmall": { kind: "control", area: "Standard preview", text: "{caption}, drawn small" },
+    "standardPreview.caption": { kind: "control", area: "Standard preview", text: "{caption}, drawn small" },
     "templateChoiceBlock.keepWhichLayout": {
       kind: "control",
       area: "Template choice block",
@@ -977,17 +967,12 @@ export const confidentialReportsWording = defineWording(
       area: "Template leftovers block",
       text: "Left as the template has it",
     },
-    "templateLeftoversBlock.leftAsTheTemplateHasIt": {
-      kind: "control",
-      area: "Template leftovers block",
-      text: "Left as the template has it",
-    },
     "templateLeftoversBlock.linesToDecide": {
       kind: "control",
       area: "Template leftovers block",
       text: "{lines, plural, one {# line} other {# lines}} to decide",
     },
-    "templateLeftoversBlock.removeAllUndecidedCount": {
+    "templateLeftoversBlock.removeAllUndecided": {
       kind: "control",
       area: "Template leftovers block",
       text: "Remove all {undecidedCount}",
@@ -1125,11 +1110,6 @@ export const confidentialReportsWording = defineWording(
     },
     "valueEvidence.whereThisCameFrom": { kind: "control", area: "Value evidence", text: "Where this came from" },
     "accentColour.neutralDarkTheDefault": { kind: "control", area: "Accent colour", text: "Neutral dark, the default" },
-    "reportAttachments.count": {
-      kind: "control",
-      area: "Report attachments",
-      text: "{count, plural, one {# document} other {# documents}}",
-    },
     "reportDraft.pickOne": { kind: "control", area: "Report draft", text: "Pick one" },
     "reportDraft.needsInput": { kind: "control", area: "Report draft", text: "Needs input" },
     "reportDraft.assessment": { kind: "control", area: "Report draft", text: "Assessment" },
@@ -1139,7 +1119,7 @@ export const confidentialReportsWording = defineWording(
     "reportDraft.record": { kind: "control", area: "Report draft", text: "Record" },
     "reportDraft.call": { kind: "control", area: "Report draft", text: "Call" },
     "common.standard": { kind: "control", area: "Shared", text: "Standard" },
-    "reportTemplates.thisFileIsOver10": { kind: "control", area: "Report templates", text: "This file is over 10 MB" },
+    "reportTemplates.fileTooLargeTitle": { kind: "control", area: "Report templates", text: "This file is over 10 MB" },
     "reportTemplates.uploadTheWordVersionOf": {
       kind: "control",
       area: "Report templates",
@@ -1187,7 +1167,7 @@ export const confidentialReportsWording = defineWording(
     "reportTemplates.fileNeedsYou": {
       kind: "control",
       area: "Report templates",
-      text: "{named, select, yes {{file} · } other {}}{parts, plural, one {# part} other {# parts}} {unconfirmed, plural, one {needs} other {need}} you",
+      text: "{named, select, yes {{file} · } other {}}{parts, plural, one {# part needs you} other {# parts need you}}",
     },
     "reportTemplates.fileReadyToPublish": {
       kind: "control",
@@ -1206,7 +1186,7 @@ export const confidentialReportsWording = defineWording(
     "reportTemplates.ratingLine": {
       kind: "control",
       area: "Report templates",
-      text: "{levelsCount} levels · {style, select, bar {drawn as the length of a bar} columnMark {a mark in the level's column} word {the level's name written out} other {a run of filled and empty symbols}}",
+      text: "{levelsCount, plural, other {# levels}} · {style, select, bar {drawn as the length of a bar} columnMark {a mark in the level's column} word {the level's name written out} other {a run of filled and empty symbols}}",
     },
     "common.titleLineToast": {
       kind: "toast",
@@ -1263,11 +1243,11 @@ export const confidentialReportsWording = defineWording(
       text: "Something read wrong",
     },
     "reportTemplateReviewPage.somethingReadWrongHeading": {
-      kind: "description",
+      kind: "control",
       area: "Report template review page",
       text: "Something read wrong?",
     },
-    "reportTemplateReviewPage.eGTheTableOn": {
+    "reportTemplateReviewPage.whatReadWrongPlaceholder": {
       kind: "control",
       area: "Report template review page",
       text: "e.g. the table on page 3 is the career history",
@@ -1361,7 +1341,7 @@ export const confidentialReportsWording = defineWording(
     "standardBrandingPage.standard": { kind: "control", area: "Standard branding page", text: "Standard" },
     "standardBrandingPage.default": { kind: "control", area: "Standard branding page", text: "Default" },
     "standardBrandingPage.theSameLayoutAsA": {
-      kind: "control",
+      kind: "help",
       area: "Standard branding page",
       text: "The same layout as a tagged Word file, without the Prepared with Uncava line. Change it in Word and upload it as your own template.",
     },
@@ -1391,7 +1371,7 @@ export const confidentialReportsWording = defineWording(
       text: "Show Prepared with Uncava on the last page",
     },
     "standardBrandingPage.showPreparedWithUncavaOnThe": {
-      kind: "description",
+      kind: "control",
       area: "Standard branding page",
       text: "Show “Prepared with Uncava” on the last page",
     },
@@ -1416,7 +1396,7 @@ export const confidentialReportsWording = defineWording(
     "confidentialReportCard.attachmentsGone": {
       kind: "description",
       area: "Confidential report card",
-      text: "{names} {count, plural, one {was deleted. The PDF now leaves it out.} other {were deleted. The PDF now leaves them out.}}",
+      text: "{names} {count, plural, =1 {was deleted. The PDF now leaves it out.} other {were deleted. The PDF now leaves them out.}}",
     },
     "confidentialReportCard.pdfCarries": {
       kind: "description",
@@ -1426,7 +1406,7 @@ export const confidentialReportsWording = defineWording(
     "confidentialReportCard.reviewLine": {
       kind: "control",
       area: "Confidential report card",
-      text: "Draft ready · {waits, select, both {{unsettled, plural, one {# value} other {# values}} to settle · {empty} empty} unsettled {{unsettled, plural, one {# value} other {# values}} to settle} empty {{empty} empty} other {nothing waits on you}}{expires, select, yes { · expires {date}} other {}}",
+      text: "Draft ready · {waits, select, both {{unsettled, plural, one {# value} other {# values}} to settle · {empty, plural, other {# empty}}} unsettled {{unsettled, plural, one {# value} other {# values}} to settle} empty {{empty, plural, other {# empty}}} other {nothing waits on you}}{expires, select, yes { · expires {date}} other {}}",
     },
     "confidentialReportReview.leftOutPlaceholder": {
       kind: "control",
@@ -1519,7 +1499,7 @@ export const confidentialReportsWording = defineWording(
     "reportTemplateReviewPage.fontsMissing": {
       kind: "description",
       area: "Report template review page",
-      text: "PDF: {fonts} {count, plural, one {isn't installed for PDF output, so the PDF uses a close match. The Word file keeps it.} other {aren't installed for PDF output, so the PDF uses a close match. The Word file keeps them.}}",
+      text: "PDF: {fonts} {count, plural, =1 {isn't installed for PDF output, so the PDF uses a close match. The Word file keeps it.} other {aren't installed for PDF output, so the PDF uses a close match. The Word file keeps them.}}",
     },
     "common.standardFileName": {
       kind: "control",
@@ -1556,5 +1536,8 @@ export const confidentialReportsWording = defineWording(
       area: "Report draft",
       text: "{hasCurrency, select, yes {{currency} } other {}}{base} base",
     },
+    "common.cv": { kind: "control", area: "Shared", text: "CV" },
+    "common.formatPdf": { kind: "control", area: "Shared", text: "PDF" },
+    "common.formatDocx": { kind: "control", area: "Shared", text: "DOCX" },
   },
 );

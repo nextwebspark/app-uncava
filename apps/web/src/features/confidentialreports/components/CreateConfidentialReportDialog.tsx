@@ -200,9 +200,9 @@ export function CreateConfidentialReportDialog({
 
         {options.length > 0 ? (
           <label className="mt-4 block">
-            <span className="mb-1.5 block font-mono type-micro-label text-u-text3">CV</span>
+            <span className="mb-1.5 block font-mono type-micro-label text-u-text3">{confidentialReportsWording.text("common.cv")}</span>
             <Select
-              aria-label="CV"
+              aria-label={confidentialReportsWording.text("common.cv")}
               value={cvVersionId}
               onChange={(event) => setChosen(event.target.value)}
               className="text-note"

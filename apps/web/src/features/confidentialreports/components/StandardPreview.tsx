@@ -38,14 +38,14 @@ export function StandardPreview(props: StandardPreviewProps) {
           {confidentialReportsWording.text("common.confidentialReport")}
         </div>
         <div className="mt-2 text-title font-bold text-u-paper-ink">
-          {confidentialReportsWording.text("standardPreview.chiefFinancialOfficer")}
+          {confidentialReportsWording.text("standardPreview.samplePositionTitle")}
         </div>
         <div className="mt-1.5 text-meta text-u-paper-muted">{props.clientLine}</div>
         <div className="mt-7 text-lead font-semibold text-u-paper-ink">
-          {confidentialReportsWording.text("standardPreview.alexMorgan")}
+          {confidentialReportsWording.text("standardPreview.sampleCandidateName")}
         </div>
         <div className="absolute inset-x-6 bottom-6 border-t border-u-paper-rule pt-2 text-eyebrow text-u-paper-muted">
-          {confidentialReportsWording.text("standardPreview.datePreparedByConsultantName", {
+          {confidentialReportsWording.text("standardPreview.preparedBy", {
             date: props.date,
             consultantName: props.consultantName,
           })}
@@ -96,7 +96,7 @@ function Page({ caption, children }: { caption: string; children: ReactNode }) {
   return (
     <figure className="m-0 flex flex-col items-center gap-1.5">
       <div
-        aria-label={confidentialReportsWording.text("standardPreview.captionDrawnSmall", { caption })}
+        aria-label={confidentialReportsWording.text("standardPreview.caption", { caption })}
         role="img"
         className="h-[212px] w-[150px] overflow-hidden rounded-sm shadow-u-e2"
       >

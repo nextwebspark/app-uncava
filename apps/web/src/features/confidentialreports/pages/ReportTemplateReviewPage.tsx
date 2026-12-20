@@ -443,7 +443,7 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
             <Input
               value={hint}
               maxLength={LONGEST_HINT}
-              placeholder={confidentialReportsWording.text("reportTemplateReviewPage.eGTheTableOn")}
+              placeholder={confidentialReportsWording.text("reportTemplateReviewPage.whatReadWrongPlaceholder")}
               aria-label={confidentialReportsWording.text("reportTemplateReviewPage.aHintForReadingThe")}
               onChange={(event) => setHint(event.target.value)}
               className="min-w-0 flex-[1_1_280px]"

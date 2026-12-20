@@ -12741,6 +12741,13 @@
       "text": "Create confidential report"
     },
     {
+      "key": "confidentialReports.common.cv",
+      "page": "Confidential reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "CV"
+    },
+    {
       "key": "confidentialReports.common.downloadAsAStartingPoint",
       "page": "Confidential reports",
       "area": "Shared",
@@ -12753,6 +12760,20 @@
       "area": "Shared",
       "kind": "control",
       "text": "Download tagged template"
+    },
+    {
+      "key": "confidentialReports.common.formatDocx",
+      "page": "Confidential reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "DOCX"
+    },
+    {
+      "key": "confidentialReports.common.formatPdf",
+      "page": "Confidential reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "PDF"
     },
     {
       "key": "confidentialReports.common.lastPage",
@@ -12815,7 +12836,7 @@
       "page": "Confidential reports",
       "area": "Confidential report card",
       "kind": "description",
-      "text": "{names} {count, plural, one {was deleted. The PDF now leaves it out.} other {were deleted. The PDF now leaves them out.}}"
+      "text": "{names} {count, plural, =1 {was deleted. The PDF now leaves it out.} other {were deleted. The PDF now leaves them out.}}"
     },
     {
       "key": "confidentialReports.confidentialReportCard.changeTheValuesAndCreate",
@@ -12944,7 +12965,7 @@
       "text": "PDF of the report"
     },
     {
-      "key": "confidentialReports.confidentialReportCard.pdfWithJoinNamesAtThe",
+      "key": "confidentialReports.confidentialReportCard.pdfWithAttachments",
       "page": "Confidential reports",
       "area": "Confidential report card",
       "kind": "control",
@@ -12997,7 +13018,7 @@
       "page": "Confidential reports",
       "area": "Confidential report card",
       "kind": "control",
-      "text": "Draft ready · {waits, select, both {{unsettled, plural, one {# value} other {# values}} to settle · {empty} empty} unsettled {{unsettled, plural, one {# value} other {# values}} to settle} empty {{empty} empty} other {nothing waits on you}}{expires, select, yes { · expires {date}} other {}}"
+      "text": "Draft ready · {waits, select, both {{unsettled, plural, one {# value} other {# values}} to settle · {empty, plural, other {# empty}}} unsettled {{unsettled, plural, one {# value} other {# values}} to settle} empty {{empty, plural, other {# empty}}} other {nothing waits on you}}{expires, select, yes { · expires {date}} other {}}"
     },
     {
       "key": "confidentialReports.confidentialReportCard.startANewDraft",
@@ -13082,13 +13103,6 @@
       "area": "Confidential report review",
       "kind": "control",
       "text": "Available from"
-    },
-    {
-      "key": "confidentialReports.confidentialReportReview.awaiting",
-      "page": "Confidential reports",
-      "area": "Confidential report review",
-      "kind": "control",
-      "text": "{awaiting, plural, one {# value} other {# values}}"
     },
     {
       "key": "confidentialReports.confidentialReportReview.candidateDetails",
@@ -13187,13 +13201,6 @@
       "area": "Confidential report review",
       "kind": "control",
       "text": "Education and training"
-    },
-    {
-      "key": "confidentialReports.confidentialReportReview.empty",
-      "page": "Confidential reports",
-      "area": "Confidential report review",
-      "kind": "control",
-      "text": "{empty, plural, one {# part} other {# parts}}"
     },
     {
       "key": "confidentialReports.confidentialReportReview.evaluation",
@@ -13375,7 +13382,7 @@
       "page": "Confidential reports",
       "area": "Confidential report review",
       "kind": "description",
-      "text": "{count} are empty and will be left out. Changes here go into this report only — to correct the record, edit the Profile."
+      "text": "{empty, plural, one {# part is empty} other {# parts are empty}} and will be left out. Changes here go into this report only — to correct the record, edit the Profile."
     },
     {
       "key": "confidentialReports.confidentialReportReview.personalityWorkingStyle",
@@ -13445,7 +13452,7 @@
       "page": "Confidential reports",
       "area": "Confidential report review",
       "kind": "description",
-      "text": "Settle {count} where the sources disagree to create the report."
+      "text": "Settle {awaiting, plural, one {# value} other {# values}} where the sources disagree to create the report."
     },
     {
       "key": "confidentialReports.confidentialReportReview.subtitle",
@@ -13472,7 +13479,7 @@
       "key": "confidentialReports.confidentialReportReview.theReportAsItStands",
       "page": "Confidential reports",
       "area": "Confidential report review",
-      "kind": "control",
+      "kind": "help",
       "text": "The report as it stands, your changes included; nothing is saved or filed"
     },
     {
@@ -13497,11 +13504,11 @@
       "text": "Untitled"
     },
     {
-      "key": "confidentialReports.confidentialReportReview.waitsWaitingOnYou",
+      "key": "confidentialReports.confidentialReportReview.waitingOnYou",
       "page": "Confidential reports",
       "area": "Confidential report review",
       "kind": "control",
-      "text": "{waits} waiting on you"
+      "text": "{waits, plural, other {# waiting on you}}"
     },
     {
       "key": "confidentialReports.confidentialReportReview.whatAsksTheAiTo",
@@ -13732,14 +13739,7 @@
       "page": "Confidential reports",
       "area": "Report attachments",
       "kind": "description",
-      "text": "{count} added after the report, in this order"
-    },
-    {
-      "key": "confidentialReports.reportAttachments.count",
-      "page": "Confidential reports",
-      "area": "Report attachments",
-      "kind": "control",
-      "text": "{count, plural, one {# document} other {# documents}}"
+      "text": "{count, plural, one {# document} other {# documents}} added after the report, in this order"
     },
     {
       "key": "confidentialReports.reportAttachments.itsOwnLayoutConverted",
@@ -13903,13 +13903,6 @@
       "text": "Default"
     },
     {
-      "key": "confidentialReports.reportTemplateReviewPage.eGTheTableOn",
-      "page": "Confidential reports",
-      "area": "Report template review page",
-      "kind": "control",
-      "text": "e.g. the table on page 3 is the career history"
-    },
-    {
       "key": "confidentialReports.reportTemplateReviewPage.filledWith",
       "page": "Confidential reports",
       "area": "Report template review page",
@@ -13921,7 +13914,7 @@
       "page": "Confidential reports",
       "area": "Report template review page",
       "kind": "description",
-      "text": "PDF: {fonts} {count, plural, one {isn't installed for PDF output, so the PDF uses a close match. The Word file keeps it.} other {aren't installed for PDF output, so the PDF uses a close match. The Word file keeps them.}}"
+      "text": "PDF: {fonts} {count, plural, =1 {isn't installed for PDF output, so the PDF uses a close match. The Word file keeps it.} other {aren't installed for PDF output, so the PDF uses a close match. The Word file keeps them.}}"
     },
     {
       "key": "confidentialReports.reportTemplateReviewPage.ifEmpty",
@@ -14032,7 +14025,7 @@
       "key": "confidentialReports.reportTemplateReviewPage.somethingReadWrongHeading",
       "page": "Confidential reports",
       "area": "Report template review page",
-      "kind": "description",
+      "kind": "control",
       "text": "Something read wrong?"
     },
     {
@@ -14062,6 +14055,13 @@
       "area": "Report template review page",
       "kind": "toast",
       "text": "This template was deleted."
+    },
+    {
+      "key": "confidentialReports.reportTemplateReviewPage.whatReadWrongPlaceholder",
+      "page": "Confidential reports",
+      "area": "Report template review page",
+      "kind": "control",
+      "text": "e.g. the table on page 3 is the career history"
     },
     {
       "key": "confidentialReports.reportTemplates.aiWrites",
@@ -14166,7 +14166,7 @@
       "page": "Confidential reports",
       "area": "Report templates",
       "kind": "control",
-      "text": "{named, select, yes {{file} · } other {}}{parts, plural, one {# part} other {# parts}} {unconfirmed, plural, one {needs} other {need}} you"
+      "text": "{named, select, yes {{file} · } other {}}{parts, plural, one {# part needs you} other {# parts need you}}"
     },
     {
       "key": "confidentialReports.reportTemplates.fileReadFailed",
@@ -14181,6 +14181,13 @@
       "area": "Report templates",
       "kind": "control",
       "text": "{named, select, yes {{file} · } other {}}ready to publish"
+    },
+    {
+      "key": "confidentialReports.reportTemplates.fileTooLargeTitle",
+      "page": "Confidential reports",
+      "area": "Report templates",
+      "kind": "control",
+      "text": "This file is over 10 MB"
     },
     {
       "key": "confidentialReports.reportTemplates.firm",
@@ -14243,14 +14250,14 @@
       "page": "Confidential reports",
       "area": "Report templates",
       "kind": "description",
-      "text": "{examples} more example blocks follow the first, and each report keeps them."
+      "text": "{examples, plural, one {# more example block follows the first, and each report keeps it.} other {# more example blocks follow the first, and each report keeps them.}}"
     },
     {
       "key": "confidentialReports.reportTemplates.moreExampleBlocksTakenOut",
       "page": "Confidential reports",
       "area": "Report templates",
       "kind": "description",
-      "text": "{examples} more example blocks follow the first, taken out of each report."
+      "text": "{examples, plural, one {# more example block follows the first, taken out of each report.} other {# more example blocks follow the first, taken out of each report.}}"
     },
     {
       "key": "confidentialReports.reportTemplates.noPartOfTheTemplate",
@@ -14348,7 +14355,7 @@
       "page": "Confidential reports",
       "area": "Report templates",
       "kind": "control",
-      "text": "{levelsCount} levels · {style, select, bar {drawn as the length of a bar} columnMark {a mark in the level's column} word {the level's name written out} other {a run of filled and empty symbols}}"
+      "text": "{levelsCount, plural, other {# levels}} · {style, select, bar {drawn as the length of a bar} columnMark {a mark in the level's column} word {the level's name written out} other {a run of filled and empty symbols}}"
     },
     {
       "key": "confidentialReports.reportTemplates.readItAgainOrReplace",
@@ -14405,13 +14412,6 @@
       "area": "Report templates",
       "kind": "control",
       "text": "This file contains macros"
-    },
-    {
-      "key": "confidentialReports.reportTemplates.thisFileIsOver10",
-      "page": "Confidential reports",
-      "area": "Report templates",
-      "kind": "control",
-      "text": "This file is over 10 MB"
     },
     {
       "key": "confidentialReports.reportTemplates.tooLongToRead",
@@ -14823,7 +14823,7 @@
       "key": "confidentialReports.standardBrandingPage.showPreparedWithUncavaOnThe",
       "page": "Confidential reports",
       "area": "Standard branding page",
-      "kind": "description",
+      "kind": "control",
       "text": "Show “Prepared with Uncava” on the last page"
     },
     {
@@ -14851,7 +14851,7 @@
       "key": "confidentialReports.standardBrandingPage.theSameLayoutAsA",
       "page": "Confidential reports",
       "area": "Standard branding page",
-      "kind": "control",
+      "kind": "help",
       "text": "The same layout as a tagged Word file, without the Prepared with Uncava line. Change it in Word and upload it as your own template."
     },
     {
@@ -14911,13 +14911,6 @@
       "text": "Your workspace logo"
     },
     {
-      "key": "confidentialReports.standardPreview.alexMorgan",
-      "page": "Confidential reports",
-      "area": "Standard preview",
-      "kind": "control",
-      "text": "Alex Morgan"
-    },
-    {
       "key": "confidentialReports.standardPreview.capitalMarkets",
       "page": "Confidential reports",
       "area": "Standard preview",
@@ -14925,7 +14918,7 @@
       "text": "Capital markets"
     },
     {
-      "key": "confidentialReports.standardPreview.captionDrawnSmall",
+      "key": "confidentialReports.standardPreview.caption",
       "page": "Confidential reports",
       "area": "Standard preview",
       "kind": "control",
@@ -14939,13 +14932,6 @@
       "text": "Change management"
     },
     {
-      "key": "confidentialReports.standardPreview.chiefFinancialOfficer",
-      "page": "Confidential reports",
-      "area": "Standard preview",
-      "kind": "control",
-      "text": "Chief Financial Officer"
-    },
-    {
       "key": "confidentialReports.standardPreview.cover",
       "page": "Confidential reports",
       "area": "Standard preview",
@@ -14953,7 +14939,7 @@
       "text": "Cover"
     },
     {
-      "key": "confidentialReports.standardPreview.datePreparedByConsultantName",
+      "key": "confidentialReports.standardPreview.preparedBy",
       "page": "Confidential reports",
       "area": "Standard preview",
       "kind": "control",
@@ -14965,6 +14951,20 @@
       "area": "Standard preview",
       "kind": "control",
       "text": "Prepared with Uncava"
+    },
+    {
+      "key": "confidentialReports.standardPreview.sampleCandidateName",
+      "page": "Confidential reports",
+      "area": "Standard preview",
+      "kind": "control",
+      "text": "Alex Morgan"
+    },
+    {
+      "key": "confidentialReports.standardPreview.samplePositionTitle",
+      "page": "Confidential reports",
+      "area": "Standard preview",
+      "kind": "control",
+      "text": "Chief Financial Officer"
     },
     {
       "key": "confidentialReports.standardPreview.stakeholderInfluence",
@@ -15037,13 +15037,6 @@
       "text": "Left as the template has it"
     },
     {
-      "key": "confidentialReports.templateLeftoversBlock.leftAsTheTemplateHasIt",
-      "page": "Confidential reports",
-      "area": "Template leftovers block",
-      "kind": "control",
-      "text": "Left as the template has it"
-    },
-    {
       "key": "confidentialReports.templateLeftoversBlock.linesToDecide",
       "page": "Confidential reports",
       "area": "Template leftovers block",
@@ -15065,7 +15058,7 @@
       "text": "Remove"
     },
     {
-      "key": "confidentialReports.templateLeftoversBlock.removeAllUndecidedCount",
+      "key": "confidentialReports.templateLeftoversBlock.removeAllUndecided",
       "page": "Confidential reports",
       "area": "Template leftovers block",
       "kind": "control",

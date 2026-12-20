@@ -277,14 +277,14 @@ function CreatedRow({
         <Button
           size="xs"
           variant="secondary"
-          title={carried.length > 0 ? confidentialReportsWording.text("confidentialReportCard.pdfWithJoinNamesAtThe", {
+          title={carried.length > 0 ? confidentialReportsWording.text("confidentialReportCard.pdfWithAttachments", {
             joinNames: joinNames(carried),
           }) : confidentialReportsWording.text("confidentialReportCard.pdfOfTheReport")}
           loading={pdf.isPending}
           onClick={() => pdf.mutate()}
         >
           <Icon d={ICONS.download} size={12} />
-          PDF
+          {confidentialReportsWording.text("common.formatPdf")}
         </Button>
       )}
       {document && latest && (
@@ -295,7 +295,7 @@ function CreatedRow({
           onClick={() => void download(document, latest)}
         >
           <Icon d={ICONS.download} size={12} />
-          DOCX
+          {confidentialReportsWording.text("common.formatDocx")}
         </Button>
       )}
       <span className="relative flex-none">
