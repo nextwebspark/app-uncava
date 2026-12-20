@@ -56,7 +56,10 @@ export interface MappingTree {
   counts: TreeCounts;
 }
 
-/** Where a located row without a country is filed — a city the export named with no country beside it. */
+/**
+ * Where a located row without a country is filed — a city the export named with no country beside it.
+ * @untranslated A key the tree compares; the tree draws its own label for it.
+ */
 export const OTHER_COUNTRY = "Other";
 
 export function buildTree(page: TalentMapPage): MappingTree {

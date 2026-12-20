@@ -89,7 +89,9 @@ export function ImportEnrichmentChoice({
           </span>
         </span>
         <span className={cn("flex min-w-0 flex-col gap-0.5", isDisabled && "opacity-60")}>
-          <span className="font-sans text-body text-u-text">I'm okay with enriching people and companies from LinkedIn</span>
+          <span className="font-sans text-body text-u-text">
+            {companiesWording.text("importEnrichmentChoice.imOkayWithEnrichingPeople")}
+          </span>
           <span className="font-mono text-meta text-u-text3">{hintOf(block, links, offer)}</span>
         </span>
       </label>
@@ -116,16 +118,13 @@ function hintOf(block: EnrichmentBlock, links: EnrichmentLinks, offer: ImportEnr
       autoEnrichLimit: offer.autoEnrichLimit,
     });
   }
-  return companiesWording.text("importEnrichmentChoice.fillsEmptyFieldsOnlyWhat", { lookups: lookupsOf(links) });
+  return companiesWording.text("importEnrichmentChoice.fillsEmptyFieldsOnlyWhat", {
+    what: links.profiles > 0 && links.companies > 0 ? "both" : links.profiles > 0 ? "profiles" : "companies",
+    profiles: links.profiles,
+    companies: links.companies,
+  });
 }
 
-function lookupsOf(links: EnrichmentLinks): string {
-  const parts = [
-    links.profiles > 0 ? `${links.profiles} ${links.profiles === 1 ? "profile" : "profiles"}` : null,
-    links.companies > 0 ? `${links.companies} ${links.companies === 1 ? "company" : "companies"}` : null,
-  ].filter((part): part is string => part !== null);
-  return `up to ${parts.join(" and ")}`;
-}
 
 /** The done step's line while an import's enrichment runs; the grid fills in behind the dialog as each lands. */
 export function ImportEnrichmentProgressLine({
@@ -144,7 +143,7 @@ export function ImportEnrichmentProgressLine({
   if (progress.isError) {
     return (
       <p className="rounded-lg bg-u-accent-tint px-3 py-2 font-sans text-note text-u-accent">
-        {queuedLine(queued)} The grid updates as each one lands.
+        {`${queuedLine(queued)} ${companiesWording.text("importEnrichmentChoice.gridUpdates")}`}
       </p>
     );
   }
@@ -158,26 +157,28 @@ export function ImportEnrichmentProgressLine({
 }
 
 function queuedLine(queued: ImportEnrichmentQueued): string {
-  const parts = [
-    queued.peopleQueued > 0 ? `${queued.peopleQueued} ${queued.peopleQueued === 1 ? "person" : "people"}` : null,
-    queued.companiesQueued > 0
-      ? `${queued.companiesQueued} ${queued.companiesQueued === 1 ? "company" : "companies"}`
-      : null,
-  ].filter((part): part is string => part !== null);
-  return `Enriching ${parts.join(" and ")} from LinkedIn.`;
+  return companiesWording.text("importEnrichmentChoice.enriching", {
+    what: queued.peopleQueued > 0 && queued.companiesQueued > 0 ? "both" : queued.peopleQueued > 0 ? "people" : "companies",
+    people: queued.peopleQueued,
+    companies: queued.companiesQueued,
+  });
 }
 
 function runningLine(queued: ImportEnrichmentQueued, progress: ImportEnrichmentProgress | undefined): string {
-  const counted = progress ? ` ${progress.total - progress.pending} of ${progress.total} looked up.` : "";
-  return `${queuedLine(queued)}${counted} The grid updates as each one lands.`;
+  return [
+    queuedLine(queued),
+    progress ? companiesWording.text("importEnrichmentChoice.lookedUp", { done: progress.total - progress.pending, total: progress.total }) : null,
+    companiesWording.text("importEnrichmentChoice.gridUpdates"),
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 function finishedLine(progress: ImportEnrichmentProgress): string {
-  const enriched = progress.researched + progress.alreadyResearched;
-  const parts = [`${enriched} enriched`];
-  if (progress.notFound > 0) parts.push(`${progress.notFound} not found on LinkedIn`);
-  if (progress.overAllowance > 0) parts.push(`${progress.overAllowance} past this month's lookups`);
-  const skipped = progress.refused + progress.unavailable + progress.failed;
-  if (skipped > 0) parts.push(`${skipped} skipped`);
-  return `Enrichment finished: ${parts.join(", ")}.`;
+  return companiesWording.text("importEnrichmentChoice.finished", {
+    enriched: progress.researched + progress.alreadyResearched,
+    notFound: progress.notFound,
+    overAllowance: progress.overAllowance,
+    skipped: progress.refused + progress.unavailable + progress.failed,
+  });
 }

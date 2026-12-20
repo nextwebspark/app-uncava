@@ -4,13 +4,14 @@ import * as talentMapApi from "../../talentmap/api/talentMapApi";
 import type { CompaniesView } from "../../talentmap/lib/useTalentMapPreferences";
 import type { TriageCompanyStatus } from "../api/types";
 import { MAP_OFFERED } from "./triageStages";
+import { companiesWording } from "../wording";
 
 /** How each view is named and drawn in the page's view switch. */
 export const COMPANIES_VIEW_LABELS: Record<CompaniesView, { label: string; icon: string }> = {
-  table: { label: "Table", icon: ICONS.table },
-  map: { label: "Map", icon: ICONS.mapPin },
-  pipeline: { label: "Pipeline", icon: ICONS.pipeline },
-  executives: { label: "Executives", icon: ICONS.candidates },
+  table: { get label() { return companiesWording.text("useCompaniesViews.table"); }, icon: ICONS.table },
+  map: { get label() { return companiesWording.text("useCompaniesViews.map"); }, icon: ICONS.mapPin },
+  pipeline: { get label() { return companiesWording.text("useCompaniesViews.pipeline"); }, icon: ICONS.pipeline },
+  executives: { get label() { return companiesWording.text("useCompaniesViews.executives"); }, icon: ICONS.candidates },
 };
 
 /** The readings a Companies stage offers — In universe's table, map and pipeline, every stage its table and executives. */

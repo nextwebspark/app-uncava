@@ -36,10 +36,10 @@ export function AddExecutiveChoice({
       trigger={() => trigger}
     >
       {(close) => (
-        <div role="menu" aria-label={`Add an executive at ${company.companyName}`} className="flex flex-col">
+        <div role="menu" aria-label={companiesWording.text("common.addAnExecutiveAtCompanyName", { companyName: company.companyName })} className="flex flex-col">
           <Choice
             icon={ICONS.search}
-            label="Find with Uncava"
+            label={companiesWording.text("addExecutiveChoice.findWithUncava")}
             hint={companiesWording.text("addExecutiveChoice.searchThisCompanyAndReview")}
             onSelect={() => {
               close();
@@ -48,7 +48,7 @@ export function AddExecutiveChoice({
           />
           <Choice
             icon={ICONS.userPlus}
-            label="Add manually"
+            label={companiesWording.text("addExecutiveChoice.addManually")}
             hint={companiesWording.text("addExecutiveChoice.pasteTheirLinkedinProfileOr")}
             onSelect={() => {
               close();

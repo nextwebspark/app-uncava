@@ -25,7 +25,7 @@ export function RemoveCompanyDialog({
   if (!company) return null;
 
   return (
-    <Modal open onClose={onCancel} title={`Remove ${company.companyName}?`}>
+    <Modal open onClose={onCancel} title={companiesWording.text("removeCompanyDialog.removeCompanyName", { companyName: company.companyName })}>
       <p className="text-[13px]/[1.6] text-u-text2">
         {companiesWording.text("removeCompanyDialog.thisRemovesFromThisMandate", {
           companyName: company.companyName,
@@ -34,10 +34,9 @@ export function RemoveCompanyDialog({
       {!!executiveCount && (
         <p className="mt-2.5 text-[13px]/[1.6] text-u-text2">
           <span className="font-medium text-u-text">
-            {company.companyName} has {executiveCount === 1 ? "1 executive" : `${executiveCount} executives`}.
-            Removing the company removes {executiveCount === 1 ? "them" : "all of them"} from this position too.
+            {companiesWording.text("removeCompanyDialog.hasExecutives", { companyName: company.companyName, executives: executiveCount })}
           </span>{" "}
-          They stay on the Candidates page with their notes and history.
+          {companiesWording.text("removeCompanyDialog.theyStayOnTheCandidates")}
         </p>
       )}
       <p className="mt-2.5 text-[13px]/[1.6] text-u-text2">
@@ -51,7 +50,7 @@ export function RemoveCompanyDialog({
 
       <div className="mt-5 flex justify-end gap-2">
         <Button variant="secondary" onClick={onCancel} disabled={removing}>
-          Cancel
+          {companiesWording.text("removeCompanyDialog.cancel")}
         </Button>
         <Button
           variant="primary"
@@ -59,7 +58,7 @@ export function RemoveCompanyDialog({
           disabled={executiveCount === undefined}
           onClick={() => onConfirm(company)}
         >
-          Remove from mandate
+          {companiesWording.text("common.removeFromMandate")}
         </Button>
       </div>
     </Modal>

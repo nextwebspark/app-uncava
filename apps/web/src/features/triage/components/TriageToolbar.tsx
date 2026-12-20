@@ -14,6 +14,7 @@ import { COMPANIES_VIEW_LABELS } from "../lib/useCompaniesViews";
 import { FindExecutivesButton, type LastSearch } from "../../sourcing/components/FindExecutivesButton";
 import type { FindButtonState } from "../../sourcing/lib/useSourcingRun";
 import { AdvancedMenu, ToolbarMenu, type AdvancedMenuSection } from "./AdvancedMenu";
+import { companiesWording } from "../wording";
 
 /** A primary action the current view cannot take: still drawn where it always is, greyed, saying where it can. */
 export interface UnavailableAction {
@@ -77,7 +78,7 @@ export function TriageToolbar({
           onClick={addToSequence.onPress}
           className={TOOLBAR_OUTLINE}
         >
-          Add to sequence
+          {companiesWording.text("triageToolbar.addToSequence")}
           {addToSequence.count ? <span className="tabular-nums text-u-text3">· {addToSequence.count}</span> : null}
         </ToolbarAction>
       ),
@@ -100,7 +101,7 @@ export function TriageToolbar({
               {advanced && <AdvancedMenu sections={advanced} dot={advancedDot} />}
               {create && (
                 <ToolbarMenu
-                  label="Create"
+                  label={companiesWording.text("triageToolbar.create")}
                   icon={ICONS.plus}
                   width={240}
                   sections={[
@@ -109,11 +110,11 @@ export function TriageToolbar({
                       items: [
                         {
                           key: "executive",
-                          label: "Add executive",
+                          label: companiesWording.text("common.addExecutive"),
                           icon: ICONS.userPlus,
                           onSelect: create.onAddExecutive,
                         },
-                        { key: "company", label: "Add company", icon: ICONS.plus, onSelect: create.onAddCompany },
+                        { key: "company", label: companiesWording.text("common.addCompany"), icon: ICONS.plus, onSelect: create.onAddCompany },
                       ],
                     },
                   ]}
@@ -129,7 +130,7 @@ export function TriageToolbar({
     <div className={TOOLBAR_ROW}>
       {views.length > 1 && (
         <ToolbarViewSwitch
-          label="View"
+          label={companiesWording.text("triageToolbar.view")}
           views={views.map((option) => ({ value: option, ...COMPANIES_VIEW_LABELS[option] }))}
           value={view}
           onChange={onViewChange}

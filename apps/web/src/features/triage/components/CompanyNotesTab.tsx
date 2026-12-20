@@ -14,12 +14,12 @@ import { useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
 import { companiesWording } from "../wording";
 
 const PLACEHOLDERS: Record<CompanyNoteKind, string> = {
-  general: "What your team should know about this company…",
-  call: "Who you spoke to there, and what happens next…",
-  meeting: "Where you met, what came out of it…",
-  email: "What was sent or received, and the reply…",
-  linkedin: "What was exchanged with the company on LinkedIn…",
-  whatsapp: "What was exchanged with the company on WhatsApp…",
+  get general() { return companiesWording.text("companyNotesTab.whatYourTeamShouldKnow"); },
+  get call() { return companiesWording.text("companyNotesTab.whoYouSpokeToThere"); },
+  get meeting() { return companiesWording.text("companyNotesTab.whereYouMetWhatCame"); },
+  get email() { return companiesWording.text("companyNotesTab.whatWasSentOrReceived"); },
+  get linkedin() { return companiesWording.text("companyNotesTab.whatWasExchangedOnLinkedIn"); },
+  get whatsapp() { return companiesWording.text("companyNotesTab.whatWasExchangedOnWhatsApp"); },
 };
 
 /**
@@ -64,12 +64,12 @@ export function CompanyNotesTab({
           format="markdown"
           onChange={setDraft}
           teammates={null}
-          ariaLabel="New note"
+          ariaLabel={companiesWording.text("companyNotesTab.newNote")}
           placeholder={PLACEHOLDERS[kind]}
           onSubmit={save}
-          submitLabel="Save note"
+          submitLabel={companiesWording.text("companyNotesTab.saveNote")}
           canSubmit={canSave}
-          expandTitle={`Note on ${company.companyName}`}
+          expandTitle={companiesWording.text("companyNotesTab.noteOnCompanyName", { companyName: company.companyName })}
           header={<NoteKindPicker value={kind} onChange={setKind} />}
           footer={
             <>
@@ -80,7 +80,7 @@ export function CompanyNotesTab({
               )}
               <div className="flex justify-end">
                 <Button size="xs" disabled={!canSave} loading={saving.isPending} onClick={save}>
-                  Save note
+                  {companiesWording.text("companyNotesTab.saveNote")}
                 </Button>
               </div>
             </>

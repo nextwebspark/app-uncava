@@ -3,6 +3,7 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Popover } from "../../../components/ui/Popover";
 import { TOOLBAR_MENU, ToolbarLabel } from "../../../components/ui/Toolbar";
 import { cn } from "../../../lib/cn";
+import { companiesWording } from "../wording";
 
 export interface AdvancedMenuItem {
   key: string;
@@ -31,7 +32,7 @@ export interface AdvancedMenuSection {
  * different per view (`Position.dc.html`'s `advancedItems`). `dot` names a setting inside that is on.
  */
 export function AdvancedMenu({ sections, dot }: { sections: AdvancedMenuSection[]; dot?: string }) {
-  return <ToolbarMenu label="Advanced" icon={ICONS.sliders} width={288} sections={sections} dot={dot} />;
+  return <ToolbarMenu label={companiesWording.text("advancedMenu.advanced")} icon={ICONS.sliders} width={288} sections={sections} dot={dot} />;
 }
 
 /** A toolbar menu: a quiet trigger, and grouped rows that act, switch in place or open a panel. */

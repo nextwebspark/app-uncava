@@ -12013,11 +12013,39 @@
       "text": "{companyName} is already in this mandate"
     },
     {
+      "key": "companies.addCompanyPanel.cancel",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "companies.addCompanyPanel.change",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "Change"
+    },
+    {
+      "key": "companies.addCompanyPanel.companiesInTheMarket",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "Companies in the market"
+    },
+    {
       "key": "companies.addCompanyPanel.forACompanyTheMarket",
       "page": "Companies",
       "area": "Add company panel",
       "kind": "description",
       "text": "For a company the market export does not carry. Only the name is required."
+    },
+    {
+      "key": "companies.addCompanyPanel.fromTheMarketExport",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "from the market export"
     },
     {
       "key": "companies.addCompanyPanel.isAlreadyInThisMandateToast",
@@ -12034,6 +12062,20 @@
       "text": "{companyName} is in this mandate — {label}"
     },
     {
+      "key": "companies.addCompanyPanel.note",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
+      "key": "companies.addCompanyPanel.notHereAddQueryAs",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "Not here — add “{query}” as a new company"
+    },
+    {
       "key": "companies.addCompanyPanel.nothingInTheMarketMatches",
       "page": "Companies",
       "area": "Add company panel",
@@ -12048,11 +12090,32 @@
       "text": "Reading the rest of its record…"
     },
     {
+      "key": "companies.addCompanyPanel.searching",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "Searching…"
+    },
+    {
+      "key": "companies.addCompanyPanel.searchTheMarket",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "Search the market…"
+    },
+    {
       "key": "companies.addCompanyPanel.searchTheMarketFirstA",
       "page": "Companies",
       "area": "Add company panel",
       "kind": "description",
       "text": "Search the market first — a company it carries brings its own figures with it."
+    },
+    {
+      "key": "companies.addCompanyPanel.select",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "Select →"
     },
     {
       "key": "companies.addCompanyPanel.theCompanyUniverseCouldNot",
@@ -12067,6 +12130,13 @@
       "area": "Add company panel",
       "kind": "description",
       "text": "The export carries no description for this company."
+    },
+    {
+      "key": "companies.addCompanyPanel.theMarketCouldNotBe",
+      "page": "Companies",
+      "area": "Add company panel",
+      "kind": "control",
+      "text": "The market could not be searched — add “{query}” as a new company anyway"
     },
     {
       "key": "companies.addCompanyPanel.theRestOfItsRecord",
@@ -12090,6 +12160,20 @@
       "text": "Your own remark on this company, for this mandate."
     },
     {
+      "key": "companies.addExecutiveChoice.addManually",
+      "page": "Companies",
+      "area": "Add executive choice",
+      "kind": "control",
+      "text": "Add manually"
+    },
+    {
+      "key": "companies.addExecutiveChoice.findWithUncava",
+      "page": "Companies",
+      "area": "Add executive choice",
+      "kind": "control",
+      "text": "Find with Uncava"
+    },
+    {
       "key": "companies.addExecutiveChoice.pasteTheirLinkedinProfileOr",
       "page": "Companies",
       "area": "Add executive choice",
@@ -12102,6 +12186,13 @@
       "area": "Add executive choice",
       "kind": "help",
       "text": "Search this company and review who fits"
+    },
+    {
+      "key": "companies.advancedMenu.advanced",
+      "page": "Companies",
+      "area": "Advanced menu",
+      "kind": "control",
+      "text": "Advanced"
     },
     {
       "key": "companies.bulkCompaniesDialog.couldNotCountExecutives",
@@ -12118,18 +12209,39 @@
       "text": "Back to universe brings the companies and everyone at them back."
     },
     {
+      "key": "companies.bulkDeclineCompaniesDialog.declineButton",
+      "page": "Companies",
+      "area": "Decline ticked companies dialog",
+      "kind": "control",
+      "text": "{companyCount, plural, =1 {Decline company} other {Decline companies}}"
+    },
+    {
+      "key": "companies.bulkDeclineCompaniesDialog.declineCompanies",
+      "page": "Companies",
+      "area": "Decline ticked companies dialog",
+      "kind": "control",
+      "text": "Decline {companies, plural, one {# company} other {# companies}}?"
+    },
+    {
       "key": "companies.bulkDeclineCompaniesDialog.everyoneMappedThereIsDeclined",
       "page": "Companies",
       "area": "Decline ticked companies dialog",
       "kind": "dialog",
-      "text": "Everyone mapped at them, {executives}, is declined with them."
+      "text": "Everyone mapped at them, {executives, plural, one {# executive} other {# executives}}, is declined with them."
     },
     {
       "key": "companies.bulkRemoveCompaniesDialog.everyoneMappedThereGoesToo",
       "page": "Companies",
       "area": "Remove ticked companies dialog",
       "kind": "dialog",
-      "text": "Everyone mapped at them, {executives}, is removed from this position too. They stay on the Candidates page with their notes and history."
+      "text": "Everyone mapped at them, {executives, plural, one {# executive} other {# executives}}, is removed from this position too. They stay on the Candidates page with their notes and history."
+    },
+    {
+      "key": "companies.bulkRemoveCompaniesDialog.removeCompanies",
+      "page": "Companies",
+      "area": "Remove ticked companies dialog",
+      "kind": "control",
+      "text": "Remove {companies, plural, one {# company} other {# companies}}?"
     },
     {
       "key": "companies.bulkRemoveCompaniesDialog.removingIsNotRemembered",
@@ -12157,7 +12269,35 @@
       "page": "Companies",
       "area": "Remove ticked companies dialog",
       "kind": "dialog",
-      "text": "This removes {companies} from this mandate — the stage each reached and your team's notes on them go with them."
+      "text": "This removes {companies, plural, one {# company} other {# companies}} from this mandate — the stage each reached and your team's notes on them go with them."
+    },
+    {
+      "key": "companies.candidateRecordPage.executiveRecord",
+      "page": "Companies",
+      "area": "Candidate record page",
+      "kind": "control",
+      "text": "Executive record"
+    },
+    {
+      "key": "companies.candidateRecordPage.hideList",
+      "page": "Companies",
+      "area": "Candidate record page",
+      "kind": "control",
+      "text": "Hide list"
+    },
+    {
+      "key": "companies.candidateRecordPage.list",
+      "page": "Companies",
+      "area": "Candidate record page",
+      "kind": "control",
+      "text": "List"
+    },
+    {
+      "key": "companies.candidateRecordPage.nextPage",
+      "page": "Companies",
+      "area": "Candidate record page",
+      "kind": "control",
+      "text": "Next page"
     },
     {
       "key": "companies.candidateRecordPage.noExecutivesMatchThatSearch",
@@ -12181,6 +12321,27 @@
       "text": "No executives on {stageLabel} yet."
     },
     {
+      "key": "companies.candidateRecordPage.pagePageOfLastPage",
+      "page": "Companies",
+      "area": "Candidate record page",
+      "kind": "control",
+      "text": "Page {page} of {lastPage}"
+    },
+    {
+      "key": "companies.candidateRecordPage.previousPage",
+      "page": "Companies",
+      "area": "Candidate record page",
+      "kind": "control",
+      "text": "Previous page"
+    },
+    {
+      "key": "companies.candidateRecordPage.stageLabelExecutives",
+      "page": "Companies",
+      "area": "Candidate record page",
+      "kind": "control",
+      "text": "{stageLabel} executives"
+    },
+    {
       "key": "companies.candidateRecordPage.thisListCouldNotBe",
       "page": "Companies",
       "area": "Candidate record page",
@@ -12188,11 +12349,221 @@
       "text": "This list could not be loaded."
     },
     {
+      "key": "companies.common.aboutTheCompany",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "About the company"
+    },
+    {
+      "key": "companies.common.aboutThePerson",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "About the person"
+    },
+    {
+      "key": "companies.common.addACompany",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add a company"
+    },
+    {
+      "key": "companies.common.addAnExecutiveAtCompanyName",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add an executive at {companyName}"
+    },
+    {
+      "key": "companies.common.addCompany",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add company"
+    },
+    {
+      "key": "companies.common.addExecutive",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add executive"
+    },
+    {
+      "key": "companies.common.backToUniverse",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Back to universe"
+    },
+    {
+      "key": "companies.common.companyName",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Company name"
+    },
+    {
+      "key": "companies.common.removeFromMandate",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Remove from mandate"
+    },
+    {
+      "key": "companies.common.whyThisOneIsWorth",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Why this one is worth a look…"
+    },
+    {
+      "key": "companies.common.yesNo",
+      "page": "Companies",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Yes / no"
+    },
+    {
+      "key": "companies.companyDrawer.added",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Added"
+    },
+    {
+      "key": "companies.companyDrawer.addedBy",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Added by <span>{addedByName}</span> · {instantDate}"
+    },
+    {
       "key": "companies.companyDrawer.columnsSavedToast",
       "page": "Companies",
       "area": "Company drawer",
       "kind": "toast",
       "text": "Columns saved"
+    },
+    {
+      "key": "companies.companyDrawer.companySections",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Company sections"
+    },
+    {
+      "key": "companies.companyDrawer.country",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Country"
+    },
+    {
+      "key": "companies.companyDrawer.editCompany",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Edit company"
+    },
+    {
+      "key": "companies.companyDrawer.editCompanyName",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Edit {companyName}"
+    },
+    {
+      "key": "companies.companyDrawer.findExecutives",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Find executives"
+    },
+    {
+      "key": "companies.companyDrawer.findExecutivesAtCompanyName",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Find executives at {companyName}"
+    },
+    {
+      "key": "companies.companyDrawer.inThisMandate",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "In this mandate"
+    },
+    {
+      "key": "companies.companyDrawer.markAsResearchedNobodySuitable",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Mark as researched — nobody suitable found"
+    },
+    {
+      "key": "companies.companyDrawer.markCompanyNameAsNoExecutive",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Mark {companyName} as no executive found"
+    },
+    {
+      "key": "companies.companyDrawer.noExecutiveFound",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "No executive found"
+    },
+    {
+      "key": "companies.companyDrawer.notes",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Notes"
+    },
+    {
+      "key": "companies.companyDrawer.overview",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Overview"
+    },
+    {
+      "key": "companies.companyDrawer.remove",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Remove"
+    },
+    {
+      "key": "companies.companyDrawer.researchedNobodySuitableFoundAdding",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Researched — nobody suitable found. Adding an executive here clears this."
+    },
+    {
+      "key": "companies.companyDrawer.save",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Save"
+    },
+    {
+      "key": "companies.companyDrawer.source",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Source"
+    },
+    {
+      "key": "companies.companyDrawer.stage",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Stage"
     },
     {
       "key": "companies.companyDrawer.theseFieldsComeFromThe",
@@ -12209,11 +12580,200 @@
       "text": "{companyName} updated"
     },
     {
+      "key": "companies.companyDrawer.yourColumns",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "control",
+      "text": "Your columns"
+    },
+    {
+      "key": "companies.companyFactsForm.aCompanyNameIsRequired",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "error",
+      "text": "A company name is required"
+    },
+    {
+      "key": "companies.companyFactsForm.annualRevenueUsd",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Annual revenue (USD)"
+    },
+    {
+      "key": "companies.companyFactsForm.cancel",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "companies.companyFactsForm.city",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "City"
+    },
+    {
+      "key": "companies.companyFactsForm.country",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Country"
+    },
+    {
+      "key": "companies.companyFactsForm.description",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Description"
+    },
+    {
+      "key": "companies.companyFactsForm.dubai",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Dubai"
+    },
+    {
+      "key": "companies.companyFactsForm.employees",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Employees"
+    },
+    {
+      "key": "companies.companyFactsForm.employeesLabel",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Employees"
+    },
+    {
+      "key": "companies.companyFactsForm.founded",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Founded"
+    },
+    {
+      "key": "companies.companyFactsForm.gulfIndustrialHoldings",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Gulf Industrial Holdings"
+    },
+    {
+      "key": "companies.companyFactsForm.industrialManufacturing",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "industrial manufacturing"
+    },
+    {
+      "key": "companies.companyFactsForm.linkedinUrlLabel",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "LinkedIn URL"
+    },
+    {
+      "key": "companies.companyFactsForm.note",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
+      "key": "companies.companyFactsForm.revenueLabel",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Revenue"
+    },
+    {
+      "key": "companies.companyFactsForm.saveChanges",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Save changes"
+    },
+    {
+      "key": "companies.companyFactsForm.sector",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Sector"
+    },
+    {
+      "key": "companies.companyFactsForm.sectors",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "sectors"
+    },
+    {
+      "key": "companies.companyFactsForm.thatFoundingYearLooksLike",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "error",
+      "text": "That founding year looks like a typo"
+    },
+    {
+      "key": "companies.companyFactsForm.unitedArabEmirates",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "United Arab Emirates"
+    },
+    {
+      "key": "companies.companyFactsForm.website",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "Website"
+    },
+    {
+      "key": "companies.companyFactsForm.websiteLabel",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "website"
+    },
+    {
+      "key": "companies.companyFactsForm.whatTheCompanyDoesIn",
+      "page": "Companies",
+      "area": "Company facts form",
+      "kind": "control",
+      "text": "What the company does, in a line."
+    },
+    {
       "key": "companies.companyFactsForm.yourOwnRemarkOnThis",
       "page": "Companies",
       "area": "Company facts form",
       "kind": "help",
       "text": "Your own remark on this company, for this mandate."
+    },
+    {
+      "key": "companies.companyFactsSections.about",
+      "page": "Companies",
+      "area": "Company facts sections",
+      "kind": "control",
+      "text": "About"
+    },
+    {
+      "key": "companies.companyFactsSections.employees",
+      "page": "Companies",
+      "area": "Company facts sections",
+      "kind": "control",
+      "text": "Employees"
+    },
+    {
+      "key": "companies.companyFactsSections.founded",
+      "page": "Companies",
+      "area": "Company facts sections",
+      "kind": "control",
+      "text": "Founded"
     },
     {
       "key": "companies.companyFactsSections.noDescriptionWasCapturedFor",
@@ -12223,11 +12783,46 @@
       "text": "No description was captured for this company."
     },
     {
+      "key": "companies.companyFactsSections.revenue",
+      "page": "Companies",
+      "area": "Company facts sections",
+      "kind": "control",
+      "text": "Revenue"
+    },
+    {
+      "key": "companies.companyFactsSections.scaleSnapshot",
+      "page": "Companies",
+      "area": "Company facts sections",
+      "kind": "control",
+      "text": "Scale snapshot"
+    },
+    {
+      "key": "companies.companyFactsSections.sector",
+      "page": "Companies",
+      "area": "Company facts sections",
+      "kind": "control",
+      "text": "Sector"
+    },
+    {
+      "key": "companies.companyNotesTab.newNote",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "New note"
+    },
+    {
       "key": "companies.companyNotesTab.noNotesYetWhatYour",
       "page": "Companies",
       "area": "Company notes tab",
       "kind": "empty-state",
       "text": "No notes yet. What your team learns about this company for this position sits here. {contacts} never see notes."
+    },
+    {
+      "key": "companies.companyNotesTab.noteOnCompanyName",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "Note on {companyName}"
     },
     {
       "key": "companies.companyNotesTab.noteSavedToast",
@@ -12237,11 +12832,95 @@
       "text": "Note saved"
     },
     {
+      "key": "companies.companyNotesTab.saveNote",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "Save note"
+    },
+    {
+      "key": "companies.companyNotesTab.whatWasExchangedOnLinkedIn",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "What was exchanged with the company on LinkedIn…"
+    },
+    {
+      "key": "companies.companyNotesTab.whatWasExchangedOnWhatsApp",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "What was exchanged with the company on WhatsApp…"
+    },
+    {
+      "key": "companies.companyNotesTab.whatWasSentOrReceived",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "What was sent or received, and the reply…"
+    },
+    {
+      "key": "companies.companyNotesTab.whatYourTeamShouldKnow",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "What your team should know about this company…"
+    },
+    {
+      "key": "companies.companyNotesTab.whereYouMetWhatCame",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "Where you met, what came out of it…"
+    },
+    {
+      "key": "companies.companyNotesTab.whoYouSpokeToThere",
+      "page": "Companies",
+      "area": "Company notes tab",
+      "kind": "control",
+      "text": "Who you spoke to there, and what happens next…"
+    },
+    {
       "key": "companies.declineCompanyDialog.backToUniverseBringsThe",
       "page": "Companies",
       "area": "Decline company dialog",
       "kind": "dialog",
       "text": "Back to universe brings the company and everyone at it back."
+    },
+    {
+      "key": "companies.declineCompanyDialog.declineCompany",
+      "page": "Companies",
+      "area": "Decline company dialog",
+      "kind": "control",
+      "text": "Decline company"
+    },
+    {
+      "key": "companies.declineCompanyDialog.declineCompanyName",
+      "page": "Companies",
+      "area": "Decline company dialog",
+      "kind": "control",
+      "text": "Decline {companyName}?"
+    },
+    {
+      "key": "companies.declineCompanyDialog.hasExecutives",
+      "page": "Companies",
+      "area": "Decline company dialog",
+      "kind": "dialog",
+      "text": "{companyName} has {executives, plural, one {# executive} other {# executives}}. {executives, plural, =1 {They are} other {All of them are}} declined with it."
+    },
+    {
+      "key": "companies.executiveStatusFilter.allLabel",
+      "page": "Companies",
+      "area": "Executive status filter",
+      "kind": "control",
+      "text": "All {label}"
+    },
+    {
+      "key": "companies.importEnrichmentChoice.enriching",
+      "page": "Companies",
+      "area": "Import choice",
+      "kind": "description",
+      "text": "Enriching {what, select, both {{people, plural, one {# person} other {# people}} and {companies, plural, one {# company} other {# companies}}} people {{people, plural, one {# person} other {# people}}} other {{companies, plural, one {# company} other {# companies}}}} from LinkedIn."
     },
     {
       "key": "companies.importEnrichmentChoice.filesWithMoreThanLinkedin",
@@ -12255,7 +12934,35 @@
       "page": "Companies",
       "area": "Import choice",
       "kind": "description",
-      "text": "Fills empty fields only — what your file says is kept. Looks up {lookups}. Your workspace is responsible for telling these people their profile was looked up."
+      "text": "Fills empty fields only — what your file says is kept. Looks up up to {what, select, both {{profiles, plural, one {# profile} other {# profiles}} and {companies, plural, one {# company} other {# companies}}} profiles {{profiles, plural, one {# profile} other {# profiles}}} other {{companies, plural, one {# company} other {# companies}}}}. Your workspace is responsible for telling these people their profile was looked up."
+    },
+    {
+      "key": "companies.importEnrichmentChoice.finished",
+      "page": "Companies",
+      "area": "Import choice",
+      "kind": "description",
+      "text": "Enrichment finished: {enriched, plural, other {# enriched}}{notFound, plural, =0 {} other {, # not found on LinkedIn}}{overAllowance, plural, =0 {} other {, # past this month's lookups}}{skipped, plural, =0 {} other {, # skipped}}."
+    },
+    {
+      "key": "companies.importEnrichmentChoice.gridUpdates",
+      "page": "Companies",
+      "area": "Import choice",
+      "kind": "description",
+      "text": "The grid updates as each one lands."
+    },
+    {
+      "key": "companies.importEnrichmentChoice.imOkayWithEnrichingPeople",
+      "page": "Companies",
+      "area": "Import choice",
+      "kind": "control",
+      "text": "I'm okay with enriching people and companies from LinkedIn"
+    },
+    {
+      "key": "companies.importEnrichmentChoice.lookedUp",
+      "page": "Companies",
+      "area": "Import choice",
+      "kind": "description",
+      "text": "{done} of {total} looked up."
     },
     {
       "key": "companies.importEnrichmentChoice.mapALinkedinColumnTo",
@@ -12272,11 +12979,144 @@
       "text": "Only {allowanceLeft} lookups are left this month — untick enrichment or import fewer rows."
     },
     {
+      "key": "companies.importSpreadsheetDialog.cancel",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.cellsLeftOut",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "{count, plural, one {# cell left out} other {# cells left out}}"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.chooseACsvOrExcel",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Choose a CSV or Excel file"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.columnInYourFile",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Column in your file"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.companiesAdded",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "{count, plural, one {<b>#</b> company added} other {<b>#</b> companies added}}"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.companiesLeftAsTheMarketHasThem",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "{count, plural, one {<b>#</b> company left as the market has them} other {<b>#</b> companies left as the market has them}}"
+    },
+    {
       "key": "companies.importSpreadsheetDialog.companiesPeopleOrBothOne",
       "page": "Companies",
       "area": "Import spreadsheet dialog",
       "kind": "help",
       "text": "Companies, people, or both — one row per person at a company. Nothing is written until you have confirmed the columns."
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.companiesUpdated",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "{count, plural, one {<b>#</b> company updated} other {<b>#</b> companies updated}}"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.company",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.date",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Date"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.done",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Done"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.dontImport",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Don't import"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.downloadASampleFile",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Download a sample file"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.downloadSampleLead",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "dialog",
+      "text": "{lead} <button>Download a sample file</button> with this mandate's columns already in it."
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.importAnother",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Import another"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.importCompaniesAndPeople",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Import companies and people"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.importRows",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Import {count, plural, one {# row} other {# rows}}"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.importsAs",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Imports as"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.kindOfValueInThe",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Kind of value in the new column for \"{header}\""
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.nameOfTheNewColumn",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Name of the new column for \"{header}\""
     },
     {
       "key": "companies.importSpreadsheetDialog.nameTheNewColumnOr",
@@ -12286,11 +13126,67 @@
       "text": "Name the new column, or choose Don't import."
     },
     {
+      "key": "companies.importSpreadsheetDialog.newColumn",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "New column…"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.newColumns",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "description",
+      "text": "{count, plural, =1 {New column} other {New columns}} on this mandate: {names}"
+    },
+    {
       "key": "companies.importSpreadsheetDialog.notSureOfTheFormat",
       "page": "Companies",
       "area": "Import spreadsheet dialog",
       "kind": "dialog",
       "text": "Not sure of the format?"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.noValues",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "no values"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.number",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Number"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.peopleAdded",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "{count, plural, one {<b>#</b> person added} other {<b>#</b> people added}}"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.peopleUpdated",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "{count, plural, one {<b>#</b> person updated} other {<b>#</b> people updated}}"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.person",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Person"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.previewLine",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "dialog",
+      "text": "{file} · {count, plural, one {# row} other {# rows}} · {source, select, exactHeaders {every column matched by name} model {columns matched by the assistant} headerMatcher {the assistant could not be reached — matched by header name, so check these} other {the assistant could not be reached — matched by header name, so check these}}"
     },
     {
       "key": "companies.importSpreadsheetDialog.ratherStartFromAFile",
@@ -12300,6 +13196,83 @@
       "text": "Rather start from a file we already understand?"
     },
     {
+      "key": "companies.importSpreadsheetDialog.readingName",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Reading {name}…"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.rowRowNumber",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Row {rowNumber}"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.rowsSkipped",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "{count, plural, one {# row skipped} other {# rows skipped}}"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.spreadsheetToImport",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Spreadsheet to import"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.text",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Text"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.thisMandatesColumns",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "This mandate's columns"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.tryAgain",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "Try again"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.whatHeaderImportsAs",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "What \"{header}\" imports as"
+    },
+    {
+      "key": "companies.importSpreadsheetDialog.whatTheNewColumnFor",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "What the new column for \"{header}\" describes"
+    },
+    {
+      "key": "companies.manageColumnsDialog.add",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Add"
+    },
+    {
+      "key": "companies.manageColumnsDialog.addAColumn",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Add a column"
+    },
+    {
       "key": "companies.manageColumnsDialog.addedToTheGridToast",
       "page": "Companies",
       "area": "Manage columns dialog",
@@ -12307,11 +13280,158 @@
       "text": "{label} added to the grid"
     },
     {
+      "key": "companies.manageColumnsDialog.columnsOnThisMandate",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Columns on this mandate"
+    },
+    {
+      "key": "companies.manageColumnsDialog.company",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "companies.manageColumnsDialog.date",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Date"
+    },
+    {
+      "key": "companies.manageColumnsDialog.done",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Done"
+    },
+    {
+      "key": "companies.manageColumnsDialog.eGEthnicity",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "e.g. Ethnicity"
+    },
+    {
+      "key": "companies.manageColumnsDialog.hide",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Hide"
+    },
+    {
+      "key": "companies.manageColumnsDialog.kindOfValueInThe",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Kind of value in the new column"
+    },
+    {
+      "key": "companies.manageColumnsDialog.moveLabelEarlier",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Move {label} earlier"
+    },
+    {
+      "key": "companies.manageColumnsDialog.moveLabelLater",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Move {label} later"
+    },
+    {
+      "key": "companies.manageColumnsDialog.newColumnName",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "New column name"
+    },
+    {
+      "key": "companies.manageColumnsDialog.newNameForLabel",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "New name for {label}"
+    },
+    {
+      "key": "companies.manageColumnsDialog.number",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Number"
+    },
+    {
+      "key": "companies.manageColumnsDialog.person",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Person"
+    },
+    {
+      "key": "companies.manageColumnsDialog.remove",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Remove"
+    },
+    {
+      "key": "companies.manageColumnsDialog.rename",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Rename"
+    },
+    {
+      "key": "companies.manageColumnsDialog.show",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Show"
+    },
+    {
+      "key": "companies.manageColumnsDialog.text",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "Text"
+    },
+    {
       "key": "companies.manageColumnsDialog.thisMandateHasOnlyThe",
       "page": "Companies",
       "area": "Manage columns dialog",
       "kind": "dialog",
       "text": "This mandate has only the built-in columns. Add one below, or import a spreadsheet and any column it carries that we do not have becomes one."
+    },
+    {
+      "key": "companies.manageColumnsDialog.whatTheNewColumnIs",
+      "page": "Companies",
+      "area": "Manage columns dialog",
+      "kind": "control",
+      "text": "What the new column is about"
+    },
+    {
+      "key": "companies.removeCompanyDialog.cancel",
+      "page": "Companies",
+      "area": "Remove company dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "companies.removeCompanyDialog.hasExecutives",
+      "page": "Companies",
+      "area": "Remove company dialog",
+      "kind": "dialog",
+      "text": "{companyName} has {executives, plural, one {# executive} other {# executives}}. Removing the company removes {executives, plural, =1 {them} other {all of them}} from this position too."
+    },
+    {
+      "key": "companies.removeCompanyDialog.removeCompanyName",
+      "page": "Companies",
+      "area": "Remove company dialog",
+      "kind": "control",
+      "text": "Remove {companyName}?"
     },
     {
       "key": "companies.removeCompanyDialog.removingIsNotRemembered",
@@ -12335,11 +13455,298 @@
       "text": "The company itself is not deleted. It stays in the market, findable on Strategy, and untouched for every other mandate."
     },
     {
+      "key": "companies.removeCompanyDialog.theyStayOnTheCandidates",
+      "page": "Companies",
+      "area": "Remove company dialog",
+      "kind": "dialog",
+      "text": "They stay on the Candidates page with their notes and history."
+    },
+    {
       "key": "companies.removeCompanyDialog.thisRemovesFromThisMandate",
       "page": "Companies",
       "area": "Remove company dialog",
       "kind": "dialog",
       "text": "This removes {companyName} from this mandate — the stage it reached and your team's notes on it go with it."
+    },
+    {
+      "key": "companies.triageColumns.actions",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Actions"
+    },
+    {
+      "key": "companies.triageColumns.added",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Added"
+    },
+    {
+      "key": "companies.triageColumns.addedBy",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Added by"
+    },
+    {
+      "key": "companies.triageColumns.addedByCompanyTitle",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Company: {name}"
+    },
+    {
+      "key": "companies.triageColumns.addedByExecutiveTitle",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Executive: {name}"
+    },
+    {
+      "key": "companies.triageColumns.city",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "City"
+    },
+    {
+      "key": "companies.triageColumns.company",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "companies.triageColumns.country",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Country"
+    },
+    {
+      "key": "companies.triageColumns.description",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Description"
+    },
+    {
+      "key": "companies.triageColumns.email",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "companies.triageColumns.employees",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Employees"
+    },
+    {
+      "key": "companies.triageColumns.executive",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Executive"
+    },
+    {
+      "key": "companies.triageColumns.founded",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Founded"
+    },
+    {
+      "key": "companies.triageColumns.links",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Links"
+    },
+    {
+      "key": "companies.triageColumns.notes",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Notes"
+    },
+    {
+      "key": "companies.triageColumns.phone",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Phone"
+    },
+    {
+      "key": "companies.triageColumns.revenue",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Revenue"
+    },
+    {
+      "key": "companies.triageColumns.sector",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Sector"
+    },
+    {
+      "key": "companies.triageColumns.source",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Source"
+    },
+    {
+      "key": "companies.triageColumns.status",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Status"
+    },
+    {
+      "key": "companies.triageColumns.title",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Title"
+    },
+    {
+      "key": "companies.triageCompanyColumns.addANoteOnCompanyName",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Add a note on {companyName}"
+    },
+    {
+      "key": "companies.triageCompanyColumns.addNote",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Add note"
+    },
+    {
+      "key": "companies.triageCompanyColumns.executiveAddedByName",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Executive added by {name}"
+    },
+    {
+      "key": "companies.triageCompanyColumns.labelCompanyNameAndEveryoneAt",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "{label}: {companyName} and everyone at it"
+    },
+    {
+      "key": "companies.triageCompanyColumns.moveAria",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "{label}: {name}"
+    },
+    {
+      "key": "companies.triageCompanyColumns.noEmployerNamed",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "No employer named"
+    },
+    {
+      "key": "companies.triageCompanyColumns.noExecutiveFoundAtCompanyName",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "No executive found at {companyName} — search again"
+    },
+    {
+      "key": "companies.triageCompanyColumns.noteCount",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "{count, plural, one {# note} other {# notes}}"
+    },
+    {
+      "key": "companies.triageCompanyColumns.notesOnCompany",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "{count, plural, one {# note} other {# notes}} on {companyName}"
+    },
+    {
+      "key": "companies.triageCompanyColumns.notInUniverse",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Not in universe"
+    },
+    {
+      "key": "companies.triageCompanyColumns.openCompanyName",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Open {companyName}"
+    },
+    {
+      "key": "companies.triageCompanyColumns.openThisProfile",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Open this profile"
+    },
+    {
+      "key": "companies.triageCompanyColumns.removeCompanyNameFromThisMandate",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Remove {companyName} from this mandate"
+    },
+    {
+      "key": "companies.triageCompanyColumns.removeFullNameFromThisMandate",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Remove {fullName} from this mandate"
+    },
+    {
+      "key": "companies.triageCompanyColumns.researchedNobodySuitableFoundClick",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Researched — nobody suitable found. Click to search again."
+    },
+    {
+      "key": "companies.triageCompanyColumns.statusForFullName",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "Status for {fullName}"
+    },
+    {
+      "key": "companies.triageCompanyColumns.viewThisProfile",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "View this profile"
+    },
+    {
+      "key": "companies.triageCompanyColumns.website",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "website"
+    },
+    {
+      "key": "companies.triageCompanyTable.addExecutiveAtCompanyName",
+      "page": "Companies",
+      "area": "Company table",
+      "kind": "control",
+      "text": "Add executive at {companyName}"
     },
     {
       "key": "companies.triageCompanyTable.employerNotInTheUniverse",
@@ -12349,11 +13756,60 @@
       "text": "Employer not in the universe"
     },
     {
+      "key": "companies.triageCompanyTable.fullNameAtEmployer",
+      "page": "Companies",
+      "area": "Company table",
+      "kind": "control",
+      "text": "{fullName} at {employer}"
+    },
+    {
+      "key": "companies.triageCompanyTable.nobodyMappedYet",
+      "page": "Companies",
+      "area": "Company table",
+      "kind": "control",
+      "text": "Nobody mapped yet"
+    },
+    {
+      "key": "companies.triageCompanyTable.nobodySuitableFound",
+      "page": "Companies",
+      "area": "Company table",
+      "kind": "control",
+      "text": "Nobody suitable found"
+    },
+    {
+      "key": "companies.triageCompanyTable.selectAllRowsOnThis",
+      "page": "Companies",
+      "area": "Company table",
+      "kind": "control",
+      "text": "Select all rows on this page"
+    },
+    {
+      "key": "companies.triageCompanyTable.selectLineName",
+      "page": "Companies",
+      "area": "Company table",
+      "kind": "control",
+      "text": "Select {lineName}"
+    },
+    {
+      "key": "companies.triageCompanyTable.statusOfFullName",
+      "page": "Companies",
+      "area": "Company table",
+      "kind": "control",
+      "text": "Status of {fullName}"
+    },
+    {
       "key": "companies.triageCompanyTable.thatListCouldNotBe",
       "page": "Companies",
       "area": "Company table",
       "kind": "error",
       "text": "That list could not be loaded. Refresh, or check you still have access to this mandate."
+    },
+    {
+      "key": "companies.triageStagePage.addToSequence",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Add to sequence…"
     },
     {
       "key": "companies.triageStagePage.addToSequenceFromTable",
@@ -12367,28 +13823,56 @@
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
-      "text": "{companyName} and {executives} removed from this mandate"
+      "text": "{companyName} and {executives, plural, one {# executive} other {# executives}} removed from this mandate"
+    },
+    {
+      "key": "companies.triageStagePage.backToLabel",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Back to {label}"
+    },
+    {
+      "key": "companies.triageStagePage.columnsHidden",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "{count, plural, one {# column hidden} other {# columns hidden}}"
+    },
+    {
+      "key": "companies.triageStagePage.companies",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "companies"
+    },
+    {
+      "key": "companies.triageStagePage.company",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Company"
     },
     {
       "key": "companies.triageStagePage.companyAndExecutivesMovedToDeclinedToast",
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
-      "text": "{companyName} and {executives} moved to declined"
+      "text": "{companyName} and {executives, plural, one {# executive} other {# executives}} moved to declined"
     },
     {
       "key": "companies.triageStagePage.companyAndExecutivesMovedToShortlistToast",
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
-      "text": "{companyName} and {executives} moved to the shortlist"
+      "text": "{companyName} and {executives, plural, one {# executive} other {# executives}} moved to the shortlist"
     },
     {
       "key": "companies.triageStagePage.companyAndExecutivesMovedToUniverseToast",
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
-      "text": "{companyName} and {executives} moved to the universe"
+      "text": "{companyName} and {executives, plural, one {# executive} other {# executives}} moved to the universe"
     },
     {
       "key": "companies.triageStagePage.companyMovedToDeclinedToast",
@@ -12412,11 +13896,39 @@
       "text": "{companyName} moved to the universe"
     },
     {
+      "key": "companies.triageStagePage.companyNoun",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "company"
+    },
+    {
+      "key": "companies.triageStagePage.consentRegister",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Consent register"
+    },
+    {
       "key": "companies.triageStagePage.csvOrExcelCompaniesAnd",
       "page": "Companies",
       "area": "Stage page",
       "kind": "description",
       "text": "CSV or Excel · companies and people"
+    },
+    {
+      "key": "companies.triageStagePage.data",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Data"
+    },
+    {
+      "key": "companies.triageStagePage.decline",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Decline"
     },
     {
       "key": "companies.triageStagePage.downloadingTheConsentRegisterForToast",
@@ -12447,6 +13959,13 @@
       "text": "Every row of this stage"
     },
     {
+      "key": "companies.triageStagePage.executive",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Executive"
+    },
+    {
       "key": "companies.triageStagePage.executiveMovedToDeclinedToast",
       "page": "Companies",
       "area": "Stage page",
@@ -12468,11 +13987,53 @@
       "text": "{fullName} moved to the universe"
     },
     {
+      "key": "companies.triageStagePage.executivesOnTheMap",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Executives on the map"
+    },
+    {
+      "key": "companies.triageStagePage.exportCsv",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Export CSV"
+    },
+    {
+      "key": "companies.triageStagePage.exporting",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Exporting…"
+    },
+    {
+      "key": "companies.triageStagePage.filterByCompanyName",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Filter by company name"
+    },
+    {
+      "key": "companies.triageStagePage.filterByExecutiveName",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Filter by executive name"
+    },
+    {
+      "key": "companies.triageStagePage.filterByStatus",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Filter by status"
+    },
+    {
       "key": "companies.triageStagePage.findExecutivesWorksOnAt",
       "page": "Companies",
       "area": "Stage page",
       "kind": "description",
-      "text": "Find executives works on {companies} at most — {tickedCompaniesCount} are ticked"
+      "text": "Find executives works on {companies, plural, one {# company} other {# companies}} at most — {tickedCompaniesCount} are ticked"
     },
     {
       "key": "companies.triageStagePage.fromTheExecutivesYouTickedOn",
@@ -12517,6 +14078,62 @@
       "text": "{fullName} removed from this mandate"
     },
     {
+      "key": "companies.triageStagePage.hiddenColumns",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "{hiddenColumnCount} hidden"
+    },
+    {
+      "key": "companies.triageStagePage.importSpreadsheet",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Import spreadsheet…"
+    },
+    {
+      "key": "companies.triageStagePage.labelCompanies",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "{label} companies"
+    },
+    {
+      "key": "companies.triageStagePage.lastSearch",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "{companies, plural, one {# company} other {# companies}} · {people, plural, one {# executive} other {# executives}} found · {when}"
+    },
+    {
+      "key": "companies.triageStagePage.layout",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Layout"
+    },
+    {
+      "key": "companies.triageStagePage.manageCustomColumns",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Manage custom columns…"
+    },
+    {
+      "key": "companies.triageStagePage.map",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Map"
+    },
+    {
+      "key": "companies.triageStagePage.mappingPanel",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Mapping panel"
+    },
+    {
       "key": "companies.triageStagePage.markedNoExecutiveFoundToast",
       "page": "Companies",
       "area": "Stage page",
@@ -12531,11 +14148,67 @@
       "text": "No companies match that search."
     },
     {
+      "key": "companies.triageStagePage.outreach",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Outreach"
+    },
+    {
+      "key": "companies.triageStagePage.recordSteps",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Record steps"
+    },
+    {
+      "key": "companies.triageStagePage.remove",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Remove…"
+    },
+    {
       "key": "companies.triageStagePage.removedFromThisMandateToast",
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
       "text": "{companyName} removed from this mandate"
+    },
+    {
+      "key": "companies.triageStagePage.searchCompaniesAndExecutives",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Search companies and executives…"
+    },
+    {
+      "key": "companies.triageStagePage.searchCompaniesExecutivesNotes",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Search companies, executives, notes…"
+    },
+    {
+      "key": "companies.triageStagePage.searching",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Searching {companies, plural, one {# company} other {# companies}} · {companiesDone} done"
+    },
+    {
+      "key": "companies.triageStagePage.showHideColumns",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Show / hide columns"
+    },
+    {
+      "key": "companies.triageStagePage.status",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "Status"
     },
     {
       "key": "companies.triageStagePage.theTickedRowsHaveNo",
@@ -12577,28 +14250,35 @@
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
-      "text": "{companies} and {executives} removed from this mandate"
+      "text": "{companies, plural, one {# company} other {# companies}} and {executives, plural, one {# executive} other {# executives}} removed from this mandate"
     },
     {
       "key": "companies.triageStagePage.tickedCompaniesMovedToDeclinedToast",
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
-      "text": "{companies} moved to declined"
+      "text": "{companies, plural, one {# company} other {# companies}} moved to declined"
     },
     {
       "key": "companies.triageStagePage.tickedCompaniesMovedToUniverseToast",
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
-      "text": "{companies} moved to the universe"
+      "text": "{companies, plural, one {# company} other {# companies}} moved to the universe"
     },
     {
       "key": "companies.triageStagePage.tickedCompaniesRemovedToast",
       "page": "Companies",
       "area": "Stage page",
       "kind": "toast",
-      "text": "{companies} removed from this mandate"
+      "text": "{companies, plural, one {# company} other {# companies}} removed from this mandate"
+    },
+    {
+      "key": "companies.triageStagePage.tickedCount",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "{ticked} ticked"
     },
     {
       "key": "companies.triageStagePage.tickExecutivesFirst",
@@ -12619,7 +14299,126 @@
       "page": "Companies",
       "area": "Stage page",
       "kind": "description",
-      "text": "Tick up to {companies} to find executives there"
+      "text": "Tick up to {companies, plural, one {# company} other {# companies}} to find executives there"
+    },
+    {
+      "key": "companies.triageStagePage.totalCount",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "{totalCount, plural, one {# result} other {# results}}"
+    },
+    {
+      "key": "companies.triageStages.declined",
+      "page": "Companies",
+      "area": "Stages",
+      "kind": "control",
+      "text": "Declined"
+    },
+    {
+      "key": "companies.triageStages.inUniverse",
+      "page": "Companies",
+      "area": "Stages",
+      "kind": "control",
+      "text": "In universe"
+    },
+    {
+      "key": "companies.triageStages.noCompaniesInTheUniverse",
+      "page": "Companies",
+      "area": "Stages",
+      "kind": "empty-state",
+      "text": "No companies in the universe yet. Filter the market on Strategy and add the ones worth a closer look, or add a company here."
+    },
+    {
+      "key": "companies.triageStages.nothingDeclinedACompanyYou",
+      "page": "Companies",
+      "area": "Stages",
+      "kind": "empty-state",
+      "text": "Nothing declined. A company you rule out lands here with everyone mapped at it, and Back to universe brings them all back."
+    },
+    {
+      "key": "companies.triageStages.nothingShortlistedYetPromoteA",
+      "page": "Companies",
+      "area": "Stages",
+      "kind": "empty-state",
+      "text": "Nothing shortlisted yet. Promote a company from In universe once it is worth mapping people at."
+    },
+    {
+      "key": "companies.triageStages.shortlisted",
+      "page": "Companies",
+      "area": "Stages",
+      "kind": "control",
+      "text": "Shortlisted"
+    },
+    {
+      "key": "companies.triageToolbar.addToSequence",
+      "page": "Companies",
+      "area": "Toolbar",
+      "kind": "control",
+      "text": "Add to sequence"
+    },
+    {
+      "key": "companies.triageToolbar.create",
+      "page": "Companies",
+      "area": "Toolbar",
+      "kind": "control",
+      "text": "Create"
+    },
+    {
+      "key": "companies.triageToolbar.view",
+      "page": "Companies",
+      "area": "Toolbar",
+      "kind": "control",
+      "text": "View"
+    },
+    {
+      "key": "companies.triageVocabulary.assistant",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Assistant"
+    },
+    {
+      "key": "companies.triageVocabulary.decline",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Decline"
+    },
+    {
+      "key": "companies.triageVocabulary.declineTooltip",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "help",
+      "text": "Decline — rule this company out for now, with everyone mapped at it"
+    },
+    {
+      "key": "companies.triageVocabulary.import",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Import"
+    },
+    {
+      "key": "companies.triageVocabulary.manual",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Manual"
+    },
+    {
+      "key": "companies.triageVocabulary.peopleSearch",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "People search"
+    },
+    {
+      "key": "companies.triageVocabulary.plugin",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Plugin"
     },
     {
       "key": "companies.triageVocabulary.removeFromThisMandate",
@@ -12634,6 +14433,48 @@
       "area": "Vocabulary",
       "kind": "description",
       "text": "Remove {name} from this mandate — not remembered; use Decline to keep it ruled out"
+    },
+    {
+      "key": "companies.triageVocabulary.shortlist",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Shortlist"
+    },
+    {
+      "key": "companies.triageVocabulary.strategy",
+      "page": "Companies",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Strategy"
+    },
+    {
+      "key": "companies.useCompaniesViews.executives",
+      "page": "Companies",
+      "area": "Companies views",
+      "kind": "control",
+      "text": "Executives"
+    },
+    {
+      "key": "companies.useCompaniesViews.map",
+      "page": "Companies",
+      "area": "Companies views",
+      "kind": "control",
+      "text": "Map"
+    },
+    {
+      "key": "companies.useCompaniesViews.pipeline",
+      "page": "Companies",
+      "area": "Companies views",
+      "kind": "control",
+      "text": "Pipeline"
+    },
+    {
+      "key": "companies.useCompaniesViews.table",
+      "page": "Companies",
+      "area": "Companies views",
+      "kind": "control",
+      "text": "Table"
     },
     {
       "key": "companies.useLineSelection.rowsCanBeTickedAtOnceToast",
@@ -16085,6 +17926,27 @@
       "area": "Contact lookup",
       "kind": "toast",
       "text": "No phone on record for {fullName}"
+    },
+    {
+      "key": "customColumns.customFieldsFieldset.no",
+      "page": "Custom columns",
+      "area": "Custom fields fieldset",
+      "kind": "control",
+      "text": "No"
+    },
+    {
+      "key": "customColumns.customFieldsFieldset.thisMandatesColumns",
+      "page": "Custom columns",
+      "area": "Custom fields fieldset",
+      "kind": "control",
+      "text": "This mandate's columns"
+    },
+    {
+      "key": "customColumns.customFieldsFieldset.yes",
+      "page": "Custom columns",
+      "area": "Custom fields fieldset",
+      "kind": "control",
+      "text": "Yes"
     },
     {
       "key": "customColumns.useDeleteCustomColumn.columnRemovedTheValuesStayToast",
@@ -26391,6 +28253,41 @@
       "text": "Zoom needs reconnecting."
     },
     {
+      "key": "pipeline.clientVisibleSwitch.clientVisibleHint",
+      "page": "Pipeline",
+      "area": "Client visible switch",
+      "kind": "description",
+      "text": "Client-visible profile only. Emails and private notes remain internal."
+    },
+    {
+      "key": "pipeline.clientVisibleSwitch.consent",
+      "page": "Pipeline",
+      "area": "Client visible switch",
+      "kind": "control",
+      "text": "Consent"
+    },
+    {
+      "key": "pipeline.clientVisibleSwitch.consentTitleChangeOrSee",
+      "page": "Pipeline",
+      "area": "Client visible switch",
+      "kind": "control",
+      "text": "Consent: {title}. Change or see the proof"
+    },
+    {
+      "key": "pipeline.clientVisibleSwitch.declinedEverywhere",
+      "page": "Pipeline",
+      "area": "Client visible switch",
+      "kind": "description",
+      "text": "Declined: hidden from every client until an admin undoes it."
+    },
+    {
+      "key": "pipeline.clientVisibleSwitch.thisPosition",
+      "page": "Pipeline",
+      "area": "Client visible switch",
+      "kind": "control",
+      "text": "This position"
+    },
+    {
       "key": "pipeline.clientVisibleSwitch.visibleToTheWithoutConsentToast",
       "page": "Pipeline",
       "area": "Client visible switch",
@@ -26398,11 +28295,46 @@
       "text": "Visible to the {unitLower}, without consent on record. The audit log notes it"
     },
     {
+      "key": "pipeline.common.clientVisible",
+      "page": "Pipeline",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Client visible"
+    },
+    {
+      "key": "pipeline.consentPromptDialog.cancel",
+      "page": "Pipeline",
+      "area": "Consent prompt dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
       "key": "pipeline.consentPromptDialog.hasntAgreedToBePut",
       "page": "Pipeline",
       "area": "Consent prompt dialog",
       "kind": "dialog",
       "text": "{fullName} hasn't agreed to be put forward for this position."
+    },
+    {
+      "key": "pipeline.consentPromptDialog.noConsentFromFirstYet",
+      "page": "Pipeline",
+      "area": "Consent prompt dialog",
+      "kind": "control",
+      "text": "No consent from {first} yet"
+    },
+    {
+      "key": "pipeline.consentPromptDialog.recordConsent",
+      "page": "Pipeline",
+      "area": "Consent prompt dialog",
+      "kind": "control",
+      "text": "Record consent"
+    },
+    {
+      "key": "pipeline.consentPromptDialog.showAnyway",
+      "page": "Pipeline",
+      "area": "Consent prompt dialog",
+      "kind": "control",
+      "text": "Show anyway"
     },
     {
       "key": "pipeline.consentPromptDialog.wasAskedByEmailAnd",
@@ -26426,6 +28358,27 @@
       "text": "You track consent, so their yes should come before the {unitLower} sees their profile. Record consent saves their answer and its proof; Show anyway shows them now, and the audit log notes it."
     },
     {
+      "key": "pipeline.outOfProcessBand.dragToResizeDoubleClick",
+      "page": "Pipeline",
+      "area": "Out of process band",
+      "kind": "control",
+      "text": "Drag to resize · double-click to reset"
+    },
+    {
+      "key": "pipeline.outOfProcessBand.outOfProcess",
+      "page": "Pipeline",
+      "area": "Out of process band",
+      "kind": "control",
+      "text": "Out of process"
+    },
+    {
+      "key": "pipeline.outOfProcessBand.resizeOutOfProcess",
+      "page": "Pipeline",
+      "area": "Out of process band",
+      "kind": "control",
+      "text": "Resize Out of process"
+    },
+    {
       "key": "pipeline.pipelineBoard.changedOnTheBoardWhileToast",
       "page": "Pipeline",
       "area": "Pipeline board",
@@ -26447,6 +28400,167 @@
       "text": "No default status to give"
     },
     {
+      "key": "pipeline.pipelineBoard.outOfProcessLabel",
+      "page": "Pipeline",
+      "area": "Pipeline board",
+      "kind": "control",
+      "text": "Out of process · {label}"
+    },
+    {
+      "key": "pipeline.pipelineCard.consent",
+      "page": "Pipeline",
+      "area": "Pipeline card",
+      "kind": "control",
+      "text": "Consent…"
+    },
+    {
+      "key": "pipeline.pipelineCard.fullNameOptions",
+      "page": "Pipeline",
+      "area": "Pipeline card",
+      "kind": "control",
+      "text": "{fullName} options"
+    },
+    {
+      "key": "pipeline.pipelineCard.openFullName",
+      "page": "Pipeline",
+      "area": "Pipeline card",
+      "kind": "control",
+      "text": "Open {fullName}"
+    },
+    {
+      "key": "pipeline.pipelineCard.openRecord",
+      "page": "Pipeline",
+      "area": "Pipeline card",
+      "kind": "control",
+      "text": "Open record"
+    },
+    {
+      "key": "pipeline.pipelineCard.selectFullName",
+      "page": "Pipeline",
+      "area": "Pipeline card",
+      "kind": "control",
+      "text": "Select {fullName}"
+    },
+    {
+      "key": "pipeline.pipelineCardActions.addNote",
+      "page": "Pipeline",
+      "area": "Pipeline card actions",
+      "kind": "control",
+      "text": "Add note"
+    },
+    {
+      "key": "pipeline.pipelineCardActions.email",
+      "page": "Pipeline",
+      "area": "Pipeline card actions",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "pipeline.pipelineCardActions.logCall",
+      "page": "Pipeline",
+      "area": "Pipeline card actions",
+      "kind": "control",
+      "text": "Log call"
+    },
+    {
+      "key": "pipeline.pipelineCardActions.schedule",
+      "page": "Pipeline",
+      "area": "Pipeline card actions",
+      "kind": "control",
+      "text": "Schedule"
+    },
+    {
+      "key": "pipeline.pipelineControls.hiddenFromClientName",
+      "page": "Pipeline",
+      "area": "Pipeline controls",
+      "kind": "control",
+      "text": "Hidden from {clientName}"
+    },
+    {
+      "key": "pipeline.pipelineControls.internalOnly",
+      "page": "Pipeline",
+      "area": "Pipeline controls",
+      "kind": "control",
+      "text": "Internal only"
+    },
+    {
+      "key": "pipeline.pipelineControls.processingIsRestrictedTheyreHidden",
+      "page": "Pipeline",
+      "area": "Pipeline controls",
+      "kind": "description",
+      "text": "Processing is restricted. They're hidden from {clientName} until it's lifted."
+    },
+    {
+      "key": "pipeline.pipelineControls.theyAskedNotToBe",
+      "page": "Pipeline",
+      "area": "Pipeline controls",
+      "kind": "description",
+      "text": "They asked not to be contacted, so they're hidden from {clientName}."
+    },
+    {
+      "key": "pipeline.pipelineControls.theySaidNoToBeing",
+      "page": "Pipeline",
+      "area": "Pipeline controls",
+      "kind": "description",
+      "text": "They said no to being shared with {clientName}. They stay hidden until they say yes."
+    },
+    {
+      "key": "pipeline.pipelineControls.theyWithdrewTheirConsentTo",
+      "page": "Pipeline",
+      "area": "Pipeline controls",
+      "kind": "description",
+      "text": "They withdrew their consent to be shared with {clientName}. They stay hidden until they say yes."
+    },
+    {
+      "key": "pipeline.pipelineControls.visibleToClientName",
+      "page": "Pipeline",
+      "area": "Pipeline controls",
+      "kind": "control",
+      "text": "Visible to client: {name}"
+    },
+    {
+      "key": "pipeline.pipelineControls.visibleToClientNameTitle",
+      "page": "Pipeline",
+      "area": "Pipeline controls",
+      "kind": "control",
+      "text": "Visible to client: {name}. {title}"
+    },
+    {
+      "key": "pipeline.pipelineNextAction.editNextAction",
+      "page": "Pipeline",
+      "area": "Pipeline next action",
+      "kind": "control",
+      "text": "Edit next action"
+    },
+    {
+      "key": "pipeline.pipelineNextAction.noNextAction",
+      "page": "Pipeline",
+      "area": "Pipeline next action",
+      "kind": "control",
+      "text": "No next action"
+    },
+    {
+      "key": "pipeline.pipelineNextAction.setNextAction",
+      "page": "Pipeline",
+      "area": "Pipeline next action",
+      "kind": "control",
+      "text": "Set next action"
+    },
+    {
+      "key": "pipeline.pipelineView.checkingYourMailbox",
+      "page": "Pipeline",
+      "area": "Pipeline view",
+      "kind": "description",
+      "text": "Checking your mailbox…"
+    },
+    {
+      "key": "pipeline.pipelineView.connectYourMailboxToBook",
+      "page": "Pipeline",
+      "area": "Pipeline view",
+      "kind": "description",
+      "text": "Connect your mailbox to book a call"
+    },
+    {
       "key": "pipeline.pipelineView.noExecutivesMatchThatSearch",
       "page": "Pipeline",
       "area": "Pipeline view",
@@ -26461,6 +28575,20 @@
       "text": "No executives on this position yet. Add one, or find executives from Table."
     },
     {
+      "key": "pipeline.pipelineView.outreachEmailIsntSwitchedOn",
+      "page": "Pipeline",
+      "area": "Pipeline view",
+      "kind": "description",
+      "text": "Outreach email isn't switched on for your workspace"
+    },
+    {
+      "key": "pipeline.pipelineView.thisPositionIsArchived",
+      "page": "Pipeline",
+      "area": "Pipeline view",
+      "kind": "description",
+      "text": "This position is archived"
+    },
+    {
       "key": "pipeline.pipelineView.visibleToTheWithoutConsentToast",
       "page": "Pipeline",
       "area": "Pipeline view",
@@ -26468,11 +28596,158 @@
       "text": "Visible to the {unitLower}, without consent on record. The audit log notes it"
     },
     {
+      "key": "pipeline.pipelineView.yourMailboxCouldntBeRead",
+      "page": "Pipeline",
+      "area": "Pipeline view",
+      "kind": "description",
+      "text": "Your mailbox couldn't be read just now"
+    },
+    {
+      "key": "pipeline.pipelineView.yourMailboxNeedsReconnectingBefore",
+      "page": "Pipeline",
+      "area": "Pipeline view",
+      "kind": "description",
+      "text": "Your mailbox needs reconnecting before a call can be booked"
+    },
+    {
+      "key": "pipeline.positionConsent.aria",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "Consent: {label}. {cta}"
+    },
+    {
+      "key": "pipeline.positionConsent.askedByEmail",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "Asked by email"
+    },
+    {
+      "key": "pipeline.positionConsent.byEmail",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "By email"
+    },
+    {
+      "key": "pipeline.positionConsent.clickToChangeOrSee",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "description",
+      "text": "Click to change or see the proof"
+    },
+    {
+      "key": "pipeline.positionConsent.clickToRecordTheirAnswer",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "description",
+      "text": "Click to record their answer"
+    },
+    {
+      "key": "pipeline.positionConsent.declinedHiddenTitle",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "description",
+      "text": "They declined{dated, select, yes { on {date}} other {}}. Declined hides them from every client until an admin undoes it."
+    },
+    {
+      "key": "pipeline.positionConsent.ends",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "ends {month}"
+    },
+    {
+      "key": "pipeline.positionConsent.inAMeeting",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "In a meeting"
+    },
+    {
+      "key": "pipeline.positionConsent.inAMessage",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "In a message"
+    },
+    {
+      "key": "pipeline.positionConsent.inANote",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "In a note"
+    },
+    {
+      "key": "pipeline.positionConsent.lapses",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "Lapses {date} if unanswered"
+    },
+    {
+      "key": "pipeline.positionConsent.neverEndsHiddenFromEvery",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "never ends · hidden from every client"
+    },
+    {
+      "key": "pipeline.positionConsent.notAskedYet",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "Not asked yet"
+    },
+    {
+      "key": "pipeline.positionConsent.onACall",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "On a call"
+    },
+    {
+      "key": "pipeline.positionConsent.onTheConsentPage",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "On the consent page"
+    },
+    {
+      "key": "pipeline.positionConsent.recorded",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "Recorded"
+    },
+    {
+      "key": "pipeline.positionConsent.whileThePositionTitleSearchIs",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "control",
+      "text": "while the {positionTitle} search is open, and 12 months after"
+    },
+    {
+      "key": "pipeline.scheduleCallLauncher.bookAMeetingWithFullName",
+      "page": "Pipeline",
+      "area": "Schedule call launcher",
+      "kind": "control",
+      "text": "Book a meeting with {fullName}"
+    },
+    {
       "key": "pipeline.scheduleCallLauncher.isMarkedDoNotContact",
       "page": "Pipeline",
       "area": "Schedule call launcher",
       "kind": "description",
       "text": "{fullName} is marked do not contact."
+    },
+    {
+      "key": "pipeline.scheduleCallLauncher.openContactDetails",
+      "page": "Pipeline",
+      "area": "Schedule call launcher",
+      "kind": "control",
+      "text": "Open contact details"
     },
     {
       "key": "pipeline.scheduleCallLauncher.thereIsNoEmailOn",
@@ -40594,11 +42869,228 @@
       "text": "{name} updated"
     },
     {
+      "key": "talentMap.talentMapFeatures.hoverLabel",
+      "page": "Talent map",
+      "area": "Talent map globe",
+      "kind": "control",
+      "text": "{company} · {count, plural, one {# exec} other {# execs}}"
+    },
+    {
+      "key": "talentMap.talentMapGlobe.fitToMapping",
+      "page": "Talent map",
+      "area": "Talent map globe",
+      "kind": "control",
+      "text": "Fit to mapping"
+    },
+    {
+      "key": "talentMap.talentMapGlobe.hideExecutives",
+      "page": "Talent map",
+      "area": "Talent map globe",
+      "kind": "control",
+      "text": "Hide executives"
+    },
+    {
+      "key": "talentMap.talentMapGlobe.showExecutives",
+      "page": "Talent map",
+      "area": "Talent map globe",
+      "kind": "control",
+      "text": "Show executives"
+    },
+    {
+      "key": "talentMap.talentMapPopup.addExecutive",
+      "page": "Talent map",
+      "area": "Talent map popup",
+      "kind": "control",
+      "text": "Add executive"
+    },
+    {
+      "key": "talentMap.talentMapPopup.close",
+      "page": "Talent map",
+      "area": "Talent map popup",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "talentMap.talentMapPopup.company",
+      "page": "Talent map",
+      "area": "Talent map popup",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "talentMap.talentMapPopup.executive",
+      "page": "Talent map",
+      "area": "Talent map popup",
+      "kind": "control",
+      "text": "Executive"
+    },
+    {
+      "key": "talentMap.talentMapPopup.executivesMapped",
+      "page": "Talent map",
+      "area": "Talent map popup",
+      "kind": "control",
+      "text": "{count, plural, one {# executive mapped} other {# executives mapped}}"
+    },
+    {
+      "key": "talentMap.talentMapTree.collapseName",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "Collapse {name}"
+    },
+    {
+      "key": "talentMap.talentMapTree.companyCount",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "{count, plural, one {# company} other {# companies}}"
+    },
+    {
+      "key": "talentMap.talentMapTree.executivesCount",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "{executivesCount, plural, one {# exec} other {# execs}}"
+    },
+    {
+      "key": "talentMap.talentMapTree.expandName",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "Expand {name}"
+    },
+    {
+      "key": "talentMap.talentMapTree.mapping",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "Mapping"
+    },
+    {
+      "key": "talentMap.talentMapTree.noCompanyInThisMandate",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "No company in this mandate"
+    },
+    {
+      "key": "talentMap.talentMapTree.noLocation",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "No location"
+    },
+    {
+      "key": "talentMap.talentMapTree.open",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "Open"
+    },
+    {
+      "key": "talentMap.talentMapTree.openName",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "Open {name}"
+    },
+    {
+      "key": "talentMap.talentMapTree.otherCountry",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "Other"
+    },
+    {
+      "key": "talentMap.talentMapTree.unmappedCount",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "{unmappedCount, plural, one {# exec} other {# execs}}"
+    },
+    {
       "key": "talentMap.talentMapView.addACompanyWithA",
       "page": "Talent map",
       "area": "Talent map view",
       "kind": "empty-state",
       "text": "Add a company with a city or country and it will appear here."
+    },
+    {
+      "key": "talentMap.talentMapView.companies",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Companies"
+    },
+    {
+      "key": "talentMap.talentMapView.company",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "talentMap.talentMapView.countries",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Countries"
+    },
+    {
+      "key": "talentMap.talentMapView.executive",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Executive"
+    },
+    {
+      "key": "talentMap.talentMapView.executives",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Executives"
+    },
+    {
+      "key": "talentMap.talentMapView.hideMappingPanel",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Hide mapping panel"
+    },
+    {
+      "key": "talentMap.talentMapView.legend",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Legend"
+    },
+    {
+      "key": "talentMap.talentMapView.loading",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Loading"
+    },
+    {
+      "key": "talentMap.talentMapView.loadingMap",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Loading map"
+    },
+    {
+      "key": "talentMap.talentMapView.locatingPlaces",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Locating {count, plural, one {# place} other {# places}}…"
+    },
+    {
+      "key": "talentMap.talentMapView.mappingPanel",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Mapping panel"
     },
     {
       "key": "talentMap.talentMapView.nothingMappedYet",
@@ -40629,11 +43121,32 @@
       "text": "{unlocated} of the mandate's rows have no city or country the map can use."
     },
     {
+      "key": "talentMap.talentMapView.refreshing",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Refreshing…"
+    },
+    {
+      "key": "talentMap.talentMapView.selected",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Selected"
+    },
+    {
       "key": "talentMap.talentMapView.showingOfCompaniesAndOf",
       "page": "Talent map",
       "area": "Talent map view",
       "kind": "description",
       "text": "Showing {companiesCount} of {totalCompanies} companies and {candidatesCount} of {totalCandidates} executives."
+    },
+    {
+      "key": "talentMap.talentMapView.showMappingPanel",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "Show mapping panel"
     },
     {
       "key": "talentMap.talentMapView.theMapNeedsWebglWhich",
@@ -40648,6 +43161,20 @@
       "area": "Talent map view",
       "kind": "error",
       "text": "The mapping could not be read. Switch back to the table, or try again in a moment."
+    },
+    {
+      "key": "talentMap.talentMapView.thisBrowserCantDrawThe",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "This browser can't draw the globe"
+    },
+    {
+      "key": "talentMap.talentMapView.weCouldntLoadTheMap",
+      "page": "Talent map",
+      "area": "Talent map view",
+      "kind": "control",
+      "text": "We couldn't load the map"
     },
     {
       "key": "talentMap.talentMapView.withoutALocationOnThe",

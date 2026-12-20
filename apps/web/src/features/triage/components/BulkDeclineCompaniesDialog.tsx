@@ -1,6 +1,4 @@
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
-import { companiesOf } from "../../sourcing/lib/sourcingSummary";
-import { executivesOf } from "../lib/triageVocabulary";
 import { companiesWording } from "../wording";
 
 /** Asked before the ticked companies are declined: everyone at them goes too, and comes back with them. */
@@ -23,13 +21,12 @@ export function BulkDeclineCompaniesDialog({
   onConfirm: () => void;
 }) {
   if (!open) return null;
-  const companies = companiesOf(companyCount);
 
   return (
     <ConfirmDialog
       open
-      title={`Decline ${companies}?`}
-      confirmLabel={companyCount === 1 ? "Decline company" : "Decline companies"}
+      title={companiesWording.text("bulkDeclineCompaniesDialog.declineCompanies", { companies: companyCount })}
+      confirmLabel={companiesWording.text("bulkDeclineCompaniesDialog.declineButton", { companyCount })}
       pending={declining}
       confirmDisabled={countFailed || executiveCount === undefined}
       onConfirm={onConfirm}
@@ -43,7 +40,7 @@ export function BulkDeclineCompaniesDialog({
       {!!executiveCount && (
         <p className="font-medium text-u-text">
           {companiesWording.text("bulkDeclineCompaniesDialog.everyoneMappedThereIsDeclined", {
-            executives: executivesOf(executiveCount),
+            executives: executiveCount,
           })}
         </p>
       )}

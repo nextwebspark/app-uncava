@@ -56,7 +56,7 @@ export function ScheduleCallLauncher({
     <Modal
       open
       onClose={onClose}
-      title={`Book a meeting with ${row.fullName}`}
+      title={pipelineWording.text("scheduleCallLauncher.bookAMeetingWithFullName", { fullName: row.fullName })}
       closeButton
       footer={
         !record.isError &&
@@ -69,7 +69,7 @@ export function ScheduleCallLauncher({
               onOpenContact(row);
             }}
           >
-            Open contact details
+            {pipelineWording.text("scheduleCallLauncher.openContactDetails")}
           </Button>
         )
       }

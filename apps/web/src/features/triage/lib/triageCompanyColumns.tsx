@@ -32,6 +32,7 @@ import { AddExecutiveChoice } from "../components/AddExecutiveChoice";
 import { SHORTLIST_OFFERED } from "./triageStages";
 import { lineMoves, removeTooltip, SOURCE_STYLES } from "./triageVocabulary";
 import type { TriageCompanyRow } from "./triageRows";
+import { companiesWording } from "../wording";
 
 /**
  * A line's Country and City: the executive's own location, else the company HQ — taken as a unit, so a
@@ -108,10 +109,11 @@ const ACTIONS_MIN_WIDTH = SHORTLIST_OFFERED ? 92 : 62;
  * The Companies grid's built-in columns, shaped like Strategy's. A sortable column's id is its wire sort token
  * (`TriageSortField`); no `Fit` or social links, plus `Source` (off by default) to tell Apollo figures from typed ones.
  */
-const BUILT_IN_COLUMNS = helper.columns([
+const builtInColumns = () =>
+  helper.columns([
   helper.accessor((row) => row.company?.companyName ?? row.candidate?.companyName ?? null, {
     id: "name",
-    header: "Company",
+    header: companiesWording.text("triageColumns.company"),
     enableHiding: false,
     // The floor covers a twenty-odd-character name: logo and gutters eat 54px before a letter draws.
     meta: { share: 22, min: 230, sortKind: "text" },
@@ -125,11 +127,11 @@ const BUILT_IN_COLUMNS = helper.columns([
         return (
           <span className="flex min-w-0 flex-col justify-center">
             <TruncatedText
-              value={name ?? "No employer named"}
+              value={name ?? companiesWording.text("triageCompanyColumns.noEmployerNamed")}
               className="font-sans text-[13px] text-u-text2"
             />
             <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-u-text3">
-              Not in universe
+              {companiesWording.text("triageCompanyColumns.notInUniverse")}
             </span>
           </span>
         );
@@ -141,8 +143,8 @@ const BUILT_IN_COLUMNS = helper.columns([
         <button
           type="button"
           onClick={() => info.table.options.meta?.onOpenCompany(company)}
-          title={`Open ${company.companyName}`}
-          aria-label={`Open ${company.companyName}`}
+          title={companiesWording.text("triageCompanyColumns.openCompanyName", { companyName: company.companyName })}
+          aria-label={companiesWording.text("triageCompanyColumns.openCompanyName", { companyName: company.companyName })}
           className="flex w-full min-w-0 items-center gap-2.5 text-start"
         >
           <CompanyLogo name={company.companyName} logo={company.logoUrl} size={28} />
@@ -157,7 +159,7 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.display({
     id: "actions",
-    header: "Actions",
+    header: companiesWording.text("triageColumns.actions"),
     enableSorting: false,
     enableHiding: false,
     meta: { share: 0, min: ACTIONS_MIN_WIDTH, fixed: true },
@@ -183,8 +185,11 @@ const BUILT_IN_COLUMNS = helper.columns([
               <button
                 key={move.status}
                 type="button"
-                title={movesCompany ? `${move.label}: ${company.companyName} and everyone at it` : move.label}
-                aria-label={`${move.label}: ${movesCompany ? company.companyName : candidate.fullName}`}
+                title={movesCompany ? companiesWording.text("triageCompanyColumns.labelCompanyNameAndEveryoneAt", {
+                  label: move.label,
+                  companyName: company.companyName,
+                }) : move.label}
+                aria-label={companiesWording.text("triageCompanyColumns.moveAria", { label: move.label, name: movesCompany ? company.companyName : candidate.fullName })}
                 disabled={candidateBusy}
                 onClick={() =>
                   movesCompany ? meta.onMove(company, move.status) : meta.onMoveCandidate(candidate, move.status)
@@ -200,7 +205,9 @@ const BUILT_IN_COLUMNS = helper.columns([
                 <button
                   type="button"
                   title={removeTooltip(candidate.fullName)}
-                  aria-label={`Remove ${candidate.fullName} from this mandate`}
+                  aria-label={companiesWording.text("triageCompanyColumns.removeFullNameFromThisMandate", {
+                    fullName: candidate.fullName,
+                  })}
                   disabled={candidateBusy}
                   onClick={() => meta.onRemoveCandidate(candidate)}
                   className={cn(GRID_ICON_BUTTON, "hover:text-u-offlimits disabled:opacity-40")}
@@ -224,7 +231,7 @@ const BUILT_IN_COLUMNS = helper.columns([
               key={move.status}
               type="button"
               title={move.tooltip ?? move.label}
-              aria-label={`${move.label}: ${company.companyName}`}
+              aria-label={companiesWording.text("triageCompanyColumns.moveAria", { label: move.label, name: company.companyName })}
               disabled={busy}
               onClick={() => meta.onMove(company, move.status)}
               className={`${GRID_ICON_BUTTON} disabled:opacity-40`}
@@ -238,7 +245,9 @@ const BUILT_IN_COLUMNS = helper.columns([
               <button
                 type="button"
                 title={removeTooltip(company.companyName)}
-                aria-label={`Remove ${company.companyName} from this mandate`}
+                aria-label={companiesWording.text("triageCompanyColumns.removeCompanyNameFromThisMandate", {
+                  companyName: company.companyName,
+                })}
                 disabled={busy}
                 onClick={() => meta.onDelete(company)}
                 className={cn(GRID_ICON_BUTTON, "hover:text-u-offlimits disabled:opacity-40")}
@@ -254,7 +263,7 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.display({
     id: "links",
-    header: "Links",
+    header: companiesWording.text("triageColumns.links"),
     enableSorting: false,
     meta: { share: 0, min: 56, fixed: true },
     cell: (info) => {
@@ -265,7 +274,7 @@ const BUILT_IN_COLUMNS = helper.columns([
           <CompanyLink
             url={company.website}
             icon={<Icon d={ICONS.globe} size={13} />}
-            label="website"
+            label={companiesWording.text("triageCompanyColumns.website")}
             companyName={company.companyName}
             reserve
           />
@@ -283,14 +292,14 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.accessor((row) => rowLocation(row).country, {
     id: "country",
-    header: "Country",
+    header: companiesWording.text("triageColumns.country"),
     meta: { share: 12, min: 82, sortKind: "text" },
     cell: (info) => <DataGridCell value={info.getValue()} />,
   }),
 
   helper.accessor((row) => row.candidate?.fullName ?? null, {
     id: "executive",
-    header: "Executive",
+    header: companiesWording.text("triageColumns.executive"),
     meta: { share: 14, min: 150, sortKind: "text" },
     cell: (info) => {
       const { company, candidate } = info.row.original;
@@ -301,7 +310,7 @@ const BUILT_IN_COLUMNS = helper.columns([
           <button
             type="button"
             onClick={() => meta?.onEditCandidate(candidate)}
-            title={meta?.canWrite ? "Open this profile" : "View this profile"}
+            title={meta?.canWrite ? companiesWording.text("triageCompanyColumns.openThisProfile") : companiesWording.text("triageCompanyColumns.viewThisProfile")}
             // `w-full`: a button sizes to its content even as a flex container, so without it the
             // row never squeezes and the name paints over the next column instead of clipping.
             className="flex w-full min-w-0 items-center gap-2 rounded-[4px] text-start font-sans text-[13px] font-medium text-u-text transition hover:text-u-accent"
@@ -319,14 +328,18 @@ const BUILT_IN_COLUMNS = helper.columns([
         // an executive is actually saved against this company.
         const slot = company.noExecutiveFound
           ? {
-              title: "Researched — nobody suitable found. Click to search again.",
-              label: `No executive found at ${company.companyName} — search again`,
+              title: companiesWording.text("triageCompanyColumns.researchedNobodySuitableFoundClick"),
+              label: companiesWording.text("triageCompanyColumns.noExecutiveFoundAtCompanyName", {
+                companyName: company.companyName,
+              }),
               className: GRID_ICON_BUTTON,
               icon: <Icon d={ICONS.userX} size={14} />,
             }
           : {
-              title: "Add executive",
-              label: `Add an executive at ${company.companyName}`,
+              title: companiesWording.text("common.addExecutive"),
+              label: companiesWording.text("common.addAnExecutiveAtCompanyName", {
+                companyName: company.companyName,
+              }),
               className: cn(GRID_ICON_BUTTON, "text-u-accent hover:text-u-accent-hover"),
               icon: <Icon d={ICONS.userPlus} size={14} />,
             };
@@ -361,14 +374,14 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.accessor((row) => row.candidate?.title ?? null, {
     id: "executiveTitle",
-    header: "Title",
+    header: companiesWording.text("triageColumns.title"),
     meta: { share: 14, min: 130, sortKind: "text" },
     cell: (info) => <DataGridCell value={info.getValue()} />,
   }),
 
   helper.accessor((row) => row.candidate?.contacts.emails.map((entry) => entry.address) ?? [], {
     id: "executiveEmails",
-    header: "Email",
+    header: companiesWording.text("triageColumns.email"),
     enableSorting: false,
     meta: { share: 12, min: 170 },
     cell: (info) => <ContactListCell values={info.getValue()} />,
@@ -376,7 +389,7 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.accessor((row) => row.candidate?.contacts.phones.map((entry) => entry.number) ?? [], {
     id: "executivePhones",
-    header: "Phone",
+    header: companiesWording.text("triageColumns.phone"),
     enableSorting: false,
     meta: { share: 10, min: 150 },
     cell: (info) => <ContactListCell values={info.getValue()} />,
@@ -384,7 +397,7 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.accessor((row) => row.candidate?.status ?? null, {
     id: "executiveStatus",
-    header: "Status",
+    header: companiesWording.text("triageColumns.status"),
     // Sorts in the workspace's pipeline order, not by the status's name.
     meta: { share: 0, min: 150 },
     cell: (info) => {
@@ -399,7 +412,7 @@ const BUILT_IN_COLUMNS = helper.columns([
             size="sm"
             value={candidate.status}
             currentLabel={candidate.statusLabel}
-            aria-label={`Status for ${candidate.fullName}`}
+            aria-label={companiesWording.text("triageCompanyColumns.statusForFullName", { fullName: candidate.fullName })}
             disabled={busy}
             onChange={(status) => meta.onChangeCandidateStatus(candidate, status)}
             className="w-full"
@@ -413,28 +426,28 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.accessor((row) => row.company?.industry ?? null, {
     id: "sector",
-    header: "Sector",
+    header: companiesWording.text("triageColumns.sector"),
     meta: { share: 18, min: 100, sortKind: "text" },
     cell: (info) => <DataGridCell value={info.getValue()} />,
   }),
 
   helper.accessor((row) => rowLocation(row).city, {
     id: "location",
-    header: "City",
+    header: companiesWording.text("triageColumns.city"),
     meta: { share: 11, min: 82, sortKind: "text" },
     cell: (info) => <DataGridCell value={info.getValue()} />,
   }),
 
   helper.accessor((row) => row.company?.annualRevenue ?? null, {
     id: "revenue",
-    header: "Revenue",
+    header: companiesWording.text("triageColumns.revenue"),
     meta: { share: 11, min: 82, sortKind: "number" },
     cell: (info) => <DataGridCell value={formatMoney(info.getValue())} />,
   }),
 
   helper.accessor((row) => row.company?.numEmployees ?? null, {
     id: "employees",
-    header: "Employees",
+    header: companiesWording.text("triageColumns.employees"),
     meta: { share: 9, min: 74, sortKind: "number" },
     cell: (info) => <DataGridCell value={formatOptionalNumber(info.getValue())} />,
   }),
@@ -442,7 +455,7 @@ const BUILT_IN_COLUMNS = helper.columns([
   // Keeps the old Note column's id, so a grid that hid or widened it still does. Staff-only, as the notes are.
   helper.accessor((row) => row.company?.noteCount ?? null, {
     id: "note",
-    header: "Notes",
+    header: companiesWording.text("triageColumns.notes"),
     meta: { share: 9, min: 88, sortKind: "number" },
     cell: (info) => {
       const { company } = info.row.original;
@@ -454,14 +467,14 @@ const BUILT_IN_COLUMNS = helper.columns([
           type="button"
           onClick={() => meta.onOpenCompanyNotes(company)}
           aria-label={
-            count > 0 ? `${count} ${count === 1 ? "note" : "notes"} on ${company.companyName}` : `Add a note on ${company.companyName}`
+            count > 0 ? companiesWording.text("triageCompanyColumns.notesOnCompany", { count, companyName: company.companyName }) : companiesWording.text("triageCompanyColumns.addANoteOnCompanyName", { companyName: company.companyName })
           }
           className={cn(
             "rounded-u-chip px-2 py-0.5 text-note font-medium",
             count > 0 ? "bg-u-accent-tint text-u-accent hover:underline" : "text-u-text3 hover:text-u-text",
           )}
         >
-          {count > 0 ? `${count} ${count === 1 ? "note" : "notes"}` : "Add note"}
+          {count > 0 ? companiesWording.text("triageCompanyColumns.noteCount", { count }) : companiesWording.text("triageCompanyColumns.addNote")}
         </button>
       );
     },
@@ -469,28 +482,28 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.accessor((row) => row.company?.foundedYear ?? null, {
     id: "founded",
-    header: "Founded",
+    header: companiesWording.text("triageColumns.founded"),
     meta: { share: 5, min: 84, sortKind: "number" },
     cell: (info) => <DataGridCell value={info.getValue()?.toString() ?? null} />,
   }),
 
   helper.accessor((row) => row.company?.addedAt ?? row.candidate?.addedAt ?? null, {
     id: "added",
-    header: "Added",
+    header: companiesWording.text("triageColumns.added"),
     meta: { share: 8, min: 96, sortKind: "date" },
     cell: (info) => <DataGridCell value={formatInstantDate(info.getValue())} />,
   }),
 
   helper.accessor((row) => row.company?.addedByName ?? row.candidateAddedBy?.name ?? null, {
     id: "addedBy",
-    header: "Added by",
+    header: companiesWording.text("triageColumns.addedBy"),
     meta: { share: 9, min: 150, sortKind: "text" },
     cell: (info) => <AddedByCell row={info.row.original} />,
   }),
 
   helper.accessor((row) => row.company?.shortDescription ?? null, {
     id: "description",
-    header: "Description",
+    header: companiesWording.text("triageColumns.description"),
     enableSorting: false,
     meta: { share: 18, min: 160 },
     cell: (info) => <DataGridCell value={info.getValue()} muted />,
@@ -498,7 +511,7 @@ const BUILT_IN_COLUMNS = helper.columns([
 
   helper.accessor((row) => row.company?.source ?? null, {
     id: "source",
-    header: "Source",
+    header: companiesWording.text("triageColumns.source"),
     meta: { share: 0, min: 84, sortKind: "text" },
     cell: (info) => {
       const source = info.getValue();
@@ -509,7 +522,10 @@ const BUILT_IN_COLUMNS = helper.columns([
   }),
 ]);
 
-/** How a mandate's own column sorts on the server, by what it holds; a yes/no column has no hint to draw. */
+/**
+ * How a mandate's own column sorts on the server, by what it holds; a yes/no column has no hint to draw.
+ * @untranslated Sort kinds the grid compares.
+ */
 const CUSTOM_SORT_KINDS: Record<CustomColumnType, DataGridSortKind | undefined> = {
   text: "text",
   number: "number",
@@ -534,7 +550,8 @@ export function createTriageCompanyColumns(customColumns: readonly CustomColumn[
     );
   // Back through `helper.columns` rather than a bare spread: it is what re-widens the tuple of
   // per-column value types into the one array shape `useTable` takes, which a spread loses.
-  const builtIn = staff ? BUILT_IN_COLUMNS : BUILT_IN_COLUMNS.filter((column) => !STAFF_ONLY_COLUMNS.has(column.id ?? ""));
+  const all = builtInColumns();
+  const builtIn = staff ? all : all.filter((column) => !STAFF_ONLY_COLUMNS.has(column.id ?? ""));
   return helper.columns([...builtIn, ...custom]);
 }
 
@@ -552,8 +569,8 @@ function AddedByCell({ row }: { row: TriageCompanyRow }) {
   if (!lead?.name) return <DataGridCell value={null} />;
   const second = company && executive && executive.userId !== company.userId ? executive : null;
   const tooltip = [
-    company ? `Company: ${company.name}` : null,
-    executive && row.candidate ? `Executive: ${executive.name}` : null,
+    company ? companiesWording.text("triageColumns.addedByCompanyTitle", { name: company.name }) : null,
+    executive && row.candidate ? companiesWording.text("triageColumns.addedByExecutiveTitle", { name: executive.name }) : null,
   ]
     .filter(Boolean)
     .join("\n");
@@ -567,7 +584,7 @@ function AddedByCell({ row }: { row: TriageCompanyRow }) {
             name={second.name}
             src={second.avatarUrl}
             size="xs"
-            title={`Executive added by ${second.name}`}
+            title={companiesWording.text("triageCompanyColumns.executiveAddedByName", { name: second.name })}
             className="-ms-1.5 ring-2 ring-u-surface"
           />
         )}

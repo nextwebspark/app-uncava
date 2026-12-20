@@ -33,16 +33,16 @@ export function CompanyFactsSections({
 }) {
   return (
     <>
-      <DrawerSection title="About">
+      <DrawerSection title={companiesWording.text("companyFactsSections.about")}>
         <ExpandableText text={company.shortDescription ?? emptyDescription} />
       </DrawerSection>
 
-      <DrawerSection title="Scale snapshot">
+      <DrawerSection title={companiesWording.text("companyFactsSections.scaleSnapshot")}>
         <DetailGrid>
-          <DetailTile label="Revenue" value={formatMoney(company.annualRevenue)} />
-          <DetailTile label="Employees" value={formatOptionalNumber(company.numEmployees)} />
-          <DetailTile label="Founded" value={company.foundedYear?.toString() ?? null} />
-          <DetailTile label="Sector" value={company.industry} />
+          <DetailTile label={companiesWording.text("companyFactsSections.revenue")} value={formatMoney(company.annualRevenue)} />
+          <DetailTile label={companiesWording.text("companyFactsSections.employees")} value={formatOptionalNumber(company.numEmployees)} />
+          <DetailTile label={companiesWording.text("companyFactsSections.founded")} value={company.foundedYear?.toString() ?? null} />
+          <DetailTile label={companiesWording.text("companyFactsSections.sector")} value={company.industry} />
         </DetailGrid>
       </DrawerSection>
     </>

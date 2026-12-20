@@ -22,20 +22,20 @@ import { compareWords } from "../../../lib/language/format";
  * the consultant back to the spreadsheet these screens exist to replace.
  */
 const companyFactsSchema = z.object({
-  companyName: z.string().trim().min(1, "A company name is required").max(200),
-  website: optionalWebAddress("website"),
-  companyLinkedinUrl: optionalWebAddress("LinkedIn URL"),
+  companyName: z.string().trim().min(1, { error: () => companiesWording.text("companyFactsForm.aCompanyNameIsRequired") }).max(200),
+  website: optionalWebAddress(() => companiesWording.text("companyFactsForm.websiteLabel")),
+  companyLinkedinUrl: optionalWebAddress(() => companiesWording.text("companyFactsForm.linkedinUrlLabel")),
   industry: z.string().trim().max(200),
   companyCountry: z.string().trim().max(100),
   companyCity: z.string().trim().max(100),
-  numEmployees: optionalWholeNumber("Employees", 10_000_000),
-  annualRevenue: optionalWholeNumber("Revenue", Number.MAX_SAFE_INTEGER),
+  numEmployees: optionalWholeNumber(() => companiesWording.text("companyFactsForm.employeesLabel"), 10_000_000),
+  annualRevenue: optionalWholeNumber(() => companiesWording.text("companyFactsForm.revenueLabel"), Number.MAX_SAFE_INTEGER),
   foundedYear: z
     .string()
     .trim()
     .transform((value) => (value === "" ? undefined : Number(value)))
     .refine((value) => value === undefined || (Number.isInteger(value) && value >= 1800 && value <= 2100), {
-      message: "That founding year looks like a typo",
+      error: () => companiesWording.text("companyFactsForm.thatFoundingYearLooksLike"),
     }),
   shortDescription: z.string().trim().max(2000),
   /** Only sent on a capture: an edit leaves the note to its own write. */
@@ -153,35 +153,35 @@ export function CompanyFactsForm({
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-4">
         <FormError message={submitError} />
 
-        <Field label="Company name" error={errors.companyName?.message}>
+        <Field label={companiesWording.text("common.companyName")} error={errors.companyName?.message}>
           <Input
             {...register("companyName")}
             autoFocus
-            placeholder="Gulf Industrial Holdings"
+            placeholder={companiesWording.text("companyFactsForm.gulfIndustrialHoldings")}
             invalid={Boolean(errors.companyName)}
           />
         </Field>
 
         <div className="grid gap-x-4 sm:grid-cols-2">
-          <Field label="Website" error={errors.website?.message}>
+          <Field label={companiesWording.text("companyFactsForm.website")} error={errors.website?.message}>
             <Input {...register("website")} placeholder="gulfindustrial.com" />
           </Field>
           <Field label="LinkedIn" error={errors.companyLinkedinUrl?.message}>
             <Input {...register("companyLinkedinUrl")} placeholder="linkedin.com/company/…" />
           </Field>
 
-          <Field label="Sector" error={errors.industry?.message}>
+          <Field label={companiesWording.text("companyFactsForm.sector")} error={errors.industry?.message}>
             <VocabularyField
               name="industry"
               control={control}
               listId="company-sector"
-              noun="sectors"
+              noun={companiesWording.text("companyFactsForm.sectors")}
               options={industries}
               unavailable={facets.isError}
-              placeholder="industrial manufacturing"
+              placeholder={companiesWording.text("companyFactsForm.industrialManufacturing")}
             />
           </Field>
-          <Field label="Country" error={errors.companyCountry?.message}>
+          <Field label={companiesWording.text("companyFactsForm.country")} error={errors.companyCountry?.message}>
             <Controller
               name="companyCountry"
               control={control}
@@ -190,42 +190,42 @@ export function CompanyFactsForm({
                   listId="company-country"
                   value={field.value}
                   invalid={Boolean(errors.companyCountry)}
-                  placeholder="United Arab Emirates"
+                  placeholder={companiesWording.text("companyFactsForm.unitedArabEmirates")}
                   onChange={field.onChange}
                 />
               )}
             />
           </Field>
 
-          <Field label="City" error={errors.companyCity?.message}>
-            <Input {...register("companyCity")} placeholder="Dubai" />
+          <Field label={companiesWording.text("companyFactsForm.city")} error={errors.companyCity?.message}>
+            <Input {...register("companyCity")} placeholder={companiesWording.text("companyFactsForm.dubai")} />
           </Field>
-          <Field label="Founded" error={errors.foundedYear?.message}>
+          <Field label={companiesWording.text("companyFactsForm.founded")} error={errors.foundedYear?.message}>
             <Input {...register("foundedYear")} inputMode="numeric" placeholder="1998" />
           </Field>
-          <Field label="Employees" error={errors.numEmployees?.message}>
+          <Field label={companiesWording.text("companyFactsForm.employees")} error={errors.numEmployees?.message}>
             <Input {...register("numEmployees")} inputMode="numeric" placeholder="2400" />
           </Field>
-          <Field label="Annual revenue (USD)" error={errors.annualRevenue?.message}>
+          <Field label={companiesWording.text("companyFactsForm.annualRevenueUsd")} error={errors.annualRevenue?.message}>
             <Input {...register("annualRevenue")} inputMode="numeric" placeholder="500000000" />
           </Field>
         </div>
 
-        <Field label="Description" error={errors.shortDescription?.message}>
+        <Field label={companiesWording.text("companyFactsForm.description")} error={errors.shortDescription?.message}>
           <TextArea
             {...register("shortDescription")}
             rows={2}
-            placeholder="What the company does, in a line."
+            placeholder={companiesWording.text("companyFactsForm.whatTheCompanyDoesIn")}
           />
         </Field>
 
         {isCapture && (
           <Field
-            label="Note"
+            label={companiesWording.text("companyFactsForm.note")}
             hint={companiesWording.text("companyFactsForm.yourOwnRemarkOnThis")}
             error={errors.note?.message}
           >
-            <TextArea {...register("note")} rows={3} placeholder="Why this one is worth a look…" />
+            <TextArea {...register("note")} rows={3} placeholder={companiesWording.text("common.whyThisOneIsWorth")} />
           </Field>
         )}
 
@@ -238,10 +238,10 @@ export function CompanyFactsForm({
 
       <div className="flex flex-none justify-end gap-2 border-t border-u-border px-5 py-3">
         <Button type="button" variant="secondary" onClick={onCancel} disabled={saving.isPending}>
-          Cancel
+          {companiesWording.text("companyFactsForm.cancel")}
         </Button>
         <Button type="submit" variant="primary" loading={saving.isPending}>
-          {isCapture ? "Add company" : "Save changes"}
+          {isCapture ? companiesWording.text("common.addCompany") : companiesWording.text("companyFactsForm.saveChanges")}
         </Button>
       </div>
     </form>

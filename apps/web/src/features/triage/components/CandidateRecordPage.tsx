@@ -66,8 +66,8 @@ export function CandidateRecordPage({
       {!listHidden && (
         <button
           type="button"
-          aria-label="Hide list"
-          title="Hide list"
+          aria-label={companiesWording.text("candidateRecordPage.hideList")}
+          title={companiesWording.text("candidateRecordPage.hideList")}
           onClick={() => {
             setListOpen(false);
             hideList(true);
@@ -87,7 +87,7 @@ export function CandidateRecordPage({
         )}
       >
         <Icon d={ICONS.menu} size={14} />
-        List
+        {companiesWording.text("candidateRecordPage.list")}
       </button>
     </>
   );
@@ -96,7 +96,7 @@ export function CandidateRecordPage({
     // overflow-hidden: nothing positioned in a pane may reach past the page, or the whole page scrolls with it.
     <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
       <nav
-        aria-label={`${stageLabel} executives`}
+        aria-label={companiesWording.text("candidateRecordPage.stageLabelExecutives", { stageLabel })}
         className={cn(
           "flex flex-none flex-col border-e border-u-border bg-u-surface",
           LIST_PANE_WIDTH,
@@ -127,7 +127,7 @@ export function CandidateRecordPage({
         {footer}
       </nav>
 
-      <section aria-label="Executive record" className="flex min-h-0 min-w-0 flex-1 flex-col bg-u-surface">
+      <section aria-label={companiesWording.text("candidateRecordPage.executiveRecord")} className="flex min-h-0 min-w-0 flex-1 flex-col bg-u-surface">
         <EscapeLayerContext.Provider value={isTopLayer}>{children(listButton)}</EscapeLayerContext.Provider>
       </section>
     </div>
@@ -180,11 +180,11 @@ export function RecordListPager({
   return (
     <div className="flex flex-none items-center gap-1 border-t border-u-border px-3 py-2">
       <span className="font-u-num text-meta tabular-nums text-u-text3">
-        Page {page + 1} of {lastPage + 1}
+        {companiesWording.text("candidateRecordPage.pagePageOfLastPage", { page: page + 1, lastPage: lastPage + 1 })}
       </span>
       <button
         type="button"
-        aria-label="Previous page"
+        aria-label={companiesWording.text("candidateRecordPage.previousPage")}
         disabled={page === 0}
         onClick={() => onPage(page - 1)}
         className={cn(CORNER_BUTTON, "ms-auto")}
@@ -193,7 +193,7 @@ export function RecordListPager({
       </button>
       <button
         type="button"
-        aria-label="Next page"
+        aria-label={companiesWording.text("candidateRecordPage.nextPage")}
         disabled={page >= lastPage}
         onClick={() => onPage(page + 1)}
         className={CORNER_BUTTON}

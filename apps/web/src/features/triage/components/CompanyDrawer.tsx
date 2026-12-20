@@ -136,7 +136,7 @@ export function CompanyDrawer({
 
   if (company === null) {
     return (
-      <Drawer open={open} onClose={onClose} wide label="Add a company">
+      <Drawer open={open} onClose={onClose} wide label={companiesWording.text("common.addACompany")}>
         <AddCompanyPanel
           projectId={projectId}
           landingStatus={landingStatus}
@@ -166,8 +166,8 @@ export function CompanyDrawer({
             />
             <DetailPill label={stageByStatus(company.status).label} />
             {company.noExecutiveFound && (
-              <span title="Researched — nobody suitable found. Adding an executive here clears this.">
-                <DetailPill label="No executive found" />
+              <span title={companiesWording.text("companyDrawer.researchedNobodySuitableFoundAdding")}>
+                <DetailPill label={companiesWording.text("companyDrawer.noExecutiveFound")} />
               </span>
             )}
           </>
@@ -178,8 +178,10 @@ export function CompanyDrawer({
               {onFindExecutives && (
                 <button
                   type="button"
-                  title="Find executives"
-                  aria-label={`Find executives at ${company.companyName}`}
+                  title={companiesWording.text("companyDrawer.findExecutives")}
+                  aria-label={companiesWording.text("companyDrawer.findExecutivesAtCompanyName", {
+                    companyName: company.companyName,
+                  })}
                   onClick={() => onFindExecutives(company)}
                   className={`${CORNER_BUTTON} text-u-accent hover:text-u-accent-hover`}
                 >
@@ -188,8 +190,10 @@ export function CompanyDrawer({
               )}
               <button
                 type="button"
-                title="Add executive"
-                aria-label={`Add an executive at ${company.companyName}`}
+                title={companiesWording.text("common.addExecutive")}
+                aria-label={companiesWording.text("common.addAnExecutiveAtCompanyName", {
+                  companyName: company.companyName,
+                })}
                 onClick={() => onAddExecutive(company)}
                 className={`${CORNER_BUTTON} text-u-accent hover:text-u-accent-hover`}
               >
@@ -198,8 +202,10 @@ export function CompanyDrawer({
               {!company.noExecutiveFound && (
                 <button
                   type="button"
-                  title="Mark as researched — nobody suitable found"
-                  aria-label={`Mark ${company.companyName} as no executive found`}
+                  title={companiesWording.text("companyDrawer.markAsResearchedNobodySuitable")}
+                  aria-label={companiesWording.text("companyDrawer.markCompanyNameAsNoExecutive", {
+                    companyName: company.companyName,
+                  })}
                   disabled={markingNoExecutiveFound}
                   onClick={() => onMarkNoExecutiveFound(company)}
                   className={`${CORNER_BUTTON} text-u-text3 hover:text-u-offlimits`}
@@ -210,8 +216,8 @@ export function CompanyDrawer({
               {canEdit && (
                 <button
                   type="button"
-                  title="Edit company"
-                  aria-label={`Edit ${company.companyName}`}
+                  title={companiesWording.text("companyDrawer.editCompany")}
+                  aria-label={companiesWording.text("companyDrawer.editCompanyName", { companyName: company.companyName })}
                   onClick={() => setEditing(true)}
                   className={`${CORNER_BUTTON} text-u-text3 hover:text-u-text`}
                 >
@@ -246,14 +252,14 @@ export function CompanyDrawer({
           {canWrite && (
             <div className="border-b border-u-border px-5">
               <TabList
-                label="Company sections"
+                label={companiesWording.text("companyDrawer.companySections")}
                 idPrefix={TAB_ID_PREFIX}
                 className="-mb-px mt-1 gap-3.5"
                 value={tab}
                 onChange={setTab}
                 tabs={[
-                  { value: "overview", label: "Overview" },
-                  { value: "notes", label: "Notes", count: notes.data?.length },
+                  { value: "overview", label: companiesWording.text("companyDrawer.overview") },
+                  { value: "notes", label: companiesWording.text("companyDrawer.notes"), count: notes.data?.length },
                 ]}
               />
             </div>
@@ -274,12 +280,12 @@ export function CompanyDrawer({
           >
             <CompanyFactsSections company={company} />
 
-            <DrawerSection title="In this mandate">
+            <DrawerSection title={companiesWording.text("companyDrawer.inThisMandate")}>
               <DetailGrid>
-                <DetailTile label="Stage" value={stageByStatus(company.status).label} />
-                <DetailTile label="Source" value={SOURCE_STYLES[company.source].label} />
-                <DetailTile label="Added" value={formatInstantDate(company.addedAt)} />
-                <DetailTile label="Country" value={company.companyCountry} />
+                <DetailTile label={companiesWording.text("companyDrawer.stage")} value={stageByStatus(company.status).label} />
+                <DetailTile label={companiesWording.text("companyDrawer.source")} value={SOURCE_STYLES[company.source].label} />
+                <DetailTile label={companiesWording.text("companyDrawer.added")} value={formatInstantDate(company.addedAt)} />
+                <DetailTile label={companiesWording.text("companyDrawer.country")} value={company.companyCountry} />
               </DetailGrid>
               {!isMandateSupplied && (
                 <p className="mt-3 font-mono text-[11px]/[1.6] text-u-text3">
@@ -322,7 +328,7 @@ export function CompanyDrawer({
                   title={removeTooltip(company.companyName)}
                   onClick={() => onDelete(company)}
                 >
-                  Remove
+                  {companiesWording.text("companyDrawer.remove")}
                 </Button>
               )}
             </div>
@@ -359,7 +365,7 @@ function MandateColumnsSection({
 
   return (
     <DrawerSection
-      title="Your columns"
+      title={companiesWording.text("companyDrawer.yourColumns")}
       action={
         canWrite &&
         dirty && (
@@ -369,7 +375,7 @@ function MandateColumnsSection({
             disabled={saving}
             className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-u-accent transition hover:underline disabled:opacity-50"
           >
-            Save
+            {companiesWording.text("companyDrawer.save")}
           </button>
         )
       }
@@ -386,9 +392,9 @@ function AddedByLine({ company }: { company: TriageCompany }) {
     <span className="flex items-center gap-2 text-meta text-u-text3">
       <Avatar id={company.addedByUserId} name={company.addedByName} src={company.addedByAvatarUrl} size="sm" />
       <span>
-        Added by <span className="font-medium text-u-text2">{company.addedByName}</span>
-        {" · "}
-        {formatInstantDate(company.addedAt)}
+        {companiesWording.rich("companyDrawer.addedBy", { addedByName: company.addedByName, instantDate: formatInstantDate(company.addedAt) }, {
+          span: (chunks) => <span className="font-medium text-u-text2">{chunks}</span>,
+        })}
       </span>
     </span>
   );

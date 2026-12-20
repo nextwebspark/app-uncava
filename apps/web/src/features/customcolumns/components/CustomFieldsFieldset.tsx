@@ -1,5 +1,6 @@
 import { Field, Input, Select } from "../../../components/ui";
 import type { CustomColumn, CustomFieldValues } from "../api/types";
+import { customColumnsWording } from "../wording";
 
 /**
  * Inputs for a mandate's own columns in the drawer forms (never in-cell), controlled from outside so they save in the
@@ -27,7 +28,7 @@ export function CustomFieldsFieldset({
     <div className={heading ? "mt-1 border-t border-u-border pt-4" : undefined}>
       {heading && (
         <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-          This mandate's columns
+          {customColumnsWording.text("customFieldsFieldset.thisMandatesColumns")}
         </p>
       )}
       <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
@@ -40,8 +41,8 @@ export function CustomFieldsFieldset({
               >
                 {/* Blank is a real choice, not a placeholder: it is how a value is cleared. */}
                 <option value="">—</option>
-                <option value="true">Yes</option>
-                <option value="false">No</option>
+                <option value="true">{customColumnsWording.text("customFieldsFieldset.yes")}</option>
+                <option value="false">{customColumnsWording.text("customFieldsFieldset.no")}</option>
               </Select>
             ) : (
               <Input

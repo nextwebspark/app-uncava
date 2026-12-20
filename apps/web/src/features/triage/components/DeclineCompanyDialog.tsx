@@ -18,21 +18,19 @@ export function DeclineCompanyDialog({
   onConfirm: (company: TriageCompany) => void;
 }) {
   if (!company) return null;
-  const executives = executiveCount === 1 ? "1 executive" : `${executiveCount} executives`;
 
   return (
     <ConfirmDialog
       open
-      title={`Decline ${company.companyName}?`}
-      confirmLabel="Decline company"
+      title={companiesWording.text("declineCompanyDialog.declineCompanyName", { companyName: company.companyName })}
+      confirmLabel={companiesWording.text("declineCompanyDialog.declineCompany")}
       pending={declining}
       onConfirm={() => onConfirm(company)}
       onClose={onCancel}
     >
       <p>
         <span className="font-medium text-u-text">
-          {company.companyName} has {executives}. {executiveCount === 1 ? "They are" : "All of them are"} declined
-          with it.
+          {companiesWording.text("declineCompanyDialog.hasExecutives", { companyName: company.companyName, executives: executiveCount })}
         </span>
       </p>
       <p>{companiesWording.text("declineCompanyDialog.backToUniverseBringsThe")}</p>

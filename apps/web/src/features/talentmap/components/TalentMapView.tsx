@@ -7,7 +7,7 @@ import { cn } from "../../../lib/cn";
 import type { Candidate } from "../../candidates/api/types";
 import type { TriageCompany } from "../../triage/api/types";
 import type { TalentMapPage } from "../api/types";
-import { countOf, toFeatureCollection } from "../lib/talentMapFeatures";
+import { toFeatureCollection } from "../lib/talentMapFeatures";
 import {
   buildTree,
   nodesOf,
@@ -129,7 +129,7 @@ export function TalentMapView({
     <div className="relative flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row">
       {/* The mapping panel: a side panel from lg up, a sheet over the globe below it. */}
       <aside
-        aria-label="Mapping panel"
+        aria-label={talentMapWording.text("talentMapView.mappingPanel")}
         className={cn(
           "absolute inset-x-0 bottom-0 z-10 flex max-h-[62%] flex-col border-t border-u-border-strong bg-u-surface shadow-u-e3",
           "lg:static lg:max-h-none lg:flex-none lg:border-e lg:border-t-0 lg:shadow-none lg:transition-[width]",
@@ -141,36 +141,38 @@ export function TalentMapView({
             type="button"
             onClick={() => onPreferences({ panelCollapsed: !collapsed })}
             aria-expanded={!collapsed}
-            aria-label={collapsed ? "Show mapping panel" : "Hide mapping panel"}
-            title={collapsed ? "Show mapping panel" : "Hide mapping panel"}
+            aria-label={collapsed ? talentMapWording.text("talentMapView.showMappingPanel") : talentMapWording.text("talentMapView.hideMappingPanel")}
+            title={collapsed ? talentMapWording.text("talentMapView.showMappingPanel") : talentMapWording.text("talentMapView.hideMappingPanel")}
             className="flex-none cursor-pointer rounded-md p-1 text-u-text3 transition hover:bg-u-raised hover:text-u-text"
           >
             <Icon d={collapsed ? ICONS.expand : ICONS.collapse} size={15} />
           </button>
           {!collapsed && counts && (
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11.5px] text-u-text2">
-              <span className="inline-flex items-center gap-1" title="Countries">
+              <span className="inline-flex items-center gap-1" title={talentMapWording.text("talentMapView.countries")}>
                 <Icon d={ICONS.mapPin} size={12} className="text-u-text3" />
                 {counts.countries}
               </span>
-              <span className="inline-flex items-center gap-1" title="Companies">
+              <span className="inline-flex items-center gap-1" title={talentMapWording.text("talentMapView.companies")}>
                 <Icon d={ICONS.building} size={12} className="text-u-text3" />
                 {counts.companies}
               </span>
-              <span className="inline-flex items-center gap-1" title="Executives">
+              <span className="inline-flex items-center gap-1" title={talentMapWording.text("talentMapView.executives")}>
                 <Icon d={ICONS.candidates} size={12} className="text-u-text3" />
                 {counts.executives}
               </span>
               {page && page.geocodingPending > 0 && (
                 <span role="status" className="inline-flex items-center gap-1 text-u-text3">
                   <Spinner />
-                  Locating {countOf(page.geocodingPending, "place")}…
+                  {talentMapWording.text("talentMapView.locatingPlaces", {
+                    count: page.geocodingPending,
+                  })}
                 </span>
               )}
             </div>
           )}
           {collapsed && counts && (
-            <span className="hidden font-mono text-[11px] text-u-text3 lg:block" title="Companies">
+            <span className="hidden font-mono text-[11px] text-u-text3 lg:block" title={talentMapWording.text("talentMapView.companies")}>
               {counts.companies}
             </span>
           )}
@@ -179,7 +181,7 @@ export function TalentMapView({
         {!collapsed && (
           <div className="min-h-0 flex-1 overflow-y-auto">
             {loading && !tree ? (
-              <div className="flex flex-col gap-3 p-3" role="status" aria-label="Loading">
+              <div className="flex flex-col gap-3 p-3" role="status" aria-label={talentMapWording.text("talentMapView.loading")}>
                 {Array.from({ length: 7 }, (_, index) => (
                   <Skeleton key={index} className={cn("h-4", index % 3 === 0 ? "w-32" : "ms-4 w-44")} />
                 ))}
@@ -231,13 +233,13 @@ export function TalentMapView({
         {error ? (
           <EmptyState
             icon={<Icon d={ICONS.warning} size={22} />}
-            title="We couldn't load the map"
+            title={talentMapWording.text("talentMapView.weCouldntLoadTheMap")}
             body={talentMapWording.text("talentMapView.theMappingCouldNotBe")}
           />
         ) : unsupported ? (
           <EmptyState
             icon={<Icon d={ICONS.globe} size={22} />}
-            title="This browser can't draw the globe"
+            title={talentMapWording.text("talentMapView.thisBrowserCantDrawThe")}
             body={talentMapWording.text("talentMapView.theMapNeedsWebglWhich")}
           />
         ) : (
@@ -276,27 +278,27 @@ export function TalentMapView({
 
         {!error && !unsupported && (
           <div
-            aria-label="Legend"
+            aria-label={talentMapWording.text("talentMapView.legend")}
             className="pointer-events-none absolute bottom-7 start-2.5 flex items-center gap-3 rounded-[6px] border border-u-border-strong bg-u-surface/90 px-2.5 py-1.5 font-mono text-[10.5px] text-u-text2 backdrop-blur"
           >
             <span className="inline-flex items-center gap-1.5">
               <span aria-hidden="true" className="size-2.5 rounded-full bg-u-text" />
-              Company
+              {talentMapWording.text("talentMapView.company")}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span aria-hidden="true" className="size-2 rounded-full bg-u-accent" />
-              Executive
+              {talentMapWording.text("talentMapView.executive")}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span aria-hidden="true" className="size-2.5 rounded-full bg-u-accent-solid" />
-              Selected
+              {talentMapWording.text("talentMapView.selected")}
             </span>
           </div>
         )}
 
         {loading && !error && !unsupported && (
           <div className="pointer-events-none absolute end-2.5 top-2.5 rounded-[6px] border border-u-border-strong bg-u-surface/90 px-2 py-1 font-mono text-[10.5px] text-u-text3 backdrop-blur">
-            Refreshing…
+            {talentMapWording.text("talentMapView.refreshing")}
           </div>
         )}
 
@@ -319,7 +321,7 @@ export function TalentMapView({
 
 function GlobeSkeleton() {
   return (
-    <div role="status" aria-label="Loading map" className="grid size-full place-items-center">
+    <div role="status" aria-label={talentMapWording.text("talentMapView.loadingMap")} className="grid size-full place-items-center">
       <Skeleton className="size-[60%] max-w-[560px] rounded-full opacity-70" />
     </div>
   );

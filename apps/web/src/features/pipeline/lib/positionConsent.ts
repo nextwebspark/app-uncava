@@ -1,14 +1,15 @@
 import { formatInstantDate, formatMonthYear } from "../../../lib/datetime";
 import type { ConsentChannel, PositionConsentRow } from "../../candidates/api/types";
 import { CONSENT_LABELS, markKindOf, type ConsentMarkKind } from "../../candidates/lib/consentChoice";
+import { pipelineWording } from "../wording";
 
 const HOW: Record<ConsentChannel, string> = {
-  phone: "On a call",
-  meeting: "In a meeting",
-  email: "By email",
-  message: "In a message",
-  in_writing: "In a note",
-  privacy_page: "On the consent page",
+  get phone() { return pipelineWording.text("positionConsent.onACall"); },
+  get meeting() { return pipelineWording.text("positionConsent.inAMeeting"); },
+  get email() { return pipelineWording.text("positionConsent.byEmail"); },
+  get message() { return pipelineWording.text("positionConsent.inAMessage"); },
+  get in_writing() { return pipelineWording.text("positionConsent.inANote"); },
+  get privacy_page() { return pipelineWording.text("positionConsent.onTheConsentPage"); },
 };
 
 /** A card's consent mark and the lines its tooltip draws (`PositionPipeline.dc.html`). */
@@ -25,16 +26,17 @@ function day(instant: string | null | undefined): string {
   return formatInstantDate(instant) ?? "";
 }
 
+/** Lapsing opens its own line; the other terms follow the answer's date mid-line, so each text is in that case. */
 function termsOf(row: PositionConsentRow | undefined, kind: ConsentMarkKind, positionTitle: string): string {
   switch (kind) {
     case "all":
-      return row?.endsAt ? `Ends ${formatMonthYear(row.endsAt) ?? ""}` : "";
+      return row?.endsAt ? pipelineWording.text("positionConsent.ends", { month: formatMonthYear(row.endsAt) ?? "" }) : "";
     case "role":
-      return `While the ${positionTitle} search is open, and 12 months after`;
+      return pipelineWording.text("positionConsent.whileThePositionTitleSearchIs", { positionTitle });
     case "declined":
-      return "Never ends · hidden from every client";
+      return pipelineWording.text("positionConsent.neverEndsHiddenFromEvery");
     case "none":
-      return row?.standing === "asked" && row.endsAt ? `Lapses ${day(row.endsAt)} if unanswered` : "";
+      return row?.standing === "asked" && row.endsAt ? pipelineWording.text("positionConsent.lapses", { date: day(row.endsAt) }) : "";
   }
 }
 
@@ -44,16 +46,21 @@ export function cardConsentLinesOf(row: PositionConsentRow | undefined, position
   const terms = termsOf(row, kind, positionTitle);
   const asked = row?.standing === "asked";
   const how =
-    kind === "none" ? (asked ? "Asked by email" : "Not asked yet") : row?.channel ? HOW[row.channel] : "Recorded";
-  const lower = terms ? `${terms.charAt(0).toLowerCase()}${terms.slice(1)}` : "";
+    kind === "none"
+      ? asked
+        ? pipelineWording.text("positionConsent.askedByEmail")
+        : pipelineWording.text("positionConsent.notAskedYet")
+      : row?.channel
+        ? HOW[row.channel]
+        : pipelineWording.text("positionConsent.recorded");
   const when =
-    kind === "none" ? (asked ? terms : "") : [day(row?.answeredAt), lower].filter(Boolean).join(" · ");
-  const cta = kind === "none" ? "Click to record their answer" : "Click to change or see the proof";
-  return { kind, label, how, when, cta, aria: `Consent: ${label}. ${cta}` };
+    kind === "none" ? (asked ? terms : "") : [day(row?.answeredAt), terms].filter(Boolean).join(" · ");
+  const cta = kind === "none" ? pipelineWording.text("positionConsent.clickToRecordTheirAnswer") : pipelineWording.text("positionConsent.clickToChangeOrSee");
+  return { kind, label, how, when, cta, aria: pipelineWording.text("positionConsent.aria", { label, cta }) };
 }
 
 /** Why a Declined keeps them from every client, on the locked switch. */
 export function declinedHiddenTitleOf(row: PositionConsentRow | undefined): string {
   const at = day(row?.answeredAt);
-  return `They declined${at ? ` on ${at}` : ""}. Declined hides them from every client until an admin undoes it.`;
+  return pipelineWording.text("positionConsent.declinedHiddenTitle", { dated: at ? "yes" : "no", date: at });
 }

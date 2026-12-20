@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { TalentMapPage } from "../api/types";
 import { buildTree } from "./talentMapTree";
-import { boundsOf, countOf, spreadPoints, toFeatureCollection } from "./talentMapFeatures";
+import { boundsOf, spreadPoints, toFeatureCollection } from "./talentMapFeatures";
 
 describe("spreadPoints", () => {
   it("leaves a lone point where it is and steps shared points apart, the same way every time", () => {
@@ -80,13 +80,5 @@ describe("toFeatureCollection", () => {
     expect(companiesOnly.features.map((f) => f.id)).toEqual(["u1"]);
     expect(boundsOf(companiesOnly)).toEqual([[46.7, 24.7], [46.7, 24.7]]);
     expect(boundsOf({ type: "FeatureCollection", features: [] })).toBeNull();
-  });
-});
-
-describe("countOf", () => {
-  it("spells one and many", () => {
-    expect(countOf(1, "exec")).toBe("1 exec");
-    expect(countOf(3, "exec")).toBe("3 execs");
-    expect(countOf(2, "company", "companies")).toBe("2 companies");
   });
 });

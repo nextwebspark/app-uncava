@@ -242,20 +242,20 @@ export function PipelineView({
 
 /** Why a card's Email or Schedule cannot be pressed now, in the words the composer itself would use. */
 function cardActionsUnavailableOf(mailbox: MailboxState, archived: boolean): CardActionsUnavailable {
-  if (archived) return { email: "This position is archived", schedule: "This position is archived" };
+  if (archived) return { email: pipelineWording.text("pipelineView.thisPositionIsArchived"), schedule: pipelineWording.text("pipelineView.thisPositionIsArchived") };
   if (mailbox.kind === "unavailable") {
-    const off = "Outreach email isn't switched on for your workspace";
+    const off = pipelineWording.text("pipelineView.outreachEmailIsntSwitchedOn");
     return { email: off, schedule: off };
   }
   const schedule =
     mailbox.kind === "loading"
-      ? "Checking your mailbox…"
+      ? pipelineWording.text("pipelineView.checkingYourMailbox")
       : mailbox.kind === "refused"
-        ? "Your mailbox couldn't be read just now"
+        ? pipelineWording.text("pipelineView.yourMailboxCouldntBeRead")
         : mailbox.kind === "none"
-          ? "Connect your mailbox to book a call"
+          ? pipelineWording.text("pipelineView.connectYourMailboxToBook")
           : mailbox.kind === "error"
-            ? "Your mailbox needs reconnecting before a call can be booked"
+            ? pipelineWording.text("pipelineView.yourMailboxNeedsReconnectingBefore")
             : null;
   return { email: null, schedule };
 }

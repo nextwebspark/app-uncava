@@ -1,3 +1,4 @@
+import { formatJustNow } from "../../../lib/language/format";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
 import { Navigate, useLocation, useOutletContext, useParams, useSearchParams } from "react-router-dom";
@@ -58,7 +59,6 @@ import * as sourcingApi from "../../sourcing/api/sourcingApi";
 import { FindExecutivesPanel } from "../../sourcing/components/FindExecutivesPanel";
 import { formatRelativeTime, isActiveNow } from "../../../lib/format";
 import type { SourcingRun } from "../../sourcing/api/sourcingApi";
-import { companiesOf, peopleOf } from "../../sourcing/lib/sourcingSummary";
 import { useSourcingRun } from "../../sourcing/lib/useSourcingRun";
 import * as triageApi from "../api/triageApi";
 import { executiveStatusOptions as statusFilterOptions, statusKeysOf } from "../lib/executiveStatusFilter";
@@ -86,17 +86,8 @@ import { useExecutivesAcross } from "../lib/useExecutivesAcross";
 import { useLineSelection } from "../lib/useLineSelection";
 import { useExecutivesVisit } from "../lib/useExecutivesVisit";
 import { useOpenRecord } from "../lib/useOpenRecord";
-import { executivesOf } from "../lib/triageVocabulary";
 import { useProjectStream, type ProjectStreamKind } from "../../../lib/useProjectStream";
 import { companiesWording } from "../wording";
-
-/**
- * The grid's built-in columns for the layout hook. A mandate's own custom columns are deliberately
- * absent: `useGridLayout` is keyed per user and per grid, *not* per project — a column layout is a
- * working habit rather than a property of one mandate — so remembering a width for a column only one
- * project has would carry a phantom into every other project's grid.
- */
-const TRIAGE_LAYOUT_COLUMNS = layoutColumnsOf(createTriageCompanyColumns([]));
 
 /** A stable empty array: a fresh `[]` per render would rebuild every column def on every render. */
 const EMPTY_CUSTOM_COLUMNS: CustomColumn[] = [];
@@ -362,7 +353,12 @@ function TriageStage() {
     project.id,
     defaultVisibility,
   );
-  const [layout, setLayout] = useGridLayout("companies", TRIAGE_LAYOUT_COLUMNS);
+  // The grid's built-in columns for the layout hook. A mandate's own custom columns are deliberately
+  // absent: `useGridLayout` is keyed per user and per grid, *not* per project — a column layout is a
+  // working habit rather than a property of one mandate — so remembering a width for a column only one
+  // project has would carry a phantom into every other project's grid.
+  const triageLayoutColumns = useMemo(() => layoutColumnsOf(createTriageCompanyColumns([])), []);
+  const [layout, setLayout] = useGridLayout("companies", triageLayoutColumns);
   const hideableColumns = useMemo(
     () => hideableColumnsOf(createTriageCompanyColumns(customColumns, { staff: canWrite })),
     [customColumns, canWrite],
@@ -502,11 +498,11 @@ function TriageStage() {
     if (sourcing.button.kind !== "idle") return undefined;
     if (view === "map" || isRecordView) return companiesWording.text("triageStagePage.tickCompaniesOnTheTable");
     if (tickedCompanies.length === 0) return companiesWording.text("triageStagePage.tickUpToToFind", {
-      companies: companiesOf(findExecutivesCap),
+      companies: findExecutivesCap,
     });
     if (tickedCompanies.length > findExecutivesCap) {
       return companiesWording.text("triageStagePage.findExecutivesWorksOnAt", {
-        companies: companiesOf(findExecutivesCap),
+        companies: findExecutivesCap,
         tickedCompaniesCount: tickedCompanies.length,
       });
     }
@@ -567,7 +563,9 @@ function TriageStage() {
     isRecordView ? "page" : "peek",
     isRecordView
       ? executivesEntry
-        ? { onToggle: leaveExecutives, label: `Back to ${COMPANIES_VIEW_LABELS[executivesEntry.from].label}` }
+        ? { onToggle: leaveExecutives, label: companiesWording.text("triageStagePage.backToLabel", {
+          label: COMPANIES_VIEW_LABELS[executivesEntry.from].label,
+        }) }
         : undefined
       : openCandidateId
         ? { onToggle: () => enterExecutives("table", openCandidateId) }
@@ -731,7 +729,7 @@ function TriageStage() {
         carried && carried.length > 0
           ? companiesWording.text(COMPANY_AND_EXECUTIVES_MOVED[status], {
             companyName: company.companyName,
-            executives: executivesOf(carried.length),
+            executives: carried.length,
           })
           : companiesWording.text(COMPANY_MOVED[status], { companyName: company.companyName });
       if (isUndo) {
@@ -841,7 +839,7 @@ function TriageStage() {
         executives > 0
           ? companiesWording.text("triageStagePage.andRemovedFromThisMandateToast", {
             companyName: company.companyName,
-            executives: executivesOf(executives),
+            executives,
           })
           : companiesWording.text("triageStagePage.removedFromThisMandateToast", { companyName: company.companyName }),
       );
@@ -859,12 +857,12 @@ function TriageStage() {
       refreshEverything();
       setPendingTickedChange(null);
       lineSelection.clear();
-      const companies = companiesOf(result.removed);
+      const companies = result.removed;
       toast(
         result.executivesRemoved > 0
           ? companiesWording.text("triageStagePage.tickedCompaniesAndExecutivesRemovedToast", {
             companies,
-            executives: executivesOf(result.executivesRemoved),
+            executives: result.executivesRemoved,
           })
           : companiesWording.text("triageStagePage.tickedCompaniesRemovedToast", { companies }),
       );
@@ -887,7 +885,7 @@ function TriageStage() {
         status === "declined"
           ? "triageStagePage.tickedCompaniesMovedToDeclinedToast"
           : "triageStagePage.tickedCompaniesMovedToUniverseToast",
-        { companies: companiesOf(result.moved.length) },
+        { companies: result.moved.length },
       );
       if (isUndo || result.moved.length === 0) {
         toast(message);
@@ -1028,13 +1026,13 @@ function TriageStage() {
     const sections: AdvancedMenuSection[] = [];
     if (view === "table") {
       sections.push({
-        label: "Layout",
+        label: companiesWording.text("triageStagePage.layout"),
         items: [
           {
             key: "columns",
-            label: "Show / hide columns",
+            label: companiesWording.text("triageStagePage.showHideColumns"),
             icon: ICONS.columns,
-            badge: hiddenColumnCount > 0 ? `${hiddenColumnCount} hidden` : undefined,
+            badge: hiddenColumnCount > 0 ? companiesWording.text("triageStagePage.hiddenColumns", { hiddenColumnCount }) : undefined,
             panel: () => (
               <ColumnPickerList
                 columns={hideableColumns}
@@ -1049,7 +1047,7 @@ function TriageStage() {
             ? [
                 {
                   key: "manageColumns",
-                  label: "Manage custom columns…",
+                  label: companiesWording.text("triageStagePage.manageCustomColumns"),
                   icon: ICONS.settings,
                   hint: companiesWording.text("triageStagePage.thisPositionsOwnFields"),
                   onSelect: () => setManagingColumns(true),
@@ -1060,18 +1058,18 @@ function TriageStage() {
       });
     } else if (view === "map") {
       sections.push({
-        label: "Map",
+        label: companiesWording.text("triageStagePage.map"),
         items: [
           {
             key: "mapExecutives",
-            label: "Executives on the map",
+            label: companiesWording.text("triageStagePage.executivesOnTheMap"),
             icon: ICONS.candidates,
             checked: mapPreferences.showExecutives,
             onSelect: () => setMapPreferences({ showExecutives: !mapPreferences.showExecutives }),
           },
           {
             key: "mapPanel",
-            label: "Mapping panel",
+            label: companiesWording.text("triageStagePage.mappingPanel"),
             icon: ICONS.table,
             checked: !mapPreferences.panelCollapsed,
             onSelect: () => setMapPreferences({ panelCollapsed: !mapPreferences.panelCollapsed }),
@@ -1082,27 +1080,27 @@ function TriageStage() {
     if (addToSequenceOffered && view === "table") {
       const ticked = lineSelection.candidateIds.length;
       sections.push({
-        label: "Outreach",
+        label: companiesWording.text("triageStagePage.outreach"),
         items: [
           {
             key: "sequence",
-            label: "Add to sequence…",
+            label: companiesWording.text("triageStagePage.addToSequence"),
             icon: ICONS.outreach,
             disabled: ticked === 0,
-            hint: ticked > 0 ? `${ticked} ticked` : "Tick executives first",
+            hint: ticked > 0 ? companiesWording.text("triageStagePage.tickedCount", { ticked }) : companiesWording.text("triageStagePage.tickExecutivesFirst"),
             onSelect: enrolTicked,
           },
         ],
       });
     }
     sections.push({
-      label: "Data",
+      label: companiesWording.text("triageStagePage.data"),
       items: [
         ...(canWrite && stage.status === "inUniverse"
           ? [
               {
                 key: "import",
-                label: "Import spreadsheet…",
+                label: companiesWording.text("triageStagePage.importSpreadsheet"),
                 icon: ICONS.importInto,
                 hint: companiesWording.text("triageStagePage.csvOrExcelCompaniesAnd"),
                 onSelect: () => setImporting(true),
@@ -1111,7 +1109,7 @@ function TriageStage() {
           : []),
         {
           key: "export",
-          label: exportCsv.isPending ? "Exporting…" : "Export CSV",
+          label: exportCsv.isPending ? companiesWording.text("triageStagePage.exporting") : companiesWording.text("triageStagePage.exportCsv"),
           icon: ICONS.exportOut,
           disabled: exportCsv.isPending,
           hint: debouncedSearch.trim()
@@ -1123,7 +1121,7 @@ function TriageStage() {
           ? [
               {
                 key: "consentRegister",
-                label: "Consent register",
+                label: companiesWording.text("triageStagePage.consentRegister"),
                 icon: ICONS.shield,
                 disabled: consentRegister.isPending,
                 hint: isBoard
@@ -1146,26 +1144,26 @@ function TriageStage() {
 
   const columnFilters: Record<string, DataGridColumnFilter> = {
     name: {
-      label: "Company",
+      label: companiesWording.text("triageStagePage.company"),
       value: query,
       onChange: setQuery,
-      "aria-label": "Filter by company name",
+      "aria-label": companiesWording.text("triageStagePage.filterByCompanyName"),
     },
     executive: {
-      label: "Executive",
+      label: companiesWording.text("triageStagePage.executive"),
       value: executiveQuery,
       onChange: setExecutiveQuery,
-      "aria-label": "Filter by executive name",
+      "aria-label": companiesWording.text("triageStagePage.filterByExecutiveName"),
     },
     ...(executiveStatusOptions.length > 1
       ? {
           executiveStatus: {
             kind: "check" as const,
-            label: "Status",
+            label: companiesWording.text("triageStagePage.status"),
             options: executiveStatusOptions,
             selected: executiveStatusChoice,
             onChange: setExecutiveStatusChoice,
-            "aria-label": "Filter by status",
+            "aria-label": companiesWording.text("triageStagePage.filterByStatus"),
           },
         }
       : {}),
@@ -1212,12 +1210,12 @@ function TriageStage() {
       <TriageToolbar
         search={search}
         onSearch={setSearch}
-        searchPlaceholder={!canWrite ? "Search companies and executives…" : "Search companies, executives, notes…"}
+        searchPlaceholder={!canWrite ? companiesWording.text("triageStagePage.searchCompaniesAndExecutives") : companiesWording.text("triageStagePage.searchCompaniesExecutivesNotes")}
         filter={
           view === "table" || isRecordView ? (
             <GridFilterButton
               filters={columnFilters}
-              resultLabel={totalCount === undefined ? undefined : `${totalCount} ${totalCount === 1 ? "result" : "results"}`}
+              resultLabel={totalCount === undefined ? undefined : companiesWording.text("triageStagePage.totalCount", { totalCount })}
             />
           ) : undefined
         }
@@ -1255,12 +1253,12 @@ function TriageStage() {
         advanced={isBoard || isRecordView ? undefined : advancedSections()}
         advancedDot={
           view === "table" && hiddenColumnCount > 0
-            ? `${hiddenColumnCount} column${hiddenColumnCount === 1 ? "" : "s"} hidden`
+            ? companiesWording.text("triageStagePage.columnsHidden", { count: hiddenColumnCount })
             : undefined
         }
         trailing={
           isRecordView ? (
-            <div ref={setRecordBarSlot} role="group" aria-label="Record steps" className="flex items-center gap-0.5" />
+            <div ref={setRecordBarSlot} role="group" aria-label={companiesWording.text("triageStagePage.recordSteps")} className="flex items-center gap-0.5" />
           ) : undefined
         }
       />
@@ -1368,7 +1366,7 @@ function TriageStage() {
           rows={rows}
           openCandidateId={markedCandidateId}
           projectId={project.id}
-          label={`${stage.label} companies`}
+          label={companiesWording.text("triageStagePage.labelCompanies", { label: stage.label })}
           sort={sort}
           onSortChange={setSort}
           columnVisibility={columnVisibility}
@@ -1437,14 +1435,14 @@ function TriageStage() {
         {tickedChangesOffered && tickedHere.length > 0 && (
           <SelectionActionBar
             count={tickedHere.length}
-            noun="company"
-            plural="companies"
+            noun={companiesWording.text("triageStagePage.companyNoun")}
+            plural={companiesWording.text("triageStagePage.companies")}
             onClear={lineSelection.clear}
           >
             {stage.status !== "inUniverse" && (
               <SelectionAction
                 icon={ICONS.globe}
-                label="Back to universe"
+                label={companiesWording.text("common.backToUniverse")}
                 disabled={tickedChangePending}
                 onClick={() => moveTickedTo("inUniverse")}
               />
@@ -1452,7 +1450,7 @@ function TriageStage() {
             {DECLINE_OFFERED && stage.status !== "declined" && (
               <SelectionAction
                 icon={ICONS.close}
-                label="Decline"
+                label={companiesWording.text("triageStagePage.decline")}
                 tone="danger"
                 disabled={tickedChangePending}
                 onClick={() => setPendingTickedChange("decline")}
@@ -1461,7 +1459,7 @@ function TriageStage() {
             {stage.status === "inUniverse" && (
               <SelectionAction
                 icon={ICONS.trash}
-                label="Remove…"
+                label={companiesWording.text("triageStagePage.remove")}
                 tone="danger"
                 disabled={tickedChangePending}
                 onClick={() => setPendingTickedChange("remove")}
@@ -1687,9 +1685,15 @@ interface OpenCompany {
 /** "4 companies · 6 executives found · 2 hours ago", or how far a search in progress has got. */
 function lastSearchSummary(run: SourcingRun): string {
   if (run.status === "QUEUED" || run.status === "RUNNING") {
-    return `Searching ${companiesOf(run.companiesTotal)} · ${run.companiesDone} done`;
+    return companiesWording.text("triageStagePage.searching", {
+      companies: run.companiesTotal,
+      companiesDone: run.companiesDone,
+    });
   }
   const at = run.finishedAt ?? run.requestedAt;
-  const when = isActiveNow(at) ? "just now" : formatRelativeTime(at);
-  return `${companiesOf(run.companiesTotal)} · ${peopleOf(run.suggested)} found · ${when}`;
+  return companiesWording.text("triageStagePage.lastSearch", {
+    companies: run.companiesTotal,
+    people: run.suggested,
+    when: isActiveNow(at) ? formatJustNow("just now") : formatRelativeTime(at),
+  });
 }
