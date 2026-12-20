@@ -5,6 +5,7 @@ import { Icon } from "../../../components/layout/Icon";
 import { useDropdownMenu } from "../../../components/layout/useDropdownMenu";
 import { Button, Input, Select } from "../../../components/ui";
 import { cn } from "../../../lib/cn";
+import { sortableAttributes } from "../../../lib/sortableSensors";
 import type { TaskKind, TaskPreset, TaskPresetDraft } from "../../tasks/api/types";
 import {
   dueOffsetLabel,
@@ -17,7 +18,6 @@ import {
 } from "../lib/taskPresetView";
 import { DragHandle } from "./PipelineRowControls";
 import { settingsWording } from "../wording";
-import { sortableAttributes } from "../../../lib/sortableSensors";
 
 const MORE_VERTICAL = "M12 5h.01M12 12h.01M12 19h.01";
 

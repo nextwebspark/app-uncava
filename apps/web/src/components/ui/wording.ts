@@ -37,8 +37,16 @@ export const uiWording = defineWording(
     "currencySelect.noCurrencyMatches": { kind: "control", area: "Currency select", text: "No currency matches" },
     "dataGrid.oldNew": { kind: "control", area: "Data grid", text: "Old → New" },
     "dataGrid.newOld": { kind: "control", area: "Data grid", text: "New → Old" },
-    "dataGrid.resizeTitleColumn": { kind: "control", area: "Data grid", text: "Resize {title} column" },
-    "dataGrid.titleColumnMenu": { kind: "control", area: "Data grid", text: "{title} column menu" },
+    "dataGrid.resizeTitleColumn": {
+      kind: "control",
+      area: "Data grid",
+      text: "Resize {titled, select, yes {{title}} other {Untitled}} column",
+    },
+    "dataGrid.titleColumnMenu": {
+      kind: "control",
+      area: "Data grid",
+      text: "{titled, select, yes {{title}} other {Untitled}} column menu",
+    },
     "dataGrid.filterBy": { kind: "control", area: "Data grid", text: "Filter by" },
     "dataGrid.clear": { kind: "control", area: "Data grid", text: "Clear" },
     "common.clearSelection": { kind: "control", area: "Shared", text: "Clear selection" },
@@ -54,7 +62,7 @@ export const uiWording = defineWording(
     "dataGrid.columnMoved": {
       kind: "description",
       area: "Data grid",
-      text: "{title} moved to column {position} of {total}",
+      text: "{titled, select, yes {{title}} other {Untitled}} moved to column {position} of {total}",
     },
     "dateInput.selectDate": { kind: "control", area: "Date input", text: "Select date" },
     "facetCombobox.searchNoun": {
@@ -141,11 +149,31 @@ export const uiWording = defineWording(
     "toast.undo": { kind: "control", area: "Toast", text: "Undo" },
     "toast.retry": { kind: "control", area: "Toast", text: "Retry" },
     "currencySelect.currency": { kind: "control", area: "Currency select", text: "Currency" },
-    "dataGrid.titleWidthWidthPixels": { kind: "control", area: "Data grid", text: "{title} width {width} pixels" },
-    "dataGrid.titleWidthReset": { kind: "control", area: "Data grid", text: "{title} width reset" },
-    "dataGrid.titleFrozen": { kind: "control", area: "Data grid", text: "{title} frozen" },
-    "dataGrid.titleUnfrozen": { kind: "control", area: "Data grid", text: "{title} unfrozen" },
-    "dataGrid.titleHidden": { kind: "control", area: "Data grid", text: "{title} hidden" },
+    "dataGrid.titleWidthWidthPixels": {
+      kind: "control",
+      area: "Data grid",
+      text: "{titled, select, yes {{title}} other {Untitled}} width {width} pixels",
+    },
+    "dataGrid.titleWidthReset": {
+      kind: "control",
+      area: "Data grid",
+      text: "{titled, select, yes {{title}} other {Untitled}} width reset",
+    },
+    "dataGrid.titleFrozen": {
+      kind: "control",
+      area: "Data grid",
+      text: "{titled, select, yes {{title}} other {Untitled}} frozen",
+    },
+    "dataGrid.titleUnfrozen": {
+      kind: "control",
+      area: "Data grid",
+      text: "{titled, select, yes {{title}} other {Untitled}} unfrozen",
+    },
+    "dataGrid.titleHidden": {
+      kind: "control",
+      area: "Data grid",
+      text: "{titled, select, yes {{title}} other {Untitled}} hidden",
+    },
     "expandableText.showMore": { kind: "control", area: "Expandable text", text: "Show more" },
     "expandableText.showLess": { kind: "control", area: "Expandable text", text: "Show less" },
     "gridFilters.allFiltersCleared": { kind: "control", area: "Grid filters", text: "All filters cleared" },
@@ -153,6 +181,5 @@ export const uiWording = defineWording(
     "listboxSelect.search": { kind: "control", area: "Listbox select", text: "Search" },
     "listboxSelect.nothingMatches": { kind: "control", area: "Listbox select", text: "Nothing matches" },
     "pickList.nothingToChoose": { kind: "control", area: "Pick list", text: "Nothing to choose" },
-    "dataGrid.untitledColumn": { kind: "control", area: "Data grid", text: "Untitled" },
   },
 );

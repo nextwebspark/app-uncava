@@ -785,7 +785,7 @@ export const positionsWording = defineWording(
     "projectsPage.subtitle": {
       kind: "control",
       area: "Projects page",
-      text: "{mode, select, archived {{shown} archived} filtered {{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}} other {{shown, plural, one {# position} other {# positions}}}} · workspace {name}",
+      text: "{view, select, archived {{shown} archived} filtered {{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}} other {{shown, plural, one {# position} other {# positions}}}} · workspace {name}",
     },
   },
 );

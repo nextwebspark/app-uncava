@@ -7,6 +7,7 @@ import { ActionMenu, MenuItem, MenuSeparator } from "../../../components/ui/Acti
 import { FoldBody } from "../../../components/ui/FoldBody";
 import { cn } from "../../../lib/cn";
 import { messageFor } from "../../../lib/errorCodes";
+import { sortableAttributes } from "../../../lib/sortableSensors";
 import { liveStatuses } from "../../candidates/lib/pipelineStatus";
 import * as pipelineApi from "../../workspace/api/pipelineApi";
 import type { PipelineRetirePreview, PipelineStage, PipelineStageChange } from "../../workspace/api/types";
@@ -17,7 +18,6 @@ import { PipelineRetireDialog } from "./PipelineRetireDialog";
 import { ColourDot, ColourSwatches, DragHandle, RenameActions, RenameForm } from "./PipelineRowControls";
 import { PipelineStatusList } from "./PipelineStatusList";
 import { settingsWording } from "../wording";
-import { sortableAttributes } from "../../../lib/sortableSensors";
 
 /** One stage as a row that opens onto its statuses. A stage given no `onStep` is not reordered: a member's view. */
 export function PipelineStageCard({

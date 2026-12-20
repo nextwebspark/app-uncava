@@ -1,6 +1,6 @@
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { cataloguedTexts, WORKSPACE_MODE } from "./wording";
+import { cataloguedTexts } from "./wording";
 
 // Every call passes exactly the placeholders its text names: a missing value would show "{name}" to a reader.
 // A call whose key or values are not written out in place (a variable, a spread), and useWording, are not checked.
@@ -45,10 +45,8 @@ function mismatchesIn(path: string, source: string): string[] {
       ts.isStringLiteral(node.arguments[0])
     ) {
       const key = `${namespaceOf.get(node.expression.expression.text)}.${node.arguments[0].text}`;
-      const named = placeholdersOf.get(key);
+      const expected = placeholdersOf.get(key);
       const passed = valuesPassed(node);
-      // The workspace's mode is supplied by the layer when a call leaves it out.
-      const expected = named && passed && !passed.includes(WORKSPACE_MODE) ? named.filter((name) => name !== WORKSPACE_MODE) : named;
       if (passed) checked += 1;
       if (!expected) found.push(`${path}: ${key} is not a wording text`);
       else if (passed && passed.join(",") !== expected.join(",")) {

@@ -35691,7 +35691,7 @@
       "page": "Positions",
       "area": "Projects page",
       "kind": "control",
-      "text": "{mode, select, archived {{shown} archived} filtered {{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}} other {{shown, plural, one {# position} other {# positions}}}} · workspace {name}"
+      "text": "{view, select, archived {{shown} archived} filtered {{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}} other {{shown, plural, one {# position} other {# positions}}}} · workspace {name}"
     },
     {
       "key": "positions.projectsPage.team",
@@ -55333,7 +55333,7 @@
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "description",
-      "text": "{title} moved to column {position} of {total}"
+      "text": "{titled, select, yes {{title}} other {Untitled}} moved to column {position} of {total}"
     },
     {
       "key": "ui.dataGrid.deleteColumn",
@@ -55403,7 +55403,7 @@
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "Resize {title} column"
+      "text": "Resize {titled, select, yes {{title}} other {Untitled}} column"
     },
     {
       "key": "ui.dataGrid.sortAscending",
@@ -55424,42 +55424,42 @@
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} column menu"
+      "text": "{titled, select, yes {{title}} other {Untitled}} column menu"
     },
     {
       "key": "ui.dataGrid.titleFrozen",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} frozen"
+      "text": "{titled, select, yes {{title}} other {Untitled}} frozen"
     },
     {
       "key": "ui.dataGrid.titleHidden",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} hidden"
+      "text": "{titled, select, yes {{title}} other {Untitled}} hidden"
     },
     {
       "key": "ui.dataGrid.titleUnfrozen",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} unfrozen"
+      "text": "{titled, select, yes {{title}} other {Untitled}} unfrozen"
     },
     {
       "key": "ui.dataGrid.titleWidthReset",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} width reset"
+      "text": "{titled, select, yes {{title}} other {Untitled}} width reset"
     },
     {
       "key": "ui.dataGrid.titleWidthWidthPixels",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} width {width} pixels"
+      "text": "{titled, select, yes {{title}} other {Untitled}} width {width} pixels"
     },
     {
       "key": "ui.dataGrid.unfreezeColumn",
@@ -55467,13 +55467,6 @@
       "area": "Data grid",
       "kind": "control",
       "text": "Unfreeze column"
-    },
-    {
-      "key": "ui.dataGrid.untitledColumn",
-      "page": "Shared controls",
-      "area": "Data grid",
-      "kind": "control",
-      "text": "Untitled"
     },
     {
       "key": "ui.dateInput.selectDate",

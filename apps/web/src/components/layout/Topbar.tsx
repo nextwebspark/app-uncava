@@ -1,3 +1,4 @@
+import { useWorkspaceMode } from "../../features/workspace/lib/vocabulary";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../features/auth/AuthProvider";
@@ -128,6 +129,7 @@ export function SettingsBreadcrumb({ section }: { section: string }) {
 
 function WorkspaceMenu() {
   const { user, switchWorkspace, acceptAndSwitch, reload } = useAuth();
+  const workspaceMode = useWorkspaceMode().toLowerCase();
   const navigate = useNavigate();
   const toast = useToast();
   const menu = useDropdownMenu();
@@ -230,7 +232,7 @@ function WorkspaceMenu() {
                 <MenuItem key={invitation.id} disabled={busy} onClick={() => void handleAccept(invitation)}>
                   <Icon d={ICONS.userPlus} size={15} className="flex-none" />
                   <span className="min-w-0 flex-1 truncate">
-                    {invitationLabel(invitation, workspace.id)}
+                    {invitationLabel(invitation, workspace.id, workspaceMode)}
                   </span>
                   <span className="flex-none text-meta font-medium text-u-accent">
                     {appShellWording.text("topbar.accept")}

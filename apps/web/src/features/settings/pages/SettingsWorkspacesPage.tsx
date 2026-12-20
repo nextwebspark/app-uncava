@@ -6,7 +6,7 @@ import { Button, useToast } from "../../../components/ui";
 import { messageFor } from "../../../lib/errorCodes";
 import { useSingleFlight } from "../../../lib/useSingleFlight";
 import { formatNameList } from "../../../lib/language/format";
-import { workspaceRoleLabel } from "../../workspace/lib/vocabulary";
+import { useWorkspaceMode, workspaceRoleLabel } from "../../workspace/lib/vocabulary";
 import { useAuth } from "../../auth/AuthProvider";
 import * as authApi from "../../auth/api/authApi";
 import { isDeadInvitation, isInvitationHere } from "../../auth/invitationLabel";
@@ -132,6 +132,7 @@ function InvitationRow({ invitation }: { invitation: PendingInvitation }) {
 
   const here = isInvitationHere(invitation, user?.workspace?.id);
   const role = invitation.role;
+  const mode = useWorkspaceMode().toLowerCase();
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-u-border py-3 first:border-t-0">
@@ -144,8 +145,8 @@ function InvitationRow({ invitation }: { invitation: PendingInvitation }) {
         </div>
         <div className="mt-0.5 truncate font-mono text-meta text-u-text3">
           {invitation.inviterName
-            ? settingsWording.text("settingsWorkspacesPage.inviterInvitedYouAs", { inviter: invitation.inviterName, role })
-            : settingsWording.text("settingsWorkspacesPage.youWereInvitedAs", { role })}
+            ? settingsWording.text("settingsWorkspacesPage.inviterInvitedYouAs", { inviter: invitation.inviterName, role, mode })
+            : settingsWording.text("settingsWorkspacesPage.youWereInvitedAs", { role, mode })}
         </div>
       </div>
       <Button size="xs" loading={accept.isPending} onClick={handleAccept}>

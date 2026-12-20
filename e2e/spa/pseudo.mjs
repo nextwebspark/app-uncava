@@ -50,19 +50,22 @@ const initials = new Set();
 /** "Yara" for Yara Haddad: a greeting or a list draws a person's first name alone. */
 const firstNames = new Set();
 const PERSON = /^\p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){1,3}$/u;
-function remember(value) {
+/** A field holding a person's name: their initials and first name are drawn on their own. */
+const NAME_FIELD = /^(?:full|first|last)?[Nn]ame$|^(?:inviter|owner|lead|createdBy|person|assignee|actor|archivedBy|addedBy|invitedBy|sharer)(?:Name)?$|^names$/;
+
+function remember(value, field = "") {
   if (typeof value === "string") {
     if (value.trim()) served.add(value.trim());
     // A person's name, for the avatars' initials: "Yara Haddad" → "YH".
-    if (PERSON.test(value.trim())) {
+    if (NAME_FIELD.test(field) && PERSON.test(value.trim())) {
       const words = value.trim().split(" ");
       initials.add(`${words[0][0]}${words[words.length - 1][0]}`);
       firstNames.add(words[0]);
     }
   } else if (Array.isArray(value)) {
-    value.forEach(remember);
+    value.forEach((item) => remember(item, field));
   } else if (value && typeof value === "object") {
-    Object.values(value).forEach(remember);
+    Object.entries(value).forEach(([key, item]) => remember(item, key));
   }
 }
 
@@ -90,7 +93,7 @@ const FORMATTED = [
   /\b\d+[smhdw] ago\b/g,
   /\b\d+ (?:second|minute|hour|day|week|month|year)s? ago\b/g,
   /\b\d+ (?:sec|min|hr|wk|mo|yr)s? ago\b/g,
-  /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b/g,
+  /\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?:, \d{4})?\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b/g,
   // The formats module's own words, lower-case: a capitalised one was typed by hand.
   /^(?:yesterday|just now|active now)$/g,
 ];
@@ -102,7 +105,7 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** A wire code or a one-word key ("ADMIN", "work") is not data a screen draws as words. */
 const CODE = /^[A-Z0-9_]+$|^[a-z0-9_]+$/;
 /** An id: a uuid or hex run, or a long token mixing letters and digits without a hyphen. */
-const ID = /^[0-9a-f-]{8,}$|^(?=.*\d)(?=.*[A-Za-z])[A-Za-z0-9]{4,}$/i;
+const ID = /^(?=.*\d)[0-9a-f-]{8,}$|^(?=(?:.*\d){2})(?=.*[A-Za-z])[A-Za-z0-9]{6,}$|^(?=.*\d)\S*…\S*$/i;
 
 /**
  * The English left in a string: every word without a pseudo accent, once the stub's data, dates and names are set
@@ -110,7 +113,7 @@ const ID = /^[0-9a-f-]{8,}$|^(?=.*\d)(?=.*[A-Za-z])[A-Za-z0-9]{4,}$/i;
  */
 function englishIn(text) {
   // A whole string the stub served is data, even a one-word slug or key.
-  if (ADDRESS.test(text) || served.has(text)) return [];
+  if (ADDRESS.test(text) || (served.has(text) && !/^[A-Z0-9_]+$/.test(text))) return [];
   let rest = text;
   for (const shape of FORMATTED) rest = rest.replace(shape, "⟦⟧");
   const data = [...served, ...PHRASES].filter((value) => value.length >= 3 && !CODE.test(value)).sort((a, b) => b.length - a.length);
@@ -120,7 +123,7 @@ function englishIn(text) {
   // A list's joiner between catalogued texts, data or dates is the formats module's, English in pseudo as dates are.
   rest = rest.replace(/⟧(?:,| and) ⟦/g, "⟧ ⟦").replace(/[⟦⟧·]/g, " ");
   return rest
-    .split(/[\s,;:()/…]+/)
+    .split(/[\s,;:()/]+/)
     .filter((token) => token && !ID.test(token))
     .flatMap((token) => token.replace(/\d+/g, " ").match(/[A-Za-zÀ-ÿ]{2,}/g) ?? [])
     .filter((word) => ACCENTABLE.test(word) && !ACCENTED.test(word) && !NAMES.has(word) && !initials.has(word) && !firstNames.has(word));
@@ -137,6 +140,8 @@ try {
     const page = await context.newPage();
     for (const route of ROUTES.filter((one) => Boolean(one.anonymous) === anonymous)) {
       served.clear();
+      initials.clear();
+      firstNames.clear();
       const url = new URL(route.path, WEB);
       url.searchParams.set("pseudo", "1");
       await page.goto(url.href, { waitUntil: "networkidle" });

@@ -10,14 +10,15 @@ export function isInvitationHere(invitation: PendingInvitation, currentWorkspace
   return invitation.workspaceId === currentWorkspaceId;
 }
 
-
 /** How a pending invitation reads in a menu: "Invited to Northgate", or "Invited as Member here". */
 export function invitationLabel(
   invitation: PendingInvitation,
   currentWorkspaceId: string | null | undefined,
+  /** The workspace's mode, lower-case: the client's role word chooses by it. */
+  mode: string,
 ): string {
   return isInvitationHere(invitation, currentWorkspaceId)
-    ? signInWording.text("invitationLabel.invitedAsRoleHere", { role: invitation.role })
+    ? signInWording.text("invitationLabel.invitedAsRoleHere", { role: invitation.role, mode })
     : signInWording.text("invitationLabel.invitedToWorkspaceName", { workspaceName: invitation.workspaceName });
 }
 
