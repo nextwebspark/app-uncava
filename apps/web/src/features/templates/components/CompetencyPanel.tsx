@@ -3,7 +3,7 @@ import { SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-
 import { CSS } from "@dnd-kit/utilities";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
-import { useSortableSensors, VERTICAL_LIST_MODIFIERS } from "../../../lib/sortableSensors";
+import { useSortableSensors, VERTICAL_LIST_MODIFIERS, sortableAccessibility, sortableAttributes } from "../../../lib/sortableSensors";
 import type { IdentifiedCompetency } from "../../position/lib/competencyRows";
 import { rebalance } from "../../position/lib/rebalance";
 import { AddRowButton, ColumnLabel, RemoveRowButton } from "./fields";
@@ -122,6 +122,7 @@ export function CompetencyPanel({
       )}
 
       <DndContext
+        accessibility={sortableAccessibility()}
         sensors={sensors}
         collisionDetection={closestCenter}
         modifiers={VERTICAL_LIST_MODIFIERS}
@@ -187,6 +188,7 @@ function CompetencyRow({
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: row.id,
+    attributes: sortableAttributes(),
   });
   // Row-qualified, always: "+ Add competency" seeds every new row with the same name, so a bare
   // row.name gives two controls in one panel the same accessible name and nothing to tell them apart.

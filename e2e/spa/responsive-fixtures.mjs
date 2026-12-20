@@ -527,6 +527,7 @@ const WORKSPACE_DETAIL = {
   plan: "PROFESSIONAL",
   memberCount: 4,
   createdAt: "2026-03-01T00:00:00Z",
+  deletionGraceDays: 30,
   // Settings → General reads the persona (V69) and fell over on a fixture written before it existed.
   persona: {
     summary: "Executive search across the GCC's financial services and energy sectors.",

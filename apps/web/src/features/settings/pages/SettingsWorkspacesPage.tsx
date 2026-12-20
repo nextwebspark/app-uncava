@@ -5,7 +5,8 @@ import { PageHeader } from "../../../components/layout/PageHeader";
 import { Button, useToast } from "../../../components/ui";
 import { messageFor } from "../../../lib/errorCodes";
 import { useSingleFlight } from "../../../lib/useSingleFlight";
-import { titleCase } from "../../../lib/format";
+import { formatList } from "../../../lib/language/format";
+import { workspaceRoleLabel } from "../../workspace/lib/vocabulary";
 import { useAuth } from "../../auth/AuthProvider";
 import * as authApi from "../../auth/api/authApi";
 import { invitationRoleWord, isDeadInvitation, isInvitationHere } from "../../auth/invitationLabel";
@@ -92,7 +93,7 @@ function WorkspaceRow({ workspace, current }: { workspace: WorkspaceSummary; cur
       <div className="min-w-0 flex-1">
         <div className="truncate text-body font-medium">{workspace.name}</div>
         <div className="mt-0.5 truncate font-mono text-meta text-u-text3">
-          {workspace.roles.map(titleCase).join(", ")}
+          {formatList(workspace.roles.map(workspaceRoleLabel))}
         </div>
       </div>
 

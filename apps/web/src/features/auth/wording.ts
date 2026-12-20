@@ -344,7 +344,11 @@ export const signInWording = defineWording(
     },
     "acceptInvitePage.acceptJoin": { kind: "control", area: "Accept invite page", text: "Accept & join" },
     "acceptInvitePage.oneStepLeft": { kind: "control", area: "Accept invite page", text: "one step left" },
-    "acceptInvitePage.asRole": { kind: "control", area: "Accept invite page", text: "as {role}" },
+    "acceptInvitePage.asRole": {
+      kind: "control",
+      area: "Accept invite page",
+      text: "as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}",
+    },
     "acceptInvitePage.accept": { kind: "control", area: "Accept invite page", text: "Accept" },
     "acceptInvitePage.acceptInvitation": { kind: "control", area: "Accept invite page", text: "Accept invitation" },
     "acceptInvitePage.signOutAndSwitchAccount": {
@@ -547,8 +551,16 @@ export const signInWording = defineWording(
       text: "Our Terms and Privacy Policy changed. Read what changed, then accept them to keep using Uncava.",
     },
     "signupVerifyStepPage.wrongAddress": { kind: "control", area: "Signup verify step page", text: "Wrong address?" },
-    "acceptInvitePage.inviterInvitedYouAs": { kind: "control", area: "Accept invite page", text: "{inviter} invited you as {role}" },
-    "acceptInvitePage.youWereInvitedAs": { kind: "control", area: "Accept invite page", text: "You were invited as {role}" },
+    "acceptInvitePage.inviterInvitedYouAs": {
+      kind: "control",
+      area: "Accept invite page",
+      text: "{inviter} invited you as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}",
+    },
+    "acceptInvitePage.youWereInvitedAs": {
+      kind: "control",
+      area: "Accept invite page",
+      text: "You were invited as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}",
+    },
     "oAuthButtons.signInWithProvidersOrSso": { kind: "control", area: "OAuth buttons", text: "Sign in with {providers} or SSO" },
     "oAuthButtons.signInWithProvidersOrEmail": {
       kind: "control",

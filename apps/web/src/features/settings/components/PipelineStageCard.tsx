@@ -1,3 +1,4 @@
+import { sortableAttributes } from "../../../lib/sortableSensors";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useState } from "react";
@@ -32,7 +33,7 @@ export function PipelineStageCard({
   onToggle: () => void;
   onStep?: (step: number) => void;
 }) {
-  const sortable = useSortable({ id: stage.id, disabled: !onStep });
+  const sortable = useSortable({ id: stage.id, attributes: sortableAttributes(), disabled: !onStep });
   // Folded while it is carried, so it moves as one line; `open` is still what the toggle reports.
   const shown = open && !sortable.isDragging;
   const bodyId = `stage-${stage.id}-statuses`;

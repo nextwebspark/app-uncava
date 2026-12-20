@@ -3439,5 +3439,10 @@ export const settingsWording = defineWording(
     },
     "dateTimeOptions.hour24": { kind: "control", area: "Date time options", text: "24-hour" },
     "dateTimeOptions.hour12": { kind: "control", area: "Date time options", text: "12-hour" },
+    "profileIdentityRow.membership": {
+      kind: "control",
+      area: "Profile identity row",
+      text: "{roles}{dated, select, yes { · joined {date}} other {}}",
+    },
   },
 );

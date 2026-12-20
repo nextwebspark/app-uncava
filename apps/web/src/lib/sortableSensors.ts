@@ -1,4 +1,5 @@
-import { KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { KeyboardSensor, PointerSensor, useSensor, useSensors, type Announcements, type ScreenReaderInstructions } from "@dnd-kit/core";
+import { sharedWording } from "./shared/wording";
 import { restrictToParentElement, restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 
@@ -18,4 +19,22 @@ export const VERTICAL_LIST_MODIFIERS = [restrictToVerticalAxis, restrictToParent
  */
 export function useSortableSensors() {
   return useSensors(useSensor(PointerSensor, POINTER_SENSOR), useSensor(KeyboardSensor, KEYBOARD_SENSOR));
+}
+
+/** What a screen reader hears about a sortable list, in the reader's language; read when drawn, not at import. */
+export function sortableAccessibility(): { screenReaderInstructions: ScreenReaderInstructions; announcements: Announcements } {
+  return {
+    screenReaderInstructions: { draggable: sharedWording.text("sortable.instructions") },
+    announcements: {
+      onDragStart: () => sharedWording.text("sortable.pickedUp"),
+      onDragOver: () => sharedWording.text("sortable.moved"),
+      onDragEnd: () => sharedWording.text("sortable.dropped"),
+      onDragCancel: () => sharedWording.text("sortable.cancelled"),
+    },
+  };
+}
+
+/** A sortable row's role, which dnd-kit otherwise says in English. */
+export function sortableAttributes(): { roleDescription: string } {
+  return { roleDescription: sharedWording.text("sortable.role") };
 }

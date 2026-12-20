@@ -1,6 +1,8 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import { Avatar, Button } from "../../../components/ui";
-import { formatMonthYear, titleCase } from "../../../lib/format";
+import { formatMonthYear } from "../../../lib/format";
+import { formatList } from "../../../lib/language/format";
+import { workspaceRoleLabel } from "../../workspace/lib/vocabulary";
 import type { WorkspaceRole } from "../../auth/api/types";
 import { settingsWording } from "../wording";
 
@@ -103,7 +105,10 @@ export function ProfileIdentityRow({
  * mid-sentence. A member may hold more than one role, so this reads them all.
  */
 function membershipMeta(roles: WorkspaceRole[], joinedAt: string | null): string {
-  const standing = roles.map(titleCase).join(", ");
   const joined = formatMonthYear(joinedAt);
-  return joined ? `${standing} · joined ${joined}` : standing;
+  return settingsWording.text("profileIdentityRow.membership", {
+    roles: formatList(roles.map(workspaceRoleLabel)),
+    dated: joined ? "yes" : "no",
+    date: joined ?? "",
+  });
 }

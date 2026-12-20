@@ -3256,11 +3256,25 @@
       "text": "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel."
     },
     {
+      "key": "brief.orgChartCanvas.lineRole",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "reporting line"
+    },
+    {
       "key": "brief.orgChartCanvas.orgChart",
       "page": "Position brief",
       "area": "Org chart canvas",
       "kind": "control",
       "text": "Org chart"
+    },
+    {
+      "key": "brief.orgChartCanvas.reportingLine",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "{childNamed, select, yes {{child}} other {An untitled seat}} reports to {parentNamed, select, yes {{parent}} other {an untitled seat}}"
     },
     {
       "key": "brief.orgChartCanvas.seatHelp",
@@ -3282,6 +3296,13 @@
       "area": "Org chart canvas",
       "kind": "description",
       "text": "Moved selected node {direction, select, up {up} down {down} left {left} other {right}}. New position, x: {x}, y: {y}"
+    },
+    {
+      "key": "brief.orgChartCanvas.seatRole",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "seat"
     },
     {
       "key": "brief.orgChartCanvas.zoomIn",
@@ -38505,7 +38526,7 @@
       "page": "Reports",
       "area": "Researcher performance card",
       "kind": "control",
-      "text": "{count}/day"
+      "text": "{rate}/day"
     },
     {
       "key": "reports.researcherPerformanceCard.perWeek",
@@ -43716,6 +43737,13 @@
       "text": "Choose a profile photo"
     },
     {
+      "key": "settings.profileIdentityRow.membership",
+      "page": "Settings",
+      "area": "Profile identity row",
+      "kind": "control",
+      "text": "{roles}{dated, select, yes { · joined {date}} other {}}"
+    },
+    {
       "key": "settings.profileIdentityRow.removePhoto",
       "page": "Settings",
       "area": "Profile identity row",
@@ -46866,6 +46894,48 @@
       "text": "C-Suite"
     },
     {
+      "key": "shared.sortable.cancelled",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "Dragging was cancelled. The item was dropped."
+    },
+    {
+      "key": "shared.sortable.dropped",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "The item was dropped."
+    },
+    {
+      "key": "shared.sortable.instructions",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "help",
+      "text": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel."
+    },
+    {
+      "key": "shared.sortable.moved",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "The item was moved."
+    },
+    {
+      "key": "shared.sortable.pickedUp",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "Picked up an item."
+    },
+    {
+      "key": "shared.sortable.role",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "control",
+      "text": "sortable"
+    },
+    {
       "key": "shared.timeZones.amman",
       "page": "Across the app",
       "area": "Time zones",
@@ -48018,7 +48088,7 @@
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "control",
-      "text": "as {role}"
+      "text": "as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}"
     },
     {
       "key": "signIn.acceptInvitePage.checkingYourInvitation",
@@ -48067,7 +48137,7 @@
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "control",
-      "text": "{inviter} invited you as {role}"
+      "text": "{inviter} invited you as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}"
     },
     {
       "key": "signIn.acceptInvitePage.itMayHaveAlreadyBeen",
@@ -48193,7 +48263,7 @@
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "control",
-      "text": "You were invited as {role}"
+      "text": "You were invited as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}"
     },
     {
       "key": "signIn.authShell.byContinuingYouAgreeTo",

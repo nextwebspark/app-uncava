@@ -8,7 +8,7 @@ import { Button, CardsSkeleton, useToast } from "../../../components/ui";
 import { cn } from "../../../lib/cn";
 import { messageFor } from "../../../lib/errorCodes";
 import { moveItem } from "../../../lib/moveItem";
-import { useSortableSensors, VERTICAL_LIST_MODIFIERS } from "../../../lib/sortableSensors";
+import { useSortableSensors, VERTICAL_LIST_MODIFIERS, sortableAccessibility } from "../../../lib/sortableSensors";
 import * as tasksApi from "../../tasks/api/tasksApi";
 import type { TaskPreset, TaskPresetChange, TaskPresetDraft } from "../../tasks/api/types";
 import {
@@ -177,6 +177,7 @@ export function SettingsTaskPresetsPage() {
               <span className="w-[30px]" />
             </div>
             <DndContext
+              accessibility={sortableAccessibility()}
               sensors={sensors}
               collisionDetection={closestCenter}
               modifiers={VERTICAL_LIST_MODIFIERS}

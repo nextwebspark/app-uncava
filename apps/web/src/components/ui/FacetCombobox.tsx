@@ -68,7 +68,6 @@ export function FacetCombobox({
   onChange,
 }: {
   listId: string;
-  /** Plural, lower-case — it names the input, its placeholder and the clear button. */
   /** What it lists; its words choose by it. @untranslated A select key. */
   kind: "sectors" | "countries" | "workspaces";
   /** The chosen wire value, or "" for nothing recorded. */

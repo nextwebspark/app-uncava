@@ -94,5 +94,19 @@ export const sharedWording = defineWording(
       text: "Something went wrong on our side. Try again, or contact support and quote reference {reference}.",
     },
     "failure.fieldProblem": { kind: "error", area: "Failures", text: "{field}: {message}" },
+    "sortable.instructions": {
+      kind: "help",
+      area: "Sortable lists",
+      text: "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+    },
+    "sortable.pickedUp": { kind: "description", area: "Sortable lists", text: "Picked up an item." },
+    "sortable.moved": { kind: "description", area: "Sortable lists", text: "The item was moved." },
+    "sortable.dropped": { kind: "description", area: "Sortable lists", text: "The item was dropped." },
+    "sortable.cancelled": {
+      kind: "description",
+      area: "Sortable lists",
+      text: "Dragging was cancelled. The item was dropped.",
+    },
+    "sortable.role": { kind: "control", area: "Sortable lists", text: "sortable" },
   },
 );

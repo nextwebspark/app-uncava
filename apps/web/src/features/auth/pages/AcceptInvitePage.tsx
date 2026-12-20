@@ -11,7 +11,7 @@ import { useAuth } from "../AuthProvider";
 import * as authApi from "../api/authApi";
 import type { InvitationPreview } from "../api/types";
 import { acceptInviteSchema, type AcceptInviteValues } from "../schemas";
-import { formatInstantDate, titleCase } from "../../../lib/format";
+import { formatInstantDate } from "../../../lib/format";
 import { LegalConsent } from "../components/LegalConsent";
 import { OAuthButtons } from "../components/OAuthButtons";
 import { landingAfterJoining } from "../../projects/lib/landingAfterJoining";
@@ -302,7 +302,7 @@ function ServerDerivedArrival() {
               <div className="min-w-0 flex-1">
                 <div className="truncate text-body font-medium">{candidate.workspaceName}</div>
                 <div className="font-mono text-meta text-u-text3">
-                  {signInWording.text("acceptInvitePage.asRole", { role: titleCase(candidate.role) })}
+                  {signInWording.text("acceptInvitePage.asRole", { role: candidate.role })}
                 </div>
               </div>
               <Button
@@ -439,7 +439,7 @@ function ConfirmAddressFirst({ email }: { email: string }) {
 
 /** "Alok invited you as Member", or "You were invited as Member" when the inviter is unknown. */
 function invitedAs(invitation: Pick<InvitationPreview, "inviterName" | "role">): string {
-  const role = titleCase(invitation.role);
+  const role = invitation.role;
   return invitation.inviterName
     ? signInWording.text("acceptInvitePage.inviterInvitedYouAs", { inviter: invitation.inviterName, role })
     : signInWording.text("acceptInvitePage.youWereInvitedAs", { role });

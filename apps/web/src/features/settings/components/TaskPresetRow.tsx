@@ -1,3 +1,4 @@
+import { sortableAttributes } from "../../../lib/sortableSensors";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { ReactNode } from "react";
@@ -51,7 +52,7 @@ export function TaskPresetRow({
   onEdit: (focus: PresetEditorFocus) => void;
   onRetire: () => void;
 }) {
-  const sortable = useSortable({ id: preset.id });
+  const sortable = useSortable({ id: preset.id, attributes: sortableAttributes() });
   const menu = useDropdownMenu();
 
   const choose = (act: () => void) => {

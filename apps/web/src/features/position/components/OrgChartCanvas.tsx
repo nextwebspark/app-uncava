@@ -120,6 +120,7 @@ function OrgChart({ chart, roleTitle, onChange }: OrgChartCanvasProps) {
         return {
           id: seat.nodeId,
           type: "orgSeat",
+          domAttributes: { "aria-roledescription": briefWording.text("orgChartCanvas.seatRole") },
           position: {
             x: seat.canvasX ?? fallback.x,
             y: seat.canvasY ?? fallback.y,
@@ -140,18 +141,28 @@ function OrgChart({ chart, roleTitle, onChange }: OrgChartCanvasProps) {
     [chart, layout, roleTitle, patch, addChild, addParent, remove],
   );
 
-  const edges: Edge[] = useMemo(
-    () =>
-      chart
-        .filter((seat) => seat.parentNodeId !== null)
-        .map((seat) => ({
+  const edges: Edge[] = useMemo(() => {
+    const titleOf = (seat: OrgNode | undefined) => (seat?.mandateSeat ? roleTitle : (seat?.title ?? "")).trim();
+    return chart
+      .filter((seat) => seat.parentNodeId !== null)
+      .map((seat) => {
+        const child = titleOf(seat);
+        const parent = titleOf(chart.find((one) => one.nodeId === seat.parentNodeId));
+        return {
           id: `${seat.parentNodeId}-${seat.nodeId}`,
           source: seat.parentNodeId as string,
           target: seat.nodeId,
           type: "smoothstep",
-        })),
-    [chart],
-  );
+          ariaLabel: briefWording.text("orgChartCanvas.reportingLine", {
+            childNamed: child ? "yes" : "no",
+            child,
+            parentNamed: parent ? "yes" : "no",
+            parent,
+          }),
+          domAttributes: { "aria-roledescription": briefWording.text("orgChartCanvas.lineRole") },
+        };
+      });
+  }, [chart, roleTitle]);
 
   const handleNodesChange = useCallback(
     (changes: NodeChange<Node<OrgSeatData>>[]) => {

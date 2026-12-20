@@ -620,5 +620,12 @@ export const briefWording = defineWording(
       text: "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel.",
     },
     "orgChartCanvas.handleLabel": { kind: "control", area: "Org chart canvas", text: "Handle" },
+    "orgChartCanvas.reportingLine": {
+      kind: "control",
+      area: "Org chart canvas",
+      text: "{childNamed, select, yes {{child}} other {An untitled seat}} reports to {parentNamed, select, yes {{parent}} other {an untitled seat}}",
+    },
+    "orgChartCanvas.seatRole": { kind: "control", area: "Org chart canvas", text: "seat" },
+    "orgChartCanvas.lineRole": { kind: "control", area: "Org chart canvas", text: "reporting line" },
   },
 );

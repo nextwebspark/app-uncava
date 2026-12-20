@@ -6,7 +6,7 @@ import { PageHeader } from "../../../components/layout/PageHeader";
 import { Button, CardsSkeleton, Input, useToast } from "../../../components/ui";
 import { messageFor } from "../../../lib/errorCodes";
 import { moveItem } from "../../../lib/moveItem";
-import { useSortableSensors, VERTICAL_LIST_MODIFIERS } from "../../../lib/sortableSensors";
+import { useSortableSensors, VERTICAL_LIST_MODIFIERS, sortableAccessibility } from "../../../lib/sortableSensors";
 import { useAuth } from "../../auth/AuthProvider";
 import { liveStages } from "../../candidates/lib/pipelineStatus";
 import * as pipelineApi from "../../workspace/api/pipelineApi";
@@ -123,6 +123,7 @@ export function PipelineStagesPage() {
             </Button>
           </div>
           <DndContext
+            accessibility={sortableAccessibility()}
             sensors={sensors}
             collisionDetection={closestCenter}
             modifiers={VERTICAL_LIST_MODIFIERS}

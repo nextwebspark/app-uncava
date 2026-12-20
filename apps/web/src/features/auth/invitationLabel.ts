@@ -1,5 +1,5 @@
 import { ApiRequestError } from "../../lib/apiClient";
-import { titleCase } from "../../lib/format";
+import { workspaceRoleLabel } from "../workspace/lib/vocabulary";
 import type { WorkspaceVocabulary } from "../workspace/lib/vocabulary";
 import type { PendingInvitation } from "./api/types";
 import { signInWording } from "./wording";
@@ -14,7 +14,7 @@ export function isInvitationHere(invitation: PendingInvitation, currentWorkspace
 
 /** The role an invitation grants, in the words the screen uses: "Member", "Admin", or the workspace's contact word. */
 export function invitationRoleWord(invitation: PendingInvitation, vocabulary: WorkspaceVocabulary): string {
-  return invitation.role === "CLIENT" ? vocabulary.contact : titleCase(invitation.role);
+  return invitation.role === "CLIENT" ? vocabulary.contact : workspaceRoleLabel(invitation.role);
 }
 
 /** How a pending invitation reads in a menu: "Invited to Northgate", or "Invited as Member here". */
