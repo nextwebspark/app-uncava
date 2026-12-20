@@ -1,7 +1,9 @@
+import { formatCurrencyAmount } from "../../../lib/language/format";
 import { ApiRequestError } from "../../../lib/apiClient";
 import { formatNumber } from "../../../lib/format";
 import type { Billing, BillingInterval, BillingPlanOffer, FairUseKind } from "../api/types";
 import { formatDate, formatShortDate } from "../../../lib/datetime";
+import { billingWording } from "../wording";
 
 export type CreditTone = "warn" | "out";
 
@@ -21,7 +23,7 @@ export function trialOf(billing: Billing, now: number = Date.now()): Trial | nul
 }
 
 export function daysLeftLabel(days: number): string {
-  return days === 1 ? "1 day left" : `${days} days left`;
+  return billingWording.text("billingView.days", { days });
 }
 
 /**
@@ -33,14 +35,14 @@ export function creditChipOf(billing: Billing): CreditChip | null {
   if (!billing.enforced) return null;
   const trial = trialOf(billing);
   if (trial?.ended) {
-    return { kind: "trial", tone: "out", label: "Trial ended", shortLabel: "Ended", credits: null };
+    return { kind: "trial", tone: "out", label: billingWording.text("billingView.trialEnded"), shortLabel: billingWording.text("billingView.ended"), credits: null };
   }
   const credits = creditsLineOf(billing.credits);
   if (trial) {
     return {
       kind: "trial",
       tone: trial.daysLeft <= 3 ? "warn" : "trial",
-      label: `Trial · ${daysLeftLabel(trial.daysLeft)}`,
+      label: billingWording.text("billingView.trialDaysLeftLabel", { daysLeftLabel: daysLeftLabel(trial.daysLeft) }),
       shortLabel: `${trial.daysLeft}d`,
       credits,
     };
@@ -60,9 +62,9 @@ function creditsLineOf(credits: Billing["credits"]): CreditsLine | null {
     case "OK":
       return null;
     case "OUT":
-      return { tone: "out", label: "Out of contact credits" };
+      return { tone: "out", label: billingWording.text("billingView.outOfContactCredits") };
     default:
-      return { tone: "warn", label: `${formatNumber(credits.left)} contact credits left` };
+      return { tone: "warn", label: billingWording.text("billingView.leftContactCreditsLeft", { left: formatNumber(credits.left) }) };
   }
 }
 
@@ -91,17 +93,29 @@ export type BuyOption =
   | { kind: "plans"; label: string }
   | { kind: "contact"; label: string; href: string };
 
+/** @untranslated The subjects of an email to Uncava's billing team, who read English. */
+const MAIL_SUBJECTS = {
+  choosePlan: "Choose a plan",
+  moreCredits: "More contact credits",
+  changePlan: "Change plan",
+} as const;
+
+/** @untranslated An email to Uncava's billing team, who read English. */
+function planSubject(name: string): string {
+  return `${name} plan`;
+}
+
 export function buyOptionOf(billing: Billing, isAdmin: boolean): BuyOption | null {
   if (!isAdmin || !billing.plan) return null;
   if (billing.trialEndsAt) {
     return billing.stripeOffered && billing.plans.length > 0
-      ? { kind: "plans", label: "Choose a plan" }
-      : { kind: "contact", label: "Contact Uncava", href: mailtoBilling(billing, "Choose a plan") };
+      ? { kind: "plans", label: billingWording.text("common.chooseAPlan") }
+      : { kind: "contact", label: billingWording.text("common.contactUncava"), href: mailtoBilling(billing, MAIL_SUBJECTS.choosePlan) };
   }
   if (paysByCard(billing) && billing.packs.length > 0) {
-    return { kind: "buy", label: "Buy more credits" };
+    return { kind: "buy", label: billingWording.text("common.buyMoreCredits") };
   }
-  return { kind: "contact", label: "Contact Uncava", href: mailtoBilling(billing, "More contact credits") };
+  return { kind: "contact", label: billingWording.text("common.contactUncava"), href: mailtoBilling(billing, MAIL_SUBJECTS.moreCredits) };
 }
 
 /** How an admin changes the plan: the plans dialog where Stripe takes payment, or a word to Uncava where it does not. */
@@ -110,10 +124,10 @@ export type PlanOption = { kind: "plans"; label: string } | { kind: "contact"; l
 export function planOptionOf(billing: Billing, isAdmin: boolean): PlanOption | null {
   if (!isAdmin) return null;
   if (!billing.stripeOffered || billing.status === "INVOICED" || billing.plans.length === 0) {
-    return { kind: "contact", label: "Contact Uncava", href: mailtoBilling(billing, billing.plan ? "Change plan" : "Choose a plan") };
+    return { kind: "contact", label: billingWording.text("common.contactUncava"), href: mailtoBilling(billing, billing.plan ? MAIL_SUBJECTS.changePlan : MAIL_SUBJECTS.choosePlan) };
   }
-  if (billing.trialEndsAt) return { kind: "plans", label: "Choose a plan" };
-  return { kind: "plans", label: hasLivePlan(billing) ? "Change plan" : "See plans" };
+  if (billing.trialEndsAt) return { kind: "plans", label: billingWording.text("common.chooseAPlan") };
+  return { kind: "plans", label: hasLivePlan(billing) ? billingWording.text("billingView.changePlan") : billingWording.text("common.seePlans") };
 }
 
 /** Whether Stripe bills this workspace by card now: its plan is then changed in the Customer Portal. */
@@ -133,13 +147,13 @@ export type PlanChoice =
   | { kind: "portal"; label: string };
 
 export function planChoiceOf(billing: Billing, offer: BillingPlanOffer, interval: BillingInterval): PlanChoice {
-  if (offer.custom) return { kind: "talk", label: "Talk to us", href: mailtoBilling(billing, `${offer.name} plan`) };
+  if (offer.custom) return { kind: "talk", label: billingWording.text("common.talkToUs"), href: mailtoBilling(billing, planSubject(offer.name)) };
   if (paysByCard(billing)) {
-    if (billing.plan?.code !== offer.code) return { kind: "portal", label: `Switch to ${offer.name}` };
-    if (billing.interval === interval) return { kind: "current", label: "Current plan" };
-    return { kind: "portal", label: interval === "ANNUAL" ? "Switch to yearly" : "Switch to monthly" };
+    if (billing.plan?.code !== offer.code) return { kind: "portal", label: billingWording.text("billingView.switchToName", { name: offer.name }) };
+    if (billing.interval === interval) return { kind: "current", label: billingWording.text("billingView.currentPlan") };
+    return { kind: "portal", label: interval === "ANNUAL" ? billingWording.text("billingView.switchToYearly") : billingWording.text("billingView.switchToMonthly") };
   }
-  return { kind: "checkout", label: `Choose ${offer.name}`, available: offer.checkoutIntervals.includes(interval) };
+  return { kind: "checkout", label: billingWording.text("billingView.chooseName", { name: offer.name }), available: offer.checkoutIntervals.includes(interval) };
 }
 
 /** A staff seat's price a month on the workspace's plan, or null where its price is agreed with Uncava. */
@@ -149,12 +163,12 @@ export function seatCostOf(billing: Billing): number | null {
 }
 
 const CARD_BRANDS: Record<string, string> = {
-  american_express: "Amex",
-  cartes_bancaires: "Cartes Bancaires",
-  diners_club: "Diners Club",
+  get american_express() { return billingWording.text("billingView.amex"); },
+  get cartes_bancaires() { return billingWording.text("billingView.cartesBancaires"); },
+  get diners_club() { return billingWording.text("billingView.dinersClub"); },
   eftpos_australia: "eftpos",
   jcb: "JCB",
-  union_pay: "UnionPay",
+  get union_pay() { return billingWording.text("billingView.unionPay"); },
 };
 
 /** Stripe's display brand → what the card says: "visa" → "Visa", "american_express" → "Amex". */
@@ -237,64 +251,61 @@ export function billingBannerOf(billing: Billing, isAdmin: boolean): BillingBann
   if (billing.status === "PAST_DUE") {
     return {
       tone: "red",
-      title: "We couldn't take this month's payment",
-      body: `The card will be tried again. Everything keeps working until then.${isAdmin ? "" : " An admin can update the card."}`,
+      title: billingWording.text("billingView.weCouldntTakeThisMonths"),
+      body: isAdmin
+        ? billingWording.text("billingView.theCardWillBeTried")
+        : billingWording.text("billingView.theCardWillBeTriedAgain"),
       action: null,
     };
   }
   if (trial?.ended) {
     return {
       tone: "red",
-      title: "Your trial has ended",
-      body:
-        "Everything your team mapped is still here. Finding contacts, search and AI start again once " +
-        `${isAdmin ? "you choose" : "an admin chooses"} a plan.`,
+      title: billingWording.text("common.yourTrialHasEnded"),
+      body: billingWording.text("billingView.trialEndedBody", { admin: isAdmin ? "yes" : "no" }),
       action: buyOptionOf(billing, isAdmin),
     };
   }
   if (trial && credits.level === "OUT") {
     return {
       tone: "red",
-      title: "Your trial's contact credits are used up",
-      body: `Choose a plan to get a month of credits at once. Search and AI keep working until ${formatResetDate(trial.endsAt)}.`,
+      title: billingWording.text("billingView.yourTrialsContactCreditsAre"),
+      body: billingWording.text("billingView.chooseAPlanToGet", { resetDate: formatResetDate(trial.endsAt) }),
       action: buyOptionOf(billing, isAdmin),
     };
   }
   if (billing.plan && credits.level === "OUT") {
     return {
       tone: "red",
-      title: "This month's contact credits are used up",
-      body:
-        `Finding emails and phones is paused until ${isAdmin ? "you add more" : "an admin adds more"} ` +
-        `or the credits reset on ${resets}. Everything else keeps working.`,
+      title: billingWording.text("billingView.thisMonthsContactCreditsAre"),
+      body: billingWording.text("billingView.creditsOutBody", { admin: isAdmin ? "yes" : "no", resets }),
       action: buyOptionOf(billing, isAdmin),
     };
   }
   if (billing.plan && (credits.level === "EIGHTY" || credits.level === "NINETY")) {
     return {
       tone: "warn",
-      title: `${credits.usedPercent}% of this month's contact credits used`,
-      body: `${formatNumber(credits.left)} left until they reset on ${resets}.`,
+      title: billingWording.text("billingView.usedPercentOfThisMonthsContact", { usedPercent: credits.usedPercent }),
+      body: billingWording.text("billingView.leftLeftUntilTheyReset", { left: formatNumber(credits.left), resets }),
       action: buyOptionOf(billing, isAdmin),
     };
   }
   if (trial) {
     return {
       tone: trial.daysLeft <= 3 ? "warn" : "info",
-      title: `${billing.plan?.name ?? "Pro"} trial · ${daysLeftLabel(trial.daysLeft)}`,
-      body:
-        `Your trial ends on ${formatResetDate(trial.endsAt)}. ` +
-        (isAdmin
-          ? "Choose a plan any time to keep finding contacts, searching and using AI after that."
-          : "An admin can choose a plan to keep everything working after that."),
+      title: billingWording.text("billingView.nameTrialDaysLeftLabel", {
+        name: billing.plan?.name ?? billingWording.text("billingView.pro"),
+        daysLeftLabel: daysLeftLabel(trial.daysLeft),
+      }),
+      body: billingWording.text("billingView.trialEndsBody", { date: formatResetDate(trial.endsAt), admin: isAdmin ? "yes" : "no" }),
       action: buyOptionOf(billing, isAdmin),
     };
   }
   if (billing.status === "INVOICED") {
     return {
       tone: "info",
-      title: "Paid by invoice",
-      body: `Uncava invoices this workspace each month. Write to ${billing.contactEmail} to change the plan or add credits.`,
+      title: billingWording.text("billingView.paidByInvoice"),
+      body: billingWording.text("billingView.uncavaInvoicesThisWorkspaceEach", { contactEmail: billing.contactEmail }),
       action: null,
     };
   }
@@ -304,10 +315,10 @@ export function billingBannerOf(billing: Billing, isAdmin: boolean): BillingBann
 /** Fils → "AED 499", or "AED 499.50" where there are fils to show. */
 export function formatAed(fils: number): string {
   const dirhams = fils / 100;
-  return `AED ${formatNumber(dirhams, {
+  return formatCurrencyAmount("AED", dirhams, {
     minimumFractionDigits: Number.isInteger(dirhams) ? 0 : 2,
     maximumFractionDigits: 2,
-  })}`;
+  });
 }
 
 /** An instant → "1 Nov" in the person's date format. In UTC, because the billing month is counted in UTC. */
@@ -326,6 +337,7 @@ export function mailtoBilling(billing: Billing, subject: string): string {
 }
 
 /** What each fair-use kind is called where it is pressed. */
+/** @untranslated The subject of an email to Uncava's billing team, who read English. */
 export const FAIR_USE_FEATURES: Record<FairUseKind, string> = {
   PEOPLE_SEARCH_PAGE: "People Search",
   SOURCING_RUN: "Find executives",
@@ -333,6 +345,11 @@ export const FAIR_USE_FEATURES: Record<FairUseKind, string> = {
   OUTREACH_OPENER: "Writing outreach openers",
   ASSISTANT_ASK: "The assistant",
 };
+
+/** @untranslated The subject of an email to Uncava's billing team, who read English. */
+export function fairUseSubjectOf(use: FairUseKind | null): string {
+  return `More fair use for ${use ? FAIR_USE_FEATURES[use] : "This feature"}`;
+}
 
 /** A refusal one of the billing sheets answers, read off the problem the server sent. */
 export type BillingRefusal =
@@ -373,5 +390,5 @@ export function shownPricesOf(billing: Billing | undefined): Billing["prices"] |
 }
 
 export function creditsLabel(credits: number): string {
-  return `${formatNumber(credits)} ${credits === 1 ? "credit" : "credits"}`;
+  return billingWording.text("billingView.creditsPrice", { credits: formatNumber(credits), count: credits });
 }

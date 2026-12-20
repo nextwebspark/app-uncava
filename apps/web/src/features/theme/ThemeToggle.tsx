@@ -1,4 +1,5 @@
 import { useTheme } from "./useTheme";
+import { themeWording } from "./wording";
 
 /**
  * Sun/moon switch.
@@ -17,8 +18,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       // The label names the *destination*, not the current state — a button that says "dark mode" while
       // in dark mode reads as a description to a screen reader, not an action.
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      title={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={dark ? themeWording.text("themeToggle.switchToLightMode") : themeWording.text("themeToggle.switchToDarkMode")}
+      title={dark ? themeWording.text("themeToggle.switchToLightMode") : themeWording.text("themeToggle.switchToDarkMode")}
       className={`grid size-7 place-items-center rounded-lg border border-u-border-strong bg-u-raised text-u-text3 outline-none transition hover:text-u-text focus-visible:ring-2 focus-visible:ring-u-accent ${className ?? ""}`}
     >
       {dark ? (

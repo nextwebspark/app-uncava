@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import * as pipelineApi from "../api/pipelineApi";
 import type { PipelineCatalog, PipelineStatus, StatusAutomation, StatusAutomationTrigger } from "../api/types";
+import { workspaceWording } from "../wording";
 
 export interface AutomationTriggerCopy {
   trigger: StatusAutomationTrigger;
@@ -11,9 +12,21 @@ export interface AutomationTriggerCopy {
 }
 
 export const AUTOMATION_TRIGGERS: readonly AutomationTriggerCopy[] = [
-  { trigger: "emailSent", when: "An outreach email is sent", short: "Email sent" },
-  { trigger: "replied", when: "They reply to outreach", short: "Reply" },
-  { trigger: "callBooked", when: "A call is booked", short: "Call booked" },
+  {
+    trigger: "emailSent",
+    get when() { return workspaceWording.text("statusAutomation.anOutreachEmailIsSent"); },
+    get short() { return workspaceWording.text("statusAutomation.emailSent"); },
+  },
+  {
+    trigger: "replied",
+    get when() { return workspaceWording.text("statusAutomation.theyReplyToOutreach"); },
+    get short() { return workspaceWording.text("statusAutomation.reply"); },
+  },
+  {
+    trigger: "callBooked",
+    get when() { return workspaceWording.text("statusAutomation.aCallIsBooked"); },
+    get short() { return workspaceWording.text("statusAutomation.callBooked"); },
+  },
 ];
 
 export function triggerCopyOf(trigger: StatusAutomationTrigger): AutomationTriggerCopy {

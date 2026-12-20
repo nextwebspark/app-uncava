@@ -80,14 +80,14 @@ export function SettingsWebhooksPage() {
   const addButton = (
     <Button size="sm" onClick={handleOpenAdd} className="whitespace-nowrap">
       <Icon d={ICONS.plus} size={15} />
-      Add endpoint
+      {webhooksWording.text("common.addEndpoint")}
     </Button>
   );
 
   return (
     <>
       <PageHeader
-        title="Webhooks"
+        title={webhooksWording.text("settingsWebhooksPage.webhooks")}
         subtitle={webhooksWording.text("settingsWebhooksPage.tellYourAtsHrisOr")}
         action={endpoints.isSuccess && rows.length > 0 ? addButton : undefined}
       />
@@ -122,14 +122,14 @@ export function SettingsWebhooksPage() {
           <span className="mx-auto mb-3 grid size-10 place-items-center rounded-u-card bg-u-accent-tint text-u-accent">
             <Icon d={ICONS.webhook} size={18} />
           </span>
-          <div className="text-body font-semibold">No webhooks yet</div>
+          <div className="text-body font-semibold">{webhooksWording.text("settingsWebhooksPage.noWebhooksYet")}</div>
           <div className="mx-auto mt-1.5 max-w-[440px] font-mono text-note text-u-text3">
             {webhooksWording.text("settingsWebhooksPage.addAnHttpsAddressAnd")}
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3.5">
             {addButton}
             <a href={DOCS_URL} target="_blank" rel="noreferrer" className="text-note font-medium text-u-accent">
-              Read the webhook docs ↗
+              {webhooksWording.text("settingsWebhooksPage.readTheWebhookDocs")}
             </a>
           </div>
         </div>
@@ -147,24 +147,24 @@ export function SettingsWebhooksPage() {
                       off ? "bg-u-offlimits-tint text-u-offlimits" : "bg-u-direct-tint text-u-direct",
                     )}
                   >
-                    {off ? "Switched off" : "Active"}
+                    {off ? webhooksWording.text("settingsWebhooksPage.switchedOff") : webhooksWording.text("settingsWebhooksPage.active")}
                   </span>
                   <span className="ms-auto flex flex-wrap items-center gap-0.5">
-                    <RowAction label="Deliveries" onClick={() => setDeliveriesOf(endpoint)} />
+                    <RowAction label={webhooksWording.text("settingsWebhooksPage.deliveries")} onClick={() => setDeliveriesOf(endpoint)} />
                     <RowAction
-                      label="Send test event"
+                      label={webhooksWording.text("settingsWebhooksPage.sendTestEvent")}
                       onClick={() => test.mutate(endpoint.id)}
                       disabled={test.isPending}
                     />
                     {off && (
                       <RowAction
-                        label="Turn on"
+                        label={webhooksWording.text("settingsWebhooksPage.turnOn")}
                         tone="accent"
                         onClick={() => turnOn.mutate(endpoint.id)}
                         disabled={turnOn.isPending}
                       />
                     )}
-                    <RowAction label="Delete" tone="danger" onClick={() => setDeleting(endpoint)} />
+                    <RowAction label={webhooksWording.text("settingsWebhooksPage.delete")} tone="danger" onClick={() => setDeleting(endpoint)} />
                   </span>
                 </div>
                 <div className="mt-1 font-mono text-meta text-u-text3">{addedLineOf(endpoint)}</div>
@@ -183,16 +183,15 @@ export function SettingsWebhooksPage() {
       )}
 
       <p className="mx-0.5 mt-3 max-w-[620px] font-mono text-meta text-u-text3">
-        A message names what changed and who changed it — never a note, a document, a task or a contact. Check its{" "}
-        <code>webhook-signature</code> header with the endpoint's signing secret before trusting it.{" "}
-        <a href={DOCS_URL} target="_blank" rel="noreferrer" className="text-u-accent">
-          Webhook docs ↗
-        </a>
+        {webhooksWording.rich("settingsWebhooksPage.aMessageNamesWhatChanged", {}, {
+          code: (chunks) => <code>{chunks}</code>,
+          link: (chunks) => <a href={DOCS_URL} target="_blank" rel="noreferrer" className="text-u-accent">{chunks}</a>,
+        })}
       </p>
 
       {adding && (
         <AddWebhookDialog
-          workspaceName={user?.workspace?.name ?? "the workspace"}
+          workspaceName={user?.workspace?.name ?? webhooksWording.text("settingsWebhooksPage.theWorkspace")}
           adding={add.isPending}
           error={add.error}
           onAdd={(endpoint) => add.mutate(endpoint)}
@@ -205,8 +204,8 @@ export function SettingsWebhooksPage() {
       {deliveriesOf && <WebhookDeliveriesDialog endpoint={deliveriesOf} onClose={() => setDeliveriesOf(null)} />}
       <ConfirmDialog
         open={deleting != null}
-        title="Delete this endpoint?"
-        confirmLabel="Delete endpoint"
+        title={webhooksWording.text("settingsWebhooksPage.deleteThisEndpoint")}
+        confirmLabel={webhooksWording.text("settingsWebhooksPage.deleteEndpoint")}
         pending={remove.isPending}
         onConfirm={() => deleting && remove.mutate(deleting)}
         onClose={() => setDeleting(null)}

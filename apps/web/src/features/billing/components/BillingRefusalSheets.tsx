@@ -1,3 +1,4 @@
+import { formatNumber } from "../../../lib/format";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button, Modal } from "../../../components/ui";
@@ -11,8 +12,7 @@ import { PlansDialog } from "./PlansDialog";
 import {
   billingRefusalOf,
   buyOptionOf,
-  creditsLabel,
-  FAIR_USE_FEATURES,
+  fairUseSubjectOf,
   formatBillingDate,
   formatResetDate,
   mailtoBilling,
@@ -22,6 +22,7 @@ import {
 } from "../lib/billingView";
 import { useIsWorkspaceAdmin } from "../../auth/useIsWorkspaceAdmin";
 import { useBilling } from "../lib/useBilling";
+import { billingWording } from "../wording";
 
 /**
  * The out-of-credits, trial-ended and fair-use sheets, opened by a 402 `INSUFFICIENT_CREDITS` or `TRIAL_ENDED`, or a
@@ -73,17 +74,15 @@ function OutOfCreditsSheet({
   const { admin, settled } = useFirstAdmin(!isAdmin);
   const resetsAt = billing.data?.credits.resetsAt ?? refusal.resetsAt;
 
-  const cost = refusal.required !== null ? `This find needs ${creditsLabel(refusal.required)}` : "This find needs credits";
-  const body =
-    `${cost} and this month's are used up. Nothing was spent.` +
-    (resetsAt ? ` They reset on ${formatResetDate(resetsAt)}.` : "") +
-    (isAdmin
-      ? ""
-      : admin
-        ? ` Only an admin can add more — ${admin.fullName}.`
-        : settled
-          ? " Only your workspace admin can add more. If you can't reach them, contact us."
-          : " Only an admin can add more.");
+  const body = billingWording.text("billingRefusalSheets.creditsBody", {
+    needs: refusal.required !== null ? "yes" : "no",
+    required: refusal.required ?? 0,
+    credits: formatNumber(refusal.required ?? 0),
+    reset: resetsAt ? "yes" : "no",
+    date: resetsAt ? formatResetDate(resetsAt) : "",
+    who: isAdmin ? "self" : admin ? "named" : settled ? "unknown" : "pending",
+    admin: admin?.fullName ?? "",
+  });
 
   const primary = (
     <MoreCreditsAction
@@ -91,13 +90,13 @@ function OutOfCreditsSheet({
       billing={billing.data}
       admin={admin}
       adminSettled={settled}
-      subject="Contact credits are used up"
+      about="credits"
       onClose={onClose}
       onOpen={onOpen}
     />
   );
 
-  return <RefusalSheet title="No contact credits left" body={body} primary={primary} onClose={onClose} />;
+  return <RefusalSheet title={billingWording.text("billingRefusalSheets.noContactCreditsLeft")} body={body} primary={primary} onClose={onClose} />;
 }
 
 function TrialEndedSheet({
@@ -114,16 +113,12 @@ function TrialEndedSheet({
   const { admin, settled } = useFirstAdmin(!isAdmin);
   const endedAt = billing.data?.trialEndsAt ?? refusal.endedAt;
 
-  const body =
-    `Your trial ended${endedAt ? ` on ${formatBillingDate(endedAt)}` : ""}. Everything your team mapped is still ` +
-    "here; finding contacts, search and AI start again once " +
-    (isAdmin
-      ? "you choose a plan."
-      : admin
-        ? `an admin chooses a plan — ${admin.fullName}.`
-        : settled
-          ? "your workspace admin chooses a plan. If you can't reach them, contact us."
-          : "an admin chooses a plan.");
+  const body = billingWording.text("billingRefusalSheets.trialEndedBody", {
+    dated: endedAt ? "yes" : "no",
+    date: endedAt ? formatBillingDate(endedAt) : "",
+    who: isAdmin ? "self" : admin ? "named" : settled ? "unknown" : "pending",
+    admin: admin?.fullName ?? "",
+  });
 
   const primary = (
     <MoreCreditsAction
@@ -131,13 +126,13 @@ function TrialEndedSheet({
       billing={billing.data}
       admin={admin}
       adminSettled={settled}
-      subject="Our Uncava trial has ended"
+      about="trial"
       onClose={onClose}
       onOpen={onOpen}
     />
   );
 
-  return <RefusalSheet title="Your trial has ended" body={body} primary={primary} onClose={onClose} />;
+  return <RefusalSheet title={billingWording.text("common.yourTrialHasEnded")} body={body} primary={primary} onClose={onClose} />;
 }
 
 function DialogFromSheet({ dialog, onClose }: { dialog: NextDialog; onClose: () => void }) {
@@ -154,12 +149,18 @@ function DialogFromSheet({ dialog, onClose }: { dialog: NextDialog; onClose: () 
  * An admin's way to more credits — the packs, or the plans on a trial — or a member's way to ask an admin for them;
  * with no admin to ask, Uncava, so the sheet never offers only "Not now".
  */
+/** @untranslated The subjects of an email to Uncava's billing team, who read English. */
+const REFUSAL_SUBJECTS = {
+  credits: "Contact credits are used up",
+  trial: "Our Uncava trial has ended",
+} as const;
+
 function MoreCreditsAction({
   isAdmin,
   billing,
   admin,
   adminSettled,
-  subject,
+  about,
   onClose,
   onOpen,
 }: {
@@ -167,8 +168,8 @@ function MoreCreditsAction({
   billing: Billing | undefined;
   admin: Member | null;
   adminSettled: boolean;
-  /** The email's subject, saying which refusal it is about. */
-  subject: string;
+  /** Which refusal the email is about. @untranslated A select key. */
+  about: "credits" | "trial";
   onClose: () => void;
   onOpen: (dialog: NextDialog) => void;
 }) {
@@ -176,15 +177,14 @@ function MoreCreditsAction({
     if (!admin) {
       if (!adminSettled || !billing) return null;
       return (
-        <PrimaryLink href={mailtoBilling(billing, subject)} onClick={onClose}>
-          Contact Uncava
+        <PrimaryLink href={mailtoBilling(billing, REFUSAL_SUBJECTS[about])} onClick={onClose}>
+          {billingWording.text("common.contactUncava")}
         </PrimaryLink>
       );
     }
-    const askFor = billing && trialOf(billing) ? "choose a plan" : "add more";
     return (
-      <PrimaryLink href={askAdminHref(admin.email, subject)} onClick={onClose}>
-        Ask {admin.fullName.split(" ")[0]} to {askFor}
+      <PrimaryLink href={askAdminHref(admin.email, billingWording.text("billingRefusalSheets.askAdminSubject", { about }))} onClick={onClose}>
+        {billingWording.text("billingRefusalSheets.askSplitToAskFor", { name: admin.fullName.split(" ")[0], ask: billing && trialOf(billing) ? "plan" : "more" })}
       </PrimaryLink>
     );
   }
@@ -193,8 +193,8 @@ function MoreCreditsAction({
   const buy = buyOptionOf(billing, isAdmin) ?? planOptionOf(billing, isAdmin);
   if (!buy) {
     return (
-      <PrimaryLink href={mailtoBilling(billing, subject)} onClick={onClose}>
-        Contact Uncava
+      <PrimaryLink href={mailtoBilling(billing, REFUSAL_SUBJECTS[about])} onClick={onClose}>
+        {billingWording.text("common.contactUncava")}
       </PrimaryLink>
     );
   }
@@ -220,21 +220,20 @@ function FairUseSheet({
   onClose: () => void;
 }) {
   const billing = useBilling();
-  const feature = refusal.use ? FAIR_USE_FEATURES[refusal.use] : "This feature";
-  const body =
-    `${feature} is part of your plan, up to a generous monthly amount per seat. Your team has gone past it this ` +
-    `month, so it pauses${refusal.resetsAt ? ` until ${formatResetDate(refusal.resetsAt)}` : " until the month resets"}.` +
-    (refusal.use === "PEOPLE_SEARCH_PAGE" ? " Pages you already have stay open." : "") +
-    " Talk to us if your team needs more.";
+  const body = billingWording.text("billingRefusalSheets.fairUseBody", {
+    use: refusal.use ?? "none",
+    reset: refusal.resetsAt ? "yes" : "no",
+    date: refusal.resetsAt ? formatResetDate(refusal.resetsAt) : "",
+  });
 
   return (
     <RefusalSheet
-      title="You've reached this month's fair use"
+      title={billingWording.text("billingRefusalSheets.youveReachedThisMonthsFair")}
       body={body}
       primary={
         billing.data && (
-          <PrimaryLink href={mailtoBilling(billing.data, `More fair use for ${feature}`)} onClick={onClose}>
-            Talk to us
+          <PrimaryLink href={mailtoBilling(billing.data, fairUseSubjectOf(refusal.use))} onClick={onClose}>
+            {billingWording.text("common.talkToUs")}
           </PrimaryLink>
         )
       }
@@ -263,7 +262,7 @@ function RefusalSheet({
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose}>
-            Not now
+            {billingWording.text("billingRefusalSheets.notNow")}
           </Button>
           {primary}
         </>

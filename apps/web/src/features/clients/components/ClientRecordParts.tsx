@@ -26,7 +26,7 @@ export function ClientPositions({
   const archived = client.mandates.filter((mandate) => mandate.archivedAt);
   return (
     <>
-      <SectionLabel className="mt-[18px]">Open positions</SectionLabel>
+      <SectionLabel className="mt-[18px]">{unitsWording.text("common.openPositions")}</SectionLabel>
       {live.length === 0 ? (
         <p className="py-2 font-mono text-[12px] text-u-text3">
           {archived.length > 0 || client.archivedAt
@@ -38,7 +38,7 @@ export function ClientPositions({
       )}
       {archived.length > 0 && (
         <>
-          <SectionLabel className="mt-[18px]">Archived positions</SectionLabel>
+          <SectionLabel className="mt-[18px]">{unitsWording.text("clientRecordParts.archivedPositions")}</SectionLabel>
           {archived.map((mandate) => (
             <MandateRow key={mandate.id} mandate={mandate} onOpen={onOpenMandate} />
           ))}
@@ -57,7 +57,11 @@ function MandateRow({ mandate, onOpen }: { mandate: ClientMandate; onOpen: (mand
     >
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-medium text-u-text">{mandate.positionTitle}</span>
-        <span className="block font-mono text-[11px] text-u-text3">Lead · {mandate.leadName ?? "—"}</span>
+        <span className="block font-mono text-[11px] text-u-text3">
+          {unitsWording.text("common.leadLeadName", {
+            leadName: mandate.leadName ?? "—",
+          })}
+        </span>
       </span>
       {mandate.archivedAt ? <ArchivedPill /> : <StagePill stage={mandate.stage} />}
       <span className="text-u-text3">›</span>
@@ -91,7 +95,7 @@ export function ClientPersonaSection({
   });
 
   return (
-    <DrawerSection title={`${vocabulary.unit} persona`}>
+    <DrawerSection title={unitsWording.text("clientRecordParts.unitPersona", { unit: vocabulary.unit })}>
       <p className="-mt-1 mb-3 font-mono text-meta text-u-text3">{hint}</p>
       <PersonaFields
         value={draft}
@@ -101,7 +105,7 @@ export function ClientPersonaSection({
       />
       <div className="flex justify-end">
         <Button loading={save.isPending} onClick={() => save.mutate()}>
-          Save persona
+          {unitsWording.text("clientRecordParts.savePersona")}
         </Button>
       </div>
     </DrawerSection>
@@ -161,7 +165,7 @@ export function Representatives({ client }: { client: ClientDetail }) {
             onClick={() => setOpen(true)}
             className="font-mono text-[11px] text-u-accent hover:underline"
           >
-            Invite
+            {unitsWording.text("clientRecordParts.invite")}
           </button>
         )}
       </div>
@@ -181,21 +185,21 @@ export function Representatives({ client }: { client: ClientDetail }) {
       {open && (
         <div className="mt-2 rounded-lg border border-u-border bg-u-raised p-3.5">
           {error && <p className="mb-2 font-mono text-[11px] text-u-offlimits">{error}</p>}
-          <DrawerField label="Full name">
-            <Input value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="e.g. Farah Nasser" />
+          <DrawerField label={unitsWording.text("common.fullName")}>
+            <Input value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder={unitsWording.text("clientRecordParts.eGFarahNasser")} />
           </DrawerField>
-          <DrawerField label="Title">
-            <Input value={position} onChange={(event) => setPosition(event.target.value)} placeholder="e.g. Engineering Director" />
+          <DrawerField label={unitsWording.text("clientRecordParts.title")}>
+            <Input value={position} onChange={(event) => setPosition(event.target.value)} placeholder={unitsWording.text("clientRecordParts.eGEngineeringDirector")} />
           </DrawerField>
-          <DrawerField label="Work email">
+          <DrawerField label={unitsWording.text("common.workEmail")}>
             <Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" />
           </DrawerField>
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setOpen(false)}>
-              Cancel
+              {unitsWording.text("clientRecordParts.cancel")}
             </Button>
             <Button loading={invite.isPending} onClick={submit}>
-              Send invite
+              {unitsWording.text("clientRecordParts.sendInvite")}
             </Button>
           </div>
         </div>
@@ -205,8 +209,14 @@ export function Representatives({ client }: { client: ClientDetail }) {
 }
 
 const REP_BADGE: Record<ClientRepresentative["status"], { label: string; className: string }> = {
-  ACTIVE: { label: "Active", className: "text-u-direct bg-u-direct-tint" },
-  INVITED: { label: "Invited", className: "text-u-accent bg-u-accent-tint" },
+  ACTIVE: {
+    get label() { return unitsWording.text("clientRecordParts.active"); },
+    className: "text-u-direct bg-u-direct-tint",
+  },
+  INVITED: {
+    get label() { return unitsWording.text("clientRecordParts.invited"); },
+    className: "text-u-accent bg-u-accent-tint",
+  },
 };
 
 /**
@@ -255,8 +265,9 @@ function RepRow({ clientId, rep }: { clientId: string; rep: ClientRepresentative
     },
   });
   const busy = resend.isPending || cancel.isPending;
-  const warning = rep.emailFailed ? "email didn't send, resend it"
-    : rep.invitationExpired ? "link expired, resend to renew" : null;
+  const warning = rep.emailFailed
+    ? unitsWording.text("clientRecordParts.emailFailed")
+    : rep.invitationExpired ? unitsWording.text("clientRecordParts.linkExpired") : null;
 
   return (
     <div className="py-1.5">
@@ -283,7 +294,7 @@ function RepRow({ clientId, rep }: { clientId: string; rep: ClientRepresentative
             onClick={() => resend.mutate()}
             className="text-u-accent hover:underline disabled:opacity-50"
           >
-            {resend.isPending ? "Resending…" : "Resend invite"}
+            {resend.isPending ? unitsWording.text("clientRecordParts.resending") : unitsWording.text("clientRecordParts.resendInvite")}
           </button>
           <button
             type="button"
@@ -291,15 +302,15 @@ function RepRow({ clientId, rep }: { clientId: string; rep: ClientRepresentative
             onClick={() => setConfirmingCancel(true)}
             className="text-u-text3 hover:text-u-offlimits hover:underline disabled:opacity-50"
           >
-            Cancel invite
+            {unitsWording.text("clientRecordParts.cancelInvite")}
           </button>
         </div>
       )}
       <ConfirmDialog
         open={confirmingCancel}
-        title="Cancel this invitation?"
-        confirmLabel="Cancel invitation"
-        cancelLabel="Keep it"
+        title={unitsWording.text("clientRecordParts.cancelThisInvitation")}
+        confirmLabel={unitsWording.text("clientRecordParts.cancelInvitation")}
+        cancelLabel={unitsWording.text("clientRecordParts.keepIt")}
         pending={cancel.isPending}
         onConfirm={() => cancel.mutate()}
         onClose={() => setConfirmingCancel(false)}

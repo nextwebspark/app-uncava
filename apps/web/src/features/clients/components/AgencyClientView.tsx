@@ -12,7 +12,7 @@ import * as clientsApi from "../api/clientsApi";
 import type { ClientDetail, UpdateClientPayload } from "../api/types";
 import { ClientArchivedNotice, ClientDrawerActions } from "./ClientArchive";
 import { NoteEditor } from "../../notes/components/NoteEditor";
-import { CLIENT_NOTES_MAX, CLIENT_NOTES_TOO_LONG } from "../lib/clientNotes";
+import { CLIENT_NOTES_MAX, clientNotesTooLong } from "../lib/clientNotes";
 import {
   ClientPersonaSection,
   ClientPositions,
@@ -69,7 +69,7 @@ export function AgencyClientView({
         <ClientPersonaSection
           client={client}
           hint={unitsWording.text("agencyClientView.whatThisClientDoesUncavas")}
-          summaryPlaceholder="e.g. Saudi Arabia's largest private hospital operator, expanding into outpatient care"
+          summaryPlaceholder={unitsWording.text("agencyClientView.eGSaudiArabiasLargest")}
         />
         <section className="border-b border-u-border py-4">
           <Representatives client={client} />
@@ -110,44 +110,44 @@ function ClientDetailsSection({ client, editsCompanyFacts }: { client: ClientDet
 
   return (
     <DrawerSection
-      title="Details"
+      title={unitsWording.text("agencyClientView.details")}
       action={
         dirty && (
           <span className="flex gap-2">
             <Button variant="secondary" onClick={() => setDraft(saved)}>
-              Discard
+              {unitsWording.text("agencyClientView.discard")}
             </Button>
             <Button
               loading={save.isPending}
               disabled={!draft.name.trim() || draft.notes.trim().length > CLIENT_NOTES_MAX}
               onClick={() => save.mutate()}
             >
-              Save changes
+              {unitsWording.text("common.saveChanges")}
             </Button>
           </span>
         )
       }
     >
-      <DrawerField label="Client name">
+      <DrawerField label={unitsWording.text("agencyClientView.clientName")}>
         <Input value={draft.name} onChange={(event) => update({ name: event.target.value })} />
       </DrawerField>
       {editsCompanyFacts && (
         <>
-          <DrawerField label="Sector">
+          <DrawerField label={unitsWording.text("agencyClientView.sector")}>
             <Input
               value={draft.sector}
               onChange={(event) => update({ sector: event.target.value })}
-              placeholder="e.g. Hospitals & Health Care"
+              placeholder={unitsWording.text("agencyClientView.eGHospitalsHealthCare")}
             />
           </DrawerField>
-          <DrawerField label="Country">
+          <DrawerField label={unitsWording.text("agencyClientView.country")}>
             <CountryField
               listId={`client-${client.id}-country`}
               value={draft.hqCountry}
               onChange={(hqCountry) => update({ hqCountry })}
             />
           </DrawerField>
-          <DrawerField label="Website">
+          <DrawerField label={unitsWording.text("agencyClientView.website")}>
             <Input
               value={draft.domain}
               onChange={(event) => update({ domain: event.target.value })}
@@ -156,22 +156,22 @@ function ClientDetailsSection({ client, editsCompanyFacts }: { client: ClientDet
           </DrawerField>
         </>
       )}
-      <DrawerFieldGroup label="Notes">
+      <DrawerFieldGroup label={unitsWording.text("agencyClientView.notes")}>
         <div className="rounded-u-control border border-u-border p-2">
           <NoteEditor
             value={draft.notes}
             format={client.notesFormat}
             onChange={(notes) => update({ notes })}
             teammates={null}
-            ariaLabel="Notes"
-            placeholder="e.g. retained for the C-suite, prefers GCC nationals for board roles"
-            expandTitle="Client notes"
+            ariaLabel={unitsWording.text("agencyClientView.notes")}
+            placeholder={unitsWording.text("agencyClientView.eGRetainedForThe")}
+            expandTitle={unitsWording.text("agencyClientView.clientNotes")}
             variant="field"
           />
         </div>
         {draft.notes.trim().length > CLIENT_NOTES_MAX && (
           <p role="alert" className="mt-1.5 text-meta text-u-offlimits">
-            {CLIENT_NOTES_TOO_LONG}
+            {clientNotesTooLong()}
           </p>
         )}
       </DrawerFieldGroup>

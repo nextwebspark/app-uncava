@@ -1,3 +1,4 @@
+import { workspaceWording } from "../wording";
 import { useAuth } from "../../auth/AuthProvider";
 import type { WorkspaceMode } from "../../auth/api/types";
 
@@ -29,43 +30,41 @@ export interface WorkspaceVocabulary {
 }
 
 const COMPANY_VOCABULARY: WorkspaceVocabulary = Object.freeze({
-  unit: "Business unit",
-  units: "Business units",
-  unitLower: "business unit",
-  unitsLower: "business units",
-  contact: "Hiring manager",
-  contacts: "Hiring managers",
-  contactLower: "hiring manager",
-  contactsLower: "hiring managers",
-  unitReportingLine: "The business unit and the hiring managers we report to there",
-  unitExplainer:
-    "A business unit groups the hiring managers and open positions for one part of the org — Engineering, Sales, and so on.",
-  hiringCompanyPossessive: "your firm's",
-  sectorStarterTag: "Your sector",
-  hiringProfileHint: "add sectors to this business unit's persona under Business units, or your company in Settings → General",
-  firmPersonaHint:
-    "What your firm does — Uncava's assistant reads it as the parent company, and for whatever a business unit's persona leaves empty.",
-  positionSharer: "your talent team",
-  ownFirm: "Company",
+  get unit() { return workspaceWording.text("vocabulary.companyUnit"); },
+  get units() { return workspaceWording.text("vocabulary.companyUnits"); },
+  get unitLower() { return workspaceWording.text("vocabulary.companyUnitLower"); },
+  get unitsLower() { return workspaceWording.text("vocabulary.companyUnitsLower"); },
+  get contact() { return workspaceWording.text("vocabulary.companyContact"); },
+  get contacts() { return workspaceWording.text("vocabulary.companyContacts"); },
+  get contactLower() { return workspaceWording.text("vocabulary.companyContactLower"); },
+  get contactsLower() { return workspaceWording.text("vocabulary.companyContactsLower"); },
+  get unitReportingLine() { return workspaceWording.text("vocabulary.companyUnitReportingLine"); },
+  get unitExplainer() { return workspaceWording.text("vocabulary.companyUnitExplainer"); },
+  get hiringCompanyPossessive() { return workspaceWording.text("vocabulary.companyHiringCompanyPossessive"); },
+  get sectorStarterTag() { return workspaceWording.text("vocabulary.companySectorStarterTag"); },
+  get hiringProfileHint() { return workspaceWording.text("vocabulary.companyHiringProfileHint"); },
+  get firmPersonaHint() { return workspaceWording.text("vocabulary.companyFirmPersonaHint"); },
+  get positionSharer() { return workspaceWording.text("vocabulary.companyPositionSharer"); },
+  get ownFirm() { return workspaceWording.text("vocabulary.companyOwnFirm"); },
 });
 
 const AGENCY_VOCABULARY: WorkspaceVocabulary = Object.freeze({
-  unit: "Client",
-  units: "Clients",
-  unitLower: "client",
-  unitsLower: "clients",
-  contact: "Client contact",
-  contacts: "Client contacts",
-  contactLower: "client contact",
-  contactsLower: "client contacts",
-  unitReportingLine: "The client organisation and the people we report to on their side",
-  unitExplainer: "A client is a company you search for — its contacts and open positions live here.",
-  hiringCompanyPossessive: "your client's",
-  sectorStarterTag: "Client's sector",
-  hiringProfileHint: "add sectors to this client's persona under Clients",
-  firmPersonaHint: "What your firm does — Uncava's assistant uses it to tailor research to you.",
+  get unit() { return workspaceWording.text("vocabulary.agencyUnit"); },
+  get units() { return workspaceWording.text("vocabulary.agencyUnits"); },
+  get unitLower() { return workspaceWording.text("vocabulary.agencyUnitLower"); },
+  get unitsLower() { return workspaceWording.text("vocabulary.agencyUnitsLower"); },
+  get contact() { return workspaceWording.text("vocabulary.agencyContact"); },
+  get contacts() { return workspaceWording.text("vocabulary.agencyContacts"); },
+  get contactLower() { return workspaceWording.text("vocabulary.agencyContactLower"); },
+  get contactsLower() { return workspaceWording.text("vocabulary.agencyContactsLower"); },
+  get unitReportingLine() { return workspaceWording.text("vocabulary.agencyUnitReportingLine"); },
+  get unitExplainer() { return workspaceWording.text("vocabulary.agencyUnitExplainer"); },
+  get hiringCompanyPossessive() { return workspaceWording.text("vocabulary.agencyHiringCompanyPossessive"); },
+  get sectorStarterTag() { return workspaceWording.text("vocabulary.agencySectorStarterTag"); },
+  get hiringProfileHint() { return workspaceWording.text("vocabulary.agencyHiringProfileHint"); },
+  get firmPersonaHint() { return workspaceWording.text("vocabulary.agencyFirmPersonaHint"); },
   positionSharer: null,
-  ownFirm: "Agency",
+  get ownFirm() { return workspaceWording.text("vocabulary.agencyOwnFirm"); },
 });
 
 export function vocabularyFor(mode: WorkspaceMode): WorkspaceVocabulary {
@@ -79,4 +78,15 @@ export function useWorkspaceMode(): WorkspaceMode {
 
 export function useWorkspaceVocabulary(): WorkspaceVocabulary {
   return vocabularyFor(useWorkspaceMode());
+}
+
+/** A workspace role's name as screens draw it. */
+const ROLE_LABELS: Record<string, string> = {
+  get ADMIN() { return workspaceWording.text("roles.admin"); },
+  get MEMBER() { return workspaceWording.text("roles.member"); },
+  get CLIENT() { return workspaceWording.text("roles.client"); },
+};
+
+export function workspaceRoleLabel(role: string): string {
+  return ROLE_LABELS[role] ?? role;
 }

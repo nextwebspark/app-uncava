@@ -1,10 +1,10 @@
+import { workspaceRoleLabel } from "../lib/vocabulary";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Button, Field, FormError, Input, Modal, Select, useToast } from "../../../components/ui";
 import { EMAIL_FIELD_ERROR_CODES, codeOf, messageFor } from "../../../lib/errorCodes";
 import { fieldErrorsFrom } from "../../../lib/formErrors";
 import { useSingleFlight } from "../../../lib/useSingleFlight";
-import { titleCase } from "../../../lib/format";
 import type { WorkspaceRole } from "../../auth/api/types";
 import { INVITE_ROLES } from "../../auth/schemas";
 import { SeatChargeConfirm } from "../../billing/components/SeatChargeConfirm";
@@ -99,37 +99,37 @@ export function InviteModal({ open, onClose }: { open: boolean; onClose: () => v
     <Modal
       open={open}
       onClose={onClose}
-      title={confirmingCharge ? "Add a paid seat?" : "Invite a colleague"}
+      title={confirmingCharge ? workspaceWording.text("inviteModal.addAPaidSeat") : workspaceWording.text("inviteModal.inviteAColleague")}
       footer={
         confirmingCharge ? (
           <>
             <Button variant="secondary" onClick={() => setConfirming(false)}>
-              Back
+              {workspaceWording.text("inviteModal.back")}
             </Button>
             <Button loading={send.isPending} disabled={confirmSettling} onClick={submit}>
-              Send and add seat
+              {workspaceWording.text("inviteModal.sendAndAddSeat")}
             </Button>
           </>
         ) : (
           <>
             <Button variant="secondary" onClick={onClose}>
-              Cancel
+              {workspaceWording.text("inviteModal.cancel")}
             </Button>
             <Button loading={send.isPending} disabled={pricing} onClick={submit}>
-              Send invite
+              {workspaceWording.text("inviteModal.sendInvite")}
             </Button>
           </>
         )
       }
     >
       {confirmingCharge ? (
-        <SeatChargeConfirm email={email.trim()} roleLabel={titleCase(role)} charge={confirmingCharge} />
+        <SeatChargeConfirm email={email.trim()} roleLabel={workspaceRoleLabel(role)} charge={confirmingCharge} />
       ) : (
         <>
           <FormError message={error} />
 
           <Field
-            label="Email"
+            label={workspaceWording.text("inviteModal.email")}
             error={emailError ?? undefined}
             hint={workspaceWording.text("inviteModal.theyllGetAccessWhenThey")}
           >
@@ -148,11 +148,11 @@ export function InviteModal({ open, onClose }: { open: boolean; onClose: () => v
             />
           </Field>
 
-          <Field label="Role">
+          <Field label={workspaceWording.text("inviteModal.role")}>
             <Select value={role} onChange={(event) => setRole(event.target.value as WorkspaceRole)}>
               {INVITE_ROLES.map((option) => (
                 <option key={option} value={option}>
-                  {titleCase(option)}
+                  {workspaceRoleLabel(option)}
                 </option>
               ))}
             </Select>

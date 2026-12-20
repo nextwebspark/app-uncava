@@ -86,7 +86,7 @@ export function ClientCombobox({
         aria-activedescendant={showList && list.active >= 0 ? `${LIST_ID}-${list.active}` : undefined}
         autoComplete="off"
         value={value}
-        placeholder={`Search your ${vocabulary.unitsLower} or the company database`}
+        placeholder={unitsWording.text("clientCombobox.searchYourUnitsLowerOrThe", { unitsLower: vocabulary.unitsLower })}
         onChange={(event) => {
           onChange(event.target.value);
           list.setActive(-1);
@@ -102,7 +102,11 @@ export function ClientCombobox({
           aria-label={vocabulary.units}
           className="absolute z-10 mt-1 max-h-72 w-full overflow-auto rounded-[10px] border border-u-border-strong bg-u-surface py-1 shadow-u-e3"
         >
-          {matches.length > 0 && <ComboboxGroupLabel>Your {vocabulary.unitsLower}</ComboboxGroupLabel>}
+          {matches.length > 0 && <ComboboxGroupLabel>
+            {unitsWording.text("clientCombobox.yourUnitsLower", {
+              unitsLower: vocabulary.unitsLower,
+            })}
+          </ComboboxGroupLabel>}
           {matches.map((client, index) => (
             <ComboboxOption key={client.id} listId={LIST_ID} index={index} list={list}>
               <span className="truncate font-medium text-u-text">{client.name}</span>
@@ -110,9 +114,9 @@ export function ClientCombobox({
           ))}
 
           {(hits.length > 0 || isSearching || isError) && (
-            <ComboboxGroupLabel>From the company database</ComboboxGroupLabel>
+            <ComboboxGroupLabel>{unitsWording.text("clientCombobox.fromTheCompanyDatabase")}</ComboboxGroupLabel>
           )}
-          {isSearching && <ComboboxNote>Searching…</ComboboxNote>}
+          {isSearching && <ComboboxNote>{unitsWording.text("clientCombobox.searching")}</ComboboxNote>}
           {/* A refused read is not an empty universe: say so rather than leave only the new-client row. */}
           {isError && <ComboboxNote tone="error">
             {unitsWording.text("clientCombobox.couldntReachTheCompanyDatabase")}
@@ -136,7 +140,9 @@ export function ClientCombobox({
 
           {offerNew && (
             <NewNameOption listId={LIST_ID} index={matches.length + hits.length} list={list}>
-              Add <span className="font-medium text-u-text">“{trimmed}”</span> as a new {vocabulary.unitLower}
+              {unitsWording.rich("clientCombobox.addSpanTrimmedSpanAs", { trimmed, unitLower: vocabulary.unitLower }, {
+                span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
+              })}
             </NewNameOption>
           )}
         </ul>

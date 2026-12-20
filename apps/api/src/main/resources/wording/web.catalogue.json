@@ -911,11 +911,487 @@
       "text": "No change could be made"
     },
     {
+      "key": "billing.billingRefusalSheets.askAdminSubject",
+      "page": "Billing",
+      "area": "Billing refusal sheets",
+      "kind": "control",
+      "text": "{about, select, trial {Our Uncava trial has ended} other {Contact credits are used up}}"
+    },
+    {
+      "key": "billing.billingRefusalSheets.askSplitToAskFor",
+      "page": "Billing",
+      "area": "Billing refusal sheets",
+      "kind": "control",
+      "text": "Ask {name} to {ask, select, plan {choose a plan} other {add more}}"
+    },
+    {
+      "key": "billing.billingRefusalSheets.creditsBody",
+      "page": "Billing",
+      "area": "Billing refusal sheets",
+      "kind": "description",
+      "text": "{needs, select, yes {This find needs {required, plural, one {{credits} credit} other {{credits} credits}}} other {This find needs credits}} and this month's are used up. Nothing was spent.{reset, select, yes { They reset on {date}.} other {}}{who, select, self {} named { Only an admin can add more — {admin}.} unknown { Only your workspace admin can add more. If you can't reach them, contact us.} other { Only an admin can add more.}}"
+    },
+    {
+      "key": "billing.billingRefusalSheets.fairUseBody",
+      "page": "Billing",
+      "area": "Billing refusal sheets",
+      "kind": "description",
+      "text": "{use, select, PEOPLE_SEARCH_PAGE {People Search} SOURCING_RUN {Find executives} AI_ENRICH {AI assistance} OUTREACH_OPENER {Writing outreach openers} ASSISTANT_ASK {The assistant} other {This feature}} is part of your plan, up to a generous monthly amount per seat. Your team has gone past it this month, so it pauses {reset, select, yes {until {date}} other {until the month resets}}.{use, select, PEOPLE_SEARCH_PAGE { Pages you already have stay open.} other {}} Talk to us if your team needs more."
+    },
+    {
+      "key": "billing.billingRefusalSheets.noContactCreditsLeft",
+      "page": "Billing",
+      "area": "Billing refusal sheets",
+      "kind": "control",
+      "text": "No contact credits left"
+    },
+    {
+      "key": "billing.billingRefusalSheets.notNow",
+      "page": "Billing",
+      "area": "Billing refusal sheets",
+      "kind": "control",
+      "text": "Not now"
+    },
+    {
+      "key": "billing.billingRefusalSheets.trialEndedBody",
+      "page": "Billing",
+      "area": "Billing refusal sheets",
+      "kind": "description",
+      "text": "Your trial ended{dated, select, yes { on {date}} other {}}. Everything your team mapped is still here; finding contacts, search and AI start again once {who, select, self {you choose a plan.} named {an admin chooses a plan — {admin}.} unknown {your workspace admin chooses a plan. If you can't reach them, contact us.} other {an admin chooses a plan.}}"
+    },
+    {
+      "key": "billing.billingRefusalSheets.youveReachedThisMonthsFair",
+      "page": "Billing",
+      "area": "Billing refusal sheets",
+      "kind": "control",
+      "text": "You've reached this month's fair use"
+    },
+    {
+      "key": "billing.billingView.amex",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Amex"
+    },
+    {
+      "key": "billing.billingView.cartesBancaires",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Cartes Bancaires"
+    },
+    {
+      "key": "billing.billingView.changePlan",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Change plan"
+    },
+    {
+      "key": "billing.billingView.chooseAPlanToGet",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "description",
+      "text": "Choose a plan to get a month of credits at once. Search and AI keep working until {resetDate}."
+    },
+    {
+      "key": "billing.billingView.chooseName",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Choose {name}"
+    },
+    {
+      "key": "billing.billingView.creditsOutBody",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "description",
+      "text": "Finding emails and phones is paused until {admin, select, yes {you add more} other {an admin adds more}} or the credits reset on {resets}. Everything else keeps working."
+    },
+    {
+      "key": "billing.billingView.creditsPrice",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "{count, plural, one {{credits} credit} other {{credits} credits}}"
+    },
+    {
+      "key": "billing.billingView.currentPlan",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Current plan"
+    },
+    {
+      "key": "billing.billingView.days",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "{days, plural, one {# day left} other {# days left}}"
+    },
+    {
+      "key": "billing.billingView.dinersClub",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Diners Club"
+    },
+    {
+      "key": "billing.billingView.ended",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Ended"
+    },
+    {
+      "key": "billing.billingView.leftContactCreditsLeft",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "{left} contact credits left"
+    },
+    {
+      "key": "billing.billingView.leftLeftUntilTheyReset",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "description",
+      "text": "{left} left until they reset on {resets}."
+    },
+    {
+      "key": "billing.billingView.nameTrialDaysLeftLabel",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "{name} trial · {daysLeftLabel}"
+    },
+    {
+      "key": "billing.billingView.outOfContactCredits",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Out of contact credits"
+    },
+    {
+      "key": "billing.billingView.paidByInvoice",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Paid by invoice"
+    },
+    {
+      "key": "billing.billingView.pro",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Pro"
+    },
+    {
+      "key": "billing.billingView.switchToMonthly",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Switch to monthly"
+    },
+    {
+      "key": "billing.billingView.switchToName",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Switch to {name}"
+    },
+    {
+      "key": "billing.billingView.switchToYearly",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Switch to yearly"
+    },
+    {
+      "key": "billing.billingView.theCardWillBeTried",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "description",
+      "text": "The card will be tried again. Everything keeps working until then."
+    },
+    {
+      "key": "billing.billingView.theCardWillBeTriedAgain",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "description",
+      "text": "The card will be tried again. Everything keeps working until then. An admin can update the card."
+    },
+    {
+      "key": "billing.billingView.thisMonthsContactCreditsAre",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "This month's contact credits are used up"
+    },
+    {
+      "key": "billing.billingView.trialDaysLeftLabel",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Trial · {daysLeftLabel}"
+    },
+    {
+      "key": "billing.billingView.trialEnded",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Trial ended"
+    },
+    {
+      "key": "billing.billingView.trialEndedBody",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "description",
+      "text": "Everything your team mapped is still here. Finding contacts, search and AI start again once {admin, select, yes {you choose a plan.} other {an admin chooses a plan.}}"
+    },
+    {
+      "key": "billing.billingView.trialEndsBody",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "description",
+      "text": "Your trial ends on {date}. {admin, select, yes {Choose a plan any time to keep finding contacts, searching and using AI after that.} other {An admin can choose a plan to keep everything working after that.}}"
+    },
+    {
+      "key": "billing.billingView.uncavaInvoicesThisWorkspaceEach",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "description",
+      "text": "Uncava invoices this workspace each month. Write to {contactEmail} to change the plan or add credits."
+    },
+    {
+      "key": "billing.billingView.unionPay",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "UnionPay"
+    },
+    {
+      "key": "billing.billingView.usedPercentOfThisMonthsContact",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "{usedPercent}% of this month's contact credits used"
+    },
+    {
+      "key": "billing.billingView.weCouldntTakeThisMonths",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "We couldn't take this month's payment"
+    },
+    {
+      "key": "billing.billingView.yourTrialsContactCreditsAre",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "Your trial's contact credits are used up"
+    },
+    {
+      "key": "billing.buyCreditsDialog.aboutEmailsOrPhones",
+      "page": "Billing",
+      "area": "Buy credits dialog",
+      "kind": "control",
+      "text": "About {emails, plural, one {# email} other {# emails}} or {phones, plural, one {# phone} other {# phones}}"
+    },
+    {
+      "key": "billing.buyCreditsDialog.cancel",
+      "page": "Billing",
+      "area": "Buy credits dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "billing.buyCreditsDialog.credits",
+      "page": "Billing",
+      "area": "Buy credits dialog",
+      "kind": "control",
+      "text": "Credits"
+    },
+    {
+      "key": "billing.buyCreditsDialog.pay",
+      "page": "Billing",
+      "area": "Buy credits dialog",
+      "kind": "control",
+      "text": "Pay"
+    },
+    {
+      "key": "billing.buyCreditsDialog.payAed",
+      "page": "Billing",
+      "area": "Buy credits dialog",
+      "kind": "control",
+      "text": "Pay {aed}"
+    },
+    {
       "key": "billing.buyCreditsDialog.usedAfterThisMonthsCredits",
       "page": "Billing",
       "area": "Buy credits dialog",
       "kind": "description",
       "text": "Used after this month's credits run out, and kept for 12 months."
+    },
+    {
+      "key": "billing.common.buyMoreCredits",
+      "page": "Billing",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Buy more credits"
+    },
+    {
+      "key": "billing.common.chooseAPlan",
+      "page": "Billing",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Choose a plan"
+    },
+    {
+      "key": "billing.common.clientContactsFree",
+      "page": "Billing",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Client contacts free"
+    },
+    {
+      "key": "billing.common.contactUncava",
+      "page": "Billing",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Contact Uncava"
+    },
+    {
+      "key": "billing.common.searchAndAiIncluded",
+      "page": "Billing",
+      "area": "Shared",
+      "kind": "description",
+      "text": "Search and AI included"
+    },
+    {
+      "key": "billing.common.seePlans",
+      "page": "Billing",
+      "area": "Shared",
+      "kind": "control",
+      "text": "See plans"
+    },
+    {
+      "key": "billing.common.talkToUs",
+      "page": "Billing",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Talk to us"
+    },
+    {
+      "key": "billing.common.yourTrialHasEnded",
+      "page": "Billing",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Your trial has ended"
+    },
+    {
+      "key": "billing.plansDialog.aNamedContactAtUncava",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "description",
+      "text": "A named contact at Uncava"
+    },
+    {
+      "key": "billing.plansDialog.billedMonthly",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Billed monthly"
+    },
+    {
+      "key": "billing.plansDialog.billedYearly",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Billed yearly"
+    },
+    {
+      "key": "billing.plansDialog.billingPeriod",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Billing period"
+    },
+    {
+      "key": "billing.plansDialog.contactCreditsPerSeatContactCreditsPerSeat",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "description",
+      "text": "{contactCreditsPerSeat} contact credits per seat a month"
+    },
+    {
+      "key": "billing.plansDialog.contactCreditsSizedToYour",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "description",
+      "text": "Contact credits sized to your team"
+    },
+    {
+      "key": "billing.plansDialog.creditsSharedByTheWhole",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "description",
+      "text": "Credits shared by the whole team"
+    },
+    {
+      "key": "billing.plansDialog.current",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Current"
+    },
+    {
+      "key": "billing.plansDialog.custom",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Custom"
+    },
+    {
+      "key": "billing.plansDialog.forLargerFirms",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "For larger firms"
+    },
+    {
+      "key": "billing.plansDialog.monthly",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Monthly"
+    },
+    {
+      "key": "billing.plansDialog.notSoldOnlineInThis",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Not sold online in this billing period"
+    },
+    {
+      "key": "billing.plansDialog.payByInvoice",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Pay by invoice"
+    },
+    {
+      "key": "billing.plansDialog.perSeatMonth",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "per seat / month"
+    },
+    {
+      "key": "billing.plansDialog.plans",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Plans"
     },
     {
       "key": "billing.plansDialog.pricesInAedPerStaff",
@@ -925,11 +1401,32 @@
       "text": "Prices in AED per staff seat, before 5% VAT. Client contacts are free. You confirm a change on Stripe's page; a move down starts at the end of the month."
     },
     {
+      "key": "billing.plansDialog.yearlySave20",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "control",
+      "text": "Yearly · save 20%"
+    },
+    {
       "key": "billing.seatChargeConfirm.aboutAtOnceForThe",
       "page": "Billing",
       "area": "Seat charge confirm",
       "kind": "description",
       "text": "About {aed} at once for the rest of this period, to {resetDate}"
+    },
+    {
+      "key": "billing.seatChargeConfirm.monthly",
+      "page": "Billing",
+      "area": "Seat charge confirm",
+      "kind": "control",
+      "text": "{amount} a month{yearly, select, yes {, billed yearly ({year})} other {}}, before VAT"
+    },
+    {
+      "key": "billing.seatChargeConfirm.spanEmailSpanJoinsAs",
+      "page": "Billing",
+      "area": "Seat charge confirm",
+      "kind": "description",
+      "text": "<span>{email}</span> joins as {roleLabel}. When they accept, your card is charged for one {planName} seat:"
     },
     {
       "key": "billing.seatChargeConfirm.thisSeatTakesYourBillMonthly",
@@ -946,6 +1443,13 @@
       "text": "This seat takes your bill to {seatsAfter} seats · {aed} a month, billed yearly, and each other invitation accepted adds one more. Removing them later refunds nothing."
     },
     {
+      "key": "billing.seatCostNotice.adds",
+      "page": "Billing",
+      "area": "Seat cost notice",
+      "kind": "description",
+      "text": "Adds {amount} a month{yearly, select, yes {, billed yearly} other {}}, before VAT — a new staff seat."
+    },
+    {
       "key": "billing.settingsBillingPage.aCreditIsSpentOnly",
       "page": "Billing",
       "area": "Settings billing page",
@@ -958,6 +1462,13 @@
       "area": "Settings billing page",
       "kind": "description",
       "text": "Added when you choose a plan"
+    },
+    {
+      "key": "billing.settingsBillingPage.addSeats",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Add seats"
     },
     {
       "key": "billing.settingsBillingPage.aMonthBeforeVat",
@@ -974,11 +1485,46 @@
       "text": "An admin hasn't chosen a plan yet."
     },
     {
+      "key": "billing.settingsBillingPage.billing",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Billing"
+    },
+    {
+      "key": "billing.settingsBillingPage.cardBrandLabelLast4",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "{cardBrandLabel} •••• {last4}"
+    },
+    {
       "key": "billing.settingsBillingPage.checkoutCancelledNothingWasChargedToast",
       "page": "Billing",
       "area": "Settings billing page",
       "kind": "toast",
       "text": "Checkout cancelled — nothing was charged"
+    },
+    {
+      "key": "billing.settingsBillingPage.contactCredits",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Contact credits"
+    },
+    {
+      "key": "billing.settingsBillingPage.contactCreditsLeft",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Contact credits left"
+    },
+    {
+      "key": "billing.settingsBillingPage.credits",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Credits"
     },
     {
       "key": "billing.settingsBillingPage.creditsAddedToast",
@@ -988,11 +1534,25 @@
       "text": "Credits added"
     },
     {
+      "key": "billing.settingsBillingPage.creditsLeft",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "of {total} left {trial, select, yes {in your trial} other {this month}}"
+    },
+    {
       "key": "billing.settingsBillingPage.emailFoundPhoneFound",
       "page": "Billing",
       "area": "Settings billing page",
       "kind": "description",
       "text": "Email found {email} · Phone found {phone}"
+    },
+    {
+      "key": "billing.settingsBillingPage.emails",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Emails"
     },
     {
       "key": "billing.settingsBillingPage.everyPlanIncludesSearchAnd",
@@ -1002,6 +1562,20 @@
       "text": "Every plan includes search and AI; the plan sets how many contact credits your team gets each month. Write to {contactEmail} to choose one."
     },
     {
+      "key": "billing.settingsBillingPage.formerMember",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Former member"
+    },
+    {
+      "key": "billing.settingsBillingPage.includesBoughtBoughtCredits",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Includes {bought} bought credits"
+    },
+    {
       "key": "billing.settingsBillingPage.includesCreditsFromUncava",
       "page": "Billing",
       "area": "Settings billing page",
@@ -1009,11 +1583,102 @@
       "text": "Includes {number} credits from Uncava"
     },
     {
+      "key": "billing.settingsBillingPage.invoicedMonthlyByUncava",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Invoiced monthly by Uncava"
+    },
+    {
+      "key": "billing.settingsBillingPage.invoicesAndCard",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Invoices & card"
+    },
+    {
+      "key": "billing.settingsBillingPage.invoicesComeFromContactEmail",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Invoices come from {contactEmail}"
+    },
+    {
+      "key": "billing.settingsBillingPage.member",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Member"
+    },
+    {
+      "key": "billing.settingsBillingPage.memberName",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "{name}{self, select, yes { (you)} other {}}"
+    },
+    {
+      "key": "billing.settingsBillingPage.monthlyContactCreditsAMonth",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "description",
+      "text": "{monthly} contact credits a month"
+    },
+    {
+      "key": "billing.settingsBillingPage.monthlyContactCreditsForThe",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "description",
+      "text": "{monthly} contact credits for the trial"
+    },
+    {
+      "key": "billing.settingsBillingPage.noCardYet",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "No card yet"
+    },
+    {
       "key": "billing.settingsBillingPage.noContactCreditsUsedYet",
       "page": "Billing",
       "area": "Settings billing page",
       "kind": "empty-state",
       "text": "No contact credits used yet this month."
+    },
+    {
+      "key": "billing.settingsBillingPage.noPlanYet",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "No plan yet"
+    },
+    {
+      "key": "billing.settingsBillingPage.paidByBankTransfer",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Paid by bank transfer"
+    },
+    {
+      "key": "billing.settingsBillingPage.paidByCard",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Paid by card"
+    },
+    {
+      "key": "billing.settingsBillingPage.paymentAndInvoices",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Payment and invoices"
+    },
+    {
+      "key": "billing.settingsBillingPage.paymentDue",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Payment due"
     },
     {
       "key": "billing.settingsBillingPage.paymentReceivedWaitingForStripe",
@@ -1030,6 +1695,13 @@
       "text": "Payment received — waiting for Stripe to confirm the credits…"
     },
     {
+      "key": "billing.settingsBillingPage.phones",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Phones"
+    },
+    {
       "key": "billing.settingsBillingPage.pickCoreProOrEnterprise",
       "page": "Billing",
       "area": "Settings billing page",
@@ -1037,11 +1709,32 @@
       "text": "Pick Core, Pro or Enterprise. Every plan includes search and AI; the plan sets how many contact credits your team gets each month."
     },
     {
+      "key": "billing.settingsBillingPage.plan",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Plan"
+    },
+    {
+      "key": "billing.settingsBillingPage.renewsBillingDate",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Renews {billingDate}"
+    },
+    {
       "key": "billing.settingsBillingPage.resetsToOnUnusedCredits",
       "page": "Billing",
       "area": "Settings billing page",
       "kind": "description",
       "text": "Resets to {number} on {resetDate} · unused credits don't carry over"
+    },
+    {
+      "key": "billing.settingsBillingPage.seatLine",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "{seats, plural, one {# staff seat} other {# staff seats}} · {price, select, agreed {Agreed price} other {{amount} per seat}}{interval, select, ANNUAL { · billed yearly} MONTHLY { · billed monthly} other {}}"
     },
     {
       "key": "billing.settingsBillingPage.stripeHasNotConfirmedTheToast",
@@ -1072,6 +1765,13 @@
       "text": "This month's use could not be loaded."
     },
     {
+      "key": "billing.settingsBillingPage.trial",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Trial"
+    },
+    {
       "key": "billing.settingsBillingPage.trialCreditsLapsedWhenThe",
       "page": "Billing",
       "area": "Settings billing page",
@@ -1084,6 +1784,34 @@
       "area": "Settings billing page",
       "kind": "description",
       "text": "Trial credits lapse when the trial ends on {resetDate}"
+    },
+    {
+      "key": "billing.settingsBillingPage.trialEndedBillingDate",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Trial ended {billingDate}"
+    },
+    {
+      "key": "billing.settingsBillingPage.trialEndsBillingDate",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Trial ends {billingDate}"
+    },
+    {
+      "key": "billing.settingsBillingPage.trialSeatLine",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "{seats, plural, one {# staff seat} other {# staff seats}}{ended, select, yes {} other { · free while the trial lasts}}"
+    },
+    {
+      "key": "billing.settingsBillingPage.usedThisMonth",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "control",
+      "text": "Used this month"
     },
     {
       "key": "billing.settingsBillingPage.yourPlanAndThisMonths",
@@ -50506,6 +51234,20 @@
       "text": "Your firm starts from the Uncava library. Edit any template to make it your own — library updates stop reaching your copy until you reset it. Mandates already drafted never change."
     },
     {
+      "key": "theme.themeToggle.switchToDarkMode",
+      "page": "Theme",
+      "area": "Theme toggle",
+      "kind": "control",
+      "text": "Switch to dark mode"
+    },
+    {
+      "key": "theme.themeToggle.switchToLightMode",
+      "page": "Theme",
+      "area": "Theme toggle",
+      "kind": "control",
+      "text": "Switch to light mode"
+    },
+    {
       "key": "ui.actionMenu.options",
       "page": "Shared controls",
       "area": "Action menu",
@@ -51234,11 +51976,88 @@
       "text": "Clear search"
     },
     {
+      "key": "units.agencyClientView.clientName",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "Client name"
+    },
+    {
+      "key": "units.agencyClientView.clientNotes",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "Client notes"
+    },
+    {
       "key": "units.agencyClientView.clientSavedToast",
       "page": "Business units",
       "area": "Agency client view",
       "kind": "toast",
       "text": "Client saved"
+    },
+    {
+      "key": "units.agencyClientView.country",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "Country"
+    },
+    {
+      "key": "units.agencyClientView.details",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "Details"
+    },
+    {
+      "key": "units.agencyClientView.discard",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "Discard"
+    },
+    {
+      "key": "units.agencyClientView.eGHospitalsHealthCare",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "e.g. Hospitals & Health Care"
+    },
+    {
+      "key": "units.agencyClientView.eGRetainedForThe",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "e.g. retained for the C-suite, prefers GCC nationals for board roles"
+    },
+    {
+      "key": "units.agencyClientView.eGSaudiArabiasLargest",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "e.g. Saudi Arabia's largest private hospital operator, expanding into outpatient care"
+    },
+    {
+      "key": "units.agencyClientView.notes",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "Notes"
+    },
+    {
+      "key": "units.agencyClientView.sector",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "Sector"
+    },
+    {
+      "key": "units.agencyClientView.website",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "Website"
     },
     {
       "key": "units.agencyClientView.whatThisClientDoesUncavas",
@@ -51248,11 +52067,53 @@
       "text": "What this client does — Uncava's assistant tailors research for its positions to it."
     },
     {
+      "key": "units.businessUnitCombobox.createSpanValueSpan",
+      "page": "Business units",
+      "area": "Business unit combobox",
+      "kind": "control",
+      "text": "Create <span>“{value}”</span>"
+    },
+    {
+      "key": "units.businessUnitCombobox.searchOrNameANew",
+      "page": "Business units",
+      "area": "Business unit combobox",
+      "kind": "control",
+      "text": "Search or name a new {unitLower}"
+    },
+    {
+      "key": "units.clientArchive.archive",
+      "page": "Business units",
+      "area": "Client archive",
+      "kind": "control",
+      "text": "Archive"
+    },
+    {
+      "key": "units.clientArchive.archivedNotice",
+      "page": "Business units",
+      "area": "Client archive",
+      "kind": "description",
+      "text": "<b>Archived{dated, select, yes { {date}} other {}}{by, select, yes { by {name}} other {}}.</b> Hidden from the {unitsLower} list and the New position picker."
+    },
+    {
       "key": "units.clientArchive.archivedToast",
       "page": "Business units",
       "area": "Client archive",
       "kind": "toast",
       "text": "{name} archived"
+    },
+    {
+      "key": "units.clientArchive.archiveName",
+      "page": "Business units",
+      "area": "Client archive",
+      "kind": "control",
+      "text": "Archive {name}?"
+    },
+    {
+      "key": "units.clientArchive.archiveUnitLower",
+      "page": "Business units",
+      "area": "Client archive",
+      "kind": "control",
+      "text": "Archive {unitLower}"
     },
     {
       "key": "units.clientArchive.itLeavesTheListAnd",
@@ -51267,6 +52128,20 @@
       "area": "Client archive",
       "kind": "dialog",
       "text": "Its archived positions, {contactsLower} and history stay as they are."
+    },
+    {
+      "key": "units.clientArchive.nameToConfirm",
+      "page": "Business units",
+      "area": "Client archive",
+      "kind": "control",
+      "text": "Name to confirm"
+    },
+    {
+      "key": "units.clientArchive.newPosition",
+      "page": "Business units",
+      "area": "Client archive",
+      "kind": "control",
+      "text": "＋ New position"
     },
     {
       "key": "units.clientArchive.nothingIsDeletedAnAdmin",
@@ -51297,11 +52172,165 @@
       "text": "{name} restored"
     },
     {
+      "key": "units.clientArchive.restoreUnitLower",
+      "page": "Business units",
+      "area": "Client archive",
+      "kind": "control",
+      "text": "Restore {unitLower}"
+    },
+    {
+      "key": "units.clientArchive.typeBNameBTo",
+      "page": "Business units",
+      "area": "Client archive",
+      "kind": "dialog",
+      "text": "Type <b>{name}</b> to confirm."
+    },
+    {
+      "key": "units.clientColumns.none",
+      "page": "Business units",
+      "area": "Client columns",
+      "kind": "control",
+      "text": "None"
+    },
+    {
+      "key": "units.clientColumns.viewerCounts",
+      "page": "Business units",
+      "area": "Client columns",
+      "kind": "control",
+      "text": "{active, plural, =0 {} other {# active}}{both, select, yes { · } other {}}{invited, plural, =0 {} other {# invited}}"
+    },
+    {
+      "key": "units.clientColumns.viewers",
+      "page": "Business units",
+      "area": "Client columns",
+      "kind": "control",
+      "text": "Viewers"
+    },
+    {
+      "key": "units.clientCombobox.addSpanTrimmedSpanAs",
+      "page": "Business units",
+      "area": "Client combobox",
+      "kind": "description",
+      "text": "Add <span>“{trimmed}”</span> as a new {unitLower}"
+    },
+    {
       "key": "units.clientCombobox.couldntReachTheCompanyDatabase",
       "page": "Business units",
       "area": "Client combobox",
       "kind": "error",
       "text": "Couldn't reach the company database."
+    },
+    {
+      "key": "units.clientCombobox.fromTheCompanyDatabase",
+      "page": "Business units",
+      "area": "Client combobox",
+      "kind": "description",
+      "text": "From the company database"
+    },
+    {
+      "key": "units.clientCombobox.searching",
+      "page": "Business units",
+      "area": "Client combobox",
+      "kind": "control",
+      "text": "Searching…"
+    },
+    {
+      "key": "units.clientCombobox.searchYourUnitsLowerOrThe",
+      "page": "Business units",
+      "area": "Client combobox",
+      "kind": "control",
+      "text": "Search your {unitsLower} or the company database"
+    },
+    {
+      "key": "units.clientCombobox.yourUnitsLower",
+      "page": "Business units",
+      "area": "Client combobox",
+      "kind": "control",
+      "text": "Your {unitsLower}"
+    },
+    {
+      "key": "units.clientDrawer.back",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Back"
+    },
+    {
+      "key": "units.clientDrawer.close",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "units.clientDrawer.details",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Details"
+    },
+    {
+      "key": "units.clientDrawer.discard",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Discard"
+    },
+    {
+      "key": "units.clientDrawer.eGHiringFreezeLifted",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "e.g. hiring freeze lifted Q1, prioritise senior backfills"
+    },
+    {
+      "key": "units.clientDrawer.eGTheGroupsHealthcare",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "e.g. The group's healthcare division, running 12 hospitals across the UAE and Oman"
+    },
+    {
+      "key": "units.clientDrawer.filled",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Filled"
+    },
+    {
+      "key": "units.clientDrawer.managers",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Managers"
+    },
+    {
+      "key": "units.clientDrawer.notes",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Notes"
+    },
+    {
+      "key": "units.clientDrawer.open",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Open"
+    },
+    {
+      "key": "units.clientDrawer.openPosition",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Open position →"
+    },
+    {
+      "key": "units.clientDrawer.position",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Position"
     },
     {
       "key": "units.clientDrawer.savedToast",
@@ -51311,11 +52340,123 @@
       "text": "{unit} saved"
     },
     {
+      "key": "units.clientDrawer.stage",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Stage"
+    },
+    {
+      "key": "units.clientDrawer.target",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "Target"
+    },
+    {
+      "key": "units.clientDrawer.unitName",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "{unit} name"
+    },
+    {
+      "key": "units.clientDrawer.unitNotes",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "{unit} notes"
+    },
+    {
+      "key": "units.clientDrawer.unitRecord",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "{unit} record"
+    },
+    {
+      "key": "units.clientDrawer.unsaved",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "unsaved"
+    },
+    {
       "key": "units.clientDrawer.whatThisBusinessUnitDoes",
       "page": "Business units",
       "area": "Client drawer",
       "kind": "help",
       "text": "What this business unit does — Uncava's assistant tailors research for its positions to it. Sectors, competitors or geographies left empty are taken from the firm persona in Settings → General."
+    },
+    {
+      "key": "units.clientNotes.tooLong",
+      "page": "Business units",
+      "area": "Client notes",
+      "kind": "description",
+      "text": "Those notes are too long. Shorten them a little."
+    },
+    {
+      "key": "units.clientRecordParts.active",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Active"
+    },
+    {
+      "key": "units.clientRecordParts.archivedPositions",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Archived positions"
+    },
+    {
+      "key": "units.clientRecordParts.cancel",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "units.clientRecordParts.cancelInvitation",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Cancel invitation"
+    },
+    {
+      "key": "units.clientRecordParts.cancelInvite",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Cancel invite"
+    },
+    {
+      "key": "units.clientRecordParts.cancelThisInvitation",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Cancel this invitation?"
+    },
+    {
+      "key": "units.clientRecordParts.eGEngineeringDirector",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "e.g. Engineering Director"
+    },
+    {
+      "key": "units.clientRecordParts.eGFarahNasser",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "e.g. Farah Nasser"
+    },
+    {
+      "key": "units.clientRecordParts.emailFailed",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "email didn't send, resend it"
     },
     {
       "key": "units.clientRecordParts.enterAValidWorkEmail",
@@ -51339,11 +52480,39 @@
       "text": "Invitation re-sent to {email}"
     },
     {
+      "key": "units.clientRecordParts.invite",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Invite"
+    },
+    {
+      "key": "units.clientRecordParts.invited",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Invited"
+    },
+    {
       "key": "units.clientRecordParts.inviteSentToToast",
       "page": "Business units",
       "area": "Client record parts",
       "kind": "toast",
       "text": "Invite sent to {email}"
+    },
+    {
+      "key": "units.clientRecordParts.keepIt",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Keep it"
+    },
+    {
+      "key": "units.clientRecordParts.linkExpired",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "link expired, resend to renew"
     },
     {
       "key": "units.clientRecordParts.nameTitleAndWorkEmail",
@@ -51381,11 +52550,53 @@
       "text": "{unit} persona saved"
     },
     {
+      "key": "units.clientRecordParts.resending",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Resending…"
+    },
+    {
+      "key": "units.clientRecordParts.resendInvite",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Resend invite"
+    },
+    {
+      "key": "units.clientRecordParts.savePersona",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Save persona"
+    },
+    {
+      "key": "units.clientRecordParts.sendInvite",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Send invite"
+    },
+    {
       "key": "units.clientRecordParts.theLinkSentToStops",
       "page": "Business units",
       "area": "Client record parts",
       "kind": "dialog",
       "text": "The link sent to {email} stops working, and they are taken off this record and any position waiting for them. You can invite them again as a {contactLower} later."
+    },
+    {
+      "key": "units.clientRecordParts.title",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "Title"
+    },
+    {
+      "key": "units.clientRecordParts.unitPersona",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "{unit} persona"
     },
     {
       "key": "units.clientsList.noMatchClearTheSearch",
@@ -51416,11 +52627,123 @@
       "text": "Couldn't load the {unitsLower}"
     },
     {
+      "key": "units.clientsPage.liveCountLiveCountSharedAcrossReqs",
+      "page": "Business units",
+      "area": "Clients page",
+      "kind": "description",
+      "text": "{liveCount, plural, one {# {unitLower}} other {# {unitsLower}}} · shared across reqs"
+    },
+    {
+      "key": "units.clientsPage.openPositions",
+      "page": "Business units",
+      "area": "Clients page",
+      "kind": "control",
+      "text": "Open positions"
+    },
+    {
+      "key": "units.clientsPage.searchUnitsLower",
+      "page": "Business units",
+      "area": "Clients page",
+      "kind": "control",
+      "text": "Search {unitsLower}…"
+    },
+    {
+      "key": "units.clientsPage.unitsLowerSharedAcrossReqs",
+      "page": "Business units",
+      "area": "Clients page",
+      "kind": "control",
+      "text": "{unitsLower} shared across reqs"
+    },
+    {
+      "key": "units.clientsPage.viewers",
+      "page": "Business units",
+      "area": "Clients page",
+      "kind": "control",
+      "text": "Viewers"
+    },
+    {
       "key": "units.clientsPage.youMayNoLongerHave",
       "page": "Business units",
       "area": "Clients page",
       "kind": "empty-state",
       "text": "You may no longer have access to it, or the request failed. Reload the page, and ask an admin if it keeps happening."
+    },
+    {
+      "key": "units.common.fullName",
+      "page": "Business units",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Full name"
+    },
+    {
+      "key": "units.common.leadLeadName",
+      "page": "Business units",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Lead · {leadName}"
+    },
+    {
+      "key": "units.common.newUnitLower",
+      "page": "Business units",
+      "area": "Shared",
+      "kind": "control",
+      "text": "New {unitLower}"
+    },
+    {
+      "key": "units.common.openPositions",
+      "page": "Business units",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Open positions"
+    },
+    {
+      "key": "units.common.saveChanges",
+      "page": "Business units",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Save changes"
+    },
+    {
+      "key": "units.common.workEmail",
+      "page": "Business units",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Work email"
+    },
+    {
+      "key": "units.companyPicker.cancel",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "units.companyPicker.change",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Change"
+    },
+    {
+      "key": "units.companyPicker.company",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "units.companyPicker.companyName",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Company name"
+    },
+    {
+      "key": "units.companyPicker.companyNamePlaceholder",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "e.g. Meridian Energy Group"
     },
     {
       "key": "units.companyPicker.couldntReachTheCompanyDatabase",
@@ -51430,11 +52753,46 @@
       "text": "Couldn't reach the company database. Try again."
     },
     {
+      "key": "units.companyPicker.countryOptional",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Country · optional"
+    },
+    {
+      "key": "units.companyPicker.domainOptionalHelpsUsMatch",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Domain · optional, helps us match the company"
+    },
+    {
       "key": "units.companyPicker.enterTheCompanyName",
       "page": "Business units",
       "area": "Company picker",
       "kind": "error",
       "text": "Enter the company name"
+    },
+    {
+      "key": "units.companyPicker.existing",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Existing"
+    },
+    {
+      "key": "units.companyPicker.newCompanyRecord",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "new company record"
+    },
+    {
+      "key": "units.companyPicker.newCompanyRecordHeading",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "New company record"
     },
     {
       "key": "units.companyPicker.noCompanyFoundFor",
@@ -51444,11 +52802,74 @@
       "text": "No company found for “{query}”."
     },
     {
+      "key": "units.companyPicker.noneOfTheseAddTrimmed",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "＋ None of these — add “{trimmed}” as a new company"
+    },
+    {
+      "key": "units.companyPicker.searchCompanyDatabase",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Search company database…"
+    },
+    {
+      "key": "units.companyPicker.searching",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Searching…"
+    },
+    {
+      "key": "units.companyPicker.select",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Select →"
+    },
+    {
       "key": "units.companyPicker.typeAtLeastCharactersTo",
       "page": "Business units",
       "area": "Company picker",
       "kind": "description",
       "text": "Type at least {min} characters to search the company database."
+    },
+    {
+      "key": "units.companyPicker.useThisCompany",
+      "page": "Business units",
+      "area": "Company picker",
+      "kind": "control",
+      "text": "Use this company"
+    },
+    {
+      "key": "units.filtering.activePositions",
+      "page": "Business units",
+      "area": "Filtering",
+      "kind": "control",
+      "text": "Active positions"
+    },
+    {
+      "key": "units.filtering.allUnitsLower",
+      "page": "Business units",
+      "area": "Filtering",
+      "kind": "control",
+      "text": "All {unitsLower}"
+    },
+    {
+      "key": "units.filtering.archived",
+      "page": "Business units",
+      "area": "Filtering",
+      "kind": "control",
+      "text": "Archived"
+    },
+    {
+      "key": "units.filtering.noContactLower",
+      "page": "Business units",
+      "area": "Filtering",
+      "kind": "control",
+      "text": "No {contactLower}"
     },
     {
       "key": "units.newClientModal.addedAsAToast",
@@ -51470,6 +52891,41 @@
       "area": "New client modal",
       "kind": "error",
       "text": "All three fields are required to send an invite."
+    },
+    {
+      "key": "units.newClientModal.cancel",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "units.newClientModal.createSendInvite",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "control",
+      "text": "Create & send invite"
+    },
+    {
+      "key": "units.newClientModal.createUnitLower",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "control",
+      "text": "Create {unitLower}"
+    },
+    {
+      "key": "units.newClientModal.eGGroupChro",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "control",
+      "text": "e.g. Group CHRO"
+    },
+    {
+      "key": "units.newClientModal.eGKhalidAlOtaibi",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "control",
+      "text": "e.g. Khalid Al-Otaibi"
     },
     {
       "key": "units.newClientModal.enterAValidWorkEmail",
@@ -51507,6 +52963,20 @@
       "text": "Name the {unitLower} — it is added to your organisation."
     },
     {
+      "key": "units.newClientModal.position",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
+      "key": "units.newClientModal.primaryContactLowerSpanOptionalGets",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "dialog",
+      "text": "Primary {contactLower}<span>· optional — gets an invite. Add more from the {unitLower} panel later.</span>"
+    },
+    {
       "key": "units.newClientModal.searchTheCompanyDatabaseFirst",
       "page": "Business units",
       "area": "New client modal",
@@ -51521,11 +52991,74 @@
       "text": "That name is too long — keep it to {limit} characters or fewer"
     },
     {
+      "key": "units.openPositions.countOpenCount",
+      "page": "Business units",
+      "area": "Open positions",
+      "kind": "control",
+      "text": "{count} open {count, plural, one {position} other {positions}}"
+    },
+    {
+      "key": "webhooks.addWebhookDialog.address",
+      "page": "Webhooks",
+      "area": "Add webhook dialog",
+      "kind": "control",
+      "text": "Address"
+    },
+    {
+      "key": "webhooks.addWebhookDialog.addressHint",
+      "page": "Webhooks",
+      "area": "Add webhook dialog",
+      "kind": "help",
+      "text": "An https:// address on the public internet. Uncava never follows a redirect from it."
+    },
+    {
+      "key": "webhooks.addWebhookDialog.addressInvalid",
+      "page": "Webhooks",
+      "area": "Add webhook dialog",
+      "kind": "error",
+      "text": "Enter an https:// address on the public internet."
+    },
+    {
+      "key": "webhooks.addWebhookDialog.addWebhookEndpoint",
+      "page": "Webhooks",
+      "area": "Add webhook dialog",
+      "kind": "control",
+      "text": "Add webhook endpoint"
+    },
+    {
+      "key": "webhooks.addWebhookDialog.cancel",
+      "page": "Webhooks",
+      "area": "Add webhook dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
       "key": "webhooks.addWebhookDialog.itHearsAboutEveryPosition",
       "page": "Webhooks",
       "area": "Add webhook dialog",
       "kind": "dialog",
       "text": "It hears about every position in {workspaceName}, including the ones you are not on. Uncava retries a failed delivery for a day, then gives up on it."
+    },
+    {
+      "key": "webhooks.addWebhookDialog.whatItHearsAbout",
+      "page": "Webhooks",
+      "area": "Add webhook dialog",
+      "kind": "dialog",
+      "text": "What it hears about"
+    },
+    {
+      "key": "webhooks.common.addEndpoint",
+      "page": "Webhooks",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add endpoint"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.active",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Active"
     },
     {
       "key": "webhooks.settingsWebhooksPage.addAnHttpsAddressAnd",
@@ -51535,11 +53068,74 @@
       "text": "Add an HTTPS address and choose what it hears about. Uncava tells it within a minute of each change, made on screen, through a key or by an AI app."
     },
     {
+      "key": "webhooks.settingsWebhooksPage.aMessageNamesWhatChanged",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "description",
+      "text": "A message names what changed and who changed it — never a note, a document, a task or a contact. Check its <code>webhook-signature</code> header with the endpoint's signing secret before trusting it. <link>Webhook docs ↗</link>"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.delete",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Delete"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.deleteEndpoint",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Delete endpoint"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.deleteThisEndpoint",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Delete this endpoint?"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.deliveries",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Deliveries"
+    },
+    {
       "key": "webhooks.settingsWebhooksPage.itsLastDeliveriesFailedSo",
       "page": "Webhooks",
       "area": "Settings webhooks page",
       "kind": "description",
       "text": "Its last {consecutiveFailures} deliveries failed, so Uncava stopped sending to it. Fix the address, then turn it back on."
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.noWebhooksYet",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "No webhooks yet"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.readTheWebhookDocs",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Read the webhook docs ↗"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.sendTestEvent",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Send test event"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.switchedOff",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Switched off"
     },
     {
       "key": "webhooks.settingsWebhooksPage.tellYourAtsHrisOr",
@@ -51554,6 +53150,20 @@
       "area": "Settings webhooks page",
       "kind": "toast",
       "text": "Test event sent. It appears under Deliveries within a minute."
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.theWorkspace",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "the workspace"
+    },
+    {
+      "key": "webhooks.settingsWebhooksPage.turnOn",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Turn on"
     },
     {
       "key": "webhooks.settingsWebhooksPage.uncavaSendsItNothingUntil",
@@ -51577,11 +53187,39 @@
       "text": "{url} was switched off."
     },
     {
+      "key": "webhooks.settingsWebhooksPage.webhooks",
+      "page": "Webhooks",
+      "area": "Settings webhooks page",
+      "kind": "control",
+      "text": "Webhooks"
+    },
+    {
+      "key": "webhooks.webhookDeliveriesDialog.close",
+      "page": "Webhooks",
+      "area": "Webhook deliveries dialog",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "webhooks.webhookDeliveriesDialog.deliveries",
+      "page": "Webhooks",
+      "area": "Webhook deliveries dialog",
+      "kind": "control",
+      "text": "Deliveries"
+    },
+    {
       "key": "webhooks.webhookDeliveriesDialog.nothingSentInTheLast",
       "page": "Webhooks",
       "area": "Webhook deliveries dialog",
       "kind": "empty-state",
       "text": "Nothing sent in the last 30 days."
+    },
+    {
+      "key": "webhooks.webhookDeliveriesDialog.sendAgain",
+      "page": "Webhooks",
+      "area": "Webhook deliveries dialog",
+      "kind": "control",
+      "text": "Send again"
     },
     {
       "key": "webhooks.webhookDeliveriesDialog.sentAgainItAppearsHereToast",
@@ -51598,11 +53236,270 @@
       "text": "{url} · the last 30 days"
     },
     {
+      "key": "webhooks.webhooks.accepted",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Accepted"
+    },
+    {
+      "key": "webhooks.webhooks.aCompanyMovedToAnother",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "description",
+      "text": "A company moved to another stage of a position."
+    },
+    {
+      "key": "webhooks.webhooks.addedLine",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "{named, select, yes {Added by {name} on {date}} other {Added on {date}}} · {events, plural, one {# event} other {# events}}"
+    },
+    {
+      "key": "webhooks.webhooks.anExecutivesStatusChangedOn",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "description",
+      "text": "An executive's status changed on a position. Never the note written with it."
+    },
+    {
+      "key": "webhooks.webhooks.anExecutiveWasAddedTo",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "description",
+      "text": "An executive was added to a position."
+    },
+    {
+      "key": "webhooks.webhooks.anExecutiveWasRemovedFrom",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "description",
+      "text": "An executive was removed from a position."
+    },
+    {
+      "key": "webhooks.webhooks.aPositionWasOpened",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "description",
+      "text": "A position was opened."
+    },
+    {
+      "key": "webhooks.webhooks.badGateway",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Bad Gateway"
+    },
+    {
+      "key": "webhooks.webhooks.badRequest",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Bad Request"
+    },
+    {
+      "key": "webhooks.webhooks.couldNotConnect",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "could not connect"
+    },
+    {
+      "key": "webhooks.webhooks.created",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Created"
+    },
+    {
+      "key": "webhooks.webhooks.deliveredAgo",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Delivered {when}"
+    },
+    {
+      "key": "webhooks.webhooks.failedAgo",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Failed {when}"
+    },
+    {
+      "key": "webhooks.webhooks.forbidden",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Forbidden"
+    },
+    {
+      "key": "webhooks.webhooks.gatewayTimeout",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Gateway Timeout"
+    },
+    {
+      "key": "webhooks.webhooks.httpStatus",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "HTTP {code}"
+    },
+    {
+      "key": "webhooks.webhooks.internalServerError",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Internal Server Error"
+    },
+    {
+      "key": "webhooks.webhooks.lastFailed",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "{count, plural, one {Last delivery failed} other {Last # deliveries failed}}"
+    },
+    {
+      "key": "webhooks.webhooks.noContent",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "No Content"
+    },
+    {
+      "key": "webhooks.webhooks.notFound",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Not Found"
+    },
+    {
+      "key": "webhooks.webhooks.nothingSentYet",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Nothing sent yet"
+    },
+    {
+      "key": "webhooks.webhooks.notPublic",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "not an address on the public internet"
+    },
+    {
+      "key": "webhooks.webhooks.requestTimeout",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Request Timeout"
+    },
+    {
+      "key": "webhooks.webhooks.retrying",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "retrying"
+    },
+    {
+      "key": "webhooks.webhooks.retryingLastAnswerAnswer",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Retrying · last answer {answer}"
+    },
+    {
+      "key": "webhooks.webhooks.retryingWithAnswer",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "retrying · last answer {answer}"
+    },
+    {
+      "key": "webhooks.webhooks.sending",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Sending"
+    },
+    {
+      "key": "webhooks.webhooks.serviceUnavailable",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Service Unavailable"
+    },
+    {
+      "key": "webhooks.webhooks.timedOut",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "timed out after 10 seconds"
+    },
+    {
+      "key": "webhooks.webhooks.tooManyRequests",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Too Many Requests"
+    },
+    {
+      "key": "webhooks.webhooks.tries",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "{count} tries"
+    },
+    {
+      "key": "webhooks.webhooks.unauthorized",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "Unauthorized"
+    },
+    {
+      "key": "webhooks.webhooks.waitingToSend",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "waiting to send"
+    },
+    {
+      "key": "webhooks.webhookSecretDialog.bYouWontSeeThis",
+      "page": "Webhooks",
+      "area": "Webhook secret dialog",
+      "kind": "dialog",
+      "text": "<b>You won't see this secret again.</b> If it is lost, delete the endpoint and add it again."
+    },
+    {
+      "key": "webhooks.webhookSecretDialog.copy",
+      "page": "Webhooks",
+      "area": "Webhook secret dialog",
+      "kind": "control",
+      "text": "Copy"
+    },
+    {
+      "key": "webhooks.webhookSecretDialog.copyTheSigningSecret",
+      "page": "Webhooks",
+      "area": "Webhook secret dialog",
+      "kind": "control",
+      "text": "Copy the signing secret"
+    },
+    {
       "key": "webhooks.webhookSecretDialog.couldntCopySelectItAndToast",
       "page": "Webhooks",
       "area": "Webhook secret dialog",
       "kind": "toast",
       "text": "Couldn't copy — select it and copy it yourself"
+    },
+    {
+      "key": "webhooks.webhookSecretDialog.iveCopiedIt",
+      "page": "Webhooks",
+      "area": "Webhook secret dialog",
+      "kind": "control",
+      "text": "I've copied it"
     },
     {
       "key": "webhooks.webhookSecretDialog.secretCopiedToast",
@@ -51612,6 +53509,13 @@
       "text": "Secret copied"
     },
     {
+      "key": "webhooks.webhookSecretDialog.signingSecret",
+      "page": "Webhooks",
+      "area": "Webhook secret dialog",
+      "kind": "control",
+      "text": "Signing secret"
+    },
+    {
       "key": "webhooks.webhookSecretDialog.uncavaSignsEveryMessageTo",
       "page": "Webhooks",
       "area": "Webhook secret dialog",
@@ -51619,11 +53523,39 @@
       "text": "Uncava signs every message to {url} with this secret. Paste it where the endpoint checks signatures."
     },
     {
+      "key": "workspace.common.tryAgain",
+      "page": "Workspace",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Try again"
+    },
+    {
+      "key": "workspace.firmNameField.eGMeridianSearchPartners",
+      "page": "Workspace",
+      "area": "Firm name field",
+      "kind": "control",
+      "text": "e.g. Meridian Search Partners"
+    },
+    {
       "key": "workspace.firmNameField.isThisYouOptionalIt",
       "page": "Workspace",
       "area": "Firm name field",
       "kind": "description",
       "text": "Is this you? Optional — it fills in your industry and location."
+    },
+    {
+      "key": "workspace.firmNameField.matchedTo",
+      "page": "Workspace",
+      "area": "Firm name field",
+      "kind": "control",
+      "text": "Matched to"
+    },
+    {
+      "key": "workspace.firmNameField.notUs",
+      "page": "Workspace",
+      "area": "Firm name field",
+      "kind": "control",
+      "text": "Not us"
     },
     {
       "key": "workspace.firmNameField.possibleMatchBelowOptional",
@@ -51640,6 +53572,13 @@
       "text": "{count} possible matches below, optional"
     },
     {
+      "key": "workspace.firmNameField.useThisSpanCompanyNameSpan",
+      "page": "Workspace",
+      "area": "Firm name field",
+      "kind": "control",
+      "text": "Use this<span>: {companyName}</span>"
+    },
+    {
       "key": "workspace.invitationDelivery.theInvitationToAddressIsSavedToast",
       "page": "Workspace",
       "area": "Invitation delivery",
@@ -51652,6 +53591,34 @@
       "area": "Invitation delivery",
       "kind": "toast",
       "text": "The invitation to {count} people is saved, but the email didn't go out. Resend it from Team."
+    },
+    {
+      "key": "workspace.inviteModal.addAPaidSeat",
+      "page": "Workspace",
+      "area": "Invite modal",
+      "kind": "control",
+      "text": "Add a paid seat?"
+    },
+    {
+      "key": "workspace.inviteModal.back",
+      "page": "Workspace",
+      "area": "Invite modal",
+      "kind": "control",
+      "text": "Back"
+    },
+    {
+      "key": "workspace.inviteModal.cancel",
+      "page": "Workspace",
+      "area": "Invite modal",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "workspace.inviteModal.email",
+      "page": "Workspace",
+      "area": "Invite modal",
+      "kind": "control",
+      "text": "Email"
     },
     {
       "key": "workspace.inviteModal.enterAnEmailAddress",
@@ -51668,6 +53635,34 @@
       "text": "Invitation sent"
     },
     {
+      "key": "workspace.inviteModal.inviteAColleague",
+      "page": "Workspace",
+      "area": "Invite modal",
+      "kind": "control",
+      "text": "Invite a colleague"
+    },
+    {
+      "key": "workspace.inviteModal.role",
+      "page": "Workspace",
+      "area": "Invite modal",
+      "kind": "control",
+      "text": "Role"
+    },
+    {
+      "key": "workspace.inviteModal.sendAndAddSeat",
+      "page": "Workspace",
+      "area": "Invite modal",
+      "kind": "control",
+      "text": "Send and add seat"
+    },
+    {
+      "key": "workspace.inviteModal.sendInvite",
+      "page": "Workspace",
+      "area": "Invite modal",
+      "kind": "control",
+      "text": "Send invite"
+    },
+    {
       "key": "workspace.inviteModal.theyllGetAccessWhenThey",
       "page": "Workspace",
       "area": "Invite modal",
@@ -51682,11 +53677,67 @@
       "text": "They're already a member"
     },
     {
+      "key": "workspace.memberColumns.activePositions",
+      "page": "Workspace",
+      "area": "Member columns",
+      "kind": "control",
+      "text": "Active positions"
+    },
+    {
+      "key": "workspace.memberColumns.count",
+      "page": "Workspace",
+      "area": "Member columns",
+      "kind": "control",
+      "text": "{count, plural, one {# active position} other {# active positions}}"
+    },
+    {
+      "key": "workspace.memberColumns.email",
+      "page": "Workspace",
+      "area": "Member columns",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "workspace.memberColumns.member",
+      "page": "Workspace",
+      "area": "Member columns",
+      "kind": "control",
+      "text": "Member"
+    },
+    {
+      "key": "workspace.memberColumns.workspaceRole",
+      "page": "Workspace",
+      "area": "Member columns",
+      "kind": "control",
+      "text": "Workspace role"
+    },
+    {
+      "key": "workspace.memberColumns.workspaceRoles",
+      "page": "Workspace",
+      "area": "Member columns",
+      "kind": "control",
+      "text": "Workspace roles"
+    },
+    {
+      "key": "workspace.memberColumns.you",
+      "page": "Workspace",
+      "area": "Member columns",
+      "kind": "control",
+      "text": "(you)"
+    },
+    {
       "key": "workspace.memberManagement.couldntLoadTheInvitationsWaiting",
       "page": "Workspace",
       "area": "Member management",
       "kind": "error",
       "text": "Couldn't load the invitations waiting to be accepted."
+    },
+    {
+      "key": "workspace.memberManagement.invitationLine",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "{role} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}<warn>{problem, select, failed { · email didn't send, resend it} expired { · link expired, resend to renew} other {}}</warn>"
     },
     {
       "key": "workspace.memberManagement.invitationReSentToToast",
@@ -51710,11 +53761,46 @@
       "text": "{count} invitations are waiting to be accepted. An admin manages them."
     },
     {
+      "key": "workspace.memberManagement.leave",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Leave"
+    },
+    {
+      "key": "workspace.memberManagement.leaveThisWorkspace",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Leave this workspace?"
+    },
+    {
+      "key": "workspace.memberManagement.leaveWorkspace",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Leave workspace"
+    },
+    {
       "key": "workspace.memberManagement.losesAccessImmediatelyIfThey",
       "page": "Workspace",
       "area": "Member management",
       "kind": "dialog",
       "text": "{fullName} loses access immediately. If they lead live positions, hand those over first."
+    },
+    {
+      "key": "workspace.memberManagement.makeMeAMember",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Make me a Member"
+    },
+    {
+      "key": "workspace.memberManagement.makeYourselfAMember",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Make yourself a Member?"
     },
     {
       "key": "workspace.memberManagement.oneInvitationIsWaiting",
@@ -51724,11 +53810,67 @@
       "text": "1 invitation is waiting to be accepted. An admin manages them."
     },
     {
+      "key": "workspace.memberManagement.outstandingInvitationsInvitationsCount",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Outstanding invitations · {invitationsCount}"
+    },
+    {
+      "key": "workspace.memberManagement.remove",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Remove"
+    },
+    {
       "key": "workspace.memberManagement.removedToast",
       "page": "Workspace",
       "area": "Member management",
       "kind": "toast",
       "text": "{fullName} removed"
+    },
+    {
+      "key": "workspace.memberManagement.removeFromWorkspace",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Remove from workspace"
+    },
+    {
+      "key": "workspace.memberManagement.removeFullName",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Remove {fullName}"
+    },
+    {
+      "key": "workspace.memberManagement.removeFullNameTitle",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Remove {fullName}?"
+    },
+    {
+      "key": "workspace.memberManagement.resend",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Resend"
+    },
+    {
+      "key": "workspace.memberManagement.revoke",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Revoke"
+    },
+    {
+      "key": "workspace.memberManagement.revokeTheInvitationToEmail",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Revoke the invitation to {email}?"
     },
     {
       "key": "workspace.memberManagement.roleUpdatedToast",
@@ -51743,6 +53885,13 @@
       "area": "Member management",
       "kind": "dialog",
       "text": "The link in their email will stop working. You can invite them again later."
+    },
+    {
+      "key": "workspace.memberManagement.workspaceRoleForFullName",
+      "page": "Workspace",
+      "area": "Member management",
+      "kind": "control",
+      "text": "Workspace role for {fullName}"
     },
     {
       "key": "workspace.memberManagement.youLeftTheWorkspaceToast",
@@ -51773,6 +53922,20 @@
       "text": "You're the only admin. Make someone else an admin first, so the workspace keeps one."
     },
     {
+      "key": "workspace.membersList.activePositions",
+      "page": "Workspace",
+      "area": "Members list",
+      "kind": "control",
+      "text": "{count, plural, one {# active position} other {# active positions}}"
+    },
+    {
+      "key": "workspace.membersList.memberLine",
+      "page": "Workspace",
+      "area": "Members list",
+      "kind": "control",
+      "text": "{self, select, yes {(you) · } other {}}{line}"
+    },
+    {
       "key": "workspace.membersList.noMembersMatchTheseFilters",
       "page": "Workspace",
       "area": "Members list",
@@ -51785,6 +53948,20 @@
       "area": "Members list",
       "kind": "empty-state",
       "text": "No one is on the roster yet."
+    },
+    {
+      "key": "workspace.membersList.rolesAndEmail",
+      "page": "Workspace",
+      "area": "Members list",
+      "kind": "control",
+      "text": "{roles} · {email}"
+    },
+    {
+      "key": "workspace.membersList.team",
+      "page": "Workspace",
+      "area": "Members list",
+      "kind": "control",
+      "text": "Team"
     },
     {
       "key": "workspace.membersList.theRosterCouldNotBe",
@@ -51801,11 +53978,221 @@
       "text": "A separate workspace with its own positions and team — you'll be its admin"
     },
     {
+      "key": "workspace.newWorkspaceModal.newWorkspace",
+      "page": "Workspace",
+      "area": "New workspace modal",
+      "kind": "control",
+      "text": "New workspace"
+    },
+    {
+      "key": "workspace.organisationForm.aboutYourOrganization",
+      "page": "Workspace",
+      "area": "Organisation form",
+      "kind": "control",
+      "text": "About your organization"
+    },
+    {
+      "key": "workspace.organisationForm.continue",
+      "page": "Workspace",
+      "area": "Organisation form",
+      "kind": "control",
+      "text": "Continue"
+    },
+    {
       "key": "workspace.organisationForm.couldNotLoadTheSign",
       "page": "Workspace",
       "area": "Organisation form",
       "kind": "error",
       "text": "Could not load the sign-up details. Check your connection and try again."
+    },
+    {
+      "key": "workspace.organisationForm.iAcceptTheLinkData",
+      "page": "Workspace",
+      "area": "Organisation form",
+      "kind": "description",
+      "text": "I accept the <link>Data Processing Agreement<span> (opens in a new tab)</span></link> on behalf of this organization."
+    },
+    {
+      "key": "workspace.organisationForm.yourCompanysName",
+      "page": "Workspace",
+      "area": "Organisation form",
+      "kind": "control",
+      "text": "Your company's name"
+    },
+    {
+      "key": "workspace.organisationForm.yourFirmsName",
+      "page": "Workspace",
+      "area": "Organisation form",
+      "kind": "control",
+      "text": "Your firm's name"
+    },
+    {
+      "key": "workspace.organisationForm.yourOrganizationsName",
+      "page": "Workspace",
+      "area": "Organisation form",
+      "kind": "control",
+      "text": "Your organization's name"
+    },
+    {
+      "key": "workspace.personaFields.addACompetitor",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Add a competitor"
+    },
+    {
+      "key": "workspace.personaFields.addAGeography",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Add a geography"
+    },
+    {
+      "key": "workspace.personaFields.addASector",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Add a sector"
+    },
+    {
+      "key": "workspace.personaFields.anythingElseTheAssistantShould",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Anything else the assistant should know"
+    },
+    {
+      "key": "workspace.personaFields.geographies",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Geographies"
+    },
+    {
+      "key": "workspace.personaFields.mainBusiness",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Main business"
+    },
+    {
+      "key": "workspace.personaFields.mainCompetitors",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Main competitors"
+    },
+    {
+      "key": "workspace.personaFields.pickACountryOrType",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Pick a country, or type GCC, Levant…"
+    },
+    {
+      "key": "workspace.personaFields.pickOrTypeASector",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Pick or type a sector"
+    },
+    {
+      "key": "workspace.personaFields.regionEurope",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Europe"
+    },
+    {
+      "key": "workspace.personaFields.regionGlobal",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Global"
+    },
+    {
+      "key": "workspace.personaFields.regionLevant",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Levant"
+    },
+    {
+      "key": "workspace.personaFields.sectors",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Sectors"
+    },
+    {
+      "key": "workspace.personaFields.typeAFirmPressEnter",
+      "page": "Workspace",
+      "area": "Persona fields",
+      "kind": "control",
+      "text": "Type a firm, press Enter"
+    },
+    {
+      "key": "workspace.roles.admin",
+      "page": "Workspace",
+      "area": "Roles",
+      "kind": "control",
+      "text": "Admin"
+    },
+    {
+      "key": "workspace.roles.client",
+      "page": "Workspace",
+      "area": "Roles",
+      "kind": "control",
+      "text": "Client"
+    },
+    {
+      "key": "workspace.roles.member",
+      "page": "Workspace",
+      "area": "Roles",
+      "kind": "control",
+      "text": "Member"
+    },
+    {
+      "key": "workspace.statusAutomation.aCallIsBooked",
+      "page": "Workspace",
+      "area": "Status automation",
+      "kind": "description",
+      "text": "A call is booked"
+    },
+    {
+      "key": "workspace.statusAutomation.anOutreachEmailIsSent",
+      "page": "Workspace",
+      "area": "Status automation",
+      "kind": "description",
+      "text": "An outreach email is sent"
+    },
+    {
+      "key": "workspace.statusAutomation.callBooked",
+      "page": "Workspace",
+      "area": "Status automation",
+      "kind": "control",
+      "text": "Call booked"
+    },
+    {
+      "key": "workspace.statusAutomation.emailSent",
+      "page": "Workspace",
+      "area": "Status automation",
+      "kind": "control",
+      "text": "Email sent"
+    },
+    {
+      "key": "workspace.statusAutomation.reply",
+      "page": "Workspace",
+      "area": "Status automation",
+      "kind": "control",
+      "text": "Reply"
+    },
+    {
+      "key": "workspace.statusAutomation.theyReplyToOutreach",
+      "page": "Workspace",
+      "area": "Status automation",
+      "kind": "description",
+      "text": "They reply to outreach"
     },
     {
       "key": "workspace.teamPage.couldntLoadTheRosterTitle",
@@ -51822,11 +54209,305 @@
       "text": "Each position has its own lead"
     },
     {
+      "key": "workspace.teamPage.invite",
+      "page": "Workspace",
+      "area": "Team page",
+      "kind": "control",
+      "text": "Invite"
+    },
+    {
+      "key": "workspace.teamPage.membersCountMembersCount",
+      "page": "Workspace",
+      "area": "Team page",
+      "kind": "description",
+      "text": "{membersCount, plural, one {# member} other {# members}} · {teamSubtitle}"
+    },
+    {
+      "key": "workspace.teamPage.rowsCountOfMembersCountMembers",
+      "page": "Workspace",
+      "area": "Team page",
+      "kind": "control",
+      "text": "{rowsCount} of {membersCount} members"
+    },
+    {
+      "key": "workspace.teamPage.subtitle",
+      "page": "Workspace",
+      "area": "Team page",
+      "kind": "control",
+      "text": "each position has its own lead"
+    },
+    {
+      "key": "workspace.teamPage.team",
+      "page": "Workspace",
+      "area": "Team page",
+      "kind": "control",
+      "text": "Team"
+    },
+    {
+      "key": "workspace.teamPage.workspaceRole",
+      "page": "Workspace",
+      "area": "Team page",
+      "kind": "control",
+      "text": "Workspace role"
+    },
+    {
       "key": "workspace.teamPage.youMayNoLongerHave",
       "page": "Workspace",
       "area": "Team page",
       "kind": "empty-state",
       "text": "You may no longer have access to it, or the request failed. Reload the page, and ask an admin if it keeps happening."
+    },
+    {
+      "key": "workspace.vocabulary.agencyContact",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Client contact"
+    },
+    {
+      "key": "workspace.vocabulary.agencyContactLower",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "client contact"
+    },
+    {
+      "key": "workspace.vocabulary.agencyContacts",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Client contacts"
+    },
+    {
+      "key": "workspace.vocabulary.agencyContactsLower",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "client contacts"
+    },
+    {
+      "key": "workspace.vocabulary.agencyFirmPersonaHint",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "description",
+      "text": "What your firm does — Uncava's assistant uses it to tailor research to you."
+    },
+    {
+      "key": "workspace.vocabulary.agencyHiringCompanyPossessive",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "your client's"
+    },
+    {
+      "key": "workspace.vocabulary.agencyHiringProfileHint",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "description",
+      "text": "add sectors to this client's persona under Clients"
+    },
+    {
+      "key": "workspace.vocabulary.agencyOwnFirm",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Agency"
+    },
+    {
+      "key": "workspace.vocabulary.agencySectorStarterTag",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Client's sector"
+    },
+    {
+      "key": "workspace.vocabulary.agencyUnit",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Client"
+    },
+    {
+      "key": "workspace.vocabulary.agencyUnitExplainer",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "description",
+      "text": "A client is a company you search for — its contacts and open positions live here."
+    },
+    {
+      "key": "workspace.vocabulary.agencyUnitLower",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "client"
+    },
+    {
+      "key": "workspace.vocabulary.agencyUnitReportingLine",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "description",
+      "text": "The client organisation and the people we report to on their side"
+    },
+    {
+      "key": "workspace.vocabulary.agencyUnits",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Clients"
+    },
+    {
+      "key": "workspace.vocabulary.agencyUnitsLower",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "clients"
+    },
+    {
+      "key": "workspace.vocabulary.companyContact",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Hiring manager"
+    },
+    {
+      "key": "workspace.vocabulary.companyContactLower",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "hiring manager"
+    },
+    {
+      "key": "workspace.vocabulary.companyContacts",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Hiring managers"
+    },
+    {
+      "key": "workspace.vocabulary.companyContactsLower",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "hiring managers"
+    },
+    {
+      "key": "workspace.vocabulary.companyFirmPersonaHint",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "description",
+      "text": "What your firm does — Uncava's assistant reads it as the parent company, and for whatever a business unit's persona leaves empty."
+    },
+    {
+      "key": "workspace.vocabulary.companyHiringCompanyPossessive",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "your firm's"
+    },
+    {
+      "key": "workspace.vocabulary.companyHiringProfileHint",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "description",
+      "text": "add sectors to this business unit's persona under Business units, or your company in Settings → General"
+    },
+    {
+      "key": "workspace.vocabulary.companyOwnFirm",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "workspace.vocabulary.companyPositionSharer",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "your talent team"
+    },
+    {
+      "key": "workspace.vocabulary.companySectorStarterTag",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Your sector"
+    },
+    {
+      "key": "workspace.vocabulary.companyUnit",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Business unit"
+    },
+    {
+      "key": "workspace.vocabulary.companyUnitExplainer",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "description",
+      "text": "A business unit groups the hiring managers and open positions for one part of the org — Engineering, Sales, and so on."
+    },
+    {
+      "key": "workspace.vocabulary.companyUnitLower",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "business unit"
+    },
+    {
+      "key": "workspace.vocabulary.companyUnitReportingLine",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "description",
+      "text": "The business unit and the hiring managers we report to there"
+    },
+    {
+      "key": "workspace.vocabulary.companyUnits",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "Business units"
+    },
+    {
+      "key": "workspace.vocabulary.companyUnitsLower",
+      "page": "Workspace",
+      "area": "Vocabulary",
+      "kind": "control",
+      "text": "business units"
+    },
+    {
+      "key": "workspace.workspaceModeChoice.whoDoYouHireFor",
+      "page": "Workspace",
+      "area": "Workspace mode choice",
+      "kind": "control",
+      "text": "Who do you hire for?"
+    },
+    {
+      "key": "workspace.workspaceModes.inHouseTalentTeam",
+      "page": "Workspace",
+      "area": "Workspace modes",
+      "kind": "control",
+      "text": "In-house talent team"
+    },
+    {
+      "key": "workspace.workspaceModes.searchFirm",
+      "page": "Workspace",
+      "area": "Workspace modes",
+      "kind": "control",
+      "text": "Search firm"
+    },
+    {
+      "key": "workspace.workspaceModes.youHireForYourOwn",
+      "page": "Workspace",
+      "area": "Workspace modes",
+      "kind": "description",
+      "text": "You hire for your own company's business units."
+    },
+    {
+      "key": "workspace.workspaceModes.youRunSearchesForClient",
+      "page": "Workspace",
+      "area": "Workspace modes",
+      "kind": "description",
+      "text": "You run searches for client companies."
     }
   ],
   "neverOnScreen": [

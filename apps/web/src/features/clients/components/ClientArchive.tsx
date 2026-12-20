@@ -44,18 +44,18 @@ export function ClientDrawerActions({
       {mayArchive &&
         (archived ? (
           <Button variant="secondary" loading={restoring.isPending} onClick={() => restoring.mutate()}>
-            Restore {vocabulary.unitLower}
+            {unitsWording.text("clientArchive.restoreUnitLower", { unitLower: vocabulary.unitLower })}
           </Button>
         ) : (
           <Button variant="ghost" className="-ms-3.5" onClick={() => setConfirming(true)}>
             <Icon d={ICONS.archive} size={14} />
-            Archive
+            {unitsWording.text("clientArchive.archive")}
           </Button>
         ))}
       <span className="flex-1" />
       {!archived && (
         <Button variant="secondary" onClick={onNewMandate}>
-          ＋ New position
+          {unitsWording.text("clientArchive.newPosition")}
         </Button>
       )}
 
@@ -104,8 +104,8 @@ function ArchiveClientDialog({
   return (
     <ConfirmDialog
       open
-      title={`Archive ${client.name}?`}
-      confirmLabel={`Archive ${vocabulary.unitLower}`}
+      title={unitsWording.text("clientArchive.archiveName", { name: client.name })}
+      confirmLabel={unitsWording.text("clientArchive.archiveUnitLower", { unitLower: vocabulary.unitLower })}
       pending={archiving.isPending}
       confirmDisabled={livePositions.length > 0 || !confirmationNameMatches(client.name, typed)}
       onConfirm={() => archiving.mutate()}
@@ -146,9 +146,11 @@ function ArchiveClientDialog({
             <li>{unitsWording.text("clientArchive.nothingIsDeletedAnAdmin")}</li>
           </ul>
           <p className="mt-2">
-            Type <b className="font-semibold text-u-text">{client.name}</b> to confirm.
+            {unitsWording.rich("clientArchive.typeBNameBTo", { name: client.name }, {
+              b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+            })}
           </p>
-          <Field label="Name to confirm">
+          <Field label={unitsWording.text("clientArchive.nameToConfirm")}>
             <Input value={typed} onChange={(event) => setTyped(event.target.value)} autoFocus />
           </Field>
         </>
@@ -162,7 +164,6 @@ export function ClientArchivedNotice({ client, className }: { client: ClientDeta
   const vocabulary = useWorkspaceVocabulary();
   if (!isArchivedClient(client)) return null;
   const when = formatInstantDate(client.archivedAt);
-  const by = client.archivedByName ? ` by ${client.archivedByName}` : "";
   return (
     <div
       role="status"
@@ -173,8 +174,17 @@ export function ClientArchivedNotice({ client, className }: { client: ClientDeta
     >
       <Icon d={ICONS.archive} size={15} className="mt-0.5 flex-none text-u-text3" />
       <span>
-        <b className="font-semibold text-u-text">Archived{when ? ` ${when}` : ""}{by}.</b> Hidden from the{" "}
-        {vocabulary.unitsLower} list and the New position picker.
+        {unitsWording.rich(
+          "clientArchive.archivedNotice",
+          {
+            dated: when ? "yes" : "no",
+            date: when ?? "",
+            by: client.archivedByName ? "yes" : "no",
+            name: client.archivedByName ?? "",
+            unitsLower: vocabulary.unitsLower,
+          },
+          { b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b> },
+        )}
       </span>
     </div>
   );

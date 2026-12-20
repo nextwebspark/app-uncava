@@ -10,8 +10,8 @@ import { useStripeRedirect } from "../lib/useStripeRedirect";
 import { billingWording } from "../wording";
 
 const INTERVALS = [
-  { value: "MONTHLY", label: "Monthly" },
-  { value: "ANNUAL", label: "Yearly · save 20%" },
+  { value: "MONTHLY", get label() { return billingWording.text("plansDialog.monthly"); } },
+  { value: "ANNUAL", get label() { return billingWording.text("plansDialog.yearlySave20"); } },
 ] as const;
 
 /**
@@ -28,11 +28,11 @@ export function PlansDialog({ billing, onClose }: { billing: Billing; onClose: (
     <Modal
       open
       onClose={onClose}
-      title="Plans"
+      title={billingWording.text("plansDialog.plans")}
       closeButton
       className="md:w-[880px]"
       headerAside={
-        <SegmentedControl label="Billing period" options={INTERVALS} value={interval} onChange={setPeriod} />
+        <SegmentedControl label={billingWording.text("plansDialog.billingPeriod")} options={INTERVALS} value={interval} onChange={setPeriod} />
       }
     >
       <div className="grid gap-3 md:grid-cols-3">
@@ -79,12 +79,14 @@ function PlanCard({
   const current = choice.kind === "current";
   const seatPrice = interval === "ANNUAL" ? offer.seatPriceAnnualFils : offer.seatPriceMonthlyFils;
   const lines = offer.custom
-    ? ["Contact credits sized to your team", "Search and AI included", "Pay by invoice", "A named contact at Uncava", "Client contacts free"]
+    ? [billingWording.text("plansDialog.contactCreditsSizedToYour"), billingWording.text("common.searchAndAiIncluded"), billingWording.text("plansDialog.payByInvoice"), billingWording.text("plansDialog.aNamedContactAtUncava"), billingWording.text("common.clientContactsFree")]
     : [
-        `${formatNumber(offer.contactCreditsPerSeat ?? 0)} contact credits per seat a month`,
-        "Search and AI included",
-        "Credits shared by the whole team",
-        "Client contacts free",
+        billingWording.text("plansDialog.contactCreditsPerSeatContactCreditsPerSeat", {
+          contactCreditsPerSeat: formatNumber(offer.contactCreditsPerSeat ?? 0),
+        }),
+        billingWording.text("common.searchAndAiIncluded"),
+        billingWording.text("plansDialog.creditsSharedByTheWhole"),
+        billingWording.text("common.clientContactsFree"),
       ];
 
   return (
@@ -99,18 +101,20 @@ function PlanCard({
         <span className="text-base font-semibold">{offer.name}</span>
         {current && (
           <span className="rounded-full bg-u-signal-tint px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-u-signal">
-            Current
+            {billingWording.text("plansDialog.current")}
           </span>
         )}
       </div>
       <div className="mt-3 flex items-baseline gap-1.5">
         <span className="font-u-num text-[26px] font-medium">
-          {offer.custom || seatPrice === null ? "Custom" : formatAed(seatPrice)}
+          {offer.custom || seatPrice === null ? billingWording.text("plansDialog.custom") : formatAed(seatPrice)}
         </span>
-        {!offer.custom && <span className="font-mono text-xs text-u-text3">per seat / month</span>}
+        {!offer.custom && <span className="font-mono text-xs text-u-text3">
+          {billingWording.text("plansDialog.perSeatMonth")}
+        </span>}
       </div>
       <div className="mt-0.5 min-h-4 font-mono text-[11px] text-u-text3">
-        {offer.custom ? "For larger firms" : interval === "ANNUAL" ? "Billed yearly" : "Billed monthly"}
+        {offer.custom ? billingWording.text("plansDialog.forLargerFirms") : interval === "ANNUAL" ? billingWording.text("plansDialog.billedYearly") : billingWording.text("plansDialog.billedMonthly")}
       </div>
       <ul className="mt-3.5 flex flex-col gap-2">
         {lines.map((line) => (
@@ -174,7 +178,7 @@ function PlanAction({
       className="w-full"
       loading={pending}
       disabled={busy || unavailable}
-      title={unavailable ? "Not sold online in this billing period" : undefined}
+      title={unavailable ? billingWording.text("plansDialog.notSoldOnlineInThis") : undefined}
       onClick={choice.kind === "portal" ? onPortal : onCheckout}
     >
       {choice.label}

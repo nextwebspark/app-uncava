@@ -79,7 +79,7 @@ export function FirmNameField({
             if (match) onMatch(null);
           }}
           invalid={!!error}
-          placeholder="e.g. Meridian Search Partners"
+          placeholder={workspaceWording.text("firmNameField.eGMeridianSearchPartners")}
           autoComplete="organization"
           autoFocus={autoFocus}
         />
@@ -101,14 +101,14 @@ export function FirmNameField({
         <div className="-mt-2 flex items-center gap-2.5 rounded-lg border border-u-border bg-u-raised px-3 py-2">
           <CompanyLogo name={match.companyName} logo={match.logoUrl} size={24} />
           <span className="min-w-0 flex-1">
-            <span className="block text-meta text-u-text3">Matched to</span>
+            <span className="block text-meta text-u-text3">{workspaceWording.text("firmNameField.matchedTo")}</span>
             <span className="block truncate text-note font-medium text-u-text">{match.companyName}</span>
             {companyLocation(match) && (
               <span className="block truncate text-meta text-u-text3">{companyLocation(match)}</span>
             )}
           </span>
           <button type="button" onClick={handleNotUs} className={TEXT_BUTTON}>
-            Not us
+            {workspaceWording.text("firmNameField.notUs")}
           </button>
         </div>
       )}
@@ -132,7 +132,9 @@ export function FirmNameField({
                   )}
                 </span>
                 <button type="button" onClick={() => handleUse(company)} className={`${TEXT_BUTTON} font-medium`}>
-                  Use this<span className="sr-only">: {company.companyName}</span>
+                  {workspaceWording.rich("firmNameField.useThisSpanCompanyNameSpan", { companyName: company.companyName }, {
+                    span: (chunks) => <span className="sr-only">{chunks}</span>,
+                  })}
                 </button>
               </li>
             ))}

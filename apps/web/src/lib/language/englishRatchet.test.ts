@@ -18,6 +18,8 @@ const sources = import.meta.glob<string>(
     "!../../test/**",
     "!../../features/*/test/**",
     "!../../features/platform/**",
+    // The consent, privacy-request and hosted-notice pages speak the candidate's language, which L4 brings.
+    "!../../features/privacy/**",
     "!../../**/wording.ts",
     "!../wording/**",
     "!../errorCodes.ts",

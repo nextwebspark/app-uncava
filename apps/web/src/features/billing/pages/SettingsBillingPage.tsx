@@ -65,7 +65,7 @@ export function SettingsBillingPage() {
   return (
     <>
       <PageHeader
-        title="Billing"
+        title={billingWording.text("settingsBillingPage.billing")}
         subtitle={
           isAdmin
             ? billingWording.text("settingsBillingPage.yourPlanAndThisMonths")
@@ -217,46 +217,57 @@ function PlanCard({ billing, isAdmin, onPlans }: { billing: Billing; isAdmin: bo
   const { plan, seats, seatPriceFils, interval, status, renewsAt, credits } = billing;
   const trial = trialOf(billing);
   const seatLine = trial
-    ? `${seats} staff ${seats === 1 ? "seat" : "seats"}${trial.ended ? "" : " · free while the trial lasts"}`
-    : [
-        `${seats} staff ${seats === 1 ? "seat" : "seats"}`,
-        seatPriceFils === null ? "Agreed price" : `${formatAed(seatPriceFils)} per seat`,
-        ...(seatPriceFils !== null && interval ? [interval === "ANNUAL" ? "billed yearly" : "billed monthly"] : []),
-      ].join(" · ");
+    ? billingWording.text("settingsBillingPage.trialSeatLine", { seats, ended: trial.ended ? "yes" : "no" })
+    : billingWording.text("settingsBillingPage.seatLine", {
+      seats,
+      price: seatPriceFils === null ? "agreed" : "set",
+      amount: seatPriceFils === null ? "" : formatAed(seatPriceFils),
+      interval: seatPriceFils !== null && interval ? interval : "none",
+    });
   const renewLine = trial
-    ? `${trial.ended ? "Trial ended" : "Trial ends"} ${formatBillingDate(trial.endsAt)}`
+    ? trial.ended
+      ? billingWording.text("settingsBillingPage.trialEndedBillingDate", {
+        billingDate: formatBillingDate(trial.endsAt),
+      })
+      : billingWording.text("settingsBillingPage.trialEndsBillingDate", {
+        billingDate: formatBillingDate(trial.endsAt),
+      })
     : status === "PAST_DUE"
-      ? "Payment due"
+      ? billingWording.text("settingsBillingPage.paymentDue")
       : status === "INVOICED"
-        ? "Invoiced monthly by Uncava"
+        ? billingWording.text("settingsBillingPage.invoicedMonthlyByUncava")
         : renewsAt
-          ? `Renews ${formatBillingDate(renewsAt)}`
+          ? billingWording.text("settingsBillingPage.renewsBillingDate", { billingDate: formatBillingDate(renewsAt) })
           : null;
   const planOption = planOptionOf(billing, isAdmin);
   const includes = [
-    "Search and AI included",
+    billingWording.text("common.searchAndAiIncluded"),
     ...(credits.monthly > 0
       ? [trial
-        ? `${formatNumber(credits.monthly)} contact credits for the trial`
-        : `${formatNumber(credits.monthly)} contact credits a month`]
+        ? billingWording.text("settingsBillingPage.monthlyContactCreditsForThe", {
+          monthly: formatNumber(credits.monthly),
+        })
+        : billingWording.text("settingsBillingPage.monthlyContactCreditsAMonth", {
+          monthly: formatNumber(credits.monthly),
+        })]
       : []),
-    "Client contacts free",
+    billingWording.text("common.clientContactsFree"),
   ];
 
   return (
-    <section aria-label="Plan" className="rounded-xl border border-u-border bg-u-raised p-5">
+    <section aria-label={billingWording.text("settingsBillingPage.plan")} className="rounded-xl border border-u-border bg-u-raised p-5">
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="text-xl font-semibold">{plan?.name}</span>
             {trial && (
               <span className="rounded-full bg-u-accent-tint px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-u-accent">
-                Trial
+                {billingWording.text("settingsBillingPage.trial")}
               </span>
             )}
             {status === "PAST_DUE" && (
               <span className="rounded-full bg-u-offlimits-tint px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-u-offlimits">
-                Payment due
+                {billingWording.text("settingsBillingPage.paymentDue")}
               </span>
             )}
           </div>
@@ -283,7 +294,7 @@ function PlanCard({ billing, isAdmin, onPlans }: { billing: Billing; isAdmin: bo
           <span className="ml-auto flex gap-2">
             {!trial?.ended && (
               <Link to="/team" className={SECONDARY_SMALL}>
-                Add seats
+                {billingWording.text("settingsBillingPage.addSeats")}
               </Link>
             )}
             {planOption && <PlanControl option={planOption} onPlans={onPlans} />}
@@ -315,14 +326,14 @@ function CreditMeter({
 
   return (
     <section
-      aria-label="Contact credits"
+      aria-label={billingWording.text("settingsBillingPage.contactCredits")}
       className={cn(
         "mt-3 rounded-xl border bg-u-raised p-5",
         out ? "border-u-offlimits/45" : warn ? "border-u-signal/45" : "border-u-border",
       )}
     >
       <div className="flex flex-wrap items-baseline gap-x-2.5">
-        <span className="text-sm font-semibold">Contact credits</span>
+        <span className="text-sm font-semibold">{billingWording.text("settingsBillingPage.contactCredits")}</span>
         <span className="font-mono text-xs text-u-text3">
           {billingWording.text("settingsBillingPage.emailFoundPhoneFound", {
             email: prices.email,
@@ -335,12 +346,12 @@ function CreditMeter({
           {formatNumber(credits.left)}
         </span>
         <span className="font-mono text-[13px] text-u-text3">
-          of {formatNumber(total)} left {trial ? "in your trial" : "this month"}
+          {billingWording.text("settingsBillingPage.creditsLeft", { total: formatNumber(total), trial: trial ? "yes" : "no" })}
         </span>
       </div>
       <div
         role="meter"
-        aria-label="Contact credits left"
+        aria-label={billingWording.text("settingsBillingPage.contactCreditsLeft")}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={credits.left}
@@ -370,7 +381,11 @@ function CreditMeter({
                 resetDate: formatResetDate(credits.resetsAt),
               })}
         </span>
-        {credits.bought > 0 && <span>Includes {formatNumber(credits.bought)} bought credits</span>}
+        {credits.bought > 0 && <span>
+          {billingWording.text("settingsBillingPage.includesBoughtBoughtCredits", {
+            bought: formatNumber(credits.bought),
+          })}
+        </span>}
         {credits.given > 0 && <span>
           {billingWording.text("settingsBillingPage.includesCreditsFromUncava", {
             number: formatNumber(credits.given),
@@ -386,16 +401,16 @@ function UsedThisMonth({ members, failed }: { members: MemberCreditSpend[] | und
   const { user } = useAuth();
 
   return (
-    <section aria-label="Used this month" className="mt-5">
+    <section aria-label={billingWording.text("settingsBillingPage.usedThisMonth")} className="mt-5">
       <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-u-text3">
-        Used this month
+        {billingWording.text("settingsBillingPage.usedThisMonth")}
       </h3>
       <div className="overflow-hidden rounded-[10px] border border-u-border bg-u-raised">
         <div className="grid grid-cols-[1.8fr_1fr_1fr_1fr] gap-3 px-4 py-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-u-text3">
-          <span>Member</span>
-          <span className="text-right">Emails</span>
-          <span className="text-right">Phones</span>
-          <span className="text-right">Credits</span>
+          <span>{billingWording.text("settingsBillingPage.member")}</span>
+          <span className="text-right">{billingWording.text("settingsBillingPage.emails")}</span>
+          <span className="text-right">{billingWording.text("settingsBillingPage.phones")}</span>
+          <span className="text-right">{billingWording.text("settingsBillingPage.credits")}</span>
         </div>
         {failed ? (
           <p className="border-t border-u-border px-4 py-3 text-[13px] text-u-text3">
@@ -409,7 +424,7 @@ function UsedThisMonth({ members, failed }: { members: MemberCreditSpend[] | und
           </p>
         ) : (
           members.map((member) => {
-            const name = member.name ?? "Former member";
+            const name = member.name ?? billingWording.text("settingsBillingPage.formerMember");
             return (
               <div
                 key={member.userId ?? "nobody"}
@@ -418,8 +433,7 @@ function UsedThisMonth({ members, failed }: { members: MemberCreditSpend[] | und
                 <span className="flex min-w-0 items-center gap-2.5">
                   <Avatar id={member.userId ?? name} name={name} size="sm" />
                   <span className="truncate text-[13px] font-medium">
-                    {name}
-                    {member.userId === user?.id && " (you)"}
+                    {billingWording.text("settingsBillingPage.memberName", { name, self: member.userId === user?.id ? "yes" : "no" })}
                   </span>
                 </span>
                 <span className="text-right font-u-num text-[13px] text-u-text2">{formatNumber(member.emailsFound)}</span>
@@ -441,10 +455,10 @@ function NoPlan({ billing, isAdmin, onPlans }: { billing: Billing; isAdmin: bool
   const planOption = planOptionOf(billing, isAdmin);
   return (
     <section
-      aria-label="No plan yet"
+      aria-label={billingWording.text("settingsBillingPage.noPlanYet")}
       className="rounded-xl border border-dashed border-u-border-strong bg-u-raised px-6 py-7 text-center"
     >
-      <div className="text-[15px] font-semibold">Choose a plan</div>
+      <div className="text-[15px] font-semibold">{billingWording.text("common.chooseAPlan")}</div>
       <div className="mx-auto mt-1.5 max-w-[440px] font-mono text-xs/[1.55] text-u-text3">
         {!isAdmin
           ? billingWording.text("settingsBillingPage.anAdminHasntChosenA")
@@ -456,7 +470,7 @@ function NoPlan({ billing, isAdmin, onPlans }: { billing: Billing; isAdmin: bool
       </div>
       {planOption?.kind === "plans" && (
         <Button type="button" onClick={onPlans} className="mx-auto mt-4 inline-flex">
-          See plans
+          {billingWording.text("common.seePlans")}
         </Button>
       )}
     </section>
@@ -477,16 +491,19 @@ function PaymentRow({ billing, isAdmin }: { billing: Billing; isAdmin: boolean }
   const { title, sub } =
     kind === "CARD"
       ? {
-          title: card?.brand && card.last4 ? `${cardBrandLabel(card.brand)} •••• ${card.last4}` : "Paid by card",
+          title: card?.brand && card.last4 ? billingWording.text("settingsBillingPage.cardBrandLabelLast4", {
+            cardBrandLabel: cardBrandLabel(card.brand),
+            last4: card.last4,
+          }) : billingWording.text("settingsBillingPage.paidByCard"),
           sub: pastDue ? billingWording.text("settingsBillingPage.theLastPaymentFailedUpdate") : null,
         }
       : kind === "INVOICED"
-        ? { title: "Paid by bank transfer", sub: `Invoices come from ${billing.contactEmail}` }
-        : { title: "No card yet", sub: billingWording.text("settingsBillingPage.addedWhenYouChooseA") };
+        ? { title: billingWording.text("settingsBillingPage.paidByBankTransfer"), sub: billingWording.text("settingsBillingPage.invoicesComeFromContactEmail", { contactEmail: billing.contactEmail }) }
+        : { title: billingWording.text("settingsBillingPage.noCardYet"), sub: billingWording.text("settingsBillingPage.addedWhenYouChooseA") };
 
   return (
     <section
-      aria-label="Payment and invoices"
+      aria-label={billingWording.text("settingsBillingPage.paymentAndInvoices")}
       className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-u-border bg-u-raised px-5 py-4"
     >
       <Icon d={ICONS.card} className="text-u-text2" />
@@ -501,7 +518,7 @@ function PaymentRow({ billing, isAdmin }: { billing: Billing; isAdmin: boolean }
           onClick={() => portal.mutate(undefined)}
           className={cn(SECONDARY_SMALL, "gap-1.5 disabled:opacity-60")}
         >
-          Invoices &amp; card
+          {billingWording.text("settingsBillingPage.invoicesAndCard")}
           <Icon d={ICONS.externalLink} size={12} />
         </button>
       )}

@@ -21,7 +21,7 @@ export function NewWorkspaceModal({ onClose }: { onClose: () => void }) {
     (created.current ??= await workspaceApi.createWorkspace(payload));
 
   return (
-    <Modal open onClose={onClose} title="New workspace">
+    <Modal open onClose={onClose} title={workspaceWording.text("newWorkspaceModal.newWorkspace")}>
       <OrganisationForm
         editing={null}
         subtitle={workspaceWording.text("newWorkspaceModal.aSeparateWorkspaceWithIts")}

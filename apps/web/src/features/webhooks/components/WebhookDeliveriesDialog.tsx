@@ -29,7 +29,7 @@ export function WebhookDeliveriesDialog({ endpoint, onClose }: { endpoint: Webho
     <Modal
       open
       onClose={onClose}
-      title="Deliveries"
+      title={webhooksWording.text("webhookDeliveriesDialog.deliveries")}
       subtitle={<span className="font-mono [overflow-wrap:anywhere]">
         {webhooksWording.text("webhookDeliveriesDialog.theLastThirtyDays", {
           url: endpoint.url,
@@ -38,7 +38,7 @@ export function WebhookDeliveriesDialog({ endpoint, onClose }: { endpoint: Webho
       className="md:w-[640px]"
       footer={
         <Button variant="secondary" onClick={onClose}>
-          Close
+          {webhooksWording.text("webhookDeliveriesDialog.close")}
         </Button>
       }
     >
@@ -76,7 +76,7 @@ export function WebhookDeliveriesDialog({ endpoint, onClose }: { endpoint: Webho
                     disabled={sendAgain.isPending}
                     className="flex-none rounded-u-control px-2 py-1 text-note font-medium text-u-accent hover:bg-u-accent-tint"
                   >
-                    Send again
+                    {webhooksWording.text("webhookDeliveriesDialog.sendAgain")}
                   </button>
                 )}
               </li>

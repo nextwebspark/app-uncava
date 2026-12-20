@@ -23,7 +23,7 @@ import { AgencyClientView } from "./AgencyClientView";
 import { ClientMark } from "./ClientMark";
 import { ClientArchivedNotice, ClientDrawerActions } from "./ClientArchive";
 import { NoteEditor } from "../../notes/components/NoteEditor";
-import { CLIENT_NOTES_MAX, CLIENT_NOTES_TOO_LONG } from "../lib/clientNotes";
+import { CLIENT_NOTES_MAX, clientNotesTooLong } from "../lib/clientNotes";
 import {
   ClientPersonaSection,
   ClientPositions,
@@ -136,13 +136,13 @@ function ClientRecordView({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={unitsWording.text("clientDrawer.close")}
           className="absolute right-3.5 top-3.5 rounded-md p-1.5 text-u-text3 hover:bg-u-raised hover:text-u-text"
         >
           ✕
         </button>
         <div className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-u-text3">
-          {vocabulary.unit} record
+          {unitsWording.text("clientDrawer.unitRecord", { unit: vocabulary.unit })}
         </div>
         <div className="mt-1 flex items-start gap-2.5">
           <ClientMark name={client.name} logoUrl={client.logoUrl} size={32} />
@@ -158,52 +158,52 @@ function ClientRecordView({
       <div className="flex-1 overflow-y-auto px-5 py-[18px]">
         <ClientArchivedNotice client={client} />
         <div className="mt-4 flex gap-2.5 first:mt-0">
-          <StatTile value={String(client.activeMandates)} label="Open" />
-          <StatTile value={String(client.deliveredMandates)} label="Filled" />
-          <StatTile value={String(client.representatives.length)} label="Managers" />
+          <StatTile value={String(client.activeMandates)} label={unitsWording.text("clientDrawer.open")} />
+          <StatTile value={String(client.deliveredMandates)} label={unitsWording.text("clientDrawer.filled")} />
+          <StatTile value={String(client.representatives.length)} label={unitsWording.text("clientDrawer.managers")} />
         </div>
 
         <div className="mb-2 mt-[18px] flex items-center justify-between">
-          <SectionLabel>Details</SectionLabel>
+          <SectionLabel>{unitsWording.text("clientDrawer.details")}</SectionLabel>
           {dirty && (
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-u-accent">
-              unsaved
+              {unitsWording.text("clientDrawer.unsaved")}
             </span>
           )}
         </div>
-        <DrawerField label={`${vocabulary.unit} name`}>
+        <DrawerField label={unitsWording.text("clientDrawer.unitName", { unit: vocabulary.unit })}>
           <Input value={name} onChange={(event) => setName(event.target.value)} />
         </DrawerField>
-        <DrawerFieldGroup label="Notes">
+        <DrawerFieldGroup label={unitsWording.text("clientDrawer.notes")}>
           <div className="rounded-u-control border border-u-border p-2">
             <NoteEditor
               value={notes}
               format={client.notesFormat}
               onChange={setNotes}
               teammates={null}
-              ariaLabel="Notes"
-              placeholder="e.g. hiring freeze lifted Q1, prioritise senior backfills"
-              expandTitle={`${vocabulary.unit} notes`}
+              ariaLabel={unitsWording.text("clientDrawer.notes")}
+              placeholder={unitsWording.text("clientDrawer.eGHiringFreezeLifted")}
+              expandTitle={unitsWording.text("clientDrawer.unitNotes", { unit: vocabulary.unit })}
               variant="field"
             />
           </div>
           {notes.trim().length > CLIENT_NOTES_MAX && (
             <p role="alert" className="mt-1.5 text-meta text-u-offlimits">
-              {CLIENT_NOTES_TOO_LONG}
+              {clientNotesTooLong()}
             </p>
           )}
         </DrawerFieldGroup>
         {dirty && (
           <div className="mb-2 flex justify-end gap-2">
             <Button variant="secondary" onClick={discard}>
-              Discard
+              {unitsWording.text("clientDrawer.discard")}
             </Button>
             <Button
               loading={save.isPending}
               disabled={!name.trim() || notes.trim().length > CLIENT_NOTES_MAX}
               onClick={() => save.mutate()}
             >
-              Save changes
+              {unitsWording.text("common.saveChanges")}
             </Button>
           </div>
         )}
@@ -212,7 +212,7 @@ function ClientRecordView({
           <ClientPersonaSection
             client={client}
             hint={unitsWording.text("clientDrawer.whatThisBusinessUnitDoes")}
-            summaryPlaceholder="e.g. The group's healthcare division, running 12 hospitals across the UAE and Oman"
+            summaryPlaceholder={unitsWording.text("clientDrawer.eGTheGroupsHealthcare")}
           />
         </div>
 
@@ -251,12 +251,16 @@ function MandateView({
           ‹ {clientName}
         </button>
         <div className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-u-text3">
-          Position
+          {unitsWording.text("clientDrawer.position")}
         </div>
         <div className="mt-1 text-[17px] font-semibold">{mandate.positionTitle}</div>
-        <div className="mt-0.5 font-mono text-[11px] text-u-text3">Lead · {mandate.leadName ?? "—"}</div>
+        <div className="mt-0.5 font-mono text-[11px] text-u-text3">
+          {unitsWording.text("common.leadLeadName", {
+            leadName: mandate.leadName ?? "—",
+          })}
+        </div>
         <Button className="mt-3 w-full" onClick={() => navigate(`/projects/${mandate.id}`, { state: originState })}>
-          Open position →
+          {unitsWording.text("clientDrawer.openPosition")}
         </Button>
       </div>
 
@@ -272,7 +276,7 @@ function MandateView({
           )}
         </div>
 
-        <SectionLabel>Stage</SectionLabel>
+        <SectionLabel>{unitsWording.text("clientDrawer.stage")}</SectionLabel>
         {gates.map((stage, index) => {
           const done = index < currentStage;
           const now = index === currentStage;
@@ -295,13 +299,13 @@ function MandateView({
           );
         })}
 
-        <SectionLabel className="mt-[18px]">Target</SectionLabel>
+        <SectionLabel className="mt-[18px]">{unitsWording.text("clientDrawer.target")}</SectionLabel>
         <p className="font-mono text-[12.5px] text-u-text2">{formatDate(mandate.targetDate)}</p>
       </div>
 
       <div className="flex items-center border-t border-u-border px-5 py-3">
         <Button variant="ghost" onClick={onBack}>
-          Back
+          {unitsWording.text("clientDrawer.back")}
         </Button>
       </div>
     </>

@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Button, Modal } from "../../../components/ui";
 import { cn } from "../../../lib/cn";
-import { formatNumber } from "../../../lib/format";
 import * as billingApi from "../api/billingApi";
 import type { Billing } from "../api/types";
 import { rememberBoughtBefore } from "../lib/checkoutReturn";
-import { formatAed, withVat } from "../lib/billingView";
+import { formatAed, withVat, creditsLabel } from "../lib/billingView";
 import { useStripeRedirect } from "../lib/useStripeRedirect";
 import { billingWording } from "../wording";
 
@@ -25,13 +24,13 @@ export function BuyCreditsDialog({ billing, onClose }: { billing: Billing; onClo
     <Modal
       open
       onClose={onClose}
-      title="Buy more credits"
+      title={billingWording.text("common.buyMoreCredits")}
       subtitle={billingWording.text("buyCreditsDialog.usedAfterThisMonthsCredits")}
       className="md:w-[460px]"
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {billingWording.text("buyCreditsDialog.cancel")}
           </Button>
           <Button
             type="button"
@@ -39,12 +38,12 @@ export function BuyCreditsDialog({ billing, onClose }: { billing: Billing; onClo
             loading={checkout.isPending}
             onClick={() => pack && checkout.mutate(pack.code)}
           >
-            {pack ? `Pay ${formatAed(withVat(pack.priceFils))}` : "Pay"}
+            {pack ? billingWording.text("buyCreditsDialog.payAed", { aed: formatAed(withVat(pack.priceFils)) }) : billingWording.text("buyCreditsDialog.pay")}
           </Button>
         </>
       }
     >
-      <div role="radiogroup" aria-label="Credits" className="flex flex-col gap-2">
+      <div role="radiogroup" aria-label={billingWording.text("buyCreditsDialog.credits")} className="flex flex-col gap-2">
         {billing.packs.map((candidate) => {
           const on = candidate.code === code;
           return (
@@ -68,10 +67,14 @@ export function BuyCreditsDialog({ billing, onClose }: { billing: Billing; onClo
                 <span className={cn("size-2 rounded-full", on ? "bg-u-signal" : "bg-transparent")} />
               </span>
               <span className="flex-1">
-                <span className="block text-sm font-medium">{formatNumber(candidate.credits)} credits</span>
+                <span className="block text-sm font-medium">
+                  {creditsLabel(candidate.credits)}
+                </span>
                 <span className="mt-0.5 block font-mono text-[11px] text-u-text3">
-                  About {formatNumber(Math.floor(candidate.credits / Math.max(1, billing.prices.email)))} emails or{" "}
-                  {formatNumber(Math.floor(candidate.credits / Math.max(1, billing.prices.phone)))} phones
+                  {billingWording.text("buyCreditsDialog.aboutEmailsOrPhones", {
+                    emails: Math.floor(candidate.credits / Math.max(1, billing.prices.email)),
+                    phones: Math.floor(candidate.credits / Math.max(1, billing.prices.phone)),
+                  })}
                 </span>
               </span>
               <span className="font-u-num text-sm font-medium">{formatAed(candidate.priceFils)}</span>

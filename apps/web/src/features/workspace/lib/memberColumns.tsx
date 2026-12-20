@@ -1,3 +1,5 @@
+import { lazily } from "../../../lib/lazily";
+import { workspaceRoleLabel } from "./vocabulary";
 import {
   createColumnHelper,
   tableFeatures,
@@ -13,9 +15,9 @@ import {
 } from "../../../components/ui/DataGrid";
 import { TruncatedText } from "../../../components/ui/TruncatedText";
 import { compareNumber, compareText } from "../../../lib/gridSortFns";
-import { titleCase } from "../../../lib/format";
 import type { Member } from "../api/types";
 import { MemberRoleSelect, RemoveMemberButton } from "../components/MemberManagement";
+import { workspaceWording } from "../wording";
 
 /** How many mandates a member currently carries — counted on the page, read by the column. */
 interface MemberTableMeta {
@@ -35,10 +37,11 @@ export const memberTableFeatures = tableFeatures({
 
 const helper = createColumnHelper<typeof memberTableFeatures, Member>();
 
-export const memberColumns = helper.columns([
+export const memberColumnsOf = lazily(() =>
+  helper.columns([
   helper.accessor("fullName", {
     id: "name",
-    header: "Member",
+    header: workspaceWording.text("memberColumns.member"),
     enableHiding: false,
     meta: { share: 26, min: 220 },
     sortFn: (a, b) => compareText(a.original.fullName, b.original.fullName),
@@ -57,7 +60,7 @@ export const memberColumns = helper.columns([
 
   helper.accessor("email", {
     id: "email",
-    header: "Email",
+    header: workspaceWording.text("memberColumns.email"),
     meta: { share: 26, min: 200 },
     sortFn: (a, b) => compareText(a.original.email, b.original.email),
     cell: (info) => <DataGridCell value={info.getValue()} muted />,
@@ -65,20 +68,23 @@ export const memberColumns = helper.columns([
 
   helper.display({
     id: "roles",
-    header: (context) => (context.table.options.meta?.canManage ? "Workspace role" : "Workspace roles"),
+    header: (context) =>
+      context.table.options.meta?.canManage
+        ? workspaceWording.text("memberColumns.workspaceRole")
+        : workspaceWording.text("memberColumns.workspaceRoles"),
     enableSorting: false,
     meta: { share: 20, min: 160 },
     cell: (info) =>
       info.table.options.meta?.canManage ? (
         <MemberRoleSelect member={info.row.original} />
       ) : (
-        <DataGridCell value={info.row.original.roles.map(titleCase).join(" · ")} />
+        <DataGridCell value={info.row.original.roles.map(workspaceRoleLabel).join(" · ")} />
       ),
   }),
 
   helper.display({
     id: "projects",
-    header: "Active positions",
+    header: workspaceWording.text("memberColumns.activePositions"),
     meta: { share: 0, min: 156 },
     // The count is the page's, not the row's — it is a fact about the project list, which the roster
     // response does not carry — so the comparator reads it back off the table's meta.
@@ -89,7 +95,7 @@ export const memberColumns = helper.columns([
       ),
     cell: (info) => {
       const count = info.table.options.meta?.activeCount(info.row.original.memberId) ?? 0;
-      return <DataGridCell value={`${count} active ${count === 1 ? "position" : "positions"}`} muted />;
+      return <DataGridCell value={workspaceWording.text("memberColumns.count", { count })} muted />;
     },
   }),
 
@@ -101,7 +107,8 @@ export const memberColumns = helper.columns([
     meta: { share: 0, min: 56 },
     cell: (info) => (info.table.options.meta?.canManage ? <RemoveMemberButton member={info.row.original} /> : null),
   }),
-]);
+  ]),
+);
 
 export const MEMBER_SORT_FIELDS = ["name", "email", "projects"] as const;
 
@@ -112,5 +119,7 @@ export const MEMBER_COLUMN_VISIBILITY: ColumnVisibilityState = {};
 export const MEMBER_COLUMN_PINNING: ColumnPinningState = { start: ["name"], end: [] };
 
 function YouMark() {
-  return <span className="flex-none font-mono text-eyebrow text-u-text3">(you)</span>;
+  return <span className="flex-none font-mono text-eyebrow text-u-text3">
+    {workspaceWording.text("memberColumns.you")}
+  </span>;
 }
