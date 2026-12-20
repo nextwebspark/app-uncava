@@ -276,7 +276,7 @@ describe("activity presentation", () => {
         .toEqual({ type: "email", label: "Sequence · CFO approach", detail: "Step 1" });
       expect(previewOf(line(1, "EMAIL_SENT"))).toEqual({ type: "email", label: "Written by hand", detail: null });
       expect(previewOf(line(1, "DOCUMENT_ADDED", { details: { category: "CV" } })))
-        .toEqual({ type: "document", title: null, noun: "CV", version: null });
+        .toEqual({ type: "document", title: null, category: "CV", version: null });
       expect(previewOf(line(1, "TASK_CREATED", { details: { title: "Prepare questions", dueAt: "2026-10-30T10:00:00Z" } })))
         .toEqual({ type: "task", title: "Prepare questions", dueAt: "2026-10-30T10:00:00Z", assignee: null });
       expect(previewOf(line(1, "TASK_CREATED"))).toBeNull();

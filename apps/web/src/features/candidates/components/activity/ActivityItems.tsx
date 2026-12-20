@@ -161,7 +161,7 @@ function FoldLine({ entry, executive, onOpen }: Pick<ItemProps, "entry" | "execu
       >
         <EntryKindTile entry={entry} size="dot" />
         <span className="min-w-0 flex-1 truncate text-note text-u-text2">
-          {verbOf(entry).charAt(0).toUpperCase() + verbOf(entry).slice(1)}
+          {sentenceStart(verbOf(entry))}
           {aside && <span className="text-u-text3"> · {aside}</span>}
         </span>
         <time dateTime={entry.occurredAt} title={fullDateTime(entry.occurredAt)} className="flex-none font-mono text-meta text-u-text3">
@@ -357,11 +357,11 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
           <Icon d={ICONS.file} size={16} className="flex-none text-u-offlimits" />
           <span className="min-w-0">
             <span className="block truncate text-body font-medium text-u-text">
-              {preview.title ?? candidatesWording.text("activityItems.aNounThatHasSince", { noun: preview.noun })}
+              {preview.title ?? candidatesWording.text("activityItems.aNounThatHasSince", { category: preview.category })}
             </span>
             <span className="block text-meta text-u-text3">
-              {preview.noun.charAt(0).toUpperCase() + preview.noun.slice(1)}
-              {preview.version && ` · Version ${preview.version}`}
+              {candidatesWording.text("activityItems.documentCategory", { category: preview.category })}
+              {preview.version && ` · ${candidatesWording.text("activityItems.documentVersion", { version: preview.version })}`}
             </span>
           </span>
         </span>
