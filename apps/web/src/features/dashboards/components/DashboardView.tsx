@@ -44,8 +44,6 @@ export function DashboardView({
   scope,
   dashboard,
   library,
-  liveNote,
-  sharedWith,
   onOpen,
   onDeleted,
   tabs,
@@ -55,10 +53,6 @@ export function DashboardView({
   scope: DashboardScope;
   dashboard: Dashboard;
   library: ChartQueryDef[];
-  /** "live from the mandate's rows" / "live across every open position". */
-  liveNote: string;
-  /** Who a shared dashboard reaches: "the position's team", "the workspace team". */
-  sharedWith: string;
   onOpen: (id: string) => void;
   onDeleted: () => void;
 }) {
@@ -149,10 +143,10 @@ export function DashboardView({
     <p className={cn("flex items-center gap-1.5 text-note text-u-text3", tabs ? "mt-4" : "mt-1.5")}>
       <Icon d={dashboard.shared ? ICONS.team : ICONS.lock} size={13} />
       {!dashboard.owned
-        ? dashboardsWording.text("dashboardView.sharedByATeammateRead", { liveNote })
+        ? dashboardsWording.text("dashboardView.sharedByATeammateRead", { scope: scope.kind })
         : dashboard.shared
-          ? dashboardsWording.text("dashboardView.sharedWithSharedWithLiveNote", { sharedWith, liveNote })
-          : dashboardsWording.text("dashboardView.onlyYouCanSeeThis", { liveNote })}
+          ? dashboardsWording.text("dashboardView.sharedStatus", { scope: scope.kind })
+          : dashboardsWording.text("dashboardView.onlyYouCanSeeThis", { scope: scope.kind })}
     </p>
   );
 
@@ -172,7 +166,7 @@ export function DashboardView({
                   save.mutate({ id: dashboard.id, body: bodyOf(dashboard, { shared: !dashboard.shared }) }, {
                     onSuccess: () => toast.success(dashboard.shared
                       ? dashboardsWording.text("dashboardView.onlyYouCanSeeThisToast")
-                      : dashboardsWording.text("dashboardView.sharedWithSharedWithToast", { sharedWith })),
+                      : dashboardsWording.text("dashboardView.sharedToast", { scope: scope.kind })),
                   });
                 }}>
                   {dashboard.shared ? dashboardsWording.text("dashboardView.stopSharing") : dashboardsWording.text("dashboardView.shareWithTeam")}

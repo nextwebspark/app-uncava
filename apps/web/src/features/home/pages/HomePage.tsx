@@ -290,7 +290,7 @@ function ClientHome({ projects, header }: { projects: Project[]; header: HeaderF
                     : homeWording.text("homePage.companiesCount", { count: project.companies })}</span>
                   {project.targetDate && <span className="ml-auto text-u-text3">
                     {homeWording.text("homePage.dueShortDate", {
-                      shortDate: formatShortDate(project.targetDate),
+                      shortDate: formatShortDate(project.targetDate) ?? "",
                     })}
                   </span>}
                 </span>

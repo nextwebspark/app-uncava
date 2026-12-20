@@ -10,6 +10,8 @@ export interface TeammateOption {
   avatarUrl: string | null;
   isMe: boolean;
   role: "LEAD" | "RESEARCHER" | null;
+  /** No name on record: `fullName` is the "Someone" stand-in, which a sentence says through its own select. */
+  unnamed?: true;
 }
 
 export interface Viewer {
@@ -57,6 +59,7 @@ export function teammatesOf(
       avatarUrl: keep.avatarUrl,
       isMe: false,
       role: null,
+      ...(keep.fullName ? {} : { unnamed: true as const }),
     });
   }
   return listed;

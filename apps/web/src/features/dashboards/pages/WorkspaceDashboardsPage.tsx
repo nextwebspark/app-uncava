@@ -102,8 +102,6 @@ export function WorkspaceDashboardsPage() {
         scope={SCOPE}
         dashboard={current}
         library={library.data}
-        liveNote="live across every open position"
-        sharedWith="the workspace team"
         onOpen={open}
         onDeleted={() => setSearchParams({})}
         tabs={<DashboardTabs dashboards={dashboards} activeId={current.id} onNew={() => setNaming(true)} />}

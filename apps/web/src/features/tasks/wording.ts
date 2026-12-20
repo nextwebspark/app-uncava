@@ -84,14 +84,14 @@ export const tasksWording = defineWording(
     },
     "assigneePicker.chooseSomeone": { kind: "control", area: "Assignee picker", text: "Choose someone" },
     "myTasksCard.today": { kind: "control", area: "My tasks card", text: "Today" },
-    "myTasksCard.nothingDueToday": { kind: "description", area: "My tasks card", text: "Nothing due today." },
+    "myTasksCard.nothingDueToday": { kind: "empty-state", area: "My tasks card", text: "Nothing due today." },
     "myTasksCard.overdue": { kind: "control", area: "My tasks card", text: "Overdue" },
-    "myTasksCard.nothingOverdue": { kind: "description", area: "My tasks card", text: "Nothing overdue." },
+    "myTasksCard.nothingOverdue": { kind: "empty-state", area: "My tasks card", text: "Nothing overdue." },
     "myTasksCard.upcoming": { kind: "control", area: "My tasks card", text: "Upcoming" },
-    "myTasksCard.nothingComingUp": { kind: "description", area: "My tasks card", text: "Nothing coming up." },
+    "myTasksCard.nothingComingUp": { kind: "empty-state", area: "My tasks card", text: "Nothing coming up." },
     "myTasksCard.assignedByMe": { kind: "control", area: "My tasks card", text: "Assigned by me" },
     "myTasksCard.nothingAssignedByYou": {
-      kind: "description",
+      kind: "empty-state",
       area: "My tasks card",
       text: "Nothing assigned by you.",
     },
@@ -109,7 +109,11 @@ export const tasksWording = defineWording(
     "myTasksCard.tryAgain": { kind: "control", area: "My tasks card", text: "Try again" },
     "myTasksCard.loadMore": { kind: "control", area: "My tasks card", text: "Load more" },
     "myTasksCard.showFewer": { kind: "control", area: "My tasks card", text: "Show fewer" },
-    "myTasksCard.showAllListed": { kind: "control", area: "My tasks card", text: "Show all {listed}" },
+    "myTasksCard.showAllListed": {
+      kind: "control",
+      area: "My tasks card",
+      text: "{listed, plural, other {Show all #}}",
+    },
     "myTasksCard.someone": { kind: "control", area: "My tasks card", text: "Someone" },
     "common.reopenTitle": { kind: "control", area: "Shared", text: "Reopen {title}" },
     "myTasksCard.completeTitle": { kind: "control", area: "My tasks card", text: "Complete {title}" },
@@ -119,7 +123,7 @@ export const tasksWording = defineWording(
     "myTasksCard.assignedToAssigneeName": {
       kind: "control",
       area: "My tasks card",
-      text: "Assigned to {assigneeName}",
+      text: "{named, select, yes {Assigned to {assigneeName}} other {Assigned to someone}}",
     },
     "common.setNextAction": { kind: "control", area: "Shared", text: "Set next action" },
     "nextActionBar.nextAction": { kind: "control", area: "Next action bar", text: "Next action" },
@@ -151,7 +155,7 @@ export const tasksWording = defineWording(
     "nextActionModal.saveNotifyFirstName": {
       kind: "control",
       area: "Next action modal",
-      text: "Save & notify {firstName}",
+      text: "{named, select, yes {Save & notify {firstName}} other {Save & notify someone}}",
     },
     "nextActionModal.save": { kind: "control", area: "Next action modal", text: "Save" },
     "nextActionModal.reopen": { kind: "control", area: "Next action modal", text: "Reopen" },
@@ -179,7 +183,7 @@ export const tasksWording = defineWording(
     "nextActionModal.due": { kind: "control", area: "Next action modal", text: "Due" },
     "nextActionModal.dueDate": { kind: "control", area: "Next action modal", text: "Due date" },
     "nextActionModal.dueTime": { kind: "control", area: "Next action modal", text: "Due time" },
-    "nextActionModal.dueInstantDateTimeZoneCityLabel": {
+    "nextActionModal.dueLine": {
       kind: "control",
       area: "Next action modal",
       text: "Due {instantDateTime} · {zoneCityLabel}",
@@ -194,7 +198,7 @@ export const tasksWording = defineWording(
     "nextActionModal.assigneeIsTold": {
       kind: "dialog",
       area: "Next action modal",
-      text: "<b>{fullName}</b> is told in the app, and by email if it's still unread after 10 minutes.",
+      text: "<b>{named, select, yes {{fullName}} other {Someone}}</b> is told in the app, and by email if it's still unread after 10 minutes.",
     },
     "nextActionModal.internalTeamOnlyContactsNever": {
       kind: "dialog",

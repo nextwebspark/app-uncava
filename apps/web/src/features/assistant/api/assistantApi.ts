@@ -10,7 +10,6 @@ import type {
   ConfirmedChange,
   LiveStep,
 } from "./types";
-import { assistantWording } from "../wording";
 
 export const ASSISTANT_THREAD_KEY = (threadId: string) => ["assistant", "thread", threadId] as const;
 export const ASSISTANT_THREADS_KEY = (projectId: string) => ["assistant", "threads", projectId] as const;
@@ -28,12 +27,17 @@ export function getThread(threadId: string): Promise<AssistantThread> {
   return request<AssistantThread>(`/assistant/threads/${threadId}`);
 }
 
+/** @untranslated A problem's detail, which no screen draws: it says its code's own message. */
+const STILL_ANSWERING = "The answer is still being written";
+/** @untranslated A problem's detail, which no screen draws: it says its code's own message. */
+const COULD_NOT_ANSWER = "The assistant could not answer";
+
 /** An answer that outlived its stream. `threadId` is the chat it will be saved in, where the stream named one. */
 export class AnswerStillComing extends ApiRequestError {
   readonly threadId: string | null;
 
   constructor(threadId: string | null) {
-    super({ code: "ASSISTANT_STILL_ANSWERING", detail: assistantWording.text("assistantApi.theAnswerIsStillBeing"), status: 202, correlationId: "none" });
+    super({ code: "ASSISTANT_STILL_ANSWERING", detail: STILL_ANSWERING, status: 202, correlationId: "none" });
     this.threadId = threadId;
   }
 }
@@ -73,7 +77,7 @@ export async function ask(
   }
   throw new ApiRequestError({
     code: received.failedCode,
-    detail: assistantWording.text("assistantApi.theAssistantCouldNotAnswer"),
+    detail: COULD_NOT_ANSWER,
     status: 503,
     correlationId: "none",
   });

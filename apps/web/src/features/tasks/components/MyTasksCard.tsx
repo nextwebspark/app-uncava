@@ -511,7 +511,7 @@ function TaskRow({
       </span>
       {withAssignee && (
         <span
-          title={tasksWording.text("myTasksCard.assignedToAssigneeName", { assigneeName })}
+          title={tasksWording.text("myTasksCard.assignedToAssigneeName", { named: task.assignee.fullName ? "yes" : "no", assigneeName })}
           className={cn("flex min-w-0 items-center gap-2", done && "opacity-45")}
         >
           <Avatar id={task.assignee.userId} name={assigneeName} src={task.assignee.avatarUrl} size="sm" />

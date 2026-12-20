@@ -109,7 +109,7 @@ export function NeedsAttention({
           )}
           <span className="ml-auto flex items-center gap-3">
             {comingUp > 0 && <span className="text-u-text3">
-              {homeWording.text("needsAttention.comingUpComingUp", {
+              {homeWording.text("needsAttention.comingUpCount", {
                 comingUp,
               })}
             </span>}

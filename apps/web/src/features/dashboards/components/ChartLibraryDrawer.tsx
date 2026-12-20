@@ -136,7 +136,7 @@ function Library({
         <div className="relative mt-3.5">
           <Icon d={ICONS.search} size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-u-text3" />
           <Input value={search} onChange={(event) => setSearch(event.target.value)} aria-label={dashboardsWording.text("chartLibraryDrawer.searchCharts")}
-                 placeholder={dashboardsWording.text("chartLibraryDrawer.searchChartsEGSector")} className="pl-9" />
+                 placeholder={dashboardsWording.text("chartLibraryDrawer.searchPlaceholder")} className="pl-9" />
         </div>
         <div role="group" aria-label={dashboardsWording.text("chartLibraryDrawer.categories")} className="mt-3 flex gap-1.5 overflow-x-auto">
           {categories.map((name) => (
@@ -238,9 +238,7 @@ function ShowAs({
             const on = chart === type;
             return (
               <button key={type} type="button" role="radio" aria-checked={on} aria-disabled={!fits}
-                      title={fits ? CHART_LABELS[type] : dashboardsWording.text("chartLibraryDrawer.chartLabelsDoesntFitThisData", {
-                        chartLabels: CHART_LABELS[type],
-                      })}
+                      title={fits ? CHART_LABELS[type] : dashboardsWording.text("chartLibraryDrawer.chartDoesntFit", { type })}
                       onClick={() => fits && onChange({ ...draft, chart: type })}
                       className={cn(
                         "flex min-w-16 flex-col items-center gap-1 rounded-u-chip border px-2 py-2 text-meta font-medium",

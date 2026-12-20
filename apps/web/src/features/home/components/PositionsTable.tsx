@@ -50,7 +50,7 @@ export function PositionsTable({
           {atRisk > 0 && (
             <>
               <span aria-hidden="true" className="text-u-text3">·</span>
-              <span className="text-u-signal">{homeWording.text("positionsTable.atRiskAtRisk", { atRisk })}</span>
+              <span className="text-u-signal">{homeWording.text("positionsTable.atRiskCount", { atRisk })}</span>
             </>
           )}
         </span>

@@ -72,16 +72,6 @@ export const assistantWording = defineWording(
     },
     "assistantTurnView.changeMadeToast": { kind: "toast", area: "Assistant turn view", text: "{made} change made" },
     "assistantTurnView.changesMadeToast": { kind: "toast", area: "Assistant turn view", text: "{made} changes made" },
-    "assistantApi.theAnswerIsStillBeing": {
-      kind: "description",
-      area: "Assistant API",
-      text: "The answer is still being written",
-    },
-    "assistantApi.theAssistantCouldNotAnswer": {
-      kind: "description",
-      area: "Assistant API",
-      text: "The assistant could not answer",
-    },
     "common.nothingSelected": {
       kind: "control",
       area: "Shared",
@@ -172,7 +162,7 @@ export const assistantWording = defineWording(
       text: "Already in this mandate",
     },
     "assistantProposalCard.inMandate": { kind: "control", area: "Assistant proposal card", text: "In mandate" },
-    "assistantProposalCard.operatesOperates": {
+    "assistantProposalCard.operatesIn": {
       kind: "control",
       area: "Assistant proposal card",
       text: "Operates {operates}",
@@ -182,7 +172,6 @@ export const assistantWording = defineWording(
       area: "Assistant proposal card",
       text: "File the selected companies as {label}",
     },
-    "assistantProposalCard.inUniverse": { kind: "control", area: "Assistant proposal card", text: "In universe" },
     "assistantProposalCard.outcomeLine": {
       kind: "description",
       area: "Assistant proposal card",

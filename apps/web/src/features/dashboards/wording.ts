@@ -128,7 +128,7 @@ export const dashboardsWording = defineWording(
     "common.addChart": { kind: "control", area: "Shared", text: "Add chart" },
     "chartLibraryDrawer.close": { kind: "control", area: "Chart library drawer", text: "Close" },
     "chartLibraryDrawer.searchCharts": { kind: "control", area: "Chart library drawer", text: "Search charts" },
-    "chartLibraryDrawer.searchChartsEGSector": {
+    "chartLibraryDrawer.searchPlaceholder": {
       kind: "control",
       area: "Chart library drawer",
       text: "Search charts — e.g. sector, pace, gender",
@@ -137,23 +137,26 @@ export const dashboardsWording = defineWording(
     "chartLibraryDrawer.done": { kind: "control", area: "Chart library drawer", text: "Done" },
     "chartLibraryDrawer.back": { kind: "control", area: "Chart library drawer", text: "Back" },
     "chartLibraryDrawer.showAs": { kind: "control", area: "Chart library drawer", text: "Show as" },
-    "chartLibraryDrawer.chartLabelsDoesntFitThisData": {
+    "chartLibraryDrawer.chartDoesntFit": {
       kind: "control",
       area: "Chart library drawer",
-      text: "{chartLabels} doesn't fit this data",
+      text: "{type, select, kpi {Number} bar {Bar} column {Column} pie {Pie} donut {Donut} line {Line} area {Area} stacked {Stacked bar} other {Table}} doesn't fit this data",
     },
     "chartLibraryDrawer.title": { kind: "control", area: "Chart library drawer", text: "Title" },
     "chartLibraryDrawer.preview": { kind: "control", area: "Chart library drawer", text: "Preview" },
     "chartLibraryDrawer.updateChart": { kind: "control", area: "Chart library drawer", text: "Update chart" },
     "dashboardChart.count": { kind: "control", area: "Dashboard chart", text: "Count" },
-    "dashboardChart.measureByDimension": { kind: "control", area: "Dashboard chart", text: "{measure} by {dimension}" },
+    "dashboardChart.measureByDimension": {
+      kind: "control",
+      area: "Dashboard chart",
+      text: "{measured, select, yes {{measure}} other {Count}} by {dimension}",
+    },
     "dashboardChart.measurePerDimension": {
       kind: "control",
       area: "Dashboard chart",
-      text: "{measure} per {dimension}",
+      text: "{measured, select, yes {{measure}} other {Count}} per {dimension}",
     },
     "dashboardChart.figureRecorded": { kind: "control", area: "Dashboard chart", text: "{figure} recorded" },
-    "dashboardChart.figure": { kind: "control", area: "Dashboard chart", text: "{figure}" },
     "dashboardGrid.chartHandle": {
       kind: "control",
       area: "Dashboard grid",
@@ -164,7 +167,7 @@ export const dashboardsWording = defineWording(
       area: "Dashboard name dialog",
       text: "Give the dashboard a name.",
     },
-    "dashboardNameDialog.keepTheNameToDashboardNameLimit": {
+    "dashboardNameDialog.nameTooLong": {
       kind: "error",
       area: "Dashboard name dialog",
       text: "Keep the name to {dashboardNameLimit} characters.",
@@ -191,24 +194,24 @@ export const dashboardsWording = defineWording(
     "dashboardView.sharedByATeammateRead": {
       kind: "description",
       area: "Dashboard view",
-      text: "Shared by a teammate — read only · {liveNote}",
+      text: "Shared by a teammate — read only · {scope, select, project {live from the mandate's rows} other {live across every open position}}",
     },
-    "dashboardView.sharedWithSharedWithLiveNote": {
-      kind: "control",
+    "dashboardView.sharedStatus": {
+      kind: "description",
       area: "Dashboard view",
-      text: "Shared with {sharedWith} · {liveNote}",
+      text: "Shared with {scope, select, project {the position's team} other {the workspace team}} · {scope, select, project {live from the mandate's rows} other {live across every open position}}",
     },
     "dashboardView.onlyYouCanSeeThis": {
       kind: "description",
       area: "Dashboard view",
-      text: "Only you can see this dashboard · {liveNote}",
+      text: "Only you can see this dashboard · {scope, select, project {live from the mandate's rows} other {live across every open position}}",
     },
     "dashboardView.editLayout": { kind: "control", area: "Dashboard view", text: "Edit layout" },
     "dashboardView.dashboardOptions": { kind: "control", area: "Dashboard view", text: "Dashboard options" },
-    "dashboardView.sharedWithSharedWithToast": {
+    "dashboardView.sharedToast": {
       kind: "toast",
       area: "Dashboard view",
-      text: "Shared with {sharedWith}",
+      text: "Shared with {scope, select, project {the position's team} other {the workspace team}}",
     },
     "dashboardView.stopSharing": { kind: "control", area: "Dashboard view", text: "Stop sharing" },
     "dashboardView.shareWithTeam": { kind: "control", area: "Dashboard view", text: "Share with team" },

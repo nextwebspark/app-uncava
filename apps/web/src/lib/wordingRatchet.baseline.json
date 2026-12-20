@@ -2,6 +2,7 @@
   "./apiClient.ts": 2,
   "./useAutosave.ts": 1,
   "components/layout/Icon.tsx": 96,
+  "features/assistant/api/assistantApi.ts": 2,
   "features/assistant/components/AssistantPanel.tsx": 3,
   "features/assistant/components/AssistantSteps.tsx": 2,
   "features/auth/AuthProvider.tsx": 1,

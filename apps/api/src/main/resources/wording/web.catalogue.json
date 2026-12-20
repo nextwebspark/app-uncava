@@ -799,20 +799,6 @@
       "text": "My tasks"
     },
     {
-      "key": "assistant.assistantApi.theAnswerIsStillBeing",
-      "page": "Assistant",
-      "area": "Assistant API",
-      "kind": "description",
-      "text": "The answer is still being written"
-    },
-    {
-      "key": "assistant.assistantApi.theAssistantCouldNotAnswer",
-      "page": "Assistant",
-      "area": "Assistant API",
-      "kind": "description",
-      "text": "The assistant could not answer"
-    },
-    {
       "key": "assistant.assistantChangesCard.addANoteOptional",
       "page": "Assistant",
       "area": "Assistant changes card",
@@ -1163,14 +1149,7 @@
       "text": "In mandate"
     },
     {
-      "key": "assistant.assistantProposalCard.inUniverse",
-      "page": "Assistant",
-      "area": "Assistant proposal card",
-      "kind": "control",
-      "text": "In universe"
-    },
-    {
-      "key": "assistant.assistantProposalCard.operatesOperates",
+      "key": "assistant.assistantProposalCard.operatesIn",
       "page": "Assistant",
       "area": "Assistant proposal card",
       "kind": "control",
@@ -21225,11 +21204,11 @@
       "text": "Categories"
     },
     {
-      "key": "dashboards.chartLibraryDrawer.chartLabelsDoesntFitThisData",
+      "key": "dashboards.chartLibraryDrawer.chartDoesntFit",
       "page": "Dashboards",
       "area": "Chart library drawer",
       "kind": "control",
-      "text": "{chartLabels} doesn't fit this data"
+      "text": "{type, select, kpi {Number} bar {Bar} column {Column} pie {Pie} donut {Donut} line {Line} area {Area} stacked {Stacked bar} other {Table}} doesn't fit this data"
     },
     {
       "key": "dashboards.chartLibraryDrawer.chartLibrary",
@@ -21288,7 +21267,7 @@
       "text": "Search charts"
     },
     {
-      "key": "dashboards.chartLibraryDrawer.searchChartsEGSector",
+      "key": "dashboards.chartLibraryDrawer.searchPlaceholder",
       "page": "Dashboards",
       "area": "Chart library drawer",
       "kind": "control",
@@ -21470,13 +21449,6 @@
       "text": "Fewer than 3 recorded"
     },
     {
-      "key": "dashboards.dashboardChart.figure",
-      "page": "Dashboards",
-      "area": "Dashboard chart",
-      "kind": "control",
-      "text": "{figure}"
-    },
-    {
       "key": "dashboards.dashboardChart.figureColumn",
       "page": "Dashboards",
       "area": "Dashboard chart",
@@ -21495,14 +21467,14 @@
       "page": "Dashboards",
       "area": "Dashboard chart",
       "kind": "control",
-      "text": "{measure} by {dimension}"
+      "text": "{measured, select, yes {{measure}} other {Count}} by {dimension}"
     },
     {
       "key": "dashboards.dashboardChart.measurePerDimension",
       "page": "Dashboards",
       "area": "Dashboard chart",
       "kind": "control",
-      "text": "{measure} per {dimension}"
+      "text": "{measured, select, yes {{measure}} other {Count}} per {dimension}"
     },
     {
       "key": "dashboards.dashboardChart.nothingToShowYet",
@@ -21582,13 +21554,6 @@
       "text": "Give the dashboard a name."
     },
     {
-      "key": "dashboards.dashboardNameDialog.keepTheNameToDashboardNameLimit",
-      "page": "Dashboards",
-      "area": "Dashboard name dialog",
-      "kind": "error",
-      "text": "Keep the name to {dashboardNameLimit} characters."
-    },
-    {
       "key": "dashboards.dashboardNameDialog.name",
       "page": "Dashboards",
       "area": "Dashboard name dialog",
@@ -21601,6 +21566,13 @@
       "area": "Dashboard name dialog",
       "kind": "control",
       "text": "e.g. Weekly client update"
+    },
+    {
+      "key": "dashboards.dashboardNameDialog.nameTooLong",
+      "page": "Dashboards",
+      "area": "Dashboard name dialog",
+      "kind": "error",
+      "text": "Keep the name to {dashboardNameLimit} characters."
     },
     {
       "key": "dashboards.dashboardRailSection.sharedByATeammate",
@@ -21754,7 +21726,7 @@
       "page": "Dashboards",
       "area": "Dashboard view",
       "kind": "description",
-      "text": "Only you can see this dashboard · {liveNote}"
+      "text": "Only you can see this dashboard · {scope, select, project {live from the mandate's rows} other {live across every open position}}"
     },
     {
       "key": "dashboards.dashboardView.onlyYouCanSeeThisToast",
@@ -21810,21 +21782,21 @@
       "page": "Dashboards",
       "area": "Dashboard view",
       "kind": "description",
-      "text": "Shared by a teammate — read only · {liveNote}"
+      "text": "Shared by a teammate — read only · {scope, select, project {live from the mandate's rows} other {live across every open position}}"
     },
     {
-      "key": "dashboards.dashboardView.sharedWithSharedWithLiveNote",
+      "key": "dashboards.dashboardView.sharedStatus",
       "page": "Dashboards",
       "area": "Dashboard view",
-      "kind": "control",
-      "text": "Shared with {sharedWith} · {liveNote}"
+      "kind": "description",
+      "text": "Shared with {scope, select, project {the position's team} other {the workspace team}} · {scope, select, project {live from the mandate's rows} other {live across every open position}}"
     },
     {
-      "key": "dashboards.dashboardView.sharedWithSharedWithToast",
+      "key": "dashboards.dashboardView.sharedToast",
       "page": "Dashboards",
       "area": "Dashboard view",
       "kind": "toast",
-      "text": "Shared with {sharedWith}"
+      "text": "Shared with {scope, select, project {the position's team} other {the workspace team}}"
     },
     {
       "key": "dashboards.dashboardView.shareWithTeam",
@@ -22135,6 +22107,13 @@
       "text": "All {count}"
     },
     {
+      "key": "emailTemplates.settingsEmailTemplatesPage.backToEmailTemplates",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "← Email templates"
+    },
+    {
       "key": "emailTemplates.settingsEmailTemplatesPage.colleaguesDuplicateItToMake",
       "page": "Email templates",
       "area": "Settings email templates page",
@@ -22217,13 +22196,6 @@
       "area": "Settings email templates page",
       "kind": "description",
       "text": "Emails and replies you send again and again. Apply one from Templates in the composer, or copy one into a sequence step."
-    },
-    {
-      "key": "emailTemplates.settingsEmailTemplatesPage.emailTemplates",
-      "page": "Email templates",
-      "area": "Settings email templates page",
-      "kind": "control",
-      "text": "← Email templates"
     },
     {
       "key": "emailTemplates.settingsEmailTemplatesPage.itCantBeBroughtBack",
@@ -25148,7 +25120,7 @@
       "key": "home.homePage.activePositions",
       "page": "Home",
       "area": "Home page",
-      "kind": "control",
+      "kind": "description",
       "text": "{count, plural, =0 {No positions yet} one {# active position} other {# active positions}}"
     },
     {
@@ -25176,7 +25148,7 @@
       "key": "home.homePage.attentionCount",
       "page": "Home",
       "area": "Home page",
-      "kind": "control",
+      "kind": "description",
       "text": "{count, plural, one {# action needs attention} other {# actions need attention}}"
     },
     {
@@ -25232,7 +25204,7 @@
       "key": "home.homePage.eventsToday",
       "page": "Home",
       "area": "Home page",
-      "kind": "control",
+      "kind": "description",
       "text": "{count, plural, one {# event today} other {# events today}}"
     },
     {
@@ -25460,11 +25432,11 @@
       "text": "All my tasks"
     },
     {
-      "key": "home.needsAttention.comingUpComingUp",
+      "key": "home.needsAttention.comingUpCount",
       "page": "Home",
       "area": "Needs attention",
       "kind": "control",
-      "text": "{comingUp} coming up"
+      "text": "{comingUp, plural, other {# coming up}}"
     },
     {
       "key": "home.needsAttention.connectYourMailboxToSee",
@@ -25498,14 +25470,14 @@
       "key": "home.needsAttention.followUpWithPersonName",
       "page": "Home",
       "area": "Needs attention",
-      "kind": "control",
+      "kind": "description",
       "text": "Follow up with {personName}"
     },
     {
       "key": "home.needsAttention.getReadyToEmailPersonName",
       "page": "Home",
       "area": "Needs attention",
-      "kind": "control",
+      "kind": "description",
       "text": "Get ready to email {personName}"
     },
     {
@@ -25589,7 +25561,7 @@
       "key": "home.needsAttention.outreachToPersonNameHitA",
       "page": "Home",
       "area": "Needs attention",
-      "kind": "control",
+      "kind": "description",
       "text": "Outreach to {personName} hit a delivery problem"
     },
     {
@@ -25603,7 +25575,7 @@
       "key": "home.needsAttention.personNameRepliedToYourOutreach",
       "page": "Home",
       "area": "Needs attention",
-      "kind": "control",
+      "kind": "description",
       "text": "{personName} replied to your outreach"
     },
     {
@@ -25705,11 +25677,11 @@
       "text": "{positionsCount, plural, other {# active}}"
     },
     {
-      "key": "home.positionsTable.atRiskAtRisk",
+      "key": "home.positionsTable.atRiskCount",
       "page": "Home",
       "area": "Positions table",
       "kind": "control",
-      "text": "{atRisk} at risk"
+      "text": "{atRisk, plural, other {# at risk}}"
     },
     {
       "key": "home.positionsTable.due",
@@ -26069,13 +26041,6 @@
       "text": "Checklist"
     },
     {
-      "key": "notes.noteToolbar.circle",
-      "page": "Notes",
-      "area": "Note toolbar",
-      "kind": "control",
-      "text": "Circle"
-    },
-    {
       "key": "notes.noteToolbar.collapse",
       "page": "Notes",
       "area": "Note toolbar",
@@ -26118,25 +26083,11 @@
       "text": "Italic"
     },
     {
-      "key": "notes.noteToolbar.large",
-      "page": "Notes",
-      "area": "Note toolbar",
-      "kind": "control",
-      "text": "Large"
-    },
-    {
       "key": "notes.noteToolbar.link",
       "page": "Notes",
       "area": "Note toolbar",
       "kind": "control",
       "text": "Link"
-    },
-    {
-      "key": "notes.noteToolbar.medium",
-      "page": "Notes",
-      "area": "Note toolbar",
-      "kind": "control",
-      "text": "Medium"
     },
     {
       "key": "notes.noteToolbar.mentionATeammate",
@@ -26153,6 +26104,20 @@
       "text": "Numbered list"
     },
     {
+      "key": "notes.noteToolbar.pictureShape",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "{shape, select, square {Square picture} rounded {Rounded picture} other {Circle picture}}"
+    },
+    {
+      "key": "notes.noteToolbar.pictureSize",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "{size, select, small {Small picture} medium {Medium picture} other {Large picture}}"
+    },
+    {
       "key": "notes.noteToolbar.quote",
       "page": "Notes",
       "area": "Note toolbar",
@@ -26160,39 +26125,11 @@
       "text": "Quote"
     },
     {
-      "key": "notes.noteToolbar.rounded",
+      "key": "notes.noteToolbar.sizeLetter",
       "page": "Notes",
       "area": "Note toolbar",
       "kind": "control",
-      "text": "Rounded"
-    },
-    {
-      "key": "notes.noteToolbar.shapeLabelsPicture",
-      "page": "Notes",
-      "area": "Note toolbar",
-      "kind": "control",
-      "text": "{shapeLabels} picture"
-    },
-    {
-      "key": "notes.noteToolbar.sizeLabelsPicture",
-      "page": "Notes",
-      "area": "Note toolbar",
-      "kind": "control",
-      "text": "{sizeLabels} picture"
-    },
-    {
-      "key": "notes.noteToolbar.small",
-      "page": "Notes",
-      "area": "Note toolbar",
-      "kind": "control",
-      "text": "Small"
-    },
-    {
-      "key": "notes.noteToolbar.square",
-      "page": "Notes",
-      "area": "Note toolbar",
-      "kind": "control",
-      "text": "Square"
+      "text": "{size, select, small {S} medium {M} other {L}}"
     },
     {
       "key": "notes.noteToolbar.strikethrough",
@@ -26290,14 +26227,14 @@
       "page": "Notes",
       "area": "Rich note editor",
       "kind": "control",
-      "text": "Uploading {count, plural, one {file} other {# files}}…"
+      "text": "Uploading {count, plural, =1 {file} other {# files}}…"
     },
     {
       "key": "notes.richNoteEditor.uploadingPictures",
       "page": "Notes",
       "area": "Rich note editor",
       "kind": "control",
-      "text": "Uploading {count, plural, one {picture} other {# pictures}}…"
+      "text": "Uploading {count, plural, =1 {picture} other {# pictures}}…"
     },
     {
       "key": "notifications.notificationBell.label",
@@ -47874,7 +47811,7 @@
       "text": "Your workspace has no logo yet. An admin picks the company in Settings → General."
     },
     {
-      "key": "signatures.signatureMailboxNote.connectProviderLabel",
+      "key": "signatures.signatureMailboxNote.connectProvider",
       "page": "Email signatures",
       "area": "Signature mailbox note",
       "kind": "control",
@@ -52848,7 +52785,7 @@
       "page": "Tasks",
       "area": "My tasks card",
       "kind": "control",
-      "text": "Assigned to {assigneeName}"
+      "text": "{named, select, yes {Assigned to {assigneeName}} other {Assigned to someone}}"
     },
     {
       "key": "tasks.myTasksCard.collapseMyTasks",
@@ -52896,28 +52833,28 @@
       "key": "tasks.myTasksCard.nothingAssignedByYou",
       "page": "Tasks",
       "area": "My tasks card",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Nothing assigned by you."
     },
     {
       "key": "tasks.myTasksCard.nothingComingUp",
       "page": "Tasks",
       "area": "My tasks card",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Nothing coming up."
     },
     {
       "key": "tasks.myTasksCard.nothingDueToday",
       "page": "Tasks",
       "area": "My tasks card",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Nothing due today."
     },
     {
       "key": "tasks.myTasksCard.nothingOverdue",
       "page": "Tasks",
       "area": "My tasks card",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Nothing overdue."
     },
     {
@@ -52946,7 +52883,7 @@
       "page": "Tasks",
       "area": "My tasks card",
       "kind": "control",
-      "text": "Show all {listed}"
+      "text": "{listed, plural, other {Show all #}}"
     },
     {
       "key": "tasks.myTasksCard.showFewer",
@@ -53121,7 +53058,7 @@
       "page": "Tasks",
       "area": "Next action modal",
       "kind": "dialog",
-      "text": "<b>{fullName}</b> is told in the app, and by email if it's still unread after 10 minutes."
+      "text": "<b>{named, select, yes {{fullName}} other {Someone}}</b> is told in the app, and by email if it's still unread after 10 minutes."
     },
     {
       "key": "tasks.nextActionModal.assignTo",
@@ -53187,7 +53124,7 @@
       "text": "Due date"
     },
     {
-      "key": "tasks.nextActionModal.dueInstantDateTimeZoneCityLabel",
+      "key": "tasks.nextActionModal.dueLine",
       "page": "Tasks",
       "area": "Next action modal",
       "kind": "control",
@@ -53310,7 +53247,7 @@
       "page": "Tasks",
       "area": "Next action modal",
       "kind": "control",
-      "text": "Save & notify {firstName}"
+      "text": "{named, select, yes {Save & notify {firstName}} other {Save & notify someone}}"
     },
     {
       "key": "tasks.nextActionModal.taskDeletedToast",

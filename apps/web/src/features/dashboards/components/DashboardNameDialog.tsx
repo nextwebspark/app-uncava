@@ -11,7 +11,7 @@ const nameSchema = z.object({
     .string()
     .trim()
     .min(1, { error: () => dashboardsWording.text("dashboardNameDialog.giveTheDashboardAName") })
-    .max(DASHBOARD_NAME_LIMIT, { error: () => dashboardsWording.text("dashboardNameDialog.keepTheNameToDashboardNameLimit", { dashboardNameLimit: DASHBOARD_NAME_LIMIT }) }),
+    .max(DASHBOARD_NAME_LIMIT, { error: () => dashboardsWording.text("dashboardNameDialog.nameTooLong", { dashboardNameLimit: DASHBOARD_NAME_LIMIT }) }),
 });
 
 type NameValues = z.infer<typeof nameSchema>;

@@ -67,7 +67,7 @@ export function SettingsEmailTemplatesPage() {
           onClick={() => setView({ kind: "list" })}
           className="mb-2 text-meta font-medium text-u-text3 hover:text-u-text"
         >
-          {emailTemplatesWording.text("settingsEmailTemplatesPage.emailTemplates")}
+          {emailTemplatesWording.text("settingsEmailTemplatesPage.backToEmailTemplates")}
         </button>
       )}
       <PageHeader

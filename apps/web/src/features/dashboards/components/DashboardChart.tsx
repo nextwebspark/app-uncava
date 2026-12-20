@@ -96,7 +96,8 @@ function Columns({ result }: { result: ChartResult }) {
   const max = Math.max(...result.values, 1);
   return (
     <div role="img" aria-label={dashboardsWording.text("dashboardChart.measureByDimension", {
-      measure: result.measure || dashboardsWording.text("dashboardChart.count"),
+      measured: result.measure ? "yes" : "no",
+      measure: result.measure ?? "",
       dimension: result.dimension.toLowerCase(),
     })}
          className="mt-4 flex min-h-28 flex-[1_1_10rem] items-end gap-2">
@@ -192,7 +193,8 @@ function LineChart({ result, area }: { result: ChartResult; area: boolean }) {
     <div className="relative mt-3">
       <svg viewBox="0 0 560 200" className="block h-auto w-full overflow-visible" role="img"
            aria-label={dashboardsWording.text("dashboardChart.measurePerDimension", {
-             measure: result.measure || dashboardsWording.text("dashboardChart.count"),
+             measured: result.measure ? "yes" : "no",
+      measure: result.measure ?? "",
              dimension: result.dimension.toLowerCase(),
            })}>
         {grid.map((step) => (
@@ -256,7 +258,7 @@ function StackedRows({ result }: { result: ChartResult }) {
                     ? dashboardsWording.text("dashboardChart.fewerThanThreeRecorded")
                     : result.percent
                       ? dashboardsWording.text("dashboardChart.figureRecorded", { figure: formatFigure(totals[row]) })
-                      : dashboardsWording.text("dashboardChart.figure", { figure: formatFigure(totals[row]) })}
+                      : formatFigure(totals[row])}
                 </span>
               </div>
               {hidden ? (

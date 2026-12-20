@@ -135,9 +135,9 @@ export const NoteEvidencePictureNode = Node.create<EvidencePictureOptions>({
 
 const FILE_TOKEN = new RegExp(`^\\[((?:\\\\.|[^\\\\\\]\\n])+)\\]\\((${CONTENT_PATH})\\)`, "i");
 const SVG = "http://www.w3.org/2000/svg";
-/** @untranslated An SVG element\'s namespaced tag name. */
+/** @untranslated An SVG element's namespaced tag name. */
 const SVG_TAG = `${SVG} svg`;
-/** @untranslated An SVG element\'s namespaced tag name. */
+/** @untranslated An SVG element's namespaced tag name. */
 const PATH_TAG = `${SVG} path`;
 
 /**

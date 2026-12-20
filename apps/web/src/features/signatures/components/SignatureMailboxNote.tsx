@@ -43,7 +43,7 @@ export function SignatureMailboxNote() {
             onClick={() => connector.connect(provider)}
           >
             <MailboxProviderMark provider={provider} size={14} />
-            {signaturesWording.text("signatureMailboxNote.connectProviderLabel", {
+            {signaturesWording.text("signatureMailboxNote.connectProvider", {
               providerLabel: providerLabel(provider),
             })}
           </Button>

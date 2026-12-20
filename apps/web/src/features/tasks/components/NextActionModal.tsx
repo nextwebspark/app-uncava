@@ -275,7 +275,7 @@ function NextActionForm({
 
   const busy = save.isPending || complete.isPending || remove.isPending || reopen.isPending;
   const canSave = !readOnly && !busy && title.trim().length > 0 && dueAt !== null && assignee !== null;
-  const saveLabel = notifies && assignee ? tasksWording.text("nextActionModal.saveNotifyFirstName", { firstName: firstNameOf(assignee.fullName) }) : tasksWording.text("nextActionModal.save");
+  const saveLabel = notifies && assignee ? tasksWording.text("nextActionModal.saveNotifyFirstName", { named: assignee.unnamed ? "no" : "yes", firstName: firstNameOf(assignee.fullName) }) : tasksWording.text("nextActionModal.save");
 
   return (
     <Modal
@@ -524,8 +524,8 @@ function NextActionForm({
           </div>
           {dueAt && (
             <span className="text-meta text-u-text2">
-              {tasksWording.text("nextActionModal.dueInstantDateTimeZoneCityLabel", {
-                instantDateTime: formatInstantDateTime(dueAt),
+              {tasksWording.text("nextActionModal.dueLine", {
+                instantDateTime: formatInstantDateTime(dueAt) ?? "",
                 zoneCityLabel: zoneCityLabel(viewerTimeZone()),
               })}
             </span>
@@ -553,7 +553,7 @@ function NextActionForm({
           <p className="flex items-start gap-2 text-note text-u-text2">
             <Icon d={BELL_ICON} size={14} className="mt-0.5 flex-none" />
             <span>
-              {tasksWording.rich("nextActionModal.assigneeIsTold", { fullName: assignee.fullName }, {
+              {tasksWording.rich("nextActionModal.assigneeIsTold", { named: assignee.unnamed ? "no" : "yes", fullName: assignee.fullName }, {
                 b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
               })}
             </span>

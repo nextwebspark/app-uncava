@@ -87,8 +87,6 @@ export function ProjectDashboardBody({ projectId, dashboardId }: { projectId: st
       scope={scope}
       dashboard={dashboard}
       library={library.data}
-      liveNote="live from the mandate's rows"
-      sharedWith="the position's team"
       onOpen={(id) => navigate({ search: `?${DASHBOARD_PARAM}=${id}` })}
       onDeleted={() => navigate({ search: "" })}
     />

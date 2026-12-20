@@ -112,8 +112,8 @@ export function NoteToolbar({
           {PICTURE_SIZES.map((size: PictureSize) => (
             <ToolButton
               key={size}
-              label={notesWording.text("noteToolbar.sizeLabelsPicture", { sizeLabels: SIZE_LABELS[size] })}
-              text={SIZE_LABELS[size][0]}
+              label={notesWording.text("noteToolbar.pictureSize", { size })}
+              text={notesWording.text("noteToolbar.sizeLetter", { size })}
               pressed={active.pictureSize === size}
               onClick={retitlePicture(pictureTitleOf(size, active.pictureShape ?? "square"))}
             />
@@ -122,7 +122,7 @@ export function NoteToolbar({
           {PICTURE_SHAPES.map((shape: PictureShape) => (
             <ToolButton
               key={shape}
-              label={notesWording.text("noteToolbar.shapeLabelsPicture", { shapeLabels: SHAPE_LABELS[shape] })}
+              label={notesWording.text("noteToolbar.pictureShape", { shape })}
               glyph={PICTURE_SHAPE_GLYPHS[shape]}
               pressed={active.pictureShape === shape}
               onClick={retitlePicture(pictureTitleOf(active.pictureSize ?? "medium", shape))}
@@ -143,16 +143,6 @@ export function NoteToolbar({
   );
 }
 
-const SIZE_LABELS: Record<PictureSize, string> = {
-  get small() { return notesWording.text("noteToolbar.small"); },
-  get medium() { return notesWording.text("noteToolbar.medium"); },
-  get large() { return notesWording.text("noteToolbar.large"); },
-};
-const SHAPE_LABELS: Record<PictureShape, string> = {
-  get square() { return notesWording.text("noteToolbar.square"); },
-  get rounded() { return notesWording.text("noteToolbar.rounded"); },
-  get circle() { return notesWording.text("noteToolbar.circle"); },
-};
 
 function ToolButton({
   label,

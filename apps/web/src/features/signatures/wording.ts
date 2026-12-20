@@ -255,7 +255,7 @@ export const signaturesWording = defineWording(
     },
     "signatureEditor.change": { kind: "control", area: "Signature editor", text: "Change" },
     "signatureEditor.add": { kind: "control", area: "Signature editor", text: "+ Add" },
-    "signatureMailboxNote.connectProviderLabel": {
+    "signatureMailboxNote.connectProvider": {
       kind: "control",
       area: "Signature mailbox note",
       text: "Connect {providerLabel}",

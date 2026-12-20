@@ -227,7 +227,7 @@ export const emailTemplatesWording = defineWording(
     "templatePicker.recentlyUsed": { kind: "control", area: "Template picker", text: "Recently used" },
     "templatePicker.mine": { kind: "control", area: "Template picker", text: "Mine" },
     "templatePicker.shared": { kind: "control", area: "Template picker", text: "Shared" },
-    "settingsEmailTemplatesPage.emailTemplates": {
+    "settingsEmailTemplatesPage.backToEmailTemplates": {
       kind: "control",
       area: "Settings email templates page",
       text: "← Email templates",

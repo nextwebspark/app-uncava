@@ -131,7 +131,7 @@ export function AssistantProposalCard({
                 <p className="truncate font-mono text-[10.5px] text-u-text3">{meta(company)}</p>
                 {company.operates && company.operates !== company.companyName && (
                   <p className="truncate font-sans text-[11px] text-u-text2">
-                    {assistantWording.text("assistantProposalCard.operatesOperates", {
+                    {assistantWording.text("assistantProposalCard.operatesIn", {
                       operates: company.operates,
                     })}
                   </p>
@@ -175,10 +175,10 @@ export function AssistantProposalCard({
 
 /** One sentence for what was filed, shared with the toast so the two never drift apart. */
 export function outcomeLine(outcome: ProposalOutcome): string {
-  const stage = TRIAGE_STAGES.find((one) => one.status === (outcome.status ?? "inUniverse"));
+  const stage = TRIAGE_STAGES.find((one) => one.status === (outcome.status ?? "inUniverse")) ?? TRIAGE_STAGES[0];
   return assistantWording.text("assistantProposalCard.outcomeLine", {
     added: outcome.added,
-    label: stage?.label ?? assistantWording.text("assistantProposalCard.inUniverse"),
+    label: stage.label,
     skipped: outcome.skipped,
   });
 }
