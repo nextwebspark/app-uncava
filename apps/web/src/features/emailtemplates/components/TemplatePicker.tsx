@@ -7,7 +7,7 @@ import { Popover } from "../../../components/ui/Popover";
 import { cn } from "../../../lib/cn";
 import { messageFor } from "../../../lib/errorCodes";
 import type { RecipientTokens } from "../../outreach/api/sequenceApi";
-import { BOOKING_LINK_PLACEHOLDER, renderParts } from "../../outreach/lib/sequenceTokens";
+import { bookingLinkPlaceholder, renderParts } from "../../outreach/lib/sequenceTokens";
 import { FilledVariable } from "../../outreach/components/FilledVariable";
 import * as emailTemplatesApi from "../api/emailTemplatesApi";
 import type { EmailTemplate } from "../api/emailTemplatesApi";
@@ -177,7 +177,7 @@ function TemplatePickerPanel({
 }
 
 function TemplatePreview({ template, tokens }: { template: EmailTemplate; tokens: RecipientTokens | null }) {
-  const values = tokens ? { ...tokens, bookingLink: tokens.bookingLink ?? BOOKING_LINK_PLACEHOLDER } : null;
+  const values = tokens ? { ...tokens, bookingLink: tokens.bookingLink ?? bookingLinkPlaceholder() } : null;
   return (
     <div className="flex flex-col gap-1.5">
       {template.subject && (

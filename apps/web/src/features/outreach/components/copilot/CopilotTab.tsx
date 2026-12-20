@@ -38,7 +38,7 @@ export function CopilotTab({
           <span className="mx-auto mb-3 grid size-10 place-items-center rounded-full bg-u-raised text-u-text2">
             <Icon d={ICONS.externalLink} size={18} />
           </span>
-          <p className="text-body font-semibold">Copilot is in its own window</p>
+          <p className="text-body font-semibold">{outreachWording.text("copilotTab.copilotIsInItsOwn")}</p>
           <p className="mt-1 text-note text-u-text3">
             {outreachWording.text("copilotTab.itStaysOnTopOf", {
               firstName: firstName,
@@ -46,7 +46,7 @@ export function CopilotTab({
           </p>
           <div className="mt-4 flex justify-center">
             <Button size="sm" onClick={() => closeCopilotWindow(recordingId)}>
-              Show here
+              {outreachWording.text("copilotTab.showHere")}
             </Button>
           </div>
         </div>

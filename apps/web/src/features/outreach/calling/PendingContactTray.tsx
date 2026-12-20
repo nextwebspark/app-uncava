@@ -12,6 +12,7 @@ import { usePendingContacts } from "./pendingContactsContext";
 import { isFresh, type PendingContact } from "./pendingContactStore";
 import { kindOfCard, useLogPendingContact } from "./useLogPendingContact";
 import { outreachWording } from "../wording";
+import { sentenceStart } from "../../../lib/language/format";
 
 /** From this many cards on, the newest shows and the rest wait a press away. */
 const COLLAPSE_FROM = 3;
@@ -46,14 +47,14 @@ export function PendingContactTray() {
         {announcement}
       </p>
       {cards.length > 0 && (
-        <div role="region" aria-label="Calls and messages to log" className="log-tray z-[97] flex flex-col gap-2">
+        <div role="region" aria-label={outreachWording.text("pendingContactTray.callsAndMessagesToLog")} className="log-tray z-[97] flex flex-col gap-2">
           {isCollapsed && (
             <button
               type="button"
               onClick={() => setIsExpanded(true)}
               className="self-end rounded-full border border-u-border bg-u-surface px-3 py-1 text-note font-medium text-u-text2 shadow-u-e2 hover:text-u-text"
             >
-              {cards.length - 1} more to log
+              {outreachWording.text("pendingContactTray.moreToLog", { cardsCount: cards.length - 1 })}
             </button>
           )}
           {shown.map((card) => (
@@ -94,8 +95,8 @@ function PendingCard({
   const isWrong = card.loggedWrongNumber === true;
   const dismiss = () => tray?.settle(card.id);
   const choose = (outcome: NoteOutcome) => (outcome === "connected" ? onWrite(outcome) : logging.mutate(outcome));
-  const pressed = sentenceCase(formatTimeAgo(card.at, now));
-  const meta = [card.number, card.channel === "copy" ? `copied ${pressed.toLowerCase()}` : pressed, card.positionTitle]
+  const pressed = sentenceStart(formatTimeAgo(card.at, now));
+  const meta = [card.number, card.channel === "copy" ? outreachWording.text("pendingContactTray.copiedAt", { timeAgo: formatTimeAgo(card.at, now) }) : pressed, card.positionTitle]
     .filter(Boolean)
     .join(" · ");
   // Esc on a focused card is Not now, and only that: the drawer under the tray listens on the document.
@@ -117,16 +118,18 @@ function PendingCard({
           onClick={dismiss}
           aria-label={
             isWrong
-              ? `Done with the call to ${card.personName}`
-              : `Not now — don't log ${isWhatsApp ? "the WhatsApp" : "the call"} with ${card.personName}`
+              ? outreachWording.text("pendingContactTray.doneWithTheCallTo", { personName: card.personName })
+              : isWhatsApp
+                ? outreachWording.text("pendingContactTray.notNowDontLogTheWhatsApp", { personName: card.personName })
+                : outreachWording.text("pendingContactTray.notNowDontLogTheCall", { personName: card.personName })
           }
-          title={isWrong ? undefined : "Not now"}
+          title={isWrong ? undefined : outreachWording.text("pendingContactTray.notNow")}
           className={cn(
             "-my-0.5 flex-none rounded text-u-text3 hover:bg-u-raised hover:text-u-text focus-visible:outline-2 focus-visible:outline-u-accent",
             isWrong ? "px-1.5 py-0.5 text-note font-medium" : "p-1",
           )}
         >
-          {isWrong ? "Done" : <Icon d={ICONS.close} size={14} />}
+          {isWrong ? outreachWording.text("pendingContactTray.done") : <Icon d={ICONS.close} size={14} />}
         </button>
       </div>
       {isWrong ? (
@@ -142,7 +145,7 @@ function PendingCard({
             }}
             className="rounded-md border border-u-border bg-u-surface px-2.5 py-1 text-note font-medium text-u-text hover:border-u-text3"
           >
-            Fix number
+            {outreachWording.text("pendingContactTray.fixNumber")}
           </button>
         </div>
       ) : (
@@ -151,7 +154,9 @@ function PendingCard({
           {/* Actions, not a choice: each logs at once, as the mockup's group of buttons does. */}
           <div
             role="group"
-            aria-label={`${isWhatsApp ? "WhatsApp" : "Call"} outcome for ${card.personName}`}
+            aria-label={isWhatsApp
+              ? outreachWording.text("pendingContactTray.whatsAppOutcomeForPersonName", { personName: card.personName })
+              : outreachWording.text("pendingContactTray.callOutcomeForPersonName", { personName: card.personName })}
             className="ms-9 flex flex-wrap gap-1.5"
           >
             {(outcomesOf(kind) ?? []).map((option) => (
@@ -171,7 +176,7 @@ function PendingCard({
                 onClick={() => onWrite(null)}
                 className="px-1 py-1 text-note font-medium text-u-accent hover:underline"
               >
-                Add note
+                {outreachWording.text("logContactRow.addNote")}
               </button>
             )}
           </div>
@@ -202,8 +207,8 @@ function CardMark({ card }: { card: PendingContact }) {
       href={card.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Open the chat with ${card.personName} in WhatsApp`}
-      title="Open the chat in WhatsApp"
+      aria-label={outreachWording.text("pendingContactTray.openTheChatWithPersonName", { personName: card.personName })}
+      title={outreachWording.text("pendingContactTray.openTheChatInWhatsApp")}
       className="grid size-6.5 flex-none place-items-center rounded-md hover:bg-u-raised"
     >
       <NetworkMark network="whatsapp" size={18} />
@@ -212,7 +217,7 @@ function CardMark({ card }: { card: PendingContact }) {
 }
 
 function titleOf(card: PendingContact): string {
-  return card.channel === "whatsapp" ? `WhatsApp to ${card.personName}` : `Call with ${card.personName}`;
+  return card.channel === "whatsapp" ? outreachWording.text("pendingContactTray.whatsAppToPersonName", { personName: card.personName }) : outreachWording.text("pendingContactTray.callWithPersonName", { personName: card.personName });
 }
 
 /**
@@ -226,7 +231,13 @@ function useNewCardAnnouncement(cards: readonly PendingContact[]): string {
     const newest = cards[0];
     const isNew = newest !== undefined && !seen.current.has(newest.id);
     for (const card of cards) seen.current.add(card.id);
-    if (isNew) setAnnouncement(`${titleOf(newest)} to log`);
+    if (isNew) {
+      setAnnouncement(
+        newest.channel === "whatsapp"
+          ? outreachWording.text("pendingContactTray.whatsAppToLog", { personName: newest.personName })
+          : outreachWording.text("pendingContactTray.callToLog", { personName: newest.personName }),
+      );
+    }
   }, [cards]);
   return announcement;
 }
@@ -241,6 +252,3 @@ function useMinuteClock(): Date {
   return now;
 }
 
-function sentenceCase(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}

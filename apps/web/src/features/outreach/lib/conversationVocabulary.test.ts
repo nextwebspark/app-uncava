@@ -1,3 +1,4 @@
+import { outreachWording } from "../wording";
 import { describe, expect, it } from "vitest";
 import type { ConversationMessage, ConversationRow } from "../api/conversationApi";
 import type { PersonNote } from "../../candidates/api/types";
@@ -334,7 +335,7 @@ describe("glanceOf", () => {
       null,
       NOW,
     );
-    expect(glance.facts.map((fact) => `${fact.count} ${fact.noun}`)).toEqual([
+    expect(glance.facts.map((fact) => outreachWording.text(fact.key, { count: fact.count }).replace(/<\/?b>/g, ""))).toEqual([
       "1 call",
       "1 LinkedIn",
       "1 WhatsApp",
@@ -344,7 +345,7 @@ describe("glanceOf", () => {
 
   it("counts only what happened, and dates the last touch by the latest of it", () => {
     const glance = glanceOf([later, reply, sent], null, NOW);
-    expect(glance.facts.map((fact) => `${fact.count} ${fact.noun}`)).toEqual(["1 sent", "1 reply", "1 scheduled"]);
+    expect(glance.facts.map((fact) => outreachWording.text(fact.key, { count: fact.count }).replace(/<\/?b>/g, ""))).toEqual(["1 sent", "1 reply", "1 scheduled"]);
     expect(glance.lastTouch).toBe("1D ago");
     expect(glance.sequence).toBeNull();
   });

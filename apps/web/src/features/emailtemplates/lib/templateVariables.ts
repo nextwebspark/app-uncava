@@ -1,5 +1,5 @@
 import {
-  SIGNATURE_NOT_IN_WORDS,
+  signatureNotInWords,
   templateTokenOptions,
   tokenNameOf,
   tokenUsesIn,
@@ -17,7 +17,7 @@ export function templateVocabulary(bookingLinkOffered: boolean): string[] {
  */
 export function variableProblemOf(text: string, vocabulary: readonly string[]): string | null {
   for (const use of tokenUsesIn(text)) {
-    if (use.name === "signature") return SIGNATURE_NOT_IN_WORDS;
+    if (use.name === "signature") return signatureNotInWords();
     if (use.name === "opener") return "{{opener}} is written for each person in a sequence, so a template cannot use it.";
     if (!vocabulary.includes(use.name)) {
       return `{{${use.name}}} isn't a variable Uncava can fill. Insert one from the Insert bar.`;

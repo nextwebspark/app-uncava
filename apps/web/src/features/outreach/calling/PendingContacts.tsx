@@ -5,6 +5,7 @@ import { whatsappHrefOf } from "../../contactlookup/lib/phoneLinks";
 import type { DialTarget } from "../../contactlookup/lib/phoneReach";
 import { PendingContactsContext, type PendingContactsValue } from "./pendingContactsContext";
 import { readPending, withPending, writePending, type PendingChannel, type PendingContact } from "./pendingContactStore";
+import { outreachWording } from "../wording";
 
 interface HeldPress {
   target: DialTarget;
@@ -90,7 +91,7 @@ export function PendingContacts({ workspaceId, children }: { workspaceId: string
 }
 
 const CONFIRM_LABELS: Record<PendingChannel, string> = {
-  call: "Call anyway",
-  whatsapp: "Open WhatsApp anyway",
-  copy: "Copy anyway",
+  get call() { return outreachWording.text("pendingContacts.callAnyway"); },
+  get whatsapp() { return outreachWording.text("pendingContacts.openWhatsAppAnyway"); },
+  get copy() { return outreachWording.text("pendingContacts.copyAnyway"); },
 };

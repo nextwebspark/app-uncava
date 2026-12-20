@@ -15,8 +15,10 @@ export function ConversationGlance({ conversation }: { conversation: Conversatio
       {glance.facts.length > 0 && (
         <ul aria-label={outreachWording.text("conversationGlance.atAGlance")} className="flex flex-wrap items-baseline gap-x-2.5 text-note text-u-text3">
           {glance.facts.map((fact) => (
-            <li key={fact.noun}>
-              <span className={cn("font-semibold", TONE_TEXT[fact.tone])}>{fact.count}</span> {fact.noun}
+            <li key={fact.id}>
+              {outreachWording.rich(fact.key, { count: fact.count }, {
+                b: (chunks) => <span className={cn("font-semibold", TONE_TEXT[fact.tone])}>{chunks}</span>,
+              })}
             </li>
           ))}
         </ul>

@@ -25,10 +25,10 @@ import {
   zoneCityOf,
 } from "../lib/sendSchedule";
 import {
-  BOOKING_LINK_PLACEHOLDER,
+  bookingLinkPlaceholder,
   firstNameOf,
   renderParts,
-  SIGNATURE_NOT_IN_WORDS,
+  signatureNotInWords,
   stepHoldsSignature,
   tokenOptions,
 } from "../lib/sequenceTokens";
@@ -530,7 +530,7 @@ function SequenceEditor({
               />
               {stepHoldsSignature(step, index) && (
                 <p role="alert" className="mt-1.5 font-mono text-meta text-u-offlimits">
-                  {SIGNATURE_NOT_IN_WORDS}
+                  {signatureNotInWords()}
                 </p>
               )}
             </div>
@@ -763,7 +763,7 @@ function SequencePreview({
   const person = candidates.find((candidate) => candidate.id === previewId) ?? candidates[0] ?? null;
   const step = steps[Math.min(selectedStep, steps.length - 1)];
   const tokens = tokensOf(person, positionTitle, user?.fullName ?? null,
-    mailbox.data?.connection?.bookingLink ?? BOOKING_LINK_PLACEHOLDER);
+    mailbox.data?.connection?.bookingLink ?? bookingLinkPlaceholder());
   const firstSubject = steps[0]?.subject ?? "";
   const subjectParts = renderParts(firstSubject, tokens, null);
   const sender = mailbox.data?.connection?.address;

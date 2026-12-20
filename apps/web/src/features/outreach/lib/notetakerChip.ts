@@ -1,37 +1,37 @@
-import { countOf } from "../../../lib/format";
 import type { Meeting } from "../api/meetingApi";
 import type { NotetakerRecording, NotetakerStatus } from "../api/notetakerApi";
+import { outreachWording } from "../wording";
 
 const FAILURE_WORDS: Record<string, string> = {
-  SEND_FAILED: "the Notetaker couldn't be sent to the call",
-  RECALL_BUSY: "no Notetaker was free to join",
-  NEVER_RECORDED: "the Notetaker never got into the call",
-  TRANSCRIPT_FAILED: "the call couldn't be transcribed",
-  TRANSCRIPT_UNAVAILABLE: "the transcript couldn't be read",
-  NOTHING_HEARD: "no speech was picked up on the call",
-  SUMMARY_FAILED: "the notes couldn't be written",
-  PROCESSING_RESTRICTED: "processing of this person is restricted",
-  TIMED_OUT: "the Notetaker lost contact with the call",
-  FATAL: "the Notetaker stopped unexpectedly",
-  RECORDING_PERMISSION_DENIED: "the host didn't allow recording",
-  timeout_exceeded_waiting_room: "nobody let the Notetaker in",
-  timeout_exceeded_noone_joined: "nobody joined the call",
-  timeout_exceeded_everyone_left: "everyone had left the call",
-  timeout_exceeded_in_call_not_recording: "the Notetaker wasn't allowed to record",
-  timeout_exceeded_silence_detected: "the call was silent",
-  timeout_exceeded_only_bots_in_call: "only other bots were left in the call",
-  timeout_exceeded_recording_permission_denied: "the host didn't allow recording",
-  meeting_not_found: "the meeting link didn't work",
-  meeting_not_started: "the meeting hadn't started yet",
-  meeting_password_incorrect: "the meeting needs a passcode",
-  bot_kicked_from_waiting_room: "the Notetaker was turned away from the lobby",
-  bot_kicked_from_call: "the Notetaker was removed from the call",
-  recording_permission_denied: "the host didn't allow recording",
+  get SEND_FAILED() { return outreachWording.text("notetakerChip.failureSendFailed"); },
+  get RECALL_BUSY() { return outreachWording.text("notetakerChip.failureRecallBusy"); },
+  get NEVER_RECORDED() { return outreachWording.text("notetakerChip.failureNeverRecorded"); },
+  get TRANSCRIPT_FAILED() { return outreachWording.text("notetakerChip.failureTranscriptFailed"); },
+  get TRANSCRIPT_UNAVAILABLE() { return outreachWording.text("notetakerChip.failureTranscriptUnavailable"); },
+  get NOTHING_HEARD() { return outreachWording.text("notetakerChip.failureNothingHeard"); },
+  get SUMMARY_FAILED() { return outreachWording.text("notetakerChip.failureSummaryFailed"); },
+  get PROCESSING_RESTRICTED() { return outreachWording.text("notetakerChip.failureProcessingRestricted"); },
+  get TIMED_OUT() { return outreachWording.text("notetakerChip.failureTimedOut"); },
+  get FATAL() { return outreachWording.text("notetakerChip.failureFatal"); },
+  get RECORDING_PERMISSION_DENIED() { return outreachWording.text("notetakerChip.failureRecordingPermissionDenied"); },
+  get timeout_exceeded_waiting_room() { return outreachWording.text("notetakerChip.failureTimeoutExceededWaitingRoom"); },
+  get timeout_exceeded_noone_joined() { return outreachWording.text("notetakerChip.failureTimeoutExceededNooneJoined"); },
+  get timeout_exceeded_everyone_left() { return outreachWording.text("notetakerChip.failureTimeoutExceededEveryoneLeft"); },
+  get timeout_exceeded_in_call_not_recording() { return outreachWording.text("notetakerChip.failureTimeoutExceededInCallNotRecording"); },
+  get timeout_exceeded_silence_detected() { return outreachWording.text("notetakerChip.failureTimeoutExceededSilenceDetected"); },
+  get timeout_exceeded_only_bots_in_call() { return outreachWording.text("notetakerChip.failureTimeoutExceededOnlyBotsInCall"); },
+  get timeout_exceeded_recording_permission_denied() { return outreachWording.text("notetakerChip.failureRecordingPermissionDenied"); },
+  get meeting_not_found() { return outreachWording.text("notetakerChip.failureMeetingNotFound"); },
+  get meeting_not_started() { return outreachWording.text("notetakerChip.failureMeetingNotStarted"); },
+  get meeting_password_incorrect() { return outreachWording.text("notetakerChip.failureMeetingPasswordIncorrect"); },
+  get bot_kicked_from_waiting_room() { return outreachWording.text("notetakerChip.failureBotKickedFromWaitingRoom"); },
+  get bot_kicked_from_call() { return outreachWording.text("notetakerChip.failureBotKickedFromCall"); },
+  get recording_permission_denied() { return outreachWording.text("notetakerChip.failureRecordingPermissionDenied"); },
 };
 
 /** The reason a run failed, in words; one we have not met yet still says something true. */
 export function failureWordsOf(reason: string | null): string {
-  return (reason && FAILURE_WORDS[reason]) ?? "something went wrong";
+  return (reason && FAILURE_WORDS[reason]) ?? outreachWording.text("notetakerChip.somethingWentWrong");
 }
 
 /** A bot on its way, in the call, or being written up. */
@@ -220,10 +220,10 @@ export function canRecord(recording: NotetakerRecording | null): boolean {
 
 /** What puts a dot on a call's ⋯: the call being recorded, or something waiting on the consultant. */
 export function callMarkOf(recording: NotetakerRecording | null): { tone: "recording" | "waiting"; words: string } | null {
-  if (recording?.status === "RECORDING" && !recording.endRequested) return { tone: "recording", words: "recording" };
+  if (recording?.status === "RECORDING" && !recording.endRequested) return { tone: "recording", words: outreachWording.text("notetakerChip.recording") };
   if (recording?.status === "DONE" && recording.pendingSuggestions > 0) {
-    return { tone: "waiting", words: `${countOf(recording.pendingSuggestions, "change")} to review` };
+    return { tone: "waiting", words: outreachWording.text("notetakerChip.changesToReview", { count: recording.pendingSuggestions }) };
   }
-  if (recording?.status === "FAILED" && recording.retryable) return { tone: "waiting", words: "no notes" };
+  if (recording?.status === "FAILED" && recording.retryable) return { tone: "waiting", words: outreachWording.text("notetakerChip.noNotes") };
   return null;
 }

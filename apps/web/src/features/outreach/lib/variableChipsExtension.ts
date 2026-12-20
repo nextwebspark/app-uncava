@@ -3,6 +3,7 @@ import { Plugin, PluginKey, TextSelection, type EditorState } from "@tiptap/pm/s
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 import { TOKEN_PATTERN } from "./sequenceTokens";
 import { CHIP_CLASS, type VariableChip, type VariableChipKind } from "./variableChips";
+import { outreachWording } from "../wording";
 
 /** What the chips need from the composer, read at draw time so the editor is built once. */
 export interface VariableChipHost {
@@ -144,7 +145,12 @@ function chipElement(chip: VariableChip, name: string, host: VariableChipHost, f
   element.dataset.chip = chip.kind;
   element.title = chip.title;
   element.setAttribute("role", "button");
-  element.setAttribute("aria-label", `${chip.label}: ${chip.kind === "blank" ? "nothing on file" : chip.text}`);
+  element.setAttribute(
+    "aria-label",
+    chip.kind === "blank"
+      ? outreachWording.text("variableChipsExtension.labelNothingOnFile", { label: chip.label })
+      : outreachWording.text("variableChipsExtension.labelValue", { label: chip.label, value: chip.text }),
+  );
   element.textContent = chip.text;
   // A chip is reached by Tab and pressed with Enter or Space, like any button.
   element.tabIndex = 0;

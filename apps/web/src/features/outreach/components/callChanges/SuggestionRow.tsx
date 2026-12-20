@@ -45,7 +45,7 @@ export function SuggestionRow({
         <SelectionCheckbox
           checked={kept}
           disabled={disabled || !suggestion.available}
-          label={`Apply ${field.label.toLowerCase()}`}
+          label={outreachWording.text("suggestionRow.applyLabel", { field: suggestion.kind })}
           onChange={() => onChange(withKept(suggestion, choice, !choice.kept))}
         />
       </div>
@@ -98,16 +98,14 @@ function NowAndSuggested({
   const isTask = suggestion.kind === "TASK";
   const isLong = suggestion.kind === "MOTIVATION" || suggestion.kind === "EXPECTED_PACKAGE" || isTask;
   const now = valueTextOf(suggestion.kind, suggestion.current);
-  const label = SUGGESTION_FIELD[suggestion.kind].label;
-
   return (
     <div className={cn("mt-2 grid gap-x-4 gap-y-2", !isTask && "md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.4fr)]")}>
       {!isTask && (
         <>
           <div className="min-w-0">
-            <div className="text-meta text-u-text3">Now</div>
+            <div className="text-meta text-u-text3">{outreachWording.text("suggestionRow.currentValue")}</div>
             <div className={cn("mt-0.5 break-words text-body", now ? "text-u-text2" : "italic text-u-text3")}>
-              {now ?? "Not recorded"}
+              {now ?? outreachWording.text("suggestionRow.notOnFile")}
             </div>
           </div>
           <div aria-hidden="true" className="hidden pt-5 text-u-text3 md:block">
@@ -117,11 +115,11 @@ function NowAndSuggested({
       )}
       <div className="min-w-0">
         <div className="flex items-baseline gap-2.5">
-          <span className="text-meta text-u-text3">{isTask ? "New task" : "Suggested"}</span>
+          <span className="text-meta text-u-text3">{isTask ? outreachWording.text("suggestionRow.newTask") : outreachWording.text("suggestionRow.suggested")}</span>
           {isEditable(suggestion) && !disabled && (
             <button
               type="button"
-              aria-label={choice.edit ? `Use the suggested ${label.toLowerCase()}` : `Edit ${label.toLowerCase()}`}
+              aria-label={choice.edit ? outreachWording.text("suggestionRow.useTheSuggestedLabel", { field: suggestion.kind }) : outreachWording.text("suggestionRow.editLabel", { field: suggestion.kind })}
               onClick={() =>
                 onChange(
                   choice.edit ? { ...choice, edit: null } : { ...choice, kept: true, edit: editOf(suggestion) },
@@ -129,7 +127,7 @@ function NowAndSuggested({
               }
               className="text-meta font-medium text-u-accent hover:underline"
             >
-              {choice.edit ? "Use suggestion" : "Edit"}
+              {choice.edit ? outreachWording.text("suggestionRow.useSuggestion") : outreachWording.text("suggestionRow.edit")}
             </button>
           )}
         </div>
@@ -180,8 +178,8 @@ function SuggestionEditor({
       return (
         <div className="mt-1 grid gap-2 sm:grid-cols-2">
           <Input
-            aria-label="City"
-            placeholder="City"
+            aria-label={outreachWording.text("suggestionRow.city")}
+            placeholder={outreachWording.text("suggestionRow.city")}
             maxLength={MAX_CITY}
             value={edit.city}
             onChange={(event) => onEdit({ ...edit, city: event.target.value })}
@@ -189,7 +187,7 @@ function SuggestionEditor({
           <CountryField
             listId={countryListId}
             value={edit.country}
-            placeholder="Country"
+            placeholder={outreachWording.text("suggestionRow.country")}
             onChange={(country) => onEdit({ ...edit, country })}
           />
         </div>
@@ -241,7 +239,9 @@ function PackageFigures({
   return (
     <div className="mt-2">
       <div className="text-meta text-u-text3">
-        Now: <span className={now ? "text-u-text2" : "italic"}>{now ?? "Not recorded"}</span>
+        {outreachWording.rich("suggestionRow.nowValue", { recorded: now === null ? "no" : "yes", now: now ?? "" }, {
+          span: (chunks) => <span className={now ? "text-u-text2" : "italic"}>{chunks}</span>,
+        })}
       </div>
       <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1.5">
         {lines.map(({ field, label }) => {

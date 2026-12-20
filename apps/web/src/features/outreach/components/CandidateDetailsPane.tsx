@@ -139,14 +139,14 @@ export function CandidateDetailsPane({
         </DetailRow>
         {keyDates.lastCall && (
           <DetailRow label={outreachWording.text("candidateDetailsPane.lastCall")} mono>
-            <span title={lastCallTitle(keyDates.lastCall)}>{lastCallKeyDateOf(keyDates.lastCall)}</span>
+            <span className="uppercase" title={lastCallTitle(keyDates.lastCall)}>{lastCallKeyDateOf(keyDates.lastCall)}</span>
           </DetailRow>
         )}
       </DetailBlock>
 
       <DetailBlock
         title={outreachWording.text("candidateDetailsPane.currentSequence")}
-        aside={run ? <span className="font-mono text-eyebrow text-u-text3">{RUN_STATES[run.status].label.toUpperCase()}</span> : null}
+        aside={run ? <span className="font-mono text-eyebrow uppercase text-u-text3">{RUN_STATES[run.status].label}</span> : null}
       >
         {run ? (
           <>

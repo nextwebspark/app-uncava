@@ -9,7 +9,6 @@ import { useEscapeKey } from "../../../../lib/useEscapeKey";
 import type { Copilot, CopilotLine } from "../../api/notetakerApi";
 import * as notetakerApi from "../../api/notetakerApi";
 import {
-  COVERAGE_LABEL,
   copilotNoticeOf,
   elapsedSince,
   GAP_LABEL,
@@ -120,13 +119,15 @@ export function CopilotPanel({
             : "invisible",
         )}
       />
-      <span className="truncate">{copilot ? (copilot.title ?? "Recorded call") : "Interview copilot"}</span>
+      <span className="truncate">{copilot ? (copilot.title ?? outreachWording.text("callChangesDialog.recordedCall")) : outreachWording.text("common.interviewCopilot")}</span>
       {copilot && copilot.status === "RECORDING" && (
         <span className="flex-none font-mono tabular-nums">
           {elapsedSince(copilot.recordingStartedAt ?? copilot.startsAt, now)}
         </span>
       )}
-      {copilot && !isLive && isCallOn(copilot) && <span className="flex-none text-u-signal">Reconnecting…</span>}
+      {copilot && !isLive && isCallOn(copilot) && <span className="flex-none text-u-signal">
+        {outreachWording.text("copilotPanel.reconnecting")}
+      </span>}
     </>
   );
   const menu = (
@@ -134,7 +135,7 @@ export function CopilotPanel({
       <button
         ref={menuState.triggerRef}
         type="button"
-        aria-label="Copilot options"
+        aria-label={outreachWording.text("copilotPanel.copilotOptions")}
         aria-haspopup="menu"
         aria-expanded={menuState.open}
         onClick={menuState.toggle}
@@ -149,7 +150,7 @@ export function CopilotPanel({
         <span
           ref={menuState.menuRef}
           role="menu"
-          aria-label="Copilot"
+          aria-label={outreachWording.text("copilotPanel.copilot")}
           onKeyDown={menuState.handleKeyDown}
           className="absolute end-0 top-8 z-20 flex w-60 animate-fade-up flex-col rounded-u-card border border-u-border-strong bg-u-surface p-1 shadow-u-e3"
         >
@@ -161,7 +162,7 @@ export function CopilotPanel({
                 onShowInUncava();
               }}
             >
-              Show in Uncava
+              {outreachWording.text("copilotPanel.showInUncava")}
             </MenuItem>
           )}
           {copilot?.mayStop && copilot.liveStatus === "LISTENING" && isCallOn(copilot) && (
@@ -176,7 +177,7 @@ export function CopilotPanel({
                   setConfirmingStop(true);
                 }}
               >
-                Stop copilot
+                {outreachWording.text("copilotPanel.stopCopilot")}
               </MenuItem>
             </>
           )}
@@ -187,13 +188,13 @@ export function CopilotPanel({
 
   return (
     <section
-      aria-label="Interview copilot"
+      aria-label={outreachWording.text("common.interviewCopilot")}
       className="relative flex h-full min-h-0 flex-col overflow-hidden bg-u-surface text-u-text"
     >
       {/* The window heads with the executive; the drawer already does, so its tab heads with the copilot itself. */}
       <header className={cn("flex flex-none items-center gap-2.5 pb-2.5 pt-3", variant === "window" && "px-3")}>
         {variant === "window" ? (
-          <Avatar id={candidateId} name={copilot?.candidateName ?? "Executive"} src={photoUrl} size="lg" />
+          <Avatar id={candidateId} name={copilot?.candidateName ?? outreachWording.text("copilotPanel.executive")} src={photoUrl} size="lg" />
         ) : (
           <span aria-hidden="true" className="grid size-7.5 flex-none place-items-center rounded-full bg-u-accent-tint text-u-accent">
             <Icon d={ICONS.mic} size={15} />
@@ -201,23 +202,25 @@ export function CopilotPanel({
         )}
         <div className="flex min-w-0 flex-1 flex-col">
           {variant === "window" ? (
-            <h1 className="truncate text-body font-semibold">{copilot?.candidateName ?? "Interview copilot"}</h1>
+            <h1 className="truncate text-body font-semibold">{copilot?.candidateName ?? outreachWording.text("common.interviewCopilot")}</h1>
           ) : (
-            <h2 className="truncate text-body font-semibold">Interview copilot</h2>
+            <h2 className="truncate text-body font-semibold">
+              {outreachWording.text("common.interviewCopilot")}
+            </h2>
           )}
           <p className="flex min-w-0 items-center gap-1.5 text-meta text-u-text3">{callLine}</p>
         </div>
         {onPopOut && (
           <Button variant="secondary" size="xs" onClick={onPopOut}>
             <Icon d={ICONS.externalLink} size={12} />
-            Pop out
+            {outreachWording.text("copilotPanel.popOut")}
           </Button>
         )}
         {menu}
         {variant === "window" && (
           <button
             type="button"
-            aria-label="Close window"
+            aria-label={outreachWording.text("copilotPanel.closeWindow")}
             onClick={onClose}
             className="grid size-7 place-items-center rounded-u-control text-u-text3 hover:bg-u-raised hover:text-u-text"
           >
@@ -228,18 +231,18 @@ export function CopilotPanel({
       <div className={cn("flex-none border-b border-u-border pb-2.5", variant === "window" && "px-3")}>
         <div
           role="tablist"
-          aria-label="Copilot views"
+          aria-label={outreachWording.text("copilotPanel.copilotViews")}
           className="grid grid-cols-3 rounded-u-control border border-u-border bg-u-raised p-0.5"
         >
           <ViewButton current={tab} value="live" onSelect={setTab}>
-            Live
+            {outreachWording.text("copilotPanel.liveTab")}
           </ViewButton>
           <ViewButton current={tab} value="plan" onSelect={setTab}>
-            Plan
+            {outreachWording.text("copilotPanel.plan")}
             {planCount}
           </ViewButton>
           <ViewButton current={tab} value="transcript" onSelect={setTab}>
-            Transcript
+            {outreachWording.text("transcriptSheet.transcript")}
           </ViewButton>
         </div>
       </div>
@@ -251,7 +254,9 @@ export function CopilotPanel({
             {actionError}
           </p>
         )}
-        {!copilot && !error && <p className="text-note text-u-text3">Opening the copilot…</p>}
+        {!copilot && !error && <p className="text-note text-u-text3">
+          {outreachWording.text("copilotPanel.openingTheCopilot")}
+        </p>}
         {!copilot && error !== null && (
           <p role="alert" className="text-note text-u-text2">
             {messageFor(error)}
@@ -274,7 +279,7 @@ export function CopilotPanel({
                 lines={lines}
                 speaking={copilot.speaking}
                 faceOf={faceOf}
-                empty={isCallOn(copilot) ? outreachWording.text("copilotPanel.theTranscriptAppearsHereAs") : LINES_GONE}
+                empty={isCallOn(copilot) ? outreachWording.text("copilotPanel.theTranscriptAppearsHereAs") : linesGone()}
               />
             )}
           </>
@@ -304,15 +309,15 @@ export function CopilotPanel({
             className="flex max-w-[300px] flex-col gap-2.5 rounded-u-card border border-u-border-strong bg-u-surface p-4 shadow-u-e3"
           >
             <h2 id="copilot-stop-title" className="text-body font-semibold">
-              Stop the copilot for this call?
+              {outreachWording.text("copilotPanel.stopTheCopilotForThis")}
             </h2>
             <p className="text-note text-u-text2">{outreachWording.text("copilotPanel.theLiveReadingStopsFor")}</p>
             <div className="flex justify-end gap-2">
               <Button variant="secondary" size="xs" onClick={() => setConfirmingStop(false)}>
-                Keep it on
+                {outreachWording.text("copilotPanel.keepItOn")}
               </Button>
               <Button variant="danger" size="xs" loading={isStopping} onClick={() => void handleStop()}>
-                Stop copilot
+                {outreachWording.text("copilotPanel.stopCopilot")}
               </Button>
             </div>
           </div>
@@ -345,7 +350,7 @@ function LiveTab({
         <p className="text-note text-u-text3">{outreachWording.text("copilotPanel.waitingForTheNotetakerTo")}</p>
       )}
       <div className="flex flex-col gap-2">
-        <span className="type-label text-u-text3">Competencies</span>
+        <span className="type-label text-u-text3">{outreachWording.text("copilotPanel.competencies")}</span>
         {copilot.coverage.length === 0 ? (
           <p className="text-note text-u-text3">{outreachWording.text("copilotPanel.theBriefHasNoCompetencies")}</p>
         ) : (
@@ -355,7 +360,7 @@ function LiveTab({
                 key={`${line.panel}-${line.competency}`}
                 type="button"
                 aria-expanded={openCompetency === line.competency}
-                title={`${line.competency}: ${COVERAGE_LABEL[line.state]}`}
+                title={outreachWording.text("copilotPanel.competencyCoverageTitle", { competency: line.competency, state: line.state })}
                 onClick={() => setOpenCompetency((open) => (open === line.competency ? null : line.competency))}
                 className={cn(
                   "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-note font-medium transition-colors",
@@ -379,7 +384,7 @@ function LiveTab({
               </>
             ) : (
               <>
-                {opened.competency}: {COVERAGE_LABEL[opened.state].toLowerCase()}
+                {outreachWording.text("copilotPanel.competencyCoverage", { competency: opened.competency, state: opened.state })}
               </>
             )}
           </p>
@@ -388,7 +393,7 @@ function LiveTab({
 
       {copilot.gaps.length > 0 && (
         <div className="flex flex-col gap-2">
-          <span className="type-label text-u-text3">To find out</span>
+          <span className="type-label text-u-text3">{outreachWording.text("copilotPanel.toFindOut")}</span>
           <ul className="grid grid-cols-3 gap-x-2 gap-y-1">
             {copilot.gaps.map((gap) => (
               <li
@@ -404,8 +409,9 @@ function LiveTab({
                 >
                   {gap.heard ? "✓" : ""}
                 </span>
-                {GAP_LABEL[gap.gap]}
-                <span className="sr-only">{gap.heard ? "said" : "not said yet"}</span>
+                {outreachWording.rich("copilotPanel.gapHeard", { gap: GAP_LABEL[gap.gap], heard: gap.heard ? "yes" : "no" }, {
+                  sr: (chunks) => <span className="sr-only">{chunks}</span>,
+                })}
               </li>
             ))}
           </ul>
@@ -413,12 +419,12 @@ function LiveTab({
       )}
 
       <div className="flex flex-col gap-2">
-        <span className="type-label text-u-text3">Last said</span>
+        <span className="type-label text-u-text3">{outreachWording.text("copilotPanel.lastSaid")}</span>
         <TranscriptLines
           lines={copilot.speaking.length > 0 ? [] : lines.slice(-1)}
           speaking={copilot.speaking.slice(-1)}
           faceOf={faceOf}
-          empty={isCallOn(copilot) ? outreachWording.text("copilotPanel.nobodyHasSpokenYet") : LINES_GONE}
+          empty={isCallOn(copilot) ? outreachWording.text("copilotPanel.nobodyHasSpokenYet") : linesGone()}
         />
       </div>
     </>
@@ -440,9 +446,9 @@ function PlanTab({
     );
   }
   const sections = [
-    { section: "FIT", title: "Fit for the role" },
-    { section: "GAP", title: "Fill the gaps" },
-    { section: "CLARIFY", title: "Clarify" },
+    { section: "FIT", title: outreachWording.text("common.fitForTheRole") },
+    { section: "GAP", title: outreachWording.text("common.fillTheGaps") },
+    { section: "CLARIFY", title: outreachWording.text("common.clarify") },
   ] as const;
   return (
     <>
@@ -472,7 +478,9 @@ function PlanTab({
                 />
                 <span className={cn(question.asked && "text-u-text3")}>
                   {question.text}
-                  {question.asked && <span className="ms-1 text-meta text-u-direct">asked</span>}
+                  {question.asked && <span className="ms-1 text-meta text-u-direct">
+                    {outreachWording.text("copilotPanel.asked")}
+                  </span>}
                 </span>
               </label>
             ))}
@@ -562,8 +570,7 @@ function TranscriptLines({
 function SpeakerName({ line }: { line: CopilotLine }) {
   return (
     <span className={cn("font-semibold", line.team && "text-u-accent")}>
-      {line.speaker}
-      {line.you && " (you)"}
+      {line.you ? outreachWording.text("copilotPanel.speakerYou", { speaker: line.speaker }) : line.speaker}
     </span>
   );
 }
@@ -573,21 +580,25 @@ function EndedSummary({ copilot }: { copilot: Copilot }) {
   if (!hasRecorded(copilot)) {
     return (
       <div className="rounded-u-control bg-u-raised px-2.5 py-2 text-note text-u-text2">
-        <b className="font-semibold text-u-text">The Notetaker left.</b> Nothing was recorded, so no notes are filed.
+        {outreachWording.rich("copilotPanel.notetakerLeftNothingFiled", {}, {
+          b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+        })}
       </div>
     );
   }
   return (
     <div className="rounded-u-control bg-u-raised px-2.5 py-2 text-note text-u-text2">
-      <b className="font-semibold text-u-text">Call ended.</b>{" "}
-      {copilot.status === "PROCESSING" ? "Notes on the way." : "Notes are filed from the recording."}{" "}
-      {open.length > 0 ? `Not covered: ${open.join(" · ")}` : "Everything was covered."}
+      {outreachWording.rich(
+        "copilotPanel.callEndedSummary",
+        { processing: copilot.status === "PROCESSING" ? "yes" : "no", covered: open.length > 0 ? "no" : "yes", open: open.join(" · ") },
+        { b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b> },
+      )}
     </div>
   );
 }
 
 /** The live lines go when the call ends; the call's transcript is in its ⋯ once its notes are filed. */
-const LINES_GONE = "The live transcript isn't kept after the call.";
+const linesGone = () => outreachWording.text("copilotPanel.linesGone");
 
 /** A removed bot, or one that never got in, recorded nothing: there are no notes to promise. */
 function hasRecorded(copilot: Copilot): boolean {
@@ -667,7 +678,11 @@ function Viewers({ viewers }: { viewers: Copilot["viewers"] }) {
     <span className="ms-auto flex flex-none items-center gap-1.5">
       {others.length > 0 && (
         <span>
-          {others.length === 1 ? `${firstNameOf(others[0].name) ?? "A teammate"} is watching` : `${others.length} watching`}
+          {outreachWording.text("copilotPanel.othersWatching", {
+            othersCount: others.length,
+            named: firstNameOf(others[0].name) ? "yes" : "no",
+            firstName: firstNameOf(others[0].name) ?? "",
+          })}
         </span>
       )}
       <span className="flex items-center">
@@ -675,10 +690,14 @@ function Viewers({ viewers }: { viewers: Copilot["viewers"] }) {
           <span key={viewer.userId} className="-ms-1 rounded-full ring-2 ring-u-surface first:ms-0">
             <Avatar
               id={viewer.userId}
-              name={viewer.name ?? (viewer.you ? "You" : "A teammate")}
+              name={viewer.name ?? (viewer.you ? outreachWording.text("copilotPanel.you") : outreachWording.text("copilotPanel.aTeammate"))}
               src={viewer.avatarUrl}
               size="xs"
-              title={viewer.you ? `${viewer.name ?? "You"} (you)` : `${viewer.name ?? "A teammate"} is watching`}
+              title={outreachWording.text("copilotPanel.viewerTitle", {
+                you: viewer.you ? "yes" : "no",
+                named: viewer.name ? "yes" : "no",
+                name: viewer.name ?? "",
+              })}
             />
           </span>
         ))}
@@ -791,7 +810,7 @@ function useExecutivePhoto(projectId: string, candidateId: string): string | nul
 }
 
 function footerLineOf(copilot: Copilot | null): string {
-  if (!copilot) return "Connecting…";
+  if (!copilot) return outreachWording.text("copilotPanel.connecting");
   if (!isCallOn(copilot)) {
     if (!hasRecorded(copilot)) return outreachWording.text("copilotPanel.notetakerLeftNothingRecorded");
     return copilot.status === "DONE"
@@ -800,7 +819,7 @@ function footerLineOf(copilot: Copilot | null): string {
   }
   if (copilot.liveStatus === "STOPPED") return outreachWording.text("copilotPanel.copilotStoppedRecordingContinues");
   if (isWaitingToJoin(copilot)) return outreachWording.text("copilotPanel.waitingToBeLetIn");
-  return "Listening";
+  return outreachWording.text("copilotPanel.listening");
 }
 
 /** The clock the elapsed time reads, ticking once a second. */

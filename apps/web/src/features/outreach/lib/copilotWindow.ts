@@ -1,6 +1,7 @@
 import { createElement, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { CopilotPanel } from "../components/copilot/CopilotPanel";
+import { outreachWording } from "../wording";
 
 /** Chrome's and Edge's floating windows (Document Picture-in-Picture); no other browser has them yet. */
 interface DocumentPictureInPicture {
@@ -86,7 +87,7 @@ export function copilotPagePath({ projectId, candidateId, recordingId }: Copilot
 /** The floating window is a blank document: it takes this page's styles and theme, then the panel. */
 function mountInto(floating: Window, target: CopilotTarget, onShowInUncava?: () => void): void {
   const { document: doc } = floating;
-  doc.title = "Interview copilot";
+  doc.title = outreachWording.text("common.interviewCopilot");
   for (const node of document.head.querySelectorAll('link[rel="stylesheet"], style')) {
     doc.head.appendChild(node.cloneNode(true));
   }

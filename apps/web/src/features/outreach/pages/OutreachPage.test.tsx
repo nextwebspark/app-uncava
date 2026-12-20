@@ -687,7 +687,7 @@ describe("OutreachPage", () => {
       }),
     );
     const called = renderPage(OPEN);
-    expect((await screen.findAllByText("05 OCT 2026 · CONNECTED")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("05 OCT 2026 · Connected")).length).toBeGreaterThan(0);
 
     vi.mocked(conversationApi.getConversation).mockResolvedValue(open);
     called.unmount();

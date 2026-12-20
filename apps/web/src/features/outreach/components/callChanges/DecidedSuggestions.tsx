@@ -1,6 +1,7 @@
 import { cn } from "../../../../lib/cn";
 import type { CallSuggestion } from "../../api/notetakerApi";
 import { SUGGESTION_FIELD, valueTextOf } from "../../lib/callSuggestions";
+import { outreachWording } from "../../wording";
 
 /**
  * Changes already applied or skipped, read only: what each one replaced, the words it rests on, and who decided it.
@@ -44,7 +45,10 @@ export function DecidedSuggestions({ suggestions }: { suggestions: CallSuggestio
 }
 
 function decisionOf(suggestion: CallSuggestion): string {
-  if (suggestion.status !== "APPLIED") return "Skipped";
-  const by = suggestion.appliedBy ? ` by ${suggestion.appliedBy.trim().split(/\s+/)[0]}` : "";
-  return `${suggestion.edited ? "Edited and applied" : "Applied"}${by}`;
+  const name = suggestion.appliedBy ? suggestion.appliedBy.trim().split(/\s+/)[0] : "";
+  return outreachWording.text("decidedSuggestions.decision", {
+    status: suggestion.status !== "APPLIED" ? "skipped" : suggestion.edited ? "edited" : "applied",
+    named: name ? "yes" : "no",
+    name,
+  });
 }

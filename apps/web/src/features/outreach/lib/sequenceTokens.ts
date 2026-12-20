@@ -1,4 +1,5 @@
 import type { RecipientTokens } from "../api/sequenceApi";
+import { outreachWording } from "../wording";
 
 /**
  * The editor's token bar and the renderer the preview and the review share — the same rules as the
@@ -27,20 +28,20 @@ const TOKEN = /\{\{\s*([A-Za-z]+)\s*(?:\\?\|([^{}|\n]{1,60}))?\s*\}\}/g;
 export const TOKEN_PATTERN = TOKEN;
 
 export const SEQUENCE_TOKENS: SequenceTokenOption[] = [
-  { token: "{{firstName}}", tip: "Their first name" },
-  { token: "{{currentTitle}}", tip: "Their current title" },
-  { token: "{{currentCompany}}", tip: "Their current employer" },
-  { token: "{{positionTitle}}", tip: "This position's role title" },
-  { token: "{{location}}", tip: "Their city" },
-  { token: "{{senderFirstName}}", tip: "Your first name" },
+  { token: "{{firstName}}", get tip() { return outreachWording.text("sequenceTokens.theirFirstName"); } },
+  { token: "{{currentTitle}}", get tip() { return outreachWording.text("sequenceTokens.theirCurrentTitle"); } },
+  { token: "{{currentCompany}}", get tip() { return outreachWording.text("sequenceTokens.theirCurrentEmployer"); } },
+  { token: "{{positionTitle}}", get tip() { return outreachWording.text("sequenceTokens.thisPositionsRoleTitle"); } },
+  { token: "{{location}}", get tip() { return outreachWording.text("sequenceTokens.theirCity"); } },
+  { token: "{{senderFirstName}}", get tip() { return outreachWording.text("sequenceTokens.yourFirstName"); } },
   {
     token: BOOKING_LINK_TOKEN,
-    tip: "Your booking page: they pick a free slot on your calendar, and their sequence stops",
+    get tip() { return outreachWording.text("sequenceTokens.yourBookingPageTheyPick"); },
     isLink: true,
   },
   {
     token: OPENER_TOKEN,
-    tip: "One or two sentences AI drafts for each person from their profile. You review every one.",
+    get tip() { return outreachWording.text("sequenceTokens.oneOrTwoSentencesAi"); },
     isAi: true,
   },
 ];
@@ -56,7 +57,7 @@ export function templateTokenOptions(bookingLinkOffered: boolean): SequenceToken
 }
 
 /** No email holds a signature in its words: Include signature adds the sender's own when it goes, or when a run starts. */
-export const SIGNATURE_NOT_IN_WORDS = "Leave {{signature}} out: Include signature adds yours when you send.";
+export const signatureNotInWords = () => outreachWording.text("sequenceTokens.leaveSignatureOut", { token: "{{signature}}" });
 
 export function holdsSignature(text: string | null | undefined): boolean {
   return tokenUsesIn(text ?? "").some((use) => use.name === "signature");
@@ -168,7 +169,7 @@ function valuesOf(tokens: RecipientTokens): Record<string, string> {
 }
 
 /** What the link reads as until the sender's first Start makes their real one. */
-export const BOOKING_LINK_PLACEHOLDER = "(your booking link)";
+export const bookingLinkPlaceholder = () => outreachWording.text("sequenceTokens.yourBookingLink");
 
 export interface RenderedPart {
   text: string;
