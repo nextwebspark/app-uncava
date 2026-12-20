@@ -136,8 +136,10 @@ describe("German", () => {
     expect(weekdayName("TUESDAY")).toBe("Di");
     expect(namedDate(DAY, "date", false)).toBe("04. Dez. 2026");
     expect(namedDate(DAY, "dayMonth", false)).toBe("4. Dez.");
-    expect(namedDate(DAY, "weekdayDayMonth", true)).toBe("Fr., 4. Dez.");
     expect(namedDate(DAY, "longMonthYear", false)).toBe("Dezember 2026");
+    expect(namedDate(DAY, "date", true)).toBe("Dez 4, 2026");
+    expect(namedDate(DAY, "dayMonth", true)).toBe("Dez 4");
+    expect(namedDate(DAY, "weekdayDayMonth", true)).toBe("Fr, Dez 4");
   });
 
   it("sorts names with their umlauts beside the plain letter", () => {

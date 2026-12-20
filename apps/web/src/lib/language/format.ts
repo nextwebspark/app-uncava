@@ -231,7 +231,8 @@ export function weekdayName(weekday: Weekday): string {
  * "Dec 4, 2026". Another language puts the parts in its own order: "04. Dez. 2026", "04 déc. 2026".
  */
 export function namedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: boolean): string {
-  if (formatsInEnglish()) return englishNamedDate(day, shape, monthFirst);
+  // A month-first format is the person's own choice, so it reads month first in any language: "Dez 4, 2026".
+  if (formatsInEnglish() || (monthFirst && MONTH_FIRST_SHAPES.has(shape))) return templatedDate(day, shape, monthFirst);
   const options = NAMED_DATE_OPTIONS[shape](monthFirst);
   const parts = dateFormatOf(options).formatToParts(Date.UTC(day.year, day.month - 1, day.day));
   // Some languages write a short month as digits beside a day (Portuguese "04/12/2026"); a named date names it.
@@ -244,16 +245,18 @@ export function namedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: b
     .join(" ");
 }
 
+const MONTH_FIRST_SHAPES: ReadonlySet<NamedDateShape> = new Set(["date", "dayMonth", "weekdayDayMonth"]);
+
 const NAMED_DATE_OPTIONS: Record<NamedDateShape, (monthFirst: boolean) => Intl.DateTimeFormatOptions> = {
-  date: (monthFirst) => ({ day: monthFirst ? "numeric" : "2-digit", month: "short", year: "numeric" }),
+  date: () => ({ day: "2-digit", month: "short", year: "numeric" }),
   dayMonth: () => ({ day: "numeric", month: "short" }),
   weekdayDayMonth: () => ({ weekday: "short", day: "numeric", month: "short" }),
   monthYear: () => ({ month: "short", year: "numeric" }),
   longMonthYear: () => ({ month: "long", year: "numeric" }),
 };
 
-function englishNamedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: boolean): string {
-  const month = ENGLISH_MONTHS[day.month - 1];
+function templatedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: boolean): string {
+  const month = monthName(day.month);
   switch (shape) {
     case "date":
       return monthFirst
@@ -262,13 +265,13 @@ function englishNamedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: b
     case "dayMonth":
       return monthFirst ? `${month} ${day.day}` : `${day.day} ${month}`;
     case "weekdayDayMonth": {
-      const weekday = ENGLISH_WEEKDAYS[weekdayOf(day)];
+      const weekday = weekdayName(weekdayOf(day));
       return monthFirst ? `${weekday}, ${month} ${day.day}` : `${weekday} ${day.day} ${month}`;
     }
     case "monthYear":
       return `${month} ${day.year}`;
     case "longMonthYear":
-      return `${ENGLISH_LONG_MONTHS[day.month - 1]} ${day.year}`;
+      return `${monthName(day.month, "long")} ${day.year}`;
   }
 }
 
