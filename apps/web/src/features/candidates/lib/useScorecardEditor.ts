@@ -144,9 +144,7 @@ export function useScorecardEditor(projectId: string, candidateId: string, enabl
       toast(
         markReviewed
           ? candidatesWording.text("useScorecardEditor.aiDraftsDecidedAndTheToast")
-          : count === 1
-            ? candidatesWording.text("useScorecardEditor.decisionSavedToast")
-            : candidatesWording.text("useScorecardEditor.decisionsSavedToast", { count }),
+          : candidatesWording.text("useScorecardEditor.decisionsSavedToast", { count }),
       );
     },
     onError: refuse,

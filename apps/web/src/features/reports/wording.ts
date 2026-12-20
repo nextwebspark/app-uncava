@@ -1479,5 +1479,6 @@ export const reportsWording = defineWording(
       area: "Ranking weighting",
       text: "{panel, select, technical {Technical} other {Behavioural}} {weights}",
     },
+    "researcherPerformanceCard.perDay": { kind: "control", area: "Researcher performance card", text: "{rate}/day" },
   },
 );

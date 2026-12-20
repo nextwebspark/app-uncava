@@ -23,14 +23,14 @@ const PERIOD_OPTIONS: SegmentedOption<BaseSalaryMode>[] = (Object.keys(BASE_SALA
 
 const BONUS_OPTIONS: ChipOption<BonusBasis>[] = OFFERED_BONUS_BASES.map((value) => ({
   value,
-  label: BONUS_BASIS_LABELS[value],
+  get label() { return BONUS_BASIS_LABELS[value]; },
 }));
 
 /** "None" is the absence of an incentive, which the wire spells as null rather than a fourth kind. */
 type IncentiveChoice = IncentiveType | "NONE";
 
 const INCENTIVE_OPTIONS: ChipOption<IncentiveChoice>[] = [
-  ...OFFERED_INCENTIVE_TYPES.map((value) => ({ value, label: INCENTIVE_TYPE_LABELS[value] })),
+  ...OFFERED_INCENTIVE_TYPES.map((value) => ({ value, get label() { return INCENTIVE_TYPE_LABELS[value]; } })),
   { value: "NONE", get label() { return briefWording.text("compensationStep.none"); } },
 ];
 

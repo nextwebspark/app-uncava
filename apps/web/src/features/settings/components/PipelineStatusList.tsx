@@ -8,7 +8,7 @@ import { ActionMenu, MenuItem, MenuSeparator } from "../../../components/ui/Acti
 import { cn } from "../../../lib/cn";
 import { messageFor } from "../../../lib/errorCodes";
 import { moveItem } from "../../../lib/moveItem";
-import { useSortableSensors, VERTICAL_LIST_MODIFIERS } from "../../../lib/sortableSensors";
+import { useSortableSensors, VERTICAL_LIST_MODIFIERS, sortableAccessibility, sortableAttributes } from "../../../lib/sortableSensors";
 import { defaultStatusOf, liveStatuses } from "../../candidates/lib/pipelineStatus";
 import * as pipelineApi from "../../workspace/api/pipelineApi";
 import type {
@@ -77,6 +77,7 @@ export function PipelineStatusList({ stage, isAdmin }: { stage: PipelineStage; i
         </p>
       )}
       <DndContext
+        accessibility={sortableAccessibility()}
         sensors={sensors}
         collisionDetection={closestCenter}
         modifiers={VERTICAL_LIST_MODIFIERS}
@@ -143,7 +144,7 @@ function StatusRow({
   const [preview, setPreview] = useState<PipelineRetirePreview | null>(null);
   const [outPreview, setOutPreview] = useState<PipelineRetirePreview | null>(null);
   const [checking, setChecking] = useState(false);
-  const sortable = useSortable({ id: status.id, disabled: !isAdmin });
+  const sortable = useSortable({ id: status.id, attributes: sortableAttributes(), disabled: !isAdmin });
   const rename = useRenameDraft(status.label);
   const { change, isPending } = usePipelineRowChange(
     (patch: PipelineStatusChange) => pipelineApi.updateStatus(status.id, patch),

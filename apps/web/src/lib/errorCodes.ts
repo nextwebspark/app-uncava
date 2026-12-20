@@ -1,10 +1,11 @@
 import { ApiRequestError } from "./apiClient";
 import { AutosaveFailedError } from "./useAutosave";
 import { defineWording, type WordingEntrySpec } from "./wording/wording";
+import { sharedWording } from "./shared/wording";
 
 /** The terms tick's words when left unticked, on every door that asks (#928). */
-export const TERMS_REQUIRED_MESSAGE = "Tick the box to accept the Terms and Privacy Policy.";
-export const DPA_REQUIRED_MESSAGE = "Tick the box to accept the Data Processing Agreement.";
+export const termsRequiredMessage = () => sharedWording.text("failure.termsRequired");
+export const dpaRequiredMessage = () => messageForCode("DPA_ACCEPTANCE_REQUIRED");
 
 /**
  * The backend's ErrorCode enum, mirrored — the machine-readable identity every failure carries.
@@ -324,6 +325,7 @@ export type ApiErrorCode =
   | "API_KEY_LIMIT_REACHED"
   | "API_KEY_READS_NOTHING"
   | "ASSISTANT_CHANGES_ALREADY_CONFIRMED"
+  | "ASSISTANT_DISABLED"
   | "WEBHOOK_ENDPOINT_LIMIT_REACHED"
   | "WEBHOOK_SIGNING_UNAVAILABLE"
   | "OAUTH_GRANT_NOT_FOUND"
@@ -358,6 +360,7 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   API_KEY_NOT_FOUND: "That key no longer exists. Reload to see the current list.",
   API_KEY_LIMIT_REACHED: "You have the most API keys allowed. Revoke one you no longer use.",
   ASSISTANT_CHANGES_ALREADY_CONFIRMED: "These changes were already confirmed, from here or another tab.",
+  ASSISTANT_DISABLED: "The assistant is turned off for now. Contact Uncava support to turn it back on.",
   WEBHOOK_ENDPOINT_LIMIT_REACHED: "This workspace already has as many webhook endpoints as it may. Delete one first.",
   WEBHOOK_SIGNING_UNAVAILABLE: "Webhooks can't be signed here yet, so none can be added. Ask Uncava support.",
   API_KEY_READS_NOTHING: "Choose what the key may read as well as MCP access.",
@@ -368,7 +371,7 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   ALREADY_IN_WORKSPACE: "You already belong to a workspace. Found another from Settings → Workspaces.",
   REGISTRATION_EXPIRED: "This sign-up has expired. Sign in again to start over.",
   TERMS_VERSION_OUTDATED: "Our terms changed again while this was open. Reload the page to read them.",
-  DPA_ACCEPTANCE_REQUIRED: DPA_REQUIRED_MESSAGE,
+  DPA_ACCEPTANCE_REQUIRED: "Tick the box to accept the Data Processing Agreement.",
   DPA_VERSION_OUTDATED: "The Data Processing Agreement has changed. Reload the page to read the current version.",
   EMAIL_NOT_VERIFIED: "Verify your email address to continue.",
   ACCOUNT_SUSPENDED: "This account has been suspended.",
@@ -692,7 +695,7 @@ export const EMAIL_FIELD_ERROR_CODES: readonly ApiErrorCode[] = [
 ];
 
 /** What an act that first had to save the screen's edits says when that save was refused. */
-export const UNSAVED_CHANGES_MESSAGE = "Couldn't save your last change. Check your connection and try again.";
+export const unsavedChangesMessage = () => sharedWording.text("failure.unsavedChanges");
 
 /**
  * Codes whose server detail is itself the message: a fixed sentence the server opts in
@@ -723,15 +726,15 @@ export const DETAIL_ALLOWED: ReadonlySet<ApiErrorCode> = new Set<ApiErrorCode>([
   "CSRF_TOKEN_INVALID",
 ]);
 
-const GENERIC_MESSAGE = "Something went wrong. Try again.";
+const genericMessage = () => sharedWording.text("failure.generic");
 
 /**
  * Wording for a failure: our copy for the code, the server's detail only for an allow-listed code, and
  * otherwise a line carrying the request's reference so support can find it in the logs.
  */
 export function messageFor(error: unknown): string {
-  if (error instanceof AutosaveFailedError) return UNSAVED_CHANGES_MESSAGE;
-  if (!(error instanceof ApiRequestError)) return GENERIC_MESSAGE;
+  if (error instanceof AutosaveFailedError) return unsavedChangesMessage();
+  if (!(error instanceof ApiRequestError)) return genericMessage();
   const known = errorMessageOf(error.code);
   if (known) return known;
   const namedField = firstFieldError(error);
@@ -748,10 +751,18 @@ function firstFieldError(error: ApiRequestError): string | null {
   if (error.code !== "VALIDATION_FAILED") return null;
   const [key, message] = Object.entries(error.fieldErrors)[0] ?? [];
   if (!key || !message) return null;
-  return `${fieldLabelOf(key)}: ${message}`;
+  return fieldProblemOf(key, message);
 }
 
-/** `steps[1].subject` → "Subject"; `positionTitle` → "Position title". */
+/** A refusal's field and the server's words for it, as one line: "Responsibilities: At most 20". */
+export function fieldProblemOf(serverKey: string, message: string): string {
+  return sharedWording.text("failure.fieldProblem", { field: fieldLabelOf(serverKey), message });
+}
+
+/**
+ * `steps[1].subject` → "Subject"; `positionTitle` → "Position title".
+ * @untranslated A server field key spelled as words; L3 sends field names in the reader's language.
+ */
 export function fieldLabelOf(serverKey: string): string {
   const leaf = serverKey.replace(/\[\d+\]/g, "").split(".").pop() ?? serverKey;
   const words = leaf.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
@@ -759,13 +770,13 @@ export function fieldLabelOf(serverKey: string): string {
 }
 
 function unexpectedFailureMessage(correlationId: string | undefined): string {
-  if (!correlationId || correlationId === "none") return GENERIC_MESSAGE;
-  return `Something went wrong on our side. Try again, or contact support and quote reference ${correlationId}.`;
+  if (!correlationId || correlationId === "none") return genericMessage();
+  return sharedWording.text("failure.withReference", { reference: correlationId });
 }
 
 /** The sentence for a code that arrived without a response, such as a redirect's `?error=`. */
 export function messageForCode(code: string): string {
-  return errorMessageOf(code) ?? GENERIC_MESSAGE;
+  return errorMessageOf(code) ?? genericMessage();
 }
 
 /** The code of a failed request, if it was one — for switching on special-cased failures. */

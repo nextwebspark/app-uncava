@@ -255,12 +255,8 @@ function HealthWarning({
 
   const overdue = daysRemaining < 0;
   const text = overdue
-    ? daysRemaining === -1
-      ? positionsWording.text("projectDrawer.theTargetDatePassedDay", { daysAgo: -daysRemaining })
-      : positionsWording.text("projectDrawer.theTargetDatePassedDays", { daysAgo: -daysRemaining })
-    : daysRemaining === 1
-      ? positionsWording.text("projectDrawer.theTargetIsDayAway", { daysRemaining, coveragePercent })
-      : positionsWording.text("projectDrawer.theTargetIsDaysAway", { daysRemaining, coveragePercent });
+    ? positionsWording.text("projectDrawer.theTargetDatePassedDays", { daysAgo: -daysRemaining })
+    : positionsWording.text("projectDrawer.theTargetIsDaysAway", { daysRemaining, coveragePercent });
 
   return (
     <div

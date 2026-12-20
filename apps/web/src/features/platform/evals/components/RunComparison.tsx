@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { FormError, LinesSkeleton } from "../../../../components/ui";
 import { cn } from "../../../../lib/cn";
 import { messageFor } from "../../../../lib/errorCodes";
-import { countOf } from "../../../../lib/format";
+import { countOf } from "../../lib/countOf";
 import * as promptApi from "../../prompts/api/promptApi";
 import { PromptPill } from "../../prompts/components/PromptPill";
 import * as evalApi from "../api/evalApi";

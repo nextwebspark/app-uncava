@@ -7,6 +7,7 @@ import { ActionMenu, MenuItem, MenuSeparator } from "../../../components/ui/Acti
 import { FoldBody } from "../../../components/ui/FoldBody";
 import { cn } from "../../../lib/cn";
 import { messageFor } from "../../../lib/errorCodes";
+import { sortableAttributes } from "../../../lib/sortableSensors";
 import { liveStatuses } from "../../candidates/lib/pipelineStatus";
 import * as pipelineApi from "../../workspace/api/pipelineApi";
 import type { PipelineRetirePreview, PipelineStage, PipelineStageChange } from "../../workspace/api/types";
@@ -32,7 +33,7 @@ export function PipelineStageCard({
   onToggle: () => void;
   onStep?: (step: number) => void;
 }) {
-  const sortable = useSortable({ id: stage.id, disabled: !onStep });
+  const sortable = useSortable({ id: stage.id, attributes: sortableAttributes(), disabled: !onStep });
   // Folded while it is carried, so it moves as one line; `open` is still what the toggle reports.
   const shown = open && !sortable.isDragging;
   const bodyId = `stage-${stage.id}-statuses`;

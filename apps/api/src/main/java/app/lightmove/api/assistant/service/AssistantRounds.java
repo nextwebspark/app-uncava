@@ -74,7 +74,7 @@ class AssistantRounds implements CallAdvisor {
     public ChatClientResponse adviseCall(ChatClientRequest request, CallAdvisorChain chain) {
         round++;
         if (outOfTime()) {
-            throw new AssistantRoundFailed("The answer passed its deadline before round " + round, null);
+            throw AssistantRoundFailed.pastDeadline(round);
         }
         long roundStartedAt = System.nanoTime();
         for (int attempt = 1; ; attempt++) {
@@ -86,12 +86,16 @@ class AssistantRounds implements CallAdvisor {
                 recorder.roundTook(millisSince(roundStartedAt), attempt - 1);
                 return response;
             } catch (RuntimeException failed) {
-                boolean again = !last && worthAskingAgain(failed) && !outOfTime();
+                boolean retryable = !last && worthAskingAgain(failed);
+                boolean pastDeadline = outOfTime();
+                boolean again = retryable && !pastDeadline;
                 log.warn("Assistant round {} failed after {}ms on attempt {}{}: {}", round, millisSince(startedAt),
                         attempt, again ? ", asking it again" : "", reasonOf(failed).toString());
                 if (!again) {
                     recorder.roundTook(millisSince(roundStartedAt), attempt - 1);
-                    throw new AssistantRoundFailed("Round " + round + " failed", failed);
+                    throw pastDeadline
+                            ? AssistantRoundFailed.pastDeadline(round, failed)
+                            : new AssistantRoundFailed("Round " + round + " failed", failed);
                 }
                 if (reasonOf(failed) instanceof ApiException) {
                     pause(REFUSAL_PAUSE.multipliedBy(attempt));
@@ -143,14 +147,24 @@ class AssistantRounds implements CallAdvisor {
     private void finished(ChatResponse response, long tookMs) {
         if (response == null) {
             log.info("Assistant round {} took {}ms and answered nothing", round, tookMs);
+            recorder.contextSent(null, null);
             return;
         }
         Usage usage = response.getMetadata().getUsage();
         String model = response.getMetadata().getModel();
         recorder.spent(model == null || model.isBlank() ? configuredModel : model,
                 usage.getPromptTokens(), usage.getCompletionTokens());
-        log.info("Assistant round {} took {}ms, {} tokens in, {} out and {} thinking, {}", round, tookMs,
-                usage.getPromptTokens(), usage.getCompletionTokens(), thinkingTokensOf(usage), askedFor(response));
+        // Spring AI answers a response without usage metadata with zeros, never nulls; no real prompt is empty.
+        Integer prompt = usage.getPromptTokens() == null || usage.getPromptTokens() <= 0 ? null : usage.getPromptTokens();
+        recorder.contextSent(prompt, prompt == null ? null : usage.getCacheReadInputTokens());
+        log.info("Assistant round {} took {}ms, {} tokens in ({} cached), {} out and {} thinking, {}", round, tookMs,
+                usage.getPromptTokens(), cachedTokensOf(usage), usage.getCompletionTokens(), thinkingTokensOf(usage),
+                askedFor(response));
+    }
+
+    private static long cachedTokensOf(Usage usage) {
+        Long cached = usage.getCacheReadInputTokens();
+        return cached == null ? 0 : cached;
     }
 
     private static int thinkingTokensOf(Usage usage) {

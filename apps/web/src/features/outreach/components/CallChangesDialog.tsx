@@ -137,9 +137,7 @@ export function CallChangesDialog({
         void queryClient.invalidateQueries({ queryKey: TASKS_KEY_PREFIX });
         void queryClient.invalidateQueries({ queryKey: poolApi.PERSON_RECORD_KEY(personId) });
         toast.success(
-          apply.length === 1
-            ? outreachWording.text("callChangesDialog.oneChangeSavedToRecordToast", { firstName })
-            : outreachWording.text("callChangesDialog.changesSavedToRecordToast", { count: apply.length, firstName }),
+          outreachWording.text("callChangesDialog.changesSavedToRecordToast", { count: apply.length, firstName }),
         );
       }
       onClose();

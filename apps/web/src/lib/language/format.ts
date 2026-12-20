@@ -190,6 +190,21 @@ export function formatCurrencyAmount(currency: string, amount: number, shape: Nu
   ).format(amount);
 }
 
+/** A currency's name in the reader's language — English keeps the name it is given ("UAE Dirham"); null where none is known. */
+export function currencyName(code: string, english: string | null | undefined): string | null {
+  if (formatsInEnglish() || !/^[A-Za-z]{3}$/.test(code)) return english ?? null;
+  const locale = localeOf();
+  const names = cached(`currencyNames|${locale}`, () => new Intl.DisplayNames(locale, { type: "currency", fallback: "none" }));
+  return names.of(code) ?? english ?? null;
+}
+
+/** Names side by side, not a sentence: "Admin, Member" in English, each language's own short list elsewhere. */
+export function formatNameList(items: readonly string[]): string {
+  if (formatsInEnglish()) return items.join(", ");
+  const locale = localeOf();
+  return cached(`nameList|${locale}`, () => new Intl.ListFormat(locale, { type: "unit", style: "short" })).format(items);
+}
+
 /** "a", "a and b", "a, b and c"; "a, b und c"; "a, b et c". */
 export function formatList(items: readonly string[]): string {
   const locale = localeOf();

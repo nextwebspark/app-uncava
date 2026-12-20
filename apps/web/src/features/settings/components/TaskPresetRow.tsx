@@ -5,6 +5,7 @@ import { Icon } from "../../../components/layout/Icon";
 import { useDropdownMenu } from "../../../components/layout/useDropdownMenu";
 import { Button, Input, Select } from "../../../components/ui";
 import { cn } from "../../../lib/cn";
+import { sortableAttributes } from "../../../lib/sortableSensors";
 import type { TaskKind, TaskPreset, TaskPresetDraft } from "../../tasks/api/types";
 import {
   dueOffsetLabel,
@@ -51,7 +52,7 @@ export function TaskPresetRow({
   onEdit: (focus: PresetEditorFocus) => void;
   onRetire: () => void;
 }) {
-  const sortable = useSortable({ id: preset.id });
+  const sortable = useSortable({ id: preset.id, attributes: sortableAttributes() });
   const menu = useDropdownMenu();
 
   const choose = (act: () => void) => {

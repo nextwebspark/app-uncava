@@ -598,5 +598,34 @@ export const briefWording = defineWording(
       area: "Shared",
       text: "{seniority}{yours, select, yes { · yours} other {}}",
     },
+    "orgChartCanvas.controlsLabel": { kind: "control", area: "Org chart canvas", text: "Control Panel" },
+    "orgChartCanvas.seatHelp": {
+      kind: "help",
+      area: "Org chart canvas",
+      text: "Press enter or space to select a node. Press delete to remove it and escape to cancel.",
+    },
+    "orgChartCanvas.seatHelpKeyboard": {
+      kind: "help",
+      area: "Org chart canvas",
+      text: "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel.",
+    },
+    "orgChartCanvas.seatMoved": {
+      kind: "description",
+      area: "Org chart canvas",
+      text: "Moved selected node {direction, select, up {up} down {down} left {left} other {right}}. New position, x: {x}, y: {y}",
+    },
+    "orgChartCanvas.lineHelp": {
+      kind: "help",
+      area: "Org chart canvas",
+      text: "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel.",
+    },
+    "orgChartCanvas.handleLabel": { kind: "control", area: "Org chart canvas", text: "Handle" },
+    "orgChartCanvas.reportingLine": {
+      kind: "control",
+      area: "Org chart canvas",
+      text: "{childNamed, select, yes {{child}} other {An untitled seat}} reports to {parentNamed, select, yes {{parent}} other {an untitled seat}}",
+    },
+    "orgChartCanvas.seatRole": { kind: "control", area: "Org chart canvas", text: "seat" },
+    "orgChartCanvas.lineRole": { kind: "control", area: "Org chart canvas", text: "reporting line" },
   },
 );

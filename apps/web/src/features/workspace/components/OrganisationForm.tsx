@@ -9,7 +9,7 @@ import { workspaceSchema, type WorkspaceValues } from "../../auth/schemas";
 import type { CompanySearchSource } from "../../clients/components/CompanyPicker";
 import { workspaceCompanyPick } from "../../clients/lib/companyPick";
 import type { CompanySuggestion } from "../../strategy/api/types";
-import { codeOf, DPA_REQUIRED_MESSAGE, messageFor } from "../../../lib/errorCodes";
+import { codeOf, dpaRequiredMessage, messageFor } from "../../../lib/errorCodes";
 import { FirmNameField } from "./FirmNameField";
 import { WorkspaceModeChoice } from "./WorkspaceModeChoice";
 import { workspaceWording } from "../wording";
@@ -78,7 +78,7 @@ export function OrganisationForm({
     setFormError(null);
     if (legalUnknown) return;
     if (dpaUrl && !dpaAccepted) {
-      setError("dpaAccepted", { message: DPA_REQUIRED_MESSAGE });
+      setError("dpaAccepted", { message: dpaRequiredMessage() });
       return;
     }
     const payload = {

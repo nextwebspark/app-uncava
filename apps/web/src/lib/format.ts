@@ -153,11 +153,6 @@ export function joined(values: string[]): string | null {
   return values.length > 0 ? values.join(", ") : null;
 }
 
-/** "1 change", "3 changes": a count with its noun, the plural an `s`. */
-export function countOf(count: number, noun: string): string {
-  return `${formatNumber(count)} ${noun}${count === 1 ? "" : "s"}`;
-}
-
 /** "a", "a and b", "a, b and c". */
 export function joinNames(names: readonly string[]): string {
   return formatList(names);

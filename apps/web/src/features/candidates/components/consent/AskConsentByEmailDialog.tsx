@@ -107,9 +107,7 @@ export function AskConsentByEmailDialog({
         return;
       }
       if (bulk && bulk.skipped.length === 0) {
-        toast.success(bulk.sent === 1
-          ? candidatesWording.text("askConsentByEmailDialog.oneConsentRequestSentToast")
-          : candidatesWording.text("askConsentByEmailDialog.consentRequestsSentToast", { sent: bulk.sent }));
+        toast.success(candidatesWording.text("askConsentByEmailDialog.consentRequestsSentToast", { sent: bulk.sent }));
         onClose();
         return;
       }

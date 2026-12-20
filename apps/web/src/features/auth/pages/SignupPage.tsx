@@ -4,7 +4,7 @@ import { Controller, useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, Field, Input } from "../../../components/ui";
 import { ApiRequestError } from "../../../lib/apiClient";
-import { EMAIL_FIELD_ERROR_CODES, fieldLabelOf, messageFor, type ApiErrorCode } from "../../../lib/errorCodes";
+import { EMAIL_FIELD_ERROR_CODES, fieldProblemOf, messageFor, type ApiErrorCode } from "../../../lib/errorCodes";
 import { useAuth } from "../AuthProvider";
 import { AUTH_LINK_CLASS, AuthShell, SubmitError, unreachableMessage } from "../components/AuthShell";
 import { OAuthButtons } from "../components/OAuthButtons";
@@ -84,7 +84,7 @@ export function SignupPage() {
         if (SIGNUP_INPUTS.includes(field as keyof SignupValues)) {
           setError(field as keyof SignupValues, { message });
         } else {
-          unattributed.push(`${fieldLabelOf(field)}: ${message}`);
+          unattributed.push(fieldProblemOf(field, message));
         }
       }
       if (Object.keys(error.fieldErrors).length > 0 && unattributed.length === 0) return;

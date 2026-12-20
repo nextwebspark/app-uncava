@@ -125,7 +125,7 @@ public class ChangeProposalTools {
         }
         try {
             return Optional.of(candidates.get(context.workspaceId(), context.projectId(), candidateId,
-                    AssistantToolContext.AUDIENCE));
+                    context.universe().audience()));
         } catch (ApiException notHere) {
             if (notHere.getCode() == ErrorCode.NOT_FOUND) {
                 return Optional.empty();

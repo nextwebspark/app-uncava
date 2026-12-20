@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../features/auth/AuthProvider";
+import { useWorkspaceMode } from "../../features/workspace/lib/vocabulary";
 import type { PendingInvitation, WorkspaceSummary } from "../../features/auth/api/types";
 import * as authApi from "../../features/auth/api/authApi";
 import { invitationLabel, isDeadInvitation } from "../../features/auth/invitationLabel";
@@ -10,7 +11,6 @@ import { CreditChip } from "../../features/billing/components/CreditChip";
 import { useHelp } from "../../features/help/HelpProvider";
 import { NotificationBell } from "../../features/notifications/components/NotificationBell";
 import { WorkspaceMark } from "../../features/workspace/components/WorkspaceMark";
-import { useWorkspaceVocabulary } from "../../features/workspace/lib/vocabulary";
 import { AppIcon, Avatar, useToast } from "../ui";
 import { cn } from "../../lib/cn";
 import { messageFor } from "../../lib/errorCodes";
@@ -129,10 +129,10 @@ export function SettingsBreadcrumb({ section }: { section: string }) {
 
 function WorkspaceMenu() {
   const { user, switchWorkspace, acceptAndSwitch, reload } = useAuth();
+  const workspaceMode = useWorkspaceMode().toLowerCase();
   const navigate = useNavigate();
   const toast = useToast();
   const menu = useDropdownMenu();
-  const vocabulary = useWorkspaceVocabulary();
   const [busy, setBusy] = useState(false);
   const once = useSingleFlight();
 
@@ -232,7 +232,7 @@ function WorkspaceMenu() {
                 <MenuItem key={invitation.id} disabled={busy} onClick={() => void handleAccept(invitation)}>
                   <Icon d={ICONS.userPlus} size={15} className="flex-none" />
                   <span className="min-w-0 flex-1 truncate">
-                    {invitationLabel(invitation, workspace.id, vocabulary)}
+                    {invitationLabel(invitation, workspace.id, workspaceMode)}
                   </span>
                   <span className="flex-none text-meta font-medium text-u-accent">
                     {appShellWording.text("topbar.accept")}

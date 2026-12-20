@@ -122,7 +122,7 @@ export const outreachWording = defineWording(
     "callChangesDialog.changesSavedToRecordToast": {
       kind: "toast",
       area: "Call changes dialog",
-      text: "{count} changes saved to {firstName}'s record",
+      text: "{count, plural, one {# change} other {# changes}} saved to {firstName}'s record",
     },
     "callChangesDialog.couldntReadTheTranscriptJust": {
       kind: "error",
@@ -459,7 +459,7 @@ export const outreachWording = defineWording(
     "replyComposer.variablesHaveNothingOnFile": {
       kind: "error",
       area: "Reply composer",
-      text: "{blanksCount} variables have nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it.",
+      text: "{blanksCount, plural, other {# variables have}} nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it.",
     },
     "replyComposer.fillInOrRemoveOneVariable": {
       kind: "error",
@@ -469,7 +469,7 @@ export const outreachWording = defineWording(
     "replyComposer.fillInOrRemoveVariables": {
       kind: "error",
       area: "Reply composer",
-      text: "Fill in or remove {count} variables to send: {problems}.",
+      text: "Fill in or remove {count, plural, one {# variable} other {# variables}} to send: {problems}.",
     },
     "replyComposer.chooseADayAndA": { kind: "error", area: "Reply composer", text: "Choose a day and a time" },
     "replyComposer.pickATimeStillAhead": {

@@ -96,9 +96,7 @@ export function PeopleView({
       toast.success(
         sent === 0
           ? candidatesWording.text("peopleView.nobodyTickedHasALinkedinToast")
-          : sent === 1
-            ? candidatesWording.text("peopleView.refreshingResearchForOnePersonToast")
-            : candidatesWording.text("peopleView.refreshingResearchForProfilesUpdateToast", { sent }),
+          : candidatesWording.text("peopleView.refreshingResearchForProfilesUpdateToast", { sent }),
       ),
     onError: (error) => toast.error(messageFor(error)),
   });
@@ -281,8 +279,7 @@ export function PeopleView({
                 {selectedPeople > 0 && (
                   <SelectionActionBar
                     count={selectedPeople}
-                    noun={candidatesWording.text("peopleView.person")}
-                    plural={candidatesWording.text("peopleView.people")}
+                    kind="people"
                     onClear={() => setRowSelection(NOTHING_SELECTED)}
                   >
                     <SelectionAction icon={ICONS.position} label={candidatesWording.text("common.addToPosition")} onClick={() => setDialog("position")} />

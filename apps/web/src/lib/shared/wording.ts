@@ -75,5 +75,43 @@ export const sharedWording = defineWording(
     "languageSwitcher.languageLabel": { kind: "control", area: "Language switcher", text: "Language: {label}" },
     "languageOptions.beta": { kind: "control", area: "Language options", text: "Beta" },
     "localGridFilters.filterBy": { kind: "control", area: "Grid filters", text: "Filter by {label}" },
+    "currencies.suggested": { kind: "control", area: "Currencies", text: "Suggested" },
+    "currencies.allCurrencies": { kind: "control", area: "Currencies", text: "All currencies" },
+    "failure.termsRequired": {
+      kind: "error",
+      area: "Failures",
+      text: "Tick the box to accept the Terms and Privacy Policy.",
+    },
+    "failure.unsavedChanges": {
+      kind: "error",
+      area: "Failures",
+      text: "Couldn't save your last change. Check your connection and try again.",
+    },
+    "failure.generic": { kind: "error", area: "Failures", text: "Something went wrong. Try again." },
+    "failure.withReference": {
+      kind: "error",
+      area: "Failures",
+      text: "Something went wrong on our side. Try again, or contact support and quote reference {reference}.",
+    },
+    "failure.fieldProblem": { kind: "error", area: "Failures", text: "{field}: {message}" },
+    "sortable.instructions": {
+      kind: "help",
+      area: "Sortable lists",
+      text: "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+    },
+    "sortable.pickedUp": { kind: "description", area: "Sortable lists", text: "Picked up an item." },
+    "sortable.dropped": { kind: "description", area: "Sortable lists", text: "The item was dropped." },
+    "sortable.cancelled": {
+      kind: "description",
+      area: "Sortable lists",
+      text: "Dragging was cancelled. The item was dropped.",
+    },
+    "sortable.role": { kind: "control", area: "Sortable lists", text: "sortable" },
+    "sortable.movedTo": {
+      kind: "description",
+      area: "Sortable lists",
+      text: "Moved to position {position} of {total}.",
+    },
+    "sortable.notOver": { kind: "description", area: "Sortable lists", text: "The item is outside the list." },
   },
 );

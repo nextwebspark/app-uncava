@@ -420,8 +420,7 @@ export function PeopleStrategyEditor({
             {selectedSlugs.length > 0 && (
               <SelectionActionBar
                 count={selectedSlugs.length}
-                noun={strategyWording.text("peopleStrategyEditor.person")}
-                plural={strategyWording.text("peopleStrategyEditor.people")}
+                kind="people"
                 onClear={() => setRowSelection({})}
               >
                 {PERSON_FILING_STAGES.map((stage) => (

@@ -267,14 +267,14 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
 
   const setWidth = (column: GridColumn<TData>, width: number) => {
     onLayoutChange({ ...layout, widths: { ...layout.widths, [column.id]: width } });
-    setAnnouncement(uiWording.text("dataGrid.titleWidthWidthPixels", { title: titleOf(column), width }));
+    setAnnouncement(uiWording.text("dataGrid.titleWidthWidthPixels", { titled: titleOf(column).titled, title: titleOf(column).title, width }));
   };
 
   const clearWidth = (column: GridColumn<TData>) => {
     const widths = { ...layout.widths };
     delete widths[column.id];
     onLayoutChange({ ...layout, widths });
-    setAnnouncement(uiWording.text("dataGrid.titleWidthReset", { title: titleOf(column) }));
+    setAnnouncement(uiWording.text("dataGrid.titleWidthReset", { titled: titleOf(column).titled, title: titleOf(column).title }));
   };
 
   const preview = (widths: Record<string, number>) => {
@@ -376,12 +376,12 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
     // frozen column on top of that would need every one of them re-measured and re-offset on every
     // resize, for a case no grid here has asked for yet.
     onLayoutChange({ ...layout, pinnedIds: freeze ? [column.id] : [] });
-    setAnnouncement(freeze ? uiWording.text("dataGrid.titleFrozen", { title: titleOf(column) }) : uiWording.text("dataGrid.titleUnfrozen", { title: titleOf(column) }));
+    setAnnouncement(freeze ? uiWording.text("dataGrid.titleFrozen", { titled: titleOf(column).titled, title: titleOf(column).title }) : uiWording.text("dataGrid.titleUnfrozen", { titled: titleOf(column).titled, title: titleOf(column).title }));
   };
 
   const hideColumn = (column: GridColumn<TData>) => {
     column.toggleVisibility(false);
-    setAnnouncement(uiWording.text("dataGrid.titleHidden", { title: titleOf(column) }));
+    setAnnouncement(uiWording.text("dataGrid.titleHidden", { titled: titleOf(column).titled, title: titleOf(column).title }));
   };
 
   const onHeaderKeyDown = (event: KeyboardEvent, column: GridColumn<TData>) => {
@@ -595,7 +595,7 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
                   <span
                     role="separator"
                     aria-orientation="vertical"
-                    aria-label={uiWording.text("dataGrid.resizeTitleColumn", { title: titleOf(column) })}
+                    aria-label={uiWording.text("dataGrid.resizeTitleColumn", { titled: titleOf(column).titled, title: titleOf(column).title })}
                     tabIndex={0}
                     onPointerDown={(event) => startResize(event, column)}
                     onPointerMove={moveResize}
@@ -762,9 +762,10 @@ function floorOf<TData extends RowData>(column: GridColumn<TData>): number {
   return column.columnDef.meta?.min ?? DEFAULT_COLUMN_MIN;
 }
 
-function titleOf<TData extends RowData>(column: GridColumn<TData>): string {
+/** A column's header for a text to name it by; a column with none is "untitled" through the text's own select. */
+function titleOf<TData extends RowData>(column: GridColumn<TData>): { titled: "yes" | "no"; title: string } {
   const header = column.columnDef.header;
-  return typeof header === "string" && header.length > 0 ? header : column.id;
+  return typeof header === "string" && header.length > 0 ? { titled: "yes", title: header } : { titled: "no", title: "" };
 }
 
 /**
@@ -825,7 +826,7 @@ function HeaderMenu<TData extends RowData>({
 
   return (
     <Popover
-      label={uiWording.text("dataGrid.titleColumnMenu", { title: titleOf(column) })}
+      label={uiWording.text("dataGrid.titleColumnMenu", { titled: titleOf(column).titled, title: titleOf(column).title })}
       align="left"
       width={220}
       hasPopup="dialog"
@@ -1036,7 +1037,8 @@ function moveColumn<TData extends RowData>(
   next.splice(next.indexOf(targetId) + (from < to ? 1 : 0), 0, moving.id);
   grid.setColumnOrder(next);
   announce(uiWording.text("dataGrid.columnMoved", {
-    title: titleOf(moving),
+    titled: titleOf(moving).titled,
+    title: titleOf(moving).title,
     position: next.indexOf(moving.id) + 1,
     total: next.length,
   }));

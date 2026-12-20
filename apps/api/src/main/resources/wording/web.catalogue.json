@@ -859,7 +859,7 @@
       "page": "Assistant",
       "area": "Assistant changes card",
       "kind": "description",
-      "text": "Confirm {ticked} changes, made as you"
+      "text": "Confirm {ticked, plural, one {# change} other {# changes}}, made as you"
     },
     {
       "key": "assistant.assistantChangesCard.made",
@@ -1279,7 +1279,7 @@
       "page": "Assistant",
       "area": "Assistant turn view",
       "kind": "toast",
-      "text": "{made} changes made"
+      "text": "{made, plural, one {# change} other {# changes}} made"
     },
     {
       "key": "assistant.assistantTurnView.noChangeCouldBeMadeToast",
@@ -3228,6 +3228,13 @@
       "text": "Country"
     },
     {
+      "key": "brief.orgChartCanvas.controlsLabel",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "Control Panel"
+    },
+    {
       "key": "brief.orgChartCanvas.fitView",
       "page": "Position brief",
       "area": "Org chart canvas",
@@ -3235,11 +3242,67 @@
       "text": "Fit view"
     },
     {
+      "key": "brief.orgChartCanvas.handleLabel",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "Handle"
+    },
+    {
+      "key": "brief.orgChartCanvas.lineHelp",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "help",
+      "text": "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel."
+    },
+    {
+      "key": "brief.orgChartCanvas.lineRole",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "reporting line"
+    },
+    {
       "key": "brief.orgChartCanvas.orgChart",
       "page": "Position brief",
       "area": "Org chart canvas",
       "kind": "control",
       "text": "Org chart"
+    },
+    {
+      "key": "brief.orgChartCanvas.reportingLine",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "{childNamed, select, yes {{child}} other {An untitled seat}} reports to {parentNamed, select, yes {{parent}} other {an untitled seat}}"
+    },
+    {
+      "key": "brief.orgChartCanvas.seatHelp",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "help",
+      "text": "Press enter or space to select a node. Press delete to remove it and escape to cancel."
+    },
+    {
+      "key": "brief.orgChartCanvas.seatHelpKeyboard",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "help",
+      "text": "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+    },
+    {
+      "key": "brief.orgChartCanvas.seatMoved",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "description",
+      "text": "Moved selected node {direction, select, up {up} down {down} left {left} other {right}}. New position, x: {x}, y: {y}"
+    },
+    {
+      "key": "brief.orgChartCanvas.seatRole",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "seat"
     },
     {
       "key": "brief.orgChartCanvas.zoomIn",
@@ -6347,7 +6410,7 @@
       "page": "Candidates",
       "area": "Ask consent by email dialog",
       "kind": "toast",
-      "text": "{sent} consent requests sent"
+      "text": "{sent, plural, one {# consent request} other {# consent requests}} sent"
     },
     {
       "key": "candidates.askConsentByEmailDialog.eachGetsOneEmailFrom",
@@ -9182,7 +9245,7 @@
       "page": "Candidates",
       "area": "Candidates page",
       "kind": "toast",
-      "text": "Exported {count} people as a CSV — recorded in the audit trail"
+      "text": "Exported {count, plural, one {# person} other {# people}} as a CSV — recorded in the audit trail"
     },
     {
       "key": "candidates.candidatesPage.exportedPersonAsACsvToast",
@@ -12332,7 +12395,7 @@
       "page": "Candidates",
       "area": "People view",
       "kind": "toast",
-      "text": "Refreshing research for {sent} people — profiles update in a minute or two"
+      "text": "Refreshing research for {sent, plural, one {# person} other {# people}} — profiles update in a minute or two"
     },
     {
       "key": "candidates.peopleView.selectEveryPersonShown",
@@ -14187,7 +14250,7 @@
       "page": "Candidates",
       "area": "Role picker",
       "kind": "description",
-      "text": "{hiddenCount} other positions aren't yours to record for."
+      "text": "{hiddenCount, plural, one {# other position isn't} other {# other positions aren't}} yours to record for."
     },
     {
       "key": "candidates.rolePicker.rolesTheyAgreedTo",
@@ -14306,7 +14369,7 @@
       "page": "Candidates",
       "area": "Send privacy notice dialog",
       "kind": "toast",
-      "text": "{sent} privacy notices sent"
+      "text": "{sent, plural, one {# privacy notice} other {# privacy notices}} sent"
     },
     {
       "key": "candidates.sendPrivacyNoticeDialog.sendAPrivacyNoticeTo",
@@ -14831,7 +14894,7 @@
       "page": "Candidates",
       "area": "Scorecard editor",
       "kind": "toast",
-      "text": "{count} decisions saved"
+      "text": "{count, plural, one {# decision} other {# decisions}} saved"
     },
     {
       "key": "candidates.useScorecardEditor.theAiFoundTooLittleToast",
@@ -16889,14 +16952,14 @@
       "page": "Companies",
       "area": "Stage page",
       "kind": "description",
-      "text": "From the {count} executives you ticked on the pipeline"
+      "text": "From {count, plural, =1 {the executive} other {the # executives}} you ticked on the pipeline"
     },
     {
       "key": "companies.triageStagePage.fromTheExecutivesYouTickedOnLabel",
       "page": "Companies",
       "area": "Stage page",
       "kind": "description",
-      "text": "From the {count} executives you ticked on {label}"
+      "text": "From {count, plural, =1 {the executive} other {the # executives}} you ticked on {label}"
     },
     {
       "key": "companies.triageStagePage.fromTheExecutiveYouTickedOn",
@@ -22590,6 +22653,13 @@
       "text": "These changes were already confirmed, from here or another tab."
     },
     {
+      "key": "errors.ASSISTANT_DISABLED",
+      "page": "Errors",
+      "area": "ASSISTANT_DISABLED",
+      "kind": "error",
+      "text": "The assistant is turned off for now. Contact Uncava support to turn it back on."
+    },
+    {
       "key": "errors.ASSISTANT_PROPOSAL_ALREADY_ACCEPTED",
       "page": "Errors",
       "area": "ASSISTANT_PROPOSAL_ALREADY_ACCEPTED",
@@ -25289,14 +25359,14 @@
       "page": "Home",
       "area": "Home page",
       "kind": "description",
-      "text": "{liveCount} positions shared with you by {sharer}"
+      "text": "{liveCount, plural, one {# position} other {# positions}} shared with you by {sharer}"
     },
     {
       "key": "home.homePage.positionsSharedWithYouByYourSearchFirm",
       "page": "Home",
       "area": "Home page",
       "kind": "description",
-      "text": "{liveCount} positions shared with you by your search firm"
+      "text": "{liveCount, plural, one {# position} other {# positions}} shared with you by your search firm"
     },
     {
       "key": "home.homePage.repliesAndFollowUpsReach",
@@ -25527,7 +25597,7 @@
       "page": "Home",
       "area": "Needs attention",
       "kind": "empty-state",
-      "text": "Nothing is due today. {comingUp} tasks are coming up on My tasks."
+      "text": "Nothing is due today. {comingUp, plural, one {# task is} other {# tasks are}} coming up on My tasks."
     },
     {
       "key": "home.needsAttention.nothingNeedsYouYetTitle",
@@ -27417,7 +27487,7 @@
       "page": "Outreach",
       "area": "Call changes dialog",
       "kind": "toast",
-      "text": "{count} changes saved to {firstName}'s record"
+      "text": "{count, plural, one {# change} other {# changes}} saved to {firstName}'s record"
     },
     {
       "key": "outreach.callChangesDialog.changesToApply",
@@ -31827,7 +31897,7 @@
       "page": "Outreach",
       "area": "Reply composer",
       "kind": "error",
-      "text": "Fill in or remove {count} variables to send: {problems}."
+      "text": "Fill in or remove {count, plural, one {# variable} other {# variables}} to send: {problems}."
     },
     {
       "key": "outreach.replyComposer.firstEmailToFirstName",
@@ -32051,7 +32121,7 @@
       "page": "Outreach",
       "area": "Reply composer",
       "kind": "error",
-      "text": "{blanksCount} variables have nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it."
+      "text": "{blanksCount, plural, other {# variables have}} nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it."
     },
     {
       "key": "outreach.replyComposer.whatTheEmailIsAbout",
@@ -34984,7 +35054,7 @@
       "page": "Positions",
       "area": "Position archive",
       "kind": "dialog",
-      "text": "{count} open tasks leave My tasks and notifications until it is restored."
+      "text": "{count, plural, one {# open task leaves} other {# open tasks leave}} My tasks and notifications until it is restored."
     },
     {
       "key": "positions.positionArchive.positionTitle",
@@ -35299,7 +35369,7 @@
       "page": "Positions",
       "area": "Project drawer",
       "kind": "banner",
-      "text": "The target date passed {daysAgo} days ago. Move it or close the position."
+      "text": "The target date passed {daysAgo, plural, one {# day} other {# days}} ago. Move it or close the position."
     },
     {
       "key": "positions.projectDrawer.theTargetIsDayAway",
@@ -35313,7 +35383,7 @@
       "page": "Positions",
       "area": "Project drawer",
       "kind": "banner",
-      "text": "The target is {daysRemaining} days away and {coveragePercent}% of the universe is mapped."
+      "text": "The target is {daysRemaining, plural, one {# day} other {# days}} away and {coveragePercent}% of the universe is mapped."
     },
     {
       "key": "positions.projectDrawer.universe",
@@ -35628,7 +35698,7 @@
       "page": "Positions",
       "area": "Projects page",
       "kind": "control",
-      "text": "{mode, select, archived {{shown} archived} filtered {{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}} other {{shown, plural, one {# position} other {# positions}}}} · workspace {name}"
+      "text": "{view, select, archived {{shown} archived} filtered {{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}} other {{shown, plural, one {# position} other {# positions}}}} · workspace {name}"
     },
     {
       "key": "positions.projectsPage.team",
@@ -35859,7 +35929,7 @@
       "page": "Positions",
       "area": "Team access page",
       "kind": "description",
-      "text": "Who works this mandate and what they can do · {count} members"
+      "text": "Who works this mandate and what they can do · {count, plural, one {# member} other {# members}}"
     },
     {
       "key": "positions.teamAccessPage.whoWorksThisMandateOneMember",
@@ -38459,6 +38529,13 @@
       "text": "Overall sourcing coverage"
     },
     {
+      "key": "reports.researcherPerformanceCard.perDay",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "{rate}/day"
+    },
+    {
       "key": "reports.researcherPerformanceCard.perWeek",
       "page": "Reports",
       "area": "Researcher performance card",
@@ -41035,6 +41112,20 @@
       "text": "Hong Kong"
     },
     {
+      "key": "settings.dateTimeOptions.hour12",
+      "page": "Settings",
+      "area": "Date time options",
+      "kind": "control",
+      "text": "12-hour"
+    },
+    {
+      "key": "settings.dateTimeOptions.hour24",
+      "page": "Settings",
+      "area": "Date time options",
+      "kind": "control",
+      "text": "24-hour"
+    },
+    {
       "key": "settings.dateTimeOptions.india",
       "page": "Settings",
       "area": "Date time options",
@@ -43006,7 +43097,7 @@
       "page": "Settings",
       "area": "Pipeline stages page",
       "kind": "description",
-      "text": "{pausedAutomations} automations are paused: the statuses they move people to were retired."
+      "text": "{pausedAutomations, plural, =1 {An automation is paused: the status it moves people to was retired.} other {# automations are paused: the statuses they move people to were retired.}}"
     },
     {
       "key": "settings.pipelineStagesPage.collapseAll",
@@ -43349,7 +43440,7 @@
       "page": "Settings",
       "area": "Privacy requests",
       "kind": "description",
-      "text": "{openCount} open · the next is due {dueOn}."
+      "text": "{openCount, plural, other {# open}} · the next is due {dueOn}."
     },
     {
       "key": "settings.privacyRequests.overdueByDays",
@@ -43651,6 +43742,13 @@
       "area": "Profile identity row",
       "kind": "control",
       "text": "Choose a profile photo"
+    },
+    {
+      "key": "settings.profileIdentityRow.membership",
+      "page": "Settings",
+      "area": "Profile identity row",
+      "kind": "control",
+      "text": "{roles}{dated, select, yes { · joined {date}} other {}}"
     },
     {
       "key": "settings.profileIdentityRow.removePhoto",
@@ -44791,7 +44889,7 @@
       "page": "Settings",
       "area": "Settings general page",
       "kind": "control",
-      "text": "{plan} plan · {count, plural, one {# member} other {# members}}"
+      "text": "{plan, select, FREE {free} CORE {core} PRO {pro} PROFESSIONAL {professional} ENTERPRISE {enterprise} other {{plan}}} plan · {count, plural, one {# member} other {# members}}"
     },
     {
       "key": "settings.settingsGeneralPage.regionEurope",
@@ -45288,7 +45386,7 @@
       "page": "Settings",
       "area": "Settings security page",
       "kind": "toast",
-      "text": "{revoked} other sessions signed out"
+      "text": "{revoked, plural, one {# other session} other {# other sessions}} signed out"
     },
     {
       "key": "settings.settingsSecurityPage.passwordTwoFactorAuthenticationAnd",
@@ -45512,7 +45610,7 @@
       "page": "Settings",
       "area": "Settings workspaces page",
       "kind": "control",
-      "text": "{inviter} invited you as {role}"
+      "text": "{inviter} invited you as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}}"
     },
     {
       "key": "settings.settingsWorkspacesPage.open",
@@ -45547,7 +45645,7 @@
       "page": "Settings",
       "area": "Settings workspaces page",
       "kind": "control",
-      "text": "You were invited as {role}"
+      "text": "You were invited as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}}"
     },
     {
       "key": "settings.statusAutomationCard.admin",
@@ -46614,6 +46712,55 @@
       "text": "Save persona"
     },
     {
+      "key": "shared.currencies.allCurrencies",
+      "page": "Across the app",
+      "area": "Currencies",
+      "kind": "control",
+      "text": "All currencies"
+    },
+    {
+      "key": "shared.currencies.suggested",
+      "page": "Across the app",
+      "area": "Currencies",
+      "kind": "control",
+      "text": "Suggested"
+    },
+    {
+      "key": "shared.failure.fieldProblem",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "{field}: {message}"
+    },
+    {
+      "key": "shared.failure.generic",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "Something went wrong. Try again."
+    },
+    {
+      "key": "shared.failure.termsRequired",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "Tick the box to accept the Terms and Privacy Policy."
+    },
+    {
+      "key": "shared.failure.unsavedChanges",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "Couldn't save your last change. Check your connection and try again."
+    },
+    {
+      "key": "shared.failure.withReference",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "Something went wrong on our side. Try again, or contact support and quote reference {reference}."
+    },
+    {
       "key": "shared.format.overdueClock",
       "page": "Across the app",
       "area": "Format",
@@ -46752,6 +46899,55 @@
       "area": "Seniority",
       "kind": "control",
       "text": "C-Suite"
+    },
+    {
+      "key": "shared.sortable.cancelled",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "Dragging was cancelled. The item was dropped."
+    },
+    {
+      "key": "shared.sortable.dropped",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "The item was dropped."
+    },
+    {
+      "key": "shared.sortable.instructions",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "help",
+      "text": "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel."
+    },
+    {
+      "key": "shared.sortable.movedTo",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "Moved to position {position} of {total}."
+    },
+    {
+      "key": "shared.sortable.notOver",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "The item is outside the list."
+    },
+    {
+      "key": "shared.sortable.pickedUp",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "description",
+      "text": "Picked up an item."
+    },
+    {
+      "key": "shared.sortable.role",
+      "page": "Across the app",
+      "area": "Sortable lists",
+      "kind": "control",
+      "text": "sortable"
     },
     {
       "key": "shared.timeZones.amman",
@@ -47906,7 +48102,7 @@
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "control",
-      "text": "as {role}"
+      "text": "as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}"
     },
     {
       "key": "signIn.acceptInvitePage.checkingYourInvitation",
@@ -47955,7 +48151,7 @@
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "control",
-      "text": "{inviter} invited you as {role}"
+      "text": "{inviter} invited you as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}"
     },
     {
       "key": "signIn.acceptInvitePage.itMayHaveAlreadyBeen",
@@ -48081,7 +48277,7 @@
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "control",
-      "text": "You were invited as {role}"
+      "text": "You were invited as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}"
     },
     {
       "key": "signIn.authShell.byContinuingYouAgreeTo",
@@ -48256,7 +48452,7 @@
       "page": "Sign-in",
       "area": "Invitation label",
       "kind": "control",
-      "text": "Invited as {role} here"
+      "text": "Invited as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}} here"
     },
     {
       "key": "signIn.invitationLabel.invitedToWorkspaceName",
@@ -53856,7 +54052,7 @@
       "page": "Templates",
       "area": "Import templates dialog",
       "kind": "toast",
-      "text": "Imported {written} templates"
+      "text": "Imported {written, plural, one {# template} other {# templates}}"
     },
     {
       "key": "templates.importTemplatesDialog.importedTemplateToast",
@@ -55144,7 +55340,7 @@
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "description",
-      "text": "{title} moved to column {position} of {total}"
+      "text": "{titled, select, yes {{title}} other {Untitled}} moved to column {position} of {total}"
     },
     {
       "key": "ui.dataGrid.deleteColumn",
@@ -55214,7 +55410,7 @@
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "Resize {title} column"
+      "text": "Resize {titled, select, yes {{title}} other {Untitled}} column"
     },
     {
       "key": "ui.dataGrid.sortAscending",
@@ -55235,42 +55431,42 @@
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} column menu"
+      "text": "{titled, select, yes {{title}} other {Untitled}} column menu"
     },
     {
       "key": "ui.dataGrid.titleFrozen",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} frozen"
+      "text": "{titled, select, yes {{title}} other {Untitled}} frozen"
     },
     {
       "key": "ui.dataGrid.titleHidden",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} hidden"
+      "text": "{titled, select, yes {{title}} other {Untitled}} hidden"
     },
     {
       "key": "ui.dataGrid.titleUnfrozen",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} unfrozen"
+      "text": "{titled, select, yes {{title}} other {Untitled}} unfrozen"
     },
     {
       "key": "ui.dataGrid.titleWidthReset",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} width reset"
+      "text": "{titled, select, yes {{title}} other {Untitled}} width reset"
     },
     {
       "key": "ui.dataGrid.titleWidthWidthPixels",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
-      "text": "{title} width {width} pixels"
+      "text": "{titled, select, yes {{title}} other {Untitled}} width {width} pixels"
     },
     {
       "key": "ui.dataGrid.unfreezeColumn",
@@ -55305,35 +55501,35 @@
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "control",
-      "text": "Clear {noun}"
+      "text": "Clear {kind, select, sectors {sector} countries {country} other {workspace}}"
     },
     {
       "key": "ui.facetCombobox.hideNoun",
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "control",
-      "text": "Hide {noun}"
+      "text": "Hide {kind, select, sectors {sectors} countries {countries} other {workspaces}}"
     },
     {
       "key": "ui.facetCombobox.noNounMatchThat",
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "description",
-      "text": "No {noun} match that."
+      "text": "No {kind, select, sectors {sectors} countries {countries} other {workspaces}} match that."
     },
     {
       "key": "ui.facetCombobox.searchNoun",
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "control",
-      "text": "Search {noun}…"
+      "text": "Search {kind, select, sectors {sectors} countries {countries} other {workspaces}}…"
     },
     {
       "key": "ui.facetCombobox.showNoun",
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "control",
-      "text": "Show {noun}"
+      "text": "Show {kind, select, sectors {sectors} countries {countries} other {workspaces}}"
     },
     {
       "key": "ui.filterAccordion.clearLabel",
@@ -55599,7 +55795,7 @@
       "page": "Shared controls",
       "area": "Selection action bar",
       "kind": "control",
-      "text": "{count, plural, one {{count} {noun}} other {{count} {plural}}} selected"
+      "text": "{kind, select, people {{count, plural, one {# person} other {# people}}} other {{count, plural, one {# company} other {# companies}}}} selected"
     },
     {
       "key": "ui.selectionActionBar.countSelected",
@@ -55844,7 +56040,7 @@
       "page": "Business units",
       "area": "Client archive",
       "kind": "dialog",
-      "text": "{count} positions here are still open. Each one's lead archives it first:"
+      "text": "{count, plural, one {# position here is} other {# positions here are}} still open. Each one's lead archives it first:"
     },
     {
       "key": "units.clientArchive.restoredToast",
@@ -57090,7 +57286,7 @@
       "page": "Workspace",
       "area": "Firm name field",
       "kind": "description",
-      "text": "{count} possible matches below, optional"
+      "text": "{count, plural, one {# possible match} other {# possible matches}} below, optional"
     },
     {
       "key": "workspace.firmNameField.useCompanyName",
@@ -57111,7 +57307,7 @@
       "page": "Workspace",
       "area": "Invitation delivery",
       "kind": "toast",
-      "text": "The invitation to {count} people is saved, but the email didn't go out. Resend it from Team."
+      "text": "The invitation to {count, plural, other {# people}} is saved, but the email didn't go out. Resend it from Team."
     },
     {
       "key": "workspace.inviteModal.addAPaidSeat",
@@ -57272,7 +57468,7 @@
       "page": "Workspace",
       "area": "Member management",
       "kind": "description",
-      "text": "{count} invitations are waiting to be accepted. An admin manages them."
+      "text": "{count, plural, one {# invitation is} other {# invitations are}} waiting to be accepted. An admin manages them."
     },
     {
       "key": "workspace.memberManagement.leave",

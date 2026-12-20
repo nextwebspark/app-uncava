@@ -29,8 +29,8 @@ export const DATE_FORMAT_PATTERNS: Record<DateFormatStyle, string> = {
 };
 
 export const TIME_FORMAT_NAMES: Record<TimeFormatStyle, string> = {
-  H24: "24-hour",
-  H12: "12-hour",
+  get H24() { return settingsWording.text("dateTimeOptions.hour24"); },
+  get H12() { return settingsWording.text("dateTimeOptions.hour12"); },
 };
 
 /** The countries each zone is the clock of, so a search for "UAE" or "Saudi" finds it. */

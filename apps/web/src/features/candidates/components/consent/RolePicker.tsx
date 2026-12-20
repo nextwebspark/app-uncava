@@ -119,9 +119,7 @@ export function RolePicker({
       )}
       {hiddenCount > 0 && (
         <p className="mt-1 border-t border-u-border px-2 pt-1.5 font-mono text-meta text-u-text3">
-          {hiddenCount === 1
-            ? candidatesWording.text("rolePicker.otherPositionIsntYoursTo")
-            : candidatesWording.text("rolePicker.otherPositionsArentYoursTo", { hiddenCount })}
+          {candidatesWording.text("rolePicker.otherPositionsArentYoursTo", { hiddenCount })}
         </p>
       )}
       {error && (

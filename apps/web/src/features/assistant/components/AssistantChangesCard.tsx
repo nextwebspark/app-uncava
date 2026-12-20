@@ -77,9 +77,7 @@ export function AssistantChangesCard({
           : assistantWording.text("assistantChangesCard.readingTheReasonsAWay")
         : missingReason
           ? assistantWording.text("assistantChangesCard.aWayOutNeedsIts")
-          : ticked === 1
-            ? assistantWording.text("assistantChangesCard.confirmChangeMadeAsYou", { ticked })
-            : assistantWording.text("assistantChangesCard.confirmChangesMadeAsYou", { ticked });
+          : assistantWording.text("assistantChangesCard.confirmChangesMadeAsYou", { ticked });
 
   const update = (index: number, patch: Partial<Choice>) =>
     setChoices((current) => current.map((choice, at) => (at === index ? { ...choice, ...patch } : choice)));

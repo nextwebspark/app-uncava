@@ -260,7 +260,7 @@ export function ProjectsPage() {
       <PageHeader
         title={positionsWording.text("projectsPage.positions")}
         subtitle={positionsWording.text("projectsPage.subtitle", {
-          mode: chip === "archived" ? "archived" : filtered ? "filtered" : "plain",
+          view: chip === "archived" ? "archived" : filtered ? "filtered" : "plain",
           shown: rows.length,
           total: unfilteredCount,
           name: user?.workspace?.name ?? "",

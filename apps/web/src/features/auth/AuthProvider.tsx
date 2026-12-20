@@ -106,9 +106,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [endedOnPurpose, setEndedOnPurpose] = useState(false);
   const queryClient = useQueryClient();
 
+  // Before the children draw, not in an effect after them: a text choosing by the workspace's mode reads it as it renders.
+  setWorkspaceMode(user?.workspace?.mode);
+
   // The signed-in person's language, once their /me says it; one that differs loads with the next navigation.
   useLayoutEffect(() => {
-    setWorkspaceMode(user?.workspace?.mode);
     if (user?.language) void applyLanguage(user.language.effective);
   }, [user]);
 

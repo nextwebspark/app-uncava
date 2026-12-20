@@ -598,7 +598,7 @@ export const candidatesWording = defineWording(
     "rolePicker.otherPositionsArentYoursTo": {
       kind: "description",
       area: "Role picker",
-      text: "{hiddenCount} other positions aren't yours to record for.",
+      text: "{hiddenCount, plural, one {# other position isn't} other {# other positions aren't}} yours to record for.",
     },
     "askConsentByEmailDialog.consentRequestSentToast": {
       kind: "toast",
@@ -613,7 +613,7 @@ export const candidatesWording = defineWording(
     "askConsentByEmailDialog.consentRequestsSentToast": {
       kind: "toast",
       area: "Ask consent by email dialog",
-      text: "{sent} consent requests sent",
+      text: "{sent, plural, one {# consent request} other {# consent requests}} sent",
     },
     "askConsentByEmailDialog.getsOneEmailAtFrom": {
       kind: "dialog",
@@ -881,7 +881,7 @@ export const candidatesWording = defineWording(
     "peopleView.refreshingResearchForProfilesUpdateToast": {
       kind: "toast",
       area: "People view",
-      text: "Refreshing research for {sent} people — profiles update in a minute or two",
+      text: "Refreshing research for {sent, plural, one {# person} other {# people}} — profiles update in a minute or two",
     },
     "peopleView.everyoneYourTeamMapsOn": {
       kind: "empty-state",
@@ -1014,7 +1014,7 @@ export const candidatesWording = defineWording(
     "sendPrivacyNoticeDialog.privacyNoticesSentToast": {
       kind: "toast",
       area: "Send privacy notice dialog",
-      text: "{sent} privacy notices sent",
+      text: "{sent, plural, one {# privacy notice} other {# privacy notices}} sent",
     },
     "sendPrivacyNoticeDialog.beforeAnyoneCanSendA": {
       kind: "dialog",
@@ -1187,7 +1187,7 @@ export const candidatesWording = defineWording(
     "useScorecardEditor.decisionsSavedToast": {
       kind: "toast",
       area: "Scorecard editor",
-      text: "{count} decisions saved",
+      text: "{count, plural, one {# decision} other {# decisions}} saved",
     },
     "useScorecardEditor.theAiFoundTooLittleToast": {
       kind: "toast",
@@ -1207,7 +1207,7 @@ export const candidatesWording = defineWording(
     "candidatesPage.exportedPeopleAsACsvToast": {
       kind: "toast",
       area: "Candidates page",
-      text: "Exported {count} people as a CSV — recorded in the audit trail",
+      text: "Exported {count, plural, one {# person} other {# people}} as a CSV — recorded in the audit trail",
     },
     "candidatesPage.exportedAsACsvRecordedToast": {
       kind: "toast",

@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { request } from "./apiClient";
+import { currencyName } from "./language/format";
+import { sharedWording } from "./shared/wording";
 
 /**
  * The currencies an executive package in this market is most often quoted in: the GCC six, then the three
@@ -10,7 +12,10 @@ export const CURRENCIES = ["AED", "SAR", "QAR", "KWD", "BHD", "OMR", "USD", "GBP
 
 export type Currency = (typeof CURRENCIES)[number];
 
-/** What the picker spells beside each suggested code before the served names arrive — "AED - UAE Dirham". */
+/**
+ * What the picker spells beside each suggested code before the served names arrive — "AED - UAE Dirham".
+ * @untranslated English's own short names; other languages take theirs from the formats module (currencyName).
+ */
 export const CURRENCY_NAMES: Record<Currency, string> = {
   AED: "UAE Dirham",
   SAR: "Saudi Riyal",
@@ -25,7 +30,7 @@ export const CURRENCY_NAMES: Record<Currency, string> = {
 
 /** A code as it reads in a sentence or a label — "AED - UAE Dirham"; one no list carries is the bare code. */
 export function currencyOptionLabel(code: string, servedName?: string): string {
-  const name = (CURRENCY_NAMES as Record<string, string | undefined>)[code] ?? servedName;
+  const name = currencyName(code, (CURRENCY_NAMES as Record<string, string | undefined>)[code] ?? servedName);
   return name ? `${code} - ${name}` : code;
 }
 
@@ -62,15 +67,14 @@ export function useCurrencies(): OfferedCurrency[] {
 
 /** The short name where the suggested nine carry one, else the served one; null for a code no list carries. */
 export function currencyNameOf(code: string, served: ReadonlyArray<OfferedCurrency>): string | null {
-  return (
-    (CURRENCY_NAMES as Record<string, string | undefined>)[code] ??
-    served.find((currency) => currency.code === code)?.name ??
-    null
+  return currencyName(
+    code,
+    (CURRENCY_NAMES as Record<string, string | undefined>)[code] ?? served.find((currency) => currency.code === code)?.name,
   );
 }
 
 export interface CurrencyChoiceGroup {
-  label: "Suggested" | "All currencies";
+  label: string;
   currencies: OfferedCurrency[];
 }
 
@@ -86,11 +90,13 @@ export function currencyChoicesOf(
   const suggestedCodes = [...new Set([...held.filter((code): code is string => Boolean(code)), ...CURRENCIES])];
   const listed = new Set(suggestedCodes);
   const suggested = suggestedCodes.map((code) => ({ code, name: currencyNameOf(code, served) ?? "" }));
-  const others = served.filter((currency) => !listed.has(currency.code));
+  const others = served
+    .filter((currency) => !listed.has(currency.code))
+    .map((currency) => ({ code: currency.code, name: currencyNameOf(currency.code, served) ?? currency.name }));
   const needle = search.trim().toLowerCase();
   return [
-    { label: "Suggested" as const, currencies: rankedFor(needle, suggested, served) },
-    { label: "All currencies" as const, currencies: rankedFor(needle, others, served) },
+    { label: sharedWording.text("currencies.suggested"), currencies: rankedFor(needle, suggested, served) },
+    { label: sharedWording.text("currencies.allCurrencies"), currencies: rankedFor(needle, others, served) },
   ].filter((group) => group.currencies.length > 0);
 }
 

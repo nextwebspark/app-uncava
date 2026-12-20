@@ -90,9 +90,7 @@ export function IntegrationCard({
       setSettingUp(false);
       toast(
         connections > 0
-          ? connections === 1
-            ? settingsWording.text("integrationCard.usesTheSharedAppOneAccountAskedToast", { title: copy.title, connects: copy.connects })
-            : settingsWording.text("integrationCard.usesTheSharedAppAccountsAskedToast", {
+          ? settingsWording.text("integrationCard.usesTheSharedAppAccountsAskedToast", {
               title: copy.title,
               connects: copy.connects,
               count: connections,

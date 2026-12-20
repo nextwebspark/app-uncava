@@ -1064,7 +1064,7 @@ export const settingsWording = defineWording(
     "privacyRequests.openTheNextIsDue": {
       kind: "description",
       area: "Privacy requests",
-      text: "{openCount} open · the next is due {dueOn}.",
+      text: "{openCount, plural, other {# open}} · the next is due {dueOn}.",
     },
     "profileSchema.enterYourFullName": { kind: "error", area: "Profile schema", text: "Enter your full name" },
     "profileSchema.thatNameIsTooLong": { kind: "error", area: "Profile schema", text: "That name is too long" },
@@ -1129,7 +1129,7 @@ export const settingsWording = defineWording(
     "pipelineStagesPage.automationsArePausedTheStatuses": {
       kind: "description",
       area: "Pipeline stages page",
-      text: "{pausedAutomations} automations are paused: the statuses they move people to were retired.",
+      text: "{pausedAutomations, plural, =1 {An automation is paused: the status it moves people to was retired.} other {# automations are paused: the statuses they move people to were retired.}}",
     },
     "pipelineStagesPage.openAStageToSee": {
       kind: "description",
@@ -1402,7 +1402,7 @@ export const settingsWording = defineWording(
     "settingsSecurityPage.otherSessionsSignedOutToast": {
       kind: "toast",
       area: "Settings security page",
-      text: "{revoked} other sessions signed out",
+      text: "{revoked, plural, one {# other session} other {# other sessions}} signed out",
     },
     "settingsSecurityPage.passwordUpdatedToast": {
       kind: "toast",
@@ -3230,7 +3230,7 @@ export const settingsWording = defineWording(
     "settingsGeneralPage.planMembers": {
       kind: "control",
       area: "Settings general page",
-      text: "{plan} plan · {count, plural, one {# member} other {# members}}",
+      text: "{plan, select, FREE {free} CORE {core} PRO {pro} PROFESSIONAL {professional} ENTERPRISE {enterprise} other {{plan}}} plan · {count, plural, one {# member} other {# members}}",
     },
     "settingsMeetingsPage.emailsPerMailboxUpTo": {
       kind: "control",
@@ -3245,12 +3245,12 @@ export const settingsWording = defineWording(
     "settingsWorkspacesPage.inviterInvitedYouAs": {
       kind: "control",
       area: "Settings workspaces page",
-      text: "{inviter} invited you as {role}",
+      text: "{inviter} invited you as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}}",
     },
     "settingsWorkspacesPage.youWereInvitedAs": {
       kind: "control",
       area: "Settings workspaces page",
-      text: "You were invited as {role}",
+      text: "You were invited as {role, select, ADMIN {Admin} MEMBER {Member} other {{mode, select, agency {Client contact} other {Hiring manager}}}}",
     },
     "createApiKeyModal.readOnly": { kind: "control", area: "Create API key modal", text: "Read-only." },
     "createApiKeyModal.workspaceKeyChangesAsItsOwnAccount": {
@@ -3436,6 +3436,13 @@ export const settingsWording = defineWording(
       kind: "control",
       area: "Settings notifications page",
       text: "{count} unread",
+    },
+    "dateTimeOptions.hour24": { kind: "control", area: "Date time options", text: "24-hour" },
+    "dateTimeOptions.hour12": { kind: "control", area: "Date time options", text: "12-hour" },
+    "profileIdentityRow.membership": {
+      kind: "control",
+      area: "Profile identity row",
+      text: "{roles}{dated, select, yes { · joined {date}} other {}}",
     },
   },
 );

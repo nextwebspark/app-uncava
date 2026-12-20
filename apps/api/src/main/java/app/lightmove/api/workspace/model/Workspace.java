@@ -121,7 +121,7 @@ public class Workspace extends BaseEntity {
     @Column(name = "time_zone", length = 64)
     private String timeZone;
 
-    /** Null is English; read through {@code LanguagePreferenceService}, never alone (V289). */
+    /** Null is English; read through {@code LanguagePreferenceService}, never alone (V290). */
     @Column(length = 16)
     private String language;
 

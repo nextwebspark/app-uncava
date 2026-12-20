@@ -48,9 +48,7 @@ export function AssistantTurnView({
       await rowsChanged(projectId);
       void queryClient.invalidateQueries({ queryKey: assistantApi.ASSISTANT_THREAD_KEY(turn.threadId) });
       const made = result.results.filter((one) => one.applied).length;
-      toast(made === 0 ? assistantWording.text("assistantTurnView.noChangeCouldBeMadeToast") : made === 1
-        ? assistantWording.text("assistantTurnView.changeMadeToast", { made })
-        : assistantWording.text("assistantTurnView.changesMadeToast", { made }));
+      toast(made === 0 ? assistantWording.text("assistantTurnView.noChangeCouldBeMadeToast") : assistantWording.text("assistantTurnView.changesMadeToast", { made }));
     },
     // Confirmed already, from another tab: the stored outcome is the answer, so read it rather than show an error.
     onError: (error) => {

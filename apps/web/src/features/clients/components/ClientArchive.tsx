@@ -115,9 +115,7 @@ function ArchiveClientDialog({
       {livePositions.length > 0 ? (
         <>
           <p>
-            {livePositions.length === 1
-              ? unitsWording.text("clientArchive.onePositionHereIsStillOpen")
-              : unitsWording.text("clientArchive.positionsHereAreStillOpen", { count: livePositions.length })}
+            {unitsWording.text("clientArchive.positionsHereAreStillOpen", { count: livePositions.length })}
           </p>
           <ul className="flex list-disc flex-col gap-1 ps-5">
             {livePositions.map((position) => (

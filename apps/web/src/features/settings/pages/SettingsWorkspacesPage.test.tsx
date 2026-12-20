@@ -106,6 +106,18 @@ describe("SettingsWorkspacesPage", () => {
     await waitFor(() => expect(switchWorkspaceSession).toHaveBeenCalledWith("w3"));
   });
 
+  it("names an agency's client invitation by its client contact, as the page first draws", async () => {
+    vi.mocked(authApi.me).mockResolvedValue(
+      aUser({
+        workspace: aWorkspace({ mode: "AGENCY" }),
+        pendingInvitations: [{ id: "inv-2", workspaceId: "ws-northgate", workspaceName: "Northgate Search", role: "CLIENT", inviterName: "Omar Haddad" }],
+      }),
+    );
+    renderPage();
+
+    expect(await screen.findByText(/Omar Haddad invited you as Client contact/)).toBeInTheDocument();
+  });
+
   it("opens the create dialog from ?create=1, and clears the address when it closes", async () => {
     vi.mocked(authApi.me).mockResolvedValue(aUser({ workspace: home }));
     renderPage("/settings/workspaces?create=1");

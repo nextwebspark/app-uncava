@@ -175,7 +175,7 @@ export const unitsWording = defineWording(
     "clientArchive.positionsHereAreStillOpen": {
       kind: "dialog",
       area: "Client archive",
-      text: "{count} positions here are still open. Each one's lead archives it first:",
+      text: "{count, plural, one {# position here is} other {# positions here are}} still open. Each one's lead archives it first:",
     },
     "agencyClientView.descriptionPlaceholder": {
       kind: "control",

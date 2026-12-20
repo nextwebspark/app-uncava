@@ -8,7 +8,7 @@ import { Modal } from "../../../../components/ui/Modal";
 import { ApiRequestError } from "../../../../lib/apiClient";
 import { formatDate } from "../../../../lib/datetime/format";
 import { messageFor } from "../../../../lib/errorCodes";
-import { countOf } from "../../../../lib/format";
+import { countOf } from "../../lib/countOf";
 import * as promptApi from "../../prompts/api/promptApi";
 import type { PromptVersionSummary } from "../../prompts/api/types";
 import * as evalApi from "../api/evalApi";

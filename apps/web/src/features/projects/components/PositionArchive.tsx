@@ -109,9 +109,7 @@ export function ArchivePositionDialog({
         )}
         {tasks > 0 && (
           <li>
-            {tasks === 1
-              ? positionsWording.text("positionArchive.oneOpenTaskLeaves")
-              : positionsWording.text("positionArchive.openTasksLeave", { count: tasks })}
+            {positionsWording.text("positionArchive.openTasksLeave", { count: tasks })}
           </li>
         )}
         <li>{positionsWording.text("positionArchive.nothingIsDeletedOnlyIts")}</li>

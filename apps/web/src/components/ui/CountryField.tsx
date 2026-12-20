@@ -47,7 +47,7 @@ export function CountryField({
   return (
     <FacetCombobox
       listId={listId}
-      noun={uiWording.text("countryField.countries")}
+      kind="countries"
       value={value}
       options={options}
       allowFreeText

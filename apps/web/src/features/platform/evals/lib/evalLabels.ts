@@ -1,5 +1,6 @@
 import { formatDate, formatInstantDateTime } from "../../../../lib/datetime/format";
-import { countOf, formatNumber, joinNames } from "../../../../lib/format";
+import { formatNumber, joinNames } from "../../../../lib/format";
+import { countOf } from "../../lib/countOf";
 import type { PromotionGate } from "../../prompts/api/types";
 import { gateJudgedLine, judgedChange, whyNotCounting } from "./judgeLabels";
 import type {

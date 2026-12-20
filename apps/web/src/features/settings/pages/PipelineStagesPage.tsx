@@ -6,7 +6,7 @@ import { PageHeader } from "../../../components/layout/PageHeader";
 import { Button, CardsSkeleton, Input, useToast } from "../../../components/ui";
 import { messageFor } from "../../../lib/errorCodes";
 import { moveItem } from "../../../lib/moveItem";
-import { useSortableSensors, VERTICAL_LIST_MODIFIERS } from "../../../lib/sortableSensors";
+import { useSortableSensors, VERTICAL_LIST_MODIFIERS, sortableAccessibility } from "../../../lib/sortableSensors";
 import { useAuth } from "../../auth/AuthProvider";
 import { liveStages } from "../../candidates/lib/pipelineStatus";
 import * as pipelineApi from "../../workspace/api/pipelineApi";
@@ -97,9 +97,7 @@ export function PipelineStagesPage() {
           className="mb-4 flex flex-wrap items-center gap-2 rounded-u-control border border-u-signal/40 bg-u-signal-tint px-3 py-2 text-note text-u-text"
         >
           <Icon d={ICONS.warning} size={13} className="text-u-signal" />
-          {pausedAutomations === 1
-            ? settingsWording.text("pipelineStagesPage.anAutomationIsPausedThe")
-            : settingsWording.text("pipelineStagesPage.automationsArePausedTheStatuses", { pausedAutomations })}
+          {settingsWording.text("pipelineStagesPage.automationsArePausedTheStatuses", { pausedAutomations })}
           <a href={`#${AUTOMATION_CARD_ID}`} className="font-medium text-u-accent hover:underline">
             {settingsWording.text("common.chooseAnotherStatus")}
           </a>
@@ -125,6 +123,7 @@ export function PipelineStagesPage() {
             </Button>
           </div>
           <DndContext
+            accessibility={sortableAccessibility()}
             sensors={sensors}
             collisionDetection={closestCenter}
             modifiers={VERTICAL_LIST_MODIFIERS}
