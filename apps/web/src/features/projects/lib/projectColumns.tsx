@@ -42,7 +42,7 @@ export const projectColumnsOf = () =>
   helper.columns([
   helper.accessor("positionTitle", {
     id: "position",
-    header: positionsWording.text("projectColumns.position"),
+    header: positionsWording.text("common.position"),
     enableHiding: false,
     meta: { share: 30, min: 220 },
     sortFn: (a, b) => compareText(a.original.positionTitle, b.original.positionTitle),
@@ -53,7 +53,7 @@ export const projectColumnsOf = () =>
           className="font-sans text-[13px] font-semibold text-u-text"
         />
         <TruncatedText
-          value={`Lead · ${leadOf(info.row.original.team)?.fullName ?? "—"}`}
+          value={positionsWording.text("projectColumns.leadLine", { named: leadOf(info.row.original.team) ? "yes" : "no", name: leadOf(info.row.original.team)?.fullName ?? "" })}
           className="mt-0.5 block font-mono text-[11px] text-u-text3"
         />
       </span>
@@ -62,7 +62,7 @@ export const projectColumnsOf = () =>
 
   helper.accessor("stage", {
     id: "stage",
-    header: positionsWording.text("projectColumns.stage"),
+    header: positionsWording.text("common.stage"),
     // "Outreach live" is the widest pill, and a pill that crossed the gap would sit in Health.
     meta: { share: 0, min: 148 },
     // The stages are a sequence, not an alphabet: Brief comes before Universe, not after Outreach.
@@ -73,7 +73,7 @@ export const projectColumnsOf = () =>
 
   helper.accessor("health", {
     id: "health",
-    header: positionsWording.text("projectColumns.health"),
+    header: positionsWording.text("common.health"),
     enableSorting: false,
     meta: { share: 0, min: 92 },
     cell: (info) => (isArchived(info.row.original) ? null : <HealthInline health={info.getValue()} />),
@@ -81,7 +81,7 @@ export const projectColumnsOf = () =>
 
   helper.display({
     id: "team",
-    header: positionsWording.text("projectColumns.team"),
+    header: positionsWording.text("common.team"),
     enableSorting: false,
     meta: { share: 0, min: 116 },
     cell: (info) => <TeamStack team={info.row.original.team} />,
@@ -89,7 +89,7 @@ export const projectColumnsOf = () =>
 
   helper.accessor(deadlineOf, {
     id: "target",
-    header: positionsWording.text("projectColumns.target"),
+    header: positionsWording.text("common.target"),
     meta: { share: 0, min: 104 },
     sortFn: (a, b) => compareDate(deadlineOf(a.original), deadlineOf(b.original)),
     cell: (info) => <DataGridCell value={formatDate(info.getValue())} />,
@@ -97,7 +97,7 @@ export const projectColumnsOf = () =>
 
   helper.display({
     id: "pipeline",
-    header: positionsWording.text("projectColumns.pipeline"),
+    header: positionsWording.text("common.pipeline"),
     enableSorting: false,
     meta: { share: 0, min: 132 },
     cell: (info) => {

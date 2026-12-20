@@ -51,9 +51,7 @@ export function ProjectPeopleBar({ project }: { project: Project }) {
 
   return (
     <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
-      <Link to={teamHref} aria-label={positionsWording.text("projectPeopleBar.teamPeopleCountOpenTeamAccess", {
-        peopleCount: peopleCount(staff.length),
-      })} className={GROUP}>
+      <Link to={teamHref} aria-label={positionsWording.text("projectPeopleBar.teamAria", { count: staff.length })} className={GROUP}>
         <span className={GROUP_LABEL}>{positionsWording.text("projectPeopleBar.team")}</span>
         {staffPeople.length > 0 ? (
           <>
@@ -70,10 +68,7 @@ export function ProjectPeopleBar({ project }: { project: Project }) {
 
       <Link
         to={teamHref}
-        aria-label={positionsWording.text("projectPeopleBar.hiringManagersPeopleCountValueOpen", {
-          peopleCount: peopleCount(active.length),
-          value: invited > 0 ? `, ${invited} invited` : "",
-        })}
+        aria-label={positionsWording.text("projectPeopleBar.hiringManagersAria", { count: active.length, invited })}
         className={cn(GROUP, "hidden sm:flex")}
       >
         <span className={GROUP_LABEL}>{positionsWording.text("projectPeopleBar.clients")}</span>
@@ -85,7 +80,7 @@ export function ProjectPeopleBar({ project }: { project: Project }) {
               clientPeople.length > 0 && "hidden lg:inline",
             )}
           >
-            {positionsWording.text("projectPeopleBar.invitedInvited", { invited })}
+            {positionsWording.text("projectPeopleBar.invitedCount", { invited })}
           </span>
         )}
         {clientPeople.length > 0 && <AvatarStack people={clientPeople} max={CLIENTS_SHOWN} />}
@@ -114,6 +109,3 @@ function isLead(member: TeamMember): boolean {
   return member.projectRoles.includes("LEAD");
 }
 
-function peopleCount(count: number): string {
-  return positionsWording.text("projectPeopleBar.count", { count });
-}

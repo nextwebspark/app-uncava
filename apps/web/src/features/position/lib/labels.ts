@@ -59,7 +59,7 @@ export const OFFERED_BONUS_BASES: readonly BonusBasis[] = ["PERCENT_OF_BASE", "F
 
 export const INCENTIVE_TYPE_LABELS: Record<IncentiveType, string> = {
   get OPTIONS() { return briefWording.text("labels.stockOptions"); },
-  get RSU() { return briefWording.text("labels.rSUs"); },
+  get RSU() { return briefWording.text("labels.rsus"); },
   get LTIP_CASH() { return briefWording.text("labels.cash"); },
   get PHANTOM_EQUITY() { return briefWording.text("labels.phantomEquity"); },
 };

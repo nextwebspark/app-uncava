@@ -91,7 +91,7 @@ function ProjectDrawerPanel({ project, onClose }: { project: Project; onClose: (
           <MetricTile value={formatNumber(project.companies)} label={positionsWording.text("projectDrawer.universeCompanies")} />
           <MetricTile value={formatNumber(project.mappedCandidates)} label={positionsWording.text("projectDrawer.executivesMapped")} />
           <MetricTile value={formatNumber(project.engagedCandidates)} label={positionsWording.text("projectDrawer.engaged")} />
-          <MetricTile value={`${projectProgress(project).weeklyVelocity}/wk`} label={positionsWording.text("projectDrawer.mappingVelocity")} />
+          <MetricTile value={positionsWording.text("projectDrawer.perWeek", { velocity: projectProgress(project).weeklyVelocity })} label={positionsWording.text("projectDrawer.mappingVelocity")} />
         </div>
 
         <SectionLabel className="mt-[18px]">{positionsWording.text("projectDrawer.stageGates")}</SectionLabel>
@@ -226,10 +226,8 @@ function MappingProgress({ project }: { project: Project }) {
         <div className={cn("mt-1.5 flex items-center gap-1.5 text-meta font-semibold", daysRemainingColor(daysRemaining))}>
           <Icon d={ICONS.calendar} size={12} />
           {daysRemaining >= 0
-            ? positionsWording.text("projectDrawer.daysRemainingDaysRemainingRemaining", { daysRemaining })
-            : daysRemaining === -1
-              ? positionsWording.text("projectDrawer.valueDayOverdue", { value: -daysRemaining })
-              : positionsWording.text("projectDrawer.valueDaysOverdue", { value: -daysRemaining })}
+            ? positionsWording.text("projectDrawer.daysRemaining", { daysRemaining })
+            : positionsWording.text("projectDrawer.daysOverdue", { days: -daysRemaining })}
         </div>
       )}
       <HealthWarning project={project} coveragePercent={coveragePercent} daysRemaining={daysRemaining} />

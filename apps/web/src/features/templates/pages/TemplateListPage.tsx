@@ -131,7 +131,7 @@ function TemplateList({ scope }: { scope: TemplateScope }) {
         filter={
           <GridFilterButton
             filters={columnFilters}
-            resultLabel={templatesWording.text("templateListPage.rowsCountOfSearchedCountSearchedCount", {
+            resultLabel={templatesWording.text("templateListPage.shownOfSearched", {
               rowsCount: rows.length,
               searchedCount: searched.length,
             })}

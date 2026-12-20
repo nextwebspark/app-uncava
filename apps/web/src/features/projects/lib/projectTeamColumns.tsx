@@ -132,7 +132,7 @@ export function TeamSeatManageControl({
 }) {
   if (meta.soleLeadMemberId === member.memberId) {
     return (
-      <span title={positionsWording.text("projectTeamColumns.soleLead")} className="grid size-9 place-items-center text-u-text3 lg:size-6">
+      <span title={positionsWording.text("common.aMandateMustKeepA")} className="grid size-9 place-items-center text-u-text3 lg:size-6">
         <Icon d={ICONS.lock} size={15} />
       </span>
     );

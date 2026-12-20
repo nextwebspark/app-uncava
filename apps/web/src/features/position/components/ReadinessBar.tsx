@@ -14,7 +14,7 @@ export function ReadinessBar({ position }: { position: Position }) {
     <BriefPanel className="px-4 py-3.5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="type-heading text-u-text">
-          {briefWording.rich("readinessBar.profileReadinessSpanCountOf", { count, positionStepsCount: POSITION_STEPS.length }, {
+          {briefWording.rich("readinessBar.profileReadiness", { count, positionStepsCount: POSITION_STEPS.length }, {
             span: (chunks) => <span className={cn("ms-2.5 font-u-num text-note font-medium", complete ? "text-u-direct" : "text-u-signal")}>{chunks}</span>,
           })}
         </span>

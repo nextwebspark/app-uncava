@@ -148,12 +148,15 @@ function phraseOf(entry: ProjectActivityEntry): Phrase | null {
         values: { hasName: details.fullName ? "yes" : "no", name: details.fullName ?? "" },
       };
     case "SPREADSHEET_IMPORTED": {
+      // The server sends both counts as strings, "0" included, and a sent zero is still said.
+      const hasCompanies = Boolean(details.companiesCreated);
+      const hasExecutives = Boolean(details.candidatesCreated);
       const companies = Number(details.companiesCreated) || 0;
       const executives = Number(details.candidatesCreated) || 0;
       return fixed(`${entry.type}:${entry.id}`, "activity.importedSpreadsheet", {
         hasFile: details.fileName ? "yes" : "no",
         file: details.fileName ?? "",
-        what: companies && executives ? "both" : companies ? "companies" : executives ? "executives" : "none",
+        what: hasCompanies && hasExecutives ? "both" : hasCompanies ? "companies" : hasExecutives ? "executives" : "none",
         companies,
         executives,
       });

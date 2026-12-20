@@ -18,10 +18,17 @@ export function CompetencySplit({
   return (
     <div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ShareCard tone="accent" label={briefWording.text("competencySplit.technical")} share={technicalShare} onChange={onChange} />
+        <ShareCard
+          tone="accent"
+          label={briefWording.text("competencySplit.technical")}
+          shareLabel={briefWording.text("competencySplit.technicalShare")}
+          share={technicalShare}
+          onChange={onChange}
+        />
         <ShareCard
           tone="signal"
           label={briefWording.text("competencySplit.behavioural")}
+          shareLabel={briefWording.text("competencySplit.behaviouralShare")}
           share={behaviouralShare}
           onChange={(share) => onChange(100 - share)}
         />
@@ -37,11 +44,14 @@ export function CompetencySplit({
 function ShareCard({
   tone,
   label,
+  shareLabel,
   share,
   onChange,
 }: {
   tone: "accent" | "signal";
   label: string;
+  /** The figure's accessible name: "Technical share". */
+  shareLabel: string;
   share: number;
   onChange: (share: number) => void;
 }) {
@@ -55,7 +65,7 @@ function ShareCard({
         <FigureInput
           max={100}
           value={share}
-          aria-label={briefWording.text("competencySplit.labelShare", { label })}
+          aria-label={shareLabel}
           onChange={(value) => onChange(value ?? 0)}
           className="w-[4.5ch] border-transparent focus:border-u-accent"
         />

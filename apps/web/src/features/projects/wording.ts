@@ -384,7 +384,6 @@ export const positionsWording = defineWording(
     "addClientContactModal.cancel": { kind: "control", area: "Add client contact modal", text: "Cancel" },
     "addClientContactModal.sendInvite": { kind: "control", area: "Add client contact modal", text: "Send invite" },
     "common.addTeamMember": { kind: "control", area: "Shared", text: "Add team member" },
-    "addTeamMemberModal.joinsAsLabel": { kind: "control", area: "Add team member modal", text: "Joins as {label}" },
     "addTeamMemberModal.roleForFullName": {
       kind: "control",
       area: "Add team member modal",
@@ -420,15 +419,15 @@ export const positionsWording = defineWording(
       text: "Shortlist delivery date",
     },
     "newProjectModal.target": { kind: "control", area: "New project modal", text: "Target" },
-    "newProjectModal.mapDeliveryDateStartingDate2": {
+    "newProjectModal.mapDeliveryLine": {
       kind: "banner",
       area: "New project modal",
       text: "Map delivery: {date} · Starting {date2}",
     },
-    "newProjectModal.windowDaysDaysFromStart": {
+    "newProjectModal.daysFromStart": {
       kind: "control",
       area: "New project modal",
-      text: "{windowDays} days from start",
+      text: "{windowDays, plural, one {# day from start} other {# days from start}}",
     },
     "positionArchive.moreForPositionTitle": {
       kind: "control",
@@ -446,8 +445,8 @@ export const positionsWording = defineWording(
       area: "Position archive",
       text: "Archive {positionTitle}?",
     },
-    "positionArchive.archivePosition2": { kind: "control", area: "Position archive", text: "Archive position" },
-    "positionArchive.typeBPositionTitleBTo": {
+    "positionArchive.archivePositionButton": { kind: "control", area: "Position archive", text: "Archive position" },
+    "positionArchive.typeTitleToConfirm": {
       kind: "dialog",
       area: "Position archive",
       text: "Type <b>{positionTitle}</b> to confirm.",
@@ -476,13 +475,11 @@ export const positionsWording = defineWording(
       text: "Universe companies with an executive mapped",
     },
     "projectDrawer.startedDate": { kind: "control", area: "Project drawer", text: "Started: {date}" },
-    "projectDrawer.daysRemainingDaysRemainingRemaining": {
+    "projectDrawer.daysRemaining": {
       kind: "control",
       area: "Project drawer",
       text: "{daysRemaining, plural, one {# day} other {# days}} remaining",
     },
-    "projectDrawer.valueDayOverdue": { kind: "control", area: "Project drawer", text: "{value} day overdue" },
-    "projectDrawer.valueDaysOverdue": { kind: "control", area: "Project drawer", text: "{value} days overdue" },
     "projectDrawer.brief": { kind: "control", area: "Project drawer", text: "Brief" },
     "projectDrawer.universe": { kind: "control", area: "Project drawer", text: "Universe" },
     "projectDrawer.mapping": { kind: "control", area: "Project drawer", text: "Mapping" },
@@ -507,20 +504,10 @@ export const positionsWording = defineWording(
       area: "Project people bar",
       text: "{fullName} · Hiring manager",
     },
-    "projectPeopleBar.teamPeopleCountOpenTeamAccess": {
-      kind: "control",
-      area: "Project people bar",
-      text: "Team: {peopleCount}. Open Team & access",
-    },
     "projectPeopleBar.team": { kind: "control", area: "Project people bar", text: "Team" },
     "projectPeopleBar.noneYet": { kind: "control", area: "Project people bar", text: "None yet" },
-    "projectPeopleBar.hiringManagersPeopleCountValueOpen": {
-      kind: "control",
-      area: "Project people bar",
-      text: "Hiring managers: {peopleCount}{value}. Open Team & access",
-    },
     "projectPeopleBar.clients": { kind: "control", area: "Project people bar", text: "Clients" },
-    "projectPeopleBar.invitedInvited": { kind: "control", area: "Project people bar", text: "{invited} invited" },
+    "projectPeopleBar.invitedCount": { kind: "control", area: "Project people bar", text: "{invited} invited" },
     "projectPeopleBar.noClientRep": { kind: "control", area: "Project people bar", text: "No client rep" },
     "projectPeopleBar.inviteTeamMembersOrHiring": {
       kind: "control",
@@ -528,11 +515,6 @@ export const positionsWording = defineWording(
       text: "Invite team members or hiring managers",
     },
     "projectPeopleBar.invite": { kind: "control", area: "Project people bar", text: "Invite" },
-    "projectPeopleBar.count": {
-      kind: "control",
-      area: "Project people bar",
-      text: "{count, plural, one {# person} other {# people}}",
-    },
     "projectRoleChips.lead": { kind: "control", area: "Project role chips", text: "Lead" },
     "projectRoleChips.ownsTheMandateItsTeam": {
       kind: "control",
@@ -551,13 +533,13 @@ export const positionsWording = defineWording(
       text: "Project role for {memberName}",
     },
     "projectRoleChips.onlyProjectLeadsCanChange": {
-      kind: "control",
+      kind: "help",
       area: "Project role chips",
       text: "Only project leads can change roles",
     },
-    "projectRoleChips.aMandateMustKeepA": {
-      kind: "control",
-      area: "Project role chips",
+    "common.aMandateMustKeepA": {
+      kind: "help",
+      area: "Shared",
       text: "A mandate must keep a lead — make someone else lead first",
     },
     "projectTeamTable.projectTeam": { kind: "control", area: "Project team table", text: "Project team" },
@@ -601,7 +583,6 @@ export const positionsWording = defineWording(
     "projectsPage.team": { kind: "control", area: "Projects page", text: "Team" },
     "projectsPage.positions": { kind: "control", area: "Projects page", text: "Positions" },
     "projectsPage.workspaceName": { kind: "control", area: "Projects page", text: "workspace {name}" },
-    "projectsPage.valueWorkspaceName": { kind: "control", area: "Projects page", text: "{value} · workspace {name}" },
     "projectsPage.searchUnitLowerOrPosition": {
       kind: "control",
       area: "Projects page",
@@ -629,20 +610,15 @@ export const positionsWording = defineWording(
     "teamAccessPage.remove": { kind: "control", area: "Team access page", text: "Remove" },
     "teamAccessPage.active": { kind: "control", area: "Team access page", text: "Active" },
     "teamAccessPage.removeContact": { kind: "control", area: "Team access page", text: "Remove contact" },
-    "projectColumns.position": { kind: "control", area: "Project columns", text: "Position" },
-    "projectColumns.stage": { kind: "control", area: "Project columns", text: "Stage" },
-    "projectColumns.health": { kind: "control", area: "Project columns", text: "Health" },
-    "projectColumns.team": { kind: "control", area: "Project columns", text: "Team" },
-    "projectColumns.target": { kind: "control", area: "Project columns", text: "Target" },
-    "projectColumns.pipeline": { kind: "control", area: "Project columns", text: "Pipeline" },
+    "common.position": { kind: "control", area: "Shared", text: "Position" },
+    "common.stage": { kind: "control", area: "Shared", text: "Stage" },
+    "common.health": { kind: "control", area: "Shared", text: "Health" },
+    "common.team": { kind: "control", area: "Shared", text: "Team" },
+    "common.target": { kind: "control", area: "Shared", text: "Target" },
+    "common.pipeline": { kind: "control", area: "Shared", text: "Pipeline" },
     "projectTeamColumns.member": { kind: "control", area: "Project team columns", text: "Member" },
     "projectTeamColumns.roles": { kind: "control", area: "Project team columns", text: "Roles on this project" },
     "projectTeamColumns.manage": { kind: "control", area: "Project team columns", text: "Manage" },
-    "projectTeamColumns.soleLead": {
-      kind: "help",
-      area: "Project team columns",
-      text: "A mandate must keep a lead — make someone else lead first",
-    },
     "positionArchive.runsStop": {
       kind: "dialog",
       area: "Position archive",
@@ -664,7 +640,6 @@ export const positionsWording = defineWording(
       text: "Target: {set, select, yes {{date}} other {not set}}",
     },
     "projectsList.noUnit": { kind: "control", area: "Projects list", text: "No {unit}" },
-    "projectsPage.archivedCount": { kind: "control", area: "Projects page", text: "{count} archived" },
     "activity.createdThePosition": {
       kind: "description",
       area: "Activity",
@@ -708,17 +683,17 @@ export const positionsWording = defineWording(
     "activity.savedSearches": {
       kind: "description",
       area: "Activity",
-      text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, one {saved a market search} other {saved # market searches}}",
+      text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, =1 {saved a market search} other {saved # market searches}}",
     },
     "activity.companiesStaged": {
       kind: "description",
       area: "Activity",
-      text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {stage, select, shortlisted {{count, plural, one {shortlisted a company} other {shortlisted # companies}}} declined {{count, plural, one {declined a company} other {declined # companies}}} other {{count, plural, one {added a company} other {added # companies}}}}",
+      text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {stage, select, shortlisted {{count, plural, =1 {shortlisted a company} other {shortlisted # companies}}} declined {{count, plural, =1 {declined a company} other {declined # companies}}} other {{count, plural, =1 {added a company} other {added # companies}}}}",
     },
     "activity.companiesRestored": {
       kind: "description",
       area: "Activity",
-      text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, one {moved a company back to the universe} other {moved # companies back to the universe}}",
+      text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, =1 {moved a company back to the universe} other {moved # companies back to the universe}}",
     },
     "activity.companiesRemoved": {
       kind: "description",
@@ -728,7 +703,7 @@ export const positionsWording = defineWording(
     "activity.executivesMapped": {
       kind: "description",
       area: "Activity",
-      text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, one {mapped an executive} other {mapped # executives}}",
+      text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, =1 {mapped an executive} other {mapped # executives}}",
     },
     "activity.ranFindExecutives": {
       kind: "description",
@@ -773,7 +748,7 @@ export const positionsWording = defineWording(
     "projectsPage.positionCountFiltered": {
       kind: "control",
       area: "Projects page",
-      text: "{shown} of {total, plural, one {# position} other {# positions}}",
+      text: "{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}",
     },
     "projectRoleChips.alreadyRole": {
       kind: "help",
@@ -784,6 +759,42 @@ export const positionsWording = defineWording(
       kind: "help",
       area: "Project role chips",
       text: "Make {memberName} {role, select, LEAD {lead} other {researcher}}",
+    },
+    "projectPeopleBar.teamAria": {
+      kind: "control",
+      area: "Project people bar",
+      text: "Team: {count, plural, one {# person} other {# people}}. Open Team & access",
+    },
+    "projectPeopleBar.hiringManagersAria": {
+      kind: "control",
+      area: "Project people bar",
+      text: "Hiring managers: {count, plural, one {# person} other {# people}}{invited, plural, =0 {} other {, # invited}}. Open Team & access",
+    },
+    "teamAccessPage.contactCount": {
+      kind: "control",
+      area: "Team access page",
+      text: "{count, plural, one {# contact} other {# contacts}}",
+    },
+    "projectDrawer.daysOverdue": {
+      kind: "control",
+      area: "Project drawer",
+      text: "{days, plural, one {# day overdue} other {# days overdue}}",
+    },
+    "projectDrawer.perWeek": { kind: "control", area: "Project drawer", text: "{velocity}/wk" },
+    "projectColumns.leadLine": {
+      kind: "control",
+      area: "Project columns",
+      text: "Lead · {named, select, yes {{name}} other {—}}",
+    },
+    "addTeamMemberModal.joinsAs": {
+      kind: "control",
+      area: "Add team member modal",
+      text: "Joins as {role, select, LEAD {Lead} other {Researcher}}",
+    },
+    "projectsPage.subtitle": {
+      kind: "control",
+      area: "Projects page",
+      text: "{mode, select, archived {{shown} archived} filtered {{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}} other {{shown, plural, one {# position} other {# positions}}}} · workspace {name}",
     },
   },
 );

@@ -122,11 +122,7 @@ export const briefWording = defineWording(
     "benefitsTable.nameFrequency": { kind: "control", area: "Benefits table", text: "{name} frequency" },
     "benefitsTable.removeName": { kind: "control", area: "Benefits table", text: "Remove {name}" },
     "benefitsTable.newBenefitName": { kind: "control", area: "Benefits table", text: "New benefit name" },
-    "benefitsTable.atMostBenefitsBenefits": {
-      kind: "control",
-      area: "Benefits table",
-      text: "At most {benefits} benefits",
-    },
+    "benefitsTable.atMostBenefits": { kind: "control", area: "Benefits table", text: "At most {benefits} benefits" },
     "benefitsTable.addBenefitOrAllowance": {
       kind: "control",
       area: "Benefits table",
@@ -148,12 +144,10 @@ export const briefWording = defineWording(
     "briefRail.saved": { kind: "control", area: "Brief rail", text: "Saved" },
     "competencySplit.technical": { kind: "control", area: "Competency split", text: "Technical" },
     "competencySplit.behavioural": { kind: "control", area: "Competency split", text: "Behavioural" },
-    "competencySplit.labelShare": { kind: "control", area: "Competency split", text: "{label} share" },
     "competencyTable.competency": { kind: "control", area: "Competency table", text: "Competency" },
     "competencyTable.description": { kind: "control", area: "Competency table", text: "Description" },
     "competencyTable.weight": { kind: "control", area: "Competency table", text: "Weight" },
     "competencyTable.addCompetency": { kind: "control", area: "Competency table", text: "+ Add competency" },
-    "competencyTable.untitledCompetency": { kind: "control", area: "Competency table", text: "Untitled competency" },
     "competencyTable.reorderNamed": { kind: "control", area: "Competency table", text: "Reorder {named}" },
     "competencyTable.dragToRankOrFocus": {
       kind: "control",
@@ -194,12 +188,8 @@ export const briefWording = defineWording(
     "criteriaList.criterionIndexMode": { kind: "control", area: "Criteria list", text: "Criterion {index} mode" },
     "criteriaList.removeCriterionIndex": { kind: "control", area: "Criteria list", text: "Remove criterion {index}" },
     "criteriaList.addACriterion": { kind: "control", area: "Criteria list", text: "Add a criterion" },
-    "criteriaList.atMostCriteriaCriteria": {
-      kind: "control",
-      area: "Criteria list",
-      text: "At most {criteria} criteria",
-    },
-    "criteriaList.addACriterion2": { kind: "control", area: "Criteria list", text: "+ Add a criterion…" },
+    "criteriaList.atMostCriteria": { kind: "control", area: "Criteria list", text: "At most {criteria} criteria" },
+    "criteriaList.addACriterionButton": { kind: "control", area: "Criteria list", text: "+ Add a criterion…" },
     "criteriaList.add": { kind: "control", area: "Criteria list", text: "Add" },
     "documentCard.replacementPositionDescriptionFile": {
       kind: "control",
@@ -266,14 +256,14 @@ export const briefWording = defineWording(
     "provenanceMarker.highConfidence": { kind: "control", area: "Provenance marker", text: "High confidence" },
     "provenanceMarker.mediumConfidence": { kind: "control", area: "Provenance marker", text: "Medium confidence" },
     "provenanceMarker.worthChecking": { kind: "control", area: "Provenance marker", text: "Worth checking" },
-    "provenanceMarker.readFromTheDocument2": {
+    "provenanceMarker.readFromTheDocumentTitle": {
       kind: "control",
       area: "Provenance marker",
       text: "Read from the document",
     },
     "provenanceMarker.documentProvenance": { kind: "control", area: "Provenance marker", text: "Document provenance" },
     "provenanceMarker.undo": { kind: "control", area: "Provenance marker", text: "Undo" },
-    "readinessBar.profileReadinessSpanCountOf": {
+    "readinessBar.profileReadiness": {
       kind: "description",
       area: "Readiness bar",
       text: "Profile readiness<span>{count} of {positionStepsCount} sections complete</span>",
@@ -296,7 +286,7 @@ export const briefWording = defineWording(
     "stepFooter.backToName": { kind: "control", area: "Step footer", text: "Back to {name}" },
     "stepFooter.moveToStrategy": { kind: "control", area: "Step footer", text: "Move to Strategy" },
     "suggestedSeatsRow.suggestedSeats": { kind: "control", area: "Suggested seats row", text: "Suggested seats" },
-    "assessmentStep.screeningCriteriaSpanRequiredNarrows": {
+    "assessmentStep.screeningCriteriaHeading": {
       kind: "description",
       area: "Assessment step",
       text: "Screening criteria<span>· Required narrows the field · Preferred breaks ties</span>",
@@ -325,7 +315,7 @@ export const briefWording = defineWording(
       area: "Compensation step",
       text: "choose what the figure is read against",
     },
-    "compensationStep.calculatedSpanCalculatedBonusSpan": {
+    "compensationStep.calculatedBonus": {
       kind: "control",
       area: "Compensation step",
       text: "Calculated: <span>{calculatedBonus}</span>",
@@ -363,7 +353,7 @@ export const briefWording = defineWording(
     },
     "roleBriefStep.confidential": { kind: "control", area: "Role brief step", text: "Confidential" },
     "roleBriefStep.restrictedUntilShortlist": {
-      kind: "control",
+      kind: "description",
       area: "Role brief step",
       text: "Restricted until shortlist",
     },
@@ -383,12 +373,16 @@ export const briefWording = defineWording(
     "roleBriefStep.noticePeriod": { kind: "control", area: "Role brief step", text: "Notice period" },
     "roleBriefStep.keyResponsibilities": { kind: "control", area: "Role brief step", text: "Key responsibilities" },
     "roleBriefStep.addAResponsibility": { kind: "control", area: "Role brief step", text: "Add a responsibility" },
-    "roleBriefStep.atMostResponsibilitiesResponsibilities": {
+    "roleBriefStep.atMostResponsibilities": {
       kind: "control",
       area: "Role brief step",
       text: "At most {responsibilities} responsibilities",
     },
-    "roleBriefStep.addAResponsibility2": { kind: "control", area: "Role brief step", text: "Add a responsibility…" },
+    "roleBriefStep.addAResponsibilityButton": {
+      kind: "control",
+      area: "Role brief step",
+      text: "Add a responsibility…",
+    },
     "compensation.base": { kind: "control", area: "Compensation", text: "Base" },
     "compensation.bonus": { kind: "control", area: "Compensation", text: "Bonus" },
     "compensation.ltipAllowances": { kind: "control", area: "Compensation", text: "LTIP & allowances" },
@@ -406,7 +400,7 @@ export const briefWording = defineWording(
     "labels.annual": { kind: "control", area: "Labels", text: "Annual" },
     "labels.monthly": { kind: "control", area: "Labels", text: "Monthly" },
     "labels.stockOptions": { kind: "control", area: "Labels", text: "Stock Options" },
-    "labels.rSUs": { kind: "control", area: "Labels", text: "RSUs" },
+    "labels.rsus": { kind: "control", area: "Labels", text: "RSUs" },
     "labels.cash": { kind: "control", area: "Labels", text: "Cash" },
     "labels.phantomEquity": { kind: "control", area: "Labels", text: "Phantom equity" },
     "labels.yearly": { kind: "control", area: "Labels", text: "Yearly" },
@@ -479,12 +473,12 @@ export const briefWording = defineWording(
     "positionPage.summarySomeReportingLinesDidntToast": {
       kind: "toast",
       area: "Position page",
-      text: "{summary} — some reporting lines didn't fit because {reason}.",
+      text: "{summary} — some reporting lines didn't fit because {reason, select, full {the org chart is at its seat limit} other {this mandate has no seat yet}}.",
     },
     "positionPage.reportingLinesFromFileNameDidntToast": {
       kind: "toast",
       area: "Position page",
-      text: "Reporting lines from {fileName} didn't fit because {reason}.",
+      text: "Reporting lines from {fileName} didn't fit because {reason, select, full {the org chart is at its seat limit} other {this mandate has no seat yet}}.",
     },
     "positionPage.nothingNewToReadFromToast": {
       kind: "toast",
@@ -492,11 +486,10 @@ export const briefWording = defineWording(
       text: "Nothing new to read from this document",
     },
     "positionPage.readFromDocument": { kind: "control", area: "Position page", text: "Read from document" },
-    "positionPage.thisRole": { kind: "control", area: "Position page", text: "this role" },
     "positionPage.redraftTheBriefAsTitle": {
       kind: "control",
       area: "Position page",
-      text: "Redraft the brief as {title}?",
+      text: "Redraft the brief as {named, select, yes {{title}} other {this role}}?",
     },
     "positionPage.redraftTheBrief": { kind: "control", area: "Position page", text: "Redraft the brief" },
     "positionPage.withdrawPublication": { kind: "control", area: "Position page", text: "Withdraw publication?" },
@@ -541,7 +534,7 @@ export const briefWording = defineWording(
     "reviewStep.bonus": {
       kind: "control",
       area: "Review step",
-      text: "{basis, select, FIXED_AMOUNT {{amount} fixed} MONTHS_OF_BASE {{value} months of base} PERCENT_OF_TOTAL_FIXED {{value}% of total fixed} other {{value}% of base}}",
+      text: "{basis, select, FIXED_AMOUNT {{amount} fixed} MONTHS_OF_BASE {{value, plural, one {# month of base} other {# months of base}}} PERCENT_OF_TOTAL_FIXED {{value}% of total fixed} other {{value}% of base}}",
     },
     "reviewStep.published": {
       kind: "description",
@@ -563,7 +556,6 @@ export const briefWording = defineWording(
       area: "Org seat node",
       text: "{count, plural, one {# seat reports here} other {# seats report here}}",
     },
-    "common.yours": { kind: "control", area: "Shared", text: " · yours" },
     "documentCard.kilobytes": { kind: "control", area: "Document card", text: "{size} KB" },
     "documentCard.megabytes": { kind: "control", area: "Document card", text: "{size} MB" },
     "competencyTable.newCompetency": { kind: "control", area: "Competency table", text: "New competency" },
@@ -572,17 +564,39 @@ export const briefWording = defineWording(
     "positionPage.sectionTheReportingLine": { kind: "control", area: "Position page", text: "the reporting line" },
     "positionPage.sectionTheAssessment": { kind: "control", area: "Position page", text: "the assessment" },
     "positionPage.draftedFromTemplate": {
-      kind: "control",
+      kind: "toast",
       area: "Position page",
       text: "drafted from the {template} template",
     },
     "positionPage.readFields": {
-      kind: "control",
+      kind: "toast",
       area: "Position page",
       text: "read {count, plural, one {# field} other {# fields}} from {file}",
     },
-    "positionPage.renamedMandate": { kind: "control", area: "Position page", text: "renamed the mandate \"{name}\"" },
-    "positionPage.seatLimit": { kind: "control", area: "Position page", text: "the org chart is at its seat limit" },
-    "positionPage.noSeatYet": { kind: "control", area: "Position page", text: "this mandate has no seat yet" },
+    "positionPage.renamedMandate": { kind: "toast", area: "Position page", text: "renamed the mandate \"{name}\"" },
+    "reviewStep.directReportCount": {
+      kind: "control",
+      area: "Review step",
+      text: "{count, plural, one {# direct report} other {# direct reports}}",
+    },
+    "reviewStep.range": { kind: "control", area: "Review step", text: "{min} to {max}" },
+    "reviewStep.weighting": { kind: "control", area: "Review step", text: "{share}% weighting" },
+    "reviewStep.rulesActive": {
+      kind: "control",
+      area: "Review step",
+      text: "{count, plural, one {# rule active} other {# rules active}}",
+    },
+    "competencyTable.rowName": {
+      kind: "control",
+      area: "Competency table",
+      text: "{named, select, yes {{name}} other {Untitled competency}} (row {row})",
+    },
+    "competencySplit.technicalShare": { kind: "control", area: "Competency split", text: "Technical share" },
+    "competencySplit.behaviouralShare": { kind: "control", area: "Competency split", text: "Behavioural share" },
+    "common.seniorityLine": {
+      kind: "control",
+      area: "Shared",
+      text: "{seniority}{yours, select, yes { · yours} other {}}",
+    },
   },
 );

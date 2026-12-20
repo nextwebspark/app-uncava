@@ -99,7 +99,7 @@ export function BenefitsTable({
               aria-label={briefWording.text("benefitsTable.newBenefitName")}
               maxLength={BRIEF_LIMITS.benefitName}
               disabled={isFull}
-              placeholder={isFull ? briefWording.text("benefitsTable.atMostBenefitsBenefits", { benefits: BRIEF_LIMITS.benefits }) : briefWording.text("benefitsTable.addBenefitOrAllowance")}
+              placeholder={isFull ? briefWording.text("benefitsTable.atMostBenefits", { benefits: BRIEF_LIMITS.benefits }) : briefWording.text("benefitsTable.addBenefitOrAllowance")}
               onChange={(event) => setDraft({ ...draft, name: event.target.value })}
               onKeyDown={(event) => {
                 if (event.key !== "Enter") return;

@@ -45,7 +45,7 @@ export function AssessmentStep({
       <FieldBlock
         label={
           <>
-            {briefWording.rich("assessmentStep.screeningCriteriaSpanRequiredNarrows", {}, {
+            {briefWording.rich("assessmentStep.screeningCriteriaHeading", {}, {
               span: (chunks) => <span className="ms-2 normal-case tracking-normal text-u-text3">{chunks}</span>,
             })}
           </>

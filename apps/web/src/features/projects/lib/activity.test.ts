@@ -77,6 +77,9 @@ describe("activityLines", () => {
         entry(1, "SPREADSHEET_IMPORTED", { fileName: "ksa.csv" }),
       ]),
     ).toEqual(["imported gcc.xlsx — 40 companies, 1 executive", "imported ksa.csv"]);
+    expect(texts([entry(1, "SPREADSHEET_IMPORTED", { fileName: "x.xlsx", companiesCreated: "0", candidatesCreated: "12" })])).toEqual([
+      "imported x.xlsx — 0 companies, 12 executives",
+    ]);
   });
 
   it("drops what it has no words for rather than printing a code", () => {

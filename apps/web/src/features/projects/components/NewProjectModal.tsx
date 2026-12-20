@@ -380,13 +380,13 @@ export function NewProjectModal({
       {showSummary && isMapping && (
         <Notice title={positionsWording.text("newProjectModal.target")}>
           <div className="text-[13.5px] font-semibold text-u-text">
-            {positionsWording.text("newProjectModal.mapDeliveryDateStartingDate2", {
+            {positionsWording.text("newProjectModal.mapDeliveryLine", {
               date: formatDate(deliveryDate),
               date2: formatDate(startDate),
             })}
           </div>
           <div className="mt-0.5 font-mono text-meta text-u-text2">
-            {positionsWording.text("newProjectModal.windowDaysDaysFromStart", {
+            {positionsWording.text("newProjectModal.daysFromStart", {
               windowDays,
             })}
           </div>

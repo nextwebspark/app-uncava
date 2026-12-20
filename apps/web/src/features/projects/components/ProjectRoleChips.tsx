@@ -69,7 +69,7 @@ export function ProjectRoleChips({
               !canManage
                 ? positionsWording.text("projectRoleChips.onlyProjectLeadsCanChange")
                 : wouldStrandTheMandate
-                  ? positionsWording.text("projectRoleChips.aMandateMustKeepA")
+                  ? positionsWording.text("common.aMandateMustKeepA")
                   : held
                     ? positionsWording.text("projectRoleChips.alreadyRole", { memberName, role: candidate })
                     : positionsWording.text("projectRoleChips.makeRole", { memberName, role: candidate })

@@ -153,7 +153,7 @@ export function TeamAccessPage() {
   };
 
   const contacts = project.representatives;
-  const contactCount = `${contacts.length} contact${contacts.length === 1 ? "" : "s"}`;
+  const contactCount = positionsWording.text("teamAccessPage.contactCount", { count: contacts.length });
 
   return (
     <>

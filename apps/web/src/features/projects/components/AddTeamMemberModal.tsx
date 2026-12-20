@@ -71,7 +71,7 @@ export function AddTeamMemberModal({ project, onClose }: { project: Project; onC
                 <div className="min-w-0 flex-1">
                   <div className="text-[13px] font-medium">{person.fullName}</div>
                   <div className="truncate font-mono text-[11px] text-u-text3">
-                    {positionsWording.text("addTeamMemberModal.joinsAsLabel", { label: ROLE_STYLES[role].label })}
+                    {positionsWording.text("addTeamMemberModal.joinsAs", { role })}
                   </div>
                 </div>
                 <Select

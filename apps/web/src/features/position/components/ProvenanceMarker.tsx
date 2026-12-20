@@ -129,7 +129,7 @@ export function ProvenanceMarker({
       <button
         ref={triggerRef}
         type="button"
-        aria-label={briefWording.text("provenanceMarker.readFromTheDocument2")}
+        aria-label={briefWording.text("provenanceMarker.readFromTheDocumentTitle")}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-describedby={open ? panelId : undefined}

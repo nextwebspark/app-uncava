@@ -95,7 +95,7 @@ export function CriteriaList({
           aria-label={briefWording.text("criteriaList.addACriterion")}
           maxLength={BRIEF_LIMITS.criterion}
           disabled={isFull}
-          placeholder={isFull ? briefWording.text("criteriaList.atMostCriteriaCriteria", { criteria: BRIEF_LIMITS.criteria }) : briefWording.text("criteriaList.addACriterion2")}
+          placeholder={isFull ? briefWording.text("criteriaList.atMostCriteria", { criteria: BRIEF_LIMITS.criteria }) : briefWording.text("criteriaList.addACriterionButton")}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
             if (event.key !== "Enter") return;

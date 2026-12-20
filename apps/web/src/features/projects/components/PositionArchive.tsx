@@ -93,7 +93,7 @@ export function ArchivePositionDialog({
     <ConfirmDialog
       open
       title={positionsWording.text("positionArchive.archivePositionTitle", { positionTitle: project.positionTitle })}
-      confirmLabel={positionsWording.text("positionArchive.archivePosition2")}
+      confirmLabel={positionsWording.text("positionArchive.archivePositionButton")}
       pending={archiving.isPending}
       confirmDisabled={preview.isPending || !confirmationNameMatches(project.positionTitle, typed)}
       onConfirm={() => archiving.mutate()}
@@ -117,7 +117,7 @@ export function ArchivePositionDialog({
         <li>{positionsWording.text("positionArchive.nothingIsDeletedOnlyIts")}</li>
       </ul>
       <p className="mt-2">
-        {positionsWording.rich("positionArchive.typeBPositionTitleBTo", { positionTitle: project.positionTitle }, {
+        {positionsWording.rich("positionArchive.typeTitleToConfirm", { positionTitle: project.positionTitle }, {
           b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
         })}
       </p>

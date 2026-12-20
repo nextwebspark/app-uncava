@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import type { TemplateOverview, TemplateScope } from "../api/types";
-import { toggleLabelOf } from "../lib/filtering";
+import { toggleLabelOf, toggleOf } from "../lib/filtering";
 import { SCOPE_COPY } from "../lib/labels";
 import { templatesWording } from "../wording";
 
@@ -23,7 +23,7 @@ export function TemplateActions({
       {toggleLabel && (
         <button
           type="button"
-          aria-label={`${toggleLabel} ${template.title}`}
+          aria-label={templatesWording.text("templateActions.toggleAria", { action: toggleOf(scope, template) ?? "show", title: template.title })}
           disabled={isToggling}
           onClick={() => onToggle(template)}
           className="rounded-md px-2 py-1 text-xs font-medium text-u-text3 transition hover:bg-u-raised hover:text-u-text disabled:opacity-50"

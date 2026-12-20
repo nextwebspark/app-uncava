@@ -108,7 +108,7 @@ function fieldsOf(key: StepKey, position: Position): ReviewField[] {
       const reports = directReportsOf(position.reporting.orgChart).length;
       return [
         { label: briefWording.text("reportingStep.reportsTo"), value: dash(labelOfNode(managerOf(position.reporting.orgChart))) },
-        { label: briefWording.text("reviewStep.directReports"), value: `${reports} direct report${reports === 1 ? "" : "s"}` },
+        { label: briefWording.text("reviewStep.directReports"), value: briefWording.text("reviewStep.directReportCount", { count: reports }) },
         { label: briefWording.text("reviewStep.orgLevel"), value: dash(labelOf(SENIORITY_LABELS, position.details.seniority)) },
         { label: briefWording.text("reviewStep.effectiveDate"), value: formatDate(position.reporting.targetStart) },
       ];
@@ -120,7 +120,7 @@ function fieldsOf(key: StepKey, position: Position): ReviewField[] {
       const range = (min: number | null, max: number | null) =>
         min === null || max === null
           ? "—"
-          : `${formatAmount(compensation.currency, min)} to ${formatAmount(compensation.currency, max)}`;
+          : briefWording.text("reviewStep.range", { min: formatAmount(compensation.currency, min), max: formatAmount(compensation.currency, max) });
       return [
         { label: briefWording.text("reviewStep.totalPackageTarget"), value: range(total.min, total.max) },
         { label: briefWording.text("common.baseSalary"), value: total.min === null ? "—" : range(base.min, base.max) },
@@ -130,9 +130,9 @@ function fieldsOf(key: StepKey, position: Position): ReviewField[] {
     case "assessment": {
       const rules = position.assessment.criteria.length;
       return [
-        { label: briefWording.text("common.technicalCompetencies"), value: `${position.assessment.technicalShare}% weighting` },
-        { label: briefWording.text("common.behaviouralCompetencies"), value: `${100 - position.assessment.technicalShare}% weighting` },
-        { label: briefWording.text("reviewStep.screeningCriteria"), value: `${rules} rule${rules === 1 ? "" : "s"} active` },
+        { label: briefWording.text("common.technicalCompetencies"), value: briefWording.text("reviewStep.weighting", { share: position.assessment.technicalShare }) },
+        { label: briefWording.text("common.behaviouralCompetencies"), value: briefWording.text("reviewStep.weighting", { share: 100 - position.assessment.technicalShare }) },
+        { label: briefWording.text("reviewStep.screeningCriteria"), value: briefWording.text("reviewStep.rulesActive", { count: rules }) },
       ];
     }
     case "review":

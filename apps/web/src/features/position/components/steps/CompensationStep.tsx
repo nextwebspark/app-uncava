@@ -144,7 +144,7 @@ export function CompensationStep({
             {compensation.bonusBasis ? BONUS_CAPTIONS[compensation.bonusBasis] : briefWording.text("compensationStep.chooseWhatTheFigureIs")}
           </span>
           <div className="mt-4 border-t border-u-border pt-3 text-note text-u-text2">
-            {briefWording.rich("compensationStep.calculatedSpanCalculatedBonusSpan", { calculatedBonus }, {
+            {briefWording.rich("compensationStep.calculatedBonus", { calculatedBonus }, {
               span: (chunks) => <span className="font-u-num">{chunks}</span>,
             })}
           </div>

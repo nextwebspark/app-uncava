@@ -332,9 +332,9 @@ export function RoleBriefStep({
           maxLength={BRIEF_LIMITS.responsibility}
           disabled={responsibilitiesFull}
           placeholder={
-            responsibilitiesFull ? briefWording.text("roleBriefStep.atMostResponsibilitiesResponsibilities", {
+            responsibilitiesFull ? briefWording.text("roleBriefStep.atMostResponsibilities", {
               responsibilities: BRIEF_LIMITS.responsibilities,
-            }) : briefWording.text("roleBriefStep.addAResponsibility2")
+            }) : briefWording.text("roleBriefStep.addAResponsibilityButton")
           }
           onChange={(event) => setResponsibility(event.target.value)}
           onKeyDown={(event) => {

@@ -256,7 +256,6 @@ export const templatesWording = defineWording(
     "competencyPanel.description": { kind: "control", area: "Competency panel", text: "Description" },
     "competencyPanel.weight": { kind: "control", area: "Competency panel", text: "Weight" },
     "competencyPanel.addCompetency": { kind: "control", area: "Competency panel", text: "+ Add competency" },
-    "competencyPanel.untitledCompetency": { kind: "control", area: "Competency panel", text: "Untitled competency" },
     "competencyPanel.reorderNamed": { kind: "control", area: "Competency panel", text: "Reorder {named}" },
     "competencyPanel.dragToRankOrFocus": {
       kind: "control",
@@ -314,7 +313,7 @@ export const templatesWording = defineWording(
     "importTemplatesDialog.importToWriteTemplateToWrite": {
       kind: "control",
       area: "Import templates dialog",
-      text: "Import {toWrite} template{toWrite, plural, one {} other {s}}",
+      text: "{toWrite, plural, one {Import # template} other {Import # templates}}",
     },
     "importTemplatesDialog.chooseATemplateFile": {
       kind: "control",
@@ -365,7 +364,7 @@ export const templatesWording = defineWording(
     "templateBadge.hidden": { kind: "control", area: "Template badge", text: "Hidden" },
     "templateBadge.libraryUpdated": { kind: "control", area: "Template badge", text: "Library updated" },
     "templateBadge.theLibraryVersionChangedAfter": {
-      kind: "control",
+      kind: "help",
       area: "Template badge",
       text: "The library version changed after your firm customised this template",
     },
@@ -383,7 +382,7 @@ export const templatesWording = defineWording(
       text: "Your firm starts from the Uncava library. Edit any template to make it your own — library updates stop reaching your copy until you reset it. Mandates already drafted never change.",
     },
     "templateToolbar.searchTemplates": { kind: "control", area: "Template toolbar", text: "Search templates..." },
-    "templateToolbar.searchTemplates2": { kind: "control", area: "Template toolbar", text: "Search templates" },
+    "templateToolbar.searchTemplatesLabel": { kind: "control", area: "Template toolbar", text: "Search templates" },
     "templateToolbar.aboutThisList": { kind: "control", area: "Template toolbar", text: "About this list" },
     "templateToolbar.import": { kind: "control", area: "Template toolbar", text: "Import" },
     "templateToolbar.export": { kind: "control", area: "Template toolbar", text: "Export" },
@@ -478,7 +477,7 @@ export const templatesWording = defineWording(
     },
     "templateEditorPage.reportsTo": { kind: "control", area: "Template editor page", text: "Reports to" },
     "templateEditorPage.noticePeriod": { kind: "control", area: "Template editor page", text: "Notice period" },
-    "templateEditorPage.noticeAsRecordedAsRecorded": {
+    "templateEditorPage.noticeAsRecorded": {
       kind: "control",
       area: "Template editor page",
       text: "{noticeAsRecorded} (as recorded)",
@@ -549,7 +548,7 @@ export const templatesWording = defineWording(
       area: "Template editor page",
       text: "Uncava library. Saving updates every workspace that hasn't customised this template{copies, plural, =0 {} one { — # workspace has its own copy and keeps it} other { — # workspaces have their own copy and keep it}}. Mandates already drafted never change.",
     },
-    "templateListPage.rowsCountOfSearchedCountSearchedCount": {
+    "templateListPage.shownOfSearched": {
       kind: "control",
       area: "Template list page",
       text: "{rowsCount} of {searchedCount, plural, one {# template} other {# templates}}",
@@ -587,6 +586,16 @@ export const templatesWording = defineWording(
       kind: "control",
       area: "Template editor page",
       text: "Add to direct reports",
+    },
+    "competencyPanel.rowName": {
+      kind: "control",
+      area: "Competency panel",
+      text: "{named, select, yes {{name}} other {Untitled competency}} (row {row})",
+    },
+    "templateActions.toggleAria": {
+      kind: "control",
+      area: "Template actions",
+      text: "{action, select, archive {Archive {title}} restore {Restore {title}} hide {Hide {title}} other {Show {title}}}",
     },
   },
 );

@@ -85,8 +85,7 @@ export function RoleTitleField({
             >
               <span className="truncate text-body font-medium text-u-text">{template.title}</span>
               <span className="min-w-0 flex-1 truncate text-right text-meta text-u-text3">
-                {SENIORITY_LABELS[template.seniority]}
-                {template.shared ? "" : briefWording.text("common.yours")}
+                {briefWording.text("common.seniorityLine", { seniority: SENIORITY_LABELS[template.seniority], yours: template.shared ? "no" : "yes" })}
               </span>
             </li>
           ))}

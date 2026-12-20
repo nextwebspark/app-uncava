@@ -189,7 +189,7 @@ function CompetencyRow({
   const [typed, setTyped] = useState<string | null>(null);
   // Row-qualified, always: "+ Add competency" seeds every new row with the same name, so a bare
   // row.name gives two controls in one panel the same accessible name and nothing to tell them apart.
-  const named = `${row.name.trim() || briefWording.text("competencyTable.untitledCompetency")} (row ${index + 1})`;
+  const named = briefWording.text("competencyTable.rowName", { named: row.name.trim() ? "yes" : "no", name: row.name.trim(), row: index + 1 });
 
   const commitWeight = () => {
     if (typed === null) return;

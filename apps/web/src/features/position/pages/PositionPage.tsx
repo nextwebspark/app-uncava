@@ -751,10 +751,7 @@ function PositionBrief({ projectId, position }: { projectId: string; position: P
       // this is the one place a reading's own success toast can still say so.
       const orgChartSkip = outcome.skipped.find((field) => field.fieldKey === "orgChart");
       if (orgChartSkip) {
-        const reason =
-          orgChartSkip.reason === "full"
-            ? briefWording.text("positionPage.seatLimit")
-            : briefWording.text("positionPage.noSeatYet");
+        const reason = orgChartSkip.reason === "full" ? "full" : "noSeat";
         toast(
           summary
             ? briefWording.text("positionPage.summarySomeReportingLinesDidntToast", { summary, reason })
@@ -958,7 +955,8 @@ function PositionBrief({ projectId, position }: { projectId: string; position: P
           <ConfirmDialog
             open={templateToConfirm !== null}
             title={briefWording.text("positionPage.redraftTheBriefAsTitle", {
-              title: templateToConfirm?.title ?? briefWording.text("positionPage.thisRole"),
+              named: templateToConfirm ? "yes" : "no",
+              title: templateToConfirm?.title ?? "",
             })}
             confirmLabel={briefWording.text("positionPage.redraftTheBrief")}
             pending={applyTemplate.isPending}

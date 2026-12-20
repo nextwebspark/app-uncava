@@ -16,6 +16,15 @@ export function statusRank(scope: TemplateScope, template: TemplateOverview): nu
   return WORKSPACE_STATUS_ORDER.indexOf(template.origin ?? "LIBRARY");
 }
 
+/** Which toggle a row offers, if any: the label and the accessible name both choose by it. */
+export function toggleOf(scope: TemplateScope, template: TemplateOverview): "archive" | "restore" | "hide" | "show" | null {
+  if (template.fallback) return null;
+  if (scope === "library") return template.active ? "archive" : "restore";
+  if (template.origin === "LIBRARY") return "hide";
+  if (template.origin === "HIDDEN") return "show";
+  return null;
+}
+
 export function toggleLabelOf(scope: TemplateScope, template: TemplateOverview): string | null {
   if (template.fallback) return null;
   if (scope === "library") return template.active ? templatesWording.text("filtering.archive") : templatesWording.text("filtering.restore");

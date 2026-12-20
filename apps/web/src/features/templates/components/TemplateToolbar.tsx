@@ -53,7 +53,7 @@ export function TemplateToolbar({
           value={query}
           onChange={(event) => onQuery(event.target.value)}
           placeholder={templatesWording.text("templateToolbar.searchTemplates")}
-          aria-label={templatesWording.text("templateToolbar.searchTemplates2")}
+          aria-label={templatesWording.text("templateToolbar.searchTemplatesLabel")}
           className="w-full bg-transparent font-sans text-[13px] text-u-text outline-none placeholder:text-u-text3"
         />
       </label>

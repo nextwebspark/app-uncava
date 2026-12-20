@@ -171,7 +171,14 @@ export function ProjectsPage() {
           action={newProjectButton}
         />
         <TableSkeleton
-          columns={["position", "stage", "health", "team", "target", "pipeline"].map((key) => positionsWording.text(`projectColumns.${key}` as Parameters<typeof positionsWording.text>[0]))}
+          columns={[
+            positionsWording.text("common.position"),
+            positionsWording.text("common.stage"),
+            positionsWording.text("common.health"),
+            positionsWording.text("common.team"),
+            positionsWording.text("common.target"),
+            positionsWording.text("common.pipeline"),
+          ]}
         />
       </>
     );
@@ -252,8 +259,10 @@ export function ProjectsPage() {
     <>
       <PageHeader
         title={positionsWording.text("projectsPage.positions")}
-        subtitle={positionsWording.text("projectsPage.valueWorkspaceName", {
-          value: chip === "archived" ? positionsWording.text("projectsPage.archivedCount", { count: rows.length }) : countLabel(rows.length, unfilteredCount, filtered),
+        subtitle={positionsWording.text("projectsPage.subtitle", {
+          mode: chip === "archived" ? "archived" : filtered ? "filtered" : "plain",
+          shown: rows.length,
+          total: unfilteredCount,
           name: user?.workspace?.name ?? "",
         })}
         action={clientOnly ? undefined : newProjectButton}

@@ -190,7 +190,7 @@ function CompetencyRow({
   });
   // Row-qualified, always: "+ Add competency" seeds every new row with the same name, so a bare
   // row.name gives two controls in one panel the same accessible name and nothing to tell them apart.
-  const named = `${row.name.trim() || templatesWording.text("competencyPanel.untitledCompetency")} (row ${index + 1})`;
+  const named = templatesWording.text("competencyPanel.rowName", { named: row.name.trim() ? "yes" : "no", name: row.name.trim(), row: index + 1 });
 
   return (
     // The transform has to land on the grid row itself: a box-less wrapper measures zero to the

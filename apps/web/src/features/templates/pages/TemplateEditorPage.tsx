@@ -442,7 +442,7 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
               ))}
               {noticeAsRecorded && (
                 <option value={noticeAsRecorded}>
-                  {templatesWording.text("templateEditorPage.noticeAsRecordedAsRecorded", {
+                  {templatesWording.text("templateEditorPage.noticeAsRecorded", {
                     noticeAsRecorded,
                   })}
                 </option>

@@ -1114,7 +1114,7 @@
       "text": "Competency split"
     },
     {
-      "key": "brief.assessmentStep.screeningCriteriaSpanRequiredNarrows",
+      "key": "brief.assessmentStep.screeningCriteriaHeading",
       "page": "Position brief",
       "area": "Assessment step",
       "kind": "description",
@@ -1240,7 +1240,7 @@
       "text": "Amount"
     },
     {
-      "key": "brief.benefitsTable.atMostBenefitsBenefits",
+      "key": "brief.benefitsTable.atMostBenefits",
       "page": "Position brief",
       "area": "Benefits table",
       "kind": "control",
@@ -1429,6 +1429,13 @@
       "text": "Role title"
     },
     {
+      "key": "brief.common.seniorityLine",
+      "page": "Position brief",
+      "area": "Shared",
+      "kind": "control",
+      "text": "{seniority}{yours, select, yes { · yours} other {}}"
+    },
+    {
       "key": "brief.common.technicalCompetencies",
       "page": "Position brief",
       "area": "Shared",
@@ -1441,13 +1448,6 @@
       "area": "Shared",
       "kind": "control",
       "text": "Withdraw publication"
-    },
-    {
-      "key": "brief.common.yours",
-      "page": "Position brief",
-      "area": "Shared",
-      "kind": "control",
-      "text": " · yours"
     },
     {
       "key": "brief.compensation.base",
@@ -1499,7 +1499,7 @@
       "text": "Bonus target"
     },
     {
-      "key": "brief.compensationStep.calculatedSpanCalculatedBonusSpan",
+      "key": "brief.compensationStep.calculatedBonus",
       "page": "Position brief",
       "area": "Compensation step",
       "kind": "control",
@@ -1611,11 +1611,11 @@
       "text": "Behavioural"
     },
     {
-      "key": "brief.competencySplit.labelShare",
+      "key": "brief.competencySplit.behaviouralShare",
       "page": "Position brief",
       "area": "Competency split",
       "kind": "control",
-      "text": "{label} share"
+      "text": "Behavioural share"
     },
     {
       "key": "brief.competencySplit.technical",
@@ -1623,6 +1623,13 @@
       "area": "Competency split",
       "kind": "control",
       "text": "Technical"
+    },
+    {
+      "key": "brief.competencySplit.technicalShare",
+      "page": "Position brief",
+      "area": "Competency split",
+      "kind": "control",
+      "text": "Technical share"
     },
     {
       "key": "brief.competencyTable.addCompetency",
@@ -1723,6 +1730,13 @@
       "text": "Reorder {named}"
     },
     {
+      "key": "brief.competencyTable.rowName",
+      "page": "Position brief",
+      "area": "Competency table",
+      "kind": "control",
+      "text": "{named, select, yes {{name}} other {Untitled competency}} (row {row})"
+    },
+    {
       "key": "brief.competencyTable.unlockNamed",
       "page": "Position brief",
       "area": "Competency table",
@@ -1735,13 +1749,6 @@
       "area": "Competency table",
       "kind": "control",
       "text": "Unlock this weight"
-    },
-    {
-      "key": "brief.competencyTable.untitledCompetency",
-      "page": "Position brief",
-      "area": "Competency table",
-      "kind": "control",
-      "text": "Untitled competency"
     },
     {
       "key": "brief.competencyTable.weight",
@@ -1772,14 +1779,14 @@
       "text": "Add a criterion"
     },
     {
-      "key": "brief.criteriaList.addACriterion2",
+      "key": "brief.criteriaList.addACriterionButton",
       "page": "Position brief",
       "area": "Criteria list",
       "kind": "control",
       "text": "+ Add a criterion…"
     },
     {
-      "key": "brief.criteriaList.atMostCriteriaCriteria",
+      "key": "brief.criteriaList.atMostCriteria",
       "page": "Position brief",
       "area": "Criteria list",
       "kind": "control",
@@ -2094,7 +2101,7 @@
       "text": "Restructure"
     },
     {
-      "key": "brief.labels.rSUs",
+      "key": "brief.labels.rsus",
       "page": "Position brief",
       "area": "Labels",
       "kind": "control",
@@ -2293,7 +2300,7 @@
       "key": "brief.positionPage.draftedFromTemplate",
       "page": "Position brief",
       "area": "Position page",
-      "kind": "control",
+      "kind": "toast",
       "text": "drafted from the {template} template"
     },
     {
@@ -2330,13 +2337,6 @@
       "area": "Position page",
       "kind": "description",
       "text": "Name every competency, or remove the empty one. The weighting can't be saved until then."
-    },
-    {
-      "key": "brief.positionPage.noSeatYet",
-      "page": "Position brief",
-      "area": "Position page",
-      "kind": "control",
-      "text": "this mandate has no seat yet"
     },
     {
       "key": "brief.positionPage.nothingCouldBeReadFrom",
@@ -2377,7 +2377,7 @@
       "key": "brief.positionPage.readFields",
       "page": "Position brief",
       "area": "Position page",
-      "kind": "control",
+      "kind": "toast",
       "text": "read {count, plural, one {# field} other {# fields}} from {file}"
     },
     {
@@ -2399,13 +2399,13 @@
       "page": "Position brief",
       "area": "Position page",
       "kind": "control",
-      "text": "Redraft the brief as {title}?"
+      "text": "Redraft the brief as {named, select, yes {{title}} other {this role}}?"
     },
     {
       "key": "brief.positionPage.renamedMandate",
       "page": "Position brief",
       "area": "Position page",
-      "kind": "control",
+      "kind": "toast",
       "text": "renamed the mandate \"{name}\""
     },
     {
@@ -2413,14 +2413,7 @@
       "page": "Position brief",
       "area": "Position page",
       "kind": "toast",
-      "text": "Reporting lines from {fileName} didn't fit because {reason}."
-    },
-    {
-      "key": "brief.positionPage.seatLimit",
-      "page": "Position brief",
-      "area": "Position page",
-      "kind": "control",
-      "text": "the org chart is at its seat limit"
+      "text": "Reporting lines from {fileName} didn't fit because {reason, select, full {the org chart is at its seat limit} other {this mandate has no seat yet}}."
     },
     {
       "key": "brief.positionPage.sectionTheAssessment",
@@ -2455,7 +2448,7 @@
       "page": "Position brief",
       "area": "Position page",
       "kind": "toast",
-      "text": "{summary} — some reporting lines didn't fit because {reason}."
+      "text": "{summary} — some reporting lines didn't fit because {reason, select, full {the org chart is at its seat limit} other {this mandate has no seat yet}}."
     },
     {
       "key": "brief.positionPage.thatFileIsTooLargeToast",
@@ -2491,13 +2484,6 @@
       "area": "Position page",
       "kind": "dialog",
       "text": "The template’s responsibilities, reporting line, competencies and benefits replace the brief’s, and every field it fills in is overwritten. What it leaves blank, your own criteria and priorities, and the salary band stay as they are."
-    },
-    {
-      "key": "brief.positionPage.thisRole",
-      "page": "Position brief",
-      "area": "Position page",
-      "kind": "control",
-      "text": "this role"
     },
     {
       "key": "brief.positionPage.withdrawPublication",
@@ -2549,7 +2535,7 @@
       "text": "Read from the document"
     },
     {
-      "key": "brief.provenanceMarker.readFromTheDocument2",
+      "key": "brief.provenanceMarker.readFromTheDocumentTitle",
       "page": "Position brief",
       "area": "Provenance marker",
       "kind": "control",
@@ -2577,7 +2563,7 @@
       "text": "{completion}% overall completeness"
     },
     {
-      "key": "brief.readinessBar.profileReadinessSpanCountOf",
+      "key": "brief.readinessBar.profileReadiness",
       "page": "Position brief",
       "area": "Readiness bar",
       "kind": "description",
@@ -2644,7 +2630,7 @@
       "page": "Position brief",
       "area": "Review step",
       "kind": "control",
-      "text": "{basis, select, FIXED_AMOUNT {{amount} fixed} MONTHS_OF_BASE {{value} months of base} PERCENT_OF_TOTAL_FIXED {{value}% of total fixed} other {{value}% of base}}"
+      "text": "{basis, select, FIXED_AMOUNT {{amount} fixed} MONTHS_OF_BASE {{value, plural, one {# month of base} other {# months of base}}} PERCENT_OF_TOTAL_FIXED {{value}% of total fixed} other {{value}% of base}}"
     },
     {
       "key": "brief.reviewStep.department",
@@ -2652,6 +2638,13 @@
       "area": "Review step",
       "kind": "control",
       "text": "Department"
+    },
+    {
+      "key": "brief.reviewStep.directReportCount",
+      "page": "Position brief",
+      "area": "Review step",
+      "kind": "control",
+      "text": "{count, plural, one {# direct report} other {# direct reports}}"
     },
     {
       "key": "brief.reviewStep.directReports",
@@ -2696,6 +2689,20 @@
       "text": "Position profile published{by, select, yes { by {publisher}} other {}} · {date} · the brief stays editable"
     },
     {
+      "key": "brief.reviewStep.range",
+      "page": "Position brief",
+      "area": "Review step",
+      "kind": "control",
+      "text": "{min} to {max}"
+    },
+    {
+      "key": "brief.reviewStep.rulesActive",
+      "page": "Position brief",
+      "area": "Review step",
+      "kind": "control",
+      "text": "{count, plural, one {# rule active} other {# rules active}}"
+    },
+    {
       "key": "brief.reviewStep.screeningCriteria",
       "page": "Position brief",
       "area": "Review step",
@@ -2717,6 +2724,13 @@
       "text": "Total package target"
     },
     {
+      "key": "brief.reviewStep.weighting",
+      "page": "Position brief",
+      "area": "Review step",
+      "kind": "control",
+      "text": "{share}% weighting"
+    },
+    {
       "key": "brief.reviewStep.whatACompleteBriefStates",
       "page": "Position brief",
       "area": "Review step",
@@ -2731,14 +2745,14 @@
       "text": "Add a responsibility"
     },
     {
-      "key": "brief.roleBriefStep.addAResponsibility2",
+      "key": "brief.roleBriefStep.addAResponsibilityButton",
       "page": "Position brief",
       "area": "Role brief step",
       "kind": "control",
       "text": "Add a responsibility…"
     },
     {
-      "key": "brief.roleBriefStep.atMostResponsibilitiesResponsibilities",
+      "key": "brief.roleBriefStep.atMostResponsibilities",
       "page": "Position brief",
       "area": "Role brief step",
       "kind": "control",
@@ -2818,7 +2832,7 @@
       "key": "brief.roleBriefStep.restrictedUntilShortlist",
       "page": "Position brief",
       "area": "Role brief step",
-      "kind": "control",
+      "kind": "description",
       "text": "Restricted until shortlist"
     },
     {
@@ -30700,14 +30714,14 @@
       "page": "Positions",
       "area": "Activity",
       "kind": "description",
-      "text": "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, one {moved a company back to the universe} other {moved # companies back to the universe}}"
+      "text": "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, =1 {moved a company back to the universe} other {moved # companies back to the universe}}"
     },
     {
       "key": "positions.activity.companiesStaged",
       "page": "Positions",
       "area": "Activity",
       "kind": "description",
-      "text": "<b>{named, select, yes {{actor}} other {Someone}}</b> {stage, select, shortlisted {{count, plural, one {shortlisted a company} other {shortlisted # companies}}} declined {{count, plural, one {declined a company} other {declined # companies}}} other {{count, plural, one {added a company} other {added # companies}}}}"
+      "text": "<b>{named, select, yes {{actor}} other {Someone}}</b> {stage, select, shortlisted {{count, plural, =1 {shortlisted a company} other {shortlisted # companies}}} declined {{count, plural, =1 {declined a company} other {declined # companies}}} other {{count, plural, =1 {added a company} other {added # companies}}}}"
     },
     {
       "key": "positions.activity.createdThePosition",
@@ -30728,7 +30742,7 @@
       "page": "Positions",
       "area": "Activity",
       "kind": "description",
-      "text": "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, one {mapped an executive} other {mapped # executives}}"
+      "text": "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, =1 {mapped an executive} other {mapped # executives}}"
     },
     {
       "key": "positions.activity.executivesMarked",
@@ -30812,7 +30826,7 @@
       "page": "Positions",
       "area": "Activity",
       "kind": "description",
-      "text": "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, one {saved a market search} other {saved # market searches}}"
+      "text": "<b>{named, select, yes {{actor}} other {Someone}}</b> {count, plural, =1 {saved a market search} other {saved # market searches}}"
     },
     {
       "key": "positions.activity.someone",
@@ -31011,11 +31025,11 @@
       "text": "Everyone in the directory is already on this project."
     },
     {
-      "key": "positions.addTeamMemberModal.joinsAsLabel",
+      "key": "positions.addTeamMemberModal.joinsAs",
       "page": "Positions",
       "area": "Add team member modal",
       "kind": "control",
-      "text": "Joins as {label}"
+      "text": "Joins as {role, select, LEAD {Lead} other {Researcher}}"
     },
     {
       "key": "positions.addTeamMemberModal.memberAddedAsLeadToast",
@@ -31053,11 +31067,25 @@
       "text": "Add team member"
     },
     {
+      "key": "positions.common.aMandateMustKeepA",
+      "page": "Positions",
+      "area": "Shared",
+      "kind": "help",
+      "text": "A mandate must keep a lead — make someone else lead first"
+    },
+    {
       "key": "positions.common.bCompaniesBCosB2",
       "page": "Positions",
       "area": "Shared",
       "kind": "control",
       "text": "<b>{companies}</b> cos · <b2>{candidates}</b2> cand"
+    },
+    {
+      "key": "positions.common.health",
+      "page": "Positions",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Health"
     },
     {
       "key": "positions.common.inviteSent",
@@ -31074,11 +31102,46 @@
       "text": "New position"
     },
     {
+      "key": "positions.common.pipeline",
+      "page": "Positions",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Pipeline"
+    },
+    {
+      "key": "positions.common.position",
+      "page": "Positions",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
       "key": "positions.common.removeFullName",
       "page": "Positions",
       "area": "Shared",
       "kind": "control",
       "text": "Remove {fullName}"
+    },
+    {
+      "key": "positions.common.stage",
+      "page": "Positions",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Stage"
+    },
+    {
+      "key": "positions.common.target",
+      "page": "Positions",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Target"
+    },
+    {
+      "key": "positions.common.team",
+      "page": "Positions",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Team"
     },
     {
       "key": "positions.filtering.active",
@@ -31165,6 +31228,13 @@
       "text": "Create position"
     },
     {
+      "key": "positions.newProjectModal.daysFromStart",
+      "page": "Positions",
+      "area": "New project modal",
+      "kind": "control",
+      "text": "{windowDays, plural, one {# day from start} other {# days from start}}"
+    },
+    {
       "key": "positions.newProjectModal.defaultsToTodayEditIf",
       "page": "Positions",
       "area": "New project modal",
@@ -31207,7 +31277,7 @@
       "text": "Map delivery date must be after the project start date."
     },
     {
-      "key": "positions.newProjectModal.mapDeliveryDateStartingDate2",
+      "key": "positions.newProjectModal.mapDeliveryLine",
       "page": "Positions",
       "area": "New project modal",
       "kind": "banner",
@@ -31347,13 +31417,6 @@
       "text": "When should the universe be mapped?"
     },
     {
-      "key": "positions.newProjectModal.windowDaysDaysFromStart",
-      "page": "Positions",
-      "area": "New project modal",
-      "kind": "control",
-      "text": "{windowDays} days from start"
-    },
-    {
       "key": "positions.positionArchive.archivedNotice",
       "page": "Positions",
       "area": "Position archive",
@@ -31368,7 +31431,7 @@
       "text": "Archive position…"
     },
     {
-      "key": "positions.positionArchive.archivePosition2",
+      "key": "positions.positionArchive.archivePositionButton",
       "page": "Positions",
       "area": "Position archive",
       "kind": "control",
@@ -31452,7 +31515,7 @@
       "text": "<b>{runs, plural, one {# outreach run stops now} other {# outreach runs stop now}}</b> and will not start again if it is restored."
     },
     {
-      "key": "positions.positionArchive.typeBPositionTitleBTo",
+      "key": "positions.positionArchive.typeTitleToConfirm",
       "page": "Positions",
       "area": "Position archive",
       "kind": "dialog",
@@ -31466,11 +31529,11 @@
       "text": "Positions"
     },
     {
-      "key": "positions.projectColumns.health",
+      "key": "positions.projectColumns.leadLine",
       "page": "Positions",
       "area": "Project columns",
       "kind": "control",
-      "text": "Health"
+      "text": "Lead · {named, select, yes {{name}} other {—}}"
     },
     {
       "key": "positions.projectColumns.open",
@@ -31485,41 +31548,6 @@
       "area": "Project columns",
       "kind": "control",
       "text": "Open {positionTitle}"
-    },
-    {
-      "key": "positions.projectColumns.pipeline",
-      "page": "Positions",
-      "area": "Project columns",
-      "kind": "control",
-      "text": "Pipeline"
-    },
-    {
-      "key": "positions.projectColumns.position",
-      "page": "Positions",
-      "area": "Project columns",
-      "kind": "control",
-      "text": "Position"
-    },
-    {
-      "key": "positions.projectColumns.stage",
-      "page": "Positions",
-      "area": "Project columns",
-      "kind": "control",
-      "text": "Stage"
-    },
-    {
-      "key": "positions.projectColumns.target",
-      "page": "Positions",
-      "area": "Project columns",
-      "kind": "control",
-      "text": "Target"
-    },
-    {
-      "key": "positions.projectColumns.team",
-      "page": "Positions",
-      "area": "Project columns",
-      "kind": "control",
-      "text": "Team"
     },
     {
       "key": "positions.projectDrawer.active",
@@ -31564,7 +31592,14 @@
       "text": "<b>{mapped}</b> of <b>{total}</b> {count, plural, one {company} other {companies}} with an executive mapped"
     },
     {
-      "key": "positions.projectDrawer.daysRemainingDaysRemainingRemaining",
+      "key": "positions.projectDrawer.daysOverdue",
+      "page": "Positions",
+      "area": "Project drawer",
+      "kind": "control",
+      "text": "{days, plural, one {# day overdue} other {# days overdue}}"
+    },
+    {
+      "key": "positions.projectDrawer.daysRemaining",
       "page": "Positions",
       "area": "Project drawer",
       "kind": "control",
@@ -31683,6 +31718,13 @@
       "text": "Outreach"
     },
     {
+      "key": "positions.projectDrawer.perWeek",
+      "page": "Positions",
+      "area": "Project drawer",
+      "kind": "control",
+      "text": "{velocity}/wk"
+    },
+    {
       "key": "positions.projectDrawer.recentActivity",
       "page": "Positions",
       "area": "Project drawer",
@@ -31788,32 +31830,11 @@
       "text": "Universe companies with an executive mapped"
     },
     {
-      "key": "positions.projectDrawer.valueDayOverdue",
-      "page": "Positions",
-      "area": "Project drawer",
-      "kind": "control",
-      "text": "{value} day overdue"
-    },
-    {
-      "key": "positions.projectDrawer.valueDaysOverdue",
-      "page": "Positions",
-      "area": "Project drawer",
-      "kind": "control",
-      "text": "{value} days overdue"
-    },
-    {
       "key": "positions.projectPeopleBar.clients",
       "page": "Positions",
       "area": "Project people bar",
       "kind": "control",
       "text": "Clients"
-    },
-    {
-      "key": "positions.projectPeopleBar.count",
-      "page": "Positions",
-      "area": "Project people bar",
-      "kind": "control",
-      "text": "{count, plural, one {# person} other {# people}}"
     },
     {
       "key": "positions.projectPeopleBar.fullNameHiringManager",
@@ -31837,11 +31858,11 @@
       "text": "{fullName} · Researcher"
     },
     {
-      "key": "positions.projectPeopleBar.hiringManagersPeopleCountValueOpen",
+      "key": "positions.projectPeopleBar.hiringManagersAria",
       "page": "Positions",
       "area": "Project people bar",
       "kind": "control",
-      "text": "Hiring managers: {peopleCount}{value}. Open Team & access"
+      "text": "Hiring managers: {count, plural, one {# person} other {# people}}{invited, plural, =0 {} other {, # invited}}. Open Team & access"
     },
     {
       "key": "positions.projectPeopleBar.invite",
@@ -31851,7 +31872,7 @@
       "text": "Invite"
     },
     {
-      "key": "positions.projectPeopleBar.invitedInvited",
+      "key": "positions.projectPeopleBar.invitedCount",
       "page": "Positions",
       "area": "Project people bar",
       "kind": "control",
@@ -31886,11 +31907,11 @@
       "text": "Team"
     },
     {
-      "key": "positions.projectPeopleBar.teamPeopleCountOpenTeamAccess",
+      "key": "positions.projectPeopleBar.teamAria",
       "page": "Positions",
       "area": "Project people bar",
       "kind": "control",
-      "text": "Team: {peopleCount}. Open Team & access"
+      "text": "Team: {count, plural, one {# person} other {# people}}. Open Team & access"
     },
     {
       "key": "positions.projectRoleChips.alreadyRole",
@@ -31898,13 +31919,6 @@
       "area": "Project role chips",
       "kind": "help",
       "text": "{memberName} is already {role, select, LEAD {lead} other {researcher}}"
-    },
-    {
-      "key": "positions.projectRoleChips.aMandateMustKeepA",
-      "page": "Positions",
-      "area": "Project role chips",
-      "kind": "control",
-      "text": "A mandate must keep a lead — make someone else lead first"
     },
     {
       "key": "positions.projectRoleChips.lead",
@@ -31924,7 +31938,7 @@
       "key": "positions.projectRoleChips.onlyProjectLeadsCanChange",
       "page": "Positions",
       "area": "Project role chips",
-      "kind": "control",
+      "kind": "help",
       "text": "Only project leads can change roles"
     },
     {
@@ -31989,13 +32003,6 @@
       "area": "Projects page",
       "kind": "description",
       "text": "A position is one role you're filling. You'll write the brief, pick target companies, map the executives at them, and reach out — all in one place."
-    },
-    {
-      "key": "positions.projectsPage.archivedCount",
-      "page": "Positions",
-      "area": "Projects page",
-      "kind": "control",
-      "text": "{count} archived"
     },
     {
       "key": "positions.projectsPage.clearFilters",
@@ -32079,7 +32086,7 @@
       "page": "Positions",
       "area": "Projects page",
       "kind": "control",
-      "text": "{shown} of {total, plural, one {# position} other {# positions}}"
+      "text": "{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}"
     },
     {
       "key": "positions.projectsPage.positions",
@@ -32117,18 +32124,18 @@
       "text": "Start your first search"
     },
     {
+      "key": "positions.projectsPage.subtitle",
+      "page": "Positions",
+      "area": "Projects page",
+      "kind": "control",
+      "text": "{mode, select, archived {{shown} archived} filtered {{shown, plural, other {#}} of {total, plural, one {# position} other {# positions}}} other {{shown, plural, one {# position} other {# positions}}}} · workspace {name}"
+    },
+    {
       "key": "positions.projectsPage.team",
       "page": "Positions",
       "area": "Projects page",
       "kind": "control",
       "text": "Team"
-    },
-    {
-      "key": "positions.projectsPage.valueWorkspaceName",
-      "page": "Positions",
-      "area": "Projects page",
-      "kind": "control",
-      "text": "{value} · workspace {name}"
     },
     {
       "key": "positions.projectsPage.whenALeadAddsYou",
@@ -32201,13 +32208,6 @@
       "text": "Roles on this project"
     },
     {
-      "key": "positions.projectTeamColumns.soleLead",
-      "page": "Positions",
-      "area": "Project team columns",
-      "kind": "help",
-      "text": "A mandate must keep a lead — make someone else lead first"
-    },
-    {
       "key": "positions.projectTeamColumns.you",
       "page": "Positions",
       "area": "Project team columns",
@@ -32262,6 +32262,13 @@
       "area": "Team access page",
       "kind": "description",
       "text": "A mandate always keeps at least one lead. Leads add members, set their role and decide who on the client side may read it."
+    },
+    {
+      "key": "positions.teamAccessPage.contactCount",
+      "page": "Positions",
+      "area": "Team access page",
+      "kind": "control",
+      "text": "{count, plural, one {# contact} other {# contacts}}"
     },
     {
       "key": "positions.teamAccessPage.contactRemovedFromThisMandateToast",
@@ -46446,6 +46453,13 @@
       "text": "Reorder {named}"
     },
     {
+      "key": "templates.competencyPanel.rowName",
+      "page": "Templates",
+      "area": "Competency panel",
+      "kind": "control",
+      "text": "{named, select, yes {{name}} other {Untitled competency}} (row {row})"
+    },
+    {
       "key": "templates.competencyPanel.unlockNamed",
       "page": "Templates",
       "area": "Competency panel",
@@ -46458,13 +46472,6 @@
       "area": "Competency panel",
       "kind": "control",
       "text": "Unlock this weight"
-    },
-    {
-      "key": "templates.competencyPanel.untitledCompetency",
-      "page": "Templates",
-      "area": "Competency panel",
-      "kind": "control",
-      "text": "Untitled competency"
     },
     {
       "key": "templates.competencyPanel.weight",
@@ -46695,7 +46702,7 @@
       "page": "Templates",
       "area": "Import templates dialog",
       "kind": "control",
-      "text": "Import {toWrite} template{toWrite, plural, one {} other {s}}"
+      "text": "{toWrite, plural, one {Import # template} other {Import # templates}}"
     },
     {
       "key": "templates.importTemplatesDialog.intoTheUncavaLibraryEvery",
@@ -46852,6 +46859,13 @@
       "text": "Open {title}"
     },
     {
+      "key": "templates.templateActions.toggleAria",
+      "page": "Templates",
+      "area": "Template actions",
+      "kind": "control",
+      "text": "{action, select, archive {Archive {title}} restore {Restore {title}} hide {Hide {title}} other {Show {title}}}"
+    },
+    {
       "key": "templates.templateBadge.active",
       "page": "Templates",
       "area": "Template badge",
@@ -46904,7 +46918,7 @@
       "key": "templates.templateBadge.theLibraryVersionChangedAfter",
       "page": "Templates",
       "area": "Template badge",
-      "kind": "control",
+      "kind": "help",
       "text": "The library version changed after your firm customised this template"
     },
     {
@@ -47307,7 +47321,7 @@
       "text": "None"
     },
     {
-      "key": "templates.templateEditorPage.noticeAsRecordedAsRecorded",
+      "key": "templates.templateEditorPage.noticeAsRecorded",
       "page": "Templates",
       "area": "Template editor page",
       "kind": "control",
@@ -47636,18 +47650,18 @@
       "text": "Restored to the library"
     },
     {
-      "key": "templates.templateListPage.rowsCountOfSearchedCountSearchedCount",
-      "page": "Templates",
-      "area": "Template list page",
-      "kind": "control",
-      "text": "{rowsCount} of {searchedCount, plural, one {# template} other {# templates}}"
-    },
-    {
       "key": "templates.templateListPage.seniority",
       "page": "Templates",
       "area": "Template list page",
       "kind": "control",
       "text": "Seniority"
+    },
+    {
+      "key": "templates.templateListPage.shownOfSearched",
+      "page": "Templates",
+      "area": "Template list page",
+      "kind": "control",
+      "text": "{rowsCount} of {searchedCount, plural, one {# template} other {# templates}}"
     },
     {
       "key": "templates.templatesList.noTemplatesMatchClearThe",
@@ -47713,7 +47727,7 @@
       "text": "Search templates..."
     },
     {
-      "key": "templates.templateToolbar.searchTemplates2",
+      "key": "templates.templateToolbar.searchTemplatesLabel",
       "page": "Templates",
       "area": "Template toolbar",
       "kind": "control",
