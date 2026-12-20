@@ -22,19 +22,18 @@ export function BulkRemoveCompaniesDialog({
   onConfirm: () => void;
 }) {
   if (!open) return null;
-  const companies = companyCount;
 
   return (
     <ConfirmDialog
       open
-      title={companiesWording.text("bulkRemoveCompaniesDialog.removeCompanies", { companies })}
+      title={companiesWording.text("bulkRemoveCompaniesDialog.removeCompanies", { companies: companyCount })}
       confirmLabel={companiesWording.text("common.removeFromMandate")}
       pending={removing}
       confirmDisabled={countFailed || executiveCount === undefined}
       onConfirm={onConfirm}
       onClose={onCancel}
     >
-      <p>{companiesWording.text("bulkRemoveCompaniesDialog.thisRemovesFromThisMandate", { companies })}</p>
+      <p>{companiesWording.text("bulkRemoveCompaniesDialog.thisRemovesFromThisMandate", { companies: companyCount })}</p>
       {countFailed && (
         <p role="alert" className="text-u-offlimits">
           {companiesWording.text("bulkCompaniesDialog.couldNotCountExecutives")}

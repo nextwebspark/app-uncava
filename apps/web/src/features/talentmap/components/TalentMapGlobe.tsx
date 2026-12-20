@@ -6,10 +6,10 @@ import { createPortal } from "react-dom";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { boundsOf, type PinCollection } from "../lib/talentMapFeatures";
 import { MAPBOX_PRIVACY_OPTIONS } from "../../../lib/mapboxPrivacy";
+import { talentMapWording } from "../wording";
 
 /** @untranslated The map style's own font stack, named as Mapbox serves it. */
 const LABEL_FONTS = ["DIN Pro Medium", "Arial Unicode MS Regular"];
-import { talentMapWording } from "../wording";
 
 const SOURCE = "talent-map";
 const LIGHT_STYLE = "mapbox://styles/mapbox/light-v11";

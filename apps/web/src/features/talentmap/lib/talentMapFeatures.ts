@@ -115,7 +115,11 @@ function latitudeStretch(latitude: number): number {
   return Math.max(0.2, Math.cos((latitude * Math.PI) / 180));
 }
 
-/** @untranslated GeoJSON's own type names. */
+/** @untranslated GeoJSON's own type name. */
+const FEATURE = "Feature" as const;
+/** @untranslated GeoJSON's own type name. */
+const POINT = "Point" as const;
+
 export function toFeatureCollection(tree: MappingTree, showExecutives: boolean): PinCollection {
   const companies: TreeCompany[] = [];
   const executives: TreeExecutive[] = [];
@@ -160,9 +164,9 @@ export function toFeatureCollection(tree: MappingTree, showExecutives: boolean):
     const coordinates = placed.get(company.id);
     if (!coordinates) continue;
     features.push({
-      type: "Feature",
+      type: FEATURE,
       id: company.id,
-      geometry: { type: "Point", coordinates },
+      geometry: { type: POINT, coordinates },
       properties: {
         kind: "company",
         rowId: company.id,
@@ -173,7 +177,7 @@ export function toFeatureCollection(tree: MappingTree, showExecutives: boolean):
         employees: company.company.numEmployees ?? 0,
         parentId: null,
         executives: company.executives.length,
-        hoverLabel: `${company.company.companyName} · ${talentMapWording.text("common.executivesCount", { executivesCount: company.executives.length })}`,
+        hoverLabel: talentMapWording.text("talentMapFeatures.hoverLabel", { company: company.company.companyName, count: company.executives.length }),
       },
     });
   }
@@ -182,9 +186,9 @@ export function toFeatureCollection(tree: MappingTree, showExecutives: boolean):
       const coordinates = placed.get(executive.id);
       if (!coordinates) continue;
       features.push({
-        type: "Feature",
+        type: FEATURE,
         id: executive.id,
-        geometry: { type: "Point", coordinates },
+        geometry: { type: POINT, coordinates },
         properties: {
           kind: "executive",
           rowId: executive.id,

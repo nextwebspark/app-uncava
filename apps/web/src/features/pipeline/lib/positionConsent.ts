@@ -26,25 +26,24 @@ function day(instant: string | null | undefined): string {
   return formatInstantDate(instant) ?? "";
 }
 
-/** `start` when the terms open their line; mid-line after the answer's date otherwise. */
-function termsOf(row: PositionConsentRow | undefined, kind: ConsentMarkKind, positionTitle: string, start: boolean): string {
-  const at = start ? "yes" : "no";
+/** Lapsing opens its own line; the other terms follow the answer's date mid-line, so each text is in that case. */
+function termsOf(row: PositionConsentRow | undefined, kind: ConsentMarkKind, positionTitle: string): string {
   switch (kind) {
     case "all":
-      return row?.endsAt ? pipelineWording.text("positionConsent.ends", { start: at, month: formatMonthYear(row.endsAt) ?? "" }) : "";
+      return row?.endsAt ? pipelineWording.text("positionConsent.ends", { month: formatMonthYear(row.endsAt) ?? "" }) : "";
     case "role":
-      return pipelineWording.text("positionConsent.whileThePositionTitleSearchIs", { start: at, positionTitle });
+      return pipelineWording.text("positionConsent.whileThePositionTitleSearchIs", { positionTitle });
     case "declined":
-      return pipelineWording.text("positionConsent.neverEndsHiddenFromEvery", { start: at });
+      return pipelineWording.text("positionConsent.neverEndsHiddenFromEvery");
     case "none":
-      return row?.standing === "asked" && row.endsAt ? pipelineWording.text("positionConsent.lapses", { start: at, date: day(row.endsAt) }) : "";
+      return row?.standing === "asked" && row.endsAt ? pipelineWording.text("positionConsent.lapses", { date: day(row.endsAt) }) : "";
   }
 }
 
 export function cardConsentLinesOf(row: PositionConsentRow | undefined, positionTitle: string): CardConsentLines {
   const kind = markKindOf(row?.standing);
   const label = CONSENT_LABELS[kind];
-  const terms = termsOf(row, kind, positionTitle, true);
+  const terms = termsOf(row, kind, positionTitle);
   const asked = row?.standing === "asked";
   const how =
     kind === "none"
@@ -54,9 +53,8 @@ export function cardConsentLinesOf(row: PositionConsentRow | undefined, position
       : row?.channel
         ? HOW[row.channel]
         : pipelineWording.text("positionConsent.recorded");
-  const midLine = termsOf(row, kind, positionTitle, false);
   const when =
-    kind === "none" ? (asked ? terms : "") : [day(row?.answeredAt), midLine].filter(Boolean).join(" · ");
+    kind === "none" ? (asked ? terms : "") : [day(row?.answeredAt), terms].filter(Boolean).join(" · ");
   const cta = kind === "none" ? pipelineWording.text("positionConsent.clickToRecordTheirAnswer") : pipelineWording.text("positionConsent.clickToChangeOrSee");
   return { kind, label, how, when, cta, aria: pipelineWording.text("positionConsent.aria", { label, cta }) };
 }
@@ -64,5 +62,5 @@ export function cardConsentLinesOf(row: PositionConsentRow | undefined, position
 /** Why a Declined keeps them from every client, on the locked switch. */
 export function declinedHiddenTitleOf(row: PositionConsentRow | undefined): string {
   const at = day(row?.answeredAt);
-  return pipelineWording.text("positionConsent.theyDeclinedValueDeclinedHides", { dated: at ? "yes" : "no", date: at });
+  return pipelineWording.text("positionConsent.declinedHiddenTitle", { dated: at ? "yes" : "no", date: at });
 }

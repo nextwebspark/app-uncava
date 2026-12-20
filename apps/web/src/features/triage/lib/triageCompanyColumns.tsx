@@ -189,7 +189,7 @@ const builtInColumns = () =>
                   label: move.label,
                   companyName: company.companyName,
                 }) : move.label}
-                aria-label={`${move.label}: ${movesCompany ? company.companyName : candidate.fullName}`}
+                aria-label={companiesWording.text("triageCompanyColumns.moveAria", { label: move.label, name: movesCompany ? company.companyName : candidate.fullName })}
                 disabled={candidateBusy}
                 onClick={() =>
                   movesCompany ? meta.onMove(company, move.status) : meta.onMoveCandidate(candidate, move.status)
@@ -231,7 +231,7 @@ const builtInColumns = () =>
               key={move.status}
               type="button"
               title={move.tooltip ?? move.label}
-              aria-label={`${move.label}: ${company.companyName}`}
+              aria-label={companiesWording.text("triageCompanyColumns.moveAria", { label: move.label, name: company.companyName })}
               disabled={busy}
               onClick={() => meta.onMove(company, move.status)}
               className={`${GRID_ICON_BUTTON} disabled:opacity-40`}
@@ -467,14 +467,14 @@ const builtInColumns = () =>
           type="button"
           onClick={() => meta.onOpenCompanyNotes(company)}
           aria-label={
-            count > 0 ? companiesWording.text("triageCompanyColumns.countCount", { count, companyName: company.companyName }) : companiesWording.text("triageCompanyColumns.addANoteOnCompanyName", { companyName: company.companyName })
+            count > 0 ? companiesWording.text("triageCompanyColumns.executiveCount", { count, companyName: company.companyName }) : companiesWording.text("triageCompanyColumns.addANoteOnCompanyName", { companyName: company.companyName })
           }
           className={cn(
             "rounded-u-chip px-2 py-0.5 text-note font-medium",
             count > 0 ? "bg-u-accent-tint text-u-accent hover:underline" : "text-u-text3 hover:text-u-text",
           )}
         >
-          {count > 0 ? companiesWording.text("triageCompanyColumns.countCountPluralOneNoteOtherNotes", { count }) : companiesWording.text("triageCompanyColumns.addNote")}
+          {count > 0 ? companiesWording.text("triageCompanyColumns.noteCount", { count }) : companiesWording.text("triageCompanyColumns.addNote")}
         </button>
       );
     },

@@ -21,13 +21,12 @@ export function BulkDeclineCompaniesDialog({
   onConfirm: () => void;
 }) {
   if (!open) return null;
-  const companies = companyCount;
 
   return (
     <ConfirmDialog
       open
-      title={companiesWording.text("bulkDeclineCompaniesDialog.declineCompanies", { companies })}
-      confirmLabel={companiesWording.text("bulkDeclineCompaniesDialog.companyCount", { companyCount })}
+      title={companiesWording.text("bulkDeclineCompaniesDialog.declineCompanies", { companies: companyCount })}
+      confirmLabel={companiesWording.text("bulkDeclineCompaniesDialog.declineButton", { companyCount })}
       pending={declining}
       confirmDisabled={countFailed || executiveCount === undefined}
       onConfirm={onConfirm}

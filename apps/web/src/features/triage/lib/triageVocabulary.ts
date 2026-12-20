@@ -119,6 +119,3 @@ export function removeTooltip(name: string): string {
     : companiesWording.text("triageVocabulary.removeFromThisMandate", { name });
 }
 
-export function executivesOf(count: number): string {
-  return companiesWording.text("triageVocabulary.count", { count });
-}

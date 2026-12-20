@@ -21,7 +21,6 @@ import {
 import type {
   ImportPreview,
   ImportSummary,
-  MappingSource,
   ProposedColumnMapping,
 } from "../api/importTypes";
 import { companiesWording } from "../wording";
@@ -40,11 +39,6 @@ const LABEL = "font-mono text-[10px] font-semibold uppercase tracking-[0.12em] t
 
 const LINK = "rounded-[4px] text-u-accent underline transition hover:brightness-110 disabled:opacity-50";
 
-const MAPPING_SOURCE_LABELS: Record<MappingSource, string> = {
-  get exactHeaders() { return companiesWording.text("importSpreadsheetDialog.matchedByName"); },
-  get model() { return companiesWording.text("importSpreadsheetDialog.matchedByAssistant"); },
-  get headerMatcher() { return companiesWording.text("importSpreadsheetDialog.assistantUnreachable"); },
-};
 
 /**
  * Failures the sample file is an answer to. Everything else — a refused seat, a name already taken —
@@ -223,10 +217,13 @@ export function ImportSpreadsheetDialog({
       {step === "map" && preview && (
         <div className="flex flex-col gap-4">
           <p className="font-mono text-[11.5px] text-u-text3">
-            {preview.fileName} · {preview.rowCount} {companiesWording.text("importSpreadsheetDialog.rowCount", { rowCount: preview.rowCount })} ·{" "}
             {/* Said plainly rather than hidden: the three differ in how far they are worth trusting,
                 and a user who knows which one answered knows how hard to look at the rows below. */}
-            {MAPPING_SOURCE_LABELS[preview.mappingSource]}
+            {companiesWording.text("importSpreadsheetDialog.previewLine", {
+              file: preview.fileName,
+              count: preview.rowCount,
+              source: preview.mappingSource,
+            })}
           </p>
 
           {/* Only where it is actually the fix: a file built from the template maps with no assistant
@@ -545,7 +542,7 @@ function TemplateLine({
 }) {
   return (
     <p className="font-mono text-[11.5px] text-u-text3">
-      {companiesWording.rich("importSpreadsheetDialog.leadButtonDownloadASample", { lead }, {
+      {companiesWording.rich("importSpreadsheetDialog.downloadSampleLead", { lead }, {
         button: (chunks) => <button type="button" onClick={onDownload} disabled={pending} className={LINK}>{chunks}</button>,
       })}
     </p>

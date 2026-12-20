@@ -175,13 +175,10 @@ function runningLine(queued: ImportEnrichmentQueued, progress: ImportEnrichmentP
 }
 
 function finishedLine(progress: ImportEnrichmentProgress): string {
-  const enriched = progress.researched + progress.alreadyResearched;
-  const parts = [companiesWording.text("importEnrichmentChoice.enrichedCount", { count: enriched })];
-  if (progress.notFound > 0) parts.push(companiesWording.text("importEnrichmentChoice.notFoundNotFoundOnLinkedIn", { notFound: progress.notFound }));
-  if (progress.overAllowance > 0) parts.push(companiesWording.text("importEnrichmentChoice.overAllowancePastThisMonthsLookups", {
+  return companiesWording.text("importEnrichmentChoice.finished", {
+    enriched: progress.researched + progress.alreadyResearched,
+    notFound: progress.notFound,
     overAllowance: progress.overAllowance,
-  }));
-  const skipped = progress.refused + progress.unavailable + progress.failed;
-  if (skipped > 0) parts.push(companiesWording.text("importEnrichmentChoice.skippedCount", { count: skipped }));
-  return companiesWording.text("importEnrichmentChoice.enrichmentFinishedParts", { parts: parts.join(", ") });
+    skipped: progress.refused + progress.unavailable + progress.failed,
+  });
 }

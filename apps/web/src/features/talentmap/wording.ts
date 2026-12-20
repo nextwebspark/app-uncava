@@ -55,9 +55,9 @@ export const talentMapWording = defineWording(
     "talentMapTree.mapping": { kind: "control", area: "Talent map tree", text: "Mapping" },
     "talentMapTree.collapseName": { kind: "control", area: "Talent map tree", text: "Collapse {name}" },
     "talentMapTree.expandName": { kind: "control", area: "Talent map tree", text: "Expand {name}" },
-    "common.executivesCount": {
+    "talentMapTree.executivesCount": {
       kind: "control",
-      area: "Shared",
+      area: "Talent map tree",
       text: "{executivesCount, plural, one {# exec} other {# execs}}",
     },
     "talentMapTree.noLocation": { kind: "control", area: "Talent map tree", text: "No location" },
@@ -94,19 +94,24 @@ export const talentMapWording = defineWording(
     "talentMapView.loadingMap": { kind: "control", area: "Talent map view", text: "Loading map" },
     "talentMapTree.companyCount": {
       kind: "control",
-      area: "Talent map",
+      area: "Talent map tree",
       text: "{count, plural, one {# company} other {# companies}}",
     },
-    "talentMapTree.otherCountry": { kind: "control", area: "Talent map", text: "Other" },
+    "talentMapTree.otherCountry": { kind: "control", area: "Talent map tree", text: "Other" },
     "talentMapPopup.executivesMapped": {
       kind: "control",
-      area: "Talent map",
+      area: "Talent map popup",
       text: "{count, plural, one {# executive mapped} other {# executives mapped}}",
     },
     "talentMapView.locatingPlaces": {
       kind: "control",
-      area: "Talent map",
+      area: "Talent map view",
       text: "Locating {count, plural, one {# place} other {# places}}…",
+    },
+    "talentMapFeatures.hoverLabel": {
+      kind: "control",
+      area: "Talent map features",
+      text: "{company} · {count, plural, one {# exec} other {# execs}}",
     },
   },
 );

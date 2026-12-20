@@ -1,3 +1,4 @@
+import { formatJustNow } from "../../../lib/language/format";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
 import { Navigate, useLocation, useOutletContext, useParams, useSearchParams } from "react-router-dom";
@@ -87,13 +88,6 @@ import { useExecutivesVisit } from "../lib/useExecutivesVisit";
 import { useOpenRecord } from "../lib/useOpenRecord";
 import { useProjectStream, type ProjectStreamKind } from "../../../lib/useProjectStream";
 import { companiesWording } from "../wording";
-
-/**
- * The grid's built-in columns for the layout hook. A mandate's own custom columns are deliberately
- * absent: `useGridLayout` is keyed per user and per grid, *not* per project — a column layout is a
- * working habit rather than a property of one mandate — so remembering a width for a column only one
- * project has would carry a phantom into every other project's grid.
- */
 
 /** A stable empty array: a fresh `[]` per render would rebuild every column def on every render. */
 const EMPTY_CUSTOM_COLUMNS: CustomColumn[] = [];
@@ -359,6 +353,10 @@ function TriageStage() {
     project.id,
     defaultVisibility,
   );
+  // The grid's built-in columns for the layout hook. A mandate's own custom columns are deliberately
+  // absent: `useGridLayout` is keyed per user and per grid, *not* per project — a column layout is a
+  // working habit rather than a property of one mandate — so remembering a width for a column only one
+  // project has would carry a phantom into every other project's grid.
   const triageLayoutColumns = useMemo(() => layoutColumnsOf(createTriageCompanyColumns([])), []);
   const [layout, setLayout] = useGridLayout("companies", triageLayoutColumns);
   const hideableColumns = useMemo(
@@ -841,7 +839,7 @@ function TriageStage() {
         executives > 0
           ? companiesWording.text("triageStagePage.andRemovedFromThisMandateToast", {
             companyName: company.companyName,
-            executives: executives,
+            executives,
           })
           : companiesWording.text("triageStagePage.removedFromThisMandateToast", { companyName: company.companyName }),
       );
@@ -1034,7 +1032,7 @@ function TriageStage() {
             key: "columns",
             label: companiesWording.text("triageStagePage.showHideColumns"),
             icon: ICONS.columns,
-            badge: hiddenColumnCount > 0 ? companiesWording.text("triageStagePage.hiddenColumnCountHidden", { hiddenColumnCount }) : undefined,
+            badge: hiddenColumnCount > 0 ? companiesWording.text("triageStagePage.hiddenColumns", { hiddenColumnCount }) : undefined,
             panel: () => (
               <ColumnPickerList
                 columns={hideableColumns}
@@ -1089,7 +1087,7 @@ function TriageStage() {
             label: companiesWording.text("triageStagePage.addToSequence"),
             icon: ICONS.outreach,
             disabled: ticked === 0,
-            hint: ticked > 0 ? companiesWording.text("triageStagePage.tickedTicked", { ticked }) : companiesWording.text("triageStagePage.tickExecutivesFirst2"),
+            hint: ticked > 0 ? companiesWording.text("triageStagePage.tickedCount", { ticked }) : companiesWording.text("triageStagePage.tickExecutivesFirst"),
             onSelect: enrolTicked,
           },
         ],
@@ -1217,7 +1215,7 @@ function TriageStage() {
           view === "table" || isRecordView ? (
             <GridFilterButton
               filters={columnFilters}
-              resultLabel={totalCount === undefined ? undefined : companiesWording.text("triageStagePage.totalCountTotalCount", { totalCount })}
+              resultLabel={totalCount === undefined ? undefined : companiesWording.text("triageStagePage.totalCount", { totalCount })}
             />
           ) : undefined
         }
@@ -1437,7 +1435,7 @@ function TriageStage() {
         {tickedChangesOffered && tickedHere.length > 0 && (
           <SelectionActionBar
             count={tickedHere.length}
-            noun={companiesWording.text("triageStagePage.company2")}
+            noun={companiesWording.text("triageStagePage.companyNoun")}
             plural={companiesWording.text("triageStagePage.companies")}
             onClear={lineSelection.clear}
           >
@@ -1687,7 +1685,7 @@ interface OpenCompany {
 /** "4 companies · 6 executives found · 2 hours ago", or how far a search in progress has got. */
 function lastSearchSummary(run: SourcingRun): string {
   if (run.status === "QUEUED" || run.status === "RUNNING") {
-    return companiesWording.text("triageStagePage.searchingCompaniesCompaniesDoneDone", {
+    return companiesWording.text("triageStagePage.searching", {
       companies: run.companiesTotal,
       companiesDone: run.companiesDone,
     });
@@ -1696,6 +1694,6 @@ function lastSearchSummary(run: SourcingRun): string {
   return companiesWording.text("triageStagePage.lastSearch", {
     companies: run.companiesTotal,
     people: run.suggested,
-    when: isActiveNow(at) ? companiesWording.text("triageStagePage.justNow") : formatRelativeTime(at),
+    when: isActiveNow(at) ? formatJustNow("just now") : formatRelativeTime(at),
   });
 }

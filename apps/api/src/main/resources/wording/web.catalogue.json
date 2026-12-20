@@ -12209,11 +12209,11 @@
       "text": "Back to universe brings the companies and everyone at them back."
     },
     {
-      "key": "companies.bulkDeclineCompaniesDialog.companyCount",
+      "key": "companies.bulkDeclineCompaniesDialog.declineButton",
       "page": "Companies",
       "area": "Bulk decline companies dialog",
       "kind": "control",
-      "text": "{companyCount, plural, one {Decline company} other {Decline companies}}"
+      "text": "{companyCount, plural, =1 {Decline company} other {Decline companies}}"
     },
     {
       "key": "companies.bulkDeclineCompaniesDialog.declineCompanies",
@@ -12433,7 +12433,7 @@
       "text": "Added"
     },
     {
-      "key": "companies.companyDrawer.addedBySpanAddedByNameSpan",
+      "key": "companies.companyDrawer.addedBy",
       "page": "Companies",
       "area": "Company drawer",
       "kind": "control",
@@ -12842,42 +12842,42 @@
       "key": "companies.companyNotesTab.whatWasExchangedWithThe",
       "page": "Companies",
       "area": "Company notes tab",
-      "kind": "description",
+      "kind": "control",
       "text": "What was exchanged with the company on LinkedIn…"
     },
     {
       "key": "companies.companyNotesTab.whatWasExchangedWithTheCompany",
       "page": "Companies",
       "area": "Company notes tab",
-      "kind": "description",
+      "kind": "control",
       "text": "What was exchanged with the company on WhatsApp…"
     },
     {
       "key": "companies.companyNotesTab.whatWasSentOrReceived",
       "page": "Companies",
       "area": "Company notes tab",
-      "kind": "description",
+      "kind": "control",
       "text": "What was sent or received, and the reply…"
     },
     {
       "key": "companies.companyNotesTab.whatYourTeamShouldKnow",
       "page": "Companies",
       "area": "Company notes tab",
-      "kind": "description",
+      "kind": "control",
       "text": "What your team should know about this company…"
     },
     {
       "key": "companies.companyNotesTab.whereYouMetWhatCame",
       "page": "Companies",
       "area": "Company notes tab",
-      "kind": "description",
+      "kind": "control",
       "text": "Where you met, what came out of it…"
     },
     {
       "key": "companies.companyNotesTab.whoYouSpokeToThere",
       "page": "Companies",
       "area": "Company notes tab",
-      "kind": "description",
+      "kind": "control",
       "text": "Who you spoke to there, and what happens next…"
     },
     {
@@ -12905,7 +12905,7 @@
       "key": "companies.declineCompanyDialog.hasExecutives",
       "page": "Companies",
       "area": "Decline company dialog",
-      "kind": "description",
+      "kind": "dialog",
       "text": "{companyName} has {executives, plural, one {# executive} other {# executives}}. {executives, plural, =1 {They are} other {All of them are}} declined with it."
     },
     {
@@ -12916,25 +12916,11 @@
       "text": "All {label}"
     },
     {
-      "key": "companies.importEnrichmentChoice.enrichedCount",
-      "page": "Companies",
-      "area": "Import enrichment choice",
-      "kind": "control",
-      "text": "{count} enriched"
-    },
-    {
       "key": "companies.importEnrichmentChoice.enriching",
       "page": "Companies",
-      "area": "Import enrichment choice",
+      "area": "Import choice",
       "kind": "description",
       "text": "Enriching {what, select, both {{people, plural, one {# person} other {# people}} and {companies, plural, one {# company} other {# companies}}} people {{people, plural, one {# person} other {# people}}} other {{companies, plural, one {# company} other {# companies}}}} from LinkedIn."
-    },
-    {
-      "key": "companies.importEnrichmentChoice.enrichmentFinishedParts",
-      "page": "Companies",
-      "area": "Import choice",
-      "kind": "control",
-      "text": "Enrichment finished: {parts}."
     },
     {
       "key": "companies.importEnrichmentChoice.filesWithMoreThanLinkedin",
@@ -12951,9 +12937,16 @@
       "text": "Fills empty fields only — what your file says is kept. Looks up up to {what, select, both {{profiles, plural, one {# profile} other {# profiles}} and {companies, plural, one {# company} other {# companies}}} profiles {{profiles, plural, one {# profile} other {# profiles}}} other {{companies, plural, one {# company} other {# companies}}}}. Your workspace is responsible for telling these people their profile was looked up."
     },
     {
+      "key": "companies.importEnrichmentChoice.finished",
+      "page": "Companies",
+      "area": "Import choice",
+      "kind": "description",
+      "text": "Enrichment finished: {enriched} enriched{notFound, plural, =0 {} other {, # not found on LinkedIn}}{overAllowance, plural, =0 {} other {, # past this month's lookups}}{skipped, plural, =0 {} other {, # skipped}}."
+    },
+    {
       "key": "companies.importEnrichmentChoice.gridUpdates",
       "page": "Companies",
-      "area": "Import enrichment choice",
+      "area": "Import choice",
       "kind": "description",
       "text": "The grid updates as each one lands."
     },
@@ -12967,7 +12960,7 @@
     {
       "key": "companies.importEnrichmentChoice.lookedUp",
       "page": "Companies",
-      "area": "Import enrichment choice",
+      "area": "Import choice",
       "kind": "description",
       "text": "{done} of {total} looked up."
     },
@@ -12979,39 +12972,11 @@
       "text": "Map a LinkedIn column to enrich."
     },
     {
-      "key": "companies.importEnrichmentChoice.notFoundNotFoundOnLinkedIn",
-      "page": "Companies",
-      "area": "Import choice",
-      "kind": "description",
-      "text": "{notFound} not found on LinkedIn"
-    },
-    {
       "key": "companies.importEnrichmentChoice.onlyLookupsAreLeftThis",
       "page": "Companies",
       "area": "Import choice",
       "kind": "error",
       "text": "Only {allowanceLeft} lookups are left this month — untick enrichment or import fewer rows."
-    },
-    {
-      "key": "companies.importEnrichmentChoice.overAllowancePastThisMonthsLookups",
-      "page": "Companies",
-      "area": "Import choice",
-      "kind": "description",
-      "text": "{overAllowance} past this month's lookups"
-    },
-    {
-      "key": "companies.importEnrichmentChoice.skippedCount",
-      "page": "Companies",
-      "area": "Import enrichment choice",
-      "kind": "control",
-      "text": "{count} skipped"
-    },
-    {
-      "key": "companies.importSpreadsheetDialog.assistantUnreachable",
-      "page": "Companies",
-      "area": "Import spreadsheet dialog",
-      "kind": "control",
-      "text": "the assistant could not be reached — matched by header name, so check these"
     },
     {
       "key": "companies.importSpreadsheetDialog.cancel",
@@ -13105,6 +13070,13 @@
       "text": "Download a sample file"
     },
     {
+      "key": "companies.importSpreadsheetDialog.downloadSampleLead",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "dialog",
+      "text": "{lead} <button>Download a sample file</button> with this mandate's columns already in it."
+    },
+    {
       "key": "companies.importSpreadsheetDialog.importAnother",
       "page": "Companies",
       "area": "Import spreadsheet dialog",
@@ -13138,27 +13110,6 @@
       "area": "Import spreadsheet dialog",
       "kind": "control",
       "text": "Kind of value in the new column for \"{header}\""
-    },
-    {
-      "key": "companies.importSpreadsheetDialog.leadButtonDownloadASample",
-      "page": "Companies",
-      "area": "Import spreadsheet dialog",
-      "kind": "description",
-      "text": "{lead} <button>Download a sample file</button> with this mandate's columns already in it."
-    },
-    {
-      "key": "companies.importSpreadsheetDialog.matchedByAssistant",
-      "page": "Companies",
-      "area": "Import spreadsheet dialog",
-      "kind": "control",
-      "text": "columns matched by the assistant"
-    },
-    {
-      "key": "companies.importSpreadsheetDialog.matchedByName",
-      "page": "Companies",
-      "area": "Import spreadsheet dialog",
-      "kind": "control",
-      "text": "every column matched by name"
     },
     {
       "key": "companies.importSpreadsheetDialog.nameOfTheNewColumn",
@@ -13231,6 +13182,13 @@
       "text": "Person"
     },
     {
+      "key": "companies.importSpreadsheetDialog.previewLine",
+      "page": "Companies",
+      "area": "Import spreadsheet dialog",
+      "kind": "control",
+      "text": "{file} · {count, plural, one {# row} other {# rows}} · {source, select, exactHeaders {every column matched by name} model {columns matched by the assistant} other {the assistant could not be reached — matched by header name, so check these}}"
+    },
+    {
       "key": "companies.importSpreadsheetDialog.ratherStartFromAFile",
       "page": "Companies",
       "area": "Import spreadsheet dialog",
@@ -13243,13 +13201,6 @@
       "area": "Import spreadsheet dialog",
       "kind": "control",
       "text": "Reading {name}…"
-    },
-    {
-      "key": "companies.importSpreadsheetDialog.rowCount",
-      "page": "Companies",
-      "area": "Import spreadsheet dialog",
-      "kind": "control",
-      "text": "{rowCount, plural, one {row} other {rows}}"
     },
     {
       "key": "companies.importSpreadsheetDialog.rowRowNumber",
@@ -13472,8 +13423,8 @@
       "key": "companies.removeCompanyDialog.hasExecutives",
       "page": "Companies",
       "area": "Remove company dialog",
-      "kind": "description",
-      "text": "{companyName} has {executives, plural, =1 {1 executive} other {# executives}}. Removing the company removes {executives, plural, =1 {them} other {all of them}} from this position too."
+      "kind": "dialog",
+      "text": "{companyName} has {executives, plural, one {# executive} other {# executives}}. Removing the company removes {executives, plural, =1 {them} other {all of them}} from this position too."
     },
     {
       "key": "companies.removeCompanyDialog.removeCompanyName",
@@ -13679,20 +13630,6 @@
       "text": "Add note"
     },
     {
-      "key": "companies.triageCompanyColumns.countCount",
-      "page": "Companies",
-      "area": "Company columns",
-      "kind": "control",
-      "text": "{count, plural, one {# note} other {# notes}} on {companyName}"
-    },
-    {
-      "key": "companies.triageCompanyColumns.countCountPluralOneNoteOtherNotes",
-      "page": "Companies",
-      "area": "Company columns",
-      "kind": "control",
-      "text": "{count, plural, one {# note} other {# notes}}"
-    },
-    {
       "key": "companies.triageCompanyColumns.executiveAddedByName",
       "page": "Companies",
       "area": "Company columns",
@@ -13700,11 +13637,25 @@
       "text": "Executive added by {name}"
     },
     {
+      "key": "companies.triageCompanyColumns.executiveCount",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "{count, plural, one {# note} other {# notes}} on {companyName}"
+    },
+    {
       "key": "companies.triageCompanyColumns.labelCompanyNameAndEveryoneAt",
       "page": "Companies",
       "area": "Company columns",
       "kind": "control",
       "text": "{label}: {companyName} and everyone at it"
+    },
+    {
+      "key": "companies.triageCompanyColumns.moveAria",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "{label}: {name}"
     },
     {
       "key": "companies.triageCompanyColumns.noEmployerNamed",
@@ -13719,6 +13670,13 @@
       "area": "Company columns",
       "kind": "control",
       "text": "No executive found at {companyName} — search again"
+    },
+    {
+      "key": "companies.triageCompanyColumns.noteCount",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "{count, plural, one {# note} other {# notes}}"
     },
     {
       "key": "companies.triageCompanyColumns.notInUniverse",
@@ -13896,13 +13854,6 @@
       "text": "Company"
     },
     {
-      "key": "companies.triageStagePage.company2",
-      "page": "Companies",
-      "area": "Stage page",
-      "kind": "control",
-      "text": "company"
-    },
-    {
       "key": "companies.triageStagePage.companyAndExecutivesMovedToDeclinedToast",
       "page": "Companies",
       "area": "Stage page",
@@ -13943,6 +13894,13 @@
       "area": "Stage page",
       "kind": "toast",
       "text": "{companyName} moved to the universe"
+    },
+    {
+      "key": "companies.triageStagePage.companyNoun",
+      "page": "Companies",
+      "area": "Stage page",
+      "kind": "control",
+      "text": "company"
     },
     {
       "key": "companies.triageStagePage.consentRegister",
@@ -14053,14 +14011,14 @@
       "key": "companies.triageStagePage.filterByCompanyName",
       "page": "Companies",
       "area": "Stage page",
-      "kind": "description",
+      "kind": "control",
       "text": "Filter by company name"
     },
     {
       "key": "companies.triageStagePage.filterByExecutiveName",
       "page": "Companies",
       "area": "Stage page",
-      "kind": "description",
+      "kind": "control",
       "text": "Filter by executive name"
     },
     {
@@ -14120,7 +14078,7 @@
       "text": "{fullName} removed from this mandate"
     },
     {
-      "key": "companies.triageStagePage.hiddenColumnCountHidden",
+      "key": "companies.triageStagePage.hiddenColumns",
       "page": "Companies",
       "area": "Stage page",
       "kind": "control",
@@ -14132,13 +14090,6 @@
       "area": "Stage page",
       "kind": "control",
       "text": "Import spreadsheet…"
-    },
-    {
-      "key": "companies.triageStagePage.justNow",
-      "page": "Companies",
-      "area": "Stage page",
-      "kind": "control",
-      "text": "just now"
     },
     {
       "key": "companies.triageStagePage.labelCompanies",
@@ -14239,7 +14190,7 @@
       "text": "Search companies, executives, notes…"
     },
     {
-      "key": "companies.triageStagePage.searchingCompaniesCompaniesDoneDone",
+      "key": "companies.triageStagePage.searching",
       "page": "Companies",
       "area": "Stage page",
       "kind": "control",
@@ -14323,7 +14274,7 @@
       "text": "{companies, plural, one {# company} other {# companies}} removed from this mandate"
     },
     {
-      "key": "companies.triageStagePage.tickedTicked",
+      "key": "companies.triageStagePage.tickedCount",
       "page": "Companies",
       "area": "Stage page",
       "kind": "control",
@@ -14334,13 +14285,6 @@
       "page": "Companies",
       "area": "Stage page",
       "kind": "description",
-      "text": "Tick executives first"
-    },
-    {
-      "key": "companies.triageStagePage.tickExecutivesFirst2",
-      "page": "Companies",
-      "area": "Stage page",
-      "kind": "control",
       "text": "Tick executives first"
     },
     {
@@ -14358,7 +14302,7 @@
       "text": "Tick up to {companies, plural, one {# company} other {# companies}} to find executives there"
     },
     {
-      "key": "companies.triageStagePage.totalCountTotalCount",
+      "key": "companies.triageStagePage.totalCount",
       "page": "Companies",
       "area": "Stage page",
       "kind": "control",
@@ -14433,13 +14377,6 @@
       "area": "Vocabulary",
       "kind": "control",
       "text": "Assistant"
-    },
-    {
-      "key": "companies.triageVocabulary.count",
-      "page": "Companies",
-      "area": "Vocabulary",
-      "kind": "control",
-      "text": "{count, plural, one {# executive} other {# executives}}"
     },
     {
       "key": "companies.triageVocabulary.decline",
@@ -28550,28 +28487,28 @@
       "key": "pipeline.pipelineControls.processingIsRestrictedTheyreHidden",
       "page": "Pipeline",
       "area": "Pipeline controls",
-      "kind": "control",
+      "kind": "description",
       "text": "Processing is restricted. They're hidden from {clientName} until it's lifted."
     },
     {
       "key": "pipeline.pipelineControls.theyAskedNotToBe",
       "page": "Pipeline",
       "area": "Pipeline controls",
-      "kind": "control",
+      "kind": "description",
       "text": "They asked not to be contacted, so they're hidden from {clientName}."
     },
     {
       "key": "pipeline.pipelineControls.theySaidNoToBeing",
       "page": "Pipeline",
       "area": "Pipeline controls",
-      "kind": "control",
+      "kind": "description",
       "text": "They said no to being shared with {clientName}. They stay hidden until they say yes."
     },
     {
       "key": "pipeline.pipelineControls.theyWithdrewTheirConsentTo",
       "page": "Pipeline",
       "area": "Pipeline controls",
-      "kind": "control",
+      "kind": "description",
       "text": "They withdrew their consent to be shared with {clientName}. They stay hidden until they say yes."
     },
     {
@@ -28613,7 +28550,7 @@
       "key": "pipeline.pipelineView.checkingYourMailbox",
       "page": "Pipeline",
       "area": "Pipeline view",
-      "kind": "control",
+      "kind": "description",
       "text": "Checking your mailbox…"
     },
     {
@@ -28708,11 +28645,18 @@
       "text": "Click to record their answer"
     },
     {
+      "key": "pipeline.positionConsent.declinedHiddenTitle",
+      "page": "Pipeline",
+      "area": "Position consent",
+      "kind": "description",
+      "text": "They declined{dated, select, yes { on {date}} other {}}. Declined hides them from every client until an admin undoes it."
+    },
+    {
       "key": "pipeline.positionConsent.ends",
       "page": "Pipeline",
       "area": "Position consent",
       "kind": "control",
-      "text": "{start, select, yes {Ends {month}} other {ends {month}}}"
+      "text": "ends {month}"
     },
     {
       "key": "pipeline.positionConsent.inAMeeting",
@@ -28725,7 +28669,7 @@
       "key": "pipeline.positionConsent.inAMessage",
       "page": "Pipeline",
       "area": "Position consent",
-      "kind": "error",
+      "kind": "control",
       "text": "In a message"
     },
     {
@@ -28740,14 +28684,14 @@
       "page": "Pipeline",
       "area": "Position consent",
       "kind": "control",
-      "text": "{start, select, yes {Lapses {date} if unanswered} other {lapses {date} if unanswered}}"
+      "text": "Lapses {date} if unanswered"
     },
     {
       "key": "pipeline.positionConsent.neverEndsHiddenFromEvery",
       "page": "Pipeline",
       "area": "Position consent",
       "kind": "description",
-      "text": "{start, select, yes {Never ends · hidden from every client} other {never ends · hidden from every client}}"
+      "text": "never ends · hidden from every client"
     },
     {
       "key": "pipeline.positionConsent.notAskedYet",
@@ -28767,7 +28711,7 @@
       "key": "pipeline.positionConsent.onTheConsentPage",
       "page": "Pipeline",
       "area": "Position consent",
-      "kind": "description",
+      "kind": "control",
       "text": "On the consent page"
     },
     {
@@ -28778,18 +28722,11 @@
       "text": "Recorded"
     },
     {
-      "key": "pipeline.positionConsent.theyDeclinedValueDeclinedHides",
-      "page": "Pipeline",
-      "area": "Position consent",
-      "kind": "control",
-      "text": "They declined{dated, select, yes { on {date}} other {}}. Declined hides them from every client until an admin undoes it."
-    },
-    {
       "key": "pipeline.positionConsent.whileThePositionTitleSearchIs",
       "page": "Pipeline",
       "area": "Position consent",
       "kind": "description",
-      "text": "{start, select, yes {While the {positionTitle} search is open, and 12 months after} other {while the {positionTitle} search is open, and 12 months after}}"
+      "text": "while the {positionTitle} search is open, and 12 months after"
     },
     {
       "key": "pipeline.scheduleCallLauncher.bookAMeetingWithFullName",
@@ -42932,11 +42869,11 @@
       "text": "{name} updated"
     },
     {
-      "key": "talentMap.common.executivesCount",
+      "key": "talentMap.talentMapFeatures.hoverLabel",
       "page": "Talent map",
-      "area": "Shared",
+      "area": "Talent map features",
       "kind": "control",
-      "text": "{executivesCount, plural, one {# exec} other {# execs}}"
+      "text": "{company} · {count, plural, one {# exec} other {# execs}}"
     },
     {
       "key": "talentMap.talentMapGlobe.fitToMapping",
@@ -42990,7 +42927,7 @@
     {
       "key": "talentMap.talentMapPopup.executivesMapped",
       "page": "Talent map",
-      "area": "Talent map",
+      "area": "Talent map popup",
       "kind": "control",
       "text": "{count, plural, one {# executive mapped} other {# executives mapped}}"
     },
@@ -43004,9 +42941,16 @@
     {
       "key": "talentMap.talentMapTree.companyCount",
       "page": "Talent map",
-      "area": "Talent map",
+      "area": "Talent map tree",
       "kind": "control",
       "text": "{count, plural, one {# company} other {# companies}}"
+    },
+    {
+      "key": "talentMap.talentMapTree.executivesCount",
+      "page": "Talent map",
+      "area": "Talent map tree",
+      "kind": "control",
+      "text": "{executivesCount, plural, one {# exec} other {# execs}}"
     },
     {
       "key": "talentMap.talentMapTree.expandName",
@@ -43053,7 +42997,7 @@
     {
       "key": "talentMap.talentMapTree.otherCountry",
       "page": "Talent map",
-      "area": "Talent map",
+      "area": "Talent map tree",
       "kind": "control",
       "text": "Other"
     },
@@ -43137,7 +43081,7 @@
     {
       "key": "talentMap.talentMapView.locatingPlaces",
       "page": "Talent map",
-      "area": "Talent map",
+      "area": "Talent map view",
       "kind": "control",
       "text": "Locating {count, plural, one {# place} other {# places}}…"
     },

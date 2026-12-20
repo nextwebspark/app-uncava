@@ -304,7 +304,7 @@ const NodeRow = memo(function NodeRow({
         <span className="block truncate ps-3.5 text-[11.5px] text-u-text3">
           {isCompany
             ? [
-                talentMapWording.text("common.executivesCount", { executivesCount: node.executives.length }),
+                talentMapWording.text("talentMapTree.executivesCount", { executivesCount: node.executives.length }),
                 node.location?.placeLabel ?? node.company.companyCity ?? (located ? null : talentMapWording.text("talentMapTree.noLocation")),
               ]
                 .filter(Boolean)

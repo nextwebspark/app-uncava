@@ -392,7 +392,7 @@ function AddedByLine({ company }: { company: TriageCompany }) {
     <span className="flex items-center gap-2 text-meta text-u-text3">
       <Avatar id={company.addedByUserId} name={company.addedByName} src={company.addedByAvatarUrl} size="sm" />
       <span>
-        {companiesWording.rich("companyDrawer.addedBySpanAddedByNameSpan", { addedByName: company.addedByName, instantDate: formatInstantDate(company.addedAt) }, {
+        {companiesWording.rich("companyDrawer.addedBy", { addedByName: company.addedByName, instantDate: formatInstantDate(company.addedAt) }, {
           span: (chunks) => <span className="font-medium text-u-text2">{chunks}</span>,
         })}
       </span>

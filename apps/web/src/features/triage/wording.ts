@@ -495,10 +495,10 @@ export const companiesWording = defineWording(
       area: "Bulk decline companies dialog",
       text: "Decline {companies, plural, one {# company} other {# companies}}?",
     },
-    "bulkDeclineCompaniesDialog.companyCount": {
+    "bulkDeclineCompaniesDialog.declineButton": {
       kind: "control",
       area: "Bulk decline companies dialog",
-      text: "{companyCount, plural, one {Decline company} other {Decline companies}}",
+      text: "{companyCount, plural, =1 {Decline company} other {Decline companies}}",
     },
     "bulkRemoveCompaniesDialog.removeCompanies": {
       kind: "control",
@@ -561,7 +561,7 @@ export const companiesWording = defineWording(
     "companyDrawer.remove": { kind: "control", area: "Company drawer", text: "Remove" },
     "companyDrawer.yourColumns": { kind: "control", area: "Company drawer", text: "Your columns" },
     "companyDrawer.save": { kind: "control", area: "Company drawer", text: "Save" },
-    "companyDrawer.addedBySpanAddedByNameSpan": {
+    "companyDrawer.addedBy": {
       kind: "control",
       area: "Company drawer",
       text: "Added by <span>{addedByName}</span> · {instantDate}",
@@ -616,32 +616,32 @@ export const companiesWording = defineWording(
     "companyFactsSections.founded": { kind: "control", area: "Company facts sections", text: "Founded" },
     "companyFactsSections.sector": { kind: "control", area: "Company facts sections", text: "Sector" },
     "companyNotesTab.whatYourTeamShouldKnow": {
-      kind: "description",
+      kind: "control",
       area: "Company notes tab",
       text: "What your team should know about this company…",
     },
     "companyNotesTab.whoYouSpokeToThere": {
-      kind: "description",
+      kind: "control",
       area: "Company notes tab",
       text: "Who you spoke to there, and what happens next…",
     },
     "companyNotesTab.whereYouMetWhatCame": {
-      kind: "description",
+      kind: "control",
       area: "Company notes tab",
       text: "Where you met, what came out of it…",
     },
     "companyNotesTab.whatWasSentOrReceived": {
-      kind: "description",
+      kind: "control",
       area: "Company notes tab",
       text: "What was sent or received, and the reply…",
     },
     "companyNotesTab.whatWasExchangedWithThe": {
-      kind: "description",
+      kind: "control",
       area: "Company notes tab",
       text: "What was exchanged with the company on LinkedIn…",
     },
     "companyNotesTab.whatWasExchangedWithTheCompany": {
-      kind: "description",
+      kind: "control",
       area: "Company notes tab",
       text: "What was exchanged with the company on WhatsApp…",
     },
@@ -658,21 +658,6 @@ export const companiesWording = defineWording(
       kind: "control",
       area: "Import choice",
       text: "I'm okay with enriching people and companies from LinkedIn",
-    },
-    "importEnrichmentChoice.notFoundNotFoundOnLinkedIn": {
-      kind: "description",
-      area: "Import choice",
-      text: "{notFound} not found on LinkedIn",
-    },
-    "importEnrichmentChoice.overAllowancePastThisMonthsLookups": {
-      kind: "description",
-      area: "Import choice",
-      text: "{overAllowance} past this month's lookups",
-    },
-    "importEnrichmentChoice.enrichmentFinishedParts": {
-      kind: "control",
-      area: "Import choice",
-      text: "Enrichment finished: {parts}.",
     },
     "importSpreadsheetDialog.text": { kind: "control", area: "Import spreadsheet dialog", text: "Text" },
     "importSpreadsheetDialog.number": { kind: "control", area: "Import spreadsheet dialog", text: "Number" },
@@ -703,11 +688,6 @@ export const companiesWording = defineWording(
       kind: "control",
       area: "Import spreadsheet dialog",
       text: "Reading {name}…",
-    },
-    "importSpreadsheetDialog.rowCount": {
-      kind: "control",
-      area: "Import spreadsheet dialog",
-      text: "{rowCount, plural, one {row} other {rows}}",
     },
     "importSpreadsheetDialog.columnInYourFile": {
       kind: "control",
@@ -767,8 +747,8 @@ export const companiesWording = defineWording(
       text: "Import another",
     },
     "importSpreadsheetDialog.done": { kind: "control", area: "Import spreadsheet dialog", text: "Done" },
-    "importSpreadsheetDialog.leadButtonDownloadASample": {
-      kind: "description",
+    "importSpreadsheetDialog.downloadSampleLead": {
+      kind: "dialog",
       area: "Import spreadsheet dialog",
       text: "{lead} <button>Download a sample file</button> with this mandate's columns already in it.",
     },
@@ -886,7 +866,7 @@ export const companiesWording = defineWording(
       area: "Company columns",
       text: "Status for {fullName}",
     },
-    "triageCompanyColumns.countCount": {
+    "triageCompanyColumns.executiveCount": {
       kind: "control",
       area: "Company columns",
       text: "{count, plural, one {# note} other {# notes}} on {companyName}",
@@ -896,7 +876,7 @@ export const companiesWording = defineWording(
       area: "Company columns",
       text: "Add a note on {companyName}",
     },
-    "triageCompanyColumns.countCountPluralOneNoteOtherNotes": {
+    "triageCompanyColumns.noteCount": {
       kind: "control",
       area: "Company columns",
       text: "{count, plural, one {# note} other {# notes}}",
@@ -934,11 +914,6 @@ export const companiesWording = defineWording(
     "triageVocabulary.shortlist": { kind: "control", area: "Vocabulary", text: "Shortlist" },
     "triageVocabulary.decline": { kind: "control", area: "Vocabulary", text: "Decline" },
     "common.backToUniverse": { kind: "control", area: "Shared", text: "Back to universe" },
-    "triageVocabulary.count": {
-      kind: "control",
-      area: "Vocabulary",
-      text: "{count, plural, one {# executive} other {# executives}}",
-    },
     "useCompaniesViews.table": { kind: "control", area: "Companies views", text: "Table" },
     "useCompaniesViews.map": { kind: "control", area: "Companies views", text: "Map" },
     "useCompaniesViews.pipeline": { kind: "control", area: "Companies views", text: "Pipeline" },
@@ -946,32 +921,23 @@ export const companiesWording = defineWording(
     "triageStagePage.backToLabel": { kind: "control", area: "Stage page", text: "Back to {label}" },
     "triageStagePage.layout": { kind: "control", area: "Stage page", text: "Layout" },
     "triageStagePage.showHideColumns": { kind: "control", area: "Stage page", text: "Show / hide columns" },
-    "triageStagePage.hiddenColumnCountHidden": {
-      kind: "control",
-      area: "Stage page",
-      text: "{hiddenColumnCount} hidden",
-    },
+    "triageStagePage.hiddenColumns": { kind: "control", area: "Stage page", text: "{hiddenColumnCount} hidden" },
     "triageStagePage.manageCustomColumns": { kind: "control", area: "Stage page", text: "Manage custom columns…" },
     "triageStagePage.map": { kind: "control", area: "Stage page", text: "Map" },
     "triageStagePage.executivesOnTheMap": { kind: "control", area: "Stage page", text: "Executives on the map" },
     "triageStagePage.mappingPanel": { kind: "control", area: "Stage page", text: "Mapping panel" },
     "triageStagePage.outreach": { kind: "control", area: "Stage page", text: "Outreach" },
     "triageStagePage.addToSequence": { kind: "control", area: "Stage page", text: "Add to sequence…" },
-    "triageStagePage.tickedTicked": { kind: "control", area: "Stage page", text: "{ticked} ticked" },
-    "triageStagePage.tickExecutivesFirst2": { kind: "control", area: "Stage page", text: "Tick executives first" },
+    "triageStagePage.tickedCount": { kind: "control", area: "Stage page", text: "{ticked} ticked" },
     "triageStagePage.data": { kind: "control", area: "Stage page", text: "Data" },
     "triageStagePage.importSpreadsheet": { kind: "control", area: "Stage page", text: "Import spreadsheet…" },
     "triageStagePage.exporting": { kind: "control", area: "Stage page", text: "Exporting…" },
     "triageStagePage.exportCsv": { kind: "control", area: "Stage page", text: "Export CSV" },
     "triageStagePage.consentRegister": { kind: "control", area: "Stage page", text: "Consent register" },
     "triageStagePage.company": { kind: "control", area: "Stage page", text: "Company" },
-    "triageStagePage.filterByCompanyName": { kind: "description", area: "Stage page", text: "Filter by company name" },
+    "triageStagePage.filterByCompanyName": { kind: "control", area: "Stage page", text: "Filter by company name" },
     "triageStagePage.executive": { kind: "control", area: "Stage page", text: "Executive" },
-    "triageStagePage.filterByExecutiveName": {
-      kind: "description",
-      area: "Stage page",
-      text: "Filter by executive name",
-    },
+    "triageStagePage.filterByExecutiveName": { kind: "control", area: "Stage page", text: "Filter by executive name" },
     "triageStagePage.status": { kind: "control", area: "Stage page", text: "Status" },
     "triageStagePage.searchCompaniesAndExecutives": {
       kind: "control",
@@ -983,23 +949,22 @@ export const companiesWording = defineWording(
       area: "Stage page",
       text: "Search companies, executives, notes…",
     },
-    "triageStagePage.totalCountTotalCount": {
+    "triageStagePage.totalCount": {
       kind: "control",
       area: "Stage page",
       text: "{totalCount, plural, one {# result} other {# results}}",
     },
     "triageStagePage.recordSteps": { kind: "control", area: "Stage page", text: "Record steps" },
     "triageStagePage.labelCompanies": { kind: "control", area: "Stage page", text: "{label} companies" },
-    "triageStagePage.company2": { kind: "control", area: "Stage page", text: "company" },
+    "triageStagePage.companyNoun": { kind: "control", area: "Stage page", text: "company" },
     "triageStagePage.companies": { kind: "control", area: "Stage page", text: "companies" },
     "triageStagePage.decline": { kind: "control", area: "Stage page", text: "Decline" },
     "triageStagePage.remove": { kind: "control", area: "Stage page", text: "Remove…" },
-    "triageStagePage.searchingCompaniesCompaniesDoneDone": {
+    "triageStagePage.searching": {
       kind: "control",
       area: "Stage page",
       text: "Searching {companies, plural, one {# company} other {# companies}} · {companiesDone} done",
     },
-    "triageStagePage.justNow": { kind: "control", area: "Stage page", text: "just now" },
     "triageStagePage.lastSearch": {
       kind: "control",
       area: "Stage page",
@@ -1012,29 +977,14 @@ export const companiesWording = defineWording(
       text: "{count, plural, one {# column hidden} other {# columns hidden}}",
     },
     "declineCompanyDialog.hasExecutives": {
-      kind: "description",
+      kind: "dialog",
       area: "Decline company dialog",
       text: "{companyName} has {executives, plural, one {# executive} other {# executives}}. {executives, plural, =1 {They are} other {All of them are}} declined with it.",
     },
     "removeCompanyDialog.hasExecutives": {
-      kind: "description",
+      kind: "dialog",
       area: "Remove company dialog",
-      text: "{companyName} has {executives, plural, =1 {1 executive} other {# executives}}. Removing the company removes {executives, plural, =1 {them} other {all of them}} from this position too.",
-    },
-    "importSpreadsheetDialog.matchedByName": {
-      kind: "control",
-      area: "Import spreadsheet dialog",
-      text: "every column matched by name",
-    },
-    "importSpreadsheetDialog.matchedByAssistant": {
-      kind: "control",
-      area: "Import spreadsheet dialog",
-      text: "columns matched by the assistant",
-    },
-    "importSpreadsheetDialog.assistantUnreachable": {
-      kind: "control",
-      area: "Import spreadsheet dialog",
-      text: "the assistant could not be reached — matched by header name, so check these",
+      text: "{companyName} has {executives, plural, one {# executive} other {# executives}}. Removing the company removes {executives, plural, =1 {them} other {all of them}} from this position too.",
     },
     "importSpreadsheetDialog.importRows": {
       kind: "control",
@@ -1083,28 +1033,18 @@ export const companiesWording = defineWording(
     },
     "importEnrichmentChoice.enriching": {
       kind: "description",
-      area: "Import enrichment choice",
+      area: "Import choice",
       text: "Enriching {what, select, both {{people, plural, one {# person} other {# people}} and {companies, plural, one {# company} other {# companies}}} people {{people, plural, one {# person} other {# people}}} other {{companies, plural, one {# company} other {# companies}}}} from LinkedIn.",
     },
     "importEnrichmentChoice.gridUpdates": {
       kind: "description",
-      area: "Import enrichment choice",
+      area: "Import choice",
       text: "The grid updates as each one lands.",
     },
     "importEnrichmentChoice.lookedUp": {
       kind: "description",
-      area: "Import enrichment choice",
+      area: "Import choice",
       text: "{done} of {total} looked up.",
-    },
-    "importEnrichmentChoice.enrichedCount": {
-      kind: "control",
-      area: "Import enrichment choice",
-      text: "{count} enriched",
-    },
-    "importEnrichmentChoice.skippedCount": {
-      kind: "control",
-      area: "Import enrichment choice",
-      text: "{count} skipped",
     },
     "addCompanyPanel.fromTheMarketExport": {
       kind: "control",
@@ -1141,5 +1081,16 @@ export const companiesWording = defineWording(
     "triageColumns.source": { kind: "control", area: "Company columns", text: "Source" },
     "triageColumns.addedByCompanyTitle": { kind: "control", area: "Company columns", text: "Company: {name}" },
     "triageColumns.addedByExecutiveTitle": { kind: "control", area: "Company columns", text: "Executive: {name}" },
+    "importSpreadsheetDialog.previewLine": {
+      kind: "control",
+      area: "Import spreadsheet dialog",
+      text: "{file} · {count, plural, one {# row} other {# rows}} · {source, select, exactHeaders {every column matched by name} model {columns matched by the assistant} other {the assistant could not be reached — matched by header name, so check these}}",
+    },
+    "importEnrichmentChoice.finished": {
+      kind: "description",
+      area: "Import choice",
+      text: "Enrichment finished: {enriched} enriched{notFound, plural, =0 {} other {, # not found on LinkedIn}}{overAllowance, plural, =0 {} other {, # past this month's lookups}}{skipped, plural, =0 {} other {, # skipped}}.",
+    },
+    "triageCompanyColumns.moveAria": { kind: "control", area: "Company columns", text: "{label}: {name}" },
   },
 );
