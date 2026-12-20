@@ -1310,13 +1310,6 @@
       "text": "The role has no title yet."
     },
     {
-      "key": "candidates.activityDetailDialog.aboutThePersonEveryPosition",
-      "page": "Candidates",
-      "area": "Activity detail dialog",
-      "kind": "control",
-      "text": "About the person · every position"
-    },
-    {
       "key": "candidates.activityDetailDialog.addedToProjectTitle",
       "page": "Candidates",
       "area": "Activity detail dialog",
@@ -1807,13 +1800,6 @@
       "text": "Received"
     },
     {
-      "key": "candidates.activityDetailDialog.reply",
-      "page": "Candidates",
-      "area": "Activity detail dialog",
-      "kind": "control",
-      "text": "Reply"
-    },
-    {
       "key": "candidates.activityDetailDialog.resultLabel",
       "page": "Candidates",
       "area": "Activity detail dialog",
@@ -2126,7 +2112,7 @@
       "page": "Candidates",
       "area": "Activity items",
       "kind": "control",
-      "text": "A {noun} that has since been deleted"
+      "text": "{category, select, CV {A CV that has since been deleted} COVER_LETTER {A cover letter that has since been deleted} REFERENCE {A reference that has since been deleted} CERTIFICATE {A certificate that has since been deleted} ASSESSMENT {An assessment that has since been deleted} other {A document that has since been deleted}}"
     },
     {
       "key": "candidates.activityItems.assignedTo",
@@ -2155,6 +2141,13 @@
       "area": "Activity items",
       "kind": "control",
       "text": "Cleared"
+    },
+    {
+      "key": "candidates.activityItems.documentCategory",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "{category, select, CV {CV} COVER_LETTER {Cover letter} REFERENCE {Reference} CERTIFICATE {Certificate} ASSESSMENT {Assessment} other {Document}}"
     },
     {
       "key": "candidates.activityItems.dueOn",
@@ -2248,13 +2241,6 @@
       "text": "<span>{name}</span> made {entriesCount, plural, one {# change} other {# changes}}"
     },
     {
-      "key": "candidates.activityItems.taskDone",
-      "page": "Candidates",
-      "area": "Activity items",
-      "kind": "control",
-      "text": "Done"
-    },
-    {
       "key": "candidates.activityItems.thisNoteWasDeleted",
       "page": "Candidates",
       "area": "Activity items",
@@ -2274,6 +2260,643 @@
       "area": "Activity items",
       "kind": "control",
       "text": "Why: {reason}"
+    },
+    {
+      "key": "candidates.activityPresentation.aboutThePerson",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "About the person"
+    },
+    {
+      "key": "candidates.activityPresentation.addedToASequence",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "added them to a sequence"
+    },
+    {
+      "key": "candidates.activityPresentation.addedToPosition",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "added them to {titled, select, yes {{title}} other {this position}}"
+    },
+    {
+      "key": "candidates.activityPresentation.addedToYourCandidates",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "added them to your candidates"
+    },
+    {
+      "key": "candidates.activityPresentation.afterNamedCause",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "after {actor}'s {cause, select, EMAIL_SENT {email} CALL_BOOKED {booked call} other {event}}"
+    },
+    {
+      "key": "candidates.activityPresentation.afterTheCause",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "after the {cause, select, EMAIL_SENT {email} REPLIED {reply} CALL_BOOKED {booked call} other {event}}"
+    },
+    {
+      "key": "candidates.activityPresentation.aiAssessedThem",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "had the AI assess them"
+    },
+    {
+      "key": "candidates.activityPresentation.aiSuggestedBackground",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "had the AI suggest the background"
+    },
+    {
+      "key": "candidates.activityPresentation.appliedCallChanges",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "applied changes from a call"
+    },
+    {
+      "key": "candidates.activityPresentation.askedAgainToKeepDetails",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "asked them again to keep their details on file"
+    },
+    {
+      "key": "candidates.activityPresentation.askedForConsent",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "asked for consent"
+    },
+    {
+      "key": "candidates.activityPresentation.askedForCopy",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "asked for a copy of their data"
+    },
+    {
+      "key": "candidates.activityPresentation.askedForDeletion",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "asked for their data to be deleted"
+    },
+    {
+      "key": "candidates.activityPresentation.aTask",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "A task"
+    },
+    {
+      "key": "candidates.activityPresentation.bookedACall",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "booked a call"
+    },
+    {
+      "key": "candidates.activityPresentation.bookedThroughLink",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "booked a call through the booking link"
+    },
+    {
+      "key": "candidates.activityPresentation.cancelledACall",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "cancelled a call"
+    },
+    {
+      "key": "candidates.activityPresentation.cancelledATask",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "cancelled a task"
+    },
+    {
+      "key": "candidates.activityPresentation.changedWhyTheyLeft",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "changed why they left"
+    },
+    {
+      "key": "candidates.activityPresentation.clearedDoNotContact",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "cleared do not contact"
+    },
+    {
+      "key": "candidates.activityPresentation.clearedNextAction",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "cleared the next action"
+    },
+    {
+      "key": "candidates.activityPresentation.clearedTheOwner",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "cleared the owner"
+    },
+    {
+      "key": "candidates.activityPresentation.completedATask",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "completed a task"
+    },
+    {
+      "key": "candidates.activityPresentation.consentRequestNotDelivered",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "sent a consent request that could not be delivered"
+    },
+    {
+      "key": "candidates.activityPresentation.contactCounts",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "{emails, plural, one {# email} other {# emails}}, {phones, plural, one {# phone} other {# phones}} on file"
+    },
+    {
+      "key": "candidates.activityPresentation.createdATask",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "created a task"
+    },
+    {
+      "key": "candidates.activityPresentation.deletedANote",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "deleted a note"
+    },
+    {
+      "key": "candidates.activityPresentation.deletedDocument",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "deleted {category, select, CV {a CV} COVER_LETTER {a cover letter} REFERENCE {a reference} CERTIFICATE {a certificate} ASSESSMENT {an assessment} other {a document}}"
+    },
+    {
+      "key": "candidates.activityPresentation.deletedVersion",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "deleted version {version} of {category, select, CV {the CV} COVER_LETTER {the cover letter} REFERENCE {the reference} CERTIFICATE {the certificate} ASSESSMENT {the assessment} other {the document}}"
+    },
+    {
+      "key": "candidates.activityPresentation.editedANote",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "edited a note"
+    },
+    {
+      "key": "candidates.activityPresentation.editedTheContacts",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "edited the contacts"
+    },
+    {
+      "key": "candidates.activityPresentation.editedTheProfile",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "edited the profile"
+    },
+    {
+      "key": "candidates.activityPresentation.emailedThem",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "emailed them"
+    },
+    {
+      "key": "candidates.activityPresentation.emails",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Emails"
+    },
+    {
+      "key": "candidates.activityPresentation.expectations",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Expectations"
+    },
+    {
+      "key": "candidates.activityPresentation.foundContact",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "found {channel, select, PHONE {a phone number} other {an email}}"
+    },
+    {
+      "key": "candidates.activityPresentation.handedATaskOver",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "handed a task over"
+    },
+    {
+      "key": "candidates.activityPresentation.hidFromClient",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "hid them from the client"
+    },
+    {
+      "key": "candidates.activityPresentation.liftedProcessingRestriction",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "lifted the processing restriction"
+    },
+    {
+      "key": "candidates.activityPresentation.lookedForContact",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "looked for {channel, select, PHONE {a phone number} other {an email}}"
+    },
+    {
+      "key": "candidates.activityPresentation.madeOwner",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "made {owner} the owner"
+    },
+    {
+      "key": "candidates.activityPresentation.madeSomeoneOwner",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "made someone the owner"
+    },
+    {
+      "key": "candidates.activityPresentation.madeVisibleToClient",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "made them visible to the client"
+    },
+    {
+      "key": "candidates.activityPresentation.markedAsNotified",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "marked them as notified"
+    },
+    {
+      "key": "candidates.activityPresentation.markedDoNotContact",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "marked them do not contact"
+    },
+    {
+      "key": "candidates.activityPresentation.meetings",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Meetings"
+    },
+    {
+      "key": "candidates.activityPresentation.mobilityNote",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Mobility note"
+    },
+    {
+      "key": "candidates.activityPresentation.motivation",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Motivation"
+    },
+    {
+      "key": "candidates.activityPresentation.movedACall",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "moved a call"
+    },
+    {
+      "key": "candidates.activityPresentation.movedTheStatus",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "moved the status"
+    },
+    {
+      "key": "candidates.activityPresentation.movedToStage",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "moved them to {stage}"
+    },
+    {
+      "key": "candidates.activityPresentation.name",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Name"
+    },
+    {
+      "key": "candidates.activityPresentation.nobodyRecordedWho",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "Nobody recorded who"
+    },
+    {
+      "key": "candidates.activityPresentation.noneFound",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "none found"
+    },
+    {
+      "key": "candidates.activityPresentation.noteAdded",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "{kind, select, CALL {logged a call} MEETING {logged a meeting} EMAIL {logged an email} LINKEDIN {logged a LinkedIn message} WHATSAPP {logged a WhatsApp message} other {wrote a note}}"
+    },
+    {
+      "key": "candidates.activityPresentation.objectedFromPrivacyPage",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "objected from their privacy page"
+    },
+    {
+      "key": "candidates.activityPresentation.pipeline",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Pipeline"
+    },
+    {
+      "key": "candidates.activityPresentation.privacyNoticeNotDelivered",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "sent a privacy notice that could not be delivered"
+    },
+    {
+      "key": "candidates.activityPresentation.putLawfulBasisBack",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "put the lawful basis back on the workspace default"
+    },
+    {
+      "key": "candidates.activityPresentation.recordedLawfulBasis",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "recorded {basis, select, CONSENT {consent} CONTRACT {a contract} other {legitimate interest}} as the lawful basis"
+    },
+    {
+      "key": "candidates.activityPresentation.recordedObjection",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "recorded an objection: do not contact"
+    },
+    {
+      "key": "candidates.activityPresentation.removedATag",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "removed a tag"
+    },
+    {
+      "key": "candidates.activityPresentation.removedFromPosition",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "removed them from {titled, select, yes {{title}} other {this position}}"
+    },
+    {
+      "key": "candidates.activityPresentation.reopenedATask",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "reopened a task"
+    },
+    {
+      "key": "candidates.activityPresentation.replied",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "replied"
+    },
+    {
+      "key": "candidates.activityPresentation.repliedToTheSequence",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "replied to the sequence"
+    },
+    {
+      "key": "candidates.activityPresentation.replyToSequence",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Reply to {sequence}"
+    },
+    {
+      "key": "candidates.activityPresentation.researchedTheProfile",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "researched the profile"
+    },
+    {
+      "key": "candidates.activityPresentation.restoredANote",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "restored a note"
+    },
+    {
+      "key": "candidates.activityPresentation.restrictedProcessing",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "restricted processing"
+    },
+    {
+      "key": "candidates.activityPresentation.reviewedTheAssessment",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "reviewed the assessment"
+    },
+    {
+      "key": "candidates.activityPresentation.scoredAgainstThisBrief",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Scored against this brief"
+    },
+    {
+      "key": "candidates.activityPresentation.sentAnEmail",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "sent an email"
+    },
+    {
+      "key": "candidates.activityPresentation.sentAPrivacyNotice",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "sent a privacy notice"
+    },
+    {
+      "key": "candidates.activityPresentation.sequenceSequence",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Sequence · {sequence}"
+    },
+    {
+      "key": "candidates.activityPresentation.setNextAction",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "set the next action"
+    },
+    {
+      "key": "candidates.activityPresentation.stepStep",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Step {step}"
+    },
+    {
+      "key": "candidates.activityPresentation.stoppedEmailsFromOutreach",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "stopped emails from an outreach email"
+    },
+    {
+      "key": "candidates.activityPresentation.stoppedTheSequence",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "stopped the sequence"
+    },
+    {
+      "key": "candidates.activityPresentation.taggedThem",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "tagged them"
+    },
+    {
+      "key": "candidates.activityPresentation.tasks",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Tasks"
+    },
+    {
+      "key": "candidates.activityPresentation.theExecutive",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "The executive"
+    },
+    {
+      "key": "candidates.activityPresentation.toAssignee",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "to {assignee}"
+    },
+    {
+      "key": "candidates.activityPresentation.toldThroughFirstOutreach",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "told them through the first outreach email"
+    },
+    {
+      "key": "candidates.activityPresentation.uncavaAutomatically",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "Uncava, automatically"
+    },
+    {
+      "key": "candidates.activityPresentation.undidCallChanges",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "undid changes from a call"
+    },
+    {
+      "key": "candidates.activityPresentation.updatedTheRecord",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "updated the record"
+    },
+    {
+      "key": "candidates.activityPresentation.uploadedDocument",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "uploaded {category, select, CV {a CV} COVER_LETTER {a cover letter} REFERENCE {a reference} CERTIFICATE {a certificate} ASSESSMENT {an assessment} other {a document}}"
+    },
+    {
+      "key": "candidates.activityPresentation.uploadedVersion",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "uploaded version {version} of {category, select, CV {the CV} COVER_LETTER {the cover letter} REFERENCE {the reference} CERTIFICATE {the certificate} ASSESSMENT {the assessment} other {the document}}"
+    },
+    {
+      "key": "candidates.activityPresentation.writtenByHand",
+      "page": "Candidates",
+      "area": "Activity presentation",
+      "kind": "control",
+      "text": "Written by hand"
+    },
+    {
+      "key": "candidates.activityPresentation.yourTeam",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "Your team"
     },
     {
       "key": "candidates.activityTimeline.allActivity",
@@ -2519,13 +3142,6 @@
       "area": "Activity view",
       "kind": "control",
       "text": "Who"
-    },
-    {
-      "key": "candidates.activityVisuals.automation",
-      "page": "Candidates",
-      "area": "Activity visuals",
-      "kind": "control",
-      "text": "Automation"
     },
     {
       "key": "candidates.addCandidateForm.addedAsANewPersonToast",
@@ -2792,13 +3408,6 @@
       "area": "AI inferred badge",
       "kind": "description",
       "text": "AI-suggested — saving the Background section confirms it"
-    },
-    {
-      "key": "candidates.askConsentByEmailDialog.about",
-      "page": "Candidates",
-      "area": "Ask consent by email dialog",
-      "kind": "control",
-      "text": "About"
     },
     {
       "key": "candidates.askConsentByEmailDialog.askFullNameByEmail",
@@ -3382,13 +3991,6 @@
       "text": "No AI draft kept, changed or cleared yet."
     },
     {
-      "key": "candidates.assessmentTab.noLongerInTheBrief",
-      "page": "Candidates",
-      "area": "Assessment tab",
-      "kind": "control",
-      "text": "No longer in the brief"
-    },
-    {
       "key": "candidates.assessmentTab.nothingNewSinceTheAi",
       "page": "Candidates",
       "area": "Assessment tab",
@@ -3660,6 +4262,846 @@
       "area": "Assessment vocabulary",
       "kind": "control",
       "text": "Why this move, and why now."
+    },
+    {
+      "key": "candidates.candidateActivity.aCallWasBooked",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "A call was booked"
+    },
+    {
+      "key": "candidates.candidateActivity.actorAndWhen",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "{actor} · {when}"
+    },
+    {
+      "key": "candidates.candidateActivity.actorSomeone",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
+      "key": "candidates.candidateActivity.actorThey",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "They"
+    },
+    {
+      "key": "candidates.candidateActivity.addedByHand",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "Added by hand"
+    },
+    {
+      "key": "candidates.candidateActivity.addedTaskFromCall",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {added a task for {person} from the call transcript} other {added a task from the call transcript}}"
+    },
+    {
+      "key": "candidates.candidateActivity.addedTo",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {added {person} to {place, select, here {this position} titled {{title}} other {a position}}} other {added to {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.addedToASequenceOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {added {person} to a sequence on {place, select, here {this position} titled {{title}} other {a position}}} other {added to a sequence on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.addedToCandidatesFrom",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {added {person} to the candidates from {place, select, here {this position} titled {{title}} other {a position}}} other {added to the candidates from {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.addedToSequenceOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {added {person} to the sequence {sequence} on {place, select, here {this position} titled {{title}} other {a position}}} other {added to the sequence {sequence} on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.addedToThisPosition",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {added {person} to this position} other {added to this position}}"
+    },
+    {
+      "key": "candidates.candidateActivity.aiAssessed",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {had the AI assess {person}} other {had the AI assess them}}"
+    },
+    {
+      "key": "candidates.candidateActivity.aiAssessedOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {had the AI assess {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {had the AI assess them on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.aiSuggestedBackground",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {had the AI suggest the background for {person}} other {had the AI suggest the background}}"
+    },
+    {
+      "key": "candidates.candidateActivity.alreadyInYourCandidates",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Already in your candidates, so added rather than duplicated"
+    },
+    {
+      "key": "candidates.candidateActivity.anotherStage",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "another stage"
+    },
+    {
+      "key": "candidates.candidateActivity.aSendMayNotHave",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "A send may not have gone through, so nothing more was sent"
+    },
+    {
+      "key": "candidates.candidateActivity.askedAgainToKeepDetails",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {asked {person} again to keep their details on file} other {asked them again to keep their details on file}}"
+    },
+    {
+      "key": "candidates.candidateActivity.askedForConsent",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {asked {person} for consent} other {asked them for consent}}"
+    },
+    {
+      "key": "candidates.candidateActivity.askedForCopy",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "asked for a copy of their data"
+    },
+    {
+      "key": "candidates.candidateActivity.askedForDeletion",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "asked for their data to be deleted"
+    },
+    {
+      "key": "candidates.candidateActivity.aTask",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "a task"
+    },
+    {
+      "key": "candidates.candidateActivity.backgroundConfirmed",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "Background confirmed"
+    },
+    {
+      "key": "candidates.candidateActivity.bookedCallOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {booked a call for {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {booked a call on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.bookedThroughLinkOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "booked a call through the booking link on {place, select, here {this position} titled {{title}} other {a position}}"
+    },
+    {
+      "key": "candidates.candidateActivity.cancelledCallOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {cancelled a call for {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {cancelled a call on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.capturedWithThePlugin",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "Captured with the plugin"
+    },
+    {
+      "key": "candidates.candidateActivity.careerAndMarketUpdates",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Career and market updates"
+    },
+    {
+      "key": "candidates.candidateActivity.changedWhyLeft",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {changed why {person} left {place, select, here {this position} titled {{title}} other {a position}}} other {changed why they left {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.clearedDoNotContact",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {cleared do not contact on {person}} other {cleared do not contact}}"
+    },
+    {
+      "key": "candidates.candidateActivity.clearedNextActionOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {cleared the next action for {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {cleared the next action on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.clearedOwner",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {cleared the owner of {person}} other {cleared the owner}}"
+    },
+    {
+      "key": "candidates.candidateActivity.consentExpired",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{purpose, select, keep_on_file {Keeping their details on file: no answer, or the consent ended} share_with_client {Sharing their profile with a client: no answer, or the consent ended} marketing {Career and market updates: no answer, or the consent ended} other {Consent: no answer, or the consent ended}}"
+    },
+    {
+      "key": "candidates.candidateActivity.consentPurpose",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Consent"
+    },
+    {
+      "key": "candidates.candidateActivity.consentRequestNotDelivered",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {sent {person} a consent request that could not be delivered} other {sent them a consent request that could not be delivered}}"
+    },
+    {
+      "key": "candidates.candidateActivity.deletedDocument",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {deleted {category, select, CV {a CV} COVER_LETTER {a cover letter} REFERENCE {a reference} CERTIFICATE {a certificate} ASSESSMENT {an assessment} other {a document}} on {person}} other {deleted {category, select, CV {a CV} COVER_LETTER {a cover letter} REFERENCE {a reference} CERTIFICATE {a certificate} ASSESSMENT {an assessment} other {a document}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.deletedVersion",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {deleted version {version} of {category, select, CV {the CV} COVER_LETTER {the cover letter} REFERENCE {the reference} CERTIFICATE {the certificate} ASSESSMENT {the assessment} other {the document}} on {person}} other {deleted version {version} of {category, select, CV {the CV} COVER_LETTER {the cover letter} REFERENCE {the reference} CERTIFICATE {the certificate} ASSESSMENT {the assessment} other {the document}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.doNotContactSetSuppressed",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Do not contact set and added to the suppression list"
+    },
+    {
+      "key": "candidates.candidateActivity.dueWhen",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "due {when}"
+    },
+    {
+      "key": "candidates.candidateActivity.editedContacts",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {edited the contacts of {person}} other {edited the contacts}}"
+    },
+    {
+      "key": "candidates.candidateActivity.editedProfile",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {edited {person}} other {edited the profile}}"
+    },
+    {
+      "key": "candidates.candidateActivity.emailedOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {emailed {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {emailed on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.everySequenceStoppedDoNotContact",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Every sequence stopped, do not contact set and added to the suppression list"
+    },
+    {
+      "key": "candidates.candidateActivity.everySequenceStoppedSuppressed",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Every sequence stopped and added to the suppression list"
+    },
+    {
+      "key": "candidates.candidateActivity.filedFromAPeopleSearch",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "Filed from a people search"
+    },
+    {
+      "key": "candidates.candidateActivity.foundByFindExecutives",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "Found by Find executives"
+    },
+    {
+      "key": "candidates.candidateActivity.foundContactThrough",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {found {channel, select, PHONE {a phone number} other {an email}} for {person} through {vendor}} other {found {channel, select, PHONE {a phone number} other {an email}} through {vendor}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.fromTheirPrivacyPage",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "From their privacy page"
+    },
+    {
+      "key": "candidates.candidateActivity.hidFromClientOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {hid {person} from the client on {place, select, here {this position} titled {{title}} other {a position}}} other {hid them from the client on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.importedFromASpreadsheet",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "Imported from a spreadsheet"
+    },
+    {
+      "key": "candidates.candidateActivity.inTheFirstOutreachEmail",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "In the first outreach email"
+    },
+    {
+      "key": "candidates.candidateActivity.keepingDetailsOnFile",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Keeping their details on file"
+    },
+    {
+      "key": "candidates.candidateActivity.liftedProcessingRestriction",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {lifted the processing restriction on {person}} other {lifted the processing restriction}}"
+    },
+    {
+      "key": "candidates.candidateActivity.lookedForContact",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {looked for {channel, select, PHONE {a phone number} other {an email}} for {person}} other {looked for {channel, select, PHONE {a phone number} other {an email}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.madeOwner",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {made {owner} the owner of {person}} other {made {owner} the owner}}"
+    },
+    {
+      "key": "candidates.candidateActivity.madeSomeoneOwner",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {made someone the owner of {person}} other {made someone the owner}}"
+    },
+    {
+      "key": "candidates.candidateActivity.madeVisibleToClientOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {made {person} visible to the client on {place, select, here {this position} titled {{title}} other {a position}}} other {made them visible to the client on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.markedAsNotified",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {marked {person} as notified} other {marked as notified}}"
+    },
+    {
+      "key": "candidates.candidateActivity.markedDoNotContact",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "Marked do not contact"
+    },
+    {
+      "key": "candidates.candidateActivity.markedStatusOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {marked {person} {status} on {place, select, here {this position} titled {{title}} other {a position}}} other {marked {status} on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.markedThemDoNotContact",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "{who, select, named {marked {person} do not contact} other {marked do not contact}}"
+    },
+    {
+      "key": "candidates.candidateActivity.motivation",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "Motivation"
+    },
+    {
+      "key": "candidates.candidateActivity.movedCallOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {moved a call for {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {moved a call on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.movedToStageOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {moved {person} to {stage} on {place, select, here {this position} titled {{title}} other {a position}}} other {moved them to {stage} on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.noLongerInTheRunning",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "No longer in the running"
+    },
+    {
+      "key": "candidates.candidateActivity.noneFound",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "None found"
+    },
+    {
+      "key": "candidates.candidateActivity.noteAdded",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {{kind, select, CALL {logged a call} MEETING {logged a meeting} EMAIL {logged an email} LINKEDIN {logged a LinkedIn message} WHATSAPP {logged a WhatsApp message} other {wrote a note}} on {person}{about, select, here { about this position} titled { about {title}} none { about a position} other {}}} other {{kind, select, CALL {logged a call} MEETING {logged a meeting} EMAIL {logged an email} LINKEDIN {logged a LinkedIn message} WHATSAPP {logged a WhatsApp message} other {wrote a note}}{about, select, here { about this position} titled { about {title}} none { about a position} other {}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.noteEdited",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {edited a note on {person}{about, select, here { about this position} titled { about {title}} none { about a position} other {}}} other {edited a note{about, select, here { about this position} titled { about {title}} none { about a position} other {}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.noteRemoved",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {deleted a note on {person}{about, select, here { about this position} titled { about {title}} none { about a position} other {}}} other {deleted a note{about, select, here { about this position} titled { about {title}} none { about a position} other {}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.noteRestored",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {restored a note on {person}{about, select, here { about this position} titled { about {title}} none { about a position} other {}}} other {restored a note{about, select, here { about this position} titled { about {title}} none { about a position} other {}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.nothingAskedChanged",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Nothing they were asked about changed"
+    },
+    {
+      "key": "candidates.candidateActivity.nothingElseChanged",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "Nothing else changed"
+    },
+    {
+      "key": "candidates.candidateActivity.notMarkedAsNotified",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "Not marked as notified"
+    },
+    {
+      "key": "candidates.candidateActivity.objectedFromPrivacyPage",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "objected from their privacy page"
+    },
+    {
+      "key": "candidates.candidateActivity.onTheConsentPage",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "On the consent page"
+    },
+    {
+      "key": "candidates.candidateActivity.privacyNotice",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Privacy notice"
+    },
+    {
+      "key": "candidates.candidateActivity.privacyNoticeNotDelivered",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {sent {person} a privacy notice that could not be delivered} other {sent them a privacy notice that could not be delivered}}"
+    },
+    {
+      "key": "candidates.candidateActivity.processingWasRestricted",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "Processing was restricted"
+    },
+    {
+      "key": "candidates.candidateActivity.putLawfulBasisBack",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {put the lawful basis for {person} back on the default} other {put the lawful basis back on the default}}"
+    },
+    {
+      "key": "candidates.candidateActivity.recordedByHand",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "Recorded by hand"
+    },
+    {
+      "key": "candidates.candidateActivity.recordedLawfulBasis",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {recorded a lawful basis for {person}} other {recorded a lawful basis}}"
+    },
+    {
+      "key": "candidates.candidateActivity.recordedObjection",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "recorded an objection: do not contact"
+    },
+    {
+      "key": "candidates.candidateActivity.removedFrom",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {removed {person} from {place, select, here {this position} titled {{title}} other {a position}}} other {removed from {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.removedFromThePosition",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "Removed from the position"
+    },
+    {
+      "key": "candidates.candidateActivity.repliedOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "replied on {place, select, here {this position} titled {{title}} other {a position}}"
+    },
+    {
+      "key": "candidates.candidateActivity.repliedToSequenceOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "replied to the sequence {sequence} on {place, select, here {this position} titled {{title}} other {a position}}"
+    },
+    {
+      "key": "candidates.candidateActivity.researched",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {researched {person}} other {researched the profile}}"
+    },
+    {
+      "key": "candidates.candidateActivity.restrictedProcessing",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {restricted processing on {person}} other {restricted processing}}"
+    },
+    {
+      "key": "candidates.candidateActivity.reviewedAssessmentOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {reviewed the assessment for {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {reviewed the assessment on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.scoredAgainstThisBrief",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "Scored against this brief"
+    },
+    {
+      "key": "candidates.candidateActivity.setNextActionOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {set the next action for {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {set the next action on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.sharingProfileWithClient",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Sharing their profile with a client"
+    },
+    {
+      "key": "candidates.candidateActivity.stepNumber",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "step {step}"
+    },
+    {
+      "key": "candidates.candidateActivity.stoppedASequenceOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {stopped a sequence for {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {stopped a sequence on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.stoppedEmailsFromOutreach",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "stopped emails from an outreach email"
+    },
+    {
+      "key": "candidates.candidateActivity.stoppedSequenceOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {stopped the sequence {sequence} for {person} on {place, select, here {this position} titled {{title}} other {a position}}} other {stopped the sequence {sequence} on {place, select, here {this position} titled {{title}} other {a position}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.tagged",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {tagged {person} {tag}} other {tagged {tag}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.taggedWithATag",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {tagged {person} with a tag} other {tagged with a tag}}"
+    },
+    {
+      "key": "candidates.candidateActivity.theAddressBounced",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "The address bounced"
+    },
+    {
+      "key": "candidates.candidateActivity.theAddressWasRemoved",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "The address was removed"
+    },
+    {
+      "key": "candidates.candidateActivity.theMailServiceRefusedThe",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "The mail service refused the email"
+    },
+    {
+      "key": "candidates.candidateActivity.thePositionWasArchived",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "The position was archived"
+    },
+    {
+      "key": "candidates.candidateActivity.theSenderReconnectedTheirMailbox",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "The sender reconnected their mailbox"
+    },
+    {
+      "key": "candidates.candidateActivity.theSendersBookingLinkHad",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "The sender's booking link had no page behind it"
+    },
+    {
+      "key": "candidates.candidateActivity.theSendersMailboxWasDisconnected",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "The sender's mailbox was disconnected"
+    },
+    {
+      "key": "candidates.candidateActivity.theyOptedOutOfEmails",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "description",
+      "text": "They opted out of emails"
+    },
+    {
+      "key": "candidates.candidateActivity.throughVendor",
+      "page": "Candidates",
+      "area": "Candidate activity",
+      "kind": "control",
+      "text": "Through {vendor}"
+    },
+    {
+      "key": "candidates.candidateActivity.todayAt",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Today {time}"
+    },
+    {
+      "key": "candidates.candidateActivity.toldFirmHoldsDetails",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {told {person} the firm holds their details} other {told them the firm holds their details}}"
+    },
+    {
+      "key": "candidates.candidateActivity.toldOn",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Told on {date}"
+    },
+    {
+      "key": "candidates.candidateActivity.undidFieldsFromCall",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {undid {fields} for {person} from the call transcript} other {undid {fields} from the call transcript}}"
+    },
+    {
+      "key": "candidates.candidateActivity.undidRecordFromCall",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {undid the record for {person} from the call transcript} other {undid the record from the call transcript}}"
+    },
+    {
+      "key": "candidates.candidateActivity.untagged",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {removed {tag} from {person}} other {removed the tag {tag}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.untaggedATag",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {removed a tag from {person}} other {removed the tag}}"
+    },
+    {
+      "key": "candidates.candidateActivity.updated",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {updated {person}} other {updated the record}}"
+    },
+    {
+      "key": "candidates.candidateActivity.updatedFieldsFromCall",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {updated {fields} for {person} from the call transcript} other {updated {fields} from the call transcript}}"
+    },
+    {
+      "key": "candidates.candidateActivity.updatedRecordFromCall",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {updated the record for {person} from the call transcript} other {updated the record from the call transcript}}"
+    },
+    {
+      "key": "candidates.candidateActivity.uploadedDocument",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {uploaded {category, select, CV {a CV} COVER_LETTER {a cover letter} REFERENCE {a reference} CERTIFICATE {a certificate} ASSESSMENT {an assessment} other {a document}} on {person}} other {uploaded {category, select, CV {a CV} COVER_LETTER {a cover letter} REFERENCE {a reference} CERTIFICATE {a certificate} ASSESSMENT {an assessment} other {a document}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.uploadedVersion",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "description",
+      "text": "{who, select, named {uploaded version {version} of {category, select, CV {the CV} COVER_LETTER {the cover letter} REFERENCE {the reference} CERTIFICATE {the certificate} ASSESSMENT {the assessment} other {the document}} on {person}} other {uploaded version {version} of {category, select, CV {the CV} COVER_LETTER {the cover letter} REFERENCE {the reference} CERTIFICATE {the certificate} ASSESSMENT {the assessment} other {the document}}}}"
+    },
+    {
+      "key": "candidates.candidateActivity.withTheirCompany",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "With their company"
     },
     {
       "key": "candidates.candidateDrawerById.andRemovedFromThisMandateToast",
@@ -5055,6 +6497,20 @@
       "text": "{years, plural, one {# yr} other {# yrs}}"
     },
     {
+      "key": "candidates.common.about",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "About"
+    },
+    {
+      "key": "candidates.common.aboutThePersonEveryPosition",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "About the person · every position"
+    },
+    {
       "key": "candidates.common.addExecutive",
       "page": "Candidates",
       "area": "Shared",
@@ -5095,6 +6551,13 @@
       "area": "Shared",
       "kind": "control",
       "text": "Assessment report"
+    },
+    {
+      "key": "candidates.common.automation",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Automation"
     },
     {
       "key": "candidates.common.availableFrom",
@@ -5188,6 +6651,13 @@
       "text": "No email on file"
     },
     {
+      "key": "candidates.common.noLongerInTheBrief",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "No longer in the brief"
+    },
+    {
       "key": "candidates.common.notGiven",
       "page": "Candidates",
       "area": "Shared",
@@ -5207,6 +6677,13 @@
       "area": "Shared",
       "kind": "control",
       "text": "Not recorded"
+    },
+    {
+      "key": "candidates.common.openToRelocate",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Open to relocate"
     },
     {
       "key": "candidates.common.previewTitle",
@@ -5230,6 +6707,13 @@
       "text": "Remove from mandate"
     },
     {
+      "key": "candidates.common.reply",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Reply"
+    },
+    {
       "key": "candidates.common.setNextAction",
       "page": "Candidates",
       "area": "Shared",
@@ -5242,6 +6726,13 @@
       "area": "Shared",
       "kind": "control",
       "text": "Set owner"
+    },
+    {
+      "key": "candidates.common.taskDone",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Done"
     },
     {
       "key": "candidates.common.thisPosition",
@@ -5270,6 +6761,13 @@
       "area": "Shared",
       "kind": "control",
       "text": "Why {name} left"
+    },
+    {
+      "key": "candidates.common.whyReason",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Why: {reason}"
     },
     {
       "key": "candidates.common.writeEmail",
@@ -5419,6 +6917,20 @@
       "text": "All roles"
     },
     {
+      "key": "candidates.consentChoice.answeredOnConsentPage",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "control",
+      "text": "answered on the consent page: {choice, select, all_roles {all roles} this_role {{titled, select, yes {{title} only} other {this role only}}} declined {declined} none {cleared, recorded by mistake} other {{choice}}}"
+    },
+    {
+      "key": "candidates.consentChoice.answeredOnPageLine",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "description",
+      "text": "{label}{titled, select, yes {, {title}} other {}} · on the consent page"
+    },
+    {
       "key": "candidates.consentChoice.answeredOnTheConsentPage",
       "page": "Candidates",
       "area": "Consent choice",
@@ -5445,6 +6957,13 @@
       "area": "Consent choice",
       "kind": "control",
       "text": "Asked by email {day}"
+    },
+    {
+      "key": "candidates.consentChoice.askedLine",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "description",
+      "text": "{renewal, select, yes {Reminder email sent} other {Asked by email}}{titled, select, yes {, {title}} other {}}{named, select, yes { · {actor}} other {}}"
     },
     {
       "key": "candidates.consentChoice.askedWaiting",
@@ -5566,6 +7085,41 @@
       "text": "In a note"
     },
     {
+      "key": "candidates.consentChoice.lapsedNoAnswer",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "description",
+      "text": "Lapsed or ended: no answer"
+    },
+    {
+      "key": "candidates.consentChoice.legacyOnPrivacyPage",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "control",
+      "text": "{status, select, given {agreed to} withdrawn {withdrew consent to} declined {declined} other {answered}} {purpose, select, keep_on_file {keeping their details on file} mandate {being considered for a position} share_with_client {sharing their profile with a client} marketing {career and market updates} other {a consent request}} on their privacy page"
+    },
+    {
+      "key": "candidates.consentChoice.legacyRecorded",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "control",
+      "text": "recorded that they {status, select, given {agreed to} withdrawn {withdrew consent to} declined {declined} other {answered}} {purpose, select, keep_on_file {keeping their details on file} mandate {being considered for a position} share_with_client {sharing their profile with a client} marketing {career and market updates} other {a consent request}}"
+    },
+    {
+      "key": "candidates.consentChoice.letTheirYesEnd",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "description",
+      "text": "Let their yes end, on the consent page"
+    },
+    {
+      "key": "candidates.consentChoice.letYesForAllRolesEnd",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "control",
+      "text": "let their yes for all roles end, on the consent page"
+    },
+    {
       "key": "candidates.consentChoice.namedRolesOnly",
       "page": "Candidates",
       "area": "Consent choice",
@@ -5648,6 +7202,34 @@
       "area": "Consent choice",
       "kind": "control",
       "text": "Recorded"
+    },
+    {
+      "key": "candidates.consentChoice.recordedByMistake",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "description",
+      "text": "Recorded by mistake, cleared{named, select, yes { · {actor}} other {}}"
+    },
+    {
+      "key": "candidates.consentChoice.recordedConsent",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "control",
+      "text": "recorded consent: {choice, select, all_roles {all roles} this_role {{titled, select, yes {{title} only} other {this role only}}} declined {declined} none {cleared, recorded by mistake} other {{choice}}}"
+    },
+    {
+      "key": "candidates.consentChoice.recordedLine",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "description",
+      "text": "{label}{roleAbout, select, yes {, {title}} other {}}{channel, select, phone { · call} meeting { · meeting} email { · email} message { · message} in_writing { · note} other {}}{named, select, yes { · {actor}} other {}}"
+    },
+    {
+      "key": "candidates.consentChoice.requestNotDelivered",
+      "page": "Candidates",
+      "area": "Consent history",
+      "kind": "description",
+      "text": "The request email could not be delivered"
     },
     {
       "key": "candidates.consentChoice.thisRole",

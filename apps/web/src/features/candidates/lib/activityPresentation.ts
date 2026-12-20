@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { WordingValues } from "../../../lib/wording/wording";
 import { ICONS } from "../../../components/layout/Icon";
 import type {
   FieldChange,
@@ -8,10 +9,7 @@ import type {
   PersonTimelineEntry,
 } from "../api/types";
 import {
-  consentPurposePhrase,
-  DOCUMENT_NOUNS,
   DOORS,
-  NOTE_VERBS,
   statusLabel,
   triageStageLabel,
 } from "./candidateActivity";
@@ -22,6 +20,7 @@ import { noteKindOf } from "./noteKinds";
 import { noteOutcomeOf } from "./noteOutcomes";
 import { isOutOfProcess } from "./pipelineStatus";
 import { formatAgo, formatJustNow } from "../../../lib/language/format";
+import { candidatesWording } from "../wording";
 
 /**
  * The executive drawer's Activity tab, worked out in data: which kind of event a line is, how it is drawn, who did it
@@ -46,14 +45,30 @@ export interface ActivityFamilyOption {
 
 /** The "What happened" menu, in its order: the conversation first, then the work, then the record. */
 export const ACTIVITY_FAMILIES: readonly ActivityFamilyOption[] = [
-  { family: "notes", label: "Notes", icon: ICONS.fileText },
-  { family: "emails", label: "Emails", icon: ICONS.mail },
-  { family: "meetings", label: "Meetings", icon: ICONS.calendar },
-  { family: "pipeline", label: "Pipeline", icon: ICONS.pipeline },
-  { family: "tasks", label: "Tasks", icon: ICONS.checkCircle },
-  { family: "contact", label: "Contact", icon: ICONS.phoneCall },
-  { family: "documents", label: "Documents", icon: ICONS.file },
-  { family: "profile", label: "Profile & AI", icon: ICONS.sparkle },
+  { family: "notes", get label() { return candidatesWording.text("timelineGroups.notes"); }, icon: ICONS.fileText },
+  { family: "emails", get label() { return candidatesWording.text("activityPresentation.emails"); }, icon: ICONS.mail },
+  {
+    family: "meetings",
+    get label() { return candidatesWording.text("activityPresentation.meetings"); },
+    icon: ICONS.calendar,
+  },
+  {
+    family: "pipeline",
+    get label() { return candidatesWording.text("activityPresentation.pipeline"); },
+    icon: ICONS.pipeline,
+  },
+  {
+    family: "tasks",
+    get label() { return candidatesWording.text("activityPresentation.tasks"); },
+    icon: ICONS.checkCircle,
+  },
+  { family: "contact", get label() { return candidatesWording.text("poolFilters.contact"); }, icon: ICONS.phoneCall },
+  { family: "documents", get label() { return candidatesWording.text("timelineGroups.documents"); }, icon: ICONS.file },
+  {
+    family: "profile",
+    get label() { return candidatesWording.text("timelineGroups.profileAi"); },
+    icon: ICONS.sparkle,
+  },
 ];
 
 const FAMILY_OF: Record<PersonActivityKind, ActivityFamily> = {
@@ -269,11 +284,6 @@ export type ActivityActor =
   | { kind: "unknown" };
 
 /** What set off a status the automation moved, in the words the line says it with. */
-const AUTOMATION_CAUSES: Record<string, string> = {
-  EMAIL_SENT: "email",
-  REPLIED: "reply",
-  CALL_BOOKED: "booked call",
-};
 
 export function actorOf(entry: PersonTimelineEntry): ActivityActor {
   if (entry.kind === "EMAIL_REPLIED") return { kind: "executive" };
@@ -301,18 +311,13 @@ export function actorOf(entry: PersonTimelineEntry): ActivityActor {
 /** "after Dana Aboud's email"; "after the reply" — or nothing when no rule moved it. */
 export function automationCauseOf(entry: PersonTimelineEntry): string | null {
   if (entry.kind !== "STATUS_CHANGED" || !entry.details.automation) return null;
-  const cause = AUTOMATION_CAUSES[entry.details.automation] ?? "event";
-  if (entry.details.automation === "REPLIED") return "after the reply";
-  return entry.actorName ? `after ${entry.actorName}'s ${cause}` : `after the ${cause}`;
+  const cause = entry.details.automation;
+  return entry.actorName && cause !== "REPLIED"
+    ? candidatesWording.text("activityPresentation.afterNamedCause", { actor: entry.actorName, cause })
+    : candidatesWording.text("activityPresentation.afterTheCause", { cause });
 }
 
-function documentNoun(category: string | undefined): string {
-  return DOCUMENT_NOUNS[category ?? "OTHER"] ?? "document";
-}
 
-function withArticle(noun: string): string {
-  return `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;
-}
 
 /**
  * What the actor did, as the card's first line says it after their name. A line never adds "on this position"; a
@@ -320,118 +325,132 @@ function withArticle(noun: string): string {
  */
 export function verbOf(entry: PersonTimelineEntry): string {
   const { details } = entry;
+  const say = (key: Parameters<typeof candidatesWording.text>[0], values: WordingValues = {}) => candidatesWording.text(key, values);
+  const titled = { titled: entry.projectTitle ? "yes" : "no", title: entry.projectTitle ?? "" };
   switch (entry.kind) {
     case "ADDED_TO_POOL":
     case "MAPPED":
-      return entry.projectId === null ? "added them to your candidates" : `added them to ${entry.projectTitle ?? "this position"}`;
+      return entry.projectId === null ? say("activityPresentation.addedToYourCandidates") : say("activityPresentation.addedToPosition", titled);
     case "UNMAPPED":
-      return `removed them from ${entry.projectTitle ?? "this position"}`;
+      return say("activityPresentation.removedFromPosition", titled);
     case "STATUS_CHANGED":
-      return "moved the status";
+      return say("activityPresentation.movedTheStatus");
     case "EXIT_REASON_CHANGED":
-      return "changed why they left";
+      return say("activityPresentation.changedWhyTheyLeft");
     case "TRIAGE_STATUS_CHANGED":
-      return `moved them to ${triageStageLabel(details.to)}`;
+      return say("activityPresentation.movedToStage", { stage: triageStageLabel(details.to) });
     case "CLIENT_VISIBILITY_CHANGED":
-      return String(details.visible) === "true" ? "made them visible to the client" : "hid them from the client";
+      return String(details.visible) === "true" ? say("activityPresentation.madeVisibleToClient") : say("activityPresentation.hidFromClient");
     case "NEXT_ACTION_SET":
-      return String(details.cleared) === "true" ? "cleared the next action" : "set the next action";
+      return String(details.cleared) === "true" ? say("activityPresentation.clearedNextAction") : say("activityPresentation.setNextAction");
     case "TASK_CREATED":
-      return "created a task";
+      return say("activityPresentation.createdATask");
     case "TASK_COMPLETED":
-      return "completed a task";
+      return say("activityPresentation.completedATask");
     case "TASK_REOPENED":
-      return "reopened a task";
+      return say("activityPresentation.reopenedATask");
     case "TASK_REASSIGNED":
-      return "handed a task over";
+      return say("activityPresentation.handedATaskOver");
     case "TASK_CANCELLED":
-      return "cancelled a task";
+      return say("activityPresentation.cancelledATask");
     case "PROFILE_EDITED":
-      return "edited the profile";
+      return say("activityPresentation.editedTheProfile");
     case "UPDATED_FROM_CALL":
-      return String(details.reverted) === "true" ? "undid changes from a call" : "applied changes from a call";
+      return String(details.reverted) === "true" ? say("activityPresentation.undidCallChanges") : say("activityPresentation.appliedCallChanges");
     case "CONTACTS_EDITED":
-      return "edited the contacts";
+      return say("activityPresentation.editedTheContacts");
     case "CONTACT_FOUND": {
-      const what = details.channel === "PHONE" ? "a phone number" : "an email";
-      return Number(details.found ?? "0") > 0 ? `found ${what}` : `looked for ${what}`;
+      const channel = details.channel === "PHONE" ? "PHONE" : "EMAIL";
+      return Number(details.found ?? "0") > 0
+        ? say("activityPresentation.foundContact", { channel })
+        : say("activityPresentation.lookedForContact", { channel });
     }
     case "RESEARCHED":
-      return "researched the profile";
+      return say("activityPresentation.researchedTheProfile");
     case "AI_ASSESSED":
-      return details.scope === "BACKGROUND" ? "had the AI suggest the background" : "had the AI assess them";
+      return details.scope === "BACKGROUND" ? say("activityPresentation.aiSuggestedBackground") : say("activityPresentation.aiAssessedThem");
     case "ASSESSMENT_REVIEWED":
-      return "reviewed the assessment";
+      return say("activityPresentation.reviewedTheAssessment");
     case "NOTE_ADDED":
-      return NOTE_VERBS[details.kind ?? "GENERAL"] ?? NOTE_VERBS.GENERAL;
+      return say("activityPresentation.noteAdded", { kind: details.kind ?? "GENERAL" });
     case "NOTE_EDITED":
-      return "edited a note";
+      return say("activityPresentation.editedANote");
     case "NOTE_REMOVED":
-      return "deleted a note";
+      return say("activityPresentation.deletedANote");
     case "NOTE_RESTORED":
-      return "restored a note";
+      return say("activityPresentation.restoredANote");
     case "TAGGED":
-      return "tagged them";
+      return say("activityPresentation.taggedThem");
     case "UNTAGGED":
-      return "removed a tag";
+      return say("activityPresentation.removedATag");
     case "OWNER_CHANGED":
-      return details.ownerUserId ? `made ${details.owner ?? "someone"} the owner` : "cleared the owner";
+      return !details.ownerUserId
+        ? say("activityPresentation.clearedTheOwner")
+        : details.owner
+          ? say("activityPresentation.madeOwner", { owner: details.owner })
+          : say("activityPresentation.madeSomeoneOwner");
     case "DO_NOT_CONTACT_SET":
-      return "marked them do not contact";
+      return say("activityPresentation.markedDoNotContact");
     case "DO_NOT_CONTACT_CLEARED":
-      return "cleared do not contact";
+      return say("activityPresentation.clearedDoNotContact");
     case "PROCESSING_RESTRICTED":
-      return "restricted processing";
+      return say("activityPresentation.restrictedProcessing");
     case "PROCESSING_RESTRICTION_LIFTED":
-      return "lifted the processing restriction";
+      return say("activityPresentation.liftedProcessingRestriction");
     case "LAWFUL_BASIS_CHANGED":
-      return details.basis ? `recorded ${lawfulBasisPhrase(details.basis)} as the lawful basis` : "put the lawful basis back on the workspace default";
+      return details.basis
+        ? say("activityPresentation.recordedLawfulBasis", { basis: details.basis })
+        : say("activityPresentation.putLawfulBasisBack");
     case "PRIVACY_NOTICE_SENT":
-      return details.channel === "OUTREACH_EMAIL" ? "told them through the first outreach email" : "sent a privacy notice";
+      return details.channel === "OUTREACH_EMAIL"
+        ? say("activityPresentation.toldThroughFirstOutreach")
+        : say("activityPresentation.sentAPrivacyNotice");
     case "PRIVACY_NOTICE_MARKED":
-      return "marked them as notified";
+      return say("activityPresentation.markedAsNotified");
     case "PRIVACY_NOTICE_FAILED":
-      return "sent a privacy notice that could not be delivered";
+      return say("activityPresentation.privacyNoticeNotDelivered");
     case "PRIVACY_OBJECTED":
-      return "objected from their privacy page";
+      return say("activityPresentation.objectedFromPrivacyPage");
     case "PRIVACY_OPTED_OUT":
-      return "stopped emails from an outreach email";
+      return say("activityPresentation.stoppedEmailsFromOutreach");
     case "OBJECTION_RECORDED":
-      return "recorded an objection: do not contact";
+      return say("activityPresentation.recordedObjection");
     case "PRIVACY_REQUEST_RECEIVED":
-      return details.kind === "deletion" ? "asked for their data to be deleted" : "asked for a copy of their data";
+      return details.kind === "deletion" ? say("activityPresentation.askedForDeletion") : say("activityPresentation.askedForCopy");
     case "CONSENT_REQUESTED":
-      return String(details.renewal) === "true" ? "asked them again to keep their details on file" : "asked for consent";
+      return String(details.renewal) === "true"
+        ? say("activityPresentation.askedAgainToKeepDetails")
+        : say("activityPresentation.askedForConsent");
     case "CONSENT_REQUEST_FAILED":
-      return "sent a consent request that could not be delivered";
+      return say("activityPresentation.consentRequestNotDelivered");
     case "CONSENT_ANSWERED":
       return consentAnswerPhraseOf(entry);
     case "CONSENT_EXPIRED":
-      return `${consentPurposePhrase(details.purpose)}: no answer, or the consent ended`;
+      return say("candidateActivity.consentExpired", { purpose: details.purpose ?? "" });
     case "OUTREACH_ENROLLED":
-      return "added them to a sequence";
+      return say("activityPresentation.addedToASequence");
     case "EMAIL_SENT":
-      return details.sequenceId ? "emailed them" : "sent an email";
+      return details.sequenceId ? say("activityPresentation.emailedThem") : say("activityPresentation.sentAnEmail");
     case "EMAIL_REPLIED":
-      return details.sequence ? "replied to the sequence" : "replied";
+      return details.sequence ? say("activityPresentation.repliedToTheSequence") : say("activityPresentation.replied");
     case "OUTREACH_STOPPED":
-      return "stopped the sequence";
+      return say("activityPresentation.stoppedTheSequence");
     case "MEETING_BOOKED":
-      return String(details.viaLink) === "true" ? "booked a call through the booking link" : "booked a call";
+      return String(details.viaLink) === "true" ? say("activityPresentation.bookedThroughLink") : say("activityPresentation.bookedACall");
     case "MEETING_RESCHEDULED":
-      return "moved a call";
+      return say("activityPresentation.movedACall");
     case "MEETING_CANCELLED":
-      return "cancelled a call";
+      return say("activityPresentation.cancelledACall");
     case "DOCUMENT_ADDED":
-      return `uploaded ${withArticle(documentNoun(details.category))}`;
+      return say("activityPresentation.uploadedDocument", { category: details.category ?? "OTHER" });
     case "DOCUMENT_VERSION_ADDED":
-      return `uploaded version ${details.version ?? "?"} of the ${documentNoun(details.category)}`;
+      return say("activityPresentation.uploadedVersion", { category: details.category ?? "OTHER", version: details.version ?? "?" });
     case "DOCUMENT_REMOVED":
-      return `deleted ${withArticle(documentNoun(details.category))}`;
+      return say("activityPresentation.deletedDocument", { category: details.category ?? "OTHER" });
     case "DOCUMENT_VERSION_REMOVED":
-      return `deleted version ${details.version ?? "?"} of the ${documentNoun(details.category)}`;
+      return say("activityPresentation.deletedVersion", { category: details.category ?? "OTHER", version: details.version ?? "?" });
   }
-  return "updated the record";
+  return say("activityPresentation.updatedTheRecord");
 }
 
 /** A short aside the slim row adds after the verb: the tag, the sequence, a miss. */
@@ -445,7 +464,7 @@ export function asideOf(entry: PersonTimelineEntry): string | null {
     case "OUTREACH_STOPPED":
       return details.sequence ?? null;
     case "CONTACT_FOUND":
-      return Number(details.found ?? "0") > 0 ? null : "none found";
+      return Number(details.found ?? "0") > 0 ? null : candidatesWording.text("activityPresentation.noneFound");
     case "CONTACTS_EDITED":
       return contactCountsOf(details);
     case "TASK_COMPLETED":
@@ -453,7 +472,7 @@ export function asideOf(entry: PersonTimelineEntry): string | null {
     case "TASK_CANCELLED":
       return details.title ?? null;
     case "TASK_REASSIGNED":
-      return details.assignee ? `to ${details.assignee}` : null;
+      return details.assignee ? candidatesWording.text("activityPresentation.toAssignee", { assignee: details.assignee }) : null;
     case "DOCUMENT_REMOVED":
     case "DOCUMENT_VERSION_REMOVED":
       return details.document ?? null;
@@ -465,8 +484,7 @@ function contactCountsOf(details: Record<string, string>): string | null {
   const emails = Number(details.emails);
   const phones = Number(details.phones);
   if (Number.isNaN(emails) || Number.isNaN(phones) || (details.emails == null && details.phones == null)) return null;
-  const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
-  return `${plural(emails, "email")}, ${plural(phones, "phone")} on file`;
+  return candidatesWording.text("activityPresentation.contactCounts", { emails, phones });
 }
 
 /** A note's last edit, which leaves no line of its own: the note's one line says it. */
@@ -490,7 +508,7 @@ export type ActivityPreview =
   | { type: "fields"; labels: string[] }
   | { type: "meeting"; startsAt: string; previousStartsAt: string | null; cancelled: boolean }
   | { type: "email"; label: string; detail: string | null }
-  | { type: "document"; title: string | null; noun: string; version: string | null }
+  | { type: "document"; title: string | null; category: string; version: string | null }
   | { type: "task"; title: string; dueAt: string | null; assignee: string | null }
   | { type: "origin"; door: string | null; mapped: boolean; reason: string | null }
   | { type: "assessment"; label: string };
@@ -549,7 +567,7 @@ export function previewOf(entry: PersonTimelineEntry, catalog?: PipelineCatalog 
     case "EXIT_REASON_CHANGED":
       return {
         type: "fields",
-        labels: [details.fromReason ? `${details.fromReason} → ${details.reason}` : `Why: ${details.reason}`],
+        labels: [details.fromReason ? `${details.fromReason} → ${details.reason}` : candidatesWording.text("common.whyReason", { reason: details.reason ?? "" })],
       };
     case "PROFILE_EDITED":
     case "UPDATED_FROM_CALL": {
@@ -574,13 +592,13 @@ export function previewOf(entry: PersonTimelineEntry, catalog?: PipelineCatalog 
     case "EMAIL_SENT":
       return {
         type: "email",
-        label: details.sequence ? `Sequence · ${details.sequence}` : "Written by hand",
-        detail: details.step ? `Step ${details.step}` : null,
+        label: details.sequence ? candidatesWording.text("activityPresentation.sequenceSequence", { sequence: details.sequence }) : candidatesWording.text("activityPresentation.writtenByHand"),
+        detail: details.step ? candidatesWording.text("activityPresentation.stepStep", { step: details.step }) : null,
       };
     case "EMAIL_REPLIED":
       return {
         type: "email",
-        label: details.sequence ? `Reply to ${details.sequence}` : "Reply",
+        label: details.sequence ? candidatesWording.text("activityPresentation.replyToSequence", { sequence: details.sequence }) : candidatesWording.text("common.reply"),
         detail: null,
       };
     case "DOCUMENT_ADDED":
@@ -588,7 +606,7 @@ export function previewOf(entry: PersonTimelineEntry, catalog?: PipelineCatalog 
       return {
         type: "document",
         title: details.document ?? null,
-        noun: documentNoun(details.category),
+        category: details.category ?? "OTHER",
         version: details.version ?? null,
       };
     case "TASK_CREATED":
@@ -605,7 +623,7 @@ export function previewOf(entry: PersonTimelineEntry, catalog?: PipelineCatalog 
         reason: details.reason ?? null,
       };
     case "AI_ASSESSED":
-      return details.scope === "BACKGROUND" ? null : { type: "assessment", label: "Scored against this brief" };
+      return details.scope === "BACKGROUND" ? null : { type: "assessment", label: candidatesWording.text("activityPresentation.scoredAgainstThisBrief") };
   }
   return null;
 }
@@ -615,34 +633,34 @@ export function doorOf(door: string | undefined): string | null {
 }
 
 const FIELD_LABELS: Record<string, string> = {
-  fullName: "Name",
-  title: "Title",
-  seniority: "Seniority",
-  location: "Location",
-  localNational: "Local national",
-  nationality: "Nationality",
-  gender: "Gender",
-  yearsExperience: "Years of experience",
+  get fullName() { return candidatesWording.text("activityPresentation.name"); },
+  get title() { return candidatesWording.text("poolFilters.title"); },
+  get seniority() { return candidatesWording.text("researchedProfileSections.seniority"); },
+  get location() { return candidatesWording.text("poolColumns.location"); },
+  get localNational() { return candidatesWording.text("common.localNational"); },
+  get nationality() { return candidatesWording.text("candidateProfile.nationality"); },
+  get gender() { return candidatesWording.text("candidateProfile.gender"); },
+  get yearsExperience() { return candidatesWording.text("candidateForm.yearsOfExperience"); },
   linkedinUrl: "LinkedIn",
-  summary: "About",
-  currency: "Currency",
-  baseSalary: "Base salary",
-  bonus: "Bonus",
-  allowances: "Allowances",
-  longTermIncentive: "Long-term incentive",
-  noticePeriod: "Notice period",
-  expectedBaseSalary: "Expected base",
-  expectedTotalPackage: "Expected total package",
-  expectedPackageNote: "Expectations",
-  availableFrom: "Available from",
-  mobility: "Mobility",
-  mobilityNote: "Mobility note",
-  languages: "Languages",
-  career: "Career history",
-  motivation: "Motivation",
-  expectedPackage: "Expected package",
-  openToRelocate: "Open to relocate",
-  task: "A task",
+  get summary() { return candidatesWording.text("common.about"); },
+  get currency() { return candidatesWording.text("candidateFieldGroups.currency"); },
+  get baseSalary() { return candidatesWording.text("candidateForm.baseSalary"); },
+  get bonus() { return candidatesWording.text("compensation.bonus"); },
+  get allowances() { return candidatesWording.text("compensation.allowances"); },
+  get longTermIncentive() { return candidatesWording.text("candidateForm.longTermIncentive"); },
+  get noticePeriod() { return candidatesWording.text("common.noticePeriod"); },
+  get expectedBaseSalary() { return candidatesWording.text("candidateForm.expectedBase"); },
+  get expectedTotalPackage() { return candidatesWording.text("candidateForm.expectedTotalPackage"); },
+  get expectedPackageNote() { return candidatesWording.text("activityPresentation.expectations"); },
+  get availableFrom() { return candidatesWording.text("common.availableFrom"); },
+  get mobility() { return candidatesWording.text("compensationSummary.mobility"); },
+  get mobilityNote() { return candidatesWording.text("activityPresentation.mobilityNote"); },
+  get languages() { return candidatesWording.text("candidateProfile.languages"); },
+  get career() { return candidatesWording.text("candidateFieldGroups.careerHistory"); },
+  get motivation() { return candidatesWording.text("activityPresentation.motivation"); },
+  get expectedPackage() { return candidatesWording.text("compensationSummary.expectedPackage"); },
+  get openToRelocate() { return candidatesWording.text("common.openToRelocate"); },
+  get task() { return candidatesWording.text("activityPresentation.aTask"); },
 };
 
 /** A field's name as the profile writes it; a key a newer server sends reads as words. */
@@ -735,11 +753,11 @@ export function positionKeyOf(entry: PersonTimelineEntry): string {
 export function positionsOf(entries: readonly PersonTimelineEntry[]): ActivityPosition[] {
   const seen = new Map<string, string>();
   for (const entry of entries) {
-    if (entry.projectId && !seen.has(entry.projectId)) seen.set(entry.projectId, entry.projectTitle ?? "A position");
+    if (entry.projectId && !seen.has(entry.projectId)) seen.set(entry.projectId, entry.projectTitle ?? candidatesWording.text("common.aPosition"));
   }
   const positions = [...seen.entries()].map(([key, label]) => ({ key, label }));
   return entries.some((entry) => entry.projectId === null)
-    ? [...positions, { key: ABOUT_THE_PERSON, label: "About the person" }]
+    ? [...positions, { key: ABOUT_THE_PERSON, label: candidatesWording.text("activityPresentation.aboutThePerson") }]
     : positions;
 }
 
@@ -793,9 +811,9 @@ export function actorNameOf(actor: ActivityActor, executive: ActivityExecutive):
     case "executive":
       return executive.fullName;
     case "automation":
-      return "Automation";
+      return candidatesWording.text("common.automation");
     default:
-      return "Someone";
+      return candidatesWording.text("personPositions.someoneOnItsOwn");
   }
 }
 
@@ -803,24 +821,14 @@ export function actorNameOf(actor: ActivityActor, executive: ActivityExecutive):
 export function actorRoleOf(actor: ActivityActor): string {
   switch (actor.kind) {
     case "user":
-      return "Your team";
+      return candidatesWording.text("activityPresentation.yourTeam");
     case "executive":
-      return "The executive";
+      return candidatesWording.text("activityPresentation.theExecutive");
     case "automation":
-      return "Uncava, automatically";
+      return candidatesWording.text("activityPresentation.uncavaAutomatically");
     default:
-      return "Nobody recorded who";
+      return candidatesWording.text("activityPresentation.nobodyRecordedWho");
   }
 }
 
 /** A `LAWFUL_BASIS_CHANGED` line's `basis` detail, written as the enum name. */
-function lawfulBasisPhrase(basis: string): string {
-  switch (basis) {
-    case "CONSENT":
-      return "consent";
-    case "CONTRACT":
-      return "a contract";
-    default:
-      return "legitimate interest";
-  }
-}

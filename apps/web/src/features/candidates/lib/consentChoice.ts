@@ -13,7 +13,7 @@ import type {
   PoolConsentFilter,
 } from "../api/types";
 import { candidatesWording } from "../wording";
-import { formatList } from "../../../lib/language/format";
+import { formatList, sentenceStart } from "../../../lib/language/format";
 
 /**
  * The words and marks of a consent answer (V280), as `Candidates.dc.html` and `CandidatesConsentDialogs.dc.html` draw
@@ -357,12 +357,6 @@ export function freshYesEndOf(months: number, running: string | null | undefined
   return held && held.getTime() > end.getTime() ? held : end;
 }
 
-const ANSWER_WORDS: Record<string, string> = {
-  all_roles: "all roles",
-  this_role: "this role only",
-  declined: "declined",
-  none: "cleared, recorded by mistake",
-};
 
 /**
  * A consent line's verb (V280): "recorded consent: all roles", or the person's own answer on their page. A line from
@@ -372,30 +366,17 @@ export function consentAnswerPhraseOf(entry: Pick<PersonTimelineEntry, "details"
   const { choice, via, status, purpose } = entry.details;
   const onTheirPage = via === "page";
   if (choice) {
-    const what =
-      choice === "this_role" && entry.projectTitle ? `${entry.projectTitle} only` : (ANSWER_WORDS[choice] ?? choice);
-    if (!onTheirPage) return `recorded consent: ${what}`;
-    if (choice === "none") return "let their yes for all roles end, on the consent page";
-    return `answered on the consent page: ${what}`;
+    const what = { choice, titled: entry.projectTitle ? "yes" : "no", title: entry.projectTitle ?? "" };
+    if (!onTheirPage) return candidatesWording.text("consentChoice.recordedConsent", what);
+    if (choice === "none") return candidatesWording.text("consentChoice.letYesForAllRolesEnd");
+    return candidatesWording.text("consentChoice.answeredOnConsentPage", what);
   }
-  const subject = PURPOSE_WORDS[purpose ?? ""] ?? "a consent request";
-  const verb =
-    status === "given"
-      ? "agreed to"
-      : status === "withdrawn"
-        ? "withdrew consent to"
-        : status === "declined"
-          ? "declined"
-          : "answered";
-  return onTheirPage ? `${verb} ${subject} on their privacy page` : `recorded that they ${verb} ${subject}`;
+  const values = { status: status ?? "", purpose: purpose ?? "" };
+  return onTheirPage
+    ? candidatesWording.text("consentChoice.legacyOnPrivacyPage", values)
+    : candidatesWording.text("consentChoice.legacyRecorded", values);
 }
 
-const PURPOSE_WORDS: Record<string, string> = {
-  keep_on_file: "keeping their details on file",
-  mandate: "being considered for a position",
-  share_with_client: "sharing their profile with a client",
-  marketing: "career and market updates",
-};
 
 /** The mark a consent line draws, by the answer it records. */
 export function answerMarkOf(details: Record<string, string>): ConsentMarkKind {
@@ -416,51 +397,46 @@ export const CONSENT_FILTER_OPTIONS: readonly { value: PoolConsentFilter; label:
   { value: "declined", get label() { return candidatesWording.text("consentChoice.declined"); } },
 ];
 
-const CHANNEL_WORDS: Record<string, string> = {
-  phone: "call",
-  meeting: "meeting",
-  email: "email",
-  message: "message",
-  in_writing: "note",
-};
 
 /** One line of the popup's history, newest first: every answer, every ask, and an answer that ended on its own. */
 export function consentHistoryLineOf(entry: PersonTimelineEntry): { mark: ConsentMarkKind; line: string } | null {
   const { details } = entry;
-  const by = entry.actorName ? ` · ${entry.actorName}` : "";
-  const about = entry.projectTitle ? `, ${entry.projectTitle}` : "";
+  const who = { named: entry.actorName ? "yes" : "no", actor: entry.actorName ?? "" };
+  const about = { titled: entry.projectTitle ? "yes" : "no", title: entry.projectTitle ?? "" };
   switch (entry.kind) {
     case "CONSENT_ANSWERED": {
       const mark = answerMarkOf(details);
-      if (!details.choice) {
-        const phrase = consentAnswerPhraseOf(entry);
-        return { mark, line: `${phrase.charAt(0).toUpperCase()}${phrase.slice(1)}` };
-      }
+      if (!details.choice) return { mark, line: sentenceStart(consentAnswerPhraseOf(entry)) };
       if (details.via === "page") {
         return {
           mark,
           line:
             details.choice === "none"
-              ? "Let their yes end, on the consent page"
-              : `${CONSENT_LABELS[mark]}${about} · on the consent page`,
+              ? candidatesWording.text("consentChoice.letTheirYesEnd")
+              : candidatesWording.text("consentChoice.answeredOnPageLine", { label: CONSENT_LABELS[mark], ...about }),
         };
       }
-      if (details.choice === "none") return { mark, line: `Recorded by mistake, cleared${by}` };
-      const how = CHANNEL_WORDS[details.channel ?? ""];
+      if (details.choice === "none") return { mark, line: candidatesWording.text("consentChoice.recordedByMistake", who) };
       return {
         mark,
-        line: `${CONSENT_LABELS[mark]}${details.choice === "this_role" ? about : ""}${how ? ` · ${how}` : ""}${by}`,
+        line: candidatesWording.text("consentChoice.recordedLine", {
+          label: CONSENT_LABELS[mark],
+          roleAbout: details.choice === "this_role" && entry.projectTitle ? "yes" : "no",
+          title: entry.projectTitle ?? "",
+          channel: details.channel ?? "",
+          ...who,
+        }),
       };
     }
     case "CONSENT_REQUESTED":
       return {
         mark: "none",
-        line: `${details.renewal === "true" ? "Reminder email sent" : "Asked by email"}${about}${by}`,
+        line: candidatesWording.text("consentChoice.askedLine", { renewal: details.renewal === "true" ? "yes" : "no", ...about, ...who }),
       };
     case "CONSENT_REQUEST_FAILED":
-      return { mark: "none", line: "The request email could not be delivered" };
+      return { mark: "none", line: candidatesWording.text("consentChoice.requestNotDelivered") };
     case "CONSENT_EXPIRED":
-      return { mark: "none", line: "Lapsed or ended: no answer" };
+      return { mark: "none", line: candidatesWording.text("consentChoice.lapsedNoAnswer") };
     default:
       return null;
   }

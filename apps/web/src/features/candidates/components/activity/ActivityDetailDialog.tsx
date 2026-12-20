@@ -123,7 +123,7 @@ export function ActivityDetailDialog({
               {fullDateTime(entry.occurredAt)}
             </time>
             <span className="block text-meta text-u-text3">
-              {entry.projectId === null ? candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition") : (entry.projectTitle ?? candidatesWording.text("noteParts.thisPosition"))}
+              {entry.projectId === null ? candidatesWording.text("common.aboutThePersonEveryPosition") : (entry.projectTitle ?? candidatesWording.text("noteParts.thisPosition"))}
             </span>
           </div>
         </div>
@@ -313,7 +313,7 @@ function NoteDetail({ entry, projectId, candidateId }: { entry: PersonTimelineEn
       <div className="flex flex-wrap gap-1.5">
         <Pill>{noteTitleOf(note.kind)}</Pill>
         {note.pinned && <Pill>{candidatesWording.text("noteParts.pinned")}</Pill>}
-        <Pill>{note.projectId === null ? candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition") : candidatesWording.text("noteParts.thisPosition")}</Pill>
+        <Pill>{note.projectId === null ? candidatesWording.text("common.aboutThePersonEveryPosition") : candidatesWording.text("noteParts.thisPosition")}</Pill>
       </div>
       {note.outcome && <Facts rows={[[candidatesWording.text("activityDetailDialog.outcomeLabel"), outcomeLabel(note.outcome)]]} />}
       {note.body.trim() && (
@@ -671,7 +671,7 @@ function TaskDetail({
 
 const TASK_STATES: Record<string, string> = {
   get open() { return candidatesWording.text("activityDetailDialog.open"); },
-  get done() { return candidatesWording.text("activityItems.taskDone"); },
+  get done() { return candidatesWording.text("common.taskDone"); },
   get cancelled() { return candidatesWording.text("activityDetailDialog.cancelled"); },
 };
 
@@ -756,7 +756,7 @@ function titleOf(entry: PersonTimelineEntry): string {
     case "EMAIL_SENT":
       return candidatesWording.text("activityDetailDialog.emailSent");
     case "EMAIL_REPLIED":
-      return candidatesWording.text("activityDetailDialog.reply");
+      return candidatesWording.text("common.reply");
     case "MEETING_BOOKED":
       return candidatesWording.text("activityDetailDialog.callBooked");
     case "MEETING_RESCHEDULED":

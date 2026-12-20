@@ -197,7 +197,7 @@ export function AskConsentByEmailDialog({
         {one && (
           <label className="flex flex-wrap items-center gap-2.5">
             <span className="type-micro-label text-u-text3">
-              {candidatesWording.text("askConsentByEmailDialog.about")}
+              {candidatesWording.text("common.about")}
             </span>
             <Select
               aria-label={candidatesWording.text("askConsentByEmailDialog.theRoleTheEmailAsks")}

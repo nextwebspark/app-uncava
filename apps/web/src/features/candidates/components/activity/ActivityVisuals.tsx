@@ -70,7 +70,7 @@ export function ActorFace({
   if (actor.kind === "automation") {
     return (
       <span
-        title={title ?? candidatesWording.text("activityVisuals.automation")}
+        title={title ?? candidatesWording.text("common.automation")}
         className={cn("inline-grid flex-none place-items-center", box)}
       >
         {/* A pixel height: a percentage of a grid cell sized by its content never resolves, and the mark drew at full size. */}

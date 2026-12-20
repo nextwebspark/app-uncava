@@ -4,7 +4,9 @@ import { statusLabelOf } from "./pipelineStatus";
 import { dayKeyOf, formatDate, formatInstantTime, formatShortDate, formatWeekdayDateTime } from "../../../lib/datetime";
 import { noteOutcomeOf, outcomeLabel } from "./noteOutcomes";
 import { consentAnswerPhraseOf } from "./consentChoice";
-import { formatList } from "../../../lib/language/format";
+import { formatList, sentenceStart } from "../../../lib/language/format";
+import type { WordingValues } from "../../../lib/wording/wording";
+import { candidatesWording } from "../wording";
 
 /**
  * A person's history as sentences: what the actor did, and a second line of detail. Worded as the
@@ -23,13 +25,14 @@ export interface TimelineLine {
 
 /** The door a line's `door` detail names, as the server writes it (an enum name). */
 export const DOORS: Record<string, string> = {
-  MANUAL: "Added by hand",
-  CSV: "Imported from a spreadsheet",
-  EXTENSION: "Captured with the plugin",
-  AI_SOURCED: "Found by Find executives",
-  PEOPLE_SEARCH: "Filed from a people search",
+  get MANUAL() { return candidatesWording.text("candidateActivity.addedByHand"); },
+  get CSV() { return candidatesWording.text("candidateActivity.importedFromASpreadsheet"); },
+  get EXTENSION() { return candidatesWording.text("candidateActivity.capturedWithThePlugin"); },
+  get AI_SOURCED() { return candidatesWording.text("candidateActivity.foundByFindExecutives"); },
+  get PEOPLE_SEARCH() { return candidatesWording.text("candidateActivity.filedFromAPeopleSearch"); },
 };
 
+/** @untranslated The vendors' own names. */
 const VENDORS: Record<string, string> = {
   BRIGHTDATA: "Bright Data",
   CONTACTOUT: "ContactOut",
@@ -38,59 +41,51 @@ const VENDORS: Record<string, string> = {
 
 /** Why a sequence ended short, as its `reason` detail names it; a consultant's own Stop needs no reason. */
 export const STOP_REASONS: Record<string, string> = {
-  DO_NOT_CONTACT: "Marked do not contact",
-  PROCESSING_RESTRICTED: "Processing was restricted",
-  LEFT_THE_RUNNING: "No longer in the running",
-  UNMAPPED: "Removed from the position",
-  ADDRESS_REMOVED: "The address was removed",
-  MAILBOX_INACTIVE: "The sender's mailbox was disconnected",
-  MAILBOX_MOVED: "The sender reconnected their mailbox",
-  BOOKING_LINK_UNAVAILABLE: "The sender's booking link had no page behind it",
-  SEND_FAILED: "The mail service refused the email",
-  SEND_UNCERTAIN: "A send may not have gone through, so nothing more was sent",
-  POSITION_ARCHIVED: "The position was archived",
-  OPTED_OUT: "They opted out of emails",
-  BOUNCED: "The address bounced",
-  BOOKED: "A call was booked",
+  get DO_NOT_CONTACT() { return candidatesWording.text("candidateActivity.markedDoNotContact"); },
+  get PROCESSING_RESTRICTED() { return candidatesWording.text("candidateActivity.processingWasRestricted"); },
+  get LEFT_THE_RUNNING() { return candidatesWording.text("candidateActivity.noLongerInTheRunning"); },
+  get UNMAPPED() { return candidatesWording.text("candidateActivity.removedFromThePosition"); },
+  get ADDRESS_REMOVED() { return candidatesWording.text("candidateActivity.theAddressWasRemoved"); },
+  get MAILBOX_INACTIVE() { return candidatesWording.text("candidateActivity.theSendersMailboxWasDisconnected"); },
+  get MAILBOX_MOVED() { return candidatesWording.text("candidateActivity.theSenderReconnectedTheirMailbox"); },
+  get BOOKING_LINK_UNAVAILABLE() { return candidatesWording.text("candidateActivity.theSendersBookingLinkHad"); },
+  get SEND_FAILED() { return candidatesWording.text("candidateActivity.theMailServiceRefusedThe"); },
+  get SEND_UNCERTAIN() { return candidatesWording.text("candidateActivity.aSendMayNotHave"); },
+  get POSITION_ARCHIVED() { return candidatesWording.text("candidateActivity.thePositionWasArchived"); },
+  get OPTED_OUT() { return candidatesWording.text("candidateActivity.theyOptedOutOfEmails"); },
+  get BOUNCED() { return candidatesWording.text("candidateActivity.theAddressBounced"); },
+  get BOOKED() { return candidatesWording.text("candidateActivity.aCallWasBooked"); },
 };
 
 /** A `LAWFUL_BASIS_CHANGED` line's basis, as the server writes it (an enum name). */
 const BASES: Record<string, string> = {
-  LEGITIMATE_INTEREST: "Legitimate interest",
-  CONSENT: "Consent",
-  CONTRACT: "Contract",
+  get LEGITIMATE_INTEREST() { return candidatesWording.text("candidatePrivacy.legitimateInterest"); },
+  get CONSENT() { return candidatesWording.text("poolFilters.consent"); },
+  get CONTRACT() { return candidatesWording.text("candidatePrivacy.contract"); },
 };
 
 /** The fields an `UPDATED_FROM_CALL` line names, by the key the server writes; never their values. */
 const CALL_FIELDS: Record<string, string> = {
-  noticePeriod: "Notice period",
-  baseSalary: "Base salary",
-  bonus: "Bonus",
-  allowances: "Allowances",
-  location: "Location",
-  motivation: "Motivation",
-  expectedPackage: "Expected package",
-  openToRelocate: "Open to relocate",
-  task: "a task",
+  get noticePeriod() { return candidatesWording.text("common.noticePeriod"); },
+  get baseSalary() { return candidatesWording.text("candidateForm.baseSalary"); },
+  get bonus() { return candidatesWording.text("compensation.bonus"); },
+  get allowances() { return candidatesWording.text("compensation.allowances"); },
+  get location() { return candidatesWording.text("poolColumns.location"); },
+  get motivation() { return candidatesWording.text("candidateActivity.motivation"); },
+  get expectedPackage() { return candidatesWording.text("compensationSummary.expectedPackage"); },
+  get openToRelocate() { return candidatesWording.text("common.openToRelocate"); },
+  get task() { return candidatesWording.text("candidateActivity.aTask"); },
 };
 
-/** "Notice period and Base salary"; "Notice period, Bonus and Allowances". */
-function callFieldsOf(keys: string | undefined): string {
+/** "Notice period and Base salary"; "Notice period, Bonus and Allowances"; null for none named. */
+function callFieldsOf(keys: string | undefined): string | null {
   const labels = (keys ?? "")
     .split(",")
-    .filter(Boolean)
+    .filter((key) => key && key !== "task")
     .map((key) => CALL_FIELDS[key] ?? key);
-  return labels.length === 0 ? "the record" : formatList(labels);
+  return labels.length === 0 ? null : formatList(labels);
 }
 
-export const NOTE_VERBS: Record<string, string> = {
-  GENERAL: "wrote a note",
-  CALL: "logged a call",
-  MEETING: "logged a meeting",
-  EMAIL: "logged an email",
-  LINKEDIN: "logged a LinkedIn message",
-  WHATSAPP: "logged a WhatsApp message",
-};
 
 export function timelineLines(
   entries: readonly PersonTimelineEntry[],
@@ -113,7 +108,8 @@ export function timelineLines(
 
 /**
  * {@code person} is the subject's name in the workspace feed, where a line has to say whom it is
- * about; in a person's own drawer it is null and the line leaves them out.
+ * about; in a person's own drawer it is null and the line leaves them out. Every line is one sentence that chooses
+ * its own words for the person, the place and the kind, so a language can inflect each.
  */
 function phraseOf(
   entry: PersonTimelineEntry,
@@ -121,180 +117,182 @@ function phraseOf(
   person: string | null,
 ): { text: string; detail: string | null } {
   const here = entry.projectId !== null && entry.projectId === currentProjectId;
-  const where = here ? "this position" : (entry.projectTitle ?? "a position");
   const { details } = entry;
   const door = details.door ? (DOORS[details.door] ?? null) : null;
-  const them = person ? ` ${person}` : "";
-  const onThem = person ? ` on ${person}` : "";
-  const forThem = person ? ` for ${person}` : "";
+  const base = {
+    who: person ? "named" : "none",
+    person: person ?? "",
+    place: here ? "here" : entry.projectTitle ? "titled" : "none",
+    title: entry.projectTitle ?? "",
+    about: entry.projectId === null && entry.projectTitle === null ? "absent" : here ? "here" : entry.projectTitle ? "titled" : "none",
+  };
+  const say = (key: Parameters<typeof candidatesWording.text>[0], values: WordingValues = {}) =>
+    candidatesWording.text(key, { ...base, ...values });
+  const why = (reason: string) => candidatesWording.text("common.whyReason", { reason });
 
   switch (entry.kind) {
     case "ADDED_TO_POOL":
-      return {
-        text: here ? `added${them} to this position` : `added${them} to the candidates from ${where}`,
-        detail: door,
-      };
+      return { text: here ? say("candidateActivity.addedToThisPosition") : say("candidateActivity.addedToCandidatesFrom"), detail: door };
     case "MAPPED":
       return {
-        text: `added${them} to ${where}`,
-        detail: [door, "Already in your candidates, so added rather than duplicated"]
-          .filter(Boolean)
-          .join(" · "),
+        text: say("candidateActivity.addedTo"),
+        detail: [door, candidatesWording.text("candidateActivity.alreadyInYourCandidates")].filter(Boolean).join(" · "),
       };
     case "UNMAPPED":
-      return { text: `removed${them} from ${where}`, detail: null };
+      return { text: say("candidateActivity.removedFrom"), detail: null };
     case "STATUS_CHANGED":
       return {
-        text: `marked${them} ${statusLabel(details.to, details.toLabel)} on ${where}`,
+        text: say("candidateActivity.markedStatusOn", { status: statusLabel(details.to, details.toLabel) }),
         detail:
           [
             details.from
               ? `${statusLabel(details.from, details.fromLabel)} → ${statusLabel(details.to, details.toLabel)}`
               : null,
-            details.reason ? `Why: ${details.reason}` : null,
+            details.reason ? why(details.reason) : null,
           ]
             .filter(Boolean)
             .join(" · ") || null,
       };
     case "EXIT_REASON_CHANGED":
       return {
-        text: `changed why${them || " they"} left ${where}`,
-        detail: details.fromReason ? `${details.fromReason} → ${details.reason}` : `Why: ${details.reason}`,
+        text: say("candidateActivity.changedWhyLeft"),
+        detail: details.fromReason ? `${details.fromReason} → ${details.reason}` : why(details.reason ?? ""),
       };
     case "TRIAGE_STATUS_CHANGED": {
       const to = triageStageLabel(details.to);
       return {
-        text: `moved${them || " them"} to ${to} on ${where}`,
+        text: say("candidateActivity.movedToStageOn", { stage: to }),
         detail: [
           details.from ? `${triageStageLabel(details.from)} → ${to}` : null,
-          String(details.withCompany) === "true" ? "With their company" : null,
+          String(details.withCompany) === "true" ? candidatesWording.text("candidateActivity.withTheirCompany") : null,
         ]
           .filter(Boolean)
           .join(" · ") || null,
       };
     }
     case "NEXT_ACTION_SET": {
-      if (String(details.cleared) === "true") {
-        return { text: `cleared the next action${forThem} on ${where}`, detail: null };
-      }
+      if (String(details.cleared) === "true") return { text: say("candidateActivity.clearedNextActionOn"), detail: null };
       const due = details.dueAt ? callTimeOf(details.dueAt) : null;
       return {
-        text: `set the next action${forThem} on ${where}`,
-        detail: [details.text, due ? `due ${due}` : null].filter(Boolean).join(" · ") || null,
+        text: say("candidateActivity.setNextActionOn"),
+        detail: [details.text, due ? candidatesWording.text("candidateActivity.dueWhen", { when: due }) : null].filter(Boolean).join(" · ") || null,
       };
     }
     case "CLIENT_VISIBILITY_CHANGED":
       return {
-        text:
-          String(details.visible) === "true"
-            ? `made${them || " them"} visible to the client on ${where}`
-            : `hid${them || " them"} from the client on ${where}`,
+        text: String(details.visible) === "true" ? say("candidateActivity.madeVisibleToClientOn") : say("candidateActivity.hidFromClientOn"),
         detail: null,
       };
     case "PROFILE_EDITED":
       return {
-        text: person ? `edited${them}` : "edited the profile",
-        detail: details.backgroundConfirmed === "true" ? "Background confirmed" : null,
+        text: say("candidateActivity.editedProfile"),
+        detail: details.backgroundConfirmed === "true" ? candidatesWording.text("candidateActivity.backgroundConfirmed") : null,
       };
     case "UPDATED_FROM_CALL": {
       const fields = callFieldsOf(details.fields);
       const day = details.callAt ? callTimeOf(details.callAt) : null;
-      return {
-        text:
-          String(details.reverted) === "true"
-            ? `undid ${fields}${forThem} from the call transcript`
-            : `${details.fields === "task" ? "added" : "updated"} ${fields}${forThem} from the call transcript`,
-        detail: [details.call, day].filter(Boolean).join(" · ") || null,
-      };
+      const reverted = String(details.reverted) === "true";
+      const text =
+        !reverted && details.fields === "task"
+          ? say("candidateActivity.addedTaskFromCall")
+          : fields === null
+            ? say(reverted ? "candidateActivity.undidRecordFromCall" : "candidateActivity.updatedRecordFromCall")
+            : say(reverted ? "candidateActivity.undidFieldsFromCall" : "candidateActivity.updatedFieldsFromCall", { fields });
+      return { text, detail: [details.call, day].filter(Boolean).join(" · ") || null };
     }
     case "CONTACTS_EDITED":
-      return { text: person ? `edited the contacts of ${person}` : "edited the contacts", detail: null };
+      return { text: say("candidateActivity.editedContacts"), detail: null };
     case "CONTACT_FOUND": {
-      const what = details.channel === "PHONE" ? "a phone number" : "an email";
-      const found = Number(details.found ?? "0");
-      return found > 0
-        ? { text: `found ${what}${forThem} through ${vendorOf(details.via) ?? "ContactOut"}`, detail: null }
-        : { text: `looked for ${what}${forThem}`, detail: "None found" };
+      const channel = details.channel === "PHONE" ? "PHONE" : "EMAIL";
+      return Number(details.found ?? "0") > 0
+        ? { text: say("candidateActivity.foundContactThrough", { channel, vendor: vendorOf(details.via) ?? "ContactOut" }), detail: null }
+        : { text: say("candidateActivity.lookedForContact", { channel }), detail: candidatesWording.text("candidateActivity.noneFound") };
     }
-    case "RESEARCHED":
+    case "RESEARCHED": {
+      const vendor = vendorOf(details.vendor);
       return {
-        text: person ? `researched ${person}` : "researched the profile",
-        detail: vendorOf(details.vendor) ? `Through ${vendorOf(details.vendor)}` : null,
+        text: say("candidateActivity.researched"),
+        detail: vendor ? candidatesWording.text("candidateActivity.throughVendor", { vendor }) : null,
       };
+    }
     case "AI_ASSESSED":
       // A line written before the scope was recorded is the old deep enrich, which did both.
-      if (details.scope === "BACKGROUND") return { text: `had the AI suggest the background${forThem}`, detail: null };
+      if (details.scope === "BACKGROUND") return { text: say("candidateActivity.aiSuggestedBackground"), detail: null };
       return {
-        text: `had the AI assess${them || " them"}${details.scope ? ` on ${where}` : ""}`,
-        detail: here ? "Scored against this brief" : null,
+        text: details.scope ? say("candidateActivity.aiAssessedOn") : say("candidateActivity.aiAssessed"),
+        detail: here ? candidatesWording.text("candidateActivity.scoredAgainstThisBrief") : null,
       };
     case "ASSESSMENT_REVIEWED":
-      return { text: `reviewed the assessment${forThem} on ${where}`, detail: null };
+      return { text: say("candidateActivity.reviewedAssessmentOn"), detail: null };
     case "NOTE_ADDED":
       return {
-        text: `${NOTE_VERBS[details.kind ?? "GENERAL"] ?? NOTE_VERBS.GENERAL}${onThem}${aboutOf(entry, here)}`,
+        text: say("candidateActivity.noteAdded", { kind: details.kind ?? "GENERAL" }),
         detail: noteDetailOf(entry.noteExcerpt, details.outcome),
       };
     case "NOTE_EDITED":
-      return { text: `edited a note${onThem}${aboutOf(entry, here)}`, detail: entry.noteExcerpt };
+      return { text: say("candidateActivity.noteEdited"), detail: entry.noteExcerpt };
     case "NOTE_REMOVED":
-      return { text: `deleted a note${onThem}${aboutOf(entry, here)}`, detail: null };
+      return { text: say("candidateActivity.noteRemoved"), detail: null };
     case "NOTE_RESTORED":
-      return { text: `restored a note${onThem}${aboutOf(entry, here)}`, detail: noteDetailOf(entry.noteExcerpt, details.outcome) };
+      return { text: say("candidateActivity.noteRestored"), detail: noteDetailOf(entry.noteExcerpt, details.outcome) };
     case "TAGGED":
-      return { text: `tagged${them} ${details.tag ?? "with a tag"}`, detail: null };
+      return {
+        text: details.tag ? say("candidateActivity.tagged", { tag: details.tag }) : say("candidateActivity.taggedWithATag"),
+        detail: null,
+      };
     case "UNTAGGED":
       return {
-        text: person ? `removed ${details.tag ?? "a tag"} from ${person}` : `removed the tag ${details.tag ?? ""}`.trim(),
+        text: details.tag ? say("candidateActivity.untagged", { tag: details.tag }) : say("candidateActivity.untaggedATag"),
         detail: null,
       };
     case "OWNER_CHANGED":
-      return details.ownerUserId
-        ? { text: `made ${details.owner ?? "someone"} the owner${person ? ` of ${person}` : ""}`, detail: null }
-        : { text: `cleared the owner${person ? ` of ${person}` : ""}`, detail: null };
+      return {
+        text: !details.ownerUserId
+          ? say("candidateActivity.clearedOwner")
+          : details.owner
+            ? say("candidateActivity.madeOwner", { owner: details.owner })
+            : say("candidateActivity.madeSomeoneOwner"),
+        detail: null,
+      };
     case "DO_NOT_CONTACT_SET":
-      return { text: `marked${them} do not contact`, detail: null };
+      return { text: say("candidateActivity.markedThemDoNotContact"), detail: null };
     case "DO_NOT_CONTACT_CLEARED":
-      return { text: `cleared do not contact${onThem}`, detail: null };
+      return { text: say("candidateActivity.clearedDoNotContact"), detail: null };
     case "PROCESSING_RESTRICTED":
-      return { text: `restricted processing${onThem}`, detail: null };
+      return { text: say("candidateActivity.restrictedProcessing"), detail: null };
     case "PROCESSING_RESTRICTION_LIFTED":
-      return { text: `lifted the processing restriction${onThem}`, detail: null };
+      return { text: say("candidateActivity.liftedProcessingRestriction"), detail: null };
     case "LAWFUL_BASIS_CHANGED":
       return {
-        text: details.basis ? `recorded a lawful basis${forThem}` : `put the lawful basis${forThem} back on the default`,
+        text: details.basis ? say("candidateActivity.recordedLawfulBasis") : say("candidateActivity.putLawfulBasisBack"),
         detail: details.basis ? BASES[details.basis] ?? null : null,
       };
     case "PRIVACY_NOTICE_SENT":
       return {
-        text: `told${them || " them"} the firm holds their details`,
-        detail: details.channel === "OUTREACH_EMAIL" ? "In the first outreach email" : "Privacy notice",
+        text: say("candidateActivity.toldFirmHoldsDetails"),
+        detail: details.channel === "OUTREACH_EMAIL"
+          ? candidatesWording.text("candidateActivity.inTheFirstOutreachEmail")
+          : candidatesWording.text("candidateActivity.privacyNotice"),
       };
     case "PRIVACY_NOTICE_MARKED":
-      return { text: `marked${them} as notified`, detail: details.notifiedOn ? `Told on ${details.notifiedOn}` : null };
-    case "PRIVACY_NOTICE_FAILED":
       return {
-        text: `sent${them || " them"} a privacy notice that could not be delivered`,
-        detail: "Not marked as notified",
+        text: say("candidateActivity.markedAsNotified"),
+        detail: details.notifiedOn ? candidatesWording.text("candidateActivity.toldOn", { date: details.notifiedOn }) : null,
       };
+    case "PRIVACY_NOTICE_FAILED":
+      return { text: say("candidateActivity.privacyNoticeNotDelivered"), detail: candidatesWording.text("candidateActivity.notMarkedAsNotified") };
     case "PRIVACY_OBJECTED":
-      return { text: "objected from their privacy page", detail: "Do not contact set and added to the suppression list" };
+      return { text: say("candidateActivity.objectedFromPrivacyPage"), detail: candidatesWording.text("candidateActivity.doNotContactSetSuppressed") };
     case "PRIVACY_OPTED_OUT":
       return {
-        text: "stopped emails from an outreach email",
-        detail: "Every sequence stopped, do not contact set and added to the suppression list",
+        text: say("candidateActivity.stoppedEmailsFromOutreach"),
+        detail: candidatesWording.text("candidateActivity.everySequenceStoppedDoNotContact"),
       };
     case "OBJECTION_RECORDED":
-      return {
-        text: "recorded an objection: do not contact",
-        detail: "Every sequence stopped and added to the suppression list",
-      };
+      return { text: say("candidateActivity.recordedObjection"), detail: candidatesWording.text("candidateActivity.everySequenceStoppedSuppressed") };
     case "CONSENT_REQUESTED":
       return {
-        text:
-          String(details.renewal) === "true"
-            ? `asked${them || " them"} again to keep their details on file`
-            : `asked${them || " them"} for consent`,
+        text: String(details.renewal) === "true" ? say("candidateActivity.askedAgainToKeepDetails") : say("candidateActivity.askedForConsent"),
         detail: (details.purposes ?? "")
           .split(",")
           .filter(Boolean)
@@ -302,49 +300,58 @@ function phraseOf(
           .join(" · ") || null,
       };
     case "CONSENT_REQUEST_FAILED":
-      return {
-        text: `sent${them || " them"} a consent request that could not be delivered`,
-        detail: "Nothing they were asked about changed",
-      };
+      return { text: say("candidateActivity.consentRequestNotDelivered"), detail: candidatesWording.text("candidateActivity.nothingAskedChanged") };
     case "CONSENT_ANSWERED":
       return {
         text: consentAnswerPhraseOf(entry),
-        detail: details.via === "page" ? "On the consent page" : "Recorded by hand",
+        detail: details.via === "page"
+          ? candidatesWording.text("candidateActivity.onTheConsentPage")
+          : candidatesWording.text("candidateActivity.recordedByHand"),
       };
     case "CONSENT_EXPIRED":
-      return { text: `${consentPurposePhrase(details.purpose)}: no answer, or the consent ended`, detail: "Nothing else changed" };
+      return {
+        text: say("candidateActivity.consentExpired", { purpose: details.purpose ?? "" }),
+        detail: candidatesWording.text("candidateActivity.nothingElseChanged"),
+      };
     case "PRIVACY_REQUEST_RECEIVED":
       return {
-        text: details.kind === "deletion" ? "asked for their data to be deleted" : "asked for a copy of their data",
-        detail: "From their privacy page",
+        text: details.kind === "deletion" ? say("candidateActivity.askedForDeletion") : say("candidateActivity.askedForCopy"),
+        detail: candidatesWording.text("candidateActivity.fromTheirPrivacyPage"),
       };
     case "OUTREACH_ENROLLED":
       return {
-        text: `added${them} to ${details.sequence ? `the sequence ${details.sequence}` : "a sequence"} on ${where}`,
+        text: details.sequence
+          ? say("candidateActivity.addedToSequenceOn", { sequence: details.sequence })
+          : say("candidateActivity.addedToASequenceOn"),
         detail: null,
       };
     case "EMAIL_SENT":
       return {
-        text: `emailed${them} on ${where}`,
-        detail: [details.sequence, details.step ? `step ${details.step}` : null].filter(Boolean).join(", ") || null,
+        text: say("candidateActivity.emailedOn"),
+        detail: [details.sequence, details.step ? candidatesWording.text("candidateActivity.stepNumber", { step: details.step }) : null]
+          .filter(Boolean)
+          .join(", ") || null,
       };
     case "EMAIL_REPLIED":
-      return { text: details.sequence ? `replied to the sequence ${details.sequence} on ${where}` : `replied on ${where}`, detail: null };
+      return {
+        text: details.sequence ? say("candidateActivity.repliedToSequenceOn", { sequence: details.sequence }) : say("candidateActivity.repliedOn"),
+        detail: null,
+      };
     case "OUTREACH_STOPPED":
       return {
-        text: `stopped ${details.sequence ? `the sequence ${details.sequence}` : "a sequence"}${forThem} on ${where}`,
+        text: details.sequence
+          ? say("candidateActivity.stoppedSequenceOn", { sequence: details.sequence })
+          : say("candidateActivity.stoppedASequenceOn"),
         detail: details.reason ? (STOP_REASONS[details.reason] ?? null) : null,
       };
     case "MEETING_BOOKED":
       return {
-        text: isBookedThroughLink(entry)
-          ? `booked a call through the booking link on ${where}`
-          : `booked a call${forThem} on ${where}`,
+        text: isBookedThroughLink(entry) ? say("candidateActivity.bookedThroughLinkOn") : say("candidateActivity.bookedCallOn"),
         detail: details.startsAt ? callTimeOf(details.startsAt) : null,
       };
     case "MEETING_RESCHEDULED":
       return {
-        text: `moved a call${forThem} on ${where}`,
+        text: say("candidateActivity.movedCallOn"),
         detail: details.startsAt
           ? [details.previousStartsAt ? callTimeOf(details.previousStartsAt) : null, callTimeOf(details.startsAt)]
               .filter(Boolean)
@@ -352,27 +359,24 @@ function phraseOf(
           : null,
       };
     case "MEETING_CANCELLED":
-      return {
-        text: `cancelled a call${forThem} on ${where}`,
-        detail: details.startsAt ? callTimeOf(details.startsAt) : null,
-      };
+      return { text: say("candidateActivity.cancelledCallOn"), detail: details.startsAt ? callTimeOf(details.startsAt) : null };
     case "DOCUMENT_ADDED":
-      return { text: `uploaded ${documentOf(details.category, "a")}${onThem}`, detail: details.document ?? null };
+      return { text: say("candidateActivity.uploadedDocument", { category: details.category ?? "OTHER" }), detail: details.document ?? null };
     case "DOCUMENT_VERSION_ADDED":
       return {
-        text: `uploaded version ${details.version ?? "?"} of ${documentOf(details.category, "the")}${onThem}`,
+        text: say("candidateActivity.uploadedVersion", { category: details.category ?? "OTHER", version: details.version ?? "?" }),
         detail: details.document ?? null,
       };
     case "DOCUMENT_VERSION_REMOVED":
       return {
-        text: `deleted version ${details.version ?? "?"} of ${documentOf(details.category, "the")}${onThem}`,
+        text: say("candidateActivity.deletedVersion", { category: details.category ?? "OTHER", version: details.version ?? "?" }),
         detail: details.document ?? null,
       };
     case "DOCUMENT_REMOVED":
-      return { text: `deleted ${documentOf(details.category, "a")}${onThem}`, detail: null };
+      return { text: say("candidateActivity.deletedDocument", { category: details.category ?? "OTHER" }), detail: null };
   }
   // A kind a newer server writes still has to draw: a line with no phrase once blanked the whole page.
-  return { text: `updated${them || " the record"}`, detail: null };
+  return { text: say("candidateActivity.updated"), detail: null };
 }
 
 function isBookedThroughLink(entry: PersonTimelineEntry): boolean {
@@ -386,25 +390,14 @@ function callTimeOf(isoInstant: string): string | null {
 
 /** A reply, or a call booked through the link, is the executive's own act; a stop nobody pressed is Uncava's. */
 function actorNameOf(entry: PersonTimelineEntry): string {
-  if (entry.kind === "EMAIL_REPLIED" || isBookedThroughLink(entry)) return entry.personName ?? "They";
+  if (entry.kind === "EMAIL_REPLIED" || isBookedThroughLink(entry)) {
+    return entry.personName ?? candidatesWording.text("candidateActivity.actorThey");
+  }
   if (entry.kind === "OUTREACH_STOPPED" && entry.actorName === null) return "Uncava";
-  return entry.actorName ?? "Someone";
+  return entry.actorName ?? candidatesWording.text("candidateActivity.actorSomeone");
 }
 
-export const DOCUMENT_NOUNS: Record<string, string> = {
-  CV: "CV",
-  COVER_LETTER: "cover letter",
-  REFERENCE: "reference",
-  CERTIFICATE: "certificate",
-  ASSESSMENT: "assessment",
-  OTHER: "document",
-};
 
-/** The line names the category; the document's own title is the detail, and only while it exists. */
-function documentOf(category: string | undefined, article: "a" | "the"): string {
-  const noun = DOCUMENT_NOUNS[category ?? "OTHER"] ?? "document";
-  return `${article === "a" && /^[aeiou]/.test(noun) ? "an" : article} ${noun}`;
-}
 
 /**
  * A person's latest line as the Candidates grid's Last activity cell reads it: what was done, without
@@ -413,8 +406,11 @@ function documentOf(category: string | undefined, article: "a" | "the"): string 
 export function lastActivityOf(entry: PersonTimelineEntry, now: Date = new Date()): { text: string; meta: string } {
   const { text } = phraseOf(entry, null, null);
   return {
-    text: text.charAt(0).toUpperCase() + text.slice(1),
-    meta: `${entry.actorName ?? "Someone"} · ${shortWhen(entry.occurredAt, now)}`,
+    text: sentenceStart(text),
+    meta: candidatesWording.text("candidateActivity.actorAndWhen", {
+      actor: entry.actorName ?? candidatesWording.text("candidateActivity.actorSomeone"),
+      when: shortWhen(entry.occurredAt, now),
+    }),
   };
 }
 
@@ -423,14 +419,10 @@ export function shortWhen(isoInstant: string, now: Date = new Date()): string {
   if (Number.isNaN(at.getTime())) return "—";
   const day = dayKeyOf(at);
   const today = dayKeyOf(now);
-  if (day === today) return `Today ${formatInstantTime(at)}`;
+  if (day === today) return candidatesWording.text("candidateActivity.todayAt", { time: formatInstantTime(at) ?? "" });
   return day.slice(0, 4) === today.slice(0, 4) ? (formatShortDate(at) ?? "—") : formatDate(at);
 }
 
-function aboutOf(entry: PersonTimelineEntry, here: boolean): string {
-  if (entry.projectId === null && entry.projectTitle === null) return "";
-  return here ? " about this position" : ` about ${entry.projectTitle ?? "a position"}`;
-}
 
 /** The label the line was written with; an older line carries only one of the seven built-in keys. */
 export function statusLabel(value: string | undefined, snapshot: string | undefined): string {
@@ -444,19 +436,18 @@ function vendorOf(value: string | undefined): string | null {
 
 /** A Companies stage as the sub-nav names it; an unknown token as written. */
 export function triageStageLabel(status: string | undefined): string {
-  return TRIAGE_STAGES.find((stage) => stage.status === status)?.label ?? status ?? "another stage";
+  return TRIAGE_STAGES.find((stage) => stage.status === status)?.label ?? status ?? candidatesWording.text("candidateActivity.anotherStage");
 }
 
 const CONSENT_PURPOSES: Record<string, string> = {
-  keep_on_file: "keeping their details on file",
-  share_with_client: "sharing their profile with a client",
-  marketing: "career and market updates",
+  get keep_on_file() { return candidatesWording.text("candidateActivity.keepingDetailsOnFile"); },
+  get share_with_client() { return candidatesWording.text("candidateActivity.sharingProfileWithClient"); },
+  get marketing() { return candidatesWording.text("candidateActivity.careerAndMarketUpdates"); },
 };
 
 /** A consent purpose token as a timeline line names it. */
 export function consentPurposePhrase(purpose: string | undefined): string {
-  const phrase = CONSENT_PURPOSES[purpose ?? ""] ?? "consent";
-  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+  return CONSENT_PURPOSES[purpose ?? ""] ?? candidatesWording.text("candidateActivity.consentPurpose");
 }
 
 

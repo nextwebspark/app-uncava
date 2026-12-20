@@ -483,7 +483,7 @@ function RowTag({ tag }: { tag: RowTagLook }) {
 function RetiredScores({ criteria, editor }: { criteria: readonly ScorecardCriterion[]; editor: ScorecardEditor }) {
   const [open, setOpen] = useState(() => criteria.some((criterion) => criterion.aiDrafted));
   return (
-    <section aria-label={candidatesWording.text("assessmentTab.noLongerInTheBrief")} className="border-b border-u-border py-3">
+    <section aria-label={candidatesWording.text("common.noLongerInTheBrief")} className="border-b border-u-border py-3">
       <button
         type="button"
         aria-expanded={open}
@@ -491,7 +491,7 @@ function RetiredScores({ criteria, editor }: { criteria: readonly ScorecardCrite
         className="flex w-full items-center gap-1.5 text-start text-note font-medium text-u-text3 hover:text-u-text2"
       >
         <Icon d={ICONS.chevronRight} size={12} className={cn("transition-transform", open && "rotate-90")} />
-        {candidatesWording.text("assessmentTab.noLongerInTheBrief")}
+        {candidatesWording.text("common.noLongerInTheBrief")}
         <span className="font-mono text-meta">{criteria.length}</span>
         <span className="ms-auto text-meta">{candidatesWording.text("assessmentTab.keptNotCounted")}</span>
       </button>
