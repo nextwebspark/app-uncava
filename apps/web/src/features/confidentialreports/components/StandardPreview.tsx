@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { confidentialReportsWording } from "../wording";
 
 /** Which logo the report draws, and its picture: a print logo alone, the workspace logo beside the name, or none. */
 export type PreviewLogo = { kind: "print"; src: string } | { kind: "workspace"; src: string } | { kind: "none" };
@@ -15,11 +16,11 @@ export interface StandardPreviewProps {
   date: string;
 }
 
-const BARS: readonly [string, number][] = [
-  ["Strategic leadership", 80],
-  ["Stakeholder influence", 60],
-  ["Change management", 70],
-  ["Capital markets", 90],
+const bars = (): readonly [string, number][] => [
+  [confidentialReportsWording.text("standardPreview.strategicLeadership"), 80],
+  [confidentialReportsWording.text("standardPreview.stakeholderInfluence"), 60],
+  [confidentialReportsWording.text("standardPreview.changeManagement"), 70],
+  [confidentialReportsWording.text("standardPreview.capitalMarkets"), 90],
 ];
 
 /**
@@ -30,23 +31,32 @@ const BARS: readonly [string, number][] = [
 export function StandardPreview(props: StandardPreviewProps) {
   return (
     <div className="flex justify-center gap-3.5">
-      <Page caption="Cover">
+      <Page caption={confidentialReportsWording.text("standardPreview.cover")}>
         <LogoMark {...props} />
         <div className="mt-[116px] h-1 w-[52px]" style={{ backgroundColor: props.accent }} />
         <div className="mt-3 type-tag" style={{ color: props.accent }}>
-          Confidential report
+          {confidentialReportsWording.text("common.confidentialReport")}
         </div>
-        <div className="mt-2 text-title font-bold text-u-paper-ink">Chief Financial Officer</div>
+        <div className="mt-2 text-title font-bold text-u-paper-ink">
+          {confidentialReportsWording.text("standardPreview.chiefFinancialOfficer")}
+        </div>
         <div className="mt-1.5 text-meta text-u-paper-muted">{props.clientLine}</div>
-        <div className="mt-7 text-lead font-semibold text-u-paper-ink">Alex Morgan</div>
+        <div className="mt-7 text-lead font-semibold text-u-paper-ink">
+          {confidentialReportsWording.text("standardPreview.alexMorgan")}
+        </div>
         <div className="absolute inset-x-6 bottom-6 border-t border-u-paper-rule pt-2 text-eyebrow text-u-paper-muted">
-          {props.date} · Prepared by {props.consultantName}
+          {confidentialReportsWording.text("standardPreview.datePreparedByConsultantName", {
+            date: props.date,
+            consultantName: props.consultantName,
+          })}
         </div>
       </Page>
-      <Page caption="Last page">
-        <SectionTitle accent={props.accent}>Competency assessment</SectionTitle>
+      <Page caption={confidentialReportsWording.text("common.lastPage")}>
+        <SectionTitle accent={props.accent}>
+          {confidentialReportsWording.text("common.competencyAssessment")}
+        </SectionTitle>
         <div className="mt-3.5 flex flex-col gap-3">
-          {BARS.map(([label, percent]) => (
+          {bars().map(([label, percent]) => (
             <div key={label}>
               <div className="text-eyebrow text-u-paper-ink-2">{label}</div>
               <div className="mt-1 h-1.5 rounded-sm bg-u-paper-track">
@@ -62,7 +72,9 @@ export function StandardPreview(props: StandardPreviewProps) {
           ))}
         </div>
         <div className="mt-7">
-          <SectionTitle accent={props.accent}>Your consultant</SectionTitle>
+          <SectionTitle accent={props.accent}>
+            {confidentialReportsWording.text("standardPreview.yourConsultant")}
+          </SectionTitle>
         </div>
         <div className="mt-2.5 text-meta font-semibold text-u-paper-ink">{props.consultantName}</div>
         {props.consultantLines.map((line) => (
@@ -72,7 +84,7 @@ export function StandardPreview(props: StandardPreviewProps) {
         ))}
         {props.showCreditLine && (
           <div className="absolute inset-x-0 bottom-4 text-center text-eyebrow text-u-paper-faint">
-            Prepared with Uncava
+            {confidentialReportsWording.text("standardPreview.preparedWithUncava")}
           </div>
         )}
       </Page>
@@ -84,7 +96,7 @@ function Page({ caption, children }: { caption: string; children: ReactNode }) {
   return (
     <figure className="m-0 flex flex-col items-center gap-1.5">
       <div
-        aria-label={`${caption}, drawn small`}
+        aria-label={confidentialReportsWording.text("standardPreview.captionDrawnSmall", { caption })}
         role="img"
         className="h-[212px] w-[150px] overflow-hidden rounded-sm shadow-u-e2"
       >

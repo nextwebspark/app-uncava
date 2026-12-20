@@ -84,7 +84,7 @@ export function ReportAttachmentList({
         </p>
       ) : (
         <ul
-          aria-label="Documents to attach"
+          aria-label={confidentialReportsWording.text("reportAttachmentList.documentsToAttach")}
           className="mt-2.5 overflow-hidden rounded-lg border border-u-border"
           onDragOver={(event) => event.preventDefault()}
         >
@@ -111,8 +111,8 @@ export function ReportAttachmentList({
                 {on ? (
                   <button
                     type="button"
-                    aria-label={`Move ${file}`}
-                    title="Drag to reorder, or use the arrow keys"
+                    aria-label={confidentialReportsWording.text("reportAttachmentList.moveFile", { file })}
+                    title={confidentialReportsWording.text("reportAttachmentList.dragToReorderOrUse")}
                     onKeyDown={(event) => handleKeys(event, index)}
                     className="w-3.5 flex-none cursor-grab font-mono text-meta font-bold tracking-tighter text-u-text3"
                   >
@@ -125,7 +125,7 @@ export function ReportAttachmentList({
                   type="button"
                   role="checkbox"
                   aria-checked={on}
-                  aria-label={`Attach ${file}`}
+                  aria-label={confidentialReportsWording.text("reportAttachmentList.attachFile", { file })}
                   disabled={!on && full}
                   onClick={() => toggle(document.id)}
                   className="flex-none disabled:opacity-40"
@@ -161,13 +161,13 @@ export function ReportAttachmentList({
           className="inline-flex items-center gap-1.5 text-note font-semibold text-u-accent hover:underline disabled:opacity-50"
         >
           <Icon d={ICONS.uploadCloud} size={12} />
-          {upload.isPending ? "Uploading…" : "Upload a document"}
+          {upload.isPending ? confidentialReportsWording.text("reportAttachmentList.uploading") : confidentialReportsWording.text("reportAttachmentList.uploadADocument")}
         </button>
         <input
           ref={fileInput}
           type="file"
           hidden
-          aria-label="Document to attach"
+          aria-label={confidentialReportsWording.text("reportAttachmentList.documentToAttach")}
           accept={DOCUMENT_ACCEPT}
           onChange={(event) => {
             const file = event.target.files?.[0];

@@ -79,7 +79,9 @@ export function TemplatePartRow({
         <div className="text-body text-u-text">“{part.asks}”</div>
         {part.guidance && (
           <span className="mt-1 block">
-            <TemplatePill tone="neutral">Guidance text · replaced by content</TemplatePill>
+            <TemplatePill tone="neutral">
+              {confidentialReportsWording.text("templatePartRow.guidanceTextReplacedByContent")}
+            </TemplatePill>
           </span>
         )}
       </div>
@@ -88,7 +90,7 @@ export function TemplatePartRow({
         <div className="flex items-center gap-2">
           <Select
             density="compact"
-            aria-label={`What fills “${part.asks}”`}
+            aria-label={confidentialReportsWording.text("templatePartRow.whatFillsAsks", { asks: part.asks })}
             value={filledWith}
             disabled={template.taggedByHand}
             onChange={(event) => onChange({ value: event.target.value })}
@@ -102,9 +104,11 @@ export function TemplatePartRow({
                 ))}
               </optgroup>
             ))}
-            {!part.picture && <option value={AI_WRITES}>AI writes it</option>}
-            <option value={KEPT_AS_IS}>Kept as it is</option>
-            <option value={LEFT_OUT}>Left out of the report</option>
+            {!part.picture && <option value={AI_WRITES}>
+              {confidentialReportsWording.text("templatePartRow.aiWritesIt")}
+            </option>}
+            <option value={KEPT_AS_IS}>{confidentialReportsWording.text("templatePartRow.keptAsItIs")}</option>
+            <option value={LEFT_OUT}>{confidentialReportsWording.text("templatePartRow.leftOutOfTheReport")}</option>
           </Select>
           {kind && <TemplatePill tone={kind.tone}>{kind.label}</TemplatePill>}
         </div>
@@ -131,7 +135,7 @@ export function TemplatePartRow({
         {fills ? (
           <Select
             density="compact"
-            aria-label={`If “${part.asks}” is empty`}
+            aria-label={confidentialReportsWording.text("templatePartRow.ifAsksIsEmpty", { asks: part.asks })}
             value={part.ifEmpty}
             onChange={(event) => onChange({ ifEmpty: event.target.value as TemplateIfEmpty })}
           >
@@ -148,7 +152,9 @@ export function TemplatePartRow({
 
       {part.flagged && (
         <div className="flex flex-wrap items-center gap-2 md:col-span-3">
-          <TemplatePill tone="inferred">AI unsure · confirm</TemplatePill>
+          <TemplatePill tone="inferred">
+            {confidentialReportsWording.text("common.aiUnsureConfirm")}
+          </TemplatePill>
           <span className="min-w-0 flex-1 text-note text-u-text2">
             {unplaced
               ? confidentialReportsWording.text("templatePartRow.theReadingCouldNotPlace")
@@ -163,16 +169,18 @@ export function TemplatePartRow({
               disabled={pending || template.taggedByHand}
               onClick={() => onChange({ value: LEFT_OUT })}
             >
-              Leave out
+              {confidentialReportsWording.text("templatePartRow.leaveOut")}
             </Button>
           )}
           <Button size="xs" variant="secondary" disabled={pending || waitsForInstruction} onClick={handleConfirm}>
-            {unplaced ? "Keep as written" : "Confirm"}
+            {unplaced ? confidentialReportsWording.text("templatePartRow.keepAsWritten") : confidentialReportsWording.text("templatePartRow.confirm")}
           </Button>
         </div>
       )}
       {part.confirmed && !part.flagged && (
-        <div className="text-note font-medium text-u-direct md:col-span-3">✓ Confirmed</div>
+        <div className="text-note font-medium text-u-direct md:col-span-3">
+          {confidentialReportsWording.text("common.confirmed")}
+        </div>
       )}
     </div>
   );
@@ -184,7 +192,7 @@ function Instruction({ saved, onSave }: { saved: string; onSave: (text: string) 
   const trimmed = draft.trim();
   return (
     <div className="mt-2">
-      <Field label="Instruction to the AI" error={trimmed === ""
+      <Field label={confidentialReportsWording.text("templatePartRow.instructionToTheAi")} error={trimmed === ""
         ? confidentialReportsWording.text("templatePartRow.sayWhatTheAiShouldWrite")
         : undefined}>
         <TextArea

@@ -37,20 +37,20 @@ export interface TemplateRefusal {
 }
 
 const TOO_LARGE: TemplateRefusal = {
-  title: "This file is over 10 MB",
-  line: messageForCode("REPORT_TEMPLATE_TOO_LARGE"),
+  get title() { return confidentialReportsWording.text("reportTemplates.thisFileIsOver10"); },
+  get line() { return messageForCode("REPORT_TEMPLATE_TOO_LARGE"); },
 };
 
 /** The dialog's own title over the one line every surface shows for the code. */
 export const TEMPLATE_REFUSALS: Partial<Record<ApiErrorCode, TemplateRefusal>> = {
   REPORT_TEMPLATE_TOO_LARGE: TOO_LARGE,
   REPORT_TEMPLATE_NOT_WORD: {
-    title: "Upload the Word version of this template",
-    line: messageForCode("REPORT_TEMPLATE_NOT_WORD"),
+    get title() { return confidentialReportsWording.text("reportTemplates.uploadTheWordVersionOf"); },
+    get line() { return messageForCode("REPORT_TEMPLATE_NOT_WORD"); },
   },
   REPORT_TEMPLATE_HAS_MACROS: {
-    title: "This file contains macros",
-    line: messageForCode("REPORT_TEMPLATE_HAS_MACROS"),
+    get title() { return confidentialReportsWording.text("reportTemplates.thisFileContainsMacros"); },
+    get line() { return messageForCode("REPORT_TEMPLATE_HAS_MACROS"); },
   },
 };
 
@@ -66,42 +66,43 @@ export const KEPT_AS_IS = "kept";
 export const LEFT_OUT = "removed";
 
 /** What the AI is told for a part it writes, until the admin says better. */
+/** @untranslated Stored as the AI's own instruction for the part; AI prompts stay English until the AI phase. */
 export const DEFAULT_INSTRUCTION = "Write this part from the CV, the record, calls and notes, in the template's language.";
 
 const LONGEST_LABEL = 80;
 
 export const IF_EMPTY_OPTIONS: readonly { value: TemplateIfEmpty; label: string }[] = [
-  { value: "hide", label: "Hide the row" },
-  { value: "notDisclosed", label: "“Not disclosed”" },
-  { value: "blank", label: "Leave blank" },
+  { value: "hide", get label() { return confidentialReportsWording.text("reportTemplates.hideTheRow"); } },
+  { value: "notDisclosed", get label() { return confidentialReportsWording.text("reportTemplates.notDisclosed"); } },
+  { value: "blank", get label() { return confidentialReportsWording.text("reportTemplates.leaveBlank"); } },
 ];
 
 /** The languages a report can be written in; one a template was read in beyond these is shown as its code. */
 export const REPORT_LANGUAGES: readonly { value: string; label: string }[] = [
-  { value: "en", label: "English" },
-  { value: "ar", label: "Arabic" },
-  { value: "fr", label: "French" },
-  { value: "de", label: "German" },
-  { value: "es", label: "Spanish" },
-  { value: "it", label: "Italian" },
-  { value: "nl", label: "Dutch" },
-  { value: "pl", label: "Polish" },
-  { value: "pt", label: "Portuguese" },
-  { value: "tr", label: "Turkish" },
+  { value: "en", get label() { return confidentialReportsWording.text("reportTemplates.english"); } },
+  { value: "ar", get label() { return confidentialReportsWording.text("reportTemplates.arabic"); } },
+  { value: "fr", get label() { return confidentialReportsWording.text("reportTemplates.french"); } },
+  { value: "de", get label() { return confidentialReportsWording.text("reportTemplates.german"); } },
+  { value: "es", get label() { return confidentialReportsWording.text("reportTemplates.spanish"); } },
+  { value: "it", get label() { return confidentialReportsWording.text("reportTemplates.italian"); } },
+  { value: "nl", get label() { return confidentialReportsWording.text("reportTemplates.dutch"); } },
+  { value: "pl", get label() { return confidentialReportsWording.text("reportTemplates.polish"); } },
+  { value: "pt", get label() { return confidentialReportsWording.text("reportTemplates.portuguese"); } },
+  { value: "tr", get label() { return confidentialReportsWording.text("reportTemplates.turkish"); } },
 ];
 
 const FIELD_GROUPS: Record<string, string> = {
-  report: "Report",
-  firm: "Firm",
-  position: "Position",
-  consultant: "Consultant",
-  candidate: "Candidate",
-  package: "Package",
-  career: "Career",
-  education: "Education",
-  training: "Training",
-  evaluation: "Assessment report",
-  competencies: "Competencies",
+  get report() { return confidentialReportsWording.text("reportTemplates.report"); },
+  get firm() { return confidentialReportsWording.text("reportTemplates.firm"); },
+  get position() { return confidentialReportsWording.text("reportTemplates.position"); },
+  get consultant() { return confidentialReportsWording.text("reportTemplates.consultant"); },
+  get candidate() { return confidentialReportsWording.text("reportTemplates.candidate"); },
+  get package() { return confidentialReportsWording.text("reportTemplates.package"); },
+  get career() { return confidentialReportsWording.text("reportTemplates.career"); },
+  get education() { return confidentialReportsWording.text("reportTemplates.education"); },
+  get training() { return confidentialReportsWording.text("reportTemplates.training"); },
+  get evaluation() { return confidentialReportsWording.text("reportTemplates.assessmentReport"); },
+  get competencies() { return confidentialReportsWording.text("reportTemplates.competencies"); },
 };
 
 export function isBeingRead(status: TemplateReadStatus | null | undefined): boolean {
@@ -118,7 +119,7 @@ export function fieldGroupsFor(part: TemplatePart, fields: TemplateField[]): { l
     if (field.shape === "repeat" || field.key === AI_WRITES) continue;
     if ((field.shape === "image") !== part.picture) continue;
     if (field.repeat && !part.within.includes(field.repeat)) continue;
-    const group = FIELD_GROUPS[field.key.split(".")[0]] ?? "Other";
+    const group = FIELD_GROUPS[field.key.split(".")[0]] ?? confidentialReportsWording.text("reportTemplates.other");
     groups.set(group, [...(groups.get(group) ?? []), field]);
   }
   return [...groups].map(([label, inGroup]) => ({ label, fields: inGroup }));
@@ -196,10 +197,10 @@ function kindFor(current: TemplatePartKind, shape: TemplateField["shape"] | unde
 
 /** What the part's row says of it beside the picker. */
 export function kindLabelOf(part: TemplatePart): { label: string; tone: "inferred" | "neutral" | "offlimits" } | null {
-  if (part.kind === "unsupported") return { label: "Not understood", tone: "offlimits" };
-  if (part.field === AI_WRITES) return { label: "AI writes", tone: "inferred" };
-  if (part.kind === "static") return { label: "Kept as is", tone: "neutral" };
-  if (part.kind === "removed") return { label: "Left out", tone: "neutral" };
+  if (part.kind === "unsupported") return { label: confidentialReportsWording.text("reportTemplates.notUnderstood"), tone: "offlimits" };
+  if (part.field === AI_WRITES) return { label: confidentialReportsWording.text("reportTemplates.aiWrites"), tone: "inferred" };
+  if (part.kind === "static") return { label: confidentialReportsWording.text("reportTemplates.keptAsIs"), tone: "neutral" };
+  if (part.kind === "removed") return { label: confidentialReportsWording.text("reportTemplates.leftOut"), tone: "neutral" };
   return null;
 }
 
@@ -222,9 +223,6 @@ export function undecidedLeftoversOf(template: ReportTemplate): TemplateLeftover
   return template.leftovers.filter((leftover) => leftover.decision === null);
 }
 
-export function countOfLines(count: number): string {
-  return `${count} ${count === 1 ? "line" : "lines"}`;
-}
 
 /** What a repeat says of the template's further examples, and of a block nothing inside fills. */
 export function repeatLineOf(repeat: TemplateRepeat): string | null {
@@ -242,21 +240,27 @@ export function repeatLineOf(repeat: TemplateRepeat): string | null {
     : confidentialReportsWording.text("reportTemplates.moreExampleBlocksTakenOut", { examples: repeat.examples });
 }
 
-export function countOfParts(count: number): string {
-  return `${count} ${count === 1 ? "part" : "parts"}`;
-}
 
 /** The list row's second line: the file, then where it has got to. */
 export function statusLineOf(template: ReportTemplateSummary): string {
-  const file = template.fileName ? `${template.fileName} · ` : "";
-  if (isBeingRead(template.readStatus)) return `${file}being read`;
-  if (template.readStatus === "failed") return `${file}${readFailureOf(template.readFailure).title.toLowerCase()}`;
+  const file = { named: template.fileName ? "yes" : "no", file: template.fileName ?? "" };
+  if (isBeingRead(template.readStatus)) return confidentialReportsWording.text("reportTemplates.fileBeingRead", file);
+  if (template.readStatus === "failed") {
+    return confidentialReportsWording.text("reportTemplates.fileReadFailed", { ...file, failure: template.readFailure ?? "other" });
+  }
   if (template.status === "draft") {
     return template.unconfirmed > 0
-      ? `${file}${countOfParts(template.unconfirmed)} ${template.unconfirmed === 1 ? "needs" : "need"} you`
-      : `${file}ready to publish`;
+      ? confidentialReportsWording.text("reportTemplates.fileNeedsYou", {
+        ...file,
+        parts: template.unconfirmed,
+        unconfirmed: template.unconfirmed,
+      })
+      : confidentialReportsWording.text("reportTemplates.fileReadyToPublish", file);
   }
-  return `${file}${countOfParts(template.filled)} filled`;
+  return confidentialReportsWording.text("reportTemplates.fileFilled", {
+    ...file,
+    parts: template.filled,
+  });
 }
 
 /** Why a reading failed, and what to do about it. */
@@ -264,27 +268,27 @@ export function readFailureOf(failure: TemplateReadFailure | null): { title: str
   switch (failure) {
     case "tooLarge":
       return {
-        title: "Too long to read",
+        title: confidentialReportsWording.text("reportTemplates.tooLongToRead"),
         line: confidentialReportsWording.text("reportTemplates.theTemplateHasMoreText"),
       };
     case "aiUnavailable":
       return {
-        title: "Couldn't be read",
+        title: confidentialReportsWording.text("reportTemplates.couldntBeRead"),
         line: confidentialReportsWording.text("reportTemplates.theAiCouldntBeReached"),
       };
     case "nothingFound":
       return {
-        title: "Nothing to fill found",
+        title: confidentialReportsWording.text("reportTemplates.nothingToFillFound"),
         line: confidentialReportsWording.text("reportTemplates.noPartOfTheTemplate"),
       };
     case "unreadable":
       return {
-        title: "Couldn't be opened",
+        title: confidentialReportsWording.text("reportTemplates.couldntBeOpened"),
         line: confidentialReportsWording.text("reportTemplates.saveTheTemplateAgainIn"),
       };
     default:
       return {
-        title: "Couldn't be read",
+        title: confidentialReportsWording.text("reportTemplates.couldntBeRead"),
         line: confidentialReportsWording.text("reportTemplates.theReadingStoppedBeforeIt"),
       };
   }
@@ -312,15 +316,12 @@ export function equalBandsOf(levels: number): number[] {
   return Array.from({ length: Math.max(levels - 1, 0) }, (_, step) => Math.round(((step + 1) * 100) / levels) / 10);
 }
 
-const STYLE_LINES: Record<TemplateRating["style"], string> = {
-  bar: "drawn as the length of a bar",
-  columnMark: "a mark in the level's column",
-  word: "the level's name written out",
-  symbols: "a run of filled and empty symbols",
-};
 
 export function ratingLineOf(rating: TemplateRating): string {
-  return `${rating.levels.length} levels · ${STYLE_LINES[rating.style]}`;
+  return confidentialReportsWording.text("reportTemplates.ratingLine", {
+    levelsCount: rating.levels.length,
+    style: rating.style,
+  });
 }
 
 /** Why Publish waits, or null when it can go ahead. */
@@ -329,14 +330,11 @@ export function publishBlockedBy(template: ReportTemplate): string | null {
   if (template.readStatus === "failed") return confidentialReportsWording.text("reportTemplates.readItAgainOrReplace");
   const lines = undecidedLeftoversOf(template).length;
   const flagged = template.unconfirmed - lines;
-  const confirm = `confirm the ${flagged} flagged ${flagged === 1 ? "part" : "parts"}`;
-  const decide = `keep or remove the ${countOfLines(lines)} left from the template`;
-  if (flagged > 0 && lines > 0) return `${capitalised(confirm)} and ${decide} to publish`;
-  if (flagged > 0) return `${capitalised(confirm)} to publish`;
-  if (lines > 0) return `${capitalised(decide)} to publish`;
-  return null;
+  if (flagged <= 0 && lines <= 0) return null;
+  return confidentialReportsWording.text("reportTemplates.publishBlocked", {
+    what: flagged > 0 && lines > 0 ? "both" : flagged > 0 ? "flagged" : "lines",
+    flagged,
+    lines,
+  });
 }
 
-function capitalised(line: string): string {
-  return line.charAt(0).toUpperCase() + line.slice(1);
-}

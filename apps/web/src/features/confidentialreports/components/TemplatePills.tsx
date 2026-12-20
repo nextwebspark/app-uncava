@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 import type { ReportTemplateStatus } from "../api/types";
+import { confidentialReportsWording } from "../wording";
 
 const TONES = {
   neutral: "bg-u-surface text-u-text3 ring-1 ring-u-border",
@@ -20,8 +21,8 @@ export function TemplatePill({ tone, children }: { tone: TemplatePillTone; child
 
 export function TemplateStatusPill({ status }: { status: ReportTemplateStatus }) {
   return status === "draft" ? (
-    <TemplatePill tone="signal">Draft</TemplatePill>
+    <TemplatePill tone="signal">{confidentialReportsWording.text("templatePills.draft")}</TemplatePill>
   ) : (
-    <TemplatePill tone="direct">Ready</TemplatePill>
+    <TemplatePill tone="direct">{confidentialReportsWording.text("templatePills.ready")}</TemplatePill>
   );
 }

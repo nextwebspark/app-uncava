@@ -26,10 +26,9 @@ export function TemplateChoiceBlock({
       )}
     >
       <p className="text-note text-u-text2">
-        The template offers {choice.options.length === 2 ? "two layouts" : "several layouts"} here, joined by “or”. Each
-        report keeps one:
+        {confidentialReportsWording.text("templateChoiceBlock.offersLayouts", { count: choice.options.length })}
       </p>
-      <div role="radiogroup" aria-label="Keep which layout" className="mt-2 flex flex-wrap gap-2" {...keys}>
+      <div role="radiogroup" aria-label={confidentialReportsWording.text("templateChoiceBlock.keepWhichLayout")} className="mt-2 flex flex-wrap gap-2" {...keys}>
         {choice.options.map((title, index) => {
           const kept = index === choice.keep;
           return (
@@ -54,26 +53,30 @@ export function TemplateChoiceBlock({
                   kept ? "border-4 border-u-accent" : "border border-u-border-strong",
                 )}
               />
-              Keep “{title}”
+              {confidentialReportsWording.text("templateChoiceBlock.keepTitle", { title })}
             </button>
           );
         })}
       </div>
       {choice.flagged && (
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          <TemplatePill tone="inferred">AI unsure · confirm</TemplatePill>
+          <TemplatePill tone="inferred">
+            {confidentialReportsWording.text("common.aiUnsureConfirm")}
+          </TemplatePill>
           <span className="min-w-0 flex-1 text-note text-u-text2">
             {confidentialReportsWording.text("templateChoiceBlock.theReadingKeptTheOther", {
               options: choice.options[choice.keep],
             })}
           </span>
           <Button size="xs" variant="secondary" disabled={pending} onClick={() => onKeep(choice.keep)}>
-            Confirm
+            {confidentialReportsWording.text("templateChoiceBlock.confirm")}
           </Button>
         </div>
       )}
       {choice.confirmed && !choice.flagged && (
-        <div className="mt-2 text-note font-medium text-u-direct">✓ Confirmed</div>
+        <div className="mt-2 text-note font-medium text-u-direct">
+          {confidentialReportsWording.text("common.confirmed")}
+        </div>
       )}
     </div>
   );

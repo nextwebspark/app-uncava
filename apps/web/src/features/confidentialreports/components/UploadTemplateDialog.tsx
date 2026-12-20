@@ -14,7 +14,6 @@ import {
 } from "../api/reportTemplatesApi";
 import type { ReportTemplate } from "../api/types";
 import {
-  countOfParts,
   isBeingRead,
   READING_POLL_MS,
   readFailureOf,
@@ -42,7 +41,7 @@ function refusalOf(error: unknown): TemplateRefusal {
   const tags = error instanceof ApiRequestError ? (error.problem.tags ?? []) : [];
   const line = messageFor(error);
   return {
-    title: "This template couldn't be uploaded",
+    title: confidentialReportsWording.text("uploadTemplateDialog.thisTemplateCouldntBeUploaded"),
     line: tags.length > 0 ? `${line} ${tags.map((tag) => `{{${tag}}}`).join(", ")}` : line,
   };
 }
@@ -140,26 +139,26 @@ export function UploadTemplateDialog({
     <Modal
       open={open}
       onClose={close}
-      title="Upload a report template"
+      title={confidentialReportsWording.text("uploadTemplateDialog.uploadAReportTemplate")}
       subtitle={confidentialReportsWording.text("uploadTemplateDialog.uploadYourFirmsReportLayout")}
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="secondary" size="md" onClick={close}>
-            Close
+            {confidentialReportsWording.text("uploadTemplateDialog.close")}
           </Button>
           {stage.kind === "refused" && (
             <Button size="md" onClick={reset}>
-              Choose another file
+              {confidentialReportsWording.text("uploadTemplateDialog.chooseAnotherFile")}
             </Button>
           )}
           {failed && template && (
             <Button size="md" onClick={() => finish(template.id)}>
-              Open the template
+              {confidentialReportsWording.text("uploadTemplateDialog.openTheTemplate")}
             </Button>
           )}
           {done && (
             <Button size="md" loading={rename.isPending} disabled={!name.trim()} onClick={handleReview}>
-              Review fields
+              {confidentialReportsWording.text("common.reviewFields")}
             </Button>
           )}
         </div>
@@ -169,9 +168,9 @@ export function UploadTemplateDialog({
         <>
           <FileDropzone
             accept={WORD_FILES}
-            label="Choose a Word file"
-            title="Drop a Word file here, or choose one"
-            hint=".docx · up to 10 MB"
+            label={confidentialReportsWording.text("uploadTemplateDialog.chooseAWordFile")}
+            title={confidentialReportsWording.text("uploadTemplateDialog.dropAWordFileHere")}
+            hint={confidentialReportsWording.text("uploadTemplateDialog.docxUpTo10Mb")}
             onFile={handleFile}
           />
           <p className="mt-3 text-note text-u-text3">
@@ -207,11 +206,11 @@ export function UploadTemplateDialog({
   );
 }
 
-const STEPS = [
-  "Checking the file",
-  "Reading the layout: tables, text boxes, headers and footers",
-  "Matching each part to what Uncava knows about a candidate",
-  "Drawing a sample with a fictional candidate",
+const steps = () => [
+  confidentialReportsWording.text("uploadTemplateDialog.checkingTheFile"),
+  confidentialReportsWording.text("uploadTemplateDialog.readingTheLayout"),
+  confidentialReportsWording.text("uploadTemplateDialog.matchingEachPart"),
+  confidentialReportsWording.text("uploadTemplateDialog.drawingASample"),
 ];
 
 /** Where the reading has got to: checked once uploaded, read and matched by the worker, drawn once it is kept. */
@@ -219,9 +218,11 @@ function ReadingSteps({ template }: { template: ReportTemplate | undefined }) {
   const active = !template ? 0 : template.readStatus === "queued" ? 1 : 2;
   return (
     <div role="status" className="mt-4">
-      <div className="text-body font-medium text-u-text">Reading your template…</div>
+      <div className="text-body font-medium text-u-text">
+        {confidentialReportsWording.text("uploadTemplateDialog.readingYourTemplate")}
+      </div>
       <ol className="mt-3 flex flex-col gap-2">
-        {STEPS.map((label, index) => (
+        {steps().map((label, index) => (
           <li key={label} className="flex items-center gap-2.5">
             {index < active ? (
               <span aria-hidden="true" className="grid size-4 place-items-center text-meta font-bold text-u-direct">
@@ -259,7 +260,9 @@ function ReadSummary({
   return (
     <div className="mt-4">
       <div className="type-heading text-u-text">
-        {template.standardTags ? "Read from Standard's own tags" : `We'll fill ${countOfParts(template.filled)}`}
+        {template.standardTags ? confidentialReportsWording.text("uploadTemplateDialog.readFromStandardsOwnTags") : confidentialReportsWording.text("uploadTemplateDialog.wellFillParts", {
+          parts: template.filled,
+        })}
       </div>
       <TemplateSummaryLines template={template} showToConfirm={false} className="mt-2 flex-col" />
       {template.unconfirmed > 0 && (
@@ -269,14 +272,14 @@ function ReadSummary({
           </span>
           <span>
             {confidentialReportsWording.text("uploadTemplateDialog.toConfirmBeforeResearchersCan", {
-              countOfParts: countOfParts(template.unconfirmed),
+              parts: template.unconfirmed,
             })}
           </span>
         </div>
       )}
       <div className="mt-4">
         <Field
-          label="Name"
+          label={confidentialReportsWording.text("uploadTemplateDialog.name")}
           hint={confidentialReportsWording.text("uploadTemplateDialog.whatResearchersSeeWhenThey")}
           error={renameError}
         >

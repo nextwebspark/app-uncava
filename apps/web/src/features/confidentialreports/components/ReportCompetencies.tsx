@@ -16,7 +16,7 @@ export function ReportCompetencies({ scorecard }: { scorecard: CandidateScorecar
       {panels.map((panel) => (
         <div key={panel.panel} className="mt-3">
           <div className="mb-1.5 font-mono type-micro-label text-u-text3">
-            {panel.panel === "technical" ? "Technical" : "Behavioural"} · {panel.share}%
+            {panel.panel === "technical" ? confidentialReportsWording.text("reportCompetencies.technical") : confidentialReportsWording.text("reportCompetencies.behavioural")} · {panel.share}%
           </div>
           {panel.criteria.map((criterion) => (
             <div

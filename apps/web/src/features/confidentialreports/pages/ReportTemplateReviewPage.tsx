@@ -199,7 +199,10 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
     if (!file) return;
     const refusal = templateFileRefusal(file);
     if (refusal) {
-      toast.error(`${refusal.title}. ${refusal.line}`);
+      toast.error(confidentialReportsWording.text("common.titleLineToast", {
+        title: refusal.title,
+        line: refusal.line,
+      }));
       return;
     }
     replace.mutate(file);
@@ -229,7 +232,7 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
         ref={replaceInput}
         type="file"
         accept={WORD_FILES}
-        aria-label="Choose the new Word file"
+        aria-label={confidentialReportsWording.text("common.chooseTheNewWordFile")}
         className="hidden"
         onChange={handleReplaceFile}
       />
@@ -239,7 +242,9 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="type-title">{template.name}</h1>
             <TemplateStatusPill status={template.status} />
-            {template.isDefault && <TemplatePill tone="accent">Default</TemplatePill>}
+            {template.isDefault && <TemplatePill tone="accent">
+              {confidentialReportsWording.text("reportTemplateReviewPage.default")}
+            </TemplatePill>}
           </div>
           <div className="mt-1 font-mono text-note text-u-text3">
             {template.fileName}
@@ -255,11 +260,11 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
             onClick={() => preview.mutate()}
           >
             <Icon d={ICONS.eye} size={13} />
-            Preview
+            {confidentialReportsWording.text("reportTemplateReviewPage.preview")}
           </Button>
           <Button size="sm" variant="secondary" disabled={!read} loading={tagged.isPending} onClick={() => tagged.mutate()}>
             <Icon d={ICONS.download} size={13} />
-            Download tagged template
+            {confidentialReportsWording.text("common.downloadTaggedTemplate")}
           </Button>
           <Button
             size="sm"
@@ -269,7 +274,7 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
             onClick={() => replaceInput.current?.click()}
           >
             <Icon d={ICONS.uploadCloud} size={13} />
-            Replace file
+            {confidentialReportsWording.text("common.replaceFile")}
           </Button>
           {draft && (
             <Button
@@ -279,12 +284,12 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
               aria-describedby={blockedBy ? "template-publish-reason" : undefined}
               onClick={() => publish.mutate()}
             >
-              Publish
+              {confidentialReportsWording.text("reportTemplateReviewPage.publish")}
             </Button>
           )}
           {!draft && !template.isDefault && (
             <Button size="sm" loading={makeDefault.isPending} onClick={() => makeDefault.mutate()}>
-              Make default
+              {confidentialReportsWording.text("common.makeDefault")}
             </Button>
           )}
         </div>
@@ -315,9 +320,10 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
           <TemplateSummaryLines template={template} showToConfirm={draft} className="mb-1.5" />
           {template.fontWarnings.length > 0 && (
             <p className="mb-4 font-mono text-note text-u-text3">
-              PDF: {template.fontWarnings.join(", ")} {template.fontWarnings.length === 1 ? "isn't" : "aren't"}{" "}
-              installed for PDF output, so the PDF uses a close match. The Word file keeps{" "}
-              {template.fontWarnings.length === 1 ? "it" : "them"}.
+              {confidentialReportsWording.text("reportTemplateReviewPage.fontsMissing", {
+                fonts: template.fontWarnings.join(", "),
+                count: template.fontWarnings.length,
+              })}
             </p>
           )}
           <TemplateWide template={template} onChange={(patchOf) => change.mutate(patchOf)} />
@@ -357,9 +363,9 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
                       <div
                         className={cn("mt-3 hidden gap-x-3.5 px-3 type-summary-label text-u-text3 md:grid", PART_COLUMNS)}
                       >
-                        <span>Template asks</span>
-                        <span>Filled with</span>
-                        <span>If empty</span>
+                        <span>{confidentialReportsWording.text("reportTemplateReviewPage.templateAsks")}</span>
+                        <span>{confidentialReportsWording.text("reportTemplateReviewPage.filledWith")}</span>
+                        <span>{confidentialReportsWording.text("reportTemplateReviewPage.ifEmpty")}</span>
                       </div>
                       <div className="mt-1.5 flex flex-col gap-1.5">
                         {section.parts.map((part, at) => {
@@ -403,8 +409,10 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
                 />
               )}
               {template.rating && (
-                <section aria-label="Rating scale" className="rounded-u-card border border-u-border bg-u-raised p-4">
-                  <div className="mb-3 type-heading text-u-text">Competency ratings</div>
+                <section aria-label={confidentialReportsWording.text("reportTemplateReviewPage.ratingScale")} className="rounded-u-card border border-u-border bg-u-raised p-4">
+                  <div className="mb-3 type-heading text-u-text">
+                    {confidentialReportsWording.text("reportTemplateReviewPage.competencyRatings")}
+                  </div>
                   <TemplateRatingBlock
                     key={JSON.stringify([
                       template.rating.levels,
@@ -425,16 +433,18 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
 
       {!template.taggedByHand && !reading && (
         <section
-          aria-label="Something read wrong"
+          aria-label={confidentialReportsWording.text("reportTemplateReviewPage.somethingReadWrong")}
           className="mt-4 rounded-u-card border border-u-border bg-u-raised p-4"
         >
-          <div className="type-heading text-u-text">Something read wrong?</div>
+          <div className="type-heading text-u-text">
+            {confidentialReportsWording.text("reportTemplateReviewPage.somethingReadWrongHeading")}
+          </div>
           <div className="mt-2 flex flex-wrap gap-2">
             <Input
               value={hint}
               maxLength={LONGEST_HINT}
-              placeholder="e.g. the table on page 3 is the career history"
-              aria-label="A hint for reading the template again"
+              placeholder={confidentialReportsWording.text("reportTemplateReviewPage.eGTheTableOn")}
+              aria-label={confidentialReportsWording.text("reportTemplateReviewPage.aHintForReadingThe")}
               onChange={(event) => setHint(event.target.value)}
               className="min-w-0 flex-[1_1_280px]"
             />
@@ -445,7 +455,7 @@ function TemplateReview({ template, templateKey }: { template: ReportTemplate; t
               loading={readAgain.isPending}
               onClick={() => readAgain.mutate(hint)}
             >
-              {read ? "Read again with this hint" : "Read it again"}
+              {read ? confidentialReportsWording.text("reportTemplateReviewPage.readAgainWithThisHint") : confidentialReportsWording.text("reportTemplateReviewPage.readItAgain")}
             </Button>
           </div>
           <p className="mt-2 text-note text-u-text3">
@@ -490,7 +500,7 @@ function TemplateWide({
   return (
     <div className="mb-4 flex flex-wrap gap-4 rounded-u-card border border-u-border bg-u-raised p-4">
       <div className="min-w-0 flex-[0_1_260px]">
-        <Field label="Report language" hint={confidentialReportsWording.text("reportTemplateReviewPage.readFromTheBodyText")}>
+        <Field label={confidentialReportsWording.text("reportTemplateReviewPage.reportLanguage")} hint={confidentialReportsWording.text("reportTemplateReviewPage.readFromTheBodyText")}>
           <Select
             density="compact"
             value={template.language}
@@ -508,9 +518,11 @@ function TemplateWide({
         </Field>
       </div>
       <div className="min-w-0 flex-[1_1_320px]">
-        <span className="mb-1.5 block type-micro-label font-mono text-u-text3">Attach by default</span>
+        <span className="mb-1.5 block type-micro-label font-mono text-u-text3">
+          {confidentialReportsWording.text("common.attachByDefault")}
+        </span>
         <AttachmentCategoryTicks
-          label="Attach by default"
+          label={confidentialReportsWording.text("common.attachByDefault")}
           ticked={template.defaultAttachments}
           onChange={(ticked) =>
             onChange((now) => ({ defaultAttachments: rebased(template.defaultAttachments, ticked, now.defaultAttachments) }))

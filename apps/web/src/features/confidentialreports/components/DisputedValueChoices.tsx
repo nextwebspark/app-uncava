@@ -17,7 +17,7 @@ export function DisputedValueChoices({
   onPick: (index: number) => void;
 }) {
   return (
-    <div id={id} role="radiogroup" aria-label={`${label}: the sources disagree`} className="grid gap-1.5">
+    <div id={id} role="radiogroup" aria-label={confidentialReportsWording.text("disputedValueChoices.labelTheSourcesDisagree", { label })} className="grid gap-1.5">
       <span className="text-meta text-u-text3">
         {confidentialReportsWording.text("disputedValueChoices.theSourcesDisagreePickThe")}
       </span>

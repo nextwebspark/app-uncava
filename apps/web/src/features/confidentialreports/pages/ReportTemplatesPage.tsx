@@ -17,7 +17,6 @@ import { TemplatePill, TemplateStatusPill } from "../components/TemplatePills";
 import { UploadTemplateDialog } from "../components/UploadTemplateDialog";
 import { WaitingDot } from "../components/WaitingDot";
 import {
-  countOfParts,
   isBeingRead,
   READING_POLL_MS,
   reviewPathOf,
@@ -61,7 +60,7 @@ export function ReportTemplatesPage() {
     queryClient.invalidateQueries({ queryKey: reportTemplatesApi.REPORT_TEMPLATES_KEY, exact: true });
   const startingPoint = useMutation({
     mutationFn: () => reportSettingsApi.downloadStandardStartingPoint(),
-    onSuccess: (blob) => saveBlob(blob, "Standard confidential report.docx"),
+    onSuccess: (blob) => saveBlob(blob, confidentialReportsWording.text("common.standardFileName")),
     onError: (error) => toast.error(messageFor(error)),
   });
   const makeDefault = useMutation({
@@ -106,7 +105,10 @@ export function ReportTemplatesPage() {
     if (!file || !replacing) return;
     const refusal = templateFileRefusal(file);
     if (refusal) {
-      toast.error(`${refusal.title}. ${refusal.line}`);
+      toast.error(confidentialReportsWording.text("common.titleLineToast", {
+        title: refusal.title,
+        line: refusal.line,
+      }));
       return;
     }
     replace.mutate({ template: replacing, file });
@@ -119,12 +121,12 @@ export function ReportTemplatesPage() {
   return (
     <>
       <PageHeader
-        title="Confidential report templates"
+        title={confidentialReportsWording.text("reportTemplatesPage.confidentialReportTemplates")}
         subtitle={confidentialReportsWording.text("reportTemplatesPage.theWordLayoutsYourConfidential")}
         action={
           <Button size="sm" className="whitespace-nowrap" onClick={() => setUploading(true)}>
             <Icon d={ICONS.uploadCloud} size={14} />
-            Upload template
+            {confidentialReportsWording.text("reportTemplatesPage.uploadTemplate")}
           </Button>
         }
       />
@@ -132,7 +134,7 @@ export function ReportTemplatesPage() {
         ref={replaceInput}
         type="file"
         accept={WORD_FILES}
-        aria-label="Choose the new Word file"
+        aria-label={confidentialReportsWording.text("common.chooseTheNewWordFile")}
         className="hidden"
         onChange={handleReplaceFile}
       />
@@ -144,24 +146,28 @@ export function ReportTemplatesPage() {
         <>
           <div
             role="table"
-            aria-label="Confidential report templates"
+            aria-label={confidentialReportsWording.text("reportTemplatesPage.confidentialReportTemplates")}
             className="rounded-u-card border border-u-border bg-u-raised"
           >
             <div role="row" className={cn(ROW, "border-b border-u-border py-2 type-summary-label text-u-text3")}>
-              <span role="columnheader">Template</span>
-              <span role="columnheader">Status</span>
+              <span role="columnheader">{confidentialReportsWording.text("reportTemplatesPage.template")}</span>
+              <span role="columnheader">{confidentialReportsWording.text("reportTemplatesPage.status")}</span>
               <span role="columnheader" className="hidden md:block">
-                Updated
+                {confidentialReportsWording.text("reportTemplatesPage.updated")}
               </span>
               <span />
             </div>
             <TemplateRow
               to={STANDARD_PATH}
-              name="Standard"
+              name={confidentialReportsWording.text("common.standard")}
               pills={
                 <>
-                  <TemplatePill tone="neutral">Built in</TemplatePill>
-                  {standardIsDefault && <TemplatePill tone="accent">Default</TemplatePill>}
+                  <TemplatePill tone="neutral">
+                    {confidentialReportsWording.text("common.builtIn")}
+                  </TemplatePill>
+                  {standardIsDefault && <TemplatePill tone="accent">
+                    {confidentialReportsWording.text("reportTemplatesPage.default")}
+                  </TemplatePill>}
                 </>
               }
               line={confidentialReportsWording.text("reportTemplatesPage.uncavasLayoutInYourBranding")}
@@ -169,7 +175,7 @@ export function ReportTemplatesPage() {
               updated={formatInstantDate(settings.data?.updatedAt ?? null) ?? "—"}
               last={uploaded.length === 0}
               menu={
-                <ActionMenu label="Actions for Standard">
+                <ActionMenu label={confidentialReportsWording.text("reportTemplatesPage.actionsForStandard")}>
                   {(close) => (
                     <>
                       {!standardIsDefault && (
@@ -177,10 +183,10 @@ export function ReportTemplatesPage() {
                           icon={ICONS.star}
                           onSelect={() => {
                             close();
-                            makeDefault.mutate({ id: null, name: "Standard" });
+                            makeDefault.mutate({ id: null, name: confidentialReportsWording.text("common.standard") });
                           }}
                         >
-                          Make default
+                          {confidentialReportsWording.text("common.makeDefault")}
                         </MenuItem>
                       )}
                       <MenuItem
@@ -190,7 +196,7 @@ export function ReportTemplatesPage() {
                           navigate(STANDARD_PATH);
                         }}
                       >
-                        Branding
+                        {confidentialReportsWording.text("reportTemplatesPage.branding")}
                       </MenuItem>
                       <MenuItem
                         icon={ICONS.download}
@@ -200,7 +206,7 @@ export function ReportTemplatesPage() {
                           startingPoint.mutate();
                         }}
                       >
-                        Download as a starting point
+                        {confidentialReportsWording.text("common.downloadAsAStartingPoint")}
                       </MenuItem>
                     </>
                   )}
@@ -216,7 +222,9 @@ export function ReportTemplatesPage() {
                   key={template.id}
                   to={reviewPathOf(template.id)}
                   name={template.name}
-                  pills={template.isDefault && <TemplatePill tone="accent">Default</TemplatePill>}
+                  pills={template.isDefault && <TemplatePill tone="accent">
+                    {confidentialReportsWording.text("reportTemplatesPage.default")}
+                  </TemplatePill>}
                   line={statusLineOf(template)}
                   status={template.status}
                   updated={formatInstantDate(template.updatedAt) ?? "—"}
@@ -224,7 +232,9 @@ export function ReportTemplatesPage() {
                   menu={
                     <span className="relative block">
                       <ActionMenu
-                        label={waits ? `Actions for ${template.name} — it needs you` : `Actions for ${template.name}`}
+                        label={waits ? confidentialReportsWording.text("reportTemplatesPage.actionsForNameItNeeds", {
+                          name: template.name,
+                        }) : confidentialReportsWording.text("reportTemplatesPage.actionsForName", { name: template.name })}
                       >
                         {(close) => (
                           <>
@@ -241,7 +251,7 @@ export function ReportTemplatesPage() {
                                   makeDefault.mutate({ id: template.id, name: template.name });
                                 }}
                               >
-                                Make default
+                                {confidentialReportsWording.text("common.makeDefault")}
                               </MenuItem>
                             )}
                             <MenuItem
@@ -251,7 +261,7 @@ export function ReportTemplatesPage() {
                                 navigate(reviewPathOf(template.id));
                               }}
                             >
-                              Review fields
+                              {confidentialReportsWording.text("common.reviewFields")}
                             </MenuItem>
                             <MenuItem
                               icon={ICONS.download}
@@ -261,7 +271,7 @@ export function ReportTemplatesPage() {
                                 tagged.mutate(template);
                               }}
                             >
-                              Download tagged template
+                              {confidentialReportsWording.text("common.downloadTaggedTemplate")}
                             </MenuItem>
                             <MenuItem
                               icon={ICONS.uploadCloud}
@@ -271,7 +281,7 @@ export function ReportTemplatesPage() {
                                 replaceInput.current?.click();
                               }}
                             >
-                              Replace file
+                              {confidentialReportsWording.text("common.replaceFile")}
                             </MenuItem>
                             <MenuItem
                               icon={ICONS.trash}
@@ -281,7 +291,7 @@ export function ReportTemplatesPage() {
                                 setDeleting(template);
                               }}
                             >
-                              Delete
+                              {confidentialReportsWording.text("reportTemplatesPage.delete")}
                             </MenuItem>
                           </>
                         )}
@@ -309,8 +319,8 @@ export function ReportTemplatesPage() {
       />
       <ConfirmDialog
         open={deleting !== null}
-        title={`Delete “${deleting?.name ?? ""}”?`}
-        confirmLabel="Delete template"
+        title={confidentialReportsWording.text("reportTemplatesPage.deleteName", { name: deleting?.name ?? "" })}
+        confirmLabel={confidentialReportsWording.text("reportTemplatesPage.deleteTemplate")}
         pending={remove.isPending}
         onConfirm={() => {
           if (deleting) remove.mutate(deleting);
@@ -329,12 +339,14 @@ export function ReportTemplatesPage() {
 }
 
 function menuHeadOf(template: ReportTemplateSummary): string {
-  if (template.status !== "draft") return "The default for new reports";
-  if (isBeingRead(template.readStatus)) return "Draft: being read";
-  if (template.readStatus === "failed") return "Draft: read it again, or replace the file";
+  if (template.status !== "draft") return confidentialReportsWording.text("reportTemplatesPage.theDefaultForNewReports");
+  if (isBeingRead(template.readStatus)) return confidentialReportsWording.text("reportTemplatesPage.draftBeingRead");
+  if (template.readStatus === "failed") return confidentialReportsWording.text("reportTemplatesPage.draftReadItAgainOr");
   return template.unconfirmed > 0
-    ? `Draft: confirm ${countOfParts(template.unconfirmed)} before researchers can use it`
-    : "Draft: ready to publish";
+    ? confidentialReportsWording.text("reportTemplatesPage.draftConfirmParts", {
+      parts: template.unconfirmed,
+    })
+    : confidentialReportsWording.text("reportTemplatesPage.draftReadyToPublish");
 }
 
 function TemplateRow({
