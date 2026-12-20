@@ -24,7 +24,12 @@ import { WorkspaceModeCard } from "../components/WorkspaceModeCard";
 import { WorkspacePersonaCard } from "../components/WorkspacePersonaCard";
 import { settingsWording } from "../wording";
 
-const REGION_OPTIONS = ["GCC", "MENA", "Europe", "Global"].map((region) => ({ value: region, label: region }));
+const REGION_OPTIONS = [
+  { value: "GCC", label: "GCC" },
+  { value: "MENA", label: "MENA" },
+  { value: "Europe", get label() { return settingsWording.text("settingsGeneralPage.regionEurope"); } },
+  { value: "Global", get label() { return settingsWording.text("settingsGeneralPage.regionGlobal"); } },
+];
 
 /**
  * Settings → General: identity card, the firm (picked from the universe, as at signup) and defaults,
@@ -78,7 +83,7 @@ export function SettingsGeneralPage() {
 
   return (
     <>
-      <PageHeader title="General" subtitle={settingsWording.text("settingsGeneralPage.workspaceIdentityAndDefaults")} />
+      <PageHeader title={settingsWording.text("settingsGeneralPage.general")} subtitle={settingsWording.text("settingsGeneralPage.workspaceIdentityAndDefaults")} />
 
       <div className="rounded-[10px] border border-u-border bg-u-raised p-5">
         <div className="mb-5 flex items-center gap-3.5">
@@ -97,19 +102,21 @@ export function SettingsGeneralPage() {
               </div>
             )}
             <div className="mt-0.5 font-mono text-[11.5px] text-u-text3">
-              {workspace.plan.toLowerCase()} plan · {workspace.memberCount}{" "}
-              {workspace.memberCount === 1 ? "member" : "members"}
+              {settingsWording.text("settingsGeneralPage.planMembers", {
+                plan: workspace.plan.toLowerCase(),
+                count: workspace.memberCount,
+              })}
             </div>
           </div>
         </div>
 
         {pick && (
           <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-            Organization
+            {settingsWording.text("settingsGeneralPage.organization")}
           </span>
         )}
         <div className={pick ? undefined : "mb-4"}>
-          <CompanyPicker label="Organization" pick={pick} onPick={setPick} asksCustomDetails={false} />
+          <CompanyPicker label={settingsWording.text("settingsGeneralPage.organization")} pick={pick} onPick={setPick} asksCustomDetails={false} />
           {pickedAnotherCompany && (
             <p className="mt-1.5 font-mono text-[11.5px] text-u-text3">
               {settingsWording.text("settingsGeneralPage.savingFillsThePersonasSectors")}
@@ -118,14 +125,14 @@ export function SettingsGeneralPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-x-4 gap-y-3.5 md:grid-cols-2">
-          <Field label="Workspace URL">
+          <Field label={settingsWording.text("settingsGeneralPage.workspaceUrl")}>
             <div className="rounded-lg border border-u-border bg-u-surface px-3 py-[9px] font-mono text-[13px] font-medium text-u-text2">
               {window.location.host}/w/{workspace.slug}
             </div>
           </Field>
-          <Field label="Default region">
+          <Field label={settingsWording.text("settingsGeneralPage.defaultRegion")}>
             <ListboxSelect
-              aria-label="Default region"
+              aria-label={settingsWording.text("settingsGeneralPage.defaultRegion")}
               value={region}
               options={REGION_OPTIONS}
               onChange={setRegion}
@@ -133,16 +140,16 @@ export function SettingsGeneralPage() {
             />
           </Field>
           <Field
-            label="Default currency"
+            label={settingsWording.text("settingsGeneralPage.defaultCurrency")}
             hint={settingsWording.text("settingsGeneralPage.newPositionsExecutivesAndTemplates")}
           >
-            <CurrencySelect aria-label="Default currency" value={currency} onChange={setCurrency} className="bg-u-surface" />
+            <CurrencySelect aria-label={settingsWording.text("settingsGeneralPage.defaultCurrency")} value={currency} onChange={setCurrency} className="bg-u-surface" />
           </Field>
         </div>
 
         <div className="mt-5 flex justify-end">
           <Button loading={save.isPending} disabled={!name} onClick={() => save.mutate()}>
-            Save changes
+            {settingsWording.text("common.saveChanges")}
           </Button>
         </div>
       </div>
@@ -168,13 +175,13 @@ export function SettingsGeneralPage() {
       <div className="mt-4 rounded-[10px] border border-u-offlimits bg-u-offlimits-tint p-5">
         <div className="flex items-center gap-3">
           <div className="flex-1">
-            <div className="text-[13px] font-semibold text-u-offlimits">Delete workspace</div>
+            <div className="text-[13px] font-semibold text-u-offlimits">
+              {settingsWording.text("common.deleteWorkspace")}
+            </div>
             <div className="mt-1 max-w-[520px] font-mono text-[11.5px] text-u-text3">
-              Members lose access now. Everything is permanently deleted after {graceOf(workspace)}, and a deletion
-              certificate is sent to you.{" "}
-              <Link to={DATA_PAGE} className="font-medium text-u-accent hover:underline">
-                Export your data first
-              </Link>
+              {settingsWording.rich("settingsGeneralPage.membersLoseAccessNowEverything", { days: workspace.deletionGraceDays }, {
+                link: (chunks) => <Link to={DATA_PAGE} className="font-medium text-u-accent hover:underline">{chunks}</Link>,
+              })}
             </div>
           </div>
           <Button
@@ -182,7 +189,7 @@ export function SettingsGeneralPage() {
             className="!border-u-offlimits !text-u-offlimits hover:!bg-u-offlimits hover:!text-white"
             onClick={() => setDeleteOpen(true)}
           >
-            Delete…
+            {settingsWording.text("settingsGeneralPage.delete")}
           </Button>
         </div>
       </div>
@@ -226,11 +233,13 @@ function DeleteWorkspaceModal({
   const matches = confirmName.trim().toLowerCase() === workspaceName.toLowerCase();
 
   return (
-    <Modal open onClose={onClose} title={`Delete ${workspaceName}?`}>
+    <Modal open onClose={onClose} title={settingsWording.text("settingsGeneralPage.deleteWorkspaceName", { workspaceName })}>
       <FormError message={error} />
       <div className="mb-3.5 flex flex-col gap-2 text-body text-u-text2">
         <div className="flex gap-2.5">
-          <span className="w-8 flex-none font-mono text-meta font-semibold leading-[19.5px] text-u-offlimits">Now</span>
+          <span className="w-8 flex-none font-mono text-meta font-semibold leading-[19.5px] text-u-offlimits">
+            {settingsWording.text("settingsGeneralPage.now")}
+          </span>
           <span>{settingsWording.text("settingsGeneralPage.everyMemberLosesAccessPending")}</span>
         </div>
         <div className="flex gap-2.5">
@@ -243,18 +252,21 @@ function DeleteWorkspaceModal({
       <div className="mb-4 flex items-start gap-2.5 rounded-u-chip border border-u-accent bg-u-accent-tint px-3 py-2.5 text-note text-u-text2">
         <Icon d={ICONS.download} size={16} className="mt-px flex-none text-u-accent" />
         <span className="flex-1">
-          <b className="font-semibold text-u-text">Export first.</b> Once members lose access nobody can download
-          anything. Take a full copy from Data &amp; retention before you delete.
+          {settingsWording.rich("settingsGeneralPage.bExportFirstBOnce", {}, {
+            b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+          })}
         </span>
         <Link to={DATA_PAGE} className="flex-none whitespace-nowrap font-medium text-u-accent hover:underline">
-          Export data
+          {settingsWording.text("settingsGeneralPage.exportData")}
         </Link>
       </div>
       <p className="mb-3 text-body text-u-text2">
-        Type <b className="font-semibold text-u-text">{workspaceName}</b> to confirm.
+        {settingsWording.rich("settingsGeneralPage.typeBWorkspaceNameBTo", { workspaceName }, {
+          b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+        })}
       </p>
 
-      <Field label="Workspace name">
+      <Field label={settingsWording.text("settingsGeneralPage.workspaceName")}>
         <Input
           value={confirmName}
           onChange={(event) => setConfirmName(event.target.value)}
@@ -265,7 +277,7 @@ function DeleteWorkspaceModal({
 
       <div className="mt-5 flex justify-end gap-2">
         <Button variant="secondary" onClick={onClose}>
-          Cancel
+          {settingsWording.text("settingsGeneralPage.cancel")}
         </Button>
         <Button
           variant="danger"
@@ -273,7 +285,7 @@ function DeleteWorkspaceModal({
           loading={destroy.isPending}
           onClick={() => destroy.mutate()}
         >
-          Delete workspace
+          {settingsWording.text("common.deleteWorkspace")}
         </Button>
       </div>
     </Modal>
@@ -281,10 +293,6 @@ function DeleteWorkspaceModal({
 }
 
 const DATA_PAGE = "/settings/data";
-
-function graceOf(workspace: { deletionGraceDays: number }): string {
-  return workspace.deletionGraceDays === 1 ? "1 day" : `${workspace.deletionGraceDays} days`;
-}
 
 function companyLocationOf(company: WorkspaceCompany): string {
   return [company.city, company.country].filter(Boolean).join(", ");

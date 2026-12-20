@@ -80,7 +80,7 @@ export function TwoFactorChangeModal({
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {settingsWording.text("twoFactorChangeModal.cancel")}
           </Button>
           <Button type="submit" variant={tone} loading={isSubmitting}>
             {confirmLabel}
@@ -92,7 +92,7 @@ export function TwoFactorChangeModal({
       {children}
       <FormError message={formError} />
       {hasPassword && (
-        <Field label="Current password" error={errors.currentPassword?.message}>
+        <Field label={settingsWording.text("common.currentPassword")} error={errors.currentPassword?.message}>
           <Input
             type="password"
             autoComplete="current-password"
@@ -103,14 +103,14 @@ export function TwoFactorChangeModal({
         </Field>
       )}
       <Field
-        label={authenticatorOnly ? "Code from your app" : "Code from your app, or a recovery code"}
+        label={authenticatorOnly ? settingsWording.text("twoFactorChangeModal.codeFromYourApp") : settingsWording.text("common.codeFromYourAppOr")}
         error={errors.code?.message}
       >
         <Input
           inputMode={authenticatorOnly ? "numeric" : "text"}
           autoComplete="one-time-code"
           spellCheck={false}
-          placeholder={authenticatorOnly ? "123456" : "123456 or ABCD-EFGH-IJKL-MNOP"}
+          placeholder={authenticatorOnly ? "123456" : settingsWording.text("common.123456OrAbcdEfghIjkl")}
           invalid={!!errors.code}
           {...register("code")}
         />

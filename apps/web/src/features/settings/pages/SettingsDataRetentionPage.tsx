@@ -32,7 +32,7 @@ export function SettingsDataRetentionPage() {
   return (
     <>
       <PageHeader
-        title="Data & retention"
+        title={settingsWording.text("settingsDataRetentionPage.dataRetention")}
         subtitle={
           dataProtection.offered
             ? settingsWording.text("settingsDataRetentionPage.privacyRetentionAndWhatThe")
@@ -86,7 +86,7 @@ function DataRetentionSettings() {
         </>
       )}
       <SubprocessorChangesCard />
-      <WorkspaceExportCard workspaceName={user?.workspace?.name ?? "this workspace"} />
+      <WorkspaceExportCard workspaceName={user?.workspace?.name ?? null} />
     </>
   );
 }

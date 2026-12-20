@@ -79,10 +79,16 @@ words (a button, a label, a placeholder, a title, an option, a column head, a ta
   marked `@untranslated` in its declaration's doc comment, and is drawn through a helper (`noticePeriodText`,
   `seniorityText`) that gives the reader's words for it.
 - A schema's message is read when it is shown (`error: () => w.text(…)`), since a schema is often built at import.
+- A sentence is one text, its counts inside it: `{count, plural, one {# person still match} other {# people still
+  match}}`, never a counted noun from another text dropped into it, and never a translation re-cased or sliced in code.
+  A noun that changes by case (an account, a mailbox) is chosen inside the sentence, `{connects, select, …}`.
 - `src/lib/language/englishRatchet.test.ts` counts, file by file, what is still written in code: JSX text, text props,
-  label-table values, a text-named default, a capitalised `??` fallback, an announcement, a drawn choice and a plural
-  chosen in code. Brand names and `@untranslated` declarations are not counted. Counts only go down, and L2 takes them
-  to zero outside the platform console, which stays in English.
+  label-table values, a text-named default, a capitalised `??` fallback, an announcement, a drawn choice, a plural
+  chosen in code, any other sentence or capitalised phrase returned, pushed or passed on (`` `created ${day}` ``,
+  `"No statuses yet"`), and any worded piece drawn beside a value (`name + " (removed)"`) — but not a comparison, a
+  case, a key, a class list, a CSS selector, an error's or a log's text.
+  Brand names and `@untranslated` declarations, functions and properties are not counted. Counts only go down, and
+  L2 takes them to zero outside the platform console, which stays in English.
 
 ## Numbers, dates and sort order
 

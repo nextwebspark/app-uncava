@@ -1,4 +1,5 @@
 import type { IntegrationProvider } from "../api/types";
+import { settingsWording } from "../wording";
 
 /** What Settings → Integrations says about each provider, as `Settings.dc.html` words it. */
 export interface IntegrationProviderCopy {
@@ -11,6 +12,11 @@ export interface IntegrationProviderCopy {
   idLabel: string;
   secretLabel: string;
   scopesNoun: string;
+  grantScopesTitle: string;
+  copyAllScopesLabel: string;
+  setupDetailsLabel: string;
+  copyIdLabel: string;
+  newSecretLabel: string;
   /** The same, starting a sentence: "Scopes copied". */
   scopesLabel: string;
   onceNote: string;
@@ -18,69 +24,77 @@ export interface IntegrationProviderCopy {
   sharedGuide: string;
   /** Where a refused secret was most likely deleted. */
   secretHome: string;
-  account: string;
-  accounts: string;
+  /** @untranslated What a connection is, as the sentences that count them choose their words by. */
+  connects: "mailbox" | "zoomAccount";
   /** Its calendars sync, so while calendar sync is on Recall its keys are handed to Recall.ai. */
   syncsCalendars: boolean;
 }
 
 export const INTEGRATION_PROVIDERS: Record<IntegrationProvider, IntegrationProviderCopy> = {
   GOOGLE: {
-    title: "Google Workspace",
+    get title() { return settingsWording.text("integrationProviders.googleWorkspace"); },
     short: "Google",
-    covers: "Gmail and Google Calendar.",
-    console: "the Google Cloud console",
-    registerHint:
-      "Google Auth Platform → Clients → Create client, type Web application. An Internal app needs no verification from Google.",
-    idLabel: "Client ID",
-    secretLabel: "Client secret",
-    scopesNoun: "scopes",
-    scopesLabel: "Scopes",
-    onceNote: "Google shows the secret once, when the client is made. Copy it before you close that dialog.",
-    sharedSetup:
-      "Your Google Workspace admin marks Uncava as Trusted once (Admin console → Security → API controls), so nobody is stopped by Google's unverified-app screen.",
-    sharedGuide: "How to trust Uncava",
+    get covers() { return settingsWording.text("integrationProviders.gmailAndGoogleCalendar"); },
+    get console() { return settingsWording.text("integrationProviders.theGoogleCloudConsole"); },
+    get registerHint() { return settingsWording.text("integrationProviders.googleAuthPlatformClientsCreate"); },
+    get idLabel() { return settingsWording.text("integrationProviders.clientId"); },
+    get secretLabel() { return settingsWording.text("integrationProviders.clientSecret"); },
+    get grantScopesTitle() { return settingsWording.text("integrationProviders.grantScopes"); },
+    get copyAllScopesLabel() { return settingsWording.text("integrationProviders.copyAllScopes"); },
+    get setupDetailsLabel() { return settingsWording.text("integrationProviders.setupDetailsScopes"); },
+    get copyIdLabel() { return settingsWording.text("integrationProviders.copyClientId"); },
+    get newSecretLabel() { return settingsWording.text("integrationProviders.newClientSecret"); },
+    get scopesNoun() { return settingsWording.text("integrationProviders.scopes"); },
+    get scopesLabel() { return settingsWording.text("integrationProviders.scopesHeading"); },
+    get onceNote() { return settingsWording.text("integrationProviders.googleShowsTheSecretOnce"); },
+    get sharedSetup() { return settingsWording.text("integrationProviders.yourGoogleWorkspaceAdminMarks"); },
+    get sharedGuide() { return settingsWording.text("integrationProviders.howToTrustUncava"); },
     secretHome: "Google",
-    account: "mailbox",
-    accounts: "mailboxes",
+    connects: "mailbox",
     syncsCalendars: true,
   },
   MICROSOFT: {
-    title: "Microsoft 365",
+    get title() { return settingsWording.text("integrationProviders.microsoft365"); },
     short: "Microsoft",
-    covers: "Outlook mail and calendar, Teams meetings.",
-    console: "the Microsoft Entra admin center",
-    registerHint:
-      "App registrations → New registration, accounts in this organisational directory only. Then add a secret under Certificates & secrets.",
-    idLabel: "Application (client) ID",
-    secretLabel: "Client secret value",
-    scopesNoun: "API permissions",
-    scopesLabel: "API permissions",
-    onceNote: "Paste the Value column, not the Secret ID. Entra shows the value only once, right after you add it.",
-    sharedSetup: "Send this link to your IT department. Approving it once lets every colleague connect in one click.",
-    sharedGuide: "What IT sees",
+    get covers() { return settingsWording.text("integrationProviders.outlookMailAndCalendarTeams"); },
+    get console() { return settingsWording.text("integrationProviders.theMicrosoftEntraAdminCenter"); },
+    get registerHint() { return settingsWording.text("integrationProviders.appRegistrationsNewRegistrationAccounts"); },
+    get idLabel() { return settingsWording.text("integrationProviders.applicationClientId"); },
+    get secretLabel() { return settingsWording.text("integrationProviders.clientSecretValue"); },
+    get grantScopesTitle() { return settingsWording.text("integrationProviders.grantApiPermissions"); },
+    get copyAllScopesLabel() { return settingsWording.text("integrationProviders.copyAllApiPermissions"); },
+    get setupDetailsLabel() { return settingsWording.text("integrationProviders.setupDetailsApiPermissions"); },
+    get copyIdLabel() { return settingsWording.text("integrationProviders.copyApplicationClientId"); },
+    get newSecretLabel() { return settingsWording.text("integrationProviders.newClientSecretValue"); },
+    get scopesNoun() { return settingsWording.text("integrationProviders.apiPermissions"); },
+    get scopesLabel() { return settingsWording.text("integrationProviders.apiPermissions"); },
+    get onceNote() { return settingsWording.text("integrationProviders.pasteTheValueColumnNot"); },
+    get sharedSetup() { return settingsWording.text("integrationProviders.sendThisLinkToYour"); },
+    get sharedGuide() { return settingsWording.text("integrationProviders.whatItSees"); },
     secretHome: "Entra",
-    account: "mailbox",
-    accounts: "mailboxes",
+    connects: "mailbox",
     syncsCalendars: true,
   },
   ZOOM: {
     title: "Zoom",
     short: "Zoom",
-    covers: "Zoom links in Book a meeting.",
-    console: "the Zoom App Marketplace",
-    registerHint:
-      "Develop → Build App → General app, user-managed. The keys are under Basic Information → App Credentials.",
-    idLabel: "Client ID",
-    secretLabel: "Client secret",
-    scopesNoun: "scopes",
-    scopesLabel: "Scopes",
-    onceNote: "Regenerating it in Zoom stops this one at once, so save the new one here straight after.",
-    sharedSetup: "Each consultant connects their own Zoom account in one click.",
-    sharedGuide: "Setup guide",
+    get covers() { return settingsWording.text("integrationProviders.zoomLinksInBookA"); },
+    get console() { return settingsWording.text("integrationProviders.theZoomAppMarketplace"); },
+    get registerHint() { return settingsWording.text("integrationProviders.developBuildAppGeneralApp"); },
+    get idLabel() { return settingsWording.text("integrationProviders.clientId"); },
+    get secretLabel() { return settingsWording.text("integrationProviders.clientSecret"); },
+    get grantScopesTitle() { return settingsWording.text("integrationProviders.grantScopes"); },
+    get copyAllScopesLabel() { return settingsWording.text("integrationProviders.copyAllScopes"); },
+    get setupDetailsLabel() { return settingsWording.text("integrationProviders.setupDetailsScopes"); },
+    get copyIdLabel() { return settingsWording.text("integrationProviders.copyClientId"); },
+    get newSecretLabel() { return settingsWording.text("integrationProviders.newClientSecret"); },
+    get scopesNoun() { return settingsWording.text("integrationProviders.scopes"); },
+    get scopesLabel() { return settingsWording.text("integrationProviders.scopesHeading"); },
+    get onceNote() { return settingsWording.text("integrationProviders.regeneratingItInZoomStops"); },
+    get sharedSetup() { return settingsWording.text("integrationProviders.eachConsultantConnectsTheirOwn"); },
+    get sharedGuide() { return settingsWording.text("integrationProviders.setupGuide"); },
     secretHome: "Zoom",
-    account: "Zoom account",
-    accounts: "Zoom accounts",
+    connects: "zoomAccount",
     syncsCalendars: false,
   },
 };

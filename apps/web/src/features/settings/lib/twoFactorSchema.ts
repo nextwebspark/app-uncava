@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { isAuthenticatorCode, secondFactorCodeRule } from "../../auth/schemas";
+import { settingsWording } from "../wording";
 
-const currentPassword = z.string().min(1, "Enter your current password");
+const currentPassword = z.string().min(1, { error: () => settingsWording.text("common.enterYourCurrentPassword") });
 /** An account with no password has none to give: it proves itself by the code, or by having just signed in. */
 const noPassword = z.string();
 
-const authenticatorCode = z.string().refine(isAuthenticatorCode, "Enter the 6-digit code from your authenticator app");
+const authenticatorCode = z.string().refine(isAuthenticatorCode, { error: () => settingsWording.text("twoFactorSchema.enterThe6DigitCode") });
 
 /** Turning it on proves the app holds the new secret, so only the app's code will do. */
 export const twoFactorEnableSchema = z.object({ currentPassword, code: authenticatorCode });

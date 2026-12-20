@@ -41,26 +41,28 @@ export function WorkspaceModeCard({ mode }: { mode: WorkspaceMode }) {
   return (
     <div className="mt-4 rounded-[10px] border border-u-border bg-u-raised p-5">
       <div className="mb-4">
-        <div className="text-sm font-semibold">Workspace type</div>
+        <div className="text-sm font-semibold">{settingsWording.text("workspaceModeCard.workspaceType")}</div>
         <div className="mt-0.5 font-mono text-[11.5px] text-u-text3">
           {settingsWording.text("workspaceModeCard.whoYouHireForIt")}
         </div>
       </div>
 
-      <ChoiceCardGroup label="Workspace type" options={WORKSPACE_MODE_OPTIONS} value={mode} onChange={handleChoose} />
+      <ChoiceCardGroup label={settingsWording.text("workspaceModeCard.workspaceType")} options={WORKSPACE_MODE_OPTIONS} value={mode} onChange={handleChoose} />
 
       {proposed && (
         <Modal
           open
           onClose={() => setProposed(null)}
-          title={`Switch to ${proposedTitle}?`}
+          title={settingsWording.text("workspaceModeCard.switchToProposedTitle", { proposedTitle })}
           footer={
             <>
               <Button variant="secondary" onClick={() => setProposed(null)}>
-                Cancel
+                {settingsWording.text("workspaceModeCard.cancel")}
               </Button>
               <Button loading={change.isPending} onClick={() => change.mutate(proposed)}>
-                Switch to {proposedTitle}
+                {settingsWording.text("workspaceModeCard.switchToProposedTitle2", {
+                  proposedTitle: proposedTitle ?? "",
+                })}
               </Button>
             </>
           }

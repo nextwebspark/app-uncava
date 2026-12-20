@@ -16,6 +16,7 @@ import {
   usageLabel,
 } from "../lib/taskPresetView";
 import { DragHandle } from "./PipelineRowControls";
+import { settingsWording } from "../wording";
 
 const MORE_VERTICAL = "M12 5h.01M12 12h.01M12 19h.01";
 
@@ -68,7 +69,7 @@ export function TaskPresetRow({
         sortable.isDragging && "relative z-10 bg-u-raised opacity-60",
       )}
     >
-      <DragHandle label={`Reorder ${preset.label}`} sortable={sortable} onStep={onStep} />
+      <DragHandle label={settingsWording.text("common.reorderLabel", { label: preset.label })} sortable={sortable} onStep={onStep} />
       <span className="min-w-0 flex-1 truncate text-body font-medium text-u-text">{preset.label}</span>
       <span className="w-[104px] flex-none">
         <TaskKindChip kind={preset.kind} />
@@ -81,7 +82,7 @@ export function TaskPresetRow({
           type="button"
           onClick={menu.toggle}
           {...menu.triggerProps}
-          aria-label={`Actions for ${preset.label}`}
+          aria-label={settingsWording.text("taskPresetRow.actionsForLabel", { label: preset.label })}
           className="grid place-items-center rounded-u-control px-1.5 py-1 text-u-text3 transition hover:bg-u-surface hover:text-u-text aria-expanded:bg-u-surface"
         >
           <Icon d={MORE_VERTICAL} size={14} />
@@ -90,15 +91,21 @@ export function TaskPresetRow({
           <div
             ref={menu.menuRef}
             {...menu.menuProps}
-            aria-label={`Actions for ${preset.label}`}
+            aria-label={settingsWording.text("taskPresetRow.actionsForLabel", { label: preset.label })}
             className="absolute right-0 top-[30px] z-[80] w-[190px] rounded-u-card border border-u-border-strong bg-u-surface p-1.5 shadow-u-e3"
           >
-            <PresetMenuItem onClick={() => choose(() => onEdit("label"))}>Rename</PresetMenuItem>
-            <PresetMenuItem onClick={() => choose(() => onEdit("kind"))}>Change type</PresetMenuItem>
-            <PresetMenuItem onClick={() => choose(() => onEdit("due"))}>Change default due</PresetMenuItem>
+            <PresetMenuItem onClick={() => choose(() => onEdit("label"))}>
+              {settingsWording.text("taskPresetRow.rename")}
+            </PresetMenuItem>
+            <PresetMenuItem onClick={() => choose(() => onEdit("kind"))}>
+              {settingsWording.text("taskPresetRow.changeType")}
+            </PresetMenuItem>
+            <PresetMenuItem onClick={() => choose(() => onEdit("due"))}>
+              {settingsWording.text("taskPresetRow.changeDefaultDue")}
+            </PresetMenuItem>
             <div role="separator" className="mx-1 my-1 h-px bg-u-border" />
-            <PresetMenuItem title="Stop offering this preset; tasks keep it" onClick={() => choose(onRetire)}>
-              Retire
+            <PresetMenuItem title={settingsWording.text("taskPresetRow.stopOfferingThisPresetTasks")} onClick={() => choose(onRetire)}>
+              {settingsWording.text("taskPresetRow.retire")}
             </PresetMenuItem>
           </div>
         )}
@@ -131,11 +138,11 @@ export function RetiredTaskPresetRow({
         variant="ghost"
         size="xs"
         className="ms-auto"
-        title="Offer this preset again"
+        title={settingsWording.text("taskPresetRow.offerThisPresetAgain")}
         disabled={busy}
         onClick={onRestore}
       >
-        Restore
+        {settingsWording.text("taskPresetRow.restore")}
       </Button>
     </li>
   );
@@ -161,7 +168,7 @@ export function TaskPresetEditor({
 }) {
   return (
     <form
-      aria-label={placeholder ? "New preset" : "Edit preset"}
+      aria-label={placeholder ? settingsWording.text("taskPresetRow.newPreset") : settingsWording.text("taskPresetRow.editPreset")}
       className="flex flex-wrap items-center gap-3 py-2.5"
       onSubmit={(event) => {
         event.preventDefault();
@@ -176,7 +183,7 @@ export function TaskPresetEditor({
         value={draft.label}
         onChange={(event) => onChange({ ...draft, label: event.target.value })}
         placeholder={placeholder}
-        aria-label="Preset name"
+        aria-label={settingsWording.text("taskPresetRow.presetName")}
         maxLength={PRESET_LABEL_MAX}
         autoFocus={focus === "label"}
         className="min-w-[180px] flex-1 border-u-accent bg-u-surface px-2.5 py-1.5"
@@ -184,7 +191,7 @@ export function TaskPresetEditor({
       <Select
         value={draft.kind}
         onChange={(event) => onChange({ ...draft, kind: event.target.value as TaskKind })}
-        aria-label="Type"
+        aria-label={settingsWording.text("taskPresetRow.type")}
         density="compact"
         autoFocus={focus === "kind"}
         className="w-[120px] flex-none bg-u-surface"
@@ -200,7 +207,7 @@ export function TaskPresetEditor({
         onChange={(event) =>
           onChange({ ...draft, dueOffsetDays: event.target.value === "none" ? null : Number(event.target.value) })
         }
-        aria-label="Default due"
+        aria-label={settingsWording.text("common.defaultDue")}
         density="compact"
         autoFocus={focus === "due"}
         className="w-[110px] flex-none bg-u-surface"
@@ -213,10 +220,10 @@ export function TaskPresetEditor({
       </Select>
       <span className="ms-auto flex gap-1">
         <Button type="submit" variant="ghost" size="xs" className="text-u-accent" disabled={!draft.label.trim()} loading={saving}>
-          Save
+          {settingsWording.text("taskPresetRow.save")}
         </Button>
         <Button type="button" variant="ghost" size="xs" onClick={onCancel}>
-          Cancel
+          {settingsWording.text("taskPresetRow.cancel")}
         </Button>
       </span>
     </form>

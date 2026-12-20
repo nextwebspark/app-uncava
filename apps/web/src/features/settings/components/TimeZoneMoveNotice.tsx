@@ -51,11 +51,11 @@ export function TimeZoneMoveNotice() {
         </span>
         <span className="flex flex-none gap-2">
           <Button size="xs" variant="secondary" onClick={clearTimeZoneMove}>
-            Keep {zoneCityOf(move.to)}
+            {settingsWording.text("timeZoneMoveNotice.keepZoneCity", { zoneCity: zoneCityOf(move.to) })}
           </Button>
           {canStay && (
             <Button size="xs" variant="secondary" loading={isPinning} onClick={handleStay}>
-              Stay on {zoneCityOf(move.from)} time
+              {settingsWording.text("timeZoneMoveNotice.stayOnZoneCityTime", { zoneCity: zoneCityOf(move.from) })}
             </Button>
           )}
         </span>

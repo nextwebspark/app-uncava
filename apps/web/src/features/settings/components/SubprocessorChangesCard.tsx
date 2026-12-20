@@ -11,7 +11,7 @@ import type { SubprocessorChange } from "../api/subprocessorNoticesApi";
 import { SettingsCard } from "./SettingsCard";
 import { settingsWording } from "../wording";
 
-const CLOSED = "This change has already taken effect, so it can no longer be objected to.";
+const closedMessage = () => settingsWording.text("subprocessorChangesCard.alreadyTakenEffect");
 
 /**
  * Sub-processor changes (`SettingsDataRetention.dc.html`, #1491): each new sub-processor Uncava announced, 30 days
@@ -27,7 +27,7 @@ export function SubprocessorChangesCard() {
 
   return (
     <SettingsCard
-      title="Sub-processor changes"
+      title={settingsWording.text("subprocessorChangesCard.subProcessorChanges")}
       description={settingsWording.text("subprocessorChangesCard.newProvidersAreAnnouncedDays")}
       learnMoreHref={dataRetentionDocsUrl("sub-processor-changes")}
     >
@@ -43,7 +43,7 @@ export function SubprocessorChangesCard() {
           {settingsWording.text("subprocessorChangesCard.noChangesAnnounced")}
         </p>
       ) : (
-        <ul aria-label="Sub-processor changes" className="mt-3">
+        <ul aria-label={settingsWording.text("subprocessorChangesCard.subProcessorChanges")} className="mt-3">
           {changes.data.map((change, index) => (
             <ChangeRow
               key={change.id}
@@ -71,24 +71,23 @@ function ChangeRow({ change, isFirst, onObject }: { change: SubprocessorChange; 
         <div className="mt-0.5 font-mono text-meta text-u-text3">{change.receives}</div>
       </div>
       <span className={cn("whitespace-nowrap font-mono text-meta", change.inEffect ? "text-u-text3" : "text-u-text2")}>
-        {change.inEffect ? `In effect since ${formatDate(change.effectiveOn)}` : `Takes effect ${formatDate(change.effectiveOn)}`}
+        {change.inEffect ? settingsWording.text("subprocessorChangesCard.inEffectSinceDate", { date: formatDate(change.effectiveOn) }) : settingsWording.text("subprocessorChangesCard.takesEffectDate", { date: formatDate(change.effectiveOn) })}
       </span>
       {!change.inEffect && !change.objection && (
-        <Button variant="secondary" size="xs" onClick={onObject} aria-label={`Object to ${change.provider}`}>
-          Object…
+        <Button variant="secondary" size="xs" onClick={onObject} aria-label={settingsWording.text("subprocessorChangesCard.objectToProvider", { provider: change.provider })}>
+          {settingsWording.text("subprocessorChangesCard.object")}
         </Button>
       )}
       {!change.inEffect && change.objection && (
         <span className="flex flex-none items-center gap-1.5 font-mono text-meta text-u-text2">
-          You objected on {formatShortDate(change.objection.objectedAt)} ·
-          <button
-            type="button"
-            onClick={onObject}
-            aria-label={`Change the objection to ${change.provider}`}
-            className="font-sans font-medium text-u-accent hover:underline"
-          >
-            Change
-          </button>
+          {settingsWording.rich("subprocessorChangesCard.youObjectedOnShortDateButton", { shortDate: formatShortDate(change.objection.objectedAt) }, {
+            button: (chunks) => <button
+              type="button"
+              onClick={onObject}
+              aria-label={settingsWording.text("subprocessorChangesCard.changeTheObjectionToProvider", { provider: change.provider })}
+              className="font-sans font-medium text-u-accent hover:underline"
+            >{chunks}</button>,
+          })}
         </span>
       )}
     </li>
@@ -136,14 +135,14 @@ function ObjectToSubprocessorDialog({ change, onClose }: { change: SubprocessorC
         setFailure(null);
         send.mutate();
       }}
-      title={`Object to ${change.provider}`}
+      title={settingsWording.text("subprocessorChangesCard.objectToProvider", { provider: change.provider })}
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {settingsWording.text("subprocessorChangesCard.cancel")}
           </Button>
           <Button type="submit" loading={send.isPending} disabled={isBlocked}>
-            Send objection
+            {settingsWording.text("subprocessorChangesCard.sendObjection")}
           </Button>
         </>
       }
@@ -160,7 +159,7 @@ function ObjectToSubprocessorDialog({ change, onClose }: { change: SubprocessorC
           role="alert"
           className="rounded-lg border border-u-offlimits/35 bg-u-offlimits-tint px-3 py-2.5 text-note text-u-text2"
         >
-          {CLOSED}
+          {closedMessage()}
         </div>
       ) : (
         <>
@@ -170,7 +169,7 @@ function ObjectToSubprocessorDialog({ change, onClose }: { change: SubprocessorC
             </p>
           )}
           <Field
-            label="Why do you object?"
+            label={settingsWording.text("subprocessorChangesCard.whyDoYouObject")}
             hint={settingsWording.text("subprocessorChangesCard.uncavaWillContactYouAbout")}
             action={
               <span className="font-mono text-meta text-u-text3">

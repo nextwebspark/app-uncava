@@ -13,15 +13,33 @@ import { settingsWording } from "../wording";
 
 /** The eight events, in the mockup's order, and the words each is switched under. */
 const EVENTS: readonly { kind: NotificationPreferenceKind; label: string }[] = [
-  { kind: "task_assigned", label: "A task is assigned to me" },
-  { kind: "task_due", label: "A task of mine is due soon or overdue" },
-  { kind: "mentioned", label: "Someone @mentions me" },
-  { kind: "outreach_replied", label: "An executive replies to my sequence" },
-  { kind: "outreach_bounced", label: "An email of mine bounces, or someone stops my emails" },
-  { kind: "call_booked", label: "A call is booked through my link" },
-  { kind: "added_to_team", label: "I'm added to a position's team" },
-  { kind: "tasks_moved", label: "Tasks are moved to me" },
-  { kind: "privacy_request", label: "A candidate objects or asks for their data" },
+  {
+    kind: "task_assigned",
+    get label() { return settingsWording.text("settingsNotificationsPage.aTaskIsAssignedTo"); },
+  },
+  { kind: "task_due", get label() { return settingsWording.text("settingsNotificationsPage.aTaskOfMineIs"); } },
+  { kind: "mentioned", get label() { return settingsWording.text("settingsNotificationsPage.someoneMentionsMe"); } },
+  {
+    kind: "outreach_replied",
+    get label() { return settingsWording.text("settingsNotificationsPage.anExecutiveRepliesToMy"); },
+  },
+  {
+    kind: "outreach_bounced",
+    get label() { return settingsWording.text("settingsNotificationsPage.anEmailOfMineBounces"); },
+  },
+  {
+    kind: "call_booked",
+    get label() { return settingsWording.text("settingsNotificationsPage.aCallIsBookedThrough"); },
+  },
+  {
+    kind: "added_to_team",
+    get label() { return settingsWording.text("settingsNotificationsPage.imAddedToAPositions"); },
+  },
+  { kind: "tasks_moved", get label() { return settingsWording.text("settingsNotificationsPage.tasksAreMovedToMe"); } },
+  {
+    kind: "privacy_request",
+    get label() { return settingsWording.text("settingsNotificationsPage.aCandidateObjectsOrAsks"); },
+  },
 ];
 
 /** Offered to admins alone, who alone receive them: the server lists the kind only for them. */
@@ -31,9 +49,21 @@ const ADMIN_ONLY_KINDS: ReadonlySet<NotificationPreferenceKind> = new Set(["priv
 const EMAILED_KINDS: ReadonlySet<NotificationPreferenceKind> = new Set(["task_assigned", "mentioned", "privacy_request"]);
 
 const AUTOMATIC_TASKS: readonly { key: keyof TaskRules; trigger: string; task: string }[] = [
-  { key: "reply", trigger: "Reply", task: "Reply to {name}" },
-  { key: "bounce", trigger: "Bounce", task: "Find a working email for {name}" },
-  { key: "bookedCall", trigger: "Booked call", task: "Debrief {name}" },
+  {
+    key: "reply",
+    get trigger() { return settingsWording.text("settingsNotificationsPage.reply"); },
+    get task() { return settingsWording.text("settingsNotificationsPage.replyToName", { name: "{name}" }); },
+  },
+  {
+    key: "bounce",
+    get trigger() { return settingsWording.text("settingsNotificationsPage.bounce"); },
+    get task() { return settingsWording.text("settingsNotificationsPage.findAWorkingEmailFor", { name: "{name}" }); },
+  },
+  {
+    key: "bookedCall",
+    get trigger() { return settingsWording.text("settingsNotificationsPage.bookedCall"); },
+    get task() { return settingsWording.text("settingsNotificationsPage.debriefName", { name: "{name}" }); },
+  },
 ];
 
 type Channel = "inApp" | "email";
@@ -81,7 +111,7 @@ export function SettingsNotificationsPage() {
   return (
     <>
       <PageHeader
-        title="Notifications"
+        title={settingsWording.text("settingsNotificationsPage.notifications")}
         subtitle={settingsWording.text("settingsNotificationsPage.whatReachesYouAndWhere")}
       />
 
@@ -91,11 +121,11 @@ export function SettingsNotificationsPage() {
         <CardsSkeleton />
       ) : (
         <>
-          <section aria-label="Events" className="rounded-u-card border border-u-border bg-u-raised px-5 pb-3.5 pt-1">
+          <section aria-label={settingsWording.text("settingsNotificationsPage.events")} className="rounded-u-card border border-u-border bg-u-raised px-5 pb-3.5 pt-1">
             <div className="grid grid-cols-[minmax(0,1fr)_72px_72px] items-center gap-3 border-b border-u-border pb-2.5 pt-3 font-mono type-micro-label text-u-text3">
-              <span>Event</span>
-              <span className="text-center">In app</span>
-              <span className="text-center">Email</span>
+              <span>{settingsWording.text("settingsNotificationsPage.event")}</span>
+              <span className="text-center">{settingsWording.text("settingsNotificationsPage.inApp")}</span>
+              <span className="text-center">{settingsWording.text("settingsNotificationsPage.email")}</span>
             </div>
             <ul className="divide-y divide-u-border">
               {EVENTS.filter(
@@ -106,7 +136,7 @@ export function SettingsNotificationsPage() {
                   <span className="flex justify-center">
                     <Toggle
                       checked={channelOf(event.kind, "inApp")}
-                      label={`${event.label}, in app`}
+                      label={settingsWording.text("settingsNotificationsPage.labelInApp", { label: event.label })}
                       onChange={(on) => handleChannel(event.kind, "inApp", on)}
                     />
                   </span>
@@ -114,11 +144,13 @@ export function SettingsNotificationsPage() {
                     {EMAILED_KINDS.has(event.kind) ? (
                       <Toggle
                         checked={channelOf(event.kind, "email")}
-                        label={`${event.label}, by email`}
+                        label={settingsWording.text("settingsNotificationsPage.labelByEmail", { label: event.label })}
                         onChange={(on) => handleChannel(event.kind, "email", on)}
                       />
                     ) : (
-                      <span className="text-center font-mono text-meta text-u-text3">Daily digest</span>
+                      <span className="text-center font-mono text-meta text-u-text3">
+                        {settingsWording.text("settingsNotificationsPage.dailyDigest")}
+                      </span>
                     )}
                   </span>
                 </li>
@@ -126,14 +158,16 @@ export function SettingsNotificationsPage() {
             </ul>
             <div className="mt-3 flex items-center justify-end gap-1.5 font-mono text-meta text-u-text3">
               <Icon d={ICONS.mail} size={12} />
-              Emailed only if still unread after 10 minutes.
+              {settingsWording.text("settingsNotificationsPage.emailedOnlyIfStillUnread")}
             </div>
           </section>
 
-          <section aria-label="Daily digest" className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
+          <section aria-label={settingsWording.text("settingsNotificationsPage.dailyDigest")} className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
-                <div className="text-body font-semibold text-u-text">Daily digest</div>
+                <div className="text-body font-semibold text-u-text">
+                  {settingsWording.text("settingsNotificationsPage.dailyDigest")}
+                </div>
                 <div className="mt-0.5 font-mono text-meta text-u-text3">
                   {settingsWording.text("settingsNotificationsPage.everyWeekdayAt", {
                     timeZone: preferences.data.timeZone ?? "",
@@ -142,7 +176,7 @@ export function SettingsNotificationsPage() {
               </div>
               <Toggle
                 checked={preferences.data.digest}
-                label="Daily digest"
+                label={settingsWording.text("settingsNotificationsPage.dailyDigest")}
                 onChange={(digest) => savingPreferences.mutate({ ...preferences.data, digest })}
               />
             </div>
@@ -167,12 +201,19 @@ function DigestPreview() {
     queryFn: ({ signal }) => notificationsApi.getUnreadCount(signal),
   });
   const parts = [formatInstantDate(new Date().toISOString())];
-  if (myTasks.data) parts.push(`${myTasks.data.counts.today} due today`, `${myTasks.data.counts.overdue} overdue`);
-  if (unread.data) parts.push(`${unread.data.unreadCount} unread`);
+  if (myTasks.data) {
+    parts.push(
+      settingsWording.text("settingsNotificationsPage.dueToday", { count: myTasks.data.counts.today }),
+      settingsWording.text("settingsNotificationsPage.overdue", { count: myTasks.data.counts.overdue }),
+    );
+  }
+  if (unread.data) parts.push(settingsWording.text("settingsNotificationsPage.unread", { count: unread.data.unreadCount }));
 
   return (
     <div className="mt-3.5 flex flex-wrap items-center gap-2.5 rounded-lg border border-u-border bg-u-surface px-3.5 py-2.5">
-      <span className="font-mono type-micro-label text-u-text3">Preview</span>
+      <span className="font-mono type-micro-label text-u-text3">
+        {settingsWording.text("settingsNotificationsPage.preview")}
+      </span>
       <span className="font-mono text-note text-u-text2">{parts.join(" · ")}</span>
     </div>
   );
@@ -200,10 +241,14 @@ function AutomaticTasksCard() {
   });
 
   return (
-    <section aria-label="Automatic tasks for the workspace" className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
+    <section aria-label={settingsWording.text("settingsNotificationsPage.automaticTasksForTheWorkspace")} className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-body font-semibold text-u-text">Automatic tasks for the workspace</span>
-        <span className="rounded bg-u-surface px-1.5 py-px font-mono text-meta font-medium text-u-text3">Admin</span>
+        <span className="text-body font-semibold text-u-text">
+          {settingsWording.text("settingsNotificationsPage.automaticTasksForTheWorkspace")}
+        </span>
+        <span className="rounded bg-u-surface px-1.5 py-px font-mono text-meta font-medium text-u-text3">
+          {settingsWording.text("settingsNotificationsPage.admin")}
+        </span>
       </div>
       <div className="mt-0.5 max-w-[560px] font-mono text-meta text-u-text3">
         {settingsWording.text("settingsNotificationsPage.whenOutreachNeedsAPerson")}
@@ -220,7 +265,7 @@ function AutomaticTasksCard() {
               <Toggle
                 checked={rules.data?.[rule.key] ?? true}
                 disabled={!rules.data}
-                label={`Automatic task on ${rule.trigger}`}
+                label={settingsWording.text("settingsNotificationsPage.automaticTaskOnTrigger", { trigger: rule.trigger })}
                 onChange={(on) => rules.data && saving.mutate({ ...rules.data, [rule.key]: on })}
               />
             </li>

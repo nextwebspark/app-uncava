@@ -100,7 +100,7 @@ function StageHeader({
 
   const handleRetire = async () => {
     if (statuses.length === 0) {
-      change({ retired: true }, `${stage.label} retired`);
+      change({ retired: true }, settingsWording.text("pipelineStageCard.stageRetiredToast", { label: stage.label }));
       return;
     }
     setChecking(true);
@@ -115,7 +115,7 @@ function StageHeader({
 
   return (
     <div className={cn("flex flex-wrap items-center gap-2.5 px-4 py-2", shown && "border-b border-u-border")}>
-      {onStep && <DragHandle label={`Reorder ${stage.label} stage`} sortable={sortable} onStep={onStep} />}
+      {onStep && <DragHandle label={settingsWording.text("pipelineStageCard.reorderLabelStage", { label: stage.label })} sortable={sortable} onStep={onStep} />}
       <ColourDot colour={stage.colour} size="stage" />
       {/* Named by what it shows, the spaces between its parts included; with the name being retyped it shows
           only the chevron, so it is named outright. */}
@@ -123,8 +123,8 @@ function StageHeader({
         type="button"
         aria-expanded={open}
         aria-controls={bodyId}
-        aria-label={rename.renaming ? `${stage.label} stage` : undefined}
-        title={open ? "Hide statuses" : "Show statuses"}
+        aria-label={rename.renaming ? settingsWording.text("pipelineStageCard.labelStage", { label: stage.label }) : undefined}
+        title={open ? settingsWording.text("pipelineStageCard.hideStatuses") : settingsWording.text("pipelineStageCard.showStatuses")}
         onClick={onToggle}
         className={cn(
           "flex min-w-0 items-center gap-2.5 rounded-u-control px-1.5 py-1.5 text-left transition hover:bg-u-raised",
@@ -144,10 +144,10 @@ function StageHeader({
             <span className="flex-none text-body font-semibold text-u-text">{stage.label}</span>{" "}
             {offTheBoard && (
               <span
-                title="Every status here is out of process, so the board draws no column for it"
+                title={settingsWording.text("pipelineStageCard.everyStatusHereIsOut")}
                 className="flex-none rounded-full bg-u-raised px-2 py-0.5 font-mono text-meta font-medium text-u-text3"
               >
-                Not on the board
+                {settingsWording.text("pipelineStageCard.notOnTheBoard")}
               </span>
             )}{" "}
             {/* Shrinks on a phone rather than running under the ⋯. */}
@@ -165,7 +165,7 @@ function StageHeader({
       {rename.renaming && (
         <RenameForm
           formId={renameFormId}
-          label="Stage name"
+          label={settingsWording.text("pipelineStageCard.stageName")}
           rename={rename}
           onSave={(label) => change({ label }, settingsWording.text("pipelineStageCard.renamedOnEveryPosition"))}
         />
@@ -174,7 +174,7 @@ function StageHeader({
         <span className="ms-auto flex flex-none items-center gap-1">
           <RenameActions formId={renameFormId} rename={rename} saving={isPending} />
           {!rename.renaming && (
-            <ActionMenu label={`${stage.label} stage options`} width={220}>
+            <ActionMenu label={settingsWording.text("pipelineStageCard.labelStageOptions", { label: stage.label })} width={220}>
               {(close) => (
                 <>
                   <ColourSwatches
@@ -191,7 +191,7 @@ function StageHeader({
                       rename.begin();
                     }}
                   >
-                    Rename
+                    {settingsWording.text("pipelineStageCard.rename")}
                   </MenuItem>
                   <MenuSeparator />
                   <MenuItem
@@ -203,7 +203,7 @@ function StageHeader({
                       void handleRetire();
                     }}
                   >
-                    Retire stage
+                    {settingsWording.text("pipelineStageCard.retireStage")}
                   </MenuItem>
                 </>
               )}
@@ -213,8 +213,11 @@ function StageHeader({
       )}
       <PipelineRetireDialog
         open={preview !== null}
-        title={`Retire ${stage.label} and its ${statusCountLabel(statuses.length)}?`}
-        confirmLabel="Retire stage and statuses"
+        title={settingsWording.text("pipelineStageCard.retireStageAndItsStatuses", {
+          label: stage.label,
+          count: statuses.length,
+        })}
+        confirmLabel={settingsWording.text("pipelineStageCard.retireStageAndStatuses")}
         retiring
         catalog={catalog}
         preview={preview}

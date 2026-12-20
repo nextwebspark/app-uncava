@@ -93,38 +93,38 @@ export function LogPrivacyRequestModal({ today, onClose }: { today?: string; onC
       open
       onClose={onClose}
       dismissible={!log.isPending}
-      title="Log a request"
+      title={settingsWording.text("common.logARequest")}
       subtitle={settingsWording.text("logPrivacyRequestModal.forARequestThatCame")}
       footer={
         <>
           <Button variant="secondary" disabled={log.isPending} onClick={onClose}>
-            Cancel
+            {settingsWording.text("logPrivacyRequestModal.cancel")}
           </Button>
           <Button disabled={!canLog} loading={log.isPending} onClick={() => log.mutate()}>
-            Log request
+            {settingsWording.text("logPrivacyRequestModal.logRequest")}
           </Button>
         </>
       }
     >
-      <Field label="Person" error={errors.personId}>
+      <Field label={settingsWording.text("logPrivacyRequestModal.person")} error={errors.personId}>
         {person ? (
           <div className="flex items-center gap-2.5 rounded-u-control border border-u-border bg-u-surface px-3 py-2">
             <span className="min-w-0 flex-1 truncate text-note font-medium text-u-text">{person.fullName}</span>
             <Button variant="ghost" size="xs" onClick={() => setPerson(null)}>
-              Change
+              {settingsWording.text("logPrivacyRequestModal.change")}
             </Button>
           </div>
         ) : (
           <Input
             value={search}
-            placeholder="Search candidates"
+            placeholder={settingsWording.text("logPrivacyRequestModal.searchCandidates")}
             maxLength={200}
             onChange={(event) => setSearch(event.target.value)}
           />
         )}
       </Field>
       {person === null && query.length >= 2 && (
-        <ul aria-label="Matching candidates" className="-mt-2 mb-4 rounded-u-control border border-u-border bg-u-surface">
+        <ul aria-label={settingsWording.text("logPrivacyRequestModal.matchingCandidates")} className="-mt-2 mb-4 rounded-u-control border border-u-border bg-u-surface">
           {matches.isError ? (
             <li className="px-3 py-2 text-note text-u-text3">{messageFor(matches.error)}</li>
           ) : matches.isSuccess && matches.data.people.length === 0 ? (
@@ -156,11 +156,13 @@ export function LogPrivacyRequestModal({ today, onClose }: { today?: string; onC
       )}
 
       <div className="mb-4">
-        <span className="mb-1.5 block type-micro-label font-mono text-u-text3">They asked for</span>
+        <span className="mb-1.5 block type-micro-label font-mono text-u-text3">
+          {settingsWording.text("logPrivacyRequestModal.theyAskedFor")}
+        </span>
         <div
           ref={keys.ref}
           role="radiogroup"
-          aria-label="They asked for"
+          aria-label={settingsWording.text("logPrivacyRequestModal.theyAskedFor")}
           aria-invalid={errors.right ? true : undefined}
           onKeyDown={keys.onKeyDown}
           className="grid grid-cols-1 gap-2 sm:grid-cols-2"
@@ -193,10 +195,10 @@ export function LogPrivacyRequestModal({ today, onClose }: { today?: string; onC
       </div>
 
       <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
-        <Field label="Received on" error={errors.receivedOn}>
+        <Field label={settingsWording.text("logPrivacyRequestModal.receivedOn")} error={errors.receivedOn}>
           <DateInput value={receivedOn} max={latest} onChange={setReceivedOn} />
         </Field>
-        <Field label="Your reference" error={errors.reference}>
+        <Field label={settingsWording.text("logPrivacyRequestModal.yourReference")} error={errors.reference}>
           <Input
             value={reference}
             invalid={errors.reference !== undefined}

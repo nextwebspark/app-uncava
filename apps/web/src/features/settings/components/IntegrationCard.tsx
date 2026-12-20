@@ -16,7 +16,7 @@ import type {
   WorkspaceIntegration,
   WorkspaceIntegrations,
 } from "../api/types";
-import { accountsOf, connectionsThroughYourApp } from "../lib/integrationConnections";
+import { connectionsThroughYourApp } from "../lib/integrationConnections";
 import { INTEGRATION_PROVIDERS, type IntegrationProviderCopy } from "../lib/integrationProviders";
 import { integrationStatus, type IntegrationTone } from "../lib/integrationStatus";
 import type { OwnAppValues, ReplaceSecretValues } from "../lib/ownAppSchema";
@@ -26,8 +26,8 @@ import { SavedOwnApp } from "./SavedOwnApp";
 import { settingsWording } from "../wording";
 
 const MODE_OPTIONS: readonly SegmentedOption<CredentialMode>[] = [
-  { value: "SHARED", label: "Shared app" },
-  { value: "OWN", label: "Your own app" },
+  { value: "SHARED", get label() { return settingsWording.text("common.sharedApp"); } },
+  { value: "OWN", get label() { return settingsWording.text("integrationCard.yourOwnApp"); } },
 ];
 
 const MARKS: Record<IntegrationProvider, typeof GoogleMark> = {
@@ -91,13 +91,11 @@ export function IntegrationCard({
       toast(
         connections > 0
           ? connections === 1
-            ? settingsWording.text("integrationCard.usesTheSharedAppOneAccountAskedToast", {
-              title: copy.title,
-              accounts: accountsOf(integration.provider, connections),
-            })
+            ? settingsWording.text("integrationCard.usesTheSharedAppOneAccountAskedToast", { title: copy.title, connects: copy.connects })
             : settingsWording.text("integrationCard.usesTheSharedAppAccountsAskedToast", {
               title: copy.title,
-              accounts: accountsOf(integration.provider, connections),
+              connects: copy.connects,
+              count: connections,
             })
           : settingsWording.text("integrationCard.titleUsesTheSharedAppToast", { title: copy.title }),
       );
@@ -177,10 +175,12 @@ export function IntegrationCard({
           size="sm"
           aria-expanded={open}
           aria-controls={bodyId}
-          aria-label={`${open ? "Close" : "Manage"} ${copy.title}`}
+          aria-label={open
+            ? settingsWording.text("integrationCard.closeTitle", { title: copy.title })
+            : settingsWording.text("integrationCard.manageTitle", { title: copy.title })}
           onClick={() => setOpen((wasOpen) => !wasOpen)}
         >
-          {open ? "Close" : "Manage"}
+          {open ? settingsWording.text("integrationCard.close") : settingsWording.text("integrationCard.manage")}
           <Icon d={ICONS.chevronDown} size={13} className={cn("transition-transform duration-150", open && "rotate-180")} />
         </Button>
       </div>
@@ -190,7 +190,7 @@ export function IntegrationCard({
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
             <div className={CAPTION}>{copy.covers}</div>
             <SegmentedControl
-              label={`${copy.title} app`}
+              label={settingsWording.text("integrationCard.titleApp", { title: copy.title })}
               options={MODE_OPTIONS}
               value={shownMode}
               onChange={handleChooseMode}
@@ -221,23 +221,22 @@ export function IntegrationCard({
 
       <ConfirmDialog
         open={confirmingReturn}
-        title={`Return ${copy.title} to the shared app?`}
-        confirmLabel="Use the shared app"
+        title={settingsWording.text("integrationCard.returnTitleToTheShared", { title: copy.title })}
+        confirmLabel={settingsWording.text("integrationCard.useTheSharedApp")}
         pending={returning.isPending}
         onConfirm={() => returning.mutate(integration.connectionsThroughApp)}
         onClose={() => setConfirmingReturn(false)}
       >
         <p>
-          Your app's client ID and secret are deleted from Uncava
-          {sharesWithRecall && ", and from the copies Recall.ai holds for your team's calendars"}. To use your own app
-          again, you'll enter them again.
+          {sharesWithRecall
+            ? settingsWording.text("integrationCard.ownAppDeletedWithRecall")
+            : settingsWording.text("integrationCard.ownAppDeleted")}
         </p>
         {integration.connectionsThroughApp > 0 && (
           <p>
-            <b className="font-semibold text-u-text">
-              {connectionsThroughYourApp(integration.provider, integration.connectionsThroughApp)}
-            </b>{" "}
-            Each connects again, once, through Uncava's app; until then their sequences wait.
+            {settingsWording.rich("integrationCard.bConnectionsThroughYourAppBEachConnects", { connectionsThroughYourApp: connectionsThroughYourApp(integration.provider, integration.connectionsThroughApp) }, {
+              b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+            })}
           </p>
         )}
       </ConfirmDialog>
@@ -257,11 +256,12 @@ function SharedAppDetails({ integration, copy }: { integration: WorkspaceIntegra
   }
   return (
     <div className="space-y-2">
-      {integration.adminConsentUrl && <CopyableValue label="Admin consent link" value={integration.adminConsentUrl} />}
+      {integration.adminConsentUrl && <CopyableValue label={settingsWording.text("integrationCard.adminConsentLink")} copyLabel={settingsWording.text("integrationCard.copyAdminConsentLink")} value={integration.adminConsentUrl} />}
       {integration.adminConsentedAt && (
         <p className="text-note text-u-text2">
-          <span className="text-u-direct">✓</span> Approved for your organisation on{" "}
-          {formatInstantDate(integration.adminConsentedAt)}
+          {settingsWording.rich("integrationCard.approvedForYourOrganisation", { instantDate: formatInstantDate(integration.adminConsentedAt) }, {
+            span: (chunks) => <span className="text-u-direct">{chunks}</span>,
+          })}
         </p>
       )}
       <p className={CAPTION}>

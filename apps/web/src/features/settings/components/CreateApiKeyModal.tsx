@@ -17,8 +17,16 @@ import {
 import { settingsWording } from "../wording";
 
 const KIND_OPTIONS = [
-  { value: "PERSONAL", title: KIND_LABEL.PERSONAL, body: "Yours. Reads only the positions you can open, and stops if you leave." },
-  { value: "SERVICE", title: KIND_LABEL.SERVICE, body: "The workspace's. Reads every position and outlives whoever made it." },
+  {
+    value: "PERSONAL",
+    get title() { return KIND_LABEL.PERSONAL; },
+    get body() { return settingsWording.text("createApiKeyModal.yoursReadsOnlyThePositions"); },
+  },
+  {
+    value: "SERVICE",
+    get title() { return KIND_LABEL.SERVICE; },
+    get body() { return settingsWording.text("createApiKeyModal.theWorkspacesReadsEveryPosition"); },
+  },
 ] as const;
 
 /** Name, kind (offered to an admin alone), scopes and expiry. */
@@ -69,15 +77,15 @@ export function CreateApiKeyModal({
     <Modal
       open
       onClose={onClose}
-      title="Create API key"
+      title={settingsWording.text("createApiKeyModal.createApiKey")}
       className="md:w-[520px]"
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {settingsWording.text("createApiKeyModal.cancel")}
           </Button>
           <Button onClick={handleSubmit} disabled={blocked} loading={creating}>
-            Create key
+            {settingsWording.text("common.createKey")}
           </Button>
         </>
       }
@@ -88,11 +96,11 @@ export function CreateApiKeyModal({
           handleSubmit();
         }}
       >
-        <Field label="Name" hint={settingsWording.text("createApiKeyModal.whatWillUseItSo")}>
+        <Field label={settingsWording.text("createApiKeyModal.name")} hint={settingsWording.text("createApiKeyModal.whatWillUseItSo")}>
           <Input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            placeholder="e.g. Power BI dashboard"
+            placeholder={settingsWording.text("createApiKeyModal.eGPowerBiDashboard")}
             maxLength={80}
             autoFocus
           />
@@ -100,13 +108,17 @@ export function CreateApiKeyModal({
 
         {canMakeWorkspaceKeys && (
           <div className="mb-4">
-            <span className="type-micro-label mb-1.5 block font-mono text-u-text3">Kind</span>
-            <ChoiceCardGroup label="Kind of key" options={KIND_OPTIONS} value={kind} onChange={setKind} />
+            <span className="type-micro-label mb-1.5 block font-mono text-u-text3">
+              {settingsWording.text("createApiKeyModal.kind")}
+            </span>
+            <ChoiceCardGroup label={settingsWording.text("createApiKeyModal.kindOfKey")} options={KIND_OPTIONS} value={kind} onChange={setKind} />
           </div>
         )}
 
         <div className="mb-4">
-          <span className="type-micro-label mb-1.5 block font-mono text-u-text3">What it can do</span>
+          <span className="type-micro-label mb-1.5 block font-mono text-u-text3">
+            {settingsWording.text("createApiKeyModal.whatItCanDo")}
+          </span>
           <div className="divide-y divide-u-border rounded-lg border border-u-border bg-u-raised">
             {API_KEY_SCOPES.map((choice) => (
               <ScopeCheckRow
@@ -120,7 +132,7 @@ export function CreateApiKeyModal({
         </div>
 
         <Field
-          label="Expires"
+          label={settingsWording.text("createApiKeyModal.expires")}
           hint={settingsWording.text("createApiKeyModal.stopsWorkingOnCreateA", {
             expiryDate: expiryDateAfter(expiresInDays),
           })}
@@ -179,17 +191,17 @@ function ScopeCheckRow({
           <code className="font-mono text-[12px] font-medium text-u-text">{scope}</code>
           {personalData && (
             <span className="rounded-full bg-u-offlimits-tint px-[7px] py-px font-mono text-[9px] font-semibold uppercase tracking-[0.06em] text-u-offlimits">
-              Personal data
+              {settingsWording.text("createApiKeyModal.personalData")}
             </span>
           )}
           {writes && (
             <span className="type-tag rounded-full bg-u-accent-tint px-[7px] py-px font-mono text-u-accent">
-              Changes data
+              {settingsWording.text("createApiKeyModal.changesData")}
             </span>
           )}
           {scope === MCP_SCOPE && (
             <span className="rounded-full bg-u-accent-tint px-[7px] py-px font-mono text-[9px] font-semibold uppercase tracking-[0.06em] text-u-accent">
-              AI access
+              {settingsWording.text("createApiKeyModal.aiAccess")}
             </span>
           )}
         </span>
@@ -211,20 +223,16 @@ export function reachLineOf({
   changesData: boolean;
   opensMcp: boolean;
 }): string {
-  const readOnly = changesData ? "" : "Read-only. ";
-  if (workspaceKey) {
-    return (
-      `${readOnly}This key reaches every position in ${workspaceName}, including the ones you are not on.` +
-      (changesData
-        ? " Its changes are made as its own account, named after the key, and only where an admin allows changes" +
-          " through keys; opening a position or changing a task needs it to name the member it acts for."
-        : "") +
-      (opensMcp ? " An AI agent holding it can do the same." : "")
-    );
-  }
-  return (
-    `${readOnly}This key never reaches more than you can do in Uncava today; lose access to a position and so does the key.` +
-    (changesData ? " It changes data as you, and only where an admin allows changes through keys." : "") +
-    (opensMcp ? " An AI agent holding it can do the same, so keep it out of shared prompts and repositories." : "")
-  );
+  const sentences = workspaceKey
+    ? [
+      settingsWording.text("createApiKeyModal.workspaceKeyReachesEveryPosition", { workspaceName }),
+      changesData ? settingsWording.text("createApiKeyModal.workspaceKeyChangesAsItsOwnAccount") : null,
+      opensMcp ? settingsWording.text("createApiKeyModal.workspaceKeyAgentCanDoTheSame") : null,
+    ]
+    : [
+      settingsWording.text("createApiKeyModal.personalKeyNeverReachesMore"),
+      changesData ? settingsWording.text("createApiKeyModal.personalKeyChangesAsYou") : null,
+      opensMcp ? settingsWording.text("createApiKeyModal.personalKeyAgentCanDoTheSame") : null,
+    ];
+  return [changesData ? null : settingsWording.text("createApiKeyModal.readOnly"), ...sentences].filter(Boolean).join(" ");
 }

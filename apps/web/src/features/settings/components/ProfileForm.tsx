@@ -58,7 +58,7 @@ export function ProfileForm({
   const [timezone, dateFormat, timeFormat, language] = watch(["timezone", "dateFormat", "timeFormat", "language"]);
   const deviceZone = useMemo(() => deviceTimeZone() ?? "UTC", []);
   const fallback = workspace ?? fallbackPreferences();
-  const followLabel = workspace ? "Workspace default" : "Standard";
+  const followLabel = workspace ? settingsWording.text("profileForm.workspaceDefault") : settingsWording.text("profileForm.standard");
   const shownLanguages = useShownLanguages();
   const readIn = shownLanguages.find((shown) => shown.code === (language || workspaceLanguage));
   const betaLanguage = readIn?.status === "BETA" ? readIn : undefined;
@@ -67,7 +67,7 @@ export function ProfileForm({
       {
         value: "",
         label: `${followLabel} (${languageOf(workspaceLanguage)?.ownName ?? ENGLISH.ownName})`,
-        badge: shownLanguages.find((shown) => shown.code === workspaceLanguage)?.status === "BETA" ? "Beta" : undefined,
+        badge: shownLanguages.find((shown) => shown.code === workspaceLanguage)?.status === "BETA" ? settingsWording.text("profileForm.beta") : undefined,
       },
       ...languageSelectOptions(shownLanguages),
     ],
@@ -77,9 +77,9 @@ export function ProfileForm({
     () => [
       {
         value: "",
-        label: "Automatic",
-        detail: `${timeZoneLabelOf(deviceZone)} · this device`,
-        keywords: "automatic device location",
+        label: settingsWording.text("profileForm.automatic"),
+        detail: settingsWording.text("profileForm.timeZoneLabelThisDevice", { timeZoneLabel: timeZoneLabelOf(deviceZone) }),
+        keywords: settingsWording.text("profileForm.automaticKeywords"),
       },
       ...timeZoneSelectOptions(defaultValues.timezone || null),
     ],
@@ -135,7 +135,7 @@ export function ProfileForm({
       <FormError message={formError} />
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-3.5 md:grid-cols-2">
-        <Field label="Full name" error={errors.fullName?.message}>
+        <Field label={settingsWording.text("profileForm.fullName")} error={errors.fullName?.message}>
           <Input
             autoComplete="name"
             invalid={!!errors.fullName}
@@ -144,13 +144,13 @@ export function ProfileForm({
           />
         </Field>
 
-        <Field label="Work email" hint={settingsWording.text("profileForm.yourSignInAddressAsk")}>
+        <Field label={settingsWording.text("profileForm.workEmail")} hint={settingsWording.text("profileForm.yourSignInAddressAsk")}>
           <ReadOnlyValue>{email}</ReadOnlyValue>
         </Field>
 
-        <Field label="Title" error={errors.title?.message}>
+        <Field label={settingsWording.text("profileForm.title")} error={errors.title?.message}>
           <Input
-            placeholder="Managing Partner"
+            placeholder={settingsWording.text("profileForm.managingPartner")}
             invalid={!!errors.title}
             className="!bg-u-surface"
             {...register("title")}
@@ -158,7 +158,7 @@ export function ProfileForm({
         </Field>
 
         <Field
-          label="Phone"
+          label={settingsWording.text("profileForm.phone")}
           error={errors.phone?.message}
           hint={settingsWording.text("profileForm.shownInYourEmailSignature")}
         >
@@ -186,18 +186,18 @@ export function ProfileForm({
           />
         </Field>
 
-        <Field label="Role">
-          <ReadOnlyValue>{`${roles.map(titleCase).join(", ")} — set by workspace owner`}</ReadOnlyValue>
+        <Field label={settingsWording.text("profileForm.role")}>
+          <ReadOnlyValue>{settingsWording.text("profileForm.rolesSetByWorkspaceOwner", { roles: roles.map(titleCase).join(", ") })}</ReadOnlyValue>
         </Field>
 
         <div>
           <Field
-            label="Language"
+            label={settingsWording.text("profileForm.language")}
             error={errors.language?.message}
             hint={settingsWording.text("profileForm.screensAndTheEmailsSent")}
           >
             <ListboxSelect
-              aria-label="Language"
+              aria-label={settingsWording.text("profileForm.language")}
               value={language}
               options={languageOptions}
               invalid={!!errors.language}
@@ -215,7 +215,7 @@ export function ProfileForm({
 
       <section aria-labelledby="profile-date-time" className="mt-2 border-t border-u-border pt-5">
         <h3 id="profile-date-time" className="text-sm font-semibold">
-          Date &amp; time
+          {settingsWording.text("common.dateTime")}
         </h3>
         <p className="mb-4 mt-0.5 font-mono text-meta text-u-text3">
           {settingsWording.text("profileForm.yourTimeZoneFollowsThis")}
@@ -224,18 +224,18 @@ export function ProfileForm({
         <div className="grid grid-cols-1 gap-x-4 md:grid-cols-2">
           <div>
             <Field
-              label="Timezone"
+              label={settingsWording.text("profileForm.timezone")}
               error={errors.timezone?.message}
               hint={settingsWording.text("profileForm.sequencesScheduledEmailsAndYour")}
             >
               <ListboxSelect
-                aria-label="Timezone"
+                aria-label={settingsWording.text("profileForm.timezone")}
                 value={timezone}
                 options={timezones}
                 invalid={!!errors.timezone}
                 onChange={choose("timezone")}
                 searchable
-                searchPlaceholder="Search by city, country or GMT offset"
+                searchPlaceholder={settingsWording.text("common.searchByCityCountryOr")}
                 noMatch={settingsWording.text("profileForm.noTimeZoneMatches")}
                 width={340}
                 className="bg-u-surface"
@@ -243,9 +243,9 @@ export function ProfileForm({
             </Field>
           </div>
 
-          <Field label="Date format" error={errors.dateFormat?.message}>
+          <Field label={settingsWording.text("common.dateFormat")} error={errors.dateFormat?.message}>
             <ListboxSelect
-              aria-label="Date format"
+              aria-label={settingsWording.text("common.dateFormat")}
               value={dateFormat}
               options={dateFormats}
               invalid={!!errors.dateFormat}
@@ -254,9 +254,9 @@ export function ProfileForm({
             />
           </Field>
 
-          <Field label="Time format" error={errors.timeFormat?.message}>
+          <Field label={settingsWording.text("common.timeFormat")} error={errors.timeFormat?.message}>
             <ListboxSelect
-              aria-label="Time format"
+              aria-label={settingsWording.text("common.timeFormat")}
               value={timeFormat}
               options={timeFormats}
               invalid={!!errors.timeFormat}
@@ -271,7 +271,7 @@ export function ProfileForm({
 
       <div className="mt-5 flex justify-end">
         <Button type="submit" loading={isSubmitting}>
-          Save changes
+          {settingsWording.text("common.saveChanges")}
         </Button>
       </div>
     </form>

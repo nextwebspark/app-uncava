@@ -1,5 +1,6 @@
 import { formatInstantDate, formatTimeAgo } from "../../../lib/format";
 import type { ApiKey, ApiKeyKind, ApiKeyScope } from "../api/types";
+import { settingsWording } from "../wording";
 
 /** Lets a key reach the MCP server; it reads nothing by itself. */
 export const MCP_SCOPE: ApiKeyScope = "mcp:use";
@@ -12,66 +13,64 @@ export interface ApiKeyScopeChoice {
   writes: boolean;
 }
 
-const read = (scope: ApiKeyScope, note: string, personalData = false): ApiKeyScopeChoice => ({
+// The note is read when drawn: the scopes are listed at import, before the reader's language loads.
+const read = (scope: ApiKeyScope, note: () => string, personalData = false): ApiKeyScopeChoice => ({
   scope,
-  note,
+  get note() {
+    return note();
+  },
   personalData,
   writes: false,
 });
-const write = (scope: ApiKeyScope, note: string, personalData = false): ApiKeyScopeChoice => ({
+const write = (scope: ApiKeyScope, note: () => string, personalData = false): ApiKeyScopeChoice => ({
   scope,
-  note,
+  get note() {
+    return note();
+  },
   personalData,
   writes: true,
 });
 
 /** Every scope in the API's own order: the reads, then the writes, and `mcp:use` last. */
 export const API_KEY_SCOPES: readonly ApiKeyScopeChoice[] = [
-  read("projects:read", "Positions: title, stage, type, dates and counts."),
-  read("companies:read", "Each position's companies — in universe, shortlisted and declined."),
-  read("candidates:read", "Each position's executives: profile, company and status."),
-  read("candidates.contacts:read", "Their emails and phone numbers.", true),
-  read("candidates.compensation:read", "Their salary, bonus, allowances and incentives.", true),
-  read("candidates.demographics:read", "Gender, nationality and local-national status your team recorded.", true),
-  read("tasks:read", "The tasks on each position's executives: what is due, and for whom."),
-  read("documents:read", "The documents on each position's executives, CVs included, and their files.", true),
-  read("notes:read", "The notes your team keeps on each position's companies and executives.", true),
-  read("people:read", "The people in your talent pool and the tags on them.", true),
-  write("projects:write", "Opens positions and sets their target date. Ticks projects:read too."),
-  write(
-    "companies:write",
-    "Adds companies from the market to a position, sets their custom columns and moves their stage. Ticks companies:read too.",
-  ),
-  write(
-    "candidates:write",
-    "Adds executives, sets their custom columns, changes their status and stage, and removes them. Ticks candidates:read too.",
-  ),
-  write("tasks:write", "Plans tasks on executives and marks them done. Ticks tasks:read too."),
-  write("documents:write", "Files documents on executives. Ticks documents:read too.", true),
-  write(
-    "notes:write",
-    "Adds notes on companies and executives, as you; a workspace key names the member it writes as. Ticks notes:read too.",
-    true,
-  ),
-  write("people:write", "Tags and untags people in your talent pool. Ticks people:read too."),
+  read("projects:read", () => settingsWording.text("apiKeys.projectsReadNote")),
+  read("companies:read", () => settingsWording.text("apiKeys.companiesReadNote")),
+  read("candidates:read", () => settingsWording.text("apiKeys.candidatesReadNote")),
+  read("candidates.contacts:read", () => settingsWording.text("apiKeys.candidatesContactsReadNote"), true),
+  read("candidates.compensation:read", () => settingsWording.text("apiKeys.candidatesCompensationReadNote"), true),
+  read("candidates.demographics:read", () => settingsWording.text("apiKeys.candidatesDemographicsReadNote"), true),
+  read("tasks:read", () => settingsWording.text("apiKeys.tasksReadNote")),
+  read("documents:read", () => settingsWording.text("apiKeys.documentsReadNote"), true),
+  read("notes:read", () => settingsWording.text("apiKeys.notesReadNote"), true),
+  read("people:read", () => settingsWording.text("apiKeys.peopleReadNote"), true),
+  write("projects:write", () => settingsWording.text("apiKeys.projectsWriteNote")),
+  write("companies:write", () => settingsWording.text("apiKeys.companiesWriteNote")),
+  write("candidates:write", () => settingsWording.text("apiKeys.candidatesWriteNote")),
+  write("tasks:write", () => settingsWording.text("apiKeys.tasksWriteNote")),
+  write("documents:write", () => settingsWording.text("apiKeys.documentsWriteNote"), true),
+  write("notes:write", () => settingsWording.text("apiKeys.notesWriteNote"), true),
+  write("people:write", () => settingsWording.text("apiKeys.peopleWriteNote")),
   {
     scope: MCP_SCOPE,
-    note: "Lets an AI agent use this key over MCP. Reads nothing by itself — tick what it may read too.",
+    get note() { return settingsWording.text("apiKeys.letsAnAiAgentUse"); },
     personalData: false,
     writes: false,
   },
 ];
 
 /** The wire's `SERVICE` is a "Workspace" key on screen. */
-export const KIND_LABEL: Record<ApiKeyKind, string> = { PERSONAL: "Personal", SERVICE: "Workspace" };
+export const KIND_LABEL: Record<ApiKeyKind, string> = {
+  get PERSONAL() { return settingsWording.text("apiKeys.personal"); },
+  get SERVICE() { return settingsWording.text("apiKeys.workspace"); },
+};
 
 export const DEFAULT_SCOPES: readonly ApiKeyScope[] = ["projects:read", "companies:read", "candidates:read"];
 
 export const EXPIRY_CHOICES = [
-  { days: 30, label: "In 30 days" },
-  { days: 90, label: "In 90 days" },
-  { days: 180, label: "In 180 days" },
-  { days: 365, label: "In 1 year" },
+  { days: 30, get label() { return settingsWording.text("apiKeys.in30Days"); } },
+  { days: 90, get label() { return settingsWording.text("apiKeys.in90Days"); } },
+  { days: 180, get label() { return settingsWording.text("apiKeys.in180Days"); } },
+  { days: 365, get label() { return settingsWording.text("apiKeys.in1Year"); } },
 ] as const;
 
 /** A live key this close to its expiry is flagged, so whoever owns the tool makes the next one in time. */
@@ -106,35 +105,46 @@ export function readsSomething(scopes: readonly ApiKeyScope[]): boolean {
 }
 
 export function statusOf(key: ApiKey, now: Date = new Date()): { label: string; tone: ApiKeyTone } {
-  if (key.status === "REVOKED") return { label: "Revoked", tone: "revoked" };
-  if (key.status === "EXPIRED") return { label: "Expired", tone: "expired" };
+  if (key.status === "REVOKED") return { label: settingsWording.text("apiKeys.revoked"), tone: "revoked" };
+  if (key.status === "EXPIRED") return { label: settingsWording.text("apiKeys.expired"), tone: "expired" };
   const days = Math.ceil((new Date(key.expiresAt).getTime() - now.getTime()) / 86_400_000);
-  if (days <= 0) return { label: "Expired", tone: "expired" };
+  if (days <= 0) return { label: settingsWording.text("apiKeys.expired"), tone: "expired" };
   if (days <= EXPIRING_SOON_DAYS) {
-    return { label: `Expires in ${days} ${days === 1 ? "day" : "days"}`, tone: "soon" };
+    return { label: settingsWording.text("apiKeys.expiresInDays", { days }), tone: "soon" };
   }
-  return { label: "Active", tone: "active" };
+  return { label: settingsWording.text("apiKeys.active"), tone: "active" };
 }
 
 /** "created 2 Sep 2026 · expires 1 Dec 2026", with whose key it is on the All view. */
 export function metaLineOf(key: ApiKey, showOwner: boolean): string {
   const parts: string[] = [];
-  if (showOwner && key.kind === "PERSONAL") parts.push(key.ownerName ?? "A former member");
+  if (showOwner && key.kind === "PERSONAL") parts.push(key.ownerName ?? settingsWording.text("apiKeys.aFormerMember"));
+  const created = formatInstantDate(key.createdAt);
   parts.push(
-    `created ${formatInstantDate(key.createdAt)}` +
-      (key.kind === "SERVICE" && key.createdByName ? ` by ${key.createdByName}` : ""),
+    key.kind === "SERVICE" && key.createdByName
+      ? settingsWording.text("apiKeys.createdByOn", { date: created, name: key.createdByName })
+      : settingsWording.text("apiKeys.createdOn", { date: created }),
   );
   if (key.status === "REVOKED") {
-    parts.push(`revoked ${formatInstantDate(key.revokedAt)}` + (key.revokedByName ? ` by ${key.revokedByName}` : ""));
+    const revoked = formatInstantDate(key.revokedAt);
+    parts.push(
+      key.revokedByName
+        ? settingsWording.text("apiKeys.revokedByOn", { date: revoked, name: key.revokedByName })
+        : settingsWording.text("apiKeys.revokedOn", { date: revoked }),
+    );
   } else {
-    parts.push(`${key.status === "EXPIRED" ? "expired" : "expires"} ${formatInstantDate(key.expiresAt)}`);
+    const date = formatInstantDate(key.expiresAt);
+    parts.push(key.status === "EXPIRED" ? settingsWording.text("apiKeys.expiredOn", { date }) : settingsWording.text("apiKeys.expiresOn", { date }));
   }
   return parts.join(" · ");
 }
 
 export function usageLineOf(key: ApiKey, now: Date = new Date()): string {
-  if (!key.lastUsedAt) return "Never used";
-  return `Last used ${formatTimeAgo(key.lastUsedAt, now)}${key.lastUsedIp ? ` from ${key.lastUsedIp}` : ""}`;
+  if (!key.lastUsedAt) return settingsWording.text("apiKeys.neverUsed");
+  const timeAgo = formatTimeAgo(key.lastUsedAt, now);
+  return key.lastUsedIp
+    ? settingsWording.text("apiKeys.lastUsedFrom", { timeAgo, ip: key.lastUsedIp })
+    : settingsWording.text("apiKeys.lastUsed", { timeAgo });
 }
 
 

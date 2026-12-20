@@ -38,7 +38,7 @@ export function ActiveSessionsCard({
   return (
     <div className="rounded-[10px] border border-u-border bg-u-raised p-5">
       <div className="mb-3 flex items-center">
-        <div className="text-[13px] font-semibold">Active sessions</div>
+        <div className="text-[13px] font-semibold">{settingsWording.text("activeSessionsCard.activeSessions")}</div>
         {hasOtherSessions && (
           <button
             type="button"
@@ -46,7 +46,7 @@ export function ActiveSessionsCard({
             disabled={isRevokingOthers}
             className="ml-auto rounded-md px-2 py-1 text-xs font-medium text-u-offlimits hover:bg-u-offlimits-tint disabled:opacity-50"
           >
-            Sign out all others
+            {settingsWording.text("activeSessionsCard.signOutAllOthers")}
           </button>
         )}
       </div>
@@ -95,7 +95,7 @@ function SessionRow({
 
       {session.current ? (
         <span className="rounded-full bg-u-accent-tint px-[9px] py-[3px] font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-u-accent">
-          This device
+          {settingsWording.text("activeSessionsCard.thisDevice")}
         </span>
       ) : (
         <button
@@ -104,7 +104,7 @@ function SessionRow({
           disabled={isRevoking}
           className="rounded-[7px] border border-u-border-strong px-2.5 py-1 text-xs font-medium text-u-text3 hover:border-u-offlimits hover:text-u-offlimits disabled:opacity-50"
         >
-          Revoke
+          {settingsWording.text("activeSessionsCard.revoke")}
         </button>
       )}
     </div>

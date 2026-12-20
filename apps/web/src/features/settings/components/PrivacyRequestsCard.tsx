@@ -28,19 +28,21 @@ export function PrivacyRequestsCard() {
 
   return (
     <SettingsCard
-      title="Privacy requests"
+      title={settingsWording.text("common.privacyRequests")}
       description={settingsWording.text("privacyRequestsCard.whatPeopleAskedYouTo")}
       learnMoreHref={dataRetentionDocsUrl("privacy-requests")}
       footerAction={
         <Button variant="secondary" size="sm" onClick={() => setLogging(true)}>
-          Log a request
+          {settingsWording.text("common.logARequest")}
         </Button>
       }
     >
       <div className="mt-3.5 rounded-u-chip border border-u-border bg-u-surface">
         <div className="flex flex-wrap items-center gap-3 px-3 py-2.5">
           <div className="min-w-0 flex-1">
-            <div className="text-note font-medium text-u-text">Open requests</div>
+            <div className="text-note font-medium text-u-text">
+              {settingsWording.text("privacyRequestsCard.openRequests")}
+            </div>
             <div className="mt-0.5 min-h-4 font-mono text-meta text-u-text3">
               {requests.isError
                 ? messageFor(requests.error)
@@ -60,7 +62,7 @@ export function PrivacyRequestsCard() {
             </span>
           )}
           <Button variant="secondary" size="sm" onClick={() => list.open(PRIVACY_REQUESTS_LIST)}>
-            Review
+            {settingsWording.text("privacyRequestsCard.review")}
           </Button>
         </div>
       </div>

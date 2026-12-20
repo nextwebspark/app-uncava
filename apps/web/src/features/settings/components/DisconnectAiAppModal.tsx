@@ -19,18 +19,18 @@ export function DisconnectAiAppModal({
     <Modal
       open
       onClose={onClose}
-      title={`Disconnect ${grant.clientName}?`}
+      title={settingsWording.text("disconnectAiAppModal.disconnectClientName", { clientName: grant.clientName })}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {settingsWording.text("disconnectAiAppModal.cancel")}
           </Button>
           <Button
             variant="danger"
             loading={disconnecting}
             onClick={onConfirm}
           >
-            Disconnect
+            {settingsWording.text("disconnectAiAppModal.disconnect")}
           </Button>
         </>
       }

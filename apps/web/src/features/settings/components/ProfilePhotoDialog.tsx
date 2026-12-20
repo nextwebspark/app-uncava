@@ -6,8 +6,8 @@ import { messageFor } from "../../../lib/errorCodes";
 import { croppedPhoto } from "../lib/croppedPhoto";
 import { settingsWording } from "../wording";
 
-const UNOPENABLE = "This browser can't open that image. Use a JPG or PNG.";
-const UNREACHABLE = "Could not reach Uncava. Check your connection and try again.";
+const unopenable = () => settingsWording.text("profilePhotoDialog.browserCantOpenThatImage");
+const unreachable = () => settingsWording.text("profilePhotoDialog.couldNotReachUncava");
 
 /**
  * Frames the picked picture as the square everyone sees — drag to move, the slider zooms — and saves it.
@@ -38,14 +38,14 @@ export default function ProfilePhotoDialog({
     try {
       photo = await croppedPhoto(imageUrl, area);
     } catch {
-      setError(UNOPENABLE);
+      setError(unopenable());
       setSaving(false);
       return;
     }
     try {
       await onSave(photo);
     } catch (failure) {
-      setError(failure instanceof ApiRequestError ? (failure.fieldErrors.file ?? messageFor(failure)) : UNREACHABLE);
+      setError(failure instanceof ApiRequestError ? (failure.fieldErrors.file ?? messageFor(failure)) : unreachable());
       setSaving(false);
     }
   };
@@ -54,12 +54,14 @@ export default function ProfilePhotoDialog({
     <Modal
       open
       onClose={onClose}
-      title="Profile photo"
+      title={settingsWording.text("profilePhotoDialog.profilePhoto")}
       subtitle={settingsWording.text("profilePhotoDialog.dragToPositionZoomTo")}
       footer={
         <div className="flex justify-end gap-2">
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button onClick={handleSave} loading={saving} disabled={!area}>Save photo</Button>
+          <Button variant="secondary" onClick={onClose}>{settingsWording.text("profilePhotoDialog.cancel")}</Button>
+          <Button onClick={handleSave} loading={saving} disabled={!area}>
+            {settingsWording.text("profilePhotoDialog.savePhoto")}
+          </Button>
         </div>
       }
     >
@@ -76,19 +78,19 @@ export default function ProfilePhotoDialog({
             onCropChange={setCrop}
             onZoomChange={setZoom}
             onCropComplete={(_, pixels) => setArea(pixels)}
-            mediaProps={{ onError: () => setError(UNOPENABLE) }}
+            mediaProps={{ onError: () => setError(unopenable()) }}
           />
         )}
       </div>
       <label className="mt-4 flex items-center gap-3">
-        <span className="type-label text-u-text3">Zoom</span>
+        <span className="type-label text-u-text3">{settingsWording.text("profilePhotoDialog.zoom")}</span>
         <input
           type="range"
           min={1}
           max={3}
           step={0.01}
           value={zoom}
-          aria-label="Zoom"
+          aria-label={settingsWording.text("profilePhotoDialog.zoom")}
           onChange={(event) => setZoom(Number(event.target.value))}
           className="flex-1 accent-u-accent"
         />

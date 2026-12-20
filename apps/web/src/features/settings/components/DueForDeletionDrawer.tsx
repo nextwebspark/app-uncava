@@ -51,7 +51,7 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
     onSuccess: ({ kept }) => {
       settle();
       toast(settingsWording.text("dueForDeletionDrawer.keptForAnotherMonthsToast", {
-        peopleCount: peopleCount(kept),
+        count: kept,
         savedMonths,
       }));
     },
@@ -85,11 +85,13 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
   const hasRows = savedMonths !== null && people.length > 0;
 
   return (
-    <Drawer open onClose={onClose} label="Due for deletion" wide>
+    <Drawer open onClose={onClose} label={settingsWording.text("common.dueForDeletion")} wide>
       <PanelCloseButton onClose={onClose} />
       <div className="flex-none border-b border-u-border px-5 py-4 pr-12">
         <div className="flex items-center gap-2">
-          <h2 className="text-lead font-semibold text-u-text">Due for deletion</h2>
+          <h2 className="text-lead font-semibold text-u-text">
+            {settingsWording.text("common.dueForDeletion")}
+          </h2>
           {hasRows && due.data && (
             <span className="rounded-u-control bg-u-signal-tint px-1.5 py-px font-mono text-eyebrow text-u-signal">
               {peopleCount(due.data.total)}
@@ -101,7 +103,7 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
       {hasRows && (
         <div className="flex flex-none flex-wrap items-center gap-2.5 border-b border-u-border px-5 py-2.5">
           <SelectionCheckbox
-            label="Select everyone due"
+            label={settingsWording.text("dueForDeletionDrawer.selectEveryoneDue")}
             checked={allOn}
             indeterminate={!allOn && chosen.length > 0}
             onChange={toggleAll}
@@ -118,13 +120,13 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
             size="sm"
             disabled={chosen.length === 0}
             loading={keep.isPending}
-            title={`Keep for another ${savedMonths} months from today`}
+            title={settingsWording.text("dueForDeletionDrawer.keepForAnotherMonths", { savedMonths })}
             onClick={() => keep.mutate()}
           >
-            Keep
+            {settingsWording.text("dueForDeletionDrawer.keep")}
           </Button>
           <Button variant="danger" size="sm" disabled={chosen.length === 0} onClick={() => setConfirming(true)}>
-            Delete selected
+            {settingsWording.text("dueForDeletionDrawer.deleteSelected")}
           </Button>
         </div>
       )}
@@ -137,7 +139,7 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
             <LinesSkeleton />
           </div>
         ) : hasRows ? (
-          <div role="table" aria-label="Due for deletion">
+          <div role="table" aria-label={settingsWording.text("common.dueForDeletion")}>
             {people.map((person, index) => (
               <DueRow
                 key={person.personId}
@@ -172,15 +174,15 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
       <ConfirmDialog
         open={confirming && chosen.length > 0}
         title={deleteTitle(chosen.length)}
-        confirmLabel="Delete permanently"
+        confirmLabel={settingsWording.text("common.deletePermanently")}
         pending={erase.isPending}
         onConfirm={() => erase.mutate()}
         onClose={() => setConfirming(false)}
       >
         <p>
-          <b className="font-semibold text-u-text">{namesSentence(chosen.map((person) => person.fullName))}</b> and
-          everything Uncava holds about them go now: profile, contacts, notes, documents, emails, meetings and
-          recordings, on every position. This cannot be undone.
+          {settingsWording.rich("dueForDeletionDrawer.bNamesSentenceBAndEverything", { namesSentence: namesSentence(chosen.map((person) => person.fullName)) }, {
+            b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+          })}
         </p>
         <p className="font-mono text-meta text-u-text3">
           {settingsWording.text("dueForDeletionDrawer.theAuditLogRecordsThat")}
@@ -206,7 +208,7 @@ function DueRow({
     dayOf(person.lastActivityAt),
     lastActivityPhrase(person.lastActivityKind),
     positionsPhrase(person.positions),
-    person.ownerName ?? "No owner",
+    person.ownerName ?? settingsWording.text("dueForDeletionDrawer.noOwner"),
   ].join(" · ");
   return (
     <div
@@ -218,7 +220,7 @@ function DueRow({
       )}
     >
       <span role="cell">
-        <SelectionCheckbox label={`Select ${person.fullName}`} checked={checked} onChange={onToggle} />
+        <SelectionCheckbox label={settingsWording.text("dueForDeletionDrawer.selectFullName", { fullName: person.fullName })} checked={checked} onChange={onToggle} />
       </span>
       <div role="cell" className="min-w-0">
         <div className="truncate text-note font-medium text-u-text">{person.fullName}</div>

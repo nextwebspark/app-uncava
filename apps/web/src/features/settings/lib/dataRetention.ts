@@ -12,7 +12,7 @@ import { formatList, formatNumber } from "../../../lib/language/format";
 export const NEVER = "never";
 
 export function periodLabel(months: number | null): string {
-  return months === null ? "Never delete" : `${months} months`;
+  return months === null ? settingsWording.text("dataRetention.neverDelete") : settingsWording.text("common.monthsMonths", { months });
 }
 
 export function retentionNote(months: number | null): string {
@@ -24,19 +24,13 @@ export function consentClocksNote(): string {
   return settingsWording.text("dataRetention.consentClocksNote");
 }
 
-function monthsPhrase(months: number): string {
-  return months === 1 ? "1 month" : `${months} months`;
-}
-
 /** Who the never-contacted rule (#1490) reaches; an admin's Keep holds against it for good. */
 export function neverContactedDescription(months: number): string {
-  return `Added over ${monthsPhrase(months)} ago, never contacted, no consent, and on no live position.`;
+  return settingsWording.text("dataRetention.neverContactedDescription", { months });
 }
 
 export function neverContactedSummary(total: number): string {
-  return total === 0 ? settingsWording.text("dataRetention.nobodyMatchesToday") : settingsWording.text("dataRetention.matchToday", {
-    peopleCount: peopleCount(total),
-  });
+  return total === 0 ? settingsWording.text("dataRetention.nobodyMatchesToday") : settingsWording.text("dataRetention.matchToday", { count: total });
 }
 
 export function neverContactedAutoNote(autoErase: boolean): string {
@@ -46,9 +40,7 @@ export function neverContactedAutoNote(autoErase: boolean): string {
 }
 
 export function neverContactedDeleteTitle(count: number): string {
-  return count === 1
-    ? "Delete 1 never-contacted candidate permanently?"
-    : `Delete ${count} never-contacted candidates permanently?`;
+  return settingsWording.text("dataRetention.deleteNeverContactedTitle", { count });
 }
 
 /** The number typed back before a bulk delete: digits only, so "1,200" and " 1200 " both read as 1200. */
@@ -59,11 +51,11 @@ export function typedCountMatches(expected: number, typed: string): boolean {
 
 export function neverContactedErasedToast(result: { erased: number; sendInFlight: number; remaining: number }): string {
   const deleted =
-    result.erased === 1 ? "1 candidate deleted permanently" : `${result.erased} candidates deleted permanently`;
+    settingsWording.text("dataRetention.candidatesDeleted", { erased: result.erased });
   const left: string[] = [];
-  if (result.sendInFlight > 0) left.push(`${peopleCount(result.sendInFlight)} still being emailed, kept`);
-  if (result.remaining > 0) left.push(`${peopleCount(result.remaining)} still match`);
-  return left.length === 0 ? deleted : `${deleted} · ${left.join(", ")}`;
+  if (result.sendInFlight > 0) left.push(settingsWording.text("dataRetention.peopleStillBeingEmailedKept", { count: result.sendInFlight }));
+  if (result.remaining > 0) left.push(settingsWording.text("dataRetention.peopleStillMatch", { count: result.remaining }));
+  return left.length === 0 ? deleted : settingsWording.text("dataRetention.deletedAndLeft", { deleted, left: left.join(", ") });
 }
 
 export function dueSubtitle(savedMonths: number | null): string {
@@ -84,8 +76,8 @@ export function dueEmptyBody(savedMonths: number | null): string {
 }
 
 export function suppressionSummary(count: number): string {
-  if (count === 0) return "No entries";
-  return count === 1 ? "1 entry" : `${count} entries`;
+  if (count === 0) return settingsWording.text("dataRetention.noEntries");
+  return settingsWording.text("dataRetention.entries", { count });
 }
 
 export function savedToast(months: number | null): string {
@@ -96,11 +88,11 @@ export function savedToast(months: number | null): string {
 
 /** The positions a due person was on, none of them live, or they would not be due. */
 export function positionsPhrase(count: number): string {
-  return count === 1 ? "1 position, none live" : `${count} positions, none live`;
+  return settingsWording.text("dataRetention.positionsNoneLive", { count });
 }
 
 export function peopleCount(count: number): string {
-  return count === 1 ? "1 person" : `${count} people`;
+  return settingsWording.text("dataRetention.people", { count });
 }
 
 /** "Dina and Karim"; "Dina, Karim and Rami". */
@@ -109,17 +101,19 @@ export function namesSentence(names: readonly string[]): string {
 }
 
 export function deleteTitle(count: number): string {
-  return count === 1 ? "Delete 1 candidate permanently?" : `Delete ${count} candidates permanently?`;
+  return settingsWording.text("dataRetention.deleteCandidatesTitle", {
+    count,
+  });
 }
 
 /** What a delete did, including who it left for the next review and why. */
 export function erasedToast(result: RetentionErased): string {
   const deleted =
-    result.erased === 1 ? "1 candidate deleted permanently" : `${result.erased} candidates deleted permanently`;
+    settingsWording.text("dataRetention.candidatesDeleted", { erased: result.erased });
   const left: string[] = [];
-  if (result.noLongerDue > 0) left.push(`${peopleCount(result.noLongerDue)} no longer due`);
-  if (result.sendInFlight > 0) left.push(`${peopleCount(result.sendInFlight)} still being emailed`);
-  return left.length === 0 ? deleted : `${deleted} · ${left.join(", ")} kept`;
+  if (result.noLongerDue > 0) left.push(settingsWording.text("dataRetention.peopleNoLongerDue", { count: result.noLongerDue }));
+  if (result.sendInFlight > 0) left.push(settingsWording.text("dataRetention.peopleStillBeingEmailed", { count: result.sendInFlight }));
+  return left.length === 0 ? deleted : settingsWording.text("dataRetention.deletedAndLeftKept", { deleted, left: left.join(", ") });
 }
 
 /** "14 Aug 2024" in the viewer's zone and date format. */
@@ -128,51 +122,51 @@ export function dayOf(isoInstant: string): string {
 }
 
 const LAST_ACTIVITY: Record<string, string> = {
-  RETENTION_KEPT: "Kept by an admin",
-  ADDED_TO_POOL: "Added",
-  MAPPED: "Added to a position",
-  UNMAPPED: "Removed from a position",
-  STATUS_CHANGED: "Status changed",
-  TRIAGE_STATUS_CHANGED: "Stage changed",
-  NOTE_ADDED: "Note added",
-  NOTE_EDITED: "Note edited",
-  NOTE_REMOVED: "Note removed",
-  NOTE_RESTORED: "Note restored",
-  EMAIL_SENT: "Email sent",
-  EMAIL_REPLIED: "Replied",
-  OUTREACH_ENROLLED: "Added to a sequence",
-  OUTREACH_STOPPED: "Sequence stopped",
-  MEETING_BOOKED: "Call booked",
-  MEETING_RESCHEDULED: "Call moved",
-  MEETING_CANCELLED: "Call cancelled",
-  PROFILE_EDITED: "Profile edited",
-  CONTACTS_EDITED: "Contacts edited",
-  CONTACT_FOUND: "Contact looked up",
-  RESEARCHED: "Researched",
-  DOCUMENT_ADDED: "Document added",
-  DOCUMENT_VERSION_ADDED: "Document added",
-  TASK_CREATED: "Task added",
-  TASK_COMPLETED: "Task done",
+  get RETENTION_KEPT() { return settingsWording.text("dataRetention.keptByAnAdmin"); },
+  get ADDED_TO_POOL() { return settingsWording.text("dataRetention.added"); },
+  get MAPPED() { return settingsWording.text("dataRetention.addedToAPosition"); },
+  get UNMAPPED() { return settingsWording.text("dataRetention.removedFromAPosition"); },
+  get STATUS_CHANGED() { return settingsWording.text("dataRetention.statusChanged"); },
+  get TRIAGE_STATUS_CHANGED() { return settingsWording.text("dataRetention.stageChanged"); },
+  get NOTE_ADDED() { return settingsWording.text("dataRetention.noteAdded"); },
+  get NOTE_EDITED() { return settingsWording.text("dataRetention.noteEdited"); },
+  get NOTE_REMOVED() { return settingsWording.text("dataRetention.noteRemoved"); },
+  get NOTE_RESTORED() { return settingsWording.text("dataRetention.noteRestored"); },
+  get EMAIL_SENT() { return settingsWording.text("dataRetention.emailSent"); },
+  get EMAIL_REPLIED() { return settingsWording.text("dataRetention.replied"); },
+  get OUTREACH_ENROLLED() { return settingsWording.text("dataRetention.addedToASequence"); },
+  get OUTREACH_STOPPED() { return settingsWording.text("dataRetention.sequenceStopped"); },
+  get MEETING_BOOKED() { return settingsWording.text("dataRetention.callBooked"); },
+  get MEETING_RESCHEDULED() { return settingsWording.text("dataRetention.callMoved"); },
+  get MEETING_CANCELLED() { return settingsWording.text("dataRetention.callCancelled"); },
+  get PROFILE_EDITED() { return settingsWording.text("dataRetention.profileEdited"); },
+  get CONTACTS_EDITED() { return settingsWording.text("dataRetention.contactsEdited"); },
+  get CONTACT_FOUND() { return settingsWording.text("dataRetention.contactLookedUp"); },
+  get RESEARCHED() { return settingsWording.text("dataRetention.researched"); },
+  get DOCUMENT_ADDED() { return settingsWording.text("dataRetention.documentAdded"); },
+  get DOCUMENT_VERSION_ADDED() { return settingsWording.text("dataRetention.documentAdded"); },
+  get TASK_CREATED() { return settingsWording.text("dataRetention.taskAdded"); },
+  get TASK_COMPLETED() { return settingsWording.text("dataRetention.taskDone"); },
 };
 
 /** The last thing that happened to someone, in a word or two; anything else is an edit to their record. */
 export function lastActivityPhrase(kind: string | null): string {
-  if (kind === null) return "Added";
-  return LAST_ACTIVITY[kind] ?? "Record updated";
+  if (kind === null) return settingsWording.text("dataRetention.added");
+  return LAST_ACTIVITY[kind] ?? settingsWording.text("dataRetention.recordUpdated");
 }
 
 export function suppressionKindLabel(kind: SuppressionKind): string {
-  return kind === "linkedin" ? "LinkedIn" : "Email";
+  return kind === "linkedin" ? settingsWording.text("dataRetention.linkedIn") : settingsWording.text("dataRetention.email");
 }
 
 export function suppressionReasonLabel(reason: SuppressionReason): string {
   switch (reason) {
     case "erased":
-      return "Erased";
+      return settingsWording.text("dataRetention.erased");
     case "objected":
-      return "Objected";
+      return settingsWording.text("dataRetention.objected");
     case "manual":
-      return "Added by an admin";
+      return settingsWording.text("common.addedByAnAdmin");
   }
 }
 
@@ -215,7 +209,7 @@ export function momentOf(isoInstant: string): string {
 /** "expires in 7 days", or "expires within a day" for the last of them. */
 export function expiresInPhrase(isoInstant: string, now: Date = new Date()): string {
   const left = new Date(isoInstant).getTime() - now.getTime();
-  if (left < 86_400_000) return "expires within a day";
+  if (left < 86_400_000) return settingsWording.text("dataRetention.expiresWithinADay");
   const days = Math.ceil(left / 86_400_000);
-  return `expires in ${days} ${days === 1 ? "day" : "days"}`;
+  return settingsWording.text("dataRetention.expiresInDays", { days });
 }

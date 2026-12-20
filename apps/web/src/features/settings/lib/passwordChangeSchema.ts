@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { passwordRule } from "../../auth/schemas";
+import { settingsWording } from "../wording";
 
 /**
  * Settings → Security's change-password form, mirroring `ChangePasswordRequest`'s server rules.
@@ -9,16 +10,16 @@ import { passwordRule } from "../../auth/schemas";
  */
 export const passwordChangeSchema = z
   .object({
-    currentPassword: z.string().min(1, "Enter your current password"),
+    currentPassword: z.string().min(1, { error: () => settingsWording.text("common.enterYourCurrentPassword") }),
     newPassword: passwordRule,
-    confirmPassword: z.string().min(1, "Re-enter your new password"),
+    confirmPassword: z.string().min(1, { error: () => settingsWording.text("passwordChangeSchema.reEnterYourNewPassword") }),
   })
   .refine((values) => values.newPassword === values.confirmPassword, {
-    message: "Those passwords don't match",
+    error: () => settingsWording.text("passwordChangeSchema.thosePasswordsDontMatch"),
     path: ["confirmPassword"],
   })
   .refine((values) => values.newPassword !== values.currentPassword, {
-    message: "Choose a password different from your current one",
+    error: () => settingsWording.text("passwordChangeSchema.chooseAPasswordDifferentFrom"),
     path: ["newPassword"],
   });
 

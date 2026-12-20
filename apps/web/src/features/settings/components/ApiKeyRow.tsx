@@ -2,6 +2,7 @@ import { cn } from "../../../lib/cn";
 import type { ApiKey } from "../api/types";
 import { KIND_LABEL, metaLineOf, statusOf, usageLineOf, type ApiKeyTone } from "../lib/apiKeys";
 import { ScopeChips, STATUS_PILL } from "./ScopeChips";
+import { settingsWording } from "../wording";
 
 const TONE: Record<ApiKeyTone, string> = {
   active: "bg-u-direct-tint text-u-direct",
@@ -44,10 +45,10 @@ export function ApiKeyRow({
           <button
             type="button"
             onClick={onRevoke}
-            aria-label={`Revoke ${apiKey.name}`}
+            aria-label={settingsWording.text("apiKeyRow.revokeName", { name: apiKey.name })}
             className="ms-auto rounded-[5px] px-2 py-1 text-[12px] font-medium text-u-offlimits hover:bg-u-offlimits-tint"
           >
-            Revoke
+            {settingsWording.text("apiKeyRow.revoke")}
           </button>
         )}
       </div>

@@ -23,8 +23,16 @@ import { settingsWording } from "../wording";
 const NOTE_LIMIT = 500;
 
 const REASON_OPTIONS = [
-  { value: "manual", title: "Added by an admin", body: "Your firm's own decision, such as a client's board member." },
-  { value: "objected", title: "Objected", body: "They asked not to be processed or contacted." },
+  {
+    value: "manual",
+    get title() { return settingsWording.text("common.addedByAnAdmin"); },
+    get body() { return settingsWording.text("suppressionListDrawer.yourFirmsOwnDecisionSuch"); },
+  },
+  {
+    value: "objected",
+    get title() { return settingsWording.text("suppressionListDrawer.objected"); },
+    get body() { return settingsWording.text("suppressionListDrawer.theyAskedNotToBe"); },
+  },
 ] as const;
 
 /**
@@ -53,10 +61,12 @@ export function SuppressionListDrawer({ onClose }: { onClose: () => void }) {
   });
 
   return (
-    <Drawer open onClose={onClose} label="Suppression list" wide>
+    <Drawer open onClose={onClose} label={settingsWording.text("common.suppressionList")} wide>
       <PanelCloseButton onClose={onClose} />
       <div className="flex-none border-b border-u-border px-5 py-4 pr-12">
-        <h2 className="text-lead font-semibold text-u-text">Suppression list</h2>
+        <h2 className="text-lead font-semibold text-u-text">
+          {settingsWording.text("common.suppressionList")}
+        </h2>
         <p className="mt-0.5 font-mono text-meta text-u-text3">
           {settingsWording.text("suppressionListDrawer.peopleNobodyInYourWorkspace")}
         </p>
@@ -64,7 +74,7 @@ export function SuppressionListDrawer({ onClose }: { onClose: () => void }) {
       <div className="flex flex-none items-center border-b border-u-border px-5 py-2.5">
         <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
           <Icon d={ICONS.plus} size={14} />
-          Add to suppression list
+          {settingsWording.text("suppressionListDrawer.addToSuppressionList")}
         </Button>
       </div>
 
@@ -80,7 +90,7 @@ export function SuppressionListDrawer({ onClose }: { onClose: () => void }) {
             {settingsWording.text("suppressionListDrawer.nobodyIsOnTheList")}
           </p>
         ) : (
-          <div role="table" aria-label="Suppression list">
+          <div role="table" aria-label={settingsWording.text("common.suppressionList")}>
             {list.data.map((entry, index) => (
               <div
                 key={entry.id}
@@ -110,7 +120,7 @@ export function SuppressionListDrawer({ onClose }: { onClose: () => void }) {
                     title={entry.note ?? undefined}
                     className={cn("mt-1 line-clamp-2 text-note", entry.note ? "text-u-text" : "text-u-text3")}
                   >
-                    {entry.note || "No note"}
+                    {entry.note || settingsWording.text("suppressionListDrawer.noNote")}
                   </p>
                   <div className="mt-0.5 truncate font-mono text-meta text-u-text3">
                     {[entry.addedBy?.name, dayOf(entry.createdAt)].filter(Boolean).join(" · ")}
@@ -118,7 +128,7 @@ export function SuppressionListDrawer({ onClose }: { onClose: () => void }) {
                 </div>
                 <span role="cell" className="self-center">
                   <Button variant="ghost" size="xs" className="text-u-offlimits" onClick={() => setRemoving(entry)}>
-                    Remove
+                    {settingsWording.text("suppressionListDrawer.remove")}
                   </Button>
                 </span>
               </div>
@@ -130,8 +140,8 @@ export function SuppressionListDrawer({ onClose }: { onClose: () => void }) {
       {adding && <AddSuppressionModal onClose={() => setAdding(false)} />}
       <ConfirmDialog
         open={removing !== null}
-        title="Remove from the suppression list?"
-        confirmLabel="Remove"
+        title={settingsWording.text("suppressionListDrawer.removeFromTheSuppressionList")}
+        confirmLabel={settingsWording.text("suppressionListDrawer.remove")}
         pending={remove.isPending}
         onConfirm={() => removing && remove.mutate(removing.id)}
         onClose={() => setRemoving(null)}
@@ -188,20 +198,20 @@ function AddSuppressionModal({ onClose }: { onClose: () => void }) {
       open
       onClose={onClose}
       dismissible={!add.isPending}
-      title="Add to suppression list"
+      title={settingsWording.text("suppressionListDrawer.addToSuppressionList")}
       subtitle={settingsWording.text("suppressionListDrawer.nobodyInYourWorkspaceCan")}
       footer={
         <>
           <Button variant="secondary" disabled={add.isPending} onClick={onClose}>
-            Cancel
+            {settingsWording.text("suppressionListDrawer.cancel")}
           </Button>
           <Button disabled={!canAdd} loading={add.isPending} onClick={handleAdd}>
-            Add to list
+            {settingsWording.text("suppressionListDrawer.addToList")}
           </Button>
         </>
       }
     >
-      <Field label="LinkedIn profile" error={linkedinError ?? undefined}>
+      <Field label={settingsWording.text("suppressionListDrawer.linkedInProfile")} error={linkedinError ?? undefined}>
         <Input
           value={linkedinUrl}
           invalid={linkedinError !== null}
@@ -213,7 +223,7 @@ function AddSuppressionModal({ onClose }: { onClose: () => void }) {
           }}
         />
       </Field>
-      <Field label="Email" hint={settingsWording.text("suppressionListDrawer.giveOneOrBothThey")}>
+      <Field label={settingsWording.text("suppressionListDrawer.email")} hint={settingsWording.text("suppressionListDrawer.giveOneOrBothThey")}>
         <Input
           type="email"
           value={email}
@@ -223,15 +233,17 @@ function AddSuppressionModal({ onClose }: { onClose: () => void }) {
         />
       </Field>
       <div className="mb-4">
-        <span className="mb-1.5 block type-micro-label font-mono text-u-text3">Reason</span>
-        <ChoiceCardGroup label="Reason" options={REASON_OPTIONS} value={reason} onChange={setReason} />
+        <span className="mb-1.5 block type-micro-label font-mono text-u-text3">
+          {settingsWording.text("suppressionListDrawer.reason")}
+        </span>
+        <ChoiceCardGroup label={settingsWording.text("suppressionListDrawer.reason")} options={REASON_OPTIONS} value={reason} onChange={setReason} />
       </div>
-      <Field label={`Note · ${note.length} / ${NOTE_LIMIT}`}>
+      <Field label={settingsWording.text("suppressionListDrawer.noteLength", { length: note.length, limit: NOTE_LIMIT })}>
         <TextArea
           rows={3}
           value={note}
           maxLength={NOTE_LIMIT}
-          placeholder="Who this is and why, for whoever reads the list later"
+          placeholder={settingsWording.text("suppressionListDrawer.whoThisIsAndWhy")}
           onChange={(event) => setNote(event.target.value)}
         />
       </Field>

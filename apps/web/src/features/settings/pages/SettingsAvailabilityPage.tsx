@@ -24,7 +24,7 @@ export function SettingsAvailabilityPage() {
   return (
     <>
       <PageHeader
-        title="Availability"
+        title={settingsWording.text("settingsAvailabilityPage.availability")}
         subtitle={
           availability.data
             ? settingsWording.text("settingsAvailabilityPage.whenYourBookingLinkOffers", {
@@ -84,17 +84,21 @@ function AvailabilityForm({ saved }: { saved: MyAvailability }) {
         </p>
       )}
 
-      <section aria-label="Working hours" className="rounded-u-card border border-u-border bg-u-raised p-5">
+      <section aria-label={settingsWording.text("common.workingHours")} className="rounded-u-card border border-u-border bg-u-raised p-5">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <div className="text-body font-semibold text-u-text">Working hours</div>
+            <div className="text-body font-semibold text-u-text">
+              {settingsWording.text("common.workingHours")}
+            </div>
             <div className="mt-0.5 font-mono text-meta text-u-text3">
-              Workspace default: {weekLabelOf(saved.workspaceWeeklyHours)}
+              {settingsWording.text("settingsAvailabilityPage.workspaceDefaultWeekLabel", {
+                weekLabel: weekLabelOf(saved.workspaceWeeklyHours),
+              })}
             </div>
           </div>
           <span className="flex items-center gap-2 text-note text-u-text2">
-            Use workspace hours
-            <Toggle checked={usesWorkspaceHours} onChange={setUsesWorkspaceHours} label="Use workspace hours" />
+            {settingsWording.text("settingsAvailabilityPage.useWorkspaceHours")}
+            <Toggle checked={usesWorkspaceHours} onChange={setUsesWorkspaceHours} label={settingsWording.text("settingsAvailabilityPage.useWorkspaceHours")} />
           </span>
         </div>
         <div className="mt-2">
@@ -106,10 +110,12 @@ function AvailabilityForm({ saved }: { saved: MyAvailability }) {
         </div>
       </section>
 
-      <section aria-label="Daily email limit" className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
+      <section aria-label={settingsWording.text("common.dailyEmailLimit")} className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <div className="text-body font-semibold text-u-text">Daily email limit</div>
+            <div className="text-body font-semibold text-u-text">
+              {settingsWording.text("common.dailyEmailLimit")}
+            </div>
             <div className="mt-0.5 font-mono text-meta text-u-text3">
               {settingsWording.text("settingsAvailabilityPage.workspaceLimitADayYou", {
                 workspaceDailyEmailCap: saved.workspaceDailyEmailCap ?? "",
@@ -117,22 +123,22 @@ function AvailabilityForm({ saved }: { saved: MyAvailability }) {
             </div>
           </div>
           <span className="flex items-center gap-2 text-note text-u-text2">
-            Use workspace limit
-            <Toggle checked={usesWorkspaceCap} onChange={setUsesWorkspaceCap} label="Use workspace limit" />
+            {settingsWording.text("settingsAvailabilityPage.useWorkspaceLimit")}
+            <Toggle checked={usesWorkspaceCap} onChange={setUsesWorkspaceCap} label={settingsWording.text("settingsAvailabilityPage.useWorkspaceLimit")} />
           </span>
         </div>
         {!usesWorkspaceCap && (
           <label className="mt-3 flex flex-wrap items-center gap-2.5 font-mono text-note text-u-text3">
             <Input
               type="number"
-              aria-label="My daily email limit"
+              aria-label={settingsWording.text("settingsAvailabilityPage.myDailyEmailLimit")}
               min={1}
               max={saved.workspaceDailyEmailCap}
               value={cap}
               onChange={(event) => setCap(event.target.value)}
               className="w-[96px] px-2.5 py-2 text-note"
             />
-            emails a day · up to {saved.workspaceDailyEmailCap}
+            {settingsWording.text("settingsAvailabilityPage.emailsADayUpTo", { cap: saved.workspaceDailyEmailCap })}
           </label>
         )}
         {capProblem && (
@@ -150,7 +156,7 @@ function AvailabilityForm({ saved }: { saved: MyAvailability }) {
           disabled={weekProblem !== null || capProblem !== null}
           onClick={() => save.mutate()}
         >
-          Save changes
+          {settingsWording.text("common.saveChanges")}
         </Button>
       </div>
     </>

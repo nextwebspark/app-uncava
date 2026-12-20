@@ -56,7 +56,7 @@ export function CandidateRetentionCard({ saved }: { saved: CandidateRetention })
 
   return (
     <SettingsCard
-      title="Candidate retention"
+      title={settingsWording.text("candidateRetentionCard.candidateRetention")}
       description={settingsWording.text("candidateRetentionCard.howLongACandidateStays")}
       learnMoreHref={dataRetentionDocsUrl("candidate-retention")}
       footerAction={
@@ -67,14 +67,14 @@ export function CandidateRetentionCard({ saved }: { saved: CandidateRetention })
           disabled={choice === saved.months}
           onClick={() => save.mutate()}
         >
-          Save changes
+          {settingsWording.text("common.saveChanges")}
         </Button>
       }
     >
       <label className="mt-3.5 flex flex-wrap items-center gap-2.5 text-note text-u-text2">
-        <span>Keep candidates untouched for</span>
+        <span>{settingsWording.text("candidateRetentionCard.keepCandidatesUntouchedFor")}</span>
         <Select
-          aria-label="Retention period"
+          aria-label={settingsWording.text("candidateRetentionCard.retentionPeriod")}
           density="compact"
           className="w-auto"
           value={choice === null ? NEVER : String(choice)}
@@ -94,19 +94,19 @@ export function CandidateRetentionCard({ saved }: { saved: CandidateRetention })
 
       <div className="mt-3.5 divide-y divide-u-border rounded-u-chip border border-u-border bg-u-surface">
         <ListRow
-          title="Due for deletion"
+          title={settingsWording.text("common.dueForDeletion")}
           summary={due.isError ? messageFor(due.error) : due.isSuccess ? dueSummary(saved.months, dueTotal) : null}
           count={dueTotal > 0 ? peopleCount(dueTotal) : null}
           action={
             saved.months !== null && (
               <Button variant="secondary" size="sm" onClick={() => list.open("due")}>
-                Review
+                {settingsWording.text("candidateRetentionCard.review")}
               </Button>
             )
           }
         />
         <ListRow
-          title="Suppression list"
+          title={settingsWording.text("common.suppressionList")}
           summary={
             suppressions.isError
               ? messageFor(suppressions.error)
@@ -116,7 +116,7 @@ export function CandidateRetentionCard({ saved }: { saved: CandidateRetention })
           }
           action={
             <Button variant="secondary" size="sm" onClick={() => list.open("suppression")}>
-              Manage
+              {settingsWording.text("candidateRetentionCard.manage")}
             </Button>
           }
         />

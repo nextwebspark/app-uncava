@@ -7,7 +7,7 @@ import { settingsWording } from "../wording";
 
 const OPTIONS: readonly SegmentedOption<CalendarSync>[] = [
   { value: "RECALL", label: "Recall" },
-  { value: "DIRECT", label: "Direct" },
+  { value: "DIRECT", get label() { return settingsWording.text("calendarSyncCard.direct"); } },
 ];
 
 /**
@@ -34,29 +34,26 @@ export function CalendarSyncCard({ calendarSync, recallOffered }: { calendarSync
   };
 
   return (
-    <section aria-label="Calendar sync" className="rounded-[10px] border border-u-border bg-u-raised p-5">
+    <section aria-label={settingsWording.text("calendarSyncCard.calendarSync")} className="rounded-[10px] border border-u-border bg-u-raised p-5">
       <div className="mb-3.5 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-[12rem] flex-1">
-          <div className="text-sm font-semibold">Calendar sync</div>
+          <div className="text-sm font-semibold">{settingsWording.text("calendarSyncCard.calendarSync")}</div>
           <div className="mt-0.5 font-mono text-[11.5px] text-u-text3">
             {settingsWording.text("calendarSyncCard.howMeetingsWithCandidatesReach")}
           </div>
         </div>
-        <SegmentedControl label="Calendar sync" options={OPTIONS} value={calendarSync} onChange={handleChoose} />
+        <SegmentedControl label={settingsWording.text("calendarSyncCard.calendarSync")} options={OPTIONS} value={calendarSync} onChange={handleChoose} />
       </div>
       <p className="rounded-lg border border-u-border bg-u-surface px-3.5 py-3 text-note text-u-text2">
         {calendarSync === "RECALL" ? (
           <>
-            Calendar changes arrive as they happen, through Recall.ai. To do that,{" "}
-            <strong className="font-semibold text-u-text">
-              the app's client ID and secret and each person's calendar refresh token are shared with Recall.ai
-            </strong>
-            . Choose Direct to keep them here.
+            {settingsWording.rich("calendarSyncCard.calendarChangesArriveAsThey", {}, {
+              b: (chunks) => <strong className="font-semibold text-u-text">{chunks}</strong>,
+            })}
           </>
         ) : (
           <>
-            Nothing is shared with Recall.ai: calendars are read here, and only when a candidate's drawer opens, so a
-            change made in a calendar shows up the next time someone looks.
+            {settingsWording.text("calendarSyncCard.nothingIsSharedWithRecall")}
           </>
         )}
       </p>

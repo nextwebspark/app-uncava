@@ -37,7 +37,7 @@ export function SettingsCandidateTagsPage() {
   return (
     <>
       <PageHeader
-        title="Candidate tags"
+        title={settingsWording.text("settingsCandidateTagsPage.candidateTags")}
         subtitle={settingsWording.text("settingsCandidateTagsPage.yourTeamsOwnLabelsOn")}
       />
 
@@ -51,13 +51,13 @@ export function SettingsCandidateTagsPage() {
         <Input
           value={label}
           onChange={(event) => setLabel(event.target.value)}
-          placeholder="New tag, e.g. Board-ready"
-          aria-label="New tag"
+          placeholder={settingsWording.text("settingsCandidateTagsPage.newTagEGBoard")}
+          aria-label={settingsWording.text("settingsCandidateTagsPage.newTag")}
           maxLength={40}
           className="max-w-[320px]"
         />
         <Button type="submit" disabled={!label.trim()} loading={adding.isPending}>
-          Add tag
+          {settingsWording.text("settingsCandidateTagsPage.addTag")}
         </Button>
       </form>
 
@@ -100,7 +100,7 @@ function TagRow({ tag, onChanged }: { tag: CandidateTag; onChanged: () => void }
 
   return (
     <li className={cn("flex flex-wrap items-center gap-3 px-4 py-3", tag.retired && "opacity-55")}>
-      <div role="radiogroup" aria-label={`Colour of ${tag.label}`} className="flex gap-1">
+      <div role="radiogroup" aria-label={settingsWording.text("settingsCandidateTagsPage.colourOfLabel", { label: tag.label })} className="flex gap-1">
         {TAG_COLOURS.map((colour) => (
           <button
             key={colour.value}
@@ -131,7 +131,7 @@ function TagRow({ tag, onChanged }: { tag: CandidateTag; onChanged: () => void }
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={(event) => event.key === "Escape" && setRenaming(false)}
-            aria-label={`Rename ${tag.label}`}
+            aria-label={settingsWording.text("settingsCandidateTagsPage.renameLabel", { label: tag.label })}
             maxLength={40}
             autoFocus
             className="max-w-[240px] py-1"
@@ -141,14 +141,15 @@ function TagRow({ tag, onChanged }: { tag: CandidateTag; onChanged: () => void }
         <TagPill tag={tag} />
       )}
       <span className="font-mono text-[11.5px] text-u-text3">
-        {tag.holders === 1 ? "1 person" : `${tag.holders} people`}
-        {tag.retired && " · retired"}
+        {tag.retired
+          ? settingsWording.text("settingsCandidateTagsPage.heldByRetired", { holders: tag.holders })
+          : settingsWording.text("settingsCandidateTagsPage.heldBy", { holders: tag.holders })}
       </span>
       <span className="ms-auto flex gap-2">
         {renaming ? (
           <>
             <Button variant="ghost" className="px-3 py-1 text-[12px]" onClick={() => setRenaming(false)}>
-              Cancel
+              {settingsWording.text("settingsCandidateTagsPage.cancel")}
             </Button>
             <Button
               type="submit"
@@ -158,7 +159,7 @@ function TagRow({ tag, onChanged }: { tag: CandidateTag; onChanged: () => void }
               disabled={!draft.trim()}
               loading={updating.isPending}
             >
-              Save
+              {settingsWording.text("settingsCandidateTagsPage.save")}
             </Button>
           </>
         ) : (
@@ -170,17 +171,17 @@ function TagRow({ tag, onChanged }: { tag: CandidateTag; onChanged: () => void }
               setRenaming(true);
             }}
           >
-            Rename
+            {settingsWording.text("settingsCandidateTagsPage.rename")}
           </Button>
         )}
         <Button
           variant="ghost"
           className="px-3 py-1 text-[12px]"
-          title={tag.retired ? "Offer this tag again" : "Stop offering this tag; people keep it"}
+          title={tag.retired ? settingsWording.text("settingsCandidateTagsPage.offerThisTagAgain") : settingsWording.text("settingsCandidateTagsPage.stopOfferingThisTagPeople")}
           disabled={updating.isPending}
           onClick={() => updating.mutate({ retired: !tag.retired })}
         >
-          {tag.retired ? "Restore" : "Retire"}
+          {tag.retired ? settingsWording.text("settingsCandidateTagsPage.restore") : settingsWording.text("settingsCandidateTagsPage.retire")}
         </Button>
       </span>
     </li>

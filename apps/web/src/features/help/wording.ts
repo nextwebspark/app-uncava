@@ -163,5 +163,6 @@ export const helpWording = defineWording(
     },
     "helpPanel.opensInANewTab": { kind: "control", area: "Help panel", text: "(opens in a new tab)" },
     "helpPanel.openHelp": { kind: "description", area: "Help panel", text: "Open Help" },
+    "helpPanel.cmdEnterCtrlEnter": { kind: "control", area: "Help panel", text: "⌘ Enter / Ctrl Enter" },
   },
 );

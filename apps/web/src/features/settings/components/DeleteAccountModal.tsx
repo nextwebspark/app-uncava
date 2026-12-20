@@ -33,14 +33,14 @@ export function DeleteAccountModal({ onClose }: { onClose: () => void }) {
 
   if (preview.isError) {
     return (
-      <Modal open onClose={onClose} title="Delete your account?" className="md:w-[480px]">
+      <Modal open onClose={onClose} title={settingsWording.text("deleteAccountModal.deleteYourAccount")} className="md:w-[480px]">
         <FormError message={messageFor(preview.error)} />
       </Modal>
     );
   }
   if (!preview.data) {
     return (
-      <Modal open onClose={onClose} title="Delete your account?" className="md:w-[480px]">
+      <Modal open onClose={onClose} title={settingsWording.text("deleteAccountModal.deleteYourAccount")} className="md:w-[480px]">
         <LinesSkeleton />
       </Modal>
     );
@@ -80,7 +80,7 @@ function HandOverFirst({ preview, onClose }: { preview: AccountDeletionPreview; 
     <Modal
       open
       onClose={onClose}
-      title="Hand over first"
+      title={settingsWording.text("deleteAccountModal.handOverFirst")}
       className="md:w-[480px]"
       footer={<Button onClick={onClose}>OK</Button>}
     >
@@ -103,8 +103,7 @@ function HandOverFirst({ preview, onClose }: { preview: AccountDeletionPreview; 
       {preview.soleLeadOf.length > 0 && (
         <>
           <p className="mb-3 text-body text-u-text2">
-            You're the only lead of the {preview.soleLeadOf.length === 1 ? "position" : "positions"} below. Seat
-            another lead on each, then come back.
+            {settingsWording.text("deleteAccountModal.onlyLeadOfPositions", { count: preview.soleLeadOf.length })}
           </p>
           <ul className="rounded-u-chip border border-u-border bg-u-surface px-3 py-0.5">
             {preview.soleLeadOf.map((position) => (
@@ -145,10 +144,10 @@ function HandoverWorkspaceRow({
         </div>
       </div>
       <Button size="xs" variant="ghost" className="text-u-accent" onClick={onMakeAdmin}>
-        Make an admin
+        {settingsWording.text("deleteAccountModal.makeAnAdmin")}
       </Button>
       <Button size="xs" variant="ghost" className="text-u-offlimits" onClick={onDeleteWorkspace}>
-        Delete workspace
+        {settingsWording.text("common.deleteWorkspace")}
       </Button>
     </li>
   );
@@ -162,7 +161,7 @@ function HandoverPositionRow({ position, onOpenTeam }: { position: HandoverPosit
         <div className="font-mono text-meta text-u-text3">{position.workspaceName}</div>
       </div>
       <Button size="xs" variant="ghost" className="text-u-accent" onClick={onOpenTeam}>
-        Seat a lead
+        {settingsWording.text("deleteAccountModal.seatALead")}
       </Button>
     </li>
   );
@@ -221,15 +220,15 @@ function ConfirmDeletion({
       open
       onClose={onClose}
       onSubmit={() => void handleDelete()}
-      title="Delete your account?"
+      title={settingsWording.text("deleteAccountModal.deleteYourAccount")}
       className="md:w-[480px]"
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {settingsWording.text("deleteAccountModal.cancel")}
           </Button>
           <Button type="submit" variant="danger" loading={deleting} disabled={!ready}>
-            Delete my account
+            {settingsWording.text("common.deleteMyAccount")}
           </Button>
         </>
       }
@@ -249,22 +248,22 @@ function ConfirmDeletion({
 
       {usesPassword ? (
         <>
-          <Field label="Password" error={fieldErrors.currentPassword}>
+          <Field label={settingsWording.text("deleteAccountModal.password")} error={fieldErrors.currentPassword}>
             <Input
               type="password"
               autoComplete="current-password"
-              placeholder="Enter your password to confirm"
+              placeholder={settingsWording.text("deleteAccountModal.enterYourPasswordToConfirm")}
               value={currentPassword}
               invalid={!!fieldErrors.currentPassword}
               onChange={(event) => setCurrentPassword(event.target.value)}
             />
           </Field>
           {preview.codeRequired && (
-            <Field label="Code from your app, or a recovery code" error={fieldErrors.code}>
+            <Field label={settingsWording.text("common.codeFromYourAppOr")} error={fieldErrors.code}>
               <Input
                 autoComplete="one-time-code"
                 spellCheck={false}
-                placeholder="123456 or ABCD-EFGH-IJKL-MNOP"
+                placeholder={settingsWording.text("common.123456OrAbcdEfghIjkl")}
                 value={code}
                 invalid={!!fieldErrors.code}
                 onChange={(event) => setCode(event.target.value)}
@@ -362,7 +361,7 @@ function SignInAgain({
     return (
       <div className="flex items-center gap-2 rounded-u-chip border border-u-border bg-u-surface px-3.5 py-3 text-note text-u-text2">
         <Icon d={ICONS.check} size={15} className="flex-none text-u-direct" />
-        Signed in again as {email} just now.
+        {settingsWording.text("deleteAccountModal.signedInAgainAsEmail", { email })}
       </div>
     );
   }
@@ -372,7 +371,7 @@ function SignInAgain({
       <FormError message={error} />
       {owesCode ? (
         <>
-          <Field label="Code from your app, or a recovery code">
+          <Field label={settingsWording.text("common.codeFromYourAppOr")}>
             <Input
               autoComplete="one-time-code"
               spellCheck={false}
@@ -382,7 +381,7 @@ function SignInAgain({
             />
           </Field>
           <Button type="button" size="sm" variant="secondary" disabled={code.trim() === ""} onClick={() => void handleCode()}>
-            Verify
+            {settingsWording.text("deleteAccountModal.verify")}
           </Button>
         </>
       ) : preview.signInProviders.length === 0 ? (
@@ -406,7 +405,7 @@ function SignInAgain({
                 onClick={() => handleSignIn(providerId)}
               >
                 {providerId === "google" && <GoogleMark />}
-                Sign in with {providerLabel(providerId)} again
+                {settingsWording.text("deleteAccountModal.signInWithProviderAgain", { provider: providerLabel(providerId) })}
               </Button>
             ))}
           </div>

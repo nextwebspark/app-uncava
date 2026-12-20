@@ -19,7 +19,7 @@ import {
 import { SettingsCard } from "./SettingsCard";
 import { settingsWording } from "../wording";
 
-const AUTO_LABEL = "Delete automatically every day";
+const autoLabel = () => settingsWording.text("neverContactedCard.deleteAutomaticallyEveryDay");
 
 /**
  * The never-contacted rule (#1490): nobody is deleted on it unless an admin presses Delete, or switches on the daily
@@ -77,13 +77,15 @@ export function NeverContactedCard({ saved }: { saved: CandidateRetention }) {
 
   return (
     <SettingsCard
-      title="Never-contacted candidates"
+      title={settingsWording.text("neverContactedCard.neverContactedCandidates")}
       description={neverContactedDescription(months)}
       learnMoreHref={dataRetentionDocsUrl("candidate-retention")}
     >
       <div className="mt-3.5 flex flex-wrap items-center gap-3 rounded-u-chip border border-u-border bg-u-surface px-3 py-2.5">
         <div className="min-w-0 flex-1">
-          <div className="text-note font-medium text-u-text">Matching today</div>
+          <div className="text-note font-medium text-u-text">
+            {settingsWording.text("neverContactedCard.matchingToday")}
+          </div>
           <div className="mt-0.5 min-h-4 font-mono text-meta text-u-text3">
             {due.isError ? messageFor(due.error) : due.isSuccess ? neverContactedSummary(total) : null}
           </div>
@@ -99,17 +101,17 @@ export function NeverContactedCard({ saved }: { saved: CandidateRetention }) {
           disabled={!due.isSuccess || total === 0 || erase.isPending}
           onClick={() => setDeleting(total)}
         >
-          Delete…
+          {settingsWording.text("neverContactedCard.delete")}
         </Button>
       </div>
 
       <div className="mt-3.5 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-note font-medium text-u-text">{AUTO_LABEL}</div>
+          <div className="text-note font-medium text-u-text">{autoLabel()}</div>
           <p className="mt-0.5 text-note text-u-text3">{neverContactedAutoNote(saved.neverContactedAutoErase)}</p>
         </div>
         <Toggle
-          label={AUTO_LABEL}
+          label={autoLabel()}
           checked={saved.neverContactedAutoErase}
           disabled={switchAuto.isPending}
           onChange={(next) => {
@@ -122,15 +124,14 @@ export function NeverContactedCard({ saved }: { saved: CandidateRetention }) {
 
       <ConfirmDialog
         open={confirmingAuto}
-        title="Delete never-contacted candidates every day?"
-        confirmLabel="Turn on daily deletion"
+        title={settingsWording.text("neverContactedCard.deleteNeverContactedCandidatesEvery")}
+        confirmLabel={settingsWording.text("neverContactedCard.turnOnDailyDeletion")}
         pending={switchAuto.isPending}
         onConfirm={() => switchAuto.mutate(true)}
         onClose={() => setConfirmingAuto(false)}
       >
         <p>
-          Every night Uncava permanently deletes anyone {neverContactedDescription(months).toLowerCase()} Nobody
-          reviews them first, and they cannot be brought back.
+          {settingsWording.text("neverContactedCard.everyNightDeletesAnyoneAddedOver", { months })}
         </p>
         <p>{settingsWording.text("neverContactedCard.yourFirmIsResponsibleFor")}</p>
         <p className="font-mono text-meta text-u-text3">
@@ -141,7 +142,7 @@ export function NeverContactedCard({ saved }: { saved: CandidateRetention }) {
       <ConfirmDialog
         open={deleting !== null}
         title={neverContactedDeleteTitle(deleting ?? 0)}
-        confirmLabel="Delete permanently"
+        confirmLabel={settingsWording.text("common.deletePermanently")}
         pending={erase.isPending}
         confirmDisabled={deleting === null || !typedCountMatches(deleting, typed)}
         onConfirm={() => deleting !== null && erase.mutate(deleting)}
@@ -155,9 +156,11 @@ export function NeverContactedCard({ saved }: { saved: CandidateRetention }) {
           {settingsWording.text("neverContactedCard.anyoneTouchedSinceThisCount")}
         </p>
         <p>
-          Type <b className="font-semibold text-u-text">{deleting}</b> to confirm.
+          {settingsWording.rich("neverContactedCard.typeBDeletingBTo", { deleting: deleting ?? "" }, {
+            b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+          })}
         </p>
-        <Field label="Number of candidates">
+        <Field label={settingsWording.text("neverContactedCard.numberOfCandidates")}>
           <Input
             value={typed}
             onChange={(event) => setTyped(event.target.value)}

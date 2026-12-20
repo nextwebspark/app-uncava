@@ -96,13 +96,17 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
   return (
     <section
       id="pipeline-reasons"
-      aria-label="Reasons for leaving the process"
+      aria-label={settingsWording.text("exitReasonsCard.reasonsForLeavingTheProcess")}
       className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-body font-semibold text-u-text">Reasons for leaving the process</span>
+        <span className="text-body font-semibold text-u-text">
+          {settingsWording.text("exitReasonsCard.reasonsForLeavingTheProcess")}
+        </span>
         {!isAdmin && (
-          <span className="rounded bg-u-surface px-1.5 py-px font-mono text-meta font-medium text-u-text3">Admin</span>
+          <span className="rounded bg-u-surface px-1.5 py-px font-mono text-meta font-medium text-u-text3">
+            {settingsWording.text("exitReasonsCard.admin")}
+          </span>
         )}
       </div>
       <p className="mt-0.5 max-w-[620px] font-mono text-meta text-u-text3">
@@ -121,13 +125,13 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
                     <Input
                       value={draft}
                       onChange={(event) => setDraft(event.target.value)}
-                      aria-label="Reason name"
+                      aria-label={settingsWording.text("exitReasonsCard.reasonName")}
                       maxLength={EXIT_REASON_NAME_LIMIT}
                       autoFocus
                       className="w-40"
                     />
                     <Button type="submit" variant="ghost" size="xs" disabled={!draft.trim()}>
-                      Save
+                      {settingsWording.text("exitReasonsCard.save")}
                     </Button>
                   </form>
                 ) : (
@@ -135,7 +139,7 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
                 )}
                 {reason.requiresNote && (
                   <span className="flex-none rounded bg-u-accent-tint px-1.5 py-px font-mono text-meta font-medium text-u-accent">
-                    Asks for a note
+                    {settingsWording.text("exitReasonsCard.asksForANote")}
                   </span>
                 )}
                 <span
@@ -155,9 +159,9 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
                       aria-expanded={openId === reason.id}
                       onClick={() => setOpenId(openId === reason.id ? null : reason.id)}
                     >
-                      {openId === reason.id ? "Done" : "Statuses"}
+                      {openId === reason.id ? settingsWording.text("exitReasonsCard.done") : settingsWording.text("exitReasonsCard.statuses")}
                     </Button>
-                    <ActionMenu label={`${reason.label} options`} width={220}>
+                    <ActionMenu label={settingsWording.text("common.labelOptions", { label: reason.label })} width={220}>
                       {(close) => (
                         <>
                           <MenuItem
@@ -168,7 +172,7 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
                               setRenamingId(reason.id);
                             }}
                           >
-                            Rename
+                            {settingsWording.text("exitReasonsCard.rename")}
                           </MenuItem>
                           <MenuItem
                             icon={ICONS.noteBubble}
@@ -184,7 +188,7 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
                               });
                             }}
                           >
-                            {reason.requiresNote ? "Stop asking for a note" : "Ask for a note"}
+                            {reason.requiresNote ? settingsWording.text("exitReasonsCard.stopAskingForANote") : settingsWording.text("exitReasonsCard.askForANote")}
                           </MenuItem>
                           <MenuSeparator />
                           <MenuItem
@@ -201,7 +205,7 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
                               });
                             }}
                           >
-                            Retire reason
+                            {settingsWording.text("exitReasonsCard.retireReason")}
                           </MenuItem>
                         </>
                       )}
@@ -212,7 +216,7 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
               {openId === reason.id && (
                 <div
                   role="group"
-                  aria-label={`Statuses that offer ${reason.label}`}
+                  aria-label={settingsWording.text("exitReasonsCard.statusesThatOfferLabel", { label: reason.label })}
                   className="mb-3 grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-x-4 gap-y-2.5 rounded-u-control border border-u-border bg-u-surface px-3.5 py-2.5"
                 >
                   {waysOutByStage(catalog, reason).map((group) => (
@@ -241,7 +245,7 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
 
       {retired.length > 0 && (
         <>
-          <div className="type-summary-label mt-2 text-u-text3">Retired</div>
+          <div className="type-summary-label mt-2 text-u-text3">{settingsWording.text("exitReasonsCard.retired")}</div>
           <ul className="divide-y divide-u-border border-t border-u-border">
             {retired.map((reason) => (
               <li key={reason.id} className="flex flex-wrap items-center gap-2.5 py-2.5 opacity-60">
@@ -254,9 +258,9 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
                     variant="ghost"
                     size="xs"
                     disabled={!editable}
-                    onClick={() => update.mutate({ id: reason.id, change: { retired: false }, message: "Restored" })}
+                    onClick={() => update.mutate({ id: reason.id, change: { retired: false }, message: settingsWording.text("exitReasonsCard.restoredToast") })}
                   >
-                    Restore
+                    {settingsWording.text("exitReasonsCard.restore")}
                   </Button>
                 )}
               </li>
@@ -270,14 +274,14 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
           <Input
             value={newReason}
             onChange={(event) => setNewReason(event.target.value)}
-            placeholder="New reason, e.g. Notice period"
-            aria-label="New reason"
+            placeholder={settingsWording.text("exitReasonsCard.newReasonEGNotice")}
+            aria-label={settingsWording.text("exitReasonsCard.newReason")}
             maxLength={EXIT_REASON_NAME_LIMIT}
             className="max-w-[240px]"
           />
           <Button type="submit" variant="secondary" size="sm" disabled={!newReason.trim()} loading={create.isPending}>
             <Icon d={ICONS.plus} size={14} />
-            Add reason
+            {settingsWording.text("exitReasonsCard.addReason")}
           </Button>
         </form>
       )}

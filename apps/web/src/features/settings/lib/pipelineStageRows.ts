@@ -1,17 +1,19 @@
 import type { PipelineRetirePreview } from "../../workspace/api/types";
+import { settingsWording } from "../wording";
 
 export const PIPELINE_NAME_LIMIT = 40;
 const PREVIEWED_STATUSES = 3;
 
 /** "6 statuses · 2 out of process", the second half only where any is out. */
 export function statusCountLabel(count: number, outOfProcess = 0): string {
-  const statuses = count === 1 ? "1 status" : `${count} statuses`;
-  return outOfProcess > 0 ? `${statuses} · ${outOfProcess} out of process` : statuses;
+  return outOfProcess > 0
+    ? settingsWording.text("pipelineStageRows.statusesSomeOutOfProcess", { count, outOfProcess })
+    : settingsWording.text("pipelineStageRows.statuses", { count });
 }
 
 /** What a folded stage says in place of its statuses: the first few by name, and how many more. */
 export function statusPreview(labels: readonly string[]): string {
-  if (labels.length === 0) return "No statuses yet";
+  if (labels.length === 0) return settingsWording.text("pipelineStageRows.noStatusesYet");
   const shown = labels.slice(0, PREVIEWED_STATUSES).join(", ");
   return labels.length > PREVIEWED_STATUSES ? `${shown} +${labels.length - PREVIEWED_STATUSES}` : shown;
 }

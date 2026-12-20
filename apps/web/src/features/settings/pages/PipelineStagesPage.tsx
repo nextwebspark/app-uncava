@@ -81,13 +81,13 @@ export function PipelineStagesPage() {
   return (
     <>
       <PageHeader
-        title="Pipeline stages"
+        title={settingsWording.text("pipelineStagesPage.pipelineStages")}
         subtitle={settingsWording.text("pipelineStagesPage.stagesAreTheColumnsOf")}
       />
       {!isAdmin && (
         <p className="-mt-2 mb-4 inline-flex items-center gap-2 rounded-u-control border border-u-border bg-u-raised px-2.5 py-1.5 font-mono text-meta text-u-text2">
           <Icon d={ICONS.lock} size={12} />
-          Only workspace admins can change stages and statuses.
+          {settingsWording.text("pipelineStagesPage.onlyWorkspaceAdminsCanChange")}
         </p>
       )}
 
@@ -101,7 +101,7 @@ export function PipelineStagesPage() {
             ? settingsWording.text("pipelineStagesPage.anAutomationIsPausedThe")
             : settingsWording.text("pipelineStagesPage.automationsArePausedTheStatuses", { pausedAutomations })}
           <a href={`#${AUTOMATION_CARD_ID}`} className="font-medium text-u-accent hover:underline">
-            Choose another status
+            {settingsWording.text("common.chooseAnotherStatus")}
           </a>
         </p>
       )}
@@ -121,7 +121,7 @@ export function PipelineStagesPage() {
               size="xs"
               onClick={() => setOpenIds(allOpen ? new Set() : new Set(stages.map((stage) => stage.id)))}
             >
-              {allOpen ? "Collapse all" : "Expand all"}
+              {allOpen ? settingsWording.text("pipelineStagesPage.collapseAll") : settingsWording.text("pipelineStagesPage.expandAll")}
             </Button>
           </div>
           <DndContext
@@ -155,14 +155,14 @@ export function PipelineStagesPage() {
             <Input
               value={newStage}
               onChange={(event) => setNewStage(event.target.value)}
-              placeholder="New stage, e.g. Assessed"
-              aria-label="New stage"
+              placeholder={settingsWording.text("pipelineStagesPage.newStageEGAssessed")}
+              aria-label={settingsWording.text("pipelineStagesPage.newStage")}
               maxLength={PIPELINE_NAME_LIMIT}
               className="max-w-[260px]"
             />
             <Button type="submit" size="sm" disabled={!newStage.trim()} loading={addStage.isPending}>
               <Icon d={ICONS.plus} size={14} />
-              Add stage
+              {settingsWording.text("pipelineStagesPage.addStage")}
             </Button>
           </form>
           <p className="mt-3 max-w-[620px] font-mono text-meta text-u-text3">

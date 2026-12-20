@@ -3,17 +3,18 @@ import { Toggle, useToast } from "../../../components/ui";
 import { messageFor } from "../../../lib/errorCodes";
 import * as externalWritesApi from "../api/externalWritesApi";
 import type { ExternalWrites } from "../api/externalWritesApi";
+import { settingsWording } from "../wording";
 
 const SWITCHES: readonly { key: keyof ExternalWrites; label: string; note: string }[] = [
   {
     key: "publicApi",
-    label: "Changes through API keys",
-    note: "Keys holding a write scope may change positions, companies, executives, tasks, documents, notes and tags.",
+    get label() { return settingsWording.text("externalWritesPanel.changesThroughApiKeys"); },
+    get note() { return settingsWording.text("externalWritesPanel.keysHoldingAWriteScope"); },
   },
   {
     key: "mcp",
-    label: "Changes through AI apps",
-    note: "AI apps connected over MCP may make the same changes. Removing an executive is never offered to an AI app.",
+    get label() { return settingsWording.text("externalWritesPanel.changesThroughAiApps"); },
+    get note() { return settingsWording.text("externalWritesPanel.aiAppsConnectedOverMcp"); },
   },
 ];
 
@@ -43,7 +44,7 @@ export function ExternalWritesPanel() {
 
   return (
     <section
-      aria-label="Changes from outside Uncava"
+      aria-label={settingsWording.text("externalWritesPanel.changesFromOutsideUncava")}
       className="mb-[18px] divide-y divide-u-border rounded-u-card border border-u-border bg-u-raised px-4 py-1"
     >
       {SWITCHES.map((row) => (
@@ -52,7 +53,7 @@ export function ExternalWritesPanel() {
             <div className="text-body font-medium text-u-text">{row.label}</div>
             <div className="mt-0.5 font-mono text-meta text-u-text3">{row.note}</div>
           </div>
-          <span className="font-mono text-meta text-u-text3">{current[row.key] ? "Allowed" : "Off"}</span>
+          <span className="font-mono text-meta text-u-text3">{current[row.key] ? settingsWording.text("externalWritesPanel.allowed") : settingsWording.text("externalWritesPanel.off")}</span>
           <Toggle
             label={row.label}
             checked={current[row.key]}

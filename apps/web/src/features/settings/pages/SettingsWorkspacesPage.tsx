@@ -14,6 +14,7 @@ import { isPureClient } from "../../auth/roles";
 import { NewWorkspaceModal } from "../../workspace/components/NewWorkspaceModal";
 import { WorkspaceMark } from "../../workspace/components/WorkspaceMark";
 import { useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
+import { settingsWording } from "../wording";
 
 /**
  * Settings → Workspaces: every workspace the caller is in, the invitations waiting for them, and the
@@ -36,13 +37,15 @@ export function SettingsWorkspacesPage() {
   return (
     <>
       <PageHeader
-        title="Workspaces"
-        subtitle={`${workspaces.length} ${workspaces.length === 1 ? "workspace" : "workspaces"} · each with its own positions, team and settings`}
+        title={settingsWording.text("settingsWorkspacesPage.workspaces")}
+        subtitle={settingsWording.text("settingsWorkspacesPage.workspacesEachWithItsOwn", {
+          workspacesCount: workspaces.length,
+        })}
         action={
           canCreate ? (
             <Button size="sm" onClick={() => setCreateOpen(true)}>
               <Icon d={ICONS.plus} size={15} />
-              Create workspace
+              {settingsWording.text("settingsWorkspacesPage.createWorkspace")}
             </Button>
           ) : undefined
         }
@@ -57,7 +60,7 @@ export function SettingsWorkspacesPage() {
       {user.pendingInvitations.length > 0 && (
         <section className="mt-5">
           <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-u-text3">
-            Invitations
+            {settingsWording.text("settingsWorkspacesPage.invitations")}
           </h3>
           <div className="rounded-[10px] border border-u-border bg-u-raised px-5 py-2">
             {user.pendingInvitations.map((invitation) => (
@@ -95,11 +98,11 @@ function WorkspaceRow({ workspace, current }: { workspace: WorkspaceSummary; cur
 
       {current ? (
         <span className="rounded-full bg-u-direct-tint px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-direct">
-          Current
+          {settingsWording.text("settingsWorkspacesPage.current")}
         </span>
       ) : (
         <Button variant="secondary" size="xs" loading={open.isPending} onClick={() => open.mutate()}>
-          Open
+          {settingsWording.text("settingsWorkspacesPage.open")}
         </Button>
       )}
     </div>
@@ -136,14 +139,18 @@ function InvitationRow({ invitation }: { invitation: PendingInvitation }) {
       <div className="min-w-0 flex-1">
         <div className="truncate text-body font-medium">
           {invitation.workspaceName}
-          {here && <span className="ms-2 text-meta font-normal text-u-text3">this workspace</span>}
+          {here && <span className="ms-2 text-meta font-normal text-u-text3">
+            {settingsWording.text("settingsWorkspacesPage.thisWorkspace")}
+          </span>}
         </div>
         <div className="mt-0.5 truncate font-mono text-meta text-u-text3">
-          {invitation.inviterName ? `${invitation.inviterName} invited you` : "You were invited"} as {role}
+          {invitation.inviterName
+            ? settingsWording.text("settingsWorkspacesPage.inviterInvitedYouAs", { inviter: invitation.inviterName, role })
+            : settingsWording.text("settingsWorkspacesPage.youWereInvitedAs", { role })}
         </div>
       </div>
       <Button size="xs" loading={accept.isPending} onClick={handleAccept}>
-        Accept
+        {settingsWording.text("settingsWorkspacesPage.accept")}
       </Button>
     </div>
   );

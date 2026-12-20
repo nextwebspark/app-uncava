@@ -72,7 +72,7 @@ export function SettingsProfilePage() {
 
   return (
     <>
-      <PageHeader title="Profile" subtitle={settingsWording.text("settingsProfilePage.howYouAppearAcrossThe")} />
+      <PageHeader title={settingsWording.text("settingsProfilePage.profile")} subtitle={settingsWording.text("settingsProfilePage.howYouAppearAcrossThe")} />
 
       <div className="rounded-[10px] border border-u-border bg-u-raised p-5">
         <ProfileIdentityRow

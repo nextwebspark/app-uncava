@@ -65,19 +65,23 @@ export function TwoFactorCard({
     <div className="rounded-[10px] border border-u-border bg-u-raised p-5">
       <div className="flex items-center gap-3">
         <div className="flex-1">
-          <div className="text-[13px] font-semibold">Two-factor authentication</div>
+          <div className="text-[13px] font-semibold">
+            {settingsWording.text("twoFactorCard.twoFactorAuthentication")}
+          </div>
           <div className="mt-[3px] font-mono text-[11.5px] text-u-text3">
             {settingsWording.text("twoFactorCard.requireACodeFromYour")}
           </div>
         </div>
 
         {status.isSuccess && !enabled && !status.data.offered && (
-          <span className="font-mono text-[11.5px] text-u-text3">Not available yet</span>
+          <span className="font-mono text-[11.5px] text-u-text3">
+            {settingsWording.text("twoFactorCard.notAvailableYet")}
+          </span>
         )}
         <Toggle
           checked={enabled}
           disabled={!status.isSuccess || (!enabled && !canTurnOn)}
-          label="Two-factor authentication"
+          label={settingsWording.text("twoFactorCard.twoFactorAuthentication")}
           onChange={() => setOpenDialog(enabled ? "disable" : "enable")}
         />
       </div>
@@ -91,17 +95,17 @@ export function TwoFactorCard({
       {status.isSuccess && enabled && (
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-meta text-u-text3">
           <span>
-            On since {formatInstantDate(status.data.enabledAt)} ·{" "}
-            {status.data.recoveryCodesLeft === 1
-              ? "1 recovery code left"
-              : `${status.data.recoveryCodesLeft} recovery codes left`}
+            {settingsWording.text("twoFactorCard.onSinceCodesLeft", {
+              date: formatInstantDate(status.data.enabledAt),
+              count: status.data.recoveryCodesLeft,
+            })}
           </span>
           <button
             type="button"
             onClick={() => setOpenDialog("regenerate")}
             className="font-medium text-u-accent hover:underline"
           >
-            Get new recovery codes
+            {settingsWording.text("twoFactorCard.getNewRecoveryCodes")}
           </button>
         </div>
       )}
@@ -118,9 +122,9 @@ export function TwoFactorCard({
 
       {openDialog === "disable" && (
         <TwoFactorChangeModal
-          title="Turn off two-factor authentication?"
+          title={settingsWording.text("twoFactorCard.turnOffTwoFactorAuthentication")}
           intro={settingsWording.text("twoFactorCard.signingInWillAskFor")}
-          confirmLabel="Turn off"
+          confirmLabel={settingsWording.text("twoFactorCard.turnOff")}
           tone="danger"
           hasPassword={hasPassword}
           onConfirm={handleDisable}
@@ -130,9 +134,9 @@ export function TwoFactorCard({
 
       {openDialog === "regenerate" && (
         <TwoFactorChangeModal
-          title="Get new recovery codes"
+          title={settingsWording.text("twoFactorCard.getNewRecoveryCodes")}
           intro={settingsWording.text("twoFactorCard.yourCurrentRecoveryCodesWill")}
-          confirmLabel="Get new codes"
+          confirmLabel={settingsWording.text("twoFactorCard.getNewCodes")}
           hasPassword={hasPassword}
           onConfirm={handleRegenerate}
           onClose={() => setOpenDialog(null)}

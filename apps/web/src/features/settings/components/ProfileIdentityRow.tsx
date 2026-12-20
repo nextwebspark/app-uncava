@@ -60,7 +60,7 @@ export function ProfileIdentityRow({
             ref={fileInput}
             type="file"
             accept={PHOTO_ACCEPT}
-            aria-label="Choose a profile photo"
+            aria-label={settingsWording.text("profileIdentityRow.chooseAProfilePhoto")}
             className="hidden"
             onChange={(event) => {
               setPicked(event.target.files?.[0] ?? null);
@@ -69,11 +69,11 @@ export function ProfileIdentityRow({
             }}
           />
           <Button variant="secondary" size="sm" onClick={() => fileInput.current?.click()}>
-            Change photo
+            {settingsWording.text("profileIdentityRow.changePhoto")}
           </Button>
           {avatarUrl && (
             <Button variant="ghost" size="sm" loading={removing} onClick={handleRemove}>
-              Remove photo
+              {settingsWording.text("profileIdentityRow.removePhoto")}
             </Button>
           )}
         </div>
