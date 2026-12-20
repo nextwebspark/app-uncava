@@ -43,7 +43,7 @@ export function NotificationPanel({ unreadCount, onClose }: { unreadCount: numbe
   return (
     <div
       role="dialog"
-      aria-label="Notifications"
+      aria-label={notificationsWording.text("notificationPanel.notifications")}
       className={cn(
         "fixed inset-x-3 top-[50px] z-[80] flex max-h-[70vh] flex-col overflow-hidden rounded-u-card border border-u-border-strong bg-u-surface shadow-u-e3",
         "sm:absolute sm:inset-x-auto sm:-right-10 sm:top-10 sm:w-[400px]",
@@ -51,7 +51,9 @@ export function NotificationPanel({ unreadCount, onClose }: { unreadCount: numbe
     >
       <div className="flex-none border-b border-u-border px-4 pb-2.5 pt-3.5">
         <div className="flex items-center gap-2">
-          <span className="text-lead font-semibold text-u-text">Notifications</span>
+          <span className="text-lead font-semibold text-u-text">
+            {notificationsWording.text("notificationPanel.notifications")}
+          </span>
           <button
             type="button"
             onClick={actions.markAllRead}
@@ -61,13 +63,13 @@ export function NotificationPanel({ unreadCount, onClose }: { unreadCount: numbe
               "disabled:cursor-default disabled:text-u-text3 disabled:opacity-60 disabled:hover:bg-transparent",
             )}
           >
-            Mark all read
+            {notificationsWording.text("notificationPanel.markAllRead")}
           </button>
         </div>
         <div
           ref={tabKeys.ref}
           role="tablist"
-          aria-label="Show"
+          aria-label={notificationsWording.text("notificationPanel.show")}
           onKeyDown={tabKeys.onKeyDown}
           className="mt-2.5 inline-flex items-center rounded-lg border border-u-border-strong bg-u-raised p-0.5"
         >
@@ -86,14 +88,14 @@ export function NotificationPanel({ unreadCount, onClose }: { unreadCount: numbe
                   selected ? "bg-u-surface text-u-text shadow-u-e1" : "text-u-text3 hover:text-u-text2",
                 )}
               >
-                {value === "unread" ? `Unread · ${unreadCount}` : "All"}
+                {value === "unread" ? notificationsWording.text("notificationPanel.unreadTab", { unreadCount }) : notificationsWording.text("notificationPanel.all")}
               </button>
             );
           })}
         </div>
       </div>
 
-      <div role="tabpanel" aria-label={filter === "unread" ? "Unread" : "All"} className="min-h-0 flex-1 overflow-y-auto pb-1.5 pt-1">
+      <div role="tabpanel" aria-label={filter === "unread" ? notificationsWording.text("notificationPanel.unread") : notificationsWording.text("notificationPanel.all")} className="min-h-0 flex-1 overflow-y-auto pb-1.5 pt-1">
         {list.isError ? (
           <p className="px-4 py-6 text-note text-u-text3">{messageFor(list.error)}</p>
         ) : list.isPending ? (
@@ -125,7 +127,7 @@ export function NotificationPanel({ unreadCount, onClose }: { unreadCount: numbe
             {list.hasNextPage && (
               <div className="flex justify-center px-4 py-2">
                 <Button variant="secondary" size="xs" loading={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
-                  Load more
+                  {notificationsWording.text("notificationPanel.loadMore")}
                 </Button>
               </div>
             )}
@@ -140,14 +142,14 @@ export function NotificationPanel({ unreadCount, onClose }: { unreadCount: numbe
           className="inline-flex items-center gap-1.5 rounded-u-control px-1.5 py-1 text-note font-medium text-u-text2 transition hover:bg-u-surface hover:text-u-text"
         >
           <Icon d={ICONS.settings} size={14} />
-          Notification settings
+          {notificationsWording.text("notificationPanel.notificationSettings")}
         </Link>
         <Link
           to="/tasks"
           onClick={onClose}
           className="inline-flex items-center gap-1.5 rounded-u-control px-1.5 py-1 text-note font-medium text-u-accent transition hover:bg-u-surface"
         >
-          View all tasks
+          {notificationsWording.text("notificationPanel.viewAllTasks")}
           <Icon d={ICONS.arrowRight} size={13} />
         </Link>
       </div>
@@ -172,7 +174,7 @@ function EmptyPanel({ filter, onShowAll }: { filter: NotificationFilter; onShowA
       </div>
       {unread && (
         <Button variant="secondary" size="xs" className="mx-auto mt-3.5" onClick={onShowAll}>
-          See all notifications
+          {notificationsWording.text("notificationPanel.seeAllNotifications")}
         </Button>
       )}
     </div>

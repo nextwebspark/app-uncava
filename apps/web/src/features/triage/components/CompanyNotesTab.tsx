@@ -5,7 +5,7 @@ import { messageFor } from "../../../lib/errorCodes";
 import { NoteCard, NoteKindPicker } from "../../candidates/components/NoteParts";
 import { useNoteCardActions } from "../../candidates/lib/useNoteCardActions";
 import { NoteEditor } from "../../notes/components/NoteEditor";
-import { NOTE_MAX_STORED, NOTE_TOO_LONG } from "../../tasks/lib/mentions";
+import { NOTE_MAX_STORED, noteTooLong } from "../../tasks/lib/mentions";
 import * as companyNotesApi from "../api/companyNotesApi";
 import type { CompanyNote, CompanyNoteKind } from "../api/companyNotesApi";
 import { STAGE_LINES_KEY_PREFIX, TRIAGE_KEY_PREFIX } from "../api/triageApi";
@@ -75,7 +75,7 @@ export function CompanyNotesTab({
             <>
               {tooLong && (
                 <p role="alert" className="mb-2 text-meta text-u-offlimits">
-                  {NOTE_TOO_LONG}
+                  {noteTooLong()}
                 </p>
               )}
               <div className="flex justify-end">

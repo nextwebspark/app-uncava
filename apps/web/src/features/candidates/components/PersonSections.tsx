@@ -5,7 +5,7 @@ import { cn } from "../../../lib/cn";
 import { messageFor } from "../../../lib/errorCodes";
 import type { TaskNote } from "../../tasks/api/types";
 import { NoteEditor } from "../../notes/components/NoteEditor";
-import { NOTE_MAX_STORED, NOTE_TOO_LONG, withoutMentionTokens } from "../../tasks/lib/mentions";
+import { NOTE_MAX_STORED, noteTooLong, withoutMentionTokens } from "../../tasks/lib/mentions";
 import { usePositionTeam } from "../../tasks/lib/usePositionTeam";
 import { invalidateNoteReadsOf } from "../lib/invalidateNoteReads";
 import * as personCrmApi from "../api/personCrmApi";
@@ -318,7 +318,7 @@ export function PositionNoteComposer({
           <>
             {tooLong && (
               <p role="alert" className="mb-2 text-meta text-u-offlimits">
-                {NOTE_TOO_LONG}
+                {noteTooLong()}
               </p>
             )}
             <div className="flex flex-wrap items-center gap-2">

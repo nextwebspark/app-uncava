@@ -1,8 +1,9 @@
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
 import { describeDue, type DueTone } from "../../../lib/format";
-import { AUTO_TITLE } from "../lib/taskKinds";
+import { autoTitle } from "../lib/taskKinds";
 import type { TeammateOption } from "../lib/team";
+import { tasksWording } from "../wording";
 
 const TONE_TEXT: Record<Exclude<DueTone, "plain">, string> = {
   overdue: "text-u-offlimits",
@@ -66,11 +67,11 @@ export function DuePill({ dueAt }: { dueAt: string | null }) {
 export function AutoPill() {
   return (
     <span
-      title={AUTO_TITLE}
+      title={autoTitle()}
       className="inline-flex flex-none items-center gap-0.5 rounded-full bg-u-inferred-tint px-1.5 py-px text-eyebrow font-semibold text-u-inferred"
     >
       <Icon d={ICONS.sparkle} size={9} />
-      Auto
+      {tasksWording.text("taskBits.auto")}
     </span>
   );
 }
@@ -81,10 +82,10 @@ export function RolePill({ role }: { role: TeammateOption["role"] }) {
     <span
       className={cn(
         "flex-none rounded-full px-2 py-px text-eyebrow font-semibold",
-        role === "Lead" ? "bg-u-accent-tint text-u-accent" : "bg-u-border text-u-text3",
+        role === "LEAD" ? "bg-u-accent-tint text-u-accent" : "bg-u-border text-u-text3",
       )}
     >
-      {role}
+      {role === "LEAD" ? tasksWording.text("taskBits.lead") : tasksWording.text("taskBits.researcher")}
     </span>
   );
 }

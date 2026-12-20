@@ -61,7 +61,7 @@ export function AssistantQuestionCard({
       <div className="flex items-center gap-2 bg-u-raised px-3 py-[9px]">
         <p className="font-mono text-[11px] text-u-text3">
           {!answerable
-            ? "Answered below"
+            ? assistantWording.text("assistantQuestionCard.answeredBelow")
             : composed
               ? assistantWording.text("assistantQuestionCard.readyToSend")
               : assistantWording.text("assistantQuestionCard.pickAnAnswerToEach")}
@@ -73,7 +73,7 @@ export function AssistantQuestionCard({
             onClick={() => composed && onAnswer(composed)}
             className="ms-auto rounded-md bg-[linear-gradient(135deg,var(--color-u-inferred),var(--color-u-adjacent))] px-[11px] py-1.5 font-sans text-[11.5px] font-medium text-white transition disabled:opacity-40"
           >
-            Send answers
+            {assistantWording.text("assistantQuestionCard.sendAnswers")}
           </button>
         )}
       </div>
@@ -123,7 +123,9 @@ function QuestionBlock({
         <span className="rounded bg-u-inferred-tint px-1.5 py-px font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-u-inferred">
           {question.header}
         </span>
-        {question.multiSelect && <span className="font-mono text-[10px] text-u-text3">Pick any</span>}
+        {question.multiSelect && <span className="font-mono text-[10px] text-u-text3">
+          {assistantWording.text("assistantQuestionCard.pickAny")}
+        </span>}
       </div>
       <p id={labelId} className="mb-2 mt-1.5 font-sans text-[12.5px] font-medium leading-[1.45] text-u-text">
         {question.question}
@@ -177,8 +179,8 @@ function QuestionBlock({
           value={other}
           onChange={(event) => onType(event.target.value)}
           maxLength={MAX_OTHER_LENGTH}
-          placeholder="Other…"
-          aria-label={`Another answer to: ${question.question}`}
+          placeholder={assistantWording.text("assistantQuestionCard.other")}
+          aria-label={assistantWording.text("assistantQuestionCard.anotherAnswerToQuestion", { question: question.question })}
           className="w-full rounded-[7px] border border-dashed border-u-border-strong bg-transparent px-[9px] py-[7px] font-sans text-xs text-u-text outline-none focus:border-u-inferred"
         />
       )}

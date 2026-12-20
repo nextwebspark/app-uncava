@@ -21,7 +21,11 @@ const PREVIEW_DELAY_MS = 350;
 const CUSTOM_BODY_MAX_LENGTH = 2000;
 /** `SignaturePicture.MAX_PER_SIGNATURE`. */
 const MAX_PICTURES = 6;
-const SHAPE_LABELS: Record<PictureShape, string> = { CIRCLE: "Circle", ROUNDED: "Rounded", SQUARE: "Square" };
+const SHAPE_LABELS: Record<PictureShape, string> = {
+  get CIRCLE() { return signaturesWording.text("signatureEditor.circle"); },
+  get ROUNDED() { return signaturesWording.text("signatureEditor.rounded"); },
+  get SQUARE() { return signaturesWording.text("signatureEditor.square"); },
+};
 
 type FieldKey = keyof SignatureFields;
 
@@ -112,10 +116,14 @@ export function SignatureEditor({
   };
   const words = draft.layout === "CUSTOM" ? draft.customBody : draft.extras;
   const customBodyTooLong = words.length > CUSTOM_BODY_MAX_LENGTH;
-  const customBodyError =
-    fieldErrors.customBody || (customBodyTooLong ? signaturesWording.text("signatureEditor.keepItToCharacters", {
-      customBodyMaxLength: formatNumber(CUSTOM_BODY_MAX_LENGTH),
-    }) : "");
+  const customBodyError = Boolean(fieldErrors.customBody) || customBodyTooLong;
+  const bodyProblem = (now: number) =>
+    signaturesWording.text("signatureEditor.bodyProblem", {
+      problem: fieldErrors.customBody ? "server" : "tooLong",
+      error: fieldErrors.customBody ?? "",
+      max: formatNumber(CUSTOM_BODY_MAX_LENGTH),
+      now: formatNumber(now),
+    });
 
   const editFreely = useMutation({
     mutationFn: () => signaturesApi.signatureStarter(payload),
@@ -149,9 +157,10 @@ export function SignatureEditor({
     source: string | null,
     origin: "profile" | "workspace",
     type = "text",
-    emptyLabel = `Not in your ${origin}`,
+    emptyLabel = signaturesWording.text("signatureEditor.notInYourSource", { origin }),
   ) => (
     <SourcedRow
+      field={key}
       label={label}
       emptyLabel={emptyLabel}
       source={source}
@@ -171,7 +180,7 @@ export function SignatureEditor({
     <div className="flex flex-wrap items-start gap-4">
       <div className="min-w-0 flex-[1_1_340px] rounded-u-card border border-u-border bg-u-raised p-5">
         <FormError message={formError} />
-        <Field label="Signature name" error={fieldErrors.name || undefined}>
+        <Field label={signaturesWording.text("signatureEditor.signatureName")} error={fieldErrors.name || undefined}>
           <Input
             className="bg-u-surface"
             value={draft.name}
@@ -182,8 +191,10 @@ export function SignatureEditor({
         </Field>
 
         <div className="mb-4">
-          <span className="type-micro-label mb-1.5 block font-mono text-u-text3">Layout</span>
-          <div role="radiogroup" aria-label="Layout" className="flex flex-wrap gap-1.5">
+          <span className="type-micro-label mb-1.5 block font-mono text-u-text3">
+            {signaturesWording.text("signatureEditor.layout")}
+          </span>
+          <div role="radiogroup" aria-label={signaturesWording.text("signatureEditor.layout")} className="flex flex-wrap gap-1.5">
             {signaturesApi.SIGNATURE_LAYOUTS.map((layout) => (
               <LayoutChip
                 key={layout}
@@ -209,7 +220,9 @@ export function SignatureEditor({
 
         {draft.layout === "CUSTOM" ? (
           <div className="mb-4">
-            <span className="type-micro-label mb-1.5 block font-mono text-u-text3">Signature</span>
+            <span className="type-micro-label mb-1.5 block font-mono text-u-text3">
+              {signaturesWording.text("signatureEditor.signature")}
+            </span>
             <div className="rounded-u-card border border-u-border-strong bg-u-surface px-3 py-2 transition focus-within:border-u-accent">
               <NoteEditor
                 value={draft.customBody}
@@ -219,16 +232,16 @@ export function SignatureEditor({
                   setFieldErrors((current) => ({ ...current, customBody: "" }));
                 }}
                 teammates={null}
-                ariaLabel="Signature"
+                ariaLabel={signaturesWording.text("signatureEditor.signature")}
                 variant="field"
-                expandTitle="Signature"
+                expandTitle={signaturesWording.text("signatureEditor.signature")}
                 pictures={pictures}
               />
             </div>
             <span aria-live="polite">
               {customBodyError && (
                 <span className="mt-1.5 block font-mono text-meta text-u-offlimits">
-                  {customBodyError} ({formatNumber(draft.customBody.length)} now).
+                  {bodyProblem(draft.customBody.length)}
                 </span>
               )}
             </span>
@@ -239,30 +252,32 @@ export function SignatureEditor({
         ) : (
           <>
             <RowGroup
-              title="Your details"
-              sourceLink={<Link to="/settings/profile" className="text-note font-medium text-u-accent hover:underline">Edit profile</Link>}
+              title={signaturesWording.text("signatureEditor.yourDetails")}
+              sourceLink={<Link to="/settings/profile" className="text-note font-medium text-u-accent hover:underline">
+                {signaturesWording.text("signatureEditor.editProfile")}
+              </Link>}
             >
-              {sourcedRow("name", "Name", sources.name, "profile")}
-              {sourcedRow("title", "Title", sources.title, "profile")}
-              {sourcedRow("phone", "Phone", sources.phone, "profile", "tel")}
+              {sourcedRow("name", signaturesWording.text("signatureEditor.name"), sources.name, "profile")}
+              {sourcedRow("title", signaturesWording.text("signatureEditor.title"), sources.title, "profile")}
+              {sourcedRow("phone", signaturesWording.text("signatureEditor.phone"), sources.phone, "profile", "tel")}
               {sourcedRow(
                 "mobile",
-                "Mobile",
+                signaturesWording.text("signatureEditor.mobile"),
                 null,
                 "profile",
                 "tel",
                 signaturesWording.text("signatureEditor.aSecondNumberOptional"),
               )}
               {sourcedRow("linkedinUrl", "LinkedIn", sources.linkedinUrl, "profile", "url")}
-              <DetailRow label="Email">
+              <DetailRow label={signaturesWording.text("signatureEditor.email")}>
                 <div className="flex min-h-6 items-center gap-3">
                   <span className="min-w-0 flex-1 truncate font-mono text-body text-u-text2">{sources.email}</span>
                   <span
-                    title="Emails go from the mailbox you connected"
+                    title={signaturesWording.text("signatureEditor.emailsGoFromTheMailbox")}
                     className="inline-flex shrink-0 items-center gap-1.5 font-mono text-meta text-u-text3"
                   >
                     <LockGlyph />
-                    Your mailbox
+                    {signaturesWording.text("signatureEditor.yourMailbox")}
                   </span>
                 </div>
               </DetailRow>
@@ -272,20 +287,20 @@ export function SignatureEditor({
               sourceLink={
                 isAdmin ? (
                   <Link to="/settings/general" className="text-note font-medium text-u-accent hover:underline">
-                    Edit in General
+                    {signaturesWording.text("signatureEditor.editInGeneral")}
                   </Link>
                 ) : null
               }
             >
-              {sourcedRow("company", "Name", sources.company, "workspace")}
-              {sourcedRow("website", "Website", sources.website, "workspace", "url")}
-              <DetailRow label="Address" isField>
+              {sourcedRow("company", signaturesWording.text("signatureEditor.name"), sources.company, "workspace")}
+              {sourcedRow("website", signaturesWording.text("signatureEditor.website"), sources.website, "workspace", "url")}
+              <DetailRow label={signaturesWording.text("signatureEditor.address")} isField>
                 <Input
                   className="bg-u-surface"
-                  aria-label="Address"
+                  aria-label={signaturesWording.text("signatureEditor.address")}
                   value={draft.fields.address}
                   invalid={!!errorOf("address")}
-                  placeholder="Office address"
+                  placeholder={signaturesWording.text("signatureEditor.officeAddress")}
                   onChange={(event) => setField("address", event.target.value)}
                 />
                 <RowNote error={errorOf("address")}>
@@ -294,7 +309,9 @@ export function SignatureEditor({
               </DetailRow>
             </RowGroup>
             <div className="mb-4">
-              <span className="type-micro-label mb-1.5 block font-mono text-u-text3">Anything else · optional</span>
+              <span className="type-micro-label mb-1.5 block font-mono text-u-text3">
+                {signaturesWording.text("signatureEditor.anythingElseOptional")}
+              </span>
               <div className="rounded-u-card border border-u-border-strong bg-u-surface px-3 py-2 transition focus-within:border-u-accent">
                 <NoteEditor
                   value={draft.extras}
@@ -304,38 +321,36 @@ export function SignatureEditor({
                     setFieldErrors((current) => ({ ...current, customBody: "" }));
                   }}
                   teammates={null}
-                  ariaLabel="Anything else"
+                  ariaLabel={signaturesWording.text("signatureEditor.anythingElse")}
                   variant="field"
-                  expandTitle="Anything else"
-                  placeholder="Another office, an award, a line about your practice…"
+                  expandTitle={signaturesWording.text("signatureEditor.anythingElse")}
+                  placeholder={signaturesWording.text("signatureEditor.anotherOfficeAnAwardA")}
                   pictures={pictures}
                 />
               </div>
               <span aria-live="polite">
                 {customBodyError && (
                   <span className="mt-1.5 block font-mono text-meta text-u-offlimits">
-                    {customBodyError} ({formatNumber(draft.extras.length)} now).
+                    {bodyProblem(draft.extras.length)}
                   </span>
                 )}
               </span>
               <p className="mt-1.5 font-mono text-meta text-u-text3">
-                Shown under your details: another number, an office, or pictures like your group&apos;s logo or
-                membership badges, each in a size and shape.{" "}
-                <button
-                  type="button"
-                  className="font-sans font-medium text-u-accent hover:underline disabled:opacity-50"
-                  disabled={editFreely.isPending}
-                  onClick={() => {
-                    if (
-                      window.confirm(
-                        signaturesWording.text("signatureEditor.turnThisIntoACustom"),
+                {signaturesWording.rich("signatureEditor.shownUnderYourDetailsAnother", {}, {
+                  button: (chunks) => <button
+                    type="button"
+                    className="font-sans font-medium text-u-accent hover:underline disabled:opacity-50"
+                    disabled={editFreely.isPending}
+                    onClick={() => {
+                      if (
+                        window.confirm(
+                          signaturesWording.text("signatureEditor.turnThisIntoACustom"),
+                        )
                       )
-                    )
-                      editFreely.mutate();
-                  }}
-                >
-                  Edit everything freely
-                </button>
+                        editFreely.mutate();
+                    }}
+                  >{chunks}</button>,
+                })}
               </p>
             </div>
           </>
@@ -344,7 +359,7 @@ export function SignatureEditor({
         <div className="border-t border-u-border pt-1.5">
           {drawsPhoto(draft.layout) && (
             <SwitchRow
-              label="Show my photo"
+              label={signaturesWording.text("signatureEditor.showMyPhoto")}
               hint={hasPhoto
                 ? signaturesWording.text("signatureEditor.yourProfilePhotoChangeIt")
                 : signaturesWording.text("signatureEditor.uploadAPhotoInProfile")}
@@ -355,9 +370,11 @@ export function SignatureEditor({
           )}
           {drawsPhoto(draft.layout) && draft.showPhoto && hasPhoto && (
             <div className="flex items-center gap-3 pb-2.5">
-              <div className="min-w-0 flex-1 text-note font-medium">Photo shape</div>
+              <div className="min-w-0 flex-1 text-note font-medium">
+                {signaturesWording.text("signatureEditor.photoShape")}
+              </div>
               <SegmentedControl
-                label="Photo shape"
+                label={signaturesWording.text("signatureEditor.photoShape")}
                 options={signaturesApi.PICTURE_SHAPES.map((shape) => ({ value: shape, label: SHAPE_LABELS[shape] }))}
                 value={draft.photoShape}
                 onChange={(photoShape) => setDraft({ ...draft, photoShape: photoShape as PictureShape })}
@@ -366,7 +383,7 @@ export function SignatureEditor({
           )}
           {drawsLogo(draft.layout) && (
             <SwitchRow
-              label="Show the company logo"
+              label={signaturesWording.text("signatureEditor.showTheCompanyLogo")}
               hint={
                 sources.logoAvailable
                   ? signaturesWording.text("signatureEditor.sLogoFromYourWorkspace", { company: sources.company })
@@ -378,7 +395,7 @@ export function SignatureEditor({
             />
           )}
           <SwitchRow
-            label='Add "Book a call with me"'
+            label={signaturesWording.text("signatureEditor.addBookACallWith")}
             hint={
               sources.bookingLinkOffered
                 ? signaturesWording.text("signatureEditor.yourBookingLinkSoAn")
@@ -389,7 +406,7 @@ export function SignatureEditor({
             onChange={(showBookingLink) => setDraft({ ...draft, showBookingLink })}
           />
           <SwitchRow
-            label="Use as my default"
+            label={signaturesWording.text("signatureEditor.useAsMyDefault")}
             hint={
               initial.isDefault && signatureId
                 ? signaturesWording.text("signatureEditor.thisIsYourDefaultMake")
@@ -402,13 +419,13 @@ export function SignatureEditor({
         </div>
 
         <div className="mt-2">
-          <Field label="Disclaimer · optional" error={fieldErrors.disclaimer || undefined}>
+          <Field label={signaturesWording.text("signatureEditor.disclaimerOptional")} error={fieldErrors.disclaimer || undefined}>
             <TextArea
               className="bg-u-surface"
               rows={2}
               maxLength={1000}
               value={draft.disclaimer}
-              placeholder="This email and any attachments are confidential…"
+              placeholder={signaturesWording.text("signatureEditor.thisEmailAndAnyAttachments")}
               onChange={(event) => setDraft({ ...draft, disclaimer: event.target.value })}
             />
           </Field>
@@ -416,7 +433,7 @@ export function SignatureEditor({
 
         <div className="mt-2 flex flex-wrap justify-end gap-2.5">
           <Button variant="secondary" onClick={onDone}>
-            Cancel
+            {signaturesWording.text("signatureEditor.cancel")}
           </Button>
           <Button
             variant="secondary"
@@ -424,22 +441,22 @@ export function SignatureEditor({
             disabled={customBodyTooLong}
             onClick={() => sendTest.mutate()}
           >
-            Send test to me
+            {signaturesWording.text("signatureEditor.sendTestToMe")}
           </Button>
           <Button loading={save.isPending} disabled={customBodyTooLong} onClick={() => save.mutate()}>
-            Save signature
+            {signaturesWording.text("signatureEditor.saveSignature")}
           </Button>
         </div>
       </div>
 
       <div className="min-w-0 flex-[1_1_340px] rounded-u-card border border-u-border bg-u-raised p-4 lg:sticky lg:top-0">
         <div className="mb-2.5 flex items-center gap-2.5">
-          <h3 className="flex-1 text-note font-semibold">Preview</h3>
+          <h3 className="flex-1 text-note font-semibold">{signaturesWording.text("signatureEditor.preview")}</h3>
           <SegmentedControl
-            label="Preview as"
+            label={signaturesWording.text("signatureEditor.previewAs")}
             options={[
-              { value: "light", label: "Light" },
-              { value: "dark", label: "Dark" },
+              { value: "light", label: signaturesWording.text("signatureEditor.light") },
+              { value: "dark", label: signaturesWording.text("signatureEditor.dark") },
             ]}
             value={dark ? "dark" : "light"}
             onChange={(value) => setDark(value === "dark")}
@@ -448,7 +465,7 @@ export function SignatureEditor({
         {preview.isError ? (
           <p className="text-note text-u-text3">{messageFor(preview.error)}</p>
         ) : preview.data ? (
-          <SignaturePreviewFrame title="Signature preview" html={preview.data.html} dark={dark} />
+          <SignaturePreviewFrame title={signaturesWording.text("signatureEditor.signaturePreview")} html={preview.data.html} dark={dark} />
         ) : (
           <div className="h-24 animate-pulse rounded-lg bg-u-surface" />
         )}
@@ -508,6 +525,7 @@ function RowNote({ error, children }: { error?: string; children: ReactNode }) {
 
 /** Text tagged with where it comes from, until Change (+ Add with nothing to follow) makes it this signature's own field. */
 function SourcedRow({
+  field,
   label,
   emptyLabel,
   source,
@@ -520,6 +538,7 @@ function SourcedRow({
   onChange,
   onFollowSource,
 }: {
+  field: FieldKey;
   label: string;
   emptyLabel: string;
   source: string | null;
@@ -552,7 +571,7 @@ function SourcedRow({
               {signaturesWording.text("signatureEditor.onlyOnThisSignature")}
             </span>}
           <button type="button" onClick={onFollowSource} className="font-sans font-medium text-u-accent hover:underline">
-            {source ? `Use ${origin}'s` : "Remove"}
+            {source ? signaturesWording.text("signatureEditor.useSource", { origin }) : signaturesWording.text("signatureEditor.remove")}
           </button>
         </span>
       </DetailRow>
@@ -565,14 +584,16 @@ function SourcedRow({
           <span className="flex min-w-0 flex-1 items-center gap-2">
             <span className="truncate text-body text-u-text">{source}</span>
             <span className="shrink-0 rounded-full border border-u-border bg-u-raised px-1.5 font-mono text-eyebrow text-u-text3">
-              {origin === "profile" ? "Profile" : "Workspace"}
+              {origin === "profile" ? signaturesWording.text("signatureEditor.profile") : signaturesWording.text("signatureEditor.workspace")}
             </span>
           </span>
         ) : (
           <span className="min-w-0 flex-1 text-body text-u-text3 italic">{emptyLabel}</span>
         )}
-        <Button variant="secondary" size="xs" aria-label={`${source ? "Change" : "Add"} ${label.toLowerCase()}`} onClick={onOpen}>
-          {source ? "Change" : "+ Add"}
+        <Button variant="secondary" size="xs" aria-label={source
+          ? signaturesWording.text("signatureEditor.changeField", { field })
+          : signaturesWording.text("signatureEditor.addField", { field })} onClick={onOpen}>
+          {source ? signaturesWording.text("signatureEditor.change") : signaturesWording.text("signatureEditor.add")}
         </Button>
       </div>
     </DetailRow>

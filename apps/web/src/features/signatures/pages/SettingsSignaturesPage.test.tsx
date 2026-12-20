@@ -236,7 +236,7 @@ describe("SettingsSignaturesPage", () => {
     expect(screen.queryByRole("textbox", { name: "Title" })).not.toBeInTheDocument();
     expect(screen.getByText("Head of Talent")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Add linkedin" }));
+    await user.click(screen.getByRole("button", { name: "Add LinkedIn" }));
     await user.type(screen.getByRole("textbox", { name: "LinkedIn" }), "linkedin.com/in/alok");
     await user.click(screen.getByRole("button", { name: "Save signature" }));
     await waitFor(() =>

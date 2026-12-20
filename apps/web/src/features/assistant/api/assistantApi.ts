@@ -27,12 +27,17 @@ export function getThread(threadId: string): Promise<AssistantThread> {
   return request<AssistantThread>(`/assistant/threads/${threadId}`);
 }
 
+/** @untranslated A problem's detail, which no screen draws: it says its code's own message. */
+const STILL_ANSWERING = "The answer is still being written";
+/** @untranslated A problem's detail, which no screen draws: it says its code's own message. */
+const COULD_NOT_ANSWER = "The assistant could not answer";
+
 /** An answer that outlived its stream. `threadId` is the chat it will be saved in, where the stream named one. */
 export class AnswerStillComing extends ApiRequestError {
   readonly threadId: string | null;
 
   constructor(threadId: string | null) {
-    super({ code: "ASSISTANT_STILL_ANSWERING", detail: "The answer is still being written", status: 202, correlationId: "none" });
+    super({ code: "ASSISTANT_STILL_ANSWERING", detail: STILL_ANSWERING, status: 202, correlationId: "none" });
     this.threadId = threadId;
   }
 }
@@ -72,7 +77,7 @@ export async function ask(
   }
   throw new ApiRequestError({
     code: received.failedCode,
-    detail: "The assistant could not answer",
+    detail: COULD_NOT_ANSWER,
     status: 503,
     correlationId: "none",
   });

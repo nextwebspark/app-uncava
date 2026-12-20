@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button, Field, Input, Modal } from "../../../components/ui";
+import { dashboardsWording } from "../wording";
 
 export const DASHBOARD_NAME_LIMIT = 80;
 
@@ -9,8 +10,8 @@ const nameSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Give the dashboard a name.")
-    .max(DASHBOARD_NAME_LIMIT, `Keep the name to ${DASHBOARD_NAME_LIMIT} characters.`),
+    .min(1, { error: () => dashboardsWording.text("dashboardNameDialog.giveTheDashboardAName") })
+    .max(DASHBOARD_NAME_LIMIT, { error: () => dashboardsWording.text("dashboardNameDialog.nameTooLong", { dashboardNameLimit: DASHBOARD_NAME_LIMIT }) }),
 });
 
 type NameValues = z.infer<typeof nameSchema>;
@@ -50,7 +51,7 @@ export function DashboardNameDialog({
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose}>
-            Cancel
+            {dashboardsWording.text("dashboardNameDialog.cancel")}
           </Button>
           <Button type="submit" loading={pending}>
             {submitLabel}
@@ -58,8 +59,8 @@ export function DashboardNameDialog({
         </>
       }
     >
-      <Field label="Name" hint={`${length}/${DASHBOARD_NAME_LIMIT}`} error={errors.name?.message}>
-        <Input autoFocus maxLength={DASHBOARD_NAME_LIMIT} placeholder="e.g. Weekly client update" {...register("name")} />
+      <Field label={dashboardsWording.text("dashboardNameDialog.name")} hint={`${length}/${DASHBOARD_NAME_LIMIT}`} error={errors.name?.message}>
+        <Input autoFocus maxLength={DASHBOARD_NAME_LIMIT} placeholder={dashboardsWording.text("dashboardNameDialog.namePlaceholder")} {...register("name")} />
       </Field>
     </Modal>
   );

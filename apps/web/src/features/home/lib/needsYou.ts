@@ -2,6 +2,7 @@ import { dayKeyOf, daysBetween } from "../../../lib/datetime/zone";
 import type { ConversationGroup } from "../../outreach/api/conversationApi";
 import type { TaskKind, TaskPerson, TaskResponse } from "../../tasks/api/types";
 import type { MyConversationRow } from "../api/homeApi";
+import { homeWording } from "../wording";
 
 /** One row of the queue as the server and the caller's tasks give it: an executive waiting in outreach, or a task. */
 export type NeedsItem =
@@ -118,7 +119,7 @@ export function attentionOf(
         positionTitle: task.projectTitle,
         candidateId: task.candidateId,
         personId: task.personId,
-        personName: task.personName ?? "Someone",
+        personName: task.personName ?? homeWording.text("needsYou.someone"),
         assignee: task.assignee,
       };
     }

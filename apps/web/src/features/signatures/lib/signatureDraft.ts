@@ -5,15 +5,34 @@ import type {
   SignatureFields,
   SignatureLayout,
 } from "../api/signaturesApi";
+import { signaturesWording } from "../wording";
 
 /** Each layout as the gallery and the editor's chips name it. */
 export const LAYOUT_DETAILS: Record<SignatureLayout, { label: string; hint: string }> = {
-  PHOTO_LOGO: { label: "Photo + logo", hint: "Your photo, your details and the company logo" },
-  PHOTO: { label: "With photo", hint: "Your photo beside your details" },
-  CLASSIC: { label: "Classic", hint: "Your details as text, no pictures" },
-  LOGO_BANNER: { label: "Logo banner", hint: "Your details over the company logo" },
-  MINIMAL: { label: "Minimal", hint: "One line, good for replies" },
-  CUSTOM: { label: "Custom", hint: "Write it yourself, with bold, links and lists" },
+  PHOTO_LOGO: {
+    get label() { return signaturesWording.text("signatureDraft.photoLogo"); },
+    get hint() { return signaturesWording.text("signatureDraft.yourPhotoYourDetailsAnd"); },
+  },
+  PHOTO: {
+    get label() { return signaturesWording.text("signatureDraft.withPhoto"); },
+    get hint() { return signaturesWording.text("signatureDraft.yourPhotoBesideYourDetails"); },
+  },
+  CLASSIC: {
+    get label() { return signaturesWording.text("signatureDraft.classic"); },
+    get hint() { return signaturesWording.text("signatureDraft.yourDetailsAsTextNo"); },
+  },
+  LOGO_BANNER: {
+    get label() { return signaturesWording.text("signatureDraft.logoBanner"); },
+    get hint() { return signaturesWording.text("signatureDraft.yourDetailsOverTheCompany"); },
+  },
+  MINIMAL: {
+    get label() { return signaturesWording.text("signatureDraft.minimal"); },
+    get hint() { return signaturesWording.text("signatureDraft.oneLineGoodForReplies"); },
+  },
+  CUSTOM: {
+    get label() { return signaturesWording.text("signatureDraft.custom"); },
+    get hint() { return signaturesWording.text("signatureDraft.writeItYourselfWithBold"); },
+  },
 };
 
 export function drawsPhoto(layout: SignatureLayout): boolean {
@@ -69,7 +88,10 @@ export function newDraft(layout: SignatureLayout, isFirst: boolean, ownName: str
   };
 }
 
-/** What a Custom signature starts from, so the editor never opens empty. */
+/**
+ * What a Custom signature starts from, so the editor never opens empty.
+ * @untranslated Its author rewrites it; L6 writes it in the workspace's language.
+ */
 export function customBodyFor(name: string): string {
   // Trimmed: CommonMark reads `**Alok Kumar **` as literal asterisks, and a profile name may end in a space.
   const signedAs = name.trim();
@@ -116,9 +138,16 @@ export function payloadOf(draft: SignatureDraft): SaveSignaturePayload {
   };
 }
 
+const NAME_LIMIT = 60;
+
 /** A copy for Duplicate: never the default, and named so the two can be told apart. */
 export function duplicateOf(signature: EmailSignature): SaveSignaturePayload {
-  return { ...payloadOf(draftOf(signature)), name: `${signature.name} (copy)`.slice(0, 60), isDefault: false };
+  const room = NAME_LIMIT - signaturesWording.text("signatureDraft.copyName", { name: "" }).length;
+  return {
+    ...payloadOf(draftOf(signature)),
+    name: signaturesWording.text("signatureDraft.copyName", { name: signature.name.slice(0, Math.max(0, room)) }),
+    isDefault: false,
+  };
 }
 
 function blankAsNull(value: string): string | null {

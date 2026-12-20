@@ -10,6 +10,7 @@ import { mentionToken, parseNoteBody, type Mention as NoteMention } from "../../
 import type { NoteFormat } from "./noteFormat";
 import { NoteEvidenceFileNode, NoteEvidencePictureNode } from "./noteEvidence";
 import { NotePictureNode } from "./notePicture";
+import { notesWording } from "../wording";
 
 /**
  * A note's formatting, one schema for the editor, the renderer and the stored Markdown, so what is typed is what is
@@ -183,7 +184,7 @@ export function plainNoteDoc(body: string): JSONContent {
       return [
         {
           type: "mention",
-          attrs: mention.kind === "team" ? { id: TEAM_MENTION_ID, label: "team" } : { id: mention.userId, label: mention.name },
+          attrs: mention.kind === "team" ? { id: TEAM_MENTION_ID, label: notesWording.text("noteMarkdown.team") } : { id: mention.userId, label: mention.name },
         },
       ];
     });

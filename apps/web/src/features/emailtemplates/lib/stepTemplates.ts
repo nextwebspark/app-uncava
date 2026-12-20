@@ -41,7 +41,7 @@ export function stepHasText(step: SequenceStep, isFirstStep: boolean): boolean {
 /** Why a step cannot become a template, or null where it can. */
 export function templateRefusalOf(step: SequenceStep): string | null {
   if (tokenUsesIn(step.body).some((use) => use.name === "opener")) {
-    return "This step uses {{opener}}, the line AI writes for each person when the sequence starts. A template can't fill it: take it out of the step to save the step as a template.";
+    return emailTemplatesWording.text("stepTemplates.usesOpener", { token: "{{opener}}" });
   }
   return step.body.trim() === "" ? emailTemplatesWording.text("stepTemplates.thisStepHasNoWords") : null;
 }

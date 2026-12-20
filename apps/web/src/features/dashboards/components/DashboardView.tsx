@@ -44,8 +44,6 @@ export function DashboardView({
   scope,
   dashboard,
   library,
-  liveNote,
-  sharedWith,
   onOpen,
   onDeleted,
   tabs,
@@ -55,10 +53,6 @@ export function DashboardView({
   scope: DashboardScope;
   dashboard: Dashboard;
   library: ChartQueryDef[];
-  /** "live from the mandate's rows" / "live across every open position". */
-  liveNote: string;
-  /** Who a shared dashboard reaches: "the position's team", "the workspace team". */
-  sharedWith: string;
   onOpen: (id: string) => void;
   onDeleted: () => void;
 }) {
@@ -149,10 +143,10 @@ export function DashboardView({
     <p className={cn("flex items-center gap-1.5 text-note text-u-text3", tabs ? "mt-4" : "mt-1.5")}>
       <Icon d={dashboard.shared ? ICONS.team : ICONS.lock} size={13} />
       {!dashboard.owned
-        ? `Shared by a teammate — read only · ${liveNote}`
+        ? dashboardsWording.text("dashboardView.sharedByATeammateRead", { scope: scope.kind })
         : dashboard.shared
-          ? `Shared with ${sharedWith} · ${liveNote}`
-          : `Only you can see this dashboard · ${liveNote}`}
+          ? dashboardsWording.text("dashboardView.sharedStatus", { scope: scope.kind })
+          : dashboardsWording.text("dashboardView.onlyYouCanSeeThis", { scope: scope.kind })}
     </p>
   );
 
@@ -162,9 +156,9 @@ export function DashboardView({
         <div className="flex items-center gap-2">
           <Button variant="secondary" size="sm" className="hidden md:inline-flex" onClick={() => startEditing()}>
             <Icon d={ICONS.dashboard} size={14} />
-            Edit layout
+            {dashboardsWording.text("dashboardView.editLayout")}
           </Button>
-          <ActionMenu label="Dashboard options" triggerClassName="size-[34px] border-u-border-strong">
+          <ActionMenu label={dashboardsWording.text("dashboardView.dashboardOptions")} triggerClassName="size-[34px] border-u-border-strong">
             {(close) => (
               <>
                 <MenuItem icon={ICONS.team} onSelect={() => {
@@ -172,16 +166,20 @@ export function DashboardView({
                   save.mutate({ id: dashboard.id, body: bodyOf(dashboard, { shared: !dashboard.shared }) }, {
                     onSuccess: () => toast.success(dashboard.shared
                       ? dashboardsWording.text("dashboardView.onlyYouCanSeeThisToast")
-                      : `Shared with ${sharedWith}`),
+                      : dashboardsWording.text("dashboardView.sharedToast", { scope: scope.kind })),
                   });
                 }}>
-                  {dashboard.shared ? "Stop sharing" : "Share with team"}
+                  {dashboard.shared ? dashboardsWording.text("dashboardView.stopSharing") : dashboardsWording.text("dashboardView.shareWithTeam")}
                 </MenuItem>
-                <MenuItem icon={ICONS.pencil} onSelect={() => { close(); setDialog("rename"); }}>Rename</MenuItem>
-                <MenuItem icon={ICONS.copy} onSelect={() => { close(); handleDuplicate(); }}>Duplicate</MenuItem>
+                <MenuItem icon={ICONS.pencil} onSelect={() => { close(); setDialog("rename"); }}>
+                  {dashboardsWording.text("dashboardView.rename")}
+                </MenuItem>
+                <MenuItem icon={ICONS.copy} onSelect={() => { close(); handleDuplicate(); }}>
+                  {dashboardsWording.text("dashboardView.duplicate")}
+                </MenuItem>
                 <MenuSeparator />
                 <MenuItem icon={ICONS.trash} tone="danger" onSelect={() => { close(); setDialog("delete"); }}>
-                  Delete dashboard
+                  {dashboardsWording.text("dashboardView.deleteDashboard")}
                 </MenuItem>
               </>
             )}
@@ -191,20 +189,20 @@ export function DashboardView({
       {!dashboard.owned && (
         <Button variant="secondary" size="sm" loading={duplicate.isPending} onClick={handleDuplicate}>
           <Icon d={ICONS.copy} size={14} />
-          Duplicate to edit
+          {dashboardsWording.text("dashboardView.duplicateToEdit")}
         </Button>
       )}
       {editing && (
         <div className="flex items-center gap-2">
           <Button variant="secondary" size="sm" onClick={() => setLibraryDraft("library")}>
             <Icon d={ICONS.plus} size={14} />
-            Add chart
+            {dashboardsWording.text("common.addChart")}
           </Button>
           <Button variant="secondary" size="sm" onClick={() => setDraft(null)}>
-            Cancel
+            {dashboardsWording.text("dashboardView.cancel")}
           </Button>
           <Button size="sm" loading={save.isPending} onClick={handleSave}>
-            Save layout
+            {dashboardsWording.text("dashboardView.saveLayout")}
           </Button>
         </div>
       )}
@@ -250,7 +248,7 @@ export function DashboardView({
             {dashboard.owned && (
               <Button onClick={() => setLibraryDraft("library")}>
                 <Icon d={ICONS.plus} size={14} />
-                Add chart
+                {dashboardsWording.text("common.addChart")}
               </Button>
             )}
           </div>
@@ -262,7 +260,7 @@ export function DashboardView({
                 key: item.key,
                 layout: item.widget.layout,
                 limits: limitsFor(item.widget.chart),
-                label: item.widget.title || queryOf(item.widget.queryId)?.label || "Chart",
+                label: item.widget.title || queryOf(item.widget.queryId)?.label || dashboardsWording.text("dashboardView.chart"),
               }))}
               onChange={(layouts) => setDraft(relaid(items, layouts))}
             >
@@ -281,12 +279,12 @@ export function DashboardView({
                       editing ? (
                         <>
                           {queryOf(item.widget.queryId) && (
-                            <IconButton label="Edit chart" icon={ICONS.pencil} onClick={() => editChart(index)} />
+                            <IconButton label={dashboardsWording.text("dashboardView.editChart")} icon={ICONS.pencil} onClick={() => editChart(index)} />
                           )}
-                          <IconButton label="Remove chart" icon={ICONS.close} tone="danger" onClick={() => removeChart(index)} />
+                          <IconButton label={dashboardsWording.text("dashboardView.removeChart")} icon={ICONS.close} tone="danger" onClick={() => removeChart(index)} />
                         </>
                       ) : dashboard.owned && queryOf(item.widget.queryId) ? (
-                        <IconButton label="Edit chart" icon={ICONS.pencil} onClick={() => editChart(index)} />
+                        <IconButton label={dashboardsWording.text("dashboardView.editChart")} icon={ICONS.pencil} onClick={() => editChart(index)} />
                       ) : undefined
                     }
                   />
@@ -297,7 +295,7 @@ export function DashboardView({
               <button type="button" onClick={() => setLibraryDraft("library")}
                       className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-u-card border-[1.5px] border-dashed border-u-border-strong p-5 text-body font-medium text-u-text2 hover:border-u-accent-ring hover:text-u-accent">
                 <Icon d={ICONS.plus} size={15} />
-                Add chart
+                {dashboardsWording.text("common.addChart")}
               </button>
             )}
           </>
@@ -314,7 +312,10 @@ export function DashboardView({
             <ChartLibraryDrawer
               scope={scope}
               library={library}
-              onCountLabel={`${library.length} ready-made charts · ${items.length} on this dashboard`}
+              onCountLabel={dashboardsWording.text("dashboardView.libraryCountLine", {
+                libraryCount: library.length,
+                itemsCount: items.length,
+              })}
               initialDraft={libraryDraft === "library" ? null : libraryDraft}
               onCommit={handleCommit}
               onClose={() => setLibraryDraft(null)}
@@ -322,8 +323,8 @@ export function DashboardView({
           )}
           {dialog === "rename" && (
             <DashboardNameDialog
-              title="Rename dashboard"
-              submitLabel="Save"
+              title={dashboardsWording.text("dashboardView.renameDashboard")}
+              submitLabel={dashboardsWording.text("dashboardView.save")}
               initialName={dashboard.name}
               pending={save.isPending}
               onClose={() => setDialog(null)}
@@ -339,8 +340,8 @@ export function DashboardView({
           )}
           <ConfirmDialog
             open={dialog === "delete"}
-            title={`Delete “${dashboard.name}”?`}
-            confirmLabel="Delete dashboard"
+            title={dashboardsWording.text("dashboardView.deleteName", { name: dashboard.name })}
+            confirmLabel={dashboardsWording.text("dashboardView.deleteDashboard")}
             tone="danger"
             pending={remove.isPending}
             onClose={() => setDialog(null)}

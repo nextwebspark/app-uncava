@@ -7,8 +7,8 @@ import { typeInto } from "../../../test/noteEditor";
 import { NoteEditor, type NoteEditorProps } from "./NoteEditor";
 
 const team: TeammateOption[] = [
-  { userId: "u1", fullName: "Yara Haddad", avatarUrl: null, isMe: true, role: "Lead" },
-  { userId: "u3", fullName: "Sara Al-Mansour", avatarUrl: null, isMe: false, role: "Researcher" },
+  { userId: "u1", fullName: "Yara Haddad", avatarUrl: null, isMe: true, role: "LEAD" },
+  { userId: "u3", fullName: "Sara Al-Mansour", avatarUrl: null, isMe: false, role: "RESEARCHER" },
 ];
 
 function Harness(props: Partial<NoteEditorProps> & { onBody?: (body: string) => void }) {

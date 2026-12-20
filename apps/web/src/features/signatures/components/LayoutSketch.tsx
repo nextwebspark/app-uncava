@@ -6,7 +6,7 @@ import { signaturesWording } from "../wording";
  * signature itself, which the editor's preview draws once a layout is picked.
  */
 export function LayoutSketch({ layout, name, title }: { layout: SignatureLayout; name: string; title: string | null }) {
-  const role = title ?? "Your title";
+  const role = title ?? signaturesWording.text("layoutSketch.yourTitle");
   const photo = (
     <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-u-accent-tint font-mono text-meta font-semibold text-u-accent">
       {initialsOf(name)}
@@ -18,7 +18,7 @@ export function LayoutSketch({ layout, name, title }: { layout: SignatureLayout;
     <div aria-hidden="true" className="h-24 overflow-hidden rounded-u-chip border border-u-border bg-u-surface p-3 text-meta text-u-text2">
       {layout === "CUSTOM" ? (
         <>
-          <div>Kind regards,</div>
+          <div>{signaturesWording.text("layoutSketch.kindRegards")}</div>
           <div className="mt-1 font-semibold text-u-text">{name}</div>
           <div className="mt-1 italic text-u-text3">{signaturesWording.text("layoutSketch.writeItYourOwnWay")}</div>
         </>

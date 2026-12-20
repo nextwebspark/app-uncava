@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
 import type { Dashboard } from "../api/types";
+import { dashboardsWording } from "../wording";
 
 export const DASHBOARD_PARAM = "dashboard";
 
@@ -19,8 +20,10 @@ export function DashboardRailSection({
 }) {
   return (
     <div className="mt-3 border-t border-u-border pt-3 lg:mt-5 lg:pt-4">
-      <div className={cn("type-micro-label mx-2.5 mb-2", collapsed && "lg:hidden")}>Your dashboards</div>
-      <nav aria-label="Your dashboards" className="flex gap-0.5 overflow-x-auto lg:flex-col lg:overflow-visible">
+      <div className={cn("type-micro-label mx-2.5 mb-2", collapsed && "lg:hidden")}>
+        {dashboardsWording.text("common.yourDashboards")}
+      </div>
+      <nav aria-label={dashboardsWording.text("common.yourDashboards")} className="flex gap-0.5 overflow-x-auto lg:flex-col lg:overflow-visible">
         {dashboards.map((dashboard) => {
           const isActive = dashboard.id === activeId;
           return (
@@ -41,7 +44,7 @@ export function DashboardRailSection({
               <Icon d={ICONS.dashboard} className="flex-none" />
               <span className={cn("min-w-0 flex-1 truncate", collapsed && "lg:hidden")}>{dashboard.name}</span>
               {dashboard.shared && (
-                <span title={dashboard.owned ? "Shared with the team" : "Shared by a teammate"}
+                <span title={dashboard.owned ? dashboardsWording.text("dashboardRailSection.sharedWithTheTeam") : dashboardsWording.text("dashboardRailSection.sharedByATeammate")}
                       className={cn("flex-none text-u-text3", collapsed && "lg:hidden")}>
                   <Icon d={ICONS.team} size={13} />
                 </span>
@@ -52,15 +55,17 @@ export function DashboardRailSection({
         <button
           type="button"
           onClick={onNew}
-          aria-label="New dashboard"
-          title={collapsed ? "New dashboard" : undefined}
+          aria-label={dashboardsWording.text("common.newDashboard")}
+          title={collapsed ? dashboardsWording.text("common.newDashboard") : undefined}
           className={cn(
             "flex flex-none items-center gap-2.5 whitespace-nowrap rounded-u-control px-2.5 py-2 text-body text-u-accent transition hover:bg-u-raised",
             collapsed && "lg:justify-center",
           )}
         >
           <Icon d={ICONS.plus} className="flex-none" />
-          <span className={cn(collapsed && "lg:hidden")}>New dashboard</span>
+          <span className={cn(collapsed && "lg:hidden")}>
+            {dashboardsWording.text("common.newDashboard")}
+          </span>
         </button>
       </nav>
     </div>

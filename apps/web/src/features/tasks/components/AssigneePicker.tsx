@@ -5,6 +5,7 @@ import { cn } from "../../../lib/cn";
 import { useEscapeKey } from "../../../lib/useEscapeKey";
 import { teammateLabel, type TeammateOption } from "../lib/team";
 import { RolePill } from "./TaskBits";
+import { tasksWording } from "../wording";
 
 /**
  * Who a task goes to: the position's team, me pinned first, each drawn with their avatar and role. Never a
@@ -64,7 +65,7 @@ export function AssigneePicker({
       >
         {chosen && <Avatar id={chosen.userId} name={chosen.fullName} src={chosen.avatarUrl} size={compact ? "xs" : "sm"} />}
         <span id={`${labelId}-value`} className={cn("min-w-0 flex-1 truncate font-medium text-u-text", compact ? "text-note" : "text-body")}>
-          {chosen ? teammateLabel(chosen) : "Choose someone"}
+          {chosen ? teammateLabel(chosen) : tasksWording.text("assigneePicker.chooseSomeone")}
         </span>
         {chosen && !compact && <RolePill role={chosen.role} />}
         <Icon d={ICONS.chevronDown} size={14} className="flex-none text-u-text3" />

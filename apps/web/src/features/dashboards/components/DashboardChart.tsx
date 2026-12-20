@@ -95,7 +95,11 @@ function Columns({ result }: { result: ChartResult }) {
   if (result.labels.length === 0) return <Empty />;
   const max = Math.max(...result.values, 1);
   return (
-    <div role="img" aria-label={`${result.measure || "Count"} by ${result.dimension.toLowerCase()}`}
+    <div role="img" aria-label={dashboardsWording.text("dashboardChart.measureByDimension", {
+      measured: result.measure ? "yes" : "no",
+      measure: result.measure ?? "",
+      dimension: result.dimension.toLowerCase(),
+    })}
          className="mt-4 flex min-h-28 flex-[1_1_10rem] items-end gap-2">
       {result.labels.map((label, index) => (
         <div
@@ -188,7 +192,11 @@ function LineChart({ result, area }: { result: ChartResult; area: boolean }) {
   return (
     <div className="relative mt-3">
       <svg viewBox="0 0 560 200" className="block h-auto w-full overflow-visible" role="img"
-           aria-label={`${result.measure || "Count"} per ${result.dimension.toLowerCase()}`}>
+           aria-label={dashboardsWording.text("dashboardChart.measurePerDimension", {
+             measured: result.measure ? "yes" : "no",
+             measure: result.measure ?? "",
+             dimension: result.dimension.toLowerCase(),
+           })}>
         {grid.map((step) => (
           <line key={step} x1={LEFT} x2={550} y1={BASE - step * HEIGHT} y2={BASE - step * HEIGHT}
                 className="stroke-u-grid-line" strokeWidth={1} />
@@ -248,7 +256,9 @@ function StackedRows({ result }: { result: ChartResult }) {
                 <span className="text-u-text3">
                   {hidden
                     ? dashboardsWording.text("dashboardChart.fewerThanThreeRecorded")
-                    : `${formatFigure(totals[row])}${result.percent ? " recorded" : ""}`}
+                    : result.percent
+                      ? dashboardsWording.text("dashboardChart.figureRecorded", { figure: formatFigure(totals[row]) })
+                      : formatFigure(totals[row])}
                 </span>
               </div>
               {hidden ? (
@@ -283,10 +293,10 @@ function ResultTable({ result }: { result: ChartResult }) {
     columns = result.columns;
     rows = result.rows;
   } else if (result.shape === "MATRIX") {
-    columns = [result.dimension, ...result.series.map((series) => series.name), "Total"];
+    columns = [result.dimension, ...result.series.map((series) => series.name), dashboardsWording.text("dashboardChart.totalColumn")];
     rows = result.labels.map((label, row) =>
       result.suppressed[row]
-        ? [label, ...result.series.map(() => "—"), "Fewer than 3"]
+        ? [label, ...result.series.map(() => "—"), dashboardsWording.text("dashboardChart.fewerThanThreeColumn")]
         : [
             label,
             ...result.series.map((series) => formatFigure(series.values[row])),
@@ -294,12 +304,12 @@ function ResultTable({ result }: { result: ChartResult }) {
           ],
     );
   } else if (result.shape === "KPI" && result.kpi) {
-    columns = ["Figure", "Value"];
+    columns = [dashboardsWording.text("dashboardChart.figureColumn"), dashboardsWording.text("dashboardChart.valueColumn")];
     rows = [[result.kpi.sub, `${result.kpi.value}${result.kpi.unit}`]];
   } else {
     const total = result.values.reduce((sum, value) => sum + value, 0);
     const shares = result.shape === "CATEGORICAL";
-    columns = [result.dimension, result.measure || "Count", ...(shares && total ? ["Share"] : [])];
+    columns = [result.dimension, result.measure || dashboardsWording.text("dashboardChart.count"), ...(shares && total ? [dashboardsWording.text("dashboardChart.shareColumn")] : [])];
     rows = result.labels.map((label, index) => [
       label,
       formatFigure(result.values[index], result.unit),

@@ -8,10 +8,13 @@ import { assistantWording } from "../wording";
 
 function kindTagOf(kind: AssistantStarter["kind"], vocabulary: WorkspaceVocabulary): string {
   if (kind === "SECTOR") return vocabulary.sectorStarterTag;
-  return kind === "ADJACENT" ? "Adjacent · transferable talent" : "Similar size";
+  return kind === "ADJACENT" ? assistantWording.text("assistantStarters.adjacentTransferableTalent") : assistantWording.text("assistantStarters.similarSize");
 }
 
-const FALLBACK: AssistantStarter[] = [{ kind: "SECTOR", prompt: "Top 10 Retail companies" }];
+const FALLBACK: AssistantStarter[] = [{
+  kind: "SECTOR",
+  get prompt() { return assistantWording.text("assistantStarters.top10RetailCompanies"); },
+}];
 
 /**
  * The empty chat's suggestions, drawn from the hiring company — the firm in-house, the mandate's client
@@ -41,7 +44,11 @@ export function AssistantStarters({
         <p className="font-sans text-[13px] text-u-text2">
           {assistantWording.text("assistantStarters.findCompaniesForThisMandate")}
         </p>
-        <p className="mt-1 font-mono text-[11px] text-u-text3">Suggested from {vocabulary.hiringCompanyPossessive} sector</p>
+        <p className="mt-1 font-mono text-[11px] text-u-text3">
+          {assistantWording.text("assistantStarters.suggestedFromHiringCompanyPossessiveSector", {
+            hiringCompanyPossessive: vocabulary.hiringCompanyPossessive,
+          })}
+        </p>
       </div>
 
       {suggestions.isLoading ? (

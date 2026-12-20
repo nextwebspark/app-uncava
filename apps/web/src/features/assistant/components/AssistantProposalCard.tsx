@@ -13,9 +13,9 @@ import { assistantWording } from "../wording";
 const STAGE_BY_STATUS = new Map(TRIAGE_STAGES.map((stage) => [stage.status, stage]));
 
 const ACCEPT_LABELS: Record<TriageCompanyStatus, string> = {
-  inUniverse: "Universe",
-  shortlisted: "Shortlist",
-  declined: "Decline",
+  get inUniverse() { return assistantWording.text("assistantProposalCard.universe"); },
+  get shortlisted() { return assistantWording.text("assistantProposalCard.shortlist"); },
+  get declined() { return assistantWording.text("assistantProposalCard.decline"); },
 };
 
 /**
@@ -82,10 +82,17 @@ export function AssistantProposalCard({
                 disabled={Boolean(held)}
                 label={
                   namedStage
-                    ? `${company.companyName} is already ${namedStage.label}`
+                    ? assistantWording.text("assistantProposalCard.companyNameIsAlreadyLabel", {
+                      companyName: company.companyName,
+                      label: namedStage.label,
+                    })
                     : held
-                      ? `${company.companyName} is already in this mandate`
-                      : `Include ${company.companyName}`
+                      ? assistantWording.text("assistantProposalCard.companyNameIsAlreadyInThis", {
+                        companyName: company.companyName,
+                      })
+                      : assistantWording.text("assistantProposalCard.includeCompanyName", {
+                        companyName: company.companyName,
+                      })
                 }
                 onChange={() => toggle(key)}
               />
@@ -103,7 +110,7 @@ export function AssistantProposalCard({
                       href={`https://www.linkedin.com/company/${company.linkedinSlug}`}
                       target="_blank"
                       rel="noreferrer"
-                      title="Found on LinkedIn, not yet in the company universe"
+                      title={assistantWording.text("assistantProposalCard.foundOnLinkedInNotYet")}
                       className="ms-1.5 rounded bg-u-inferred-tint px-1 py-px align-middle font-mono text-[9.5px] font-normal text-u-inferred hover:underline"
                     >
                       LinkedIn
@@ -111,19 +118,23 @@ export function AssistantProposalCard({
                   )}
                   {held && (
                     <span
-                      title={namedStage ? `Already in this mandate as ${namedStage.label}` : "Already in this mandate"}
+                      title={namedStage ? assistantWording.text("assistantProposalCard.alreadyInThisMandateAs", { label: namedStage.label }) : assistantWording.text("assistantProposalCard.alreadyInThisMandate")}
                       className={cn(
                         "ms-1.5 rounded bg-u-raised px-1 py-px align-middle font-mono text-[9.5px] font-normal text-u-text2",
                         namedStage?.status === "declined" && "text-u-offlimits",
                       )}
                     >
-                      {namedStage?.label ?? "In mandate"}
+                      {namedStage?.label ?? assistantWording.text("assistantProposalCard.inMandate")}
                     </span>
                   )}
                 </p>
                 <p className="truncate font-mono text-[10.5px] text-u-text3">{meta(company)}</p>
                 {company.operates && company.operates !== company.companyName && (
-                  <p className="truncate font-sans text-[11px] text-u-text2">Operates {company.operates}</p>
+                  <p className="truncate font-sans text-[11px] text-u-text2">
+                    {assistantWording.text("assistantProposalCard.operatesLine", {
+                      operates: company.operates,
+                    })}
+                  </p>
                 )}
               </div>
             </li>
@@ -144,7 +155,7 @@ export function AssistantProposalCard({
               type="button"
               disabled={filing || ticked.length === 0}
               onClick={() => onAccept(ticked, stage.status)}
-              title={`File the selected companies as ${stage.label}`}
+              title={assistantWording.text("assistantProposalCard.fileTheSelectedCompaniesAs", { label: stage.label })}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-md border border-u-border-strong bg-u-surface px-2.5 py-1.5 font-sans text-[11.5px] font-medium transition disabled:opacity-40",
                 stage.status === "declined"
@@ -164,30 +175,32 @@ export function AssistantProposalCard({
 
 /** One sentence for what was filed, shared with the toast so the two never drift apart. */
 export function outcomeLine(outcome: ProposalOutcome): string {
-  const stage = TRIAGE_STAGES.find((one) => one.status === (outcome.status ?? "inUniverse"));
-  const filed = `${outcome.added} ${outcome.added === 1 ? "company" : "companies"} filed to ${stage?.label ?? "In universe"}`;
-  return outcome.skipped > 0 ? `${filed}, ${outcome.skipped} already in this mandate` : filed;
+  const stage = TRIAGE_STAGES.find((one) => one.status === (outcome.status ?? "inUniverse")) ?? TRIAGE_STAGES[0];
+  return assistantWording.text("assistantProposalCard.outcomeLine", {
+    added: outcome.added,
+    label: stage.label,
+    skipped: outcome.skipped,
+  });
 }
 
 /** "6 suggested · 2 already in this position · 3 from LinkedIn", per the mockup's line under the title. */
 export function compositionLine(companies: ProposedCompany[]): string {
   const held = companies.filter((company) => company.stage).length;
   const researched = companies.filter((company) => !company.apolloAccountId).length;
-  return [
-    `${companies.length} suggested`,
-    held > 0 ? `${held} already in this position` : null,
-    researched > 0 ? `${researched} from LinkedIn` : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  return assistantWording.text("assistantProposalCard.compositionLine", { count: companies.length, held, researched });
 }
 
 /** `!= null` because zero is a real headcount. */
 function meta(company: ProposedCompany): string {
-  const staff = company.employees != null ? `${formatNumber(company.employees)} staff` : "unknown";
-  return [company.country, staff].filter(Boolean).join(" · ");
+  return assistantWording.text("assistantProposalCard.companyMeta", {
+    located: company.country ? "yes" : "no",
+    country: company.country ?? "",
+    known: company.employees != null ? "yes" : "no",
+    employees: company.employees ?? 0,
+    staff: company.employees != null ? formatNumber(company.employees) : "",
+  });
 }
 
 function acceptCountLabel(count: number): string {
-  return count === 0 ? "Nothing selected" : `File ${count} ${count === 1 ? "company" : "companies"} as`;
+  return count === 0 ? assistantWording.text("common.nothingSelected") : assistantWording.text("assistantProposalCard.fileCompaniesAs", { count });
 }

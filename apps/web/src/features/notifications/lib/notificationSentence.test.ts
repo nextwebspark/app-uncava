@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { NotificationResponse } from "../api/types";
-import { namesLine, sentenceOf, type NotificationSentence } from "./notificationSentence";
+import { sentenceOf, type NotificationSentence } from "./notificationSentence";
+import { notificationsWording } from "../wording";
 
 const NOW = new Date(2026, 9, 14, 15, 0);
 
@@ -31,8 +32,8 @@ function aNotification(overrides: Partial<NotificationResponse> = {}): Notificat
 
 /** The sentence as a reader sees it, names in **bold** and muted asides in _underscores_. */
 function spoken(sentence: NotificationSentence): string {
-  const body = sentence.parts
-    .map((part) => (part.strong ? `**${part.text}**` : part.muted ? `_${part.text}_` : part.text))
+  const body = notificationsWording
+    .rich(sentence.key, sentence.values, { b: (chunks) => `**${chunks.join("")}**`, muted: (chunks) => `_${chunks.join("")}_` })
     .join("");
   return sentence.where ? `${body} · ${sentence.where}` : body;
 }
@@ -150,19 +151,21 @@ describe("sentenceOf", () => {
   });
 });
 
-describe("namesLine", () => {
+describe("a grouped reply's names", () => {
+  const names = (list: string[], count: number) =>
+    say({ kind: "outreach_replied", actor: null, count, names: list, taskId: null, projectTitle: "P" });
+
   it("names two and counts the others", () => {
-    expect(namesLine(["A", "B", "C"], 3)).toBe("A, B and 1 other");
-    expect(namesLine(["A", "B", "C", "D"], 5)).toBe("A, B and 3 others");
+    expect(names(["A", "B", "C"], 3)).toBe("**3 replies** on **P** — A, B and 1 other");
+    expect(names(["A", "B", "C", "D"], 5)).toBe("**5 replies** on **P** — A, B and 3 others");
   });
 
-  it("joins two names with and, and says one alone", () => {
-    expect(namesLine(["A", "B"], 2)).toBe("A and B");
-    expect(namesLine(["A"], 1)).toBe("A");
+  it("joins two names with and", () => {
+    expect(names(["A", "B"], 2)).toBe("**2 replies** on **P** — A and B");
   });
 
   it("counts replies past the names it was sent, so the total still adds up", () => {
-    expect(namesLine(["A"], 3)).toBe("A and 2 others");
-    expect(namesLine([], 3)).toBe("");
+    expect(names(["A"], 3)).toBe("**3 replies** on **P** — A and 2 others");
+    expect(names([], 3)).toBe("**3 replies** on **P**");
   });
 });

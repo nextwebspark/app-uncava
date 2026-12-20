@@ -9,6 +9,7 @@ import * as notificationsApi from "../api/notificationsApi";
 import { unreadBadgeOf } from "../lib/notificationView";
 import { useNotificationStream } from "../lib/useNotificationStream";
 import { NotificationPanel } from "./NotificationPanel";
+import { notificationsWording } from "../wording";
 
 /** While the stream is down the count is asked for on a timer instead, so the bell is never stale for long. */
 const POLL_WITHOUT_STREAM_MS = 60_000;
@@ -54,10 +55,10 @@ export function NotificationBell() {
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((wasOpen) => !wasOpen)}
-        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
+        aria-label={unreadCount > 0 ? notificationsWording.text("notificationBell.label", { unreadCount }) : notificationsWording.text("notificationBell.notifications")}
         aria-haspopup="dialog"
         aria-expanded={open}
-        title="Notifications"
+        title={notificationsWording.text("notificationBell.notifications")}
         className={cn(
           "relative grid size-8 place-items-center rounded-lg transition hover:bg-u-raised hover:text-u-text",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-u-accent",

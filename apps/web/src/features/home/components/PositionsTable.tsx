@@ -39,21 +39,25 @@ export function PositionsTable({
 
   return (
     <HomeCard
-      title="Your positions"
+      title={homeWording.text("common.yourPositions")}
       badge={
         <span className="flex items-center gap-2 text-note font-normal">
-          {positions.length > 0 && <span className="text-u-text3">{positions.length} active</span>}
+          {positions.length > 0 && <span className="text-u-text3">
+            {homeWording.text("positionsTable.activeCount", {
+              positionsCount: positions.length,
+            })}
+          </span>}
           {atRisk > 0 && (
             <>
               <span aria-hidden="true" className="text-u-text3">·</span>
-              <span className="text-u-signal">{atRisk} at risk</span>
+              <span className="text-u-signal">{homeWording.text("positionsTable.atRiskCount", { atRisk })}</span>
             </>
           )}
         </span>
       }
       aside={
         <Link to="/positions" className="inline-flex items-center gap-1 text-note font-medium text-u-accent hover:underline">
-          View all positions
+          {homeWording.text("positionsTable.viewAllPositions")}
           <Icon d={ICONS.arrowRight} size={12} />
         </Link>
       }
@@ -62,7 +66,7 @@ export function PositionsTable({
         <>
           <span className="text-u-text3">{homeWording.text("positionsTable.showingPositionsYouAreOn")}</span>
           <Link to="/dashboards" className="ml-auto font-medium text-u-accent hover:underline">
-            View dashboards
+            {homeWording.text("positionsTable.viewDashboards")}
           </Link>
         </>
         )
@@ -76,21 +80,25 @@ export function PositionsTable({
           action={
             <Button size="sm" onClick={onNewPosition}>
               <Icon d={ICONS.plus} size={14} />
-              New position
+              {homeWording.text("common.newPosition")}
             </Button>
           }
         />
       ) : (
-        <div role="table" aria-label="Positions">
+        <div role="table" aria-label={homeWording.text("positionsTable.positions")}>
           <div
             role="row"
             className={cn("hidden gap-4 border-y border-u-border px-5 py-2 type-micro-label text-u-text3 md:grid", COLUMNS)}
           >
-            <span role="columnheader">Position / {vocabulary.unit}</span>
-            <span role="columnheader">Stage</span>
-            <span role="columnheader">Health</span>
-            <span role="columnheader">Next milestone</span>
-            <span role="columnheader">Due</span>
+            <span role="columnheader">
+              {homeWording.text("positionsTable.positionUnit", {
+                unit: vocabulary.unit,
+              })}
+            </span>
+            <span role="columnheader">{homeWording.text("positionsTable.stage")}</span>
+            <span role="columnheader">{homeWording.text("positionsTable.health")}</span>
+            <span role="columnheader">{homeWording.text("positionsTable.nextMilestone")}</span>
+            <span role="columnheader">{homeWording.text("positionsTable.due")}</span>
           </div>
           {rows.map((project, index) => {
             const milestone = nextMilestoneOf(project, today);

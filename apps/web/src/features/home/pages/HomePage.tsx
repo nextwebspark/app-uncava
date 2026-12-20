@@ -33,7 +33,6 @@ import { attentionOf, isTodayAgendaOf, needsYouOf } from "../lib/needsYou";
 import { todayEventsOf } from "../lib/today";
 import { homeWording } from "../wording";
 
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
 function HomeHeader({ firstName, summary, action }: { firstName: string | undefined; summary: string; action?: React.ReactNode }) {
   const now = new Date();
@@ -188,10 +187,10 @@ function StaffHome({ projects, header }: { projects: Project[]; header: HeaderFn
     needsPending || needsRefused
       ? null
       : lines.length === 0
-        ? "Nothing needs your attention"
-        : `${plural(lines.length, "action needs", "actions need")} attention`,
-    todayPending || todayRefused ? null : events.length === 0 ? "Nothing on today's calendar" : `${plural(events.length, "event", "events")} today`,
-    active.length === 0 ? "No positions yet" : plural(active.length, "active position", "active positions"),
+        ? homeWording.text("homePage.nothingNeedsYourAttention")
+        : homeWording.text("homePage.attentionCount", { count: lines.length }),
+    todayPending || todayRefused ? null : events.length === 0 ? homeWording.text("homePage.nothingOnTodaysCalendar") : homeWording.text("homePage.eventsToday", { count: events.length }),
+    homeWording.text("homePage.activePositions", { count: active.length }),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -266,7 +265,7 @@ function ClientHome({ projects, header }: { projects: Project[]; header: HeaderF
           }
         />
       ) : (
-        <section aria-label="Your positions" className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <section aria-label={homeWording.text("common.yourPositions")} className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {live.map((project) => {
             const reached = steps.indexOf(project.stage === "LOCKED" ? "UNIVERSE" : project.stage === "CLOSED" ? "DELIVERED" : project.stage);
             return (
@@ -286,8 +285,14 @@ function ClientHome({ projects, header }: { projects: Project[]; header: HeaderF
                 </span>
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-note text-u-text2">
                   <StagePill stage={project.stage} />
-                  <span>{project.candidates > 0 ? plural(project.candidates, "executive", "executives") : plural(project.companies, "company", "companies")}</span>
-                  {project.targetDate && <span className="ml-auto text-u-text3">Due {formatShortDate(project.targetDate)}</span>}
+                  <span>{project.candidates > 0
+                    ? homeWording.text("homePage.executivesCount", { count: project.candidates })
+                    : homeWording.text("homePage.companiesCount", { count: project.companies })}</span>
+                  {project.targetDate && <span className="ml-auto text-u-text3">
+                    {homeWording.text("homePage.dueShortDate", {
+                      shortDate: formatShortDate(project.targetDate) ?? "",
+                    })}
+                  </span>}
                 </span>
               </Link>
             );
@@ -306,36 +311,46 @@ function SetUpHome({ header }: { header: HeaderFn }) {
   const { data: clients = [] } = useQuery({ queryKey: clientsApi.CLIENTS_KEY, queryFn: clientsApi.clients });
   const steps: { title: string; body: string; action: React.ReactNode }[] = [
     {
-      title: "Open your first position",
+      title: homeWording.text("homePage.openYourFirstPosition"),
       body: homeWording.text("homePage.dropInTheBriefAnd"),
       action: (
         <Button size="sm" onClick={() => setModalOpen(true)}>
-          New position
+          {homeWording.text("common.newPosition")}
         </Button>
       ),
     },
     {
-      title: "Connect your mailbox",
+      title: homeWording.text("homePage.connectYourMailbox"),
       body: homeWording.text("homePage.repliesAndFollowUpsReach"),
-      action: <Link to="/settings/integrations" className={buttonClassName("secondary", "px-3.5 py-1.5 text-note")}>Connect</Link>,
+      action: <Link to="/settings/integrations" className={buttonClassName("secondary", "px-3.5 py-1.5 text-note")}>
+        {homeWording.text("homePage.connect")}
+      </Link>,
     },
     {
-      title: "Invite your team",
+      title: homeWording.text("homePage.inviteYourTeam"),
       body: homeWording.text("homePage.leadsAndResearchersEachGet"),
-      action: <Link to="/team" className={buttonClassName("secondary", "px-3.5 py-1.5 text-note")}>Invite</Link>,
+      action: <Link to="/team" className={buttonClassName("secondary", "px-3.5 py-1.5 text-note")}>
+        {homeWording.text("homePage.invite")}
+      </Link>,
     },
     {
-      title: `Add your ${vocabulary.unitsLower}`,
+      title: homeWording.text("homePage.addYourUnitsLower", { unitsLower: vocabulary.unitsLower }),
       body: homeWording.text("homePage.eachPositionBelongsToOne", { unitLower: vocabulary.unitLower }),
-      action: <Link to="/clients" className={buttonClassName("secondary", "px-3.5 py-1.5 text-note")}>Add</Link>,
+      action: <Link to="/clients" className={buttonClassName("secondary", "px-3.5 py-1.5 text-note")}>
+        {homeWording.text("homePage.add")}
+      </Link>,
     },
   ];
   return (
     <>
       {header(homeWording.text("homePage.aNewWorkspaceReadyTo"))}
-      <section aria-label={`Set up ${user?.workspace?.name ?? ""}`} className="overflow-hidden rounded-u-card border border-u-border-strong bg-u-surface">
+      <section aria-label={homeWording.text("homePage.setUpName", { name: user?.workspace?.name ?? "" })} className="overflow-hidden rounded-u-card border border-u-border-strong bg-u-surface">
         <div className="border-b border-u-border px-4 py-3.5">
-          <h2 className="text-body font-semibold">Set up {user?.workspace?.name}</h2>
+          <h2 className="text-body font-semibold">
+            {homeWording.text("homePage.setUpName", {
+              name: user?.workspace?.name ?? "",
+            })}
+          </h2>
           <p className="mt-0.5 text-note text-u-text3">{homeWording.text("homePage.onceAPositionIsOpen")}</p>
         </div>
         <ol>

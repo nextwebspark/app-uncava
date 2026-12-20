@@ -3,6 +3,7 @@ import { Icon } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
 import type { NoteFormat } from "../lib/noteFormat";
 import { NoteText } from "./NoteText";
+import { notesWording } from "../wording";
 
 /** About eight lines of a card's 13px body: enough to judge a note by without one note burying the list. */
 const COLLAPSED_MAX_PX = 160;
@@ -74,7 +75,7 @@ export function ClampedNoteText({
             onClick={expanded ? collapse : () => setExpanded(true)}
             className="font-medium text-u-accent transition hover:underline"
           >
-            {expanded ? "Show less" : "Show more"}
+            {expanded ? notesWording.text("clampedNoteText.showLess") : notesWording.text("clampedNoteText.showMore")}
           </button>
           {onOpen && (
             <button
@@ -83,7 +84,7 @@ export function ClampedNoteText({
               className="ms-auto flex items-center gap-1 text-u-text3 transition hover:text-u-text"
             >
               <Icon d={OPEN_GLYPH} size={11} />
-              Open
+              {notesWording.text("clampedNoteText.open")}
             </button>
           )}
         </div>

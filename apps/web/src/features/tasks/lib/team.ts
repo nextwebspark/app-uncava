@@ -1,6 +1,7 @@
 import type { TeamMember } from "../../projects/api/types";
 import type { TaskPerson } from "../api/types";
 import { compareWords } from "../../../lib/language/format";
+import { tasksWording } from "../wording";
 
 /** Someone a task can be assigned to, or a note can mention: a staff seat on the position. */
 export interface TeammateOption {
@@ -8,7 +9,9 @@ export interface TeammateOption {
   fullName: string;
   avatarUrl: string | null;
   isMe: boolean;
-  role: "Lead" | "Researcher" | null;
+  role: "LEAD" | "RESEARCHER" | null;
+  /** No name on record: `fullName` is the "Someone" stand-in, which a sentence says through its own select. */
+  unnamed?: true;
 }
 
 export interface Viewer {
@@ -37,7 +40,7 @@ export function teammatesOf(
       fullName: member.fullName,
       avatarUrl: member.avatarUrl,
       isMe: member.userId === viewer?.id,
-      role: member.projectRoles.includes("LEAD") ? "Lead" : "Researcher",
+      role: member.projectRoles.includes("LEAD") ? "LEAD" : "RESEARCHER",
     }));
   const mine = staff.find((option) => option.isMe);
   const me: TeammateOption[] = viewer
@@ -46,16 +49,17 @@ export function teammatesOf(
   const others = staff.filter((option) => !option.isMe);
   const listed = [
     ...me,
-    ...others.filter((option) => option.role === "Lead").sort(byName),
-    ...others.filter((option) => option.role === "Researcher").sort(byName),
+    ...others.filter((option) => option.role === "LEAD").sort(byName),
+    ...others.filter((option) => option.role === "RESEARCHER").sort(byName),
   ];
   if (keep && !listed.some((option) => option.userId === keep.userId)) {
     listed.push({
       userId: keep.userId,
-      fullName: keep.fullName ?? "Someone",
+      fullName: keep.fullName ?? tasksWording.text("team.someone"),
       avatarUrl: keep.avatarUrl,
       isMe: false,
       role: null,
+      ...(keep.fullName ? {} : { unnamed: true as const }),
     });
   }
   return listed;
@@ -63,7 +67,7 @@ export function teammatesOf(
 
 /** "Me · Yara Haddad" for the viewer, the name alone for anyone else. */
 export function teammateLabel(option: TeammateOption): string {
-  return option.isMe ? `Me · ${option.fullName}` : option.fullName;
+  return option.isMe ? tasksWording.text("team.meFullName", { fullName: option.fullName }) : option.fullName;
 }
 
 export function firstNameOf(fullName: string): string {

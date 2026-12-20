@@ -82,7 +82,7 @@ function NextActionLoader({
   onCompleted?: () => void;
 }) {
   const editing = Boolean(target.taskId);
-  const heading = editing ? "Edit next action" : "Set next action";
+  const heading = editing ? tasksWording.text("nextActionModal.editNextAction") : tasksWording.text("common.setNextAction");
   const tasks = useQuery({
     queryKey: tasksApi.CANDIDATE_TASKS_KEY(target.projectId, target.candidateId),
     queryFn: ({ signal }) => tasksApi.getCandidateTasks(target.projectId, target.candidateId, signal),
@@ -233,11 +233,12 @@ function NextActionForm({
     },
     onSuccess: () => {
       if (notifies && assignee) succeed(tasksWording.text("nextActionModal.assignedToTheyveBeenNotifiedToast", {
+        named: assignee.unnamed ? "no" : "yes",
         fullName: assignee.fullName,
       }));
       else if (editing) succeed(tasksWording.text("nextActionModal.nextActionSavedToast"));
       else succeed(tasksWording.text("nextActionModal.nextActionSetDueToast", {
-        due: formatInstantDateTime(dueAt),
+        due: formatInstantDateTime(dueAt) ?? "",
       }));
     },
     onError: fail,
@@ -275,7 +276,7 @@ function NextActionForm({
 
   const busy = save.isPending || complete.isPending || remove.isPending || reopen.isPending;
   const canSave = !readOnly && !busy && title.trim().length > 0 && dueAt !== null && assignee !== null;
-  const saveLabel = notifies && assignee ? `Save & notify ${firstNameOf(assignee.fullName)}` : "Save";
+  const saveLabel = notifies && assignee ? tasksWording.text("nextActionModal.saveNotifyFirstName", { named: assignee.unnamed ? "no" : "yes", firstName: firstNameOf(assignee.fullName) }) : tasksWording.text("nextActionModal.save");
 
   return (
     <Modal
@@ -304,7 +305,7 @@ function NextActionForm({
               loading={reopen.isPending}
               onClick={() => reopen.mutate()}
             >
-              Reopen
+              {tasksWording.text("nextActionModal.reopen")}
             </Button>
           )}
           {editing && (
@@ -319,14 +320,14 @@ function NextActionForm({
                   onClick={() => complete.mutate()}
                 >
                   <Icon d={ICONS.check} size={14} />
-                  Mark done
+                  {tasksWording.text("nextActionModal.markDone")}
                 </Button>
               )}
               {task.status !== "cancelled" && (
                 <button
                   type="button"
-                  aria-label="Delete task"
-                  title="Delete task"
+                  aria-label={tasksWording.text("nextActionModal.deleteTask")}
+                  title={tasksWording.text("nextActionModal.deleteTask")}
                   disabled={!task.editable || busy}
                   onClick={() => remove.mutate()}
                   className="grid size-10 flex-none place-items-center rounded-u-control border border-u-border-strong text-u-text3 transition hover:border-u-offlimits hover:text-u-offlimits disabled:opacity-50"
@@ -338,7 +339,7 @@ function NextActionForm({
           )}
           <span className="flex-1" />
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {tasksWording.text("nextActionModal.cancel")}
           </Button>
           <Button type="submit" disabled={!canSave} loading={save.isPending}>
             {saveLabel}
@@ -348,10 +349,10 @@ function NextActionForm({
     >
       <div className="flex flex-col gap-4 pb-2">
         <div className="relative flex flex-col gap-1.5">
-          <FieldLabel>What needs doing</FieldLabel>
+          <FieldLabel>{tasksWording.text("nextActionModal.whatNeedsDoing")}</FieldLabel>
           <Input
             role="combobox"
-            aria-label="What needs doing"
+            aria-label={tasksWording.text("nextActionModal.whatNeedsDoing")}
             aria-expanded={showList}
             aria-controls={listId}
             aria-autocomplete="list"
@@ -360,7 +361,7 @@ function NextActionForm({
             maxLength={200}
             disabled={readOnly}
             value={title}
-            placeholder="Pick a preset or type your own…"
+            placeholder={tasksWording.text("nextActionModal.pickAPresetOrType")}
             className="font-sans text-body"
             onChange={(event) => {
               setTitle(event.target.value);
@@ -384,7 +385,7 @@ function NextActionForm({
               onMouseDown={(event) => event.preventDefault()}
               className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-y-auto rounded-u-chip border border-u-border-strong bg-u-surface p-1 shadow-u-e3"
             >
-              <ul id={listId} role="listbox" aria-label="Presets">
+              <ul id={listId} role="listbox" aria-label={tasksWording.text("nextActionModal.presets")}>
                 {options.map((option, index) => {
                   const active = index === list.active;
                   const optionProps = {
@@ -402,8 +403,12 @@ function NextActionForm({
                     return (
                       <li key="free" {...optionProps} className={cn(optionProps.className, "mb-1 border-b border-u-border")}>
                         <Icon d={ICONS.pencil} size={13} className="flex-none text-u-text3" />
-                        <span className="min-w-0 flex-1 truncate">Use “{title.trim()}”</span>
-                        <span className="text-meta text-u-text3">Your own</span>
+                        <span className="min-w-0 flex-1 truncate">
+                          {tasksWording.text("nextActionModal.useTitle", {
+                            title: title.trim(),
+                          })}
+                        </span>
+                        <span className="text-meta text-u-text3">{tasksWording.text("nextActionModal.yourOwn")}</span>
                       </li>
                     );
                   }
@@ -415,7 +420,7 @@ function NextActionForm({
                     <Fragment key={preset.id}>
                       {firstPreset && (
                         <li role="presentation" className="type-micro-label px-2 pb-0.5 pt-1 font-mono text-u-text3">
-                          Presets
+                          {tasksWording.text("nextActionModal.presets")}
                         </li>
                       )}
                       <li {...optionProps}>
@@ -435,12 +440,12 @@ function NextActionForm({
                 </p>
               )}
               <p className="mt-1 border-t border-u-border px-2 pb-1 pt-1.5 text-meta text-u-text3">
-                Presets are your workspace's
+                {tasksWording.text("nextActionModal.presetsAreYourWorkspaces")}
                 {managesPresets && (
                   <>
                     {" · "}
                     <Link to="/settings/task-presets" className="text-u-text2 hover:text-u-text">
-                      Manage in Settings
+                      {tasksWording.text("nextActionModal.manageInSettings")}
                     </Link>
                   </>
                 )}
@@ -450,14 +455,14 @@ function NextActionForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <FieldLabel>Type</FieldLabel>
+          <FieldLabel>{tasksWording.text("nextActionModal.type")}</FieldLabel>
           <KindChips value={kind} onChange={setKind} disabled={readOnly} />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <FieldLabel>Assign to</FieldLabel>
+          <FieldLabel>{tasksWording.text("nextActionModal.assignTo")}</FieldLabel>
           <AssigneePicker
-            label="Assign to"
+            label={tasksWording.text("nextActionModal.assignTo")}
             options={teammates}
             value={assigneeId}
             onChange={setAssigneeId}
@@ -471,7 +476,7 @@ function NextActionForm({
                     onClick={onClose}
                     className="font-medium text-u-accent hover:underline"
                   >
-                    Not here? Add to team →
+                    {tasksWording.text("nextActionModal.notHereAddToTeam")}
                   </Link>
                 )}
               </>
@@ -480,16 +485,16 @@ function NextActionForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <FieldLabel>Due</FieldLabel>
+          <FieldLabel>{tasksWording.text("nextActionModal.due")}</FieldLabel>
           <div className="grid grid-cols-[1fr_120px] gap-2.5">
             <DateInput
-              ariaLabel="Due date"
+              ariaLabel={tasksWording.text("nextActionModal.dueDate")}
               disabled={readOnly}
               value={due.date}
               onChange={(date) => setDue((current) => ({ ...current, date }))}
             />
             <TimeInput
-              ariaLabel="Due time"
+              ariaLabel={tasksWording.text("nextActionModal.dueTime")}
               disabled={readOnly}
               value={due.time}
               onChange={(time) => setDue((current) => ({ ...current, time }))}
@@ -520,21 +525,26 @@ function NextActionForm({
           </div>
           {dueAt && (
             <span className="text-meta text-u-text2">
-              Due {formatInstantDateTime(dueAt)} · {zoneCityLabel(viewerTimeZone())}
+              {tasksWording.text("nextActionModal.dueLine", {
+                instantDateTime: formatInstantDateTime(dueAt) ?? "",
+                zoneCityLabel: zoneCityLabel(viewerTimeZone()),
+              })}
             </span>
           )}
         </div>
 
         <label className="flex flex-col gap-1.5">
           <FieldLabel>
-            Detail <span className="font-normal">Optional</span>
+            {tasksWording.rich("nextActionModal.detailLabel", {}, {
+              span: (chunks) => <span className="font-normal">{chunks}</span>,
+            })}
           </FieldLabel>
           <Input
-            aria-label="Detail"
+            aria-label={tasksWording.text("nextActionModal.detail")}
             maxLength={500}
             disabled={readOnly}
             value={detail}
-            placeholder="e.g. Ask about notice period"
+            placeholder={tasksWording.text("nextActionModal.detailPlaceholder")}
             className="font-sans"
             onChange={(event) => setDetail(event.target.value)}
           />
@@ -544,8 +554,9 @@ function NextActionForm({
           <p className="flex items-start gap-2 text-note text-u-text2">
             <Icon d={BELL_ICON} size={14} className="mt-0.5 flex-none" />
             <span>
-              <b className="font-semibold text-u-text">{assignee.fullName}</b> is told in the app, and by email if
-              it's still unread after 10 minutes.
+              {tasksWording.rich("nextActionModal.assigneeIsTold", { named: assignee.unnamed ? "no" : "yes", fullName: assignee.fullName }, {
+                b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+              })}
             </span>
           </p>
         )}
@@ -564,7 +575,7 @@ function NextActionForm({
         )}
         <p className="flex items-center gap-2 text-meta text-u-text3">
           <Icon d={ICONS.lock} size={13} className="flex-none" />
-          Internal team only · {vocabulary.contacts} never see tasks
+          {tasksWording.text("nextActionModal.internalTeamOnlyContactsNever", { contacts: vocabulary.contacts })}
         </p>
         {error && (
           <p role="alert" className="text-note text-u-offlimits">
@@ -595,7 +606,7 @@ function KindChips({
     onChange,
   );
   return (
-    <div ref={keys.ref} role="radiogroup" aria-label="Type" onKeyDown={keys.onKeyDown} className="flex flex-wrap gap-1.5">
+    <div ref={keys.ref} role="radiogroup" aria-label={tasksWording.text("nextActionModal.type")} onKeyDown={keys.onKeyDown} className="flex flex-wrap gap-1.5">
       {TASK_KINDS.map((option) => {
         const on = option.value === value;
         return (

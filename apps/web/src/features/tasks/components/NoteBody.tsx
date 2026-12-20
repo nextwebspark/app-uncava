@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { Avatar } from "../../../components/ui/Avatar";
 import { cn } from "../../../lib/cn";
 import { parseNoteBody, type Mention } from "../lib/mentions";
+import { tasksWording } from "../wording";
 
 /** A note's words with its mentions drawn as chips — never the raw token. */
 export function NoteBody({ body, className }: { body: string; className?: string }) {
@@ -41,7 +42,7 @@ export function MentionChip({
       {onRemove && (
         <button
           type="button"
-          aria-label={`Remove @${name}`}
+          aria-label={tasksWording.text("noteBody.removeName", { name })}
           onClick={onRemove}
           className="ps-0.5 opacity-70 hover:opacity-100"
         >

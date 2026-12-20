@@ -16,7 +16,7 @@ export function SaveAsTemplateDialog({
   open,
   subject,
   buildBody,
-  title = "Save as template",
+  title = emailTemplatesWording.text("common.saveAsTemplate"),
   subtitle = emailTemplatesWording.text("saveAsTemplateDialog.theWordsAsWrittenVariables"),
   refusal = null,
   onClose,
@@ -68,11 +68,11 @@ export function SaveAsTemplateDialog({
       footer={
         <>
           <Button variant="secondary" size="md" onClick={close}>
-            {refusal ? "Close" : "Cancel"}
+            {refusal ? emailTemplatesWording.text("saveAsTemplateDialog.close") : emailTemplatesWording.text("saveAsTemplateDialog.cancel")}
           </Button>
           {!refusal && (
             <Button size="md" disabled={!name.trim()} loading={save.isPending} onClick={() => save.mutate()}>
-              Save template
+              {emailTemplatesWording.text("common.saveTemplate")}
             </Button>
           )}
         </>
@@ -84,12 +84,12 @@ export function SaveAsTemplateDialog({
         </p>
       ) : (
         <>
-          <Field label="Name">
+          <Field label={emailTemplatesWording.text("saveAsTemplateDialog.name")}>
             <Input
               autoFocus
               value={name}
               maxLength={NAME_MAX_LENGTH}
-              placeholder="Thanks — let's find a time"
+              placeholder={emailTemplatesWording.text("common.thanksLetsFindATime")}
               onChange={(event) => setName(event.target.value)}
               onKeyDown={(event) => {
                 // Not a form: the composer may sit in another dialog, and a submit bubbles through portals to its form.
@@ -98,9 +98,11 @@ export function SaveAsTemplateDialog({
             />
           </Field>
           <div className="flex items-start gap-2.5">
-            <Toggle checked={shared} onChange={setShared} label="Share with workspace" />
+            <Toggle checked={shared} onChange={setShared} label={emailTemplatesWording.text("common.shareWithWorkspace")} />
             <span>
-              <span className="block text-body font-medium text-u-text">Share with workspace</span>
+              <span className="block text-body font-medium text-u-text">
+                {emailTemplatesWording.text("common.shareWithWorkspace")}
+              </span>
               <span className="mt-0.5 block text-note text-u-text3">
                 {emailTemplatesWording.text("saveAsTemplateDialog.everyoneOnTheTeamCan")}
               </span>

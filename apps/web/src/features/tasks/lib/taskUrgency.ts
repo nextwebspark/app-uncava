@@ -1,5 +1,6 @@
 import { describeDue } from "../../../lib/format";
 import type { TaskResponse } from "../api/types";
+import { tasksWording } from "../wording";
 
 export type TaskUrgency = "overdue" | "today" | "upcoming";
 
@@ -10,9 +11,9 @@ export interface TaskUrgencyGroup {
 }
 
 const GROUPS: readonly { urgency: TaskUrgency; label: string }[] = [
-  { urgency: "overdue", label: "Overdue" },
-  { urgency: "today", label: "Today" },
-  { urgency: "upcoming", label: "Upcoming" },
+  { urgency: "overdue", get label() { return tasksWording.text("taskUrgency.overdue"); } },
+  { urgency: "today", get label() { return tasksWording.text("taskUrgency.today"); } },
+  { urgency: "upcoming", get label() { return tasksWording.text("taskUrgency.upcoming"); } },
 ];
 
 /** Open tasks in the groups a reader triages by, keeping the server's soonest-first order within each. */
