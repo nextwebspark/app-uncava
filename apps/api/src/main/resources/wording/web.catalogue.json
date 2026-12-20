@@ -2290,6 +2290,13 @@
       "text": "Why: {reason}"
     },
     {
+      "key": "candidates.activityPresentation.aboutSection",
+      "page": "Candidates",
+      "area": "Activity card",
+      "kind": "control",
+      "text": "About"
+    },
+    {
       "key": "candidates.activityPresentation.aboutThePerson",
       "page": "Candidates",
       "area": "Activity presentation",
@@ -7095,7 +7102,7 @@
       "key": "candidates.consentChoice.lapsedNoAnswer",
       "page": "Candidates",
       "area": "Consent history",
-      "kind": "description",
+      "kind": "control",
       "text": "Lapsed or ended: no answer"
     },
     {
@@ -7116,7 +7123,7 @@
       "key": "candidates.consentChoice.letTheirYesEnd",
       "page": "Candidates",
       "area": "Consent history",
-      "kind": "description",
+      "kind": "control",
       "text": "Let their yes end, on the consent page"
     },
     {
@@ -7235,7 +7242,7 @@
       "key": "candidates.consentChoice.requestNotDelivered",
       "page": "Candidates",
       "area": "Consent history",
-      "kind": "description",
+      "kind": "control",
       "text": "The request email could not be delivered"
     },
     {

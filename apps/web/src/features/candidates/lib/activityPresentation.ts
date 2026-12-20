@@ -645,7 +645,7 @@ const FIELD_LABELS: Record<string, string> = {
   get gender() { return candidatesWording.text("candidateProfile.gender"); },
   get yearsExperience() { return candidatesWording.text("candidateForm.yearsOfExperience"); },
   linkedinUrl: "LinkedIn",
-  get summary() { return candidatesWording.text("askConsentByEmailDialog.about"); },
+  get summary() { return candidatesWording.text("activityPresentation.aboutSection"); },
   get currency() { return candidatesWording.text("candidateFieldGroups.currency"); },
   get baseSalary() { return candidatesWording.text("candidateForm.baseSalary"); },
   get bonus() { return candidatesWording.text("compensation.bonus"); },

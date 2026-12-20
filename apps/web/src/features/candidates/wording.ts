@@ -4429,7 +4429,7 @@ export const candidatesWording = defineWording(
       text: "recorded that they {status, select, given {agreed to} withdrawn {withdrew consent to} declined {declined} other {answered}} {purpose, select, keep_on_file {keeping their details on file} mandate {being considered for a position} share_with_client {sharing their profile with a client} marketing {career and market updates} other {a consent request}}",
     },
     "consentChoice.letTheirYesEnd": {
-      kind: "description",
+      kind: "control",
       area: "Consent history",
       text: "Let their yes end, on the consent page",
     },
@@ -4454,15 +4454,11 @@ export const candidatesWording = defineWording(
       text: "{renewal, select, yes {Reminder email sent} other {Asked by email}}{titled, select, yes {, {title}} other {}}{named, select, yes { · {actor}} other {}}",
     },
     "consentChoice.requestNotDelivered": {
-      kind: "description",
+      kind: "control",
       area: "Consent history",
       text: "The request email could not be delivered",
     },
-    "consentChoice.lapsedNoAnswer": {
-      kind: "description",
-      area: "Consent history",
-      text: "Lapsed or ended: no answer",
-    },
+    "consentChoice.lapsedNoAnswer": { kind: "control", area: "Consent history", text: "Lapsed or ended: no answer" },
     "activityPresentation.yourTeam": { kind: "control", area: "Activity card", text: "Your team" },
     "activityPresentation.theExecutive": { kind: "control", area: "Activity card", text: "The executive" },
     "activityPresentation.uncavaAutomatically": {
@@ -4481,6 +4477,7 @@ export const candidatesWording = defineWording(
       area: "Activity card",
       text: "The {cause, select, EMAIL_SENT {email} REPLIED {reply} CALL_BOOKED {booked call} other {event}}",
     },
+    "activityPresentation.aboutSection": { kind: "control", area: "Activity card", text: "About" },
     "activityItems.documentVersion": { kind: "control", area: "Activity items", text: "Version {version}" },
   },
 );
