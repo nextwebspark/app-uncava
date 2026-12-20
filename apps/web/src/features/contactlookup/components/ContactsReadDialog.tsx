@@ -2,6 +2,7 @@ import { Button, Modal } from "../../../components/ui";
 import type { CandidateContacts } from "../../candidates/api/types";
 import { ContactChannels } from "./ContactPanel";
 import type { PhoneReach } from "./PhoneActions";
+import { contactLookupWording } from "../wording";
 
 /** Every email and phone on file, for a reader who changes none of them: the header's "+N" opens it. */
 export function ContactsReadDialog({
@@ -23,12 +24,12 @@ export function ContactsReadDialog({
     <Modal
       open
       onClose={onClose}
-      title="Contact details"
+      title={contactLookupWording.text("common.contactDetails")}
       subtitle={fullName}
       closeButton
       footer={
         <Button type="button" variant="secondary" className="ms-auto" onClick={onClose}>
-          Close
+          {contactLookupWording.text("contactsReadDialog.close")}
         </Button>
       }
     >

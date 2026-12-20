@@ -43,7 +43,7 @@ export function OffLimitsFilter({
 
       <div>
         <div className="mb-2 font-sans text-[10px] font-semibold tracking-[1px] text-u-text3">
-          EXCLUDED ({companies.length})
+          {strategyWording.text("offLimitsFilter.excludedCompaniesCount", { companiesCount: companies.length })}
         </div>
         {companies.length === 0 ? (
           <p className="font-sans text-[12px] text-u-text3">

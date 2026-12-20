@@ -4,11 +4,21 @@ import { SelectionCheckbox } from "../../../components/ui/SelectionCheckbox";
 import { cn } from "../../../lib/cn";
 import type { SuggestedPerson } from "../api/sourcingApi";
 import { reasonChip, whyNot } from "../lib/suggestionReasons";
+import { sourcingWording } from "../wording";
 
 const BAND = {
-  STRONG: { label: "Strong", className: "bg-u-direct-tint text-u-direct" },
-  GOOD: { label: "Good", className: "bg-u-accent-tint text-u-accent" },
-  POSSIBLE: { label: "Possible", className: "bg-u-sunken text-u-text2" },
+  STRONG: {
+    get label() { return sourcingWording.text("suggestionRow.strong"); },
+    className: "bg-u-direct-tint text-u-direct",
+  },
+  GOOD: {
+    get label() { return sourcingWording.text("suggestionRow.good"); },
+    className: "bg-u-accent-tint text-u-accent",
+  },
+  POSSIBLE: {
+    get label() { return sourcingWording.text("suggestionRow.possible"); },
+    className: "bg-u-sunken text-u-text2",
+  },
 } as const;
 
 const MAX_CHIPS = 3;
@@ -52,7 +62,7 @@ export function SuggestionRow({
         <SelectionCheckbox
           checked={ticked}
           disabled={onPosition}
-          label={onPosition ? `${name} is on this position` : `Add ${name}`}
+          label={onPosition ? sourcingWording.text("suggestionRow.nameIsOnThisPosition", { name }) : sourcingWording.text("suggestionRow.addName", { name })}
           onChange={onToggle}
         />
       </span>
@@ -62,12 +72,12 @@ export function SuggestionRow({
           <span className="text-body font-semibold text-u-text">{name}</span>
           {onPosition && (
             <span className="rounded-full bg-u-direct-tint px-2 py-px text-meta font-semibold text-u-direct">
-              On this position
+              {sourcingWording.text("suggestionRow.onThisPosition")}
             </span>
           )}
         </span>
         <span className={cn("mt-0.5 block text-body", profile.title ? "text-u-text" : "text-u-text3")}>
-          {profile.title ?? "Title not on record"}
+          {profile.title ?? sourcingWording.text("suggestionRow.titleNotOnRecord")}
         </span>
         <span className="mt-0.5 block font-mono text-note text-u-text3">
           {[profile.companyName, profile.location].filter(Boolean).join(" · ")}
@@ -102,7 +112,7 @@ export function SuggestionRow({
             href={profile.profileUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label={`${name} on LinkedIn`}
+            aria-label={sourcingWording.text("suggestionRow.nameOnLinkedIn", { name })}
             className="text-u-text3 hover:text-u-text"
           >
             <Icon d={ICONS.externalLink} size={13} />

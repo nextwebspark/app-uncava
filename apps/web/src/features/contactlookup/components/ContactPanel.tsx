@@ -220,15 +220,15 @@ export function ContactChannels({
       <ContactChannel
         dense={dense}
         icon={<Icon d={ICONS.mail} size={14} />}
-        label="Email"
+        label={contactLookupWording.text("contactPanel.email")}
         action={emailAction}
         error={emailError}
       >
         {contacts.emails.length === 0 ? (
           <EmptyLine
             asked={Boolean(contacts.emailsLookedUpAt)}
-            label="No email on record"
-            onAdd={onAddMissing && { label: "Add email", onClick: onAddMissing }}
+            label={contactLookupWording.text("contactPanel.noEmailOnRecord")}
+            onAdd={onAddMissing && { label: contactLookupWording.text("contactPanel.addEmail"), onClick: onAddMissing }}
           />
         ) : (
           contacts.emails.map((entry, index) => (
@@ -244,7 +244,7 @@ export function ContactChannels({
       <ContactChannel
         dense={dense}
         icon={<Icon d={ICONS.phone} size={14} />}
-        label="Phone"
+        label={contactLookupWording.text("contactPanel.phone")}
         action={phoneAction}
         error={phoneError}
         footnote={
@@ -258,8 +258,8 @@ export function ContactChannels({
         {contacts.phones.length === 0 ? (
           <EmptyLine
             asked={Boolean(contacts.phonesLookedUpAt)}
-            label="No phone on record"
-            onAdd={onAddMissing && { label: "Add phone", onClick: onAddMissing }}
+            label={contactLookupWording.text("contactPanel.noPhoneOnRecord")}
+            onAdd={onAddMissing && { label: contactLookupWording.text("contactPanel.addPhone"), onClick: onAddMissing }}
           />
         ) : (
           contacts.phones.map((entry, index) => (
@@ -324,10 +324,10 @@ function ContactSectionEditor({
         error={submitError}
       >
         <div className="divide-y divide-u-border">
-          <ContactChannel icon={<Icon d={ICONS.mail} size={14} />} label="Email">
+          <ContactChannel icon={<Icon d={ICONS.mail} size={14} />} label={contactLookupWording.text("contactPanel.email")}>
             <ContactEntriesFields channel="email" offerPrimary />
           </ContactChannel>
-          <ContactChannel icon={<Icon d={ICONS.phone} size={14} />} label="Phone">
+          <ContactChannel icon={<Icon d={ICONS.phone} size={14} />} label={contactLookupWording.text("contactPanel.phone")}>
             <ContactEntriesFields channel="phone" offerPrimary />
           </ContactChannel>
         </div>
@@ -475,7 +475,7 @@ function ContactPills({ entry }: { entry: CandidateEmail | CandidatePhone }) {
           className={entry.kind === "work" ? "bg-u-accent-tint text-u-accent" : "bg-u-accent-tint text-u-accent"}
         />
       )}
-      {entry.verified && <DetailPill label="Verified" className="bg-u-direct-tint text-u-direct" />}
+      {entry.verified && <DetailPill label={contactLookupWording.text("contactPanel.verified")} className="bg-u-direct-tint text-u-direct" />}
     </>
   );
 }
@@ -532,7 +532,7 @@ function FindButton({
   disabled: boolean;
   onFind: () => void;
 }) {
-  const label = held ? "Find more" : `Find ${channel}`;
+  const label = held ? contactLookupWording.text("common.findMore") : contactLookupWording.text("common.findChannel", { channel });
   const note =
     offReason ??
     (!hasProfile
@@ -548,11 +548,11 @@ function FindButton({
         loading={pending}
         disabled={disabled || !hasProfile || offReason !== null}
         onClick={onFind}
-        title={held ? "Your entry is kept" : undefined}
+        title={held ? contactLookupWording.text("contactPanel.yourEntryIsKept") : undefined}
         className={cn("gap-1.5 whitespace-nowrap px-2.5 py-1.5 text-[12px]")}
       >
         {!pending && <Icon d={ICONS.search} size={13} />}
-        {pending ? "Finding…" : label}
+        {pending ? contactLookupWording.text("contactPanel.finding") : label}
       </Button>
       {note && <span className="text-end font-mono text-[10px] text-u-text3">{note}</span>}
     </div>

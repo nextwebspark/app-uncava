@@ -17,8 +17,8 @@ export function RangeFilter({
   range,
   onToggleBand,
   onRangeChange,
-  minPlaceholder = "Min",
-  maxPlaceholder = "Max",
+  minPlaceholder = strategyWording.text("rangeFilter.min"),
+  maxPlaceholder = strategyWording.text("rangeFilter.max"),
   footnote,
 }: {
   options: FacetCount[] | undefined;
@@ -40,12 +40,12 @@ export function RangeFilter({
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
         <ModeOption
-          label="Predefined Range"
+          label={strategyWording.text("rangeFilter.predefinedRange")}
           selected={!isCustom}
           onSelect={() => onRangeChange(null)}
         />
         <ModeOption
-          label="Custom Range"
+          label={strategyWording.text("rangeFilter.customRange")}
           selected={isCustom}
           // Entering custom mode with both ends empty is a mode, not a constraint: the server
           // normalises an empty range away, so the table keeps showing the full scope until a
@@ -63,7 +63,9 @@ export function RangeFilter({
               describedBy={isRangeInverted ? invertedMessageId : undefined}
               onChange={(min) => onRangeChange({ ...range, min })}
             />
-            <span className="font-sans text-[12px] font-medium text-u-text3">to</span>
+            <span className="font-sans text-[12px] font-medium text-u-text3">
+              {strategyWording.text("rangeFilter.to")}
+            </span>
             <BoundInput
               placeholder={maxPlaceholder}
               value={range.max}

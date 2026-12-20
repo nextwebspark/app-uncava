@@ -51,8 +51,16 @@ export const PERSON_PARAM = "person";
 const MAX_PAGE = 40;
 
 const VIEW_OPTIONS = [
-  { value: "table", label: "Table", icon: <Icon d={ICONS.table} size={13} /> },
-  { value: "cards", label: "Cards", icon: <Icon d={ICONS.allProjects} size={13} /> },
+  {
+    value: "table",
+    get label() { return strategyWording.text("peopleStrategyEditor.table"); },
+    icon: <Icon d={ICONS.table} size={13} />,
+  },
+  {
+    value: "cards",
+    get label() { return strategyWording.text("peopleStrategyEditor.cards"); },
+    icon: <Icon d={ICONS.allProjects} size={13} />,
+  },
 ] as const satisfies readonly { value: PeopleView; label: string; icon: ReactNode }[];
 
 /** What the rail draws until the mandate's stored people filter lands. */
@@ -245,10 +253,15 @@ export function PeopleStrategyEditor({
       // Mirrors the Companies bar: an employer the mandate already holds keeps its stage, and saying
       // so is the difference between "moved" and "joined it where it was".
       toast(
-        `${result.added} ${result.added === 1 ? "person" : "people"} added to ${stageByStatus(status).label}` +
-          (result.elsewhere > 0 ? `, ${result.elsewhere} at a company already at another stage` : "") +
-          (result.skipped > 0 ? `, ${result.skipped} already in this mandate` : "") +
-          (result.unavailable > 0 ? `, ${result.unavailable} need a fresh search` : ""),
+        strategyWording.text("peopleStrategyEditor.addedAddedToast", {
+          added: result.added,
+          label: stageByStatus(status).label,
+        }) +
+          (result.elsewhere > 0 ? strategyWording.text("peopleStrategyEditor.elsewhereAtACompanyAlreadyToast", { elsewhere: result.elsewhere }) : "") +
+          (result.skipped > 0 ? strategyWording.text("common.skippedAlreadyInThisMandateToast", { skipped: result.skipped }) : "") +
+          (result.unavailable > 0 ? strategyWording.text("peopleStrategyEditor.unavailableNeedAFreshSearchToast", {
+            unavailable: result.unavailable,
+          }) : ""),
       );
     },
     onError: (error) => toast.error(messageFor(error)),
@@ -328,8 +341,8 @@ export function PeopleStrategyEditor({
         <ToolbarSearch
           value={filter.name ?? ""}
           onChange={(name) => applyFilter({ ...filter, name: name || null })}
-          label="Search people by name"
-          placeholder="Search people by name..."
+          label={strategyWording.text("peopleStrategyEditor.searchPeopleByName")}
+          placeholder={strategyWording.text("peopleStrategyEditor.searchPeopleByName2")}
           maxLength={120}
           onEnter={() => {
             if (canSearch) void handleSearch();
@@ -360,7 +373,7 @@ export function PeopleStrategyEditor({
           }
         />
         <SegmentedControl
-          label="View"
+          label={strategyWording.text("peopleStrategyEditor.view")}
           options={VIEW_OPTIONS}
           value={view}
           onChange={setView}
@@ -409,8 +422,8 @@ export function PeopleStrategyEditor({
             {selectedSlugs.length > 0 && (
               <SelectionActionBar
                 count={selectedSlugs.length}
-                noun="person"
-                plural="people"
+                noun={strategyWording.text("peopleStrategyEditor.person")}
+                plural={strategyWording.text("peopleStrategyEditor.people")}
                 onClear={() => setRowSelection({})}
               >
                 {PERSON_FILING_STAGES.map((stage) => (
@@ -428,7 +441,10 @@ export function PeopleStrategyEditor({
           </div>
           <div className="flex items-center justify-between gap-3 px-1">
             <span className="text-meta text-u-text3">
-              {results.data ? `Showing ${formatNumber(people.length)} of ${formatNumber(total)}` : ""}
+              {results.data ? strategyWording.text("peopleStrategyEditor.showingPeopleCountOfTotal", {
+                peopleCount: formatNumber(people.length),
+                total: formatNumber(total),
+              }) : ""}
             </span>
             <div className="flex items-center gap-3">
               {results.hasNextPage && (
@@ -439,7 +455,7 @@ export function PeopleStrategyEditor({
                   className="inline-flex items-center gap-1.5 rounded-[6px] border border-u-border-strong px-3 py-1.5 text-note font-medium text-u-text2 transition hover:text-u-text disabled:opacity-40"
                 >
                   {results.isFetchingNextPage && <Spinner />}
-                  Load 25 more
+                  {strategyWording.text("peopleStrategyEditor.load25More")}
                 </button>
               )}
               <FullscreenButton active={isFullscreen} onToggle={toggleFullscreen} />

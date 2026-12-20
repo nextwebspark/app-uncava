@@ -9,7 +9,6 @@ import { contactLookupWording } from "../wording";
 
 export type { PhoneReach };
 
-const ADD_COUNTRY_CODE = "Add the country code to open WhatsApp";
 
 /** The number as the button: it dials through the device's own phone app, or reads as text where nobody may call. */
 export function PhoneNumberLink({
@@ -33,7 +32,10 @@ export function PhoneNumberLink({
   return (
     <a
       href={href}
-      aria-label={`Call ${reach.personName} on ${phone.number}`}
+      aria-label={contactLookupWording.text("phoneActions.callPersonNameOnNumber", {
+        personName: reach.personName,
+        number: phone.number,
+      })}
       title={callTitleOf(phone, reach)}
       onClick={(event) =>
         reach.target && tray?.reachOut(event, "call", phone, reach.target, () => window.location.assign(href))
@@ -58,8 +60,8 @@ export function WhatsAppLink({ phone, reach, size = 14 }: { phone: CandidatePhon
       <button
         type="button"
         onClick={reach.onAddCountryCode}
-        aria-label={ADD_COUNTRY_CODE}
-        title={ADD_COUNTRY_CODE}
+        aria-label={contactLookupWording.text("phoneActions.addCountryCode")}
+        title={contactLookupWording.text("phoneActions.addCountryCode")}
         className="flex flex-none rounded-md p-1 opacity-35 transition hover:bg-u-raised hover:opacity-100"
       >
         <NetworkMark network="whatsapp" size={size} />
@@ -68,7 +70,7 @@ export function WhatsAppLink({ phone, reach, size = 14 }: { phone: CandidatePhon
   }
   if (!href) {
     return (
-      <span role="img" aria-label={ADD_COUNTRY_CODE} title={ADD_COUNTRY_CODE} className="flex flex-none p-1 opacity-35">
+      <span role="img" aria-label={contactLookupWording.text("phoneActions.addCountryCode")} title={contactLookupWording.text("phoneActions.addCountryCode")} className="flex flex-none p-1 opacity-35">
         <NetworkMark network="whatsapp" size={size} />
       </span>
     );
@@ -78,7 +80,7 @@ export function WhatsAppLink({ phone, reach, size = 14 }: { phone: CandidatePhon
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`WhatsApp ${reach.personName}`}
+      aria-label={contactLookupWording.text("phoneActions.whatsAppPersonName", { personName: reach.personName })}
       title="WhatsApp"
       onClick={(event) =>
         reach.target &&
@@ -122,10 +124,12 @@ export function AddedCodePill({ phone, reach }: { phone: CandidatePhone; reach: 
   if (!isReachable(reach) || !code) return null;
   return (
     <span
-      title={`${addedFromOf(phone, code, reach)}. The saved number is unchanged.`}
+      title={contactLookupWording.text("phoneActions.addedFromTheSavedNumberIs", {
+        addedFrom: addedFromOf(phone, code, reach),
+      })}
       className="inline-flex flex-none items-center rounded bg-u-raised px-1.5 py-0.5 font-mono text-meta text-u-text3"
     >
-      {code} from {phone.countrySource === "location" ? "location" : "your firm"}
+      {contactLookupWording.text("phoneActions.codeFrom", { code, source: phone.countrySource === "location" ? "location" : "firm" })}
     </span>
   );
 }
@@ -139,20 +143,23 @@ export function SaveInternationalButton({ phone, reach }: { phone: CandidatePhon
       onClick={() => onSave(phone)}
       className="basis-full text-start font-mono text-meta font-medium text-u-accent hover:underline"
     >
-      Save as {phone.international}
+      {contactLookupWording.text("phoneActions.saveAsInternational", { international: phone.international })}
     </button>
   );
 }
 
 function textTitleOf(reach: PhoneReach): string | undefined {
-  if (reach.doNotContact) return "Do not contact is set";
-  return reach.mayReachOut ? undefined : "You can read this number but not reach out on this position";
+  if (reach.doNotContact) return contactLookupWording.text("phoneActions.doNotContactIsSet");
+  return reach.mayReachOut ? undefined : contactLookupWording.text("phoneActions.youCanReadThisNumber");
 }
 
 function callTitleOf(phone: CandidatePhone, reach: PhoneReach): string {
   const code = addedCallingCodeOf(phone);
-  if (code && phone.international) return `Call ${phone.international} · ${addedFromOf(phone, code, reach)}`;
-  return phone.lineType === "landline" ? `Call ${phone.number} · landline` : `Call ${phone.number}`;
+  if (code && phone.international) return contactLookupWording.text("phoneActions.callInternationalAddedFrom", {
+    international: phone.international,
+    addedFrom: addedFromOf(phone, code, reach),
+  });
+  return phone.lineType === "landline" ? contactLookupWording.text("phoneActions.callNumberLandline", { number: phone.number }) : contactLookupWording.text("phoneActions.callNumber", { number: phone.number });
 }
 
 function addedFromOf(phone: CandidatePhone, code: string, reach: PhoneReach): string {

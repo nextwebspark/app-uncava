@@ -20,11 +20,11 @@ export type CompanyStatus =
   | "stopped";
 
 const STATUS_NOTE: Partial<Record<CompanyStatus, string>> = {
-  waiting: "Next in line",
-  unsearched: "Not searched yet",
-  noPage: "No LinkedIn page — add it with Edit company to search here",
-  failed: "The search failed here — search again",
-  stopped: "Not searched — the search was stopped",
+  get waiting() { return sourcingWording.text("companyResults.nextInLine"); },
+  get unsearched() { return sourcingWording.text("companyResults.notSearchedYet"); },
+  get noPage() { return sourcingWording.text("companyResults.noLinkedInPageAddIt"); },
+  get failed() { return sourcingWording.text("companyResults.theSearchFailedHereSearch"); },
+  get stopped() { return sourcingWording.text("companyResults.notSearchedTheSearchWas"); },
 };
 
 /**
@@ -113,7 +113,7 @@ export function CompanyResults({
         </span>}
         {result && status === "searched" && (
           <span className="font-mono text-note text-u-text3">
-            {result.found} found · {result.fits} fit{onPosition > 0 ? ` · ${onPosition} on this position` : ""}
+            {sourcingWording.text("companyResults.foundLine", { found: result.found, fits: result.fits, onPosition })}
           </span>
         )}
         {status === "searching" && (
@@ -125,7 +125,7 @@ export function CompanyResults({
         {STATUS_NOTE[status] && !(leftOut && status === "unsearched") && <span className="text-note font-medium text-u-text3">{STATUS_NOTE[status]}</span>}
         {nobodyFits && result.found === 0 && (
           <span className="rounded-full bg-u-signal-tint px-2.5 py-0.5 text-meta font-semibold text-u-signal">
-            Nobody found
+            {sourcingWording.text("companyResults.nobodyFound")}
           </span>
         )}
         {found?.expired && <span className="text-note font-medium text-u-text3">
@@ -139,7 +139,7 @@ export function CompanyResults({
             onClick={() => setHowOpen(!howOpen)}
             className="inline-flex items-center gap-1 text-note font-medium text-u-text3 hover:text-u-text"
           >
-            How we searched
+            {sourcingWording.text("companyResults.howWeSearched")}
             <Icon d={howOpen ? ICONS.chevronDown : ICONS.chevronRight} size={12} />
           </button>
         )}
@@ -171,7 +171,9 @@ export function CompanyResults({
               : sourcingWording.text("companyResults.somebodyWasFoundButNobody")}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {tryWords.length > 0 && <span className="text-note font-medium text-u-text3">Try</span>}
+            {tryWords.length > 0 && <span className="text-note font-medium text-u-text3">
+              {sourcingWording.text("companyResults.try")}
+            </span>}
             {tryWords.map(({ word, count }) => (
               <button
                 key={word}
@@ -190,7 +192,7 @@ export function CompanyResults({
               onClick={onSearchAgain}
               className="h-7 rounded-md border border-u-border-strong px-2.5 text-note font-medium hover:bg-u-raised"
             >
-              Search this company again
+              {sourcingWording.text("companyResults.searchThisCompanyAgain")}
             </button>
           </div>
         </div>
@@ -198,10 +200,10 @@ export function CompanyResults({
       {(noTitle.length > 0 || notFit.length > 0) && (
         <div className="flex gap-[18px] border-t border-u-border py-2 pl-12 pr-3">
           {noTitle.length > 0 && (
-            <Fold label={`Title not on record (${noTitle.length})`} open={noTitleOpen} onToggle={setNoTitleOpen} />
+            <Fold label={sourcingWording.text("companyResults.titleNotOnRecordNoTitleCount", { noTitleCount: noTitle.length })} open={noTitleOpen} onToggle={setNoTitleOpen} />
           )}
           {notFit.length > 0 && (
-            <Fold label={`Doesn't fit the role (${notFit.length})`} open={notFitOpen} onToggle={setNotFitOpen} />
+            <Fold label={sourcingWording.text("companyResults.doesntFitTheRoleNotFitCount", { notFitCount: notFit.length })} open={notFitOpen} onToggle={setNotFitOpen} />
           )}
         </div>
       )}

@@ -5,6 +5,7 @@ import { useComboboxList } from "../../../lib/useComboboxList";
 import { focusFieldWithin } from "../../../lib/focusFieldWithin";
 import { SelectionPill } from "../../../components/ui/SelectionPill";
 import { formatNumber } from "../../../lib/language/format";
+import { strategyWording } from "../wording";
 
 interface ComboboxOption {
   value: string;
@@ -86,8 +87,8 @@ export function TagCombobox({
             aria-autocomplete="list"
             aria-activedescendant={showList ? `${listId}-${list.active}` : undefined}
             value={query}
-            placeholder={`Search ${noun}…`}
-            aria-label={`Search ${noun}`}
+            placeholder={strategyWording.text("tagCombobox.searchNoun", { noun })}
+            aria-label={strategyWording.text("tagCombobox.searchNoun2", { noun })}
             onChange={(event) => {
               handleQueryChange(event.target.value);
               list.setActive(0);
@@ -98,7 +99,9 @@ export function TagCombobox({
           />
           <button
             type="button"
-            aria-label={`${list.open ? "Hide" : "Show"} ${noun}`}
+            aria-label={list.open
+              ? strategyWording.text("tagCombobox.hideNoun", { noun })
+              : strategyWording.text("tagCombobox.showNoun", { noun })}
             // Toggled on mousedown: a click blurs the input first, and that timer would close the
             // list a beat after this reopened it.
             onMouseDown={(event) => {

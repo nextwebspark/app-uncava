@@ -1,4 +1,5 @@
-const countOf = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+import { sourcingWording } from "../wording";
+const countOf = (count: number, one: string, many: string) => sourcingWording.text("sourcingSummary.countCount", { count, one, many });
 
 export const companiesOf = (count: number) => countOf(count, "company", "companies");
 

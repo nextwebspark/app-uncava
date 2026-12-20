@@ -15,7 +15,7 @@ export function stepLineOf(step: CompanyProgress | undefined): string {
         total: step.total,
       }) : sourcingWording.text("searchProgress.readingConfirmedProfiles");
     case "RANKING":
-      return "Ranking who fits…";
+      return sourcingWording.text("searchProgress.rankingWhoFits");
     default:
       return sourcingWording.text("searchProgress.lookingForPeopleInThe");
   }
@@ -73,16 +73,16 @@ const millisOf = (instant: string | null) => (instant === null ? Number.NaN : Da
 /** "About 40 s left": rounded so the line does not flicker, and never a precise-looking promise. */
 export function timeLeftLine(seconds: number | null): string {
   if (seconds === null) return sourcingWording.text("searchProgress.usuallyAMinuteOrTwo");
-  if (seconds < 15) return "Almost done";
-  if (seconds < 60) return `About ${Math.round(seconds / 10) * 10} s left`;
+  if (seconds < 15) return sourcingWording.text("searchProgress.almostDone");
+  if (seconds < 60) return sourcingWording.text("searchProgress.aboutRoundSLeft", { round: Math.round(seconds / 10) * 10 });
   const minutes = Math.round(seconds / 60);
-  return `About ${minutes} min left`;
+  return sourcingWording.text("searchProgress.aboutMinutesMinLeft", { minutes });
 }
 
 /** What the AI is doing while it drafts the search from the brief, one line at a time. */
-export const DRAFTING_STEPS = [
-  "Reading the brief…",
-  "Choosing the levels and title words…",
-  "Adding the local words for each title…",
-  "Picking words to leave out…",
-] as const;
+export const draftingSteps = (): readonly string[] => [
+  sourcingWording.text("searchProgress.readingTheBrief"),
+  sourcingWording.text("searchProgress.choosingLevels"),
+  sourcingWording.text("searchProgress.addingLocalWords"),
+  sourcingWording.text("searchProgress.pickingLeaveOutWords"),
+];

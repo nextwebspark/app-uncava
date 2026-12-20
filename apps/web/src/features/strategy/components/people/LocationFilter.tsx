@@ -4,6 +4,7 @@ import { useDebouncedValue } from "../../../../lib/useComboboxList";
 import * as peopleApi from "../../api/peopleApi";
 import type { PlaceKind } from "../../api/types";
 import { TagCombobox } from "../TagCombobox";
+import { strategyWording } from "../../wording";
 
 const MIN_QUERY_LENGTH = 2;
 const RADII = [25, 50, 100, 300, 500] as const;
@@ -42,7 +43,7 @@ export function LocationFilter({
     ...places
       .filter((place) => !locations.includes(place.value))
       .map((place) => ({ value: place.value, label: place.label })),
-    ...(offersTyped ? [{ value: typed, label: `Use “${typed}”` }] : []),
+    ...(offersTyped ? [{ value: typed, label: strategyWording.text("locationFilter.useTyped", { typed }) }] : []),
   ];
 
   const only = locations.length === 1 ? locations[0] : null;
@@ -59,10 +60,10 @@ export function LocationFilter({
     <div className="flex flex-col gap-2">
       <TagCombobox
         listId="people-locations"
-        noun="places"
+        noun={strategyWording.text("locationFilter.places")}
         tags={locations.map((location) => ({ value: location, label: location }))}
         options={options}
-        emptyText={isAsking && suggestions.isSuccess ? "No places match" : null}
+        emptyText={isAsking && suggestions.isSuccess ? strategyWording.text("locationFilter.noPlacesMatch") : null}
         isStale={suggestions.isPlaceholderData}
         onQueryChange={setDraft}
         onPick={handlePick}
@@ -70,17 +71,17 @@ export function LocationFilter({
       />
       {canHaveRadius && (
         <label className="flex items-center justify-between gap-2 text-note text-u-text2">
-          Within
+          {strategyWording.text("locationFilter.within")}
           <select
             value={radius ?? ""}
             onChange={(event) => onChange(locations, event.target.value ? Number(event.target.value) : null)}
-            aria-label="Radius in miles"
+            aria-label={strategyWording.text("locationFilter.radiusInMiles")}
             className="h-8 rounded-md border border-u-border-strong bg-u-raised px-2 text-note text-u-text outline-none"
           >
-            <option value="">The place only</option>
+            <option value="">{strategyWording.text("locationFilter.thePlaceOnly")}</option>
             {RADII.map((miles) => (
               <option key={miles} value={miles}>
-                {miles} miles
+                {strategyWording.text("locationFilter.milesMiles", { miles })}
               </option>
             ))}
           </select>

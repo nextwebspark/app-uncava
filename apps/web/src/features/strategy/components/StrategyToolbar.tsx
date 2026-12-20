@@ -1,3 +1,4 @@
+import { lazily } from "../../../lib/lazily";
 import type { ColumnVisibilityState } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
@@ -9,10 +10,11 @@ import { cn } from "../../../lib/cn";
 import { SaveSearchMenu } from "./SaveSearchMenu";
 import { sameFilter } from "../lib/filterIdentity";
 import { appliedRange, savableFilter } from "../lib/filterRanges";
-import { companyColumns, DEFAULT_COLUMN_VISIBILITY } from "../lib/companyColumns";
+import { companyColumnsOf, DEFAULT_COLUMN_VISIBILITY } from "../lib/companyColumns";
+import { strategyWording } from "../wording";
 
 /** Derived once: the column definitions are a module constant, not per-render state. */
-const HIDEABLE_COMPANY_COLUMNS = hideableColumnsOf(companyColumns);
+const hideableCompanyColumns = lazily(() => hideableColumnsOf(companyColumnsOf()));
 
 /**
  * How many accordions carry a selection — the count beside Show Filters.
@@ -85,7 +87,7 @@ export function StrategyToolbar({
     <div className={TOOLBAR_ROW}>
       {leading}
       <div className="contents" onBlur={onQueryBlur}>
-        <ToolbarSearch value={query} onChange={onQuery} label="Search companies" placeholder="Search companies..." />
+        <ToolbarSearch value={query} onChange={onQuery} label={strategyWording.text("common.searchCompanies2")} placeholder={strategyWording.text("strategyToolbar.searchCompanies")} />
       </div>
 
       <SaveSearchMenu
@@ -123,7 +125,7 @@ export function StrategyToolbar({
           type="button"
           onClick={onAiResearch}
           aria-pressed={aiResearchOpen}
-          title="AI Research"
+          title={strategyWording.text("strategyToolbar.aiResearch")}
           className={cn(
             TOOLBAR_OUTLINE,
             "hidden lg:inline-flex",
@@ -131,11 +133,11 @@ export function StrategyToolbar({
           )}
         >
           <Icon d={ICONS.sparkle} size={15} className="flex-none text-u-inferred" />
-          <ToolbarLabel>AI Research</ToolbarLabel>
+          <ToolbarLabel>{strategyWording.text("strategyToolbar.aiResearch")}</ToolbarLabel>
         </button>
 
         <ColumnPicker
-          columns={HIDEABLE_COMPANY_COLUMNS}
+          columns={hideableCompanyColumns()}
           visibility={columnVisibility}
           defaults={DEFAULT_COLUMN_VISIBILITY}
           onChange={onColumnVisibilityChange}

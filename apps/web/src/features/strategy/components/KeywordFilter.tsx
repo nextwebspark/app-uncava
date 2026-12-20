@@ -55,7 +55,7 @@ export function KeywordFilter({
   return (
     <div className="flex flex-col gap-3">
       <FilterCheckRow
-        label="Include keywords"
+        label={strategyWording.text("keywordFilter.includeKeywords")}
         checked={isIncludingKeywords}
         onToggle={toggleIncludingKeywords}
       />
@@ -64,7 +64,7 @@ export function KeywordFilter({
         <>
           <TagCombobox
             listId={LIST_ID}
-            noun="keywords"
+            noun={strategyWording.text("keywordFilter.keywords")}
             tags={selected.map((value) => ({ value, label: value }))}
             options={offered}
             emptyText={isSearchable && data !== undefined

@@ -28,8 +28,8 @@ export function CopyContactButton({
     <button
       type="button"
       onClick={() => (onPress ? onPress(() => void copy()) : void copy())}
-      aria-label={`Copy ${what.toLowerCase()}`}
-      title="Copy"
+      aria-label={contactLookupWording.text("copyContactButton.copyWhat", { what })}
+      title={contactLookupWording.text("copyContactButton.copy")}
       className={cn(
         "flex flex-none rounded-md p-1 text-u-text3 transition hover:bg-u-raised hover:text-u-text",
         className,

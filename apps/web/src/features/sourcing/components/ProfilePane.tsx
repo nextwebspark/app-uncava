@@ -27,7 +27,7 @@ export function ProfilePane({
     .filter((chip): chip is string => chip !== null);
   return (
     <aside
-      aria-label={`${name}'s profile`}
+      aria-label={sourcingWording.text("profilePane.nameSProfile", { name })}
       className="flex w-full flex-none flex-col border-l border-u-border bg-u-surface md:w-[384px]"
     >
       <div className="relative min-h-0 flex-1 overflow-y-auto px-[18px] py-4">
@@ -55,24 +55,32 @@ export function ProfilePane({
         )}
         {profile.career.length > 0 && (
           <section className="mt-[18px]">
-            <h4 className="text-meta font-semibold uppercase tracking-[.06em] text-u-text3">Career</h4>
+            <h4 className="text-meta font-semibold uppercase tracking-[.06em] text-u-text3">
+              {sourcingWording.text("profilePane.career")}
+            </h4>
             <CareerTimeline career={profile.career} />
           </section>
         )}
         {profile.about && (
           <section className="mt-4">
-            <h4 className="text-meta font-semibold uppercase tracking-[.06em] text-u-text3">About</h4>
+            <h4 className="text-meta font-semibold uppercase tracking-[.06em] text-u-text3">
+              {sourcingWording.text("profilePane.about")}
+            </h4>
             <ClampedText text={profile.about} className="mt-1.5 text-note text-u-text2" />
           </section>
         )}
         {profile.education.length > 0 && (
           <section className="mt-4">
-            <h4 className="text-meta font-semibold uppercase tracking-[.06em] text-u-text3">Education</h4>
+            <h4 className="text-meta font-semibold uppercase tracking-[.06em] text-u-text3">
+              {sourcingWording.text("profilePane.education")}
+            </h4>
             <EducationList education={profile.education} />
           </section>
         )}
         <section className="mt-4">
-          <h4 className="text-meta font-semibold uppercase tracking-[.06em] text-u-text3">Contact</h4>
+          <h4 className="text-meta font-semibold uppercase tracking-[.06em] text-u-text3">
+            {sourcingWording.text("profilePane.contact")}
+          </h4>
           <p className="mt-1.5 text-note text-u-text2">{sourcingWording.text("profilePane.aWorkEmailAndA")}</p>
         </section>
       </div>
@@ -83,7 +91,7 @@ export function ProfilePane({
             onClick={onToggle}
             className="h-[34px] w-full rounded-md border border-u-border-strong text-body font-medium hover:bg-u-raised"
           >
-            {ticked ? "Ticked for adding · untick" : "Tick for adding"}
+            {ticked ? sourcingWording.text("profilePane.tickedForAddingUntick") : sourcingWording.text("profilePane.tickForAdding")}
           </button>
         </div>
       )}

@@ -2,6 +2,7 @@ import { Icon, ICONS } from "../../../../components/layout/Icon";
 import { CompanyLink } from "../../../../components/ui/CompanyLink";
 import { NetworkMark } from "../../../../components/ui/NetworkMark";
 import type { PersonResult } from "../../api/types";
+import { strategyWording } from "../../wording";
 
 /**
  * A person's ways out, as icons: LinkedIn, then whatever else ContactOut named. X keeps its own mark;
@@ -51,7 +52,7 @@ export function ContactAvailabilityMarks({ person }: { person: PersonResult }) {
         </span>
       )}
       {flags.phone && (
-        <span title="Phone on file at ContactOut" className="inline-flex items-center gap-1 font-mono text-[11px]">
+        <span title={strategyWording.text("personLinks.phoneOnFileAtContactOut")} className="inline-flex items-center gap-1 font-mono text-[11px]">
           <Icon d={ICONS.phone} size={13} />✓
         </span>
       )}
@@ -61,5 +62,5 @@ export function ContactAvailabilityMarks({ person }: { person: PersonResult }) {
 
 function emailTitle(flags: { personalEmail: boolean; workEmail: boolean }): string {
   const kinds = [flags.workEmail && "work", flags.personalEmail && "personal"].filter(Boolean).join(" and ");
-  return `A ${kinds} email on file at ContactOut`;
+  return strategyWording.text("personLinks.aKindsEmailOnFile", { kinds });
 }

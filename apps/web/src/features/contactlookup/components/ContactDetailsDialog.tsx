@@ -42,8 +42,18 @@ interface ChannelFind {
 }
 
 const CHANNEL_WORDS: Record<Channel, { heading: string; noun: string; none: string; placeholder: string }> = {
-  email: { heading: "Email", noun: "email", none: "No email address yet", placeholder: "name@company.com" },
-  phone: { heading: "Phone", noun: "phone", none: "No phone number yet", placeholder: "+971 50 000 0000" },
+  email: {
+    get heading() { return contactLookupWording.text("contactDetailsDialog.email"); },
+    get noun() { return contactLookupWording.text("contactDetailsDialog.email2"); },
+    get none() { return contactLookupWording.text("contactDetailsDialog.noEmailAddressYet"); },
+    placeholder: "name@company.com",
+  },
+  phone: {
+    get heading() { return contactLookupWording.text("contactDetailsDialog.phone"); },
+    get noun() { return contactLookupWording.text("contactDetailsDialog.phone2"); },
+    get none() { return contactLookupWording.text("contactDetailsDialog.noPhoneNumberYet"); },
+    placeholder: "+971 50 000 0000",
+  },
 };
 
 /**
@@ -104,7 +114,7 @@ export function ContactDetailsDialog({
     if (!lookupOffered || askedAt) return null;
     const held = (channel === "email" ? contacts.emails : contacts.phones).length > 0;
     return {
-      label: held ? "Find more" : `Find ${channel}`,
+      label: held ? contactLookupWording.text("common.findMore") : contactLookupWording.text("common.findChannel", { channel }),
       price: prices?.[channel],
       pending: lookup.isPending,
       disabled: lookupOffReason !== null || !hasProfile || editing || (finding && !lookup.isPending),
@@ -113,9 +123,9 @@ export function ContactDetailsDialog({
       reason: lookupOffReason
         ? lookupOffReason
         : !hasProfile
-        ? "Add their LinkedIn profile URL so Uncava can find contacts"
+        ? contactLookupWording.text("contactPanel.addTheirLinkedinProfileUrl")
         : editing
-          ? "Save or cancel your changes first"
+          ? contactLookupWording.text("contactDetailsDialog.saveOrCancelYourChanges")
           : undefined,
       onFind: lookup.find,
     };
@@ -125,7 +135,7 @@ export function ContactDetailsDialog({
     <Modal
       open
       onClose={onClose}
-      title="Contact details"
+      title={contactLookupWording.text("common.contactDetails")}
       subtitle={candidate.fullName}
       closeButton
       className="md:w-[560px]"
@@ -141,10 +151,10 @@ export function ContactDetailsDialog({
             </div>
           )}
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {contactLookupWording.text("contactDetailsDialog.cancel")}
           </Button>
           <Button type="submit" loading={saving.isPending} disabled={finding || !editing}>
-            Save
+            {contactLookupWording.text("contactDetailsDialog.save")}
           </Button>
         </div>
       }
@@ -165,7 +175,7 @@ export function ContactDetailsDialog({
           />
           <p className="flex items-center gap-1.5 text-meta text-u-text3">
             <Icon d={ICONS.star} size={11} filled className="flex-none text-u-accent" />
-            marks the one used first. Shared on every position this person is in.
+            {contactLookupWording.text("contactDetailsDialog.marksTheOneUsedFirst")}
           </p>
         </div>
       </FormProvider>
@@ -228,7 +238,7 @@ function ChannelSection({
                 className="flex w-full items-center gap-2 px-3 py-2.5 text-start text-note text-u-text3 transition hover:bg-u-raised hover:text-u-text"
               >
                 <Icon d={ICONS.plus} size={13} />
-                Add {words.noun}
+                {contactLookupWording.text("contactDetailsDialog.addNoun", { noun: words.noun })}
               </button>
             </li>
           )}
@@ -292,7 +302,7 @@ function ContactLine({
             control={control}
             name={`${name}.${index}.kind`}
             render={({ field }) => (
-              <div role="group" aria-label={`${label} kind`} className="flex items-center rounded-u-control bg-u-raised p-0.5">
+              <div role="group" aria-label={contactLookupWording.text("contactDetailsDialog.labelKind", { label })} className="flex items-center rounded-u-control bg-u-raised p-0.5">
                 {(["work", "personal"] as const).map((kind) => (
                   <button
                     key={kind}
@@ -306,7 +316,7 @@ function ContactLine({
                         : "text-u-text3 hover:text-u-text2",
                     )}
                   >
-                    {kind === "work" ? "Work" : "Personal"}
+                    {kind === "work" ? contactLookupWording.text("contactDetailsDialog.work") : contactLookupWording.text("contactDetailsDialog.personal")}
                   </button>
                 ))}
               </div>
@@ -320,8 +330,8 @@ function ContactLine({
                 type="button"
                 role="switch"
                 aria-checked={field.value}
-                aria-label={`${label} verified`}
-                title={field.value ? "Verified — click to unmark" : "Mark as verified"}
+                aria-label={contactLookupWording.text("contactDetailsDialog.labelVerified", { label })}
+                title={field.value ? contactLookupWording.text("contactDetailsDialog.verifiedClickToUnmark") : contactLookupWording.text("contactDetailsDialog.markAsVerified")}
                 onClick={() => field.onChange(!field.value)}
                 className={cn(
                   "inline-flex h-7 items-center gap-1 rounded-u-control px-1.5 text-meta font-medium transition",
@@ -329,15 +339,15 @@ function ContactLine({
                 )}
               >
                 <Icon d={field.value ? ICONS.checkCircle : OPEN_CIRCLE} size={14} />
-                Verified
+                {contactLookupWording.text("contactDetailsDialog.verified")}
               </button>
             )}
           />
           <button
             type="button"
             onClick={onRemove}
-            aria-label={`Remove ${words.noun} ${index + 1}`}
-            title="Remove"
+            aria-label={contactLookupWording.text("contactDetailsDialog.removeNounIndex", { noun: words.noun, index: index + 1 })}
+            title={contactLookupWording.text("contactDetailsDialog.remove")}
             className="grid size-7 place-items-center rounded-u-control text-u-text3 transition hover:bg-u-offlimits-tint hover:text-u-offlimits"
           >
             <Icon d={ICONS.trash} size={14} />
@@ -383,7 +393,7 @@ function EmptyChannel({
       <div className="flex flex-none flex-wrap items-center gap-2">
         <Button type="button" variant="secondary" size="xs" onClick={onAdd} className="gap-1.5">
           <Icon d={ICONS.plus} size={13} />
-          Add {words.noun}
+          {contactLookupWording.text("contactDetailsDialog.addNoun", { noun: words.noun })}
         </Button>
         {find && <FindAction find={find} />}
       </div>
@@ -405,7 +415,7 @@ function FindAction({ find }: { find: ChannelFind }) {
         className="gap-1.5 whitespace-nowrap"
       >
         {!find.pending && <Icon d={ICONS.search} size={13} />}
-        {find.pending ? "Finding…" : find.label}
+        {find.pending ? contactLookupWording.text("contactDetailsDialog.finding") : find.label}
         {!find.pending && find.price !== undefined && (
           <span className="font-mono text-meta text-u-text3">· {creditsLabel(find.price)}</span>
         )}

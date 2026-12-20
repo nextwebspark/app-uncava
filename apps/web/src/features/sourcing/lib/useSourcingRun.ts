@@ -5,7 +5,6 @@ import { messageFor } from "../../../lib/errorCodes";
 import { isBillingRefusal } from "../../billing/lib/billingView";
 import * as sourcingApi from "../api/sourcingApi";
 import { isInProgress, type SourcingRun } from "../api/sourcingApi";
-import { companiesOf, peopleOf } from "./sourcingSummary";
 import { sourcingWording } from "../wording";
 
 const POLL_EVERY_MS = 3_000;
@@ -73,17 +72,17 @@ export function useSourcingRun(projectId: string, enabled: boolean, streamIsLive
       toast(
         run.suggested > 0
           ? sourcingWording.text("useSourcingRun.foundAtOpenFindExecutivesToast", {
-            people: peopleOf(run.suggested),
-            companies: companiesOf(run.companiesTotal),
+            people: run.suggested,
+            companies: run.companiesTotal,
           })
           : sourcingWording.text("useSourcingRun.nobodyWhoFitsWasFoundToast", {
-            companies: companiesOf(run.companiesTotal),
+            companies: run.companiesTotal,
           }),
       );
     } else if (run.status === "FAILED" || run.status === "STOPPED") {
       void queryClient.invalidateQueries({ queryKey: sourcingApi.sourcingKeys.suggestions(projectId) });
       toast(sourcingWording.text("useSourcingRun.searchStoppedFoundBeforeItToast", {
-        people: peopleOf(run.suggested),
+        people: run.suggested,
       }));
     }
   }, [run, projectId, queryClient, toast]);
