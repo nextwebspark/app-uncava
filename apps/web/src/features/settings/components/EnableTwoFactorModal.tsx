@@ -37,9 +37,9 @@ export default function EnableTwoFactorModal({
 
   return (
     <TwoFactorChangeModal
-      title="Turn on two-factor authentication"
+      title={settingsWording.text("enableTwoFactorModal.turnOnTwoFactorAuthentication")}
       intro={settingsWording.text("enableTwoFactorModal.scanTheQrCodeWith")}
-      confirmLabel="Turn on"
+      confirmLabel={settingsWording.text("enableTwoFactorModal.turnOn")}
       authenticatorOnly
       hasPassword={hasPassword}
       onConfirm={async (values) => {
@@ -55,12 +55,12 @@ export default function EnableTwoFactorModal({
             value={setup.otpauthUri}
             size={184}
             marginSize={2}
-            title="QR code for your authenticator app"
+            title={settingsWording.text("enableTwoFactorModal.qrCodeForYourAuthenticator")}
             className="rounded-u-control"
           />
 
           <div className="w-full">
-            <CopyableValue label="Setup key" value={setup.secret} />
+            <CopyableValue label={settingsWording.text("enableTwoFactorModal.setupKey")} value={setup.secret} />
           </div>
         </div>
       ) : setupError ? (

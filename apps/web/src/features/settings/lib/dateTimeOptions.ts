@@ -14,6 +14,7 @@ import {
   type TimeFormatStyle,
 } from "../../../lib/datetime";
 import type { ListboxOption } from "../../../components/ui/ListboxSelect";
+import { settingsWording } from "../wording";
 
 /** What the Date & time pickers offer — the same fixed sets on Settings → General and Settings → Profile. */
 
@@ -33,48 +34,48 @@ export const TIME_FORMAT_NAMES: Record<TimeFormatStyle, string> = {
 
 /** The countries each zone is the clock of, so a search for "UAE" or "Saudi" finds it. */
 const ZONE_COUNTRIES: Record<string, string> = {
-  UTC: "GMT Greenwich",
-  "Asia/Dubai": "United Arab Emirates UAE Sharjah",
-  "Asia/Muscat": "Oman",
-  "Asia/Riyadh": "Saudi Arabia KSA Dammam",
-  "Asia/Qatar": "Qatar",
-  "Asia/Kuwait": "Kuwait",
-  "Asia/Bahrain": "Bahrain",
-  "Africa/Cairo": "Egypt",
-  "Asia/Amman": "Jordan",
-  "Asia/Beirut": "Lebanon",
-  "Asia/Baghdad": "Iraq",
-  "Asia/Tehran": "Iran",
-  "Europe/Istanbul": "Turkey Türkiye",
-  "Africa/Casablanca": "Morocco",
-  "Africa/Lagos": "Nigeria",
-  "Africa/Nairobi": "Kenya",
-  "Africa/Johannesburg": "South Africa",
-  "Europe/London": "United Kingdom UK Britain England",
-  "Europe/Paris": "France",
-  "Europe/Berlin": "Germany",
-  "Europe/Athens": "Greece",
-  "Europe/Moscow": "Russia",
-  "Asia/Karachi": "Pakistan",
-  "Asia/Kolkata": "India",
-  "Asia/Dhaka": "Bangladesh",
-  "Asia/Bangkok": "Thailand",
-  "Asia/Singapore": "Singapore",
-  "Asia/Hong_Kong": "Hong Kong",
-  "Asia/Shanghai": "China",
-  "Asia/Tokyo": "Japan",
-  "Asia/Seoul": "South Korea",
-  "Australia/Perth": "Australia",
-  "Australia/Sydney": "Australia",
-  "Pacific/Auckland": "New Zealand",
-  "Pacific/Honolulu": "Hawaii United States USA",
-  "America/Anchorage": "Alaska United States USA",
-  "America/Los_Angeles": "United States USA",
-  "America/Denver": "United States USA",
-  "America/Chicago": "United States USA",
-  "America/New_York": "United States USA",
-  "America/Mexico_City": "Mexico",
-  "America/Sao_Paulo": "Brazil",
+  get UTC() { return settingsWording.text("dateTimeOptions.gmtGreenwich"); },
+  get "Asia/Dubai"() { return settingsWording.text("dateTimeOptions.unitedArabEmiratesUaeSharjah"); },
+  get "Asia/Muscat"() { return settingsWording.text("dateTimeOptions.oman"); },
+  get "Asia/Riyadh"() { return settingsWording.text("dateTimeOptions.saudiArabiaKsaDammam"); },
+  get "Asia/Qatar"() { return settingsWording.text("dateTimeOptions.qatar"); },
+  get "Asia/Kuwait"() { return settingsWording.text("dateTimeOptions.kuwait"); },
+  get "Asia/Bahrain"() { return settingsWording.text("dateTimeOptions.bahrain"); },
+  get "Africa/Cairo"() { return settingsWording.text("dateTimeOptions.egypt"); },
+  get "Asia/Amman"() { return settingsWording.text("dateTimeOptions.jordan"); },
+  get "Asia/Beirut"() { return settingsWording.text("dateTimeOptions.lebanon"); },
+  get "Asia/Baghdad"() { return settingsWording.text("dateTimeOptions.iraq"); },
+  get "Asia/Tehran"() { return settingsWording.text("dateTimeOptions.iran"); },
+  get "Europe/Istanbul"() { return settingsWording.text("dateTimeOptions.turkeyTurkiye"); },
+  get "Africa/Casablanca"() { return settingsWording.text("dateTimeOptions.morocco"); },
+  get "Africa/Lagos"() { return settingsWording.text("dateTimeOptions.nigeria"); },
+  get "Africa/Nairobi"() { return settingsWording.text("dateTimeOptions.kenya"); },
+  get "Africa/Johannesburg"() { return settingsWording.text("dateTimeOptions.southAfrica"); },
+  get "Europe/London"() { return settingsWording.text("dateTimeOptions.unitedKingdomUkBritainEngland"); },
+  get "Europe/Paris"() { return settingsWording.text("dateTimeOptions.france"); },
+  get "Europe/Berlin"() { return settingsWording.text("dateTimeOptions.germany"); },
+  get "Europe/Athens"() { return settingsWording.text("dateTimeOptions.greece"); },
+  get "Europe/Moscow"() { return settingsWording.text("dateTimeOptions.russia"); },
+  get "Asia/Karachi"() { return settingsWording.text("dateTimeOptions.pakistan"); },
+  get "Asia/Kolkata"() { return settingsWording.text("dateTimeOptions.india"); },
+  get "Asia/Dhaka"() { return settingsWording.text("dateTimeOptions.bangladesh"); },
+  get "Asia/Bangkok"() { return settingsWording.text("dateTimeOptions.thailand"); },
+  get "Asia/Singapore"() { return settingsWording.text("dateTimeOptions.singapore"); },
+  get "Asia/Hong_Kong"() { return settingsWording.text("dateTimeOptions.hongKong"); },
+  get "Asia/Shanghai"() { return settingsWording.text("dateTimeOptions.china"); },
+  get "Asia/Tokyo"() { return settingsWording.text("dateTimeOptions.japan"); },
+  get "Asia/Seoul"() { return settingsWording.text("dateTimeOptions.southKorea"); },
+  get "Australia/Perth"() { return settingsWording.text("dateTimeOptions.australia"); },
+  get "Australia/Sydney"() { return settingsWording.text("dateTimeOptions.australia"); },
+  get "Pacific/Auckland"() { return settingsWording.text("dateTimeOptions.newZealand"); },
+  get "Pacific/Honolulu"() { return settingsWording.text("dateTimeOptions.hawaiiUnitedStatesUsa"); },
+  get "America/Anchorage"() { return settingsWording.text("dateTimeOptions.alaskaUnitedStatesUsa"); },
+  get "America/Los_Angeles"() { return settingsWording.text("dateTimeOptions.unitedStatesUsa"); },
+  get "America/Denver"() { return settingsWording.text("dateTimeOptions.unitedStatesUsa"); },
+  get "America/Chicago"() { return settingsWording.text("dateTimeOptions.unitedStatesUsa"); },
+  get "America/New_York"() { return settingsWording.text("dateTimeOptions.unitedStatesUsa"); },
+  get "America/Mexico_City"() { return settingsWording.text("dateTimeOptions.mexico"); },
+  get "America/Sao_Paulo"() { return settingsWording.text("dateTimeOptions.brazil"); },
 };
 
 /** The time zone list, west to east; a zone saved before the list stays offered, marked, so the picker is never blank. */
@@ -85,7 +86,7 @@ export function timeZoneSelectOptions(saved: string | null, now: Date = new Date
     keywords: keywordsOf(offered.zone, now),
   }));
   if (saved && !isOfferedTimeZone(saved)) {
-    options.push({ value: saved, label: timeZoneLabelOf(saved, now), detail: "no longer offered", keywords: keywordsOf(saved, now) });
+    options.push({ value: saved, label: timeZoneLabelOf(saved, now), detail: settingsWording.text("dateTimeOptions.noLongerOffered"), keywords: keywordsOf(saved, now) });
   }
   return options;
 }

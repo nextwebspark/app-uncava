@@ -67,7 +67,7 @@ export function ChangePasswordForm({
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-3.5 md:grid-cols-2">
         <div className="col-span-2">
-          <Field label="Current password" error={errors.currentPassword?.message}>
+          <Field label={settingsWording.text("common.currentPassword")} error={errors.currentPassword?.message}>
             <Input
               type="password"
               autoComplete="current-password"
@@ -79,22 +79,22 @@ export function ChangePasswordForm({
           </Field>
         </div>
 
-        <Field label="New password" error={errors.newPassword?.message}>
+        <Field label={settingsWording.text("changePasswordForm.newPassword")} error={errors.newPassword?.message}>
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder="8+ characters"
+            placeholder={settingsWording.text("changePasswordForm.8Characters")}
             invalid={!!errors.newPassword}
             className="!bg-u-surface"
             {...register("newPassword")}
           />
         </Field>
 
-        <Field label="Confirm new password" error={errors.confirmPassword?.message}>
+        <Field label={settingsWording.text("changePasswordForm.confirmNewPassword")} error={errors.confirmPassword?.message}>
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder="Repeat it"
+            placeholder={settingsWording.text("changePasswordForm.repeatIt")}
             invalid={!!errors.confirmPassword}
             className="!bg-u-surface"
             {...register("confirmPassword")}
@@ -104,7 +104,7 @@ export function ChangePasswordForm({
 
       <div className="mt-4 flex justify-end">
         <Button type="submit" variant="secondary" loading={isSubmitting}>
-          Update password
+          {settingsWording.text("changePasswordForm.updatePassword")}
         </Button>
       </div>
     </form>

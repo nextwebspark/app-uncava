@@ -25,7 +25,7 @@ export function SettingsIntegrationsPage() {
   return (
     <>
       <PageHeader
-        title="Integrations"
+        title={settingsWording.text("settingsIntegrationsPage.integrations")}
         subtitle={settingsWording.text("settingsIntegrationsPage.howYourTeamsMailboxesCalendars")}
       />
 

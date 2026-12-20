@@ -29,30 +29,32 @@ export function AccountDataCards() {
   return (
     <>
       <section
-        aria-label="Download my data"
+        aria-label={settingsWording.text("accountDataCards.downloadMyData")}
         className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5"
       >
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="min-w-0 flex-1">
-            <h2 className="text-body font-semibold">Download my data</h2>
+            <h2 className="text-body font-semibold">{settingsWording.text("accountDataCards.downloadMyData")}</h2>
             <p className="mt-1 max-w-[520px] font-mono text-meta text-u-text3">
               {settingsWording.text("accountDataCards.yourAccountAsAJson")}
             </p>
           </div>
           <Button variant="secondary" loading={downloading} onClick={() => void handleDownload()}>
             <Icon d={ICONS.download} size={14} />
-            Download
+            {settingsWording.text("accountDataCards.download")}
           </Button>
         </div>
       </section>
 
       <section
-        aria-label="Delete my account"
+        aria-label={settingsWording.text("common.deleteMyAccount")}
         className="mt-4 rounded-u-card border border-u-offlimits bg-u-offlimits-tint p-5"
       >
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="flex-1">
-            <h2 className="text-body font-semibold text-u-offlimits">Delete my account</h2>
+            <h2 className="text-body font-semibold text-u-offlimits">
+              {settingsWording.text("common.deleteMyAccount")}
+            </h2>
             <p className="mt-1 font-mono text-meta text-u-text3">
               {settingsWording.text("accountDataCards.youLeaveEveryWorkspaceAnd")}
             </p>
@@ -62,7 +64,7 @@ export function AccountDataCards() {
             className="border-u-offlimits text-u-offlimits hover:border-u-offlimits hover:bg-u-offlimits hover:text-white"
             onClick={() => setDeleting(true)}
           >
-            Delete…
+            {settingsWording.text("accountDataCards.delete")}
           </Button>
         </div>
       </section>

@@ -12,13 +12,13 @@ import { settingsWording } from "../wording";
 const COLUMNS = ["Time", "Person", "Event", "Position", "IP address"];
 
 const CATEGORIES: readonly { value: AuditLogGroup; label: string }[] = [
-  { value: "signIn", label: "Sign-in" },
-  { value: "membersAndAccess", label: "Members & access" },
-  { value: "exportsAndDownloads", label: "Exports & downloads" },
-  { value: "dataRequests", label: "Data requests" },
-  { value: "settings", label: "Settings" },
-  { value: "apiKeysAndAiApps", label: "API keys & AI apps" },
-  { value: "outreach", label: "Outreach" },
+  { value: "signIn", get label() { return settingsWording.text("auditLogPanel.signIn"); } },
+  { value: "membersAndAccess", get label() { return settingsWording.text("auditLogPanel.membersAccess"); } },
+  { value: "exportsAndDownloads", get label() { return settingsWording.text("auditLogPanel.exportsDownloads"); } },
+  { value: "dataRequests", get label() { return settingsWording.text("auditLogPanel.dataRequests"); } },
+  { value: "settings", get label() { return settingsWording.text("auditLogPanel.settings"); } },
+  { value: "apiKeysAndAiApps", get label() { return settingsWording.text("auditLogPanel.apiKeysAiApps"); } },
+  { value: "outreach", get label() { return settingsWording.text("auditLogPanel.outreach"); } },
 ];
 
 const TH = "type-micro-label whitespace-nowrap border-b border-u-border-strong px-3 py-[9px] text-left font-mono text-u-text3";
@@ -57,7 +57,7 @@ export function AuditLogPanel() {
 
   return (
     <div className="rounded-u-card border border-u-border bg-u-raised p-5">
-      <div className="mb-1 text-body font-semibold">Audit log</div>
+      <div className="mb-1 text-body font-semibold">{settingsWording.text("common.auditLog")}</div>
       <p className="mb-4 text-note text-u-text3">{settingsWording.text("auditLogPanel.signInsChangesToMembers")}</p>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -65,31 +65,31 @@ export function AuditLogPanel() {
           value={filters.fromDay}
           max={filters.toDay || undefined}
           onChange={(fromDay) => change({ fromDay })}
-          ariaLabel="From"
+          ariaLabel={settingsWording.text("auditLogPanel.from")}
           className="w-[150px]"
         />
-        <span className="text-note text-u-text3">to</span>
+        <span className="text-note text-u-text3">{settingsWording.text("auditLogPanel.to")}</span>
         <DateInput
           value={filters.toDay}
           min={filters.fromDay || undefined}
           onChange={(toDay) => change({ toDay })}
-          ariaLabel="To"
+          ariaLabel={settingsWording.text("auditLogPanel.to2")}
           className="w-[150px]"
         />
-        <PillSelect label="Person" value={filters.actor} onChange={(actor) => change({ actor })} className="max-w-[240px]">
-          <option value="">Anyone</option>
+        <PillSelect label={settingsWording.text("auditLogPanel.person")} value={filters.actor} onChange={(actor) => change({ actor })} className="max-w-[240px]">
+          <option value="">{settingsWording.text("auditLogPanel.anyone")}</option>
           {(people.data ?? []).map((person) => (
             <option key={person.userId} value={person.userId}>
-              {(person.name ?? "Unnamed") + (person.removed ? " (removed)" : "")}
+              {(person.name ?? settingsWording.text("auditLogPanel.unnamed")) + (person.removed ? " (removed)" : "")}
             </option>
           ))}
         </PillSelect>
         <PillSelect
-          label="Category"
+          label={settingsWording.text("auditLogPanel.category")}
           value={filters.group}
           onChange={(group) => change({ group: group as AuditLogGroup | "" })}
         >
-          <option value="">All</option>
+          <option value="">{settingsWording.text("auditLogPanel.all")}</option>
           {CATEGORIES.map((category) => (
             <option key={category.value} value={category.value}>
               {category.label}
@@ -97,13 +97,13 @@ export function AuditLogPanel() {
           ))}
         </PillSelect>
         <PillSelect
-          label="Outcome"
+          label={settingsWording.text("auditLogPanel.outcome")}
           value={filters.outcome}
           onChange={(outcome) => change({ outcome: outcome as auditLogApi.AuditLogFilters["outcome"] })}
         >
-          <option value="">Any</option>
-          <option value="SUCCESS">Succeeded</option>
-          <option value="FAILURE">Failed</option>
+          <option value="">{settingsWording.text("auditLogPanel.any")}</option>
+          <option value="SUCCESS">{settingsWording.text("auditLogPanel.succeeded")}</option>
+          <option value="FAILURE">{settingsWording.text("auditLogPanel.failed")}</option>
         </PillSelect>
         <Button
           variant="secondary"
@@ -112,7 +112,7 @@ export function AuditLogPanel() {
           loading={exportCsv.isPending}
           onClick={() => exportCsv.mutate()}
         >
-          Export CSV
+          {settingsWording.text("auditLogPanel.exportCsv")}
         </Button>
       </div>
 
@@ -154,7 +154,7 @@ export function AuditLogPanel() {
               className="mt-3 inline-flex items-center gap-1.5 text-note font-medium text-u-accent hover:underline disabled:opacity-60"
             >
               {log.isFetchingNextPage && <Spinner />}
-              Load more
+              {settingsWording.text("auditLogPanel.loadMore")}
             </button>
           )}
         </>
@@ -164,7 +164,7 @@ export function AuditLogPanel() {
 }
 
 function AuditLogRow({ entry }: { entry: AuditLogEntry }) {
-  const name = entry.actorName ?? "Someone";
+  const name = entry.actorName ?? settingsWording.text("auditLogPanel.someone");
   return (
     <tr>
       <td className={`${TD} whitespace-nowrap font-mono text-meta text-u-text3`}>
@@ -178,14 +178,16 @@ function AuditLogRow({ entry }: { entry: AuditLogEntry }) {
             <Avatar id={entry.actorUserId ?? `nobody-${entry.id}`} name={name} src={entry.actorAvatarUrl} size="sm" />
           )}
           <span className="font-medium text-u-text">{name}</span>
-          {entry.actorRemoved && <span className="text-note text-u-text3">(removed)</span>}
+          {entry.actorRemoved && <span className="text-note text-u-text3">
+            {settingsWording.text("auditLogPanel.removed")}
+          </span>}
         </span>
       </td>
       <td className={TD}>
         <span className="text-u-text2">{entry.summary}</span>
         {entry.outcome === "FAILURE" && (
           <span className="type-tag ms-2 inline-block rounded-full bg-u-offlimits-tint px-2 py-0.5 text-u-offlimits">
-            Failed
+            {settingsWording.text("auditLogPanel.failed")}
           </span>
         )}
       </td>

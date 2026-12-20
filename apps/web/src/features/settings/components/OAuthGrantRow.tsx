@@ -3,6 +3,7 @@ import { ClientMark } from "../../oauth/components/ClientMark";
 import type { OAuthGrant } from "../api/types";
 import { grantHostOf, grantMetaOf } from "../lib/oauthGrants";
 import { ScopeChips, STATUS_PILL } from "./ScopeChips";
+import { settingsWording } from "../wording";
 
 export function OAuthGrantRow({
   grant,
@@ -29,7 +30,7 @@ export function OAuthGrantRow({
                 grant.verified ? "bg-u-direct-tint text-u-direct" : "bg-u-signal-tint text-u-signal",
               )}
             >
-              {grant.verified ? "Verified" : "Unverified"}
+              {grant.verified ? settingsWording.text("oAuthGrantRow.verified") : settingsWording.text("oAuthGrantRow.unverified")}
             </span>
           </div>
           <div className="mt-0.5 font-mono text-[11.5px]/[1.55] text-u-text3 [overflow-wrap:anywhere]">
@@ -40,10 +41,10 @@ export function OAuthGrantRow({
           <button
             type="button"
             onClick={onDisconnect}
-            aria-label={`Disconnect ${grant.clientName}`}
+            aria-label={settingsWording.text("oAuthGrantRow.disconnectClientName", { clientName: grant.clientName })}
             className="flex-none rounded-[5px] px-2 py-1 text-[12px] font-medium text-u-offlimits hover:bg-u-offlimits-tint"
           >
-            Disconnect
+            {settingsWording.text("oAuthGrantRow.disconnect")}
           </button>
         )}
       </div>

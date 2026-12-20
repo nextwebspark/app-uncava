@@ -40,7 +40,7 @@ export function weekProblemOf(draft: WeekDraft): string | null {
 
 /** "Sun–Thu, 08:00–18:00", or each run of days with its own hours: "Sun–Wed 09:00–18:00 · Thu 09:00–14:00". */
 export function weekLabelOf(days: readonly WorkingDay[]): string {
-  if (days.length === 0) return "No working days";
+  if (days.length === 0) return settingsWording.text("weeklyHours.noWorkingDays");
   const runs = new Map<string, Weekday[]>();
   days.forEach((day) => {
     const key = `${clockOf(day.start)}–${clockOf(day.end)}`;

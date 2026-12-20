@@ -151,12 +151,12 @@ export function SettingsTaskPresetsPage() {
   return (
     <>
       <PageHeader
-        title="Task presets"
+        title={settingsWording.text("settingsTaskPresetsPage.taskPresets")}
         subtitle={settingsWording.text("settingsTaskPresetsPage.presetsYourTeamPicksFrom")}
         action={
           <Button size="sm" disabled={editor !== null || !presets.isSuccess} onClick={() => openEditor(null, "label")}>
             <Icon d={ICONS.plus} size={14} />
-            Add preset
+            {settingsWording.text("settingsTaskPresetsPage.addPreset")}
           </Button>
         }
       />
@@ -170,10 +170,10 @@ export function SettingsTaskPresetsPage() {
           <div className="rounded-u-card border border-u-border bg-u-raised px-4">
             <div className="hidden items-center gap-3 border-b border-u-border py-2.5 font-mono type-micro-label text-u-text3 sm:flex">
               <span className="w-3.5" />
-              <span className="min-w-0 flex-1">Preset</span>
-              <span className="w-[104px]">Type</span>
-              <span className="w-[84px]">Default due</span>
-              <span className="w-[110px] text-right">Usage</span>
+              <span className="min-w-0 flex-1">{settingsWording.text("settingsTaskPresetsPage.preset")}</span>
+              <span className="w-[104px]">{settingsWording.text("settingsTaskPresetsPage.type")}</span>
+              <span className="w-[84px]">{settingsWording.text("common.defaultDue")}</span>
+              <span className="w-[110px] text-right">{settingsWording.text("settingsTaskPresetsPage.usage")}</span>
               <span className="w-[30px]" />
             </div>
             <DndContext
@@ -183,7 +183,7 @@ export function SettingsTaskPresetsPage() {
               onDragEnd={handleDragEnd}
             >
               <SortableContext items={liveIds} strategy={verticalListSortingStrategy}>
-                <ul aria-label="Presets" className="divide-y divide-u-border">
+                <ul aria-label={settingsWording.text("settingsTaskPresetsPage.presets")} className="divide-y divide-u-border">
                   {live.map((preset, index) =>
                     editor?.presetId === preset.id ? (
                       <li key={preset.id}>{editorFor()}</li>
@@ -207,7 +207,7 @@ export function SettingsTaskPresetsPage() {
             )}
             {editor?.presetId === null && (
               <div className={cn(live.length > 0 && "border-t border-u-border")}>
-                {editorFor("New preset, e.g. Check notice period")}
+                {editorFor(settingsWording.text("settingsTaskPresetsPage.newPresetEGCheck"))}
               </div>
             )}
           </div>
@@ -225,11 +225,13 @@ export function SettingsTaskPresetsPage() {
                   size={15}
                   className={cn("flex-none text-u-text2 transition-transform", !retiredOpen && "-rotate-90")}
                 />
-                <span className="text-body font-semibold text-u-text">Retired</span>
+                <span className="text-body font-semibold text-u-text">
+                  {settingsWording.text("settingsTaskPresetsPage.retired")}
+                </span>
                 <span className="font-mono text-note text-u-text3">{retired.length}</span>
               </button>
               {retiredOpen && (
-                <ul aria-label="Retired presets" className="divide-y divide-u-border border-t border-u-border px-4">
+                <ul aria-label={settingsWording.text("settingsTaskPresetsPage.retiredPresets")} className="divide-y divide-u-border border-t border-u-border px-4">
                   {retired.map((preset) => (
                     <RetiredTaskPresetRow
                       key={preset.id}
@@ -249,10 +251,12 @@ export function SettingsTaskPresetsPage() {
 
           {offered.length > 0 && (
             <section
-              aria-label="Most typed, not a preset"
+              aria-label={settingsWording.text("settingsTaskPresetsPage.mostTypedNotAPreset")}
               className="mt-5 rounded-u-card border border-dashed border-u-border-strong bg-u-raised px-[18px] py-4"
             >
-              <div className="text-body font-semibold text-u-text">Most typed, not a preset</div>
+              <div className="text-body font-semibold text-u-text">
+                {settingsWording.text("settingsTaskPresetsPage.mostTypedNotAPreset2")}
+              </div>
               <div className="mt-0.5 font-mono text-meta text-u-text3">
                 {settingsWording.text("settingsTaskPresetsPage.titlesYourTeamTypedBy")}
               </div>
@@ -260,18 +264,22 @@ export function SettingsTaskPresetsPage() {
                 {offered.map((suggestion) => (
                   <li key={suggestion.label} className="flex flex-wrap items-center gap-3 py-2">
                     <span className="min-w-0 flex-1 text-body text-u-text">{suggestion.label}</span>
-                    <span className="font-mono text-note text-u-text3">typed {timesLabel(suggestion.count)}</span>
+                    <span className="font-mono text-note text-u-text3">
+                      {settingsWording.text("settingsTaskPresetsPage.typedTimesLabel", {
+                        timesLabel: timesLabel(suggestion.count),
+                      })}
+                    </span>
                     <Button
                       variant="secondary"
                       size="xs"
                       disabled={editor !== null}
-                      aria-label={`Make a preset of ${suggestion.label}`}
+                      aria-label={settingsWording.text("settingsTaskPresetsPage.makeAPresetOfLabel", { label: suggestion.label })}
                       onClick={() =>
                         openEditor(null, "kind", { ...NEW_PRESET, label: suggestion.label.slice(0, PRESET_LABEL_MAX) })
                       }
                     >
                       <Icon d={ICONS.plus} size={12} />
-                      Make a preset
+                      {settingsWording.text("settingsTaskPresetsPage.makeAPreset")}
                     </Button>
                   </li>
                 ))}

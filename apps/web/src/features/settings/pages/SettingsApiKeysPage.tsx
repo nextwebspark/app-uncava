@@ -74,14 +74,14 @@ export function SettingsApiKeysPage() {
   const createButton = (
     <Button onClick={handleOpenCreate} className="whitespace-nowrap px-3.5 py-[7px] text-[13px]">
       <Icon d={ICONS.plus} size={15} />
-      Create key
+      {settingsWording.text("common.createKey")}
     </Button>
   );
 
   return (
     <>
       <PageHeader
-        title="API keys"
+        title={settingsWording.text("settingsApiKeysPage.apiKeys")}
         subtitle={settingsWording.text("settingsApiKeysPage.connectAnAtsABi")}
         action={keys.isSuccess && rows.length > 0 ? createButton : undefined}
       />
@@ -90,13 +90,15 @@ export function SettingsApiKeysPage() {
 
       {isAdmin && (
         <SegmentedControl
-          label="Which keys"
+          label={settingsWording.text("settingsApiKeysPage.whichKeys")}
           className="mb-3.5"
           value={view}
           onChange={setView}
           options={[
-            { value: "mine", label: "Your keys" },
-            { value: "all", label: `All keys in ${user?.workspace?.name ?? "the workspace"}` },
+            { value: "mine", label: settingsWording.text("settingsApiKeysPage.yourKeys") },
+            { value: "all", label: settingsWording.text("settingsApiKeysPage.allKeysInName", {
+              name: user?.workspace?.name ?? settingsWording.text("common.theWorkspace"),
+            }) },
           ]}
         />
       )}
@@ -117,7 +119,7 @@ export function SettingsApiKeysPage() {
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3.5">
             {createButton}
             <a href={DOCS_URL} target="_blank" rel="noreferrer" className="text-[12.5px] font-medium text-u-accent">
-              Read the API docs ↗
+              {settingsWording.text("settingsApiKeysPage.readTheApiDocs")}
             </a>
           </div>
         </div>
@@ -140,14 +142,14 @@ export function SettingsApiKeysPage() {
           ? settingsWording.text("settingsApiKeysPage.aPersonalKeyReadsOnly")
           : settingsWording.text("settingsApiKeysPage.aKeyReadsOnlyThe")}{" "}
         <a href={DOCS_URL} target="_blank" rel="noreferrer" className="text-u-accent">
-          API docs ↗
+          {settingsWording.text("settingsApiKeysPage.apiDocs")}
         </a>
       </p>
 
       {creating && (
         <CreateApiKeyModal
           canMakeWorkspaceKeys={isAdmin}
-          workspaceName={user?.workspace?.name ?? "the workspace"}
+          workspaceName={user?.workspace?.name ?? settingsWording.text("common.theWorkspace")}
           creating={create.isPending}
           error={create.error}
           onCreate={(request) => create.mutate(request)}

@@ -107,14 +107,14 @@ export function PipelineStatusList({ stage, isAdmin }: { stage: PipelineStage; i
           <Input
             value={newStatus}
             onChange={(event) => setNewStatus(event.target.value)}
-            placeholder={`New status in ${stage.label}`}
-            aria-label={`New status in ${stage.label}`}
+            placeholder={settingsWording.text("pipelineStatusList.newStatusInLabel", { label: stage.label })}
+            aria-label={settingsWording.text("pipelineStatusList.newStatusInLabel", { label: stage.label })}
             maxLength={PIPELINE_NAME_LIMIT}
             className="max-w-[240px] py-1.5"
           />
           <Button type="submit" variant="secondary" size="xs" disabled={!newStatus.trim()} loading={addStatus.isPending}>
             <Icon d={ICONS.plus} size={12} />
-            Add status
+            {settingsWording.text("pipelineStatusList.addStatus")}
           </Button>
         </form>
       )}
@@ -195,12 +195,12 @@ function StatusRow({
         sortable.isDragging && "relative z-10 bg-u-surface shadow-u-e3",
       )}
     >
-      {isAdmin && <DragHandle label={`Reorder ${status.label}`} sortable={sortable} onStep={onStep} />}
+      {isAdmin && <DragHandle label={settingsWording.text("common.reorderLabel", { label: status.label })} sortable={sortable} onStep={onStep} />}
       <ColourDot colour={status.colour} size="status" />
       {rename.renaming ? (
         <RenameForm
           formId={renameFormId}
-          label="Status name"
+          label={settingsWording.text("pipelineStatusList.statusName")}
           rename={rename}
           onSave={(label) => change({ label }, settingsWording.text("pipelineStatusList.renamedOnEveryPosition"))}
         />
@@ -209,32 +209,34 @@ function StatusRow({
       )}
       {isDefault && (
         <span className="rounded-sm bg-u-accent-tint px-1.5 py-px font-mono text-eyebrow font-medium text-u-accent">
-          Default
+          {settingsWording.text("pipelineStatusList.default")}
         </span>
       )}
       {status.outOfProcess && (
         <span
-          title="Whoever holds it moves to the board's Out of process band and is not approached again"
+          title={settingsWording.text("pipelineStatusList.whoeverHoldsItMovesTo")}
           className="rounded-sm bg-u-offlimits-tint px-1.5 py-px font-mono text-eyebrow font-medium text-u-offlimits"
         >
-          Out of process
+          {settingsWording.text("pipelineStatusList.outOfProcess")}
         </span>
       )}
       {automations.map((automation) => (
         <span
           key={automation.trigger}
-          title={`${triggerCopyOf(automation.trigger).when}, candidates move here automatically`}
+          title={settingsWording.text("pipelineStatusList.whenCandidatesMoveHereAutomatically", {
+            when: triggerCopyOf(automation.trigger).when,
+          })}
           className="inline-flex items-center gap-1 rounded-sm bg-u-raised px-1.5 py-px font-mono text-eyebrow font-medium text-u-text2"
         >
           <Icon d={ICONS.activity} size={10} />
-          Auto · {triggerCopyOf(automation.trigger).short}
+          {settingsWording.text("pipelineStatusList.autoShort", { short: triggerCopyOf(automation.trigger).short })}
         </span>
       ))}
       {isAdmin && (
         <span className="ms-auto flex items-center gap-1">
           <RenameActions formId={renameFormId} rename={rename} saving={isPending} />
           {!rename.renaming && (
-            <ActionMenu label={`${status.label} options`}>
+            <ActionMenu label={settingsWording.text("common.labelOptions", { label: status.label })}>
               {(close) => {
                 const choose = (action: () => void) => () => {
                   close();
@@ -250,14 +252,14 @@ function StatusRow({
                       }}
                     />
                     <MenuItem icon={ICONS.pencil} onSelect={choose(rename.begin)}>
-                      Rename
+                      {settingsWording.text("pipelineStatusList.rename")}
                     </MenuItem>
                     {!isDefault && !status.outOfProcess && (
                       <MenuItem
                         icon={ICONS.star}
                         onSelect={choose(() => change({ isDefault: true }, "Default status changed"))}
                       >
-                        Make default
+                        {settingsWording.text("pipelineStatusList.makeDefault")}
                       </MenuItem>
                     )}
                     <MenuSeparator />
@@ -268,7 +270,7 @@ function StatusRow({
                         disabled={isPending || checking}
                         onSelect={choose(() => void handleOutOfProcess(false))}
                       >
-                        Bring back into process
+                        {settingsWording.text("pipelineStatusList.bringBackIntoProcess")}
                       </MenuItem>
                     ) : (
                       <MenuItem
@@ -279,7 +281,7 @@ function StatusRow({
                         disabled={isDefault || isPending || checking}
                         onSelect={choose(() => void handleOutOfProcess(true))}
                       >
-                        Mark out of process
+                        {settingsWording.text("pipelineStatusList.markOutOfProcess")}
                       </MenuItem>
                     )}
                     <MenuSeparator />
@@ -290,7 +292,7 @@ function StatusRow({
                       disabled={isPending || checking}
                       onSelect={choose(() => void handleRetire())}
                     >
-                      Retire
+                      {settingsWording.text("pipelineStatusList.retire")}
                     </MenuItem>
                   </>
                 );
@@ -301,8 +303,8 @@ function StatusRow({
       )}
       <PipelineRetireDialog
         open={preview !== null}
-        title={`Retire ${status.label}?`}
-        confirmLabel="Retire status"
+        title={settingsWording.text("pipelineStatusList.retireLabel", { label: status.label })}
+        confirmLabel={settingsWording.text("pipelineStatusList.retireStatus")}
         retiring
         catalog={catalog}
         preview={preview}
@@ -315,8 +317,8 @@ function StatusRow({
       />
       <PipelineRetireDialog
         open={outPreview !== null}
-        title={`Mark ${status.label} out of process?`}
-        confirmLabel="Mark out of process"
+        title={settingsWording.text("pipelineStatusList.markLabelOutOfProcess", { label: status.label })}
+        confirmLabel={settingsWording.text("pipelineStatusList.markOutOfProcess")}
         catalog={catalog}
         preview={outPreview}
         pending={isPending}

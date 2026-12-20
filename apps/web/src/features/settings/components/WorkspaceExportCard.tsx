@@ -56,13 +56,13 @@ export function WorkspaceExportCard({ workspaceName }: { workspaceName: string }
 
   return (
     <SettingsCard
-      title="Export workspace data"
+      title={settingsWording.text("workspaceExportCard.exportWorkspaceData")}
       description={settingsWording.text("workspaceExportCard.oneZipOfEverythingIn", { workspaceName })}
       learnMoreHref={dataRetentionDocsUrl("export-workspace-data")}
       headerAction={
         current?.status !== "READY" && (
           <Button size="sm" loading={isBuilding} disabled={isBuilding || latest.isPending} onClick={() => start.mutate()}>
-            {isBuilding ? "Exporting…" : "Start export"}
+            {isBuilding ? settingsWording.text("workspaceExportCard.exporting") : settingsWording.text("workspaceExportCard.startExport")}
           </Button>
         )
       }
@@ -83,10 +83,16 @@ export function WorkspaceExportCard({ workspaceName }: { workspaceName: string }
             <Spinner />
           </span>
           <div className="min-w-0 flex-1">
-            <div className="text-body font-medium text-u-text">Building your export…</div>
+            <div className="text-body font-medium text-u-text">
+              {settingsWording.text("workspaceExportCard.buildingYourExport")}
+            </div>
             <div className="mt-0.5 font-mono text-meta text-u-text3">
-              Started{current.requestedByName ? ` by ${current.requestedByName}` : ""} at {momentOf(current.requestedAt)}.
-              You can leave this page.
+              {current.requestedByName
+                ? settingsWording.text("workspaceExportCard.startedByAt", {
+                    name: current.requestedByName,
+                    moment: momentOf(current.requestedAt),
+                  })
+                : settingsWording.text("workspaceExportCard.startedAt", { moment: momentOf(current.requestedAt) })}
             </div>
           </div>
         </div>
@@ -108,11 +114,11 @@ export function WorkspaceExportCard({ workspaceName }: { workspaceName: string }
             </div>
           </div>
           <Button variant="ghost" size="sm" disabled={start.isPending} onClick={() => start.mutate()}>
-            Start a new export
+            {settingsWording.text("workspaceExportCard.startANewExport")}
           </Button>
           <Button size="sm" loading={downloading} onClick={() => void handleDownload(current)}>
             <Icon d={ICONS.download} size={14} />
-            Download
+            {settingsWording.text("workspaceExportCard.download")}
           </Button>
         </div>
       ) : current?.status === "FAILED" ? (

@@ -73,6 +73,8 @@ const BRANDS = new Set([
   "Gmail",
   "Chrome",
   "WhatsApp",
+  "Recall",
+  "Recall.ai",
 ]);
 
 /** A parameter or prop named for words, whose default is drawn: `cancelLabel = "Cancel"`. */

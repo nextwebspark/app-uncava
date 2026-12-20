@@ -62,13 +62,13 @@ export function SavedOwnApp({
           </dd>
           {integration.clientId && (
             <CopyButton value={integration.clientId} what={copy.idLabel} className={ROW_BUTTON}>
-              Copy
+              {settingsWording.text("savedOwnApp.copy")}
             </CopyButton>
           )}
         </SavedRow>
 
         {integration.provider === "MICROSOFT" && (
-          <SavedRow label="Directory (tenant) ID">
+          <SavedRow label={settingsWording.text("common.directoryTenantId")}>
             <dd className="min-w-0 flex-1 font-mono text-note font-medium text-u-text [overflow-wrap:anywhere]">
               {integration.tenantId}
             </dd>
@@ -106,14 +106,14 @@ export function SavedOwnApp({
                 {savedLine && <span className="mt-0.5 block font-mono text-meta text-u-text3">{savedLine}</span>}
               </dd>
               <button type="button" onClick={() => setReplacing(true)} className={ROW_BUTTON}>
-                Replace
+                {settingsWording.text("savedOwnApp.replace")}
               </button>
             </>
           )}
         </SavedRow>
 
         {integration.secretExpiresOn && !replacing && (
-          <SavedRow label="Secret expires">
+          <SavedRow label={settingsWording.text("common.secretExpires")}>
             <dd className="min-w-0 flex-1 font-mono text-note font-medium text-u-text">
               {formatDate(integration.secretExpiresOn)}
               {daysLeft !== null && daysLeft >= 0 && daysLeft <= EXPIRY_WARNING_DAYS && ` · ${dayCount(daysLeft)} left`}
@@ -137,11 +137,11 @@ export function SavedOwnApp({
             size={12}
             className={cn("transition-transform duration-150", setupOpen && "rotate-90")}
           />
-          Setup details: redirect URI and {copy.scopesNoun}
+          {settingsWording.text("savedOwnApp.setupDetailsRedirectUriAnd", { scopesNoun: copy.scopesNoun })}
         </button>
         <FoldBody id={setupId} open={setupOpen}>
           <div className="flex flex-col gap-2.5 pt-2">
-            <CopyableValue label="Redirect URI" value={integration.redirectUri} showLabel={false} />
+            <CopyableValue label={settingsWording.text("common.redirectUri")} value={integration.redirectUri} showLabel={false} />
             <ScopeCodes scopes={integration.scopes} label={copy.scopesNoun} />
           </div>
         </FoldBody>
@@ -155,14 +155,14 @@ export function SavedOwnApp({
           onClick={onAskReturn}
           className="cursor-pointer rounded-u-control px-2.5 py-2 text-body font-medium text-u-offlimits transition hover:bg-u-offlimits-tint"
         >
-          Return to the shared app
+          {settingsWording.text("savedOwnApp.returnToTheSharedApp")}
         </button>
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-mono text-meta text-u-text3">
             {connectionsLine(integration.provider, integration.connectionsThroughApp)}
           </span>
           <Button variant="secondary" size="sm" onClick={onChangeApp}>
-            Use a different app
+            {settingsWording.text("savedOwnApp.useADifferentApp")}
           </Button>
         </div>
       </div>
@@ -282,7 +282,7 @@ function KeysCheck({ integration, copy }: { integration: WorkspaceIntegration; c
         className="flex cursor-pointer items-center gap-1.5 rounded-u-control px-2.5 py-1 text-note font-medium text-u-accent transition hover:bg-u-accent-tint disabled:cursor-not-allowed disabled:opacity-60"
       >
         {verify.isPending && <Spinner />}
-        {verify.isPending ? "Checking…" : checkedAt || refusedWith ? "Verify again" : "Verify now"}
+        {verify.isPending ? settingsWording.text("savedOwnApp.checking") : checkedAt || refusedWith ? settingsWording.text("savedOwnApp.verifyAgain") : settingsWording.text("savedOwnApp.verifyNow")}
       </button>
     </div>
   );
@@ -325,7 +325,7 @@ function ReplaceSecretForm({
     <form onSubmit={handleSubmit(submit)} noValidate className="mt-1.5">
       <div className="grid grid-cols-1 gap-x-3.5 md:grid-cols-2">
         <SecretInput
-          label={`New ${copy.secretLabel.toLowerCase()}`}
+          label={settingsWording.text("savedOwnApp.newSecretLabel", { secretLabel: copy.secretLabel.toLowerCase() })}
           autoFocus
           error={errors.clientSecret?.message}
           hint={copy.onceNote}
@@ -333,7 +333,7 @@ function ReplaceSecretForm({
         />
         {integration.provider === "MICROSOFT" && (
           <Field
-            label="New secret expires"
+            label={settingsWording.text("savedOwnApp.newSecretExpires")}
             error={errors.secretExpiresOn?.message}
             hint={settingsWording.text("savedOwnApp.aNewSecretHasIts")}
           >
@@ -341,7 +341,7 @@ function ReplaceSecretForm({
               control={control}
               name="secretExpiresOn"
               render={({ field }) => (
-                <DateInput value={field.value} onChange={field.onChange} ariaLabel="New secret expires" />
+                <DateInput value={field.value} onChange={field.onChange} ariaLabel={settingsWording.text("savedOwnApp.newSecretExpires")} />
               )}
             />
           </Field>
@@ -357,10 +357,10 @@ function ReplaceSecretForm({
       <FormError message={failure && "message" in failure ? failure.message : null} />
       <div className="mt-3 flex flex-wrap justify-end gap-2">
         <Button variant="secondary" size="sm" onClick={onCancel}>
-          Cancel
+          {settingsWording.text("savedOwnApp.cancel")}
         </Button>
         <Button type="submit" size="sm" loading={isSubmitting}>
-          {isSubmitting ? `Checking with ${copy.short}…` : "Save and verify"}
+          {isSubmitting ? settingsWording.text("common.checkingWithShort", { short: copy.short }) : settingsWording.text("common.saveAndVerify")}
         </Button>
       </div>
     </form>

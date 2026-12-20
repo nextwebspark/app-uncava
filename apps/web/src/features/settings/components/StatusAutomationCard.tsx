@@ -44,14 +44,16 @@ export function StatusAutomationCard({ catalog, isAdmin }: { catalog: PipelineCa
   return (
     <section
       id={AUTOMATION_CARD_ID}
-      aria-label="Move candidates automatically"
+      aria-label={settingsWording.text("statusAutomationCard.moveCandidatesAutomatically")}
       className="mt-6 rounded-u-card border border-u-border bg-u-raised p-5"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-body font-semibold text-u-text">Move candidates automatically</span>
+        <span className="text-body font-semibold text-u-text">
+          {settingsWording.text("statusAutomationCard.moveCandidatesAutomatically")}
+        </span>
         {!isAdmin && (
           <span className="rounded bg-u-surface px-1.5 py-px font-mono text-meta font-medium text-u-text3">
-            Admin
+            {settingsWording.text("statusAutomationCard.admin")}
           </span>
         )}
       </div>
@@ -110,7 +112,7 @@ function AutomationRow({
         <Icon d={ICONS.arrowRight} size={13} className="hidden flex-none text-u-text3 md:block" />
         <Select
           density="compact"
-          aria-label={`${when}: move to`}
+          aria-label={settingsWording.text("statusAutomationCard.whenMoveTo", { when })}
           value={liveTargetId}
           disabled={!editable}
           invalid={broken}
@@ -119,7 +121,7 @@ function AutomationRow({
             onSave(trigger, event.target.value ? { enabled, statusId: event.target.value } : { enabled: false, statusId: null })
           }
         >
-          <option value="">{broken ? "Choose another status" : "Choose a status"}</option>
+          <option value="">{broken ? settingsWording.text("common.chooseAnotherStatus") : settingsWording.text("statusAutomationCard.chooseAStatus")}</option>
           {offeredStages.map((stage) => (
             <optgroup key={stage.id} label={stage.label}>
               {liveStatuses(stage)
@@ -136,16 +138,20 @@ function AutomationRow({
         <Toggle
           checked={enabled}
           disabled={!editable || (!enabled && !liveTargetId)}
-          label={`${when}: move automatically`}
+          label={settingsWording.text("statusAutomationCard.whenMoveAutomatically", { when })}
           onChange={(on) => onSave(trigger, { enabled: on, statusId: automation?.statusId ?? null })}
         />
       </div>
       {broken && (
         <p role="status" className="flex items-center gap-1.5 text-note text-u-signal">
           <Icon d={ICONS.warning} size={12} />
-          {target?.label ?? "Its status"} was{" "}
-          {target?.outOfProcess && !target.retired ? "taken out of process" : "retired"}. This automation is paused
-          until you choose another status or switch it off.
+          {target?.outOfProcess && !target.retired
+            ? settingsWording.text("statusAutomationCard.statusTakenOutOfProcess", {
+                status: target.label ?? settingsWording.text("statusAutomationCard.itsStatus"),
+              })
+            : settingsWording.text("statusAutomationCard.statusRetired", {
+                status: target?.label ?? settingsWording.text("statusAutomationCard.itsStatus"),
+              })}
         </p>
       )}
     </li>

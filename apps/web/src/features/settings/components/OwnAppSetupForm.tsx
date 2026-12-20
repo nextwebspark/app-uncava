@@ -69,15 +69,14 @@ export function OwnAppSetupForm({
     <form onSubmit={handleSubmit(submit)} noValidate>
       {leavesTheAppInUse && (
         <p role="status" className="mb-3.5 rounded-u-chip bg-u-signal-tint px-3.5 py-2.5 text-note text-u-text">
-          <b className="font-semibold text-u-signal">
-            {connectionsLine(integration.provider, integration.connectionsThroughApp)}
-          </b>{" "}
-          Saving a different app asks each of them to connect again, once.
+          {settingsWording.rich("ownAppSetupForm.bConnectionsLineBSavingA", { connectionsLine: connectionsLine(integration.provider, integration.connectionsThroughApp) }, {
+            b: (chunks) => <b className="font-semibold text-u-signal">{chunks}</b>,
+          })}
         </p>
       )}
 
       <ol className="flex flex-col gap-4.5">
-        <SetupStep number={1} title={`Register an app in ${copy.console}`}>
+        <SetupStep number={1} title={settingsWording.text("ownAppSetupForm.registerAnAppInConsole", { console: copy.console })}>
           <p className="mt-1 font-mono text-meta text-u-text3">
             {copy.registerHint}{" "}
             {integration.ownAppGuideUrl && (
@@ -87,30 +86,30 @@ export function OwnAppSetupForm({
                 rel="noreferrer"
                 className="text-u-accent hover:underline"
               >
-                How to register your own app ↗
+                {settingsWording.text("ownAppSetupForm.howToRegisterYourOwn")}
               </a>
             )}
           </p>
         </SetupStep>
 
-        <SetupStep number={2} title="Add this redirect URI">
+        <SetupStep number={2} title={settingsWording.text("ownAppSetupForm.addThisRedirectUri")}>
           <div className="mt-1.5">
-            <CopyableValue label="Redirect URI" value={integration.redirectUri} showLabel={false} />
+            <CopyableValue label={settingsWording.text("common.redirectUri")} value={integration.redirectUri} showLabel={false} />
           </div>
         </SetupStep>
 
         <SetupStep
           number={3}
-          title={`Grant these ${copy.scopesNoun}`}
+          title={settingsWording.text("ownAppSetupForm.grantTheseScopesNoun", { scopesNoun: copy.scopesNoun })}
           action={
             integration.scopes.length > 0 && (
               <CopyButton
                 value={integration.scopes.join(" ")}
                 what={copy.scopesLabel}
-                label={`Copy all ${copy.scopesNoun}`}
+                label={settingsWording.text("ownAppSetupForm.copyAllScopesNoun", { scopesNoun: copy.scopesNoun })}
                 className="rounded-u-control px-2 py-1 text-note font-medium text-u-accent transition hover:bg-u-accent-tint"
               >
-                Copy all
+                {settingsWording.text("ownAppSetupForm.copyAll")}
               </CopyButton>
             )
           }
@@ -120,7 +119,7 @@ export function OwnAppSetupForm({
           </div>
         </SetupStep>
 
-        <SetupStep number={4} title="Paste its keys">
+        <SetupStep number={4} title={settingsWording.text("ownAppSetupForm.pasteItsKeys")}>
           <div className="mt-2.5">
             {failure && "refusedWith" in failure && (
               <div className="mb-3">
@@ -137,13 +136,13 @@ export function OwnAppSetupForm({
               <Field
                 label={copy.idLabel}
                 error={errors.clientId?.message}
-                hint={integration.provider === "GOOGLE" ? "Ends in .apps.googleusercontent.com" : undefined}
+                hint={integration.provider === "GOOGLE" ? settingsWording.text("ownAppSetupForm.endsInAppsGoogleusercontentCom") : undefined}
               >
                 <Input autoComplete="off" spellCheck={false} invalid={!!errors.clientId} {...register("clientId")} />
               </Field>
               {isMicrosoft && (
                 <Field
-                  label="Directory (tenant) ID"
+                  label={settingsWording.text("common.directoryTenantId")}
                   error={errors.tenantId?.message}
                   hint={settingsWording.text("ownAppSetupForm.yourDirectorysIdOrPrimary")}
                 >
@@ -158,7 +157,7 @@ export function OwnAppSetupForm({
               />
               {isMicrosoft && (
                 <Field
-                  label="Secret expires"
+                  label={settingsWording.text("common.secretExpires")}
                   error={errors.secretExpiresOn?.message}
                   hint={settingsWording.text("ownAppSetupForm.theExpiresColumnInCertificates")}
                 >
@@ -166,7 +165,7 @@ export function OwnAppSetupForm({
                     control={control}
                     name="secretExpiresOn"
                     render={({ field }) => (
-                      <DateInput value={field.value} onChange={field.onChange} ariaLabel="Secret expires" />
+                      <DateInput value={field.value} onChange={field.onChange} ariaLabel={settingsWording.text("common.secretExpires")} />
                     )}
                   />
                 </Field>
@@ -185,10 +184,10 @@ export function OwnAppSetupForm({
 
       <div className="mt-4.5 flex flex-wrap justify-end gap-2">
         <Button variant="secondary" onClick={onCancel}>
-          Cancel
+          {settingsWording.text("ownAppSetupForm.cancel")}
         </Button>
         <Button type="submit" loading={isSubmitting} disabled={!canStoreKeys}>
-          {isSubmitting ? `Checking with ${copy.short}…` : "Save and verify"}
+          {isSubmitting ? settingsWording.text("common.checkingWithShort", { short: copy.short }) : settingsWording.text("common.saveAndVerify")}
         </Button>
       </div>
     </form>

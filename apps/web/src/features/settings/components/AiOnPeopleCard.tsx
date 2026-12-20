@@ -29,7 +29,7 @@ export function AiOnPeopleCard({ controls }: { controls: AiControls }) {
 
   return (
     <SettingsCard
-      title="AI on people"
+      title={settingsWording.text("aiOnPeopleCard.aiOnPeople")}
       description={settingsWording.text("aiOnPeopleCard.whatTheAiMayDo")}
       learnMoreHref={AI_ON_PEOPLE_DOCS_URL}
     >

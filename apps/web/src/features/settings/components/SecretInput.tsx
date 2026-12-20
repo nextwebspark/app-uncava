@@ -1,6 +1,7 @@
 import { useId, useState, type InputHTMLAttributes, type Ref } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Input } from "../../../components/ui";
+import { settingsWording } from "../wording";
 
 /**
  * A client secret's field: masked while typed, with Show beside it. Not a `Field`, whose wrapping label would name
@@ -43,12 +44,12 @@ export function SecretInput({
         <button
           type="button"
           aria-pressed={shown}
-          aria-label={shown ? "Hide the secret" : "Show the secret"}
+          aria-label={shown ? settingsWording.text("secretInput.hideTheSecret") : settingsWording.text("secretInput.showTheSecret")}
           onClick={() => setShown((wasShown) => !wasShown)}
           className="flex flex-none cursor-pointer items-center gap-1.5 rounded-u-control border border-u-border-strong bg-u-surface px-2.5 text-note font-medium text-u-text2 transition hover:text-u-text"
         >
           <Icon d={shown ? ICONS.eyeOff : ICONS.eye} size={14} />
-          {shown ? "Hide" : "Show"}
+          {shown ? settingsWording.text("secretInput.hide") : settingsWording.text("secretInput.show")}
         </button>
       </div>
       <span id={messageId} aria-live="polite">

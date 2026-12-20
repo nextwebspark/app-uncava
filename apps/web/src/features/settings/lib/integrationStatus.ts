@@ -24,12 +24,12 @@ export function integrationStatus(
   if (integration.mode === "SHARED") {
     if (openedOwn) {
       const summary = settingsWording.text("integrationStatus.yourOwnAppNotSaved");
-      return { pill: "Not saved yet", tone: "neutral", summary };
+      return { pill: settingsWording.text("integrationStatus.notSavedYet"), tone: "neutral", summary };
     }
     return integration.sharedOffered
-      ? { pill: "Shared app", tone: "neutral", summary: "Uncava's shared app" }
+      ? { pill: settingsWording.text("common.sharedApp"), tone: "neutral", summary: settingsWording.text("integrationStatus.uncavasSharedApp") }
       : {
-          pill: "Not set up",
+          pill: settingsWording.text("integrationStatus.notSetUp"),
           tone: "muted",
           summary: settingsWording.text("integrationStatus.notConnectedYetUncavasShared"),
         };
@@ -37,14 +37,14 @@ export function integrationStatus(
 
   const summary = ownAppSummary(integration);
   const daysLeft = secretDaysLeft(integration);
-  if (integration.keysRefusedWith) return { pill: "Keys refused", tone: "failing", summary };
-  if (daysLeft !== null && daysLeft < 0) return { pill: "Secret expired", tone: "failing", summary };
+  if (integration.keysRefusedWith) return { pill: settingsWording.text("integrationStatus.keysRefused"), tone: "failing", summary };
+  if (daysLeft !== null && daysLeft < 0) return { pill: settingsWording.text("integrationStatus.secretExpired"), tone: "failing", summary };
   if (daysLeft !== null && daysLeft <= EXPIRY_WARNING_DAYS) {
-    return { pill: daysLeft === 0 ? "Expires today" : `Expires in ${dayCount(daysLeft)}`, tone: "warning", summary };
+    return { pill: daysLeft === 0 ? settingsWording.text("integrationStatus.expiresToday") : settingsWording.text("integrationStatus.expiresInDayCount", { dayCount: dayCount(daysLeft) }), tone: "warning", summary };
   }
   return integration.keysCheckedAt
-    ? { pill: "Own app · Verified", tone: "ok", summary }
-    : { pill: "Own app", tone: "neutral", summary };
+    ? { pill: settingsWording.text("integrationStatus.ownAppVerified"), tone: "ok", summary }
+    : { pill: settingsWording.text("integrationStatus.ownApp"), tone: "neutral", summary };
 }
 
 /** Whole days until an own app's secret expires, negative once it has; null where it never does. */
@@ -58,7 +58,7 @@ export function shortClientId(clientId: string): string {
 }
 
 export function dayCount(days: number): string {
-  return days === 1 ? "1 day" : `${days} days`;
+  return settingsWording.text("common.days", { days });
 }
 
 function ownAppSummary(integration: WorkspaceIntegration): string {

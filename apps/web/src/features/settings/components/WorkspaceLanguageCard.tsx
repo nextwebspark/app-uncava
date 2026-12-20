@@ -41,7 +41,7 @@ export function WorkspaceLanguageCard({ workspaceName, language }: { workspaceNa
     <section aria-labelledby="workspace-language" className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
       <div className="mb-4">
         <h2 id="workspace-language" className="text-sm font-semibold">
-          Language
+          {settingsWording.text("workspaceLanguageCard.language")}
         </h2>
         <p className="mt-0.5 font-mono text-meta text-u-text3">
           {settingsWording.text("workspaceLanguageCard.whatWorkspaceReadsIn", { workspaceName })}
@@ -49,9 +49,9 @@ export function WorkspaceLanguageCard({ workspaceName, language }: { workspaceNa
       </div>
 
       <div className="max-w-[340px]">
-        <Field label="Workspace language" hint={settingsWording.text("workspaceLanguageCard.newMembersStartInThis")}>
+        <Field label={settingsWording.text("workspaceLanguageCard.workspaceLanguage")} hint={settingsWording.text("workspaceLanguageCard.newMembersStartInThis")}>
           <ListboxSelect
-            aria-label="Workspace language"
+            aria-label={settingsWording.text("workspaceLanguageCard.workspaceLanguage")}
             value={chosen}
             options={options}
             onChange={setChosen}
@@ -67,7 +67,7 @@ export function WorkspaceLanguageCard({ workspaceName, language }: { workspaceNa
 
       <div className="mt-5 flex justify-end">
         <Button loading={save.isPending} disabled={chosen === language} onClick={() => save.mutate()}>
-          Save language
+          {settingsWording.text("workspaceLanguageCard.saveLanguage")}
         </Button>
       </div>
     </section>

@@ -49,7 +49,7 @@ function trackHintOf(ready: boolean, tracking: boolean): string {
 function timingLineOf(months: KeepOnFileMonths): string {
   return (
     `Consent for all roles lasts ${months} months from their last yes; for one role, while it is open and 12 months ` +
-    "after. We ask again 30 days before all-roles consent ends."
+    settingsWording.text("candidatePrivacyCard.afterWeAskAgain30")
   );
 }
 
@@ -134,12 +134,12 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
 
   return (
     <SettingsCard
-      title="Candidate privacy"
+      title={settingsWording.text("candidatePrivacyCard.candidatePrivacy")}
       description={settingsWording.text("candidatePrivacyCard.whoAnswersForThePeople")}
       learnMoreHref={dataRetentionDocsUrl("candidate-privacy")}
       footerAction={
         <Button type="button" size="md" loading={save.isPending} disabled={unchanged} onClick={handleSave}>
-          Save changes
+          {settingsWording.text("common.saveChanges")}
         </Button>
       }
     >
@@ -152,15 +152,15 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
         </p>
       )}
       <div className="mt-3.5 grid max-w-[680px] gap-x-4 md:grid-cols-2">
-        <Field label="Firm's legal name">
+        <Field label={settingsWording.text("candidatePrivacyCard.firmsLegalName")}>
           <Input
             value={draft.controllerName}
             maxLength={200}
-            placeholder="Meridian Search Partners FZ-LLC"
+            placeholder={settingsWording.text("candidatePrivacyCard.meridianSearchPartnersFzLlc")}
             onChange={(event) => set("controllerName", event.target.value)}
           />
         </Field>
-        <Field label="Privacy contact email" error={errors.privacyContactEmail}>
+        <Field label={settingsWording.text("candidatePrivacyCard.privacyContactEmail")} error={errors.privacyContactEmail}>
           <Input
             type="email"
             value={draft.privacyContactEmail}
@@ -172,10 +172,12 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
         </Field>
         {offersStandardNotice ? (
           <fieldset className="mb-3.5 min-w-0 md:col-span-2">
-            <legend className="mb-1.5 block type-micro-label font-mono text-u-text3">Privacy notice</legend>
+            <legend className="mb-1.5 block type-micro-label font-mono text-u-text3">
+              {settingsWording.text("candidatePrivacyCard.privacyNotice")}
+            </legend>
             <div className="grid gap-2">
               <NoticeOption
-                label="Uncava's standard notice"
+                label={settingsWording.text("candidatePrivacyCard.uncavasStandardNotice")}
                 description={settingsWording.text("candidatePrivacyCard.writtenForExecutiveSearchIn")}
                 checked={!usesOwnNotice}
                 onSelect={() => handleNoticeChoice(false)}
@@ -187,14 +189,14 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
                       rel="noreferrer"
                       className="inline-flex flex-none items-center gap-1 text-note font-medium text-u-accent hover:underline"
                     >
-                      Preview
+                      {settingsWording.text("candidatePrivacyCard.preview")}
                       <Icon d={ICONS.externalLink} size={12} />
                     </a>
                   )
                 }
               />
               <NoticeOption
-                label="Your own notice"
+                label={settingsWording.text("candidatePrivacyCard.yourOwnNotice")}
                 description={settingsWording.text("candidatePrivacyCard.aLinkToTheNotice")}
                 checked={usesOwnNotice}
                 onSelect={() => handleNoticeChoice(true)}
@@ -203,7 +205,7 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
                   <div className="mt-2">
                     <Input
                       type="url"
-                      aria-label="Privacy notice link"
+                      aria-label={settingsWording.text("candidatePrivacyCard.privacyNoticeLink")}
                       value={draft.noticeUrl}
                       maxLength={2048}
                       placeholder="https://yourfirm.com/privacy"
@@ -222,7 +224,7 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
           </fieldset>
         ) : (
           <div className="md:col-span-2">
-            <Field label="Privacy notice link" error={errors.noticeUrl}>
+            <Field label={settingsWording.text("candidatePrivacyCard.privacyNoticeLink")} error={errors.noticeUrl}>
               <Input
                 type="url"
                 value={draft.noticeUrl}
@@ -238,13 +240,15 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
       <div className="mt-4 max-w-[680px] border-t border-u-border pt-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <div className="text-note font-medium text-u-text">Track consent</div>
+            <div className="text-note font-medium text-u-text">
+              {settingsWording.text("candidatePrivacyCard.trackConsent")}
+            </div>
             <p className="mt-0.5 text-note text-u-text3">
               {settingsWording.text("candidatePrivacyCard.recordEachPersonsAnswerYes")}
             </p>
           </div>
           <Toggle
-            label="Track consent"
+            label={settingsWording.text("candidatePrivacyCard.trackConsent")}
             checked={tracking}
             disabled={trackLocked}
             onChange={(next) => set("trackConsent", next)}
@@ -262,17 +266,17 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
       {tracking && (
         <div className="mt-3.5 max-w-[680px]">
           <label className="mb-2.5 flex flex-wrap items-center gap-2 text-note font-medium text-u-text">
-            Consent for all roles lasts
+            {settingsWording.text("candidatePrivacyCard.consentForAllRolesLasts")}
             <Select
               density="compact"
               className="w-auto"
-              aria-label="Consent for all roles lasts"
+              aria-label={settingsWording.text("candidatePrivacyCard.consentForAllRolesLasts")}
               value={draft.keepOnFileMonths}
               onChange={(event) => set("keepOnFileMonths", Number(event.target.value) as KeepOnFileMonths)}
             >
               {KEEP_MONTHS.map((months) => (
                 <option key={months} value={months}>
-                  {months} months
+                  {settingsWording.text("common.monthsMonths", { months })}
                 </option>
               ))}
             </Select>
@@ -284,7 +288,9 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
           {saved.trackConsent && (
             <div className="mt-3 flex flex-wrap items-center gap-2.5 border-t border-u-border pt-3">
               <span className="min-w-0 flex-1">
-                <span className="block text-note font-medium text-u-text">Consent register</span>
+                <span className="block text-note font-medium text-u-text">
+                  {settingsWording.text("candidatePrivacyCard.consentRegister")}
+                </span>
                 <span className="mt-0.5 block font-mono text-meta text-u-text3">
                   {settingsWording.text("candidatePrivacyCard.everyAnswerWhoRecordedIt")}
                 </span>
@@ -293,12 +299,12 @@ export function CandidatePrivacyCard({ saved }: { saved: CandidatePrivacySetting
                 type="button"
                 variant="secondary"
                 size="sm"
-                aria-label="Download consent register"
+                aria-label={settingsWording.text("candidatePrivacyCard.downloadConsentRegister")}
                 loading={register.isPending}
                 onClick={() => register.mutate()}
               >
                 <Icon d={ICONS.download} size={13} />
-                Download
+                {settingsWording.text("candidatePrivacyCard.download")}
               </Button>
             </div>
           )}

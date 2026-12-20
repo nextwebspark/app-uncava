@@ -27,7 +27,7 @@ export function SettingsMeetingsPage() {
   return (
     <>
       <PageHeader
-        title="Meetings & email"
+        title={settingsWording.text("settingsMeetingsPage.meetingsEmail")}
         subtitle={settingsWording.text("settingsMeetingsPage.yourTeamsDefaultWorkingHours")}
       />
       {availability.isError || workspace.isError ? (
@@ -93,14 +93,18 @@ function MeetingsForm({ saved, savedApproachDays }: { saved: WorkspaceAvailabili
 
   return (
     <>
-      <section aria-label="Working hours" className="rounded-u-card border border-u-border bg-u-raised p-5">
-        <div className="text-body font-semibold text-u-text">Working hours</div>
+      <section aria-label={settingsWording.text("common.workingHours")} className="rounded-u-card border border-u-border bg-u-raised p-5">
+        <div className="text-body font-semibold text-u-text">
+          {settingsWording.text("common.workingHours")}
+        </div>
         <p className="mt-0.5 font-mono text-meta text-u-text3">
           {settingsWording.text("settingsMeetingsPage.bookingLinksOfferTimesInside")}
         </p>
         {saved.suggestedFromCountry && (
           <p className="mt-3 inline-flex rounded-full bg-u-accent-tint px-2.5 py-0.5 font-mono text-meta text-u-text2">
-            Suggested from {saved.suggestedFromCountry}
+            {settingsWording.text("settingsMeetingsPage.suggestedFromSuggestedFromCountry", {
+              suggestedFromCountry: saved.suggestedFromCountry,
+            })}
           </p>
         )}
         <div className="mt-2">
@@ -108,22 +112,24 @@ function MeetingsForm({ saved, savedApproachDays }: { saved: WorkspaceAvailabili
         </div>
       </section>
 
-      <section aria-label="Daily email limit" className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
-        <div className="text-body font-semibold text-u-text">Daily email limit</div>
+      <section aria-label={settingsWording.text("common.dailyEmailLimit")} className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
+        <div className="text-body font-semibold text-u-text">
+          {settingsWording.text("common.dailyEmailLimit")}
+        </div>
         <p className="mt-0.5 font-mono text-meta text-u-text3">
           {settingsWording.text("settingsMeetingsPage.theMostEachMailboxSends")}
         </p>
         <label className="mt-3 flex flex-wrap items-center gap-2.5 font-mono text-note text-u-text3">
           <Input
             type="number"
-            aria-label="Daily email limit"
+            aria-label={settingsWording.text("common.dailyEmailLimit")}
             min={1}
             max={saved.maxDailyEmailCap}
             value={cap}
             onChange={(event) => setCap(event.target.value)}
             className="w-[96px] px-2.5 py-2 text-note"
           />
-          emails per mailbox per day · up to {saved.maxDailyEmailCap}
+          {settingsWording.text("settingsMeetingsPage.emailsPerMailboxUpTo", { cap: saved.maxDailyEmailCap })}
         </label>
         {capProblem && (
           <p role="alert" className="mt-2 text-note text-u-offlimits">
@@ -132,22 +138,24 @@ function MeetingsForm({ saved, savedApproachDays }: { saved: WorkspaceAvailabili
         )}
       </section>
 
-      <section aria-label="Recently approached" className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
-        <div className="text-body font-semibold text-u-text">Recently approached</div>
+      <section aria-label={settingsWording.text("settingsMeetingsPage.recentlyApproached")} className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
+        <div className="text-body font-semibold text-u-text">
+          {settingsWording.text("settingsMeetingsPage.recentlyApproached")}
+        </div>
         <p className="mt-0.5 font-mono text-meta text-u-text3">
           {settingsWording.text("settingsMeetingsPage.beforeAnEmailOrA")}
         </p>
         <label className="mt-3 flex flex-wrap items-center gap-2.5 font-mono text-note text-u-text3">
           <Input
             type="number"
-            aria-label="Recently approached window"
+            aria-label={settingsWording.text("settingsMeetingsPage.recentlyApproachedWindow")}
             min={0}
             max={MAX_APPROACH_DAYS}
             value={approachDays}
             onChange={(event) => setApproachDays(event.target.value)}
             className="w-[96px] px-2.5 py-2 text-note"
           />
-          days · 0 turns it off · up to {MAX_APPROACH_DAYS}
+          {settingsWording.text("settingsMeetingsPage.daysUpTo", { most: MAX_APPROACH_DAYS })}
         </label>
         {approachProblem && (
           <p role="alert" className="mt-2 text-note text-u-offlimits">
@@ -164,7 +172,7 @@ function MeetingsForm({ saved, savedApproachDays }: { saved: WorkspaceAvailabili
           disabled={weekProblemOf(week) !== null || capProblem !== null || approachProblem !== null}
           onClick={() => save.mutate()}
         >
-          Save changes
+          {settingsWording.text("common.saveChanges")}
         </Button>
       </div>
     </>

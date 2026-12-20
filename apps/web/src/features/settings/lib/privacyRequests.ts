@@ -5,10 +5,10 @@ import { settingsWording } from "../wording";
 /** How the Data & retention requests drawer words a request (`SettingsDataRetention.dc.html`, `dataDrawer=requests`). */
 
 export const RIGHT_LABEL: Record<RequestedRight, string> = {
-  copy: "A copy of their data",
-  deletion: "Delete their data",
-  correction: "Correct their details",
-  other: "Something else",
+  get copy() { return settingsWording.text("privacyRequests.aCopyOfTheirData"); },
+  get deletion() { return settingsWording.text("privacyRequests.deleteTheirData"); },
+  get correction() { return settingsWording.text("privacyRequests.correctTheirDetails"); },
+  get other() { return settingsWording.text("privacyRequests.somethingElse"); },
 };
 
 /** Amber from a week out, when the admins are reminded, through the day it is due; red once it has passed. */
@@ -21,20 +21,22 @@ export function daysBetween(fromIsoDate: string, toIsoDate: string): number {
 }
 
 function daysPhrase(days: number): string {
-  return days === 1 ? "1 day" : `${days} days`;
+  return settingsWording.text("common.days", { days });
 }
 
 export function dueOf(request: Pick<PrivacyRequest, "dueOn">, today: string): { label: string; tone: DueTone } {
   const left = daysBetween(today, request.dueOn);
-  if (left < 0) return { label: `Overdue by ${daysPhrase(-left)}`, tone: "overdue" };
-  if (left === 0) return { label: "Due today", tone: "soon" };
-  if (left <= 7) return { label: `Due in ${daysPhrase(left)}`, tone: "soon" };
-  return { label: `Due ${formatDate(request.dueOn)}`, tone: "later" };
+  if (left < 0) return { label: settingsWording.text("privacyRequests.overdueByDaysPhrase", { daysPhrase: daysPhrase(-left) }), tone: "overdue" };
+  if (left === 0) return { label: settingsWording.text("privacyRequests.dueToday"), tone: "soon" };
+  if (left <= 7) return { label: settingsWording.text("privacyRequests.dueInDaysPhrase", { daysPhrase: daysPhrase(left) }), tone: "soon" };
+  return { label: settingsWording.text("privacyRequests.dueDate", { date: formatDate(request.dueOn) }), tone: "later" };
 }
 
 export function howLine(request: PrivacyRequest): string {
   const how =
-    request.source === "privacy_page" ? "From their privacy page" : `Logged by ${request.loggedByName ?? "an admin"}`;
+    request.source === "privacy_page" ? settingsWording.text("privacyRequests.fromTheirPrivacyPage") : settingsWording.text("privacyRequests.loggedByLoggedByName", {
+      loggedByName: request.loggedByName ?? settingsWording.text("privacyRequests.anAdmin"),
+    });
   return [how, `received ${formatDate(request.receivedOn)}`, request.reference].filter(Boolean).join(" · ");
 }
 
@@ -53,7 +55,7 @@ export function pressingFlag(
 ): { label: string; tone: "overdue" | "soon" } | null {
   const tones = requests.map((request) => dueOf(request, today).tone);
   const overdue = tones.filter((tone) => tone === "overdue").length;
-  if (overdue > 0) return { label: `${overdue} overdue`, tone: "overdue" };
+  if (overdue > 0) return { label: settingsWording.text("privacyRequests.overdueOverdue", { overdue }), tone: "overdue" };
   const soon = tones.filter((tone) => tone === "soon").length;
-  return soon > 0 ? { label: `${soon} due this week`, tone: "soon" } : null;
+  return soon > 0 ? { label: settingsWording.text("privacyRequests.soonDueThisWeek", { soon }), tone: "soon" } : null;
 }

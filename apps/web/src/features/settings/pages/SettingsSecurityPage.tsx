@@ -18,8 +18,8 @@ import { settingsWording } from "../wording";
 type SecurityTab = "account" | "audit-log";
 
 const TABS: readonly TabOption<SecurityTab>[] = [
-  { value: "account", label: "Account" },
-  { value: "audit-log", label: "Audit log" },
+  { value: "account", get label() { return settingsWording.text("settingsSecurityPage.account"); } },
+  { value: "audit-log", get label() { return settingsWording.text("common.auditLog"); } },
 ];
 
 const TAB_ID_PREFIX = "security";
@@ -93,14 +93,16 @@ export function SettingsSecurityPage() {
   const account = (
     <>
       <div className="mb-4 rounded-[10px] border border-u-border bg-u-raised p-5">
-        <div className="mb-3.5 text-[13px] font-semibold">Change password</div>
+        <div className="mb-3.5 text-[13px] font-semibold">
+          {settingsWording.text("settingsSecurityPage.changePassword")}
+        </div>
         {user.hasPassword ? (
           <ChangePasswordForm onSave={handleChangePassword} />
         ) : (
           <p className="font-mono text-[11.5px] text-u-text3">
-            You sign in with a connected provider, so there is no password to change. To add one,{" "}
-            <Link to="/forgot-password">send yourself a set-password link</Link> — proving the mailbox
-            is what lets us attach it.
+            {settingsWording.rich("settingsSecurityPage.youSignInWithA", {}, {
+              link: (chunks) => <Link to="/forgot-password">{chunks}</Link>,
+            })}
           </p>
         )}
       </div>
@@ -124,7 +126,7 @@ export function SettingsSecurityPage() {
   return (
     <>
       <PageHeader
-        title="Security"
+        title={settingsWording.text("settingsSecurityPage.security")}
         subtitle={
           isAdmin
             ? settingsWording.text("settingsSecurityPage.passwordTwoFactorAuthenticationSessions")
@@ -133,7 +135,7 @@ export function SettingsSecurityPage() {
       />
       {isAdmin ? (
         <>
-          <TabList label="Security" idPrefix={TAB_ID_PREFIX} tabs={TABS} value={tab} onChange={handleTabChange} className="mb-4" />
+          <TabList label={settingsWording.text("settingsSecurityPage.security")} idPrefix={TAB_ID_PREFIX} tabs={TABS} value={tab} onChange={handleTabChange} className="mb-4" />
           <div {...tabPanelProps(TAB_ID_PREFIX, tab)}>{tab === "audit-log" ? <AuditLogPanel /> : account}</div>
         </>
       ) : (

@@ -3,6 +3,7 @@ import type { Weekday } from "../../outreach/api/sequenceApi";
 import { HALF_HOURS, MONDAY_TO_FRIDAY, SUNDAY_TO_THURSDAY, WEEKDAYS } from "../../outreach/lib/sendSchedule";
 import { DEFAULT_DAY_HOURS, presetOf, weekProblemOf, type WeekDraft } from "../lib/weeklyHours";
 import { formatClock } from "../../../lib/datetime";
+import { settingsWording } from "../wording";
 
 const STARTS = HALF_HOURS;
 const ENDS = [...HALF_HOURS.slice(1), "23:59"];
@@ -29,7 +30,7 @@ export function WeeklyHoursEditor({
   const setDay = (day: Weekday, hours: WeekDraft[Weekday]) => onChange({ ...value, [day]: hours });
 
   return (
-    <div role="group" aria-label="Working hours" aria-disabled={disabled || undefined}>
+    <div role="group" aria-label={settingsWording.text("common.workingHours")} aria-disabled={disabled || undefined}>
       <ul className="divide-y divide-u-border">
         {WEEKDAYS.map(({ day, label }) => {
           const hours = value[day];
@@ -38,7 +39,7 @@ export function WeeklyHoursEditor({
               <button
                 type="button"
                 aria-pressed={hours !== null}
-                aria-label={`Work on ${label}`}
+                aria-label={settingsWording.text("weeklyHoursEditor.workOnLabel", { label })}
                 disabled={disabled}
                 onClick={() => setDay(day, hours ? null : { ...DEFAULT_DAY_HOURS })}
                 className={cn(
@@ -53,15 +54,15 @@ export function WeeklyHoursEditor({
               {hours ? (
                 <span className="flex items-center gap-2 font-mono text-note text-u-text2">
                   <TimeSelect
-                    label={`${label} starts`}
+                    label={settingsWording.text("weeklyHoursEditor.labelStarts", { label })}
                     value={hours.start}
                     choices={STARTS}
                     disabled={disabled}
                     onChange={(start) => setDay(day, { ...hours, start })}
                   />
-                  to
+                  {settingsWording.text("weeklyHoursEditor.to")}
                   <TimeSelect
-                    label={`${label} ends`}
+                    label={settingsWording.text("weeklyHoursEditor.labelEnds", { label })}
                     value={hours.end}
                     choices={ENDS}
                     disabled={disabled}
@@ -69,7 +70,9 @@ export function WeeklyHoursEditor({
                   />
                 </span>
               ) : (
-                <span className="font-mono text-note text-u-text3">Not working</span>
+                <span className="font-mono text-note text-u-text3">
+                  {settingsWording.text("weeklyHoursEditor.notWorking")}
+                </span>
               )}
             </li>
           );

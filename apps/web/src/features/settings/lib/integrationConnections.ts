@@ -20,5 +20,5 @@ export function connectionsThroughYourApp(provider: IntegrationProvider, count: 
 /** "6 mailboxes", "1 Zoom account": a count with its noun. */
 export function accountsOf(provider: IntegrationProvider, count: number): string {
   const { account, accounts } = INTEGRATION_PROVIDERS[provider];
-  return `${count} ${count === 1 ? account : accounts}`;
+  return settingsWording.text("integrationConnections.countCount", { count, account, accounts });
 }

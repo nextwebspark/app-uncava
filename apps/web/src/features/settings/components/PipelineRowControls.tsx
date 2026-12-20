@@ -6,6 +6,7 @@ import { cn } from "../../../lib/cn";
 import { PIPELINE_COLOURS, pipelineSwatchClass } from "../../candidates/lib/pipelineStatus";
 import { PIPELINE_NAME_LIMIT } from "../lib/pipelineStageRows";
 import type { RenameDraft } from "../lib/usePipelineRowEdits";
+import { settingsWording } from "../wording";
 
 /** A name being retyped in its row. Its Save button sits elsewhere in the row and submits it by `formId`. */
 export function RenameForm({
@@ -48,10 +49,10 @@ export function RenameActions({ formId, rename, saving }: { formId: string; rena
   return (
     <>
       <Button key="save" type="submit" form={formId} variant="secondary" size="xs" disabled={!rename.draft.trim()} loading={saving}>
-        Save
+        {settingsWording.text("pipelineRowControls.save")}
       </Button>
       <Button key="cancel" type="button" variant="ghost" size="xs" onClick={rename.end}>
-        Cancel
+        {settingsWording.text("pipelineRowControls.cancel")}
       </Button>
     </>
   );
@@ -73,7 +74,7 @@ export function ColourDot({ colour, size }: { colour: string; size: "stage" | "s
 /** The ⋯ menu's first line: every pipeline colour, the current one marked. */
 export function ColourSwatches({ colour, onChange }: { colour: string; onChange: (colour: string) => void }) {
   return (
-    <div role="group" aria-label="Colour" className="flex flex-wrap gap-1.5 px-2 pb-2 pt-1">
+    <div role="group" aria-label={settingsWording.text("pipelineRowControls.colour")} className="flex flex-wrap gap-1.5 px-2 pb-2 pt-1">
       {PIPELINE_COLOURS.map((option) => (
         <button
           key={option.value}
@@ -122,7 +123,7 @@ export function DragHandle({
       {...sortable.attributes}
       {...sortable.listeners}
       aria-label={label}
-      title="Drag to reorder, or focus and use the arrow keys"
+      title={settingsWording.text("pipelineRowControls.dragToReorderOrFocus")}
       onKeyDown={handleKeyDown}
       className="grid w-3.5 flex-none cursor-grab touch-none place-items-center rounded text-u-text3 transition hover:text-u-text2 active:cursor-grabbing"
     >

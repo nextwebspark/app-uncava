@@ -26,18 +26,18 @@ export function RevokeApiKeyModal({
     <Modal
       open
       onClose={onClose}
-      title={`Revoke ${apiKey.name}?`}
+      title={settingsWording.text("revokeApiKeyModal.revokeName", { name: apiKey.name })}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {settingsWording.text("revokeApiKeyModal.cancel")}
           </Button>
           <Button
             variant="danger"
             loading={revoking}
             onClick={onConfirm}
           >
-            Revoke key
+            {settingsWording.text("revokeApiKeyModal.revokeKey")}
           </Button>
         </>
       }

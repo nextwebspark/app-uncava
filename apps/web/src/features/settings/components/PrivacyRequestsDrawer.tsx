@@ -37,15 +37,17 @@ export function PrivacyRequestsDrawer({ onClose, onLog }: { onClose: () => void;
   const open = requests.data?.requests ?? [];
 
   return (
-    <Drawer open onClose={onClose} label="Privacy requests" wide>
+    <Drawer open onClose={onClose} label={settingsWording.text("common.privacyRequests")} wide>
       <PanelCloseButton onClose={onClose} />
       <div className="flex flex-none flex-wrap items-start gap-2.5 border-b border-u-border px-5 py-4 pr-12">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h2 className="text-lead font-semibold text-u-text">Privacy requests</h2>
+            <h2 className="text-lead font-semibold text-u-text">
+              {settingsWording.text("common.privacyRequests")}
+            </h2>
             {open.length > 0 && (
               <span className="rounded-u-control bg-u-border px-1.5 py-px font-mono text-eyebrow text-u-text2">
-                {open.length} open
+                {settingsWording.text("privacyRequestsDrawer.openCountOpen", { openCount: open.length })}
               </span>
             )}
           </div>
@@ -54,7 +56,7 @@ export function PrivacyRequestsDrawer({ onClose, onLog }: { onClose: () => void;
           </p>
         </div>
         <Button variant="secondary" size="sm" onClick={onLog}>
-          Log a request
+          {settingsWording.text("common.logARequest")}
         </Button>
       </div>
 
@@ -66,7 +68,7 @@ export function PrivacyRequestsDrawer({ onClose, onLog }: { onClose: () => void;
             <LinesSkeleton />
           </div>
         ) : open.length > 0 ? (
-          <ul aria-label="Open privacy requests">
+          <ul aria-label={settingsWording.text("privacyRequestsDrawer.openPrivacyRequests")}>
             {open.map((request, index) => (
               <RequestRow
                 key={request.id}
@@ -83,7 +85,9 @@ export function PrivacyRequestsDrawer({ onClose, onLog }: { onClose: () => void;
             <span className="mx-auto mb-2.5 grid size-9 place-items-center rounded-u-card bg-u-direct-tint text-u-direct">
               <Icon d={ICONS.check} size={17} />
             </span>
-            <div className="text-note font-semibold text-u-text">No open requests</div>
+            <div className="text-note font-semibold text-u-text">
+              {settingsWording.text("privacyRequestsDrawer.noOpenRequests")}
+            </div>
             <p className="mx-auto mt-1 max-w-[380px] font-mono text-meta text-u-text3">
               {settingsWording.text("privacyRequestsDrawer.aRequestFromSomeonesPrivacy")}
             </p>
@@ -112,7 +116,7 @@ function RequestRow({
     <li className={cn("flex flex-wrap items-center gap-2.5 py-3", !first && "border-t border-u-border")}>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-note font-medium text-u-text">{request.personName ?? "Someone since deleted"}</span>
+          <span className="text-note font-medium text-u-text">{request.personName ?? settingsWording.text("privacyRequestsDrawer.someoneSinceDeleted")}</span>
           <span className={cn("rounded-u-control px-1.5 py-px font-mono text-eyebrow", DUE_TONE[due.tone])}>
             {due.label}
           </span>
@@ -125,11 +129,11 @@ function RequestRow({
           to={`/candidates?person=${encodeURIComponent(request.personId)}`}
           className={buttonClassName("secondary", "h-7 px-2.5 text-meta")}
         >
-          Open
+          {settingsWording.text("privacyRequestsDrawer.open")}
         </Link>
       )}
       <Button variant="secondary" size="xs" loading={answering} onClick={onAnswered}>
-        Mark answered
+        {settingsWording.text("privacyRequestsDrawer.markAnswered")}
       </Button>
     </li>
   );

@@ -28,7 +28,7 @@ export function WorkspacePersonaCard({ persona }: { persona: HiringPersona }) {
   return (
     <div className="mt-4 rounded-[10px] border border-u-border bg-u-raised p-5">
       <div className="mb-4">
-        <div className="text-sm font-semibold">Firm persona</div>
+        <div className="text-sm font-semibold">{settingsWording.text("workspacePersonaCard.firmPersona")}</div>
         <div className="mt-0.5 font-mono text-[11.5px] text-u-text3">
           {vocabulary.firmPersonaHint}
         </div>
@@ -38,13 +38,13 @@ export function WorkspacePersonaCard({ persona }: { persona: HiringPersona }) {
         value={draft}
         onChange={setDraft}
         idPrefix="firm-persona"
-        summaryPlaceholder="e.g. Board and C-suite search for family groups and sovereign-backed companies in the Gulf"
+        summaryPlaceholder={settingsWording.text("workspacePersonaCard.eGBoardAndC")}
         textAreaClassName="!bg-u-surface"
       />
 
       <div className="flex justify-end">
         <Button loading={save.isPending} onClick={() => save.mutate()}>
-          Save persona
+          {settingsWording.text("workspacePersonaCard.savePersona")}
         </Button>
       </div>
     </div>

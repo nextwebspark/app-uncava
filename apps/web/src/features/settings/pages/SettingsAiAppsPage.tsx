@@ -25,7 +25,7 @@ export function SettingsAiAppsPage() {
   const queryClient = useQueryClient();
   const toast = useToast();
   const isAdmin = user?.workspace?.roles.includes("ADMIN") ?? false;
-  const workspaceName = user?.workspace?.name ?? "the workspace";
+  const workspaceName = user?.workspace?.name ?? settingsWording.text("common.theWorkspace");
   const [view, setView] = useState<GrantsView>("mine");
   const [disconnecting, setDisconnecting] = useState<OAuthGrant | null>(null);
   const all = isAdmin && view === "all";
@@ -50,27 +50,27 @@ export function SettingsAiAppsPage() {
   return (
     <>
       <PageHeader
-        title="Connected AI apps"
+        title={settingsWording.text("settingsAiAppsPage.connectedAiApps")}
         subtitle={settingsWording.text("settingsAiAppsPage.claudeChatgptAndOtherAi")}
       />
 
       <div className="mb-4 rounded-[10px] border border-u-border bg-u-raised px-3.5 py-3">
-        <CopyableValue label="MCP server URL" value={mcpServerUrl()} />
+        <CopyableValue label={settingsWording.text("settingsAiAppsPage.mcpServerUrl")} value={mcpServerUrl()} />
         <span className="mt-1.5 block font-mono text-[11px]/[1.5] text-u-text3">
-          Add it as a connector in your AI app. It sends you to Uncava to sign in and choose what it may read.{" "}
-          <GuideLink>How to connect each app</GuideLink>
+          {settingsWording.text("settingsAiAppsPage.addItAsAConnector")}{" "}
+          <GuideLink>{settingsWording.text("settingsAiAppsPage.howToConnectEachApp")}</GuideLink>
         </span>
       </div>
 
       {isAdmin && (
         <SegmentedControl
-          label="Which connections"
+          label={settingsWording.text("settingsAiAppsPage.whichConnections")}
           className="mb-3.5"
           value={view}
           onChange={setView}
           options={[
-            { value: "mine", label: "Your apps" },
-            { value: "all", label: `All in ${workspaceName}` },
+            { value: "mine", label: settingsWording.text("settingsAiAppsPage.yourApps") },
+            { value: "all", label: settingsWording.text("settingsAiAppsPage.allInWorkspaceName", { workspaceName }) },
           ]}
         />
       )}
@@ -95,7 +95,7 @@ export function SettingsAiAppsPage() {
               : settingsWording.text("settingsAiAppsPage.addTheMcpServerUrlAbove", { workspaceName })}
           </div>
           <div className="mt-3 font-mono text-[12px]">
-            <GuideLink>Read the connection guide</GuideLink>
+            <GuideLink>{settingsWording.text("settingsAiAppsPage.readTheConnectionGuide")}</GuideLink>
           </div>
         </div>
       ) : (

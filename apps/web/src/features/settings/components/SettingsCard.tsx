@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
+import { settingsWording } from "../wording";
 
 /** A Data & retention card (`SettingsDataRetention.dc.html`): title, one line, controls, then Learn more and Save. */
 export function SettingsCard({
@@ -36,9 +37,9 @@ export function SettingsCard({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-note font-medium text-u-accent hover:underline"
         >
-          Learn more
+          {settingsWording.text("settingsCard.learnMore")}
           <Icon d={ICONS.externalLink} size={12} />
-          <span className="sr-only">(opens in a new tab)</span>
+          <span className="sr-only">{settingsWording.text("settingsCard.opensInANewTab")}</span>
         </a>
         {footerAction && <div className="ms-auto">{footerAction}</div>}
       </div>

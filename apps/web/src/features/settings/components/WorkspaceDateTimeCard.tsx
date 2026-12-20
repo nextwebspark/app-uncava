@@ -88,7 +88,7 @@ export function WorkspaceDateTimeCard({
       <div className="mb-4 flex items-start gap-3">
         <div className="flex-1">
           <h2 id="workspace-date-time" className="text-sm font-semibold">
-            Date &amp; time
+            {settingsWording.text("common.dateTime")}
           </h2>
           <p className="mt-0.5 font-mono text-meta text-u-text3">
             {settingsWording.text("workspaceDateTimeCard.howDatesAndTimesRead", {
@@ -102,14 +102,14 @@ export function WorkspaceDateTimeCard({
             onClick={handleReset}
             className="flex-none text-note font-medium text-u-accent hover:underline"
           >
-            Reset to standard
+            {settingsWording.text("workspaceDateTimeCard.resetToStandard")}
           </button>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-x-4 md:grid-cols-2">
         <Field
-          label="Default time zone"
+          label={settingsWording.text("workspaceDateTimeCard.defaultTimeZone")}
           hint={
             timeZone === dateTime.suggestedTimeZone && dateTime.suggestedFrom
               ? settingsWording.text("workspaceDateTimeCard.fromUntilAMembersDevice", {
@@ -119,21 +119,21 @@ export function WorkspaceDateTimeCard({
           }
         >
           <ListboxSelect
-            aria-label="Default time zone"
+            aria-label={settingsWording.text("workspaceDateTimeCard.defaultTimeZone")}
             value={timeZone}
             options={zoneOptions}
             onChange={setTimeZone}
             searchable
-            searchPlaceholder="Search by city, country or GMT offset"
+            searchPlaceholder={settingsWording.text("common.searchByCityCountryOr")}
             noMatch={settingsWording.text("workspaceDateTimeCard.noTimeZoneMatches")}
             width={340}
             className="bg-u-surface"
           />
         </Field>
 
-        <Field label="Date format">
+        <Field label={settingsWording.text("common.dateFormat")}>
           <ListboxSelect
-            aria-label="Date format"
+            aria-label={settingsWording.text("common.dateFormat")}
             value={dateFormat}
             options={dateOptions}
             onChange={setDateFormat}
@@ -142,8 +142,10 @@ export function WorkspaceDateTimeCard({
         </Field>
 
         <div className="mb-4">
-          <span className="mb-1.5 block type-micro-label font-mono text-u-text3">Time format</span>
-          <SegmentedControl label="Time format" options={timeOptions} value={timeFormat} onChange={setTimeFormat} />
+          <span className="mb-1.5 block type-micro-label font-mono text-u-text3">
+            {settingsWording.text("common.timeFormat")}
+          </span>
+          <SegmentedControl label={settingsWording.text("common.timeFormat")} options={timeOptions} value={timeFormat} onChange={setTimeFormat} />
         </div>
       </div>
 
@@ -166,7 +168,7 @@ export function WorkspaceDateTimeCard({
 
       <div className="mt-5 flex justify-end">
         <Button loading={save.isPending} disabled={!isDirty} onClick={() => save.mutate()}>
-          Save date &amp; time
+          {settingsWording.text("workspaceDateTimeCard.saveDateTime")}
         </Button>
       </div>
     </section>

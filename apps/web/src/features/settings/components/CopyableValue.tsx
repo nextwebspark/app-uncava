@@ -20,7 +20,7 @@ export function CopyableValue({ label, value, showLabel = true }: { label: strin
           className="flex flex-none items-center gap-1.5 rounded-u-control border border-u-border-strong bg-u-surface px-2.5 py-2 text-note text-u-text2 transition hover:text-u-text"
         >
           <Icon d={ICONS.copy} size={13} />
-          Copy
+          {settingsWording.text("copyableValue.copy")}
         </CopyButton>
       </div>
     </div>
@@ -53,7 +53,10 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={label ?? `Copy ${what.charAt(0).toLowerCase()}${what.slice(1)}`}
+      aria-label={label ?? settingsWording.text("copyableValue.copyCharAtWhat", {
+        charAt: what.charAt(0).toLowerCase(),
+        what: what.slice(1),
+      })}
       className={cn("cursor-pointer", className)}
     >
       {children}
