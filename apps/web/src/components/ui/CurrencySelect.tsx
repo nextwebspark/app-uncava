@@ -3,6 +3,7 @@ import { cn } from "../../lib/cn";
 import { currencyChoicesOf, currencyNameOf, useCurrencies, type CurrencyChoiceGroup } from "../../lib/currencies";
 import { Icon, ICONS } from "../layout/Icon";
 import { Popover } from "./Popover";
+import { uiWording } from "./wording";
 
 type CurrencySelectVariant = "field" | "compact";
 
@@ -26,7 +27,7 @@ export function CurrencySelect({
   invalid,
   variant = "field",
   className,
-  "aria-label": ariaLabel = "Currency",
+  "aria-label": ariaLabel = uiWording.text("currencySelect.currency"),
 }: {
   value: string;
   onChange: (code: string) => void;
@@ -70,7 +71,7 @@ export function CurrencySelect({
                 )}
               </>
             ) : (
-              <span className="truncate text-u-text3">Not set</span>
+              <span className="truncate text-u-text3">{uiWording.text("currencySelect.notSet")}</span>
             )}
           </span>
           <Icon
@@ -195,9 +196,9 @@ function CurrencyList({
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="Search by code or name"
+          placeholder={uiWording.text("currencySelect.searchByCodeOrName")}
           role="combobox"
-          aria-label={`Search ${label.toLowerCase()}`}
+          aria-label={uiWording.text("common.searchLabel", { label: label.toLowerCase() })}
           aria-expanded
           aria-controls={listId}
           aria-autocomplete="list"
@@ -207,14 +208,16 @@ function CurrencyList({
       </label>
 
       <div ref={listRef} id={listId} role="listbox" aria-label={label} className="flex flex-col">
-        {allowNone && !search.trim() && row(NONE, "Not set")}
+        {allowNone && !search.trim() && row(NONE, uiWording.text("currencySelect.notSet"))}
         {groups.map((group: CurrencyChoiceGroup) => (
           <div key={group.label} role="group" aria-label={group.label} className="pt-2 first:pt-1">
             <div className="px-2 pb-1 type-micro-label font-mono text-u-text3">{group.label}</div>
             {group.currencies.map((currency) => row(currency.code, currency.code, currency.name))}
           </div>
         ))}
-        {offered.length === 0 && <p className="px-2 py-3 text-note text-u-text3">No currency matches</p>}
+        {offered.length === 0 && <p className="px-2 py-3 text-note text-u-text3">
+          {uiWording.text("currencySelect.noCurrencyMatches")}
+        </p>}
       </div>
     </div>
   );

@@ -1,18 +1,34 @@
 import type { ProjectHealth, ProjectStage } from "../../features/projects/api/types";
 import { Icon, ICONS } from "../layout/Icon";
+import { uiWording } from "./wording";
 
 /**
  * The mockups' stage pills, colour map lifted from Workspace.dc.html's STAGES table, and the health
  * indicators.
  */
 const STAGE_STYLES: Record<ProjectStage, { label: string; className: string }> = {
-  BRIEF: { label: "Brief", className: "text-u-text2 border-u-border-strong" },
-  UNIVERSE: { label: "Universe", className: "text-u-accent bg-u-accent-tint border-transparent" },
-  LOCKED: { label: "Universe locked", className: "text-u-accent border-u-accent" },
-  MAPPING: { label: "Mapping", className: "text-u-accent bg-u-accent-tint border-transparent" },
-  OUTREACH: { label: "Outreach live", className: "text-u-accent border-u-accent" },
-  DELIVERED: { label: "Shortlist delivered", className: "text-u-direct bg-u-direct-tint border-transparent" },
-  CLOSED: { label: "Closed", className: "text-u-text3 border-u-border" },
+  BRIEF: { get label() { return uiWording.text("badge.brief"); }, className: "text-u-text2 border-u-border-strong" },
+  UNIVERSE: {
+    get label() { return uiWording.text("badge.universe"); },
+    className: "text-u-accent bg-u-accent-tint border-transparent",
+  },
+  LOCKED: {
+    get label() { return uiWording.text("badge.universeLocked"); },
+    className: "text-u-accent border-u-accent",
+  },
+  MAPPING: {
+    get label() { return uiWording.text("badge.mapping"); },
+    className: "text-u-accent bg-u-accent-tint border-transparent",
+  },
+  OUTREACH: {
+    get label() { return uiWording.text("badge.outreachLive"); },
+    className: "text-u-accent border-u-accent",
+  },
+  DELIVERED: {
+    get label() { return uiWording.text("badge.shortlistDelivered"); },
+    className: "text-u-direct bg-u-direct-tint border-transparent",
+  },
+  CLOSED: { get label() { return uiWording.text("badge.closed"); }, className: "text-u-text3 border-u-border" },
 };
 
 export function stageLabel(stage: ProjectStage): string {
@@ -36,7 +52,7 @@ export function ArchivedPill() {
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-dashed border-u-border-strong px-[9px] py-[3px] font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-u-text3">
       <Icon d={ICONS.archive} size={11} />
-      Archived
+      {uiWording.text("badge.archived")}
     </span>
   );
 }
@@ -45,10 +61,30 @@ type HealthGlyph = "trendingUp" | "warning" | "trendingDown" | "checkCircle";
 
 /** Icon-led health indicators (Uncava status spec), so the state never rests on colour alone. */
 const HEALTH_STYLES: Record<ProjectHealth, { label: string; icon: HealthGlyph; tone: string; tint: string }> = {
-  OK: { label: "On track", icon: "trendingUp", tone: "text-u-direct", tint: "bg-u-direct-tint" },
-  RISK: { label: "At risk", icon: "warning", tone: "text-u-signal", tint: "bg-u-signal-tint" },
-  OFF: { label: "Off track", icon: "trendingDown", tone: "text-u-offlimits", tint: "bg-u-offlimits-tint" },
-  DONE: { label: "Complete", icon: "checkCircle", tone: "text-u-text3", tint: "bg-u-raised" },
+  OK: {
+    get label() { return uiWording.text("badge.onTrack"); },
+    icon: "trendingUp",
+    tone: "text-u-direct",
+    tint: "bg-u-direct-tint",
+  },
+  RISK: {
+    get label() { return uiWording.text("badge.atRisk"); },
+    icon: "warning",
+    tone: "text-u-signal",
+    tint: "bg-u-signal-tint",
+  },
+  OFF: {
+    get label() { return uiWording.text("badge.offTrack"); },
+    icon: "trendingDown",
+    tone: "text-u-offlimits",
+    tint: "bg-u-offlimits-tint",
+  },
+  DONE: {
+    get label() { return uiWording.text("badge.complete"); },
+    icon: "checkCircle",
+    tone: "text-u-text3",
+    tint: "bg-u-raised",
+  },
 };
 
 export function healthLabel(health: ProjectHealth): string {

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { uiWording } from "./wording";
 
 /**
  * The gray pulsing placeholder shown while a query is in flight, so a page never flashes its empty
@@ -22,7 +23,7 @@ export function TableSkeleton({ columns, rows = 6 }: { columns: string[]; rows?:
     "font-semibold uppercase tracking-[0.12em] text-u-text3";
 
   return (
-    <div role="status" aria-label="Loading">
+    <div role="status" aria-label={uiWording.text("skeleton.loading")}>
       <div className="flex flex-col gap-2.5 md:hidden">
         {Array.from({ length: rows }, (_, rowIndex) => (
           <div key={rowIndex} className="flex flex-col gap-2.5 rounded-[10px] border border-u-border-strong p-3.5">
@@ -76,7 +77,7 @@ export function DelayedSkeleton({ className, children }: { className?: string; c
   }, []);
 
   return (
-    <div role="status" aria-label="Loading" className={className}>
+    <div role="status" aria-label={uiWording.text("skeleton.loading")} className={className}>
       {shown && children}
     </div>
   );

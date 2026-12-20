@@ -11,6 +11,12 @@ import {
 } from "react";
 import { ICONS, Icon } from "../layout/Icon";
 import { cn } from "../../lib/cn";
+import { uiWording } from "./wording";
+
+const ACTION_LABELS: Record<ToastAction["kind"], string> = {
+  get undo() { return uiWording.text("toast.undo"); },
+  get retry() { return uiWording.text("toast.retry"); },
+};
 
 export type ToastKind = "info" | "success" | "error";
 
@@ -30,7 +36,7 @@ export const TOAST_DURATION_MS = 4_000;
 export const TOAST_WITH_UNDO_DURATION_MS = 6_000;
 
 interface ToastAction {
-  label: "Undo" | "Retry";
+  kind: "undo" | "retry";
   run: () => void;
 }
 
@@ -84,9 +90,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     return Object.assign(info, {
       info,
       success: (message: string, options?: { undo?: () => void }) =>
-        show("success", message, options?.undo ? { label: "Undo", run: options.undo } : null),
+        show("success", message, options?.undo ? { kind: "undo", run: options.undo } : null),
       error: (message: string, options?: { retry?: () => void }) =>
-        show("error", message, options?.retry ? { label: "Retry", run: options.retry } : null),
+        show("error", message, options?.retry ? { kind: "retry", run: options.retry } : null),
     }) satisfies ToastFn;
   }, []);
 
@@ -155,12 +161,12 @@ function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: (id: numbe
           onClick={handleAction}
           className="-my-0.5 shrink-0 rounded px-1.5 py-0.5 text-body font-semibold text-u-accent hover:bg-u-raised focus-visible:outline-2 focus-visible:outline-u-accent"
         >
-          {item.action.label}
+          {ACTION_LABELS[item.action.kind]}
         </button>
       )}
       <button
         type="button"
-        aria-label="Dismiss"
+        aria-label={uiWording.text("toast.dismiss")}
         onClick={() => onDismiss(item.id)}
         className="-my-0.5 shrink-0 rounded p-1 text-u-text3 hover:bg-u-raised hover:text-u-text focus-visible:outline-2 focus-visible:outline-u-accent"
       >

@@ -20,7 +20,7 @@ import { CurrencySelect } from "../../../components/ui/CurrencySelect";
 import { currencyNameOf, useCurrencies } from "../../../lib/currencies";
 import { useWorkspaceCurrency } from "../../workspace/lib/useWorkspaceCurrency";
 import { formatNumber } from "../../../lib/format";
-import { NOTICE_PERIODS } from "../../../lib/noticePeriod";
+import { NOTICE_PERIODS, noticePeriodText } from "../../../lib/noticePeriod";
 import type { CandidateBackgroundField } from "../api/types";
 import {
   allowanceTotalOf,
@@ -331,7 +331,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
 
   const bonusPercentField = register("bonus");
   const offVocabularyNotice =
-    storedNoticePeriod && !NOTICE_PERIODS.some((period) => period.label === storedNoticePeriod)
+    storedNoticePeriod && !NOTICE_PERIODS.some((period) => period.value === storedNoticePeriod)
       ? storedNoticePeriod
       : null;
 
@@ -549,8 +549,8 @@ export function CompensationFields<TTransformed extends FieldValues>({
           >
             <option value="">Not established</option>
             {NOTICE_PERIODS.map((period) => (
-              <option key={period.label} value={period.label}>
-                {period.label}
+              <option key={period.value} value={period.value}>
+                {noticePeriodText(period.value)}
               </option>
             ))}
             {offVocabularyNotice && (

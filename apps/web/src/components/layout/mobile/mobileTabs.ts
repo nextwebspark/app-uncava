@@ -1,15 +1,16 @@
 import { ICONS } from "../Icon";
 import type { MobileTab } from "./MobileTabBar";
+import { appShellWording } from "../wording";
 
 /** The workspace's bottom bar — Home and the lists, Settings included. A pure client has Home and their positions. */
 export function workspaceTabs(clientOnly: boolean, listSearch = ""): MobileTab[] {
-  const home: MobileTab = { to: "/", label: "Home", icon: ICONS.home, end: true };
-  if (clientOnly) return [home, { to: "/positions", label: "Positions", icon: ICONS.myProjects, end: true }];
+  const home: MobileTab = { to: "/", label: appShellWording.text("nav.home"), icon: ICONS.home, end: true };
+  if (clientOnly) return [home, { to: "/positions", label: appShellWording.text("nav.positions"), icon: ICONS.myProjects, end: true }];
   return [
     home,
-    { to: `/positions${listSearch}`, label: "Positions", icon: ICONS.myProjects, end: true },
-    { to: "/tasks", label: "Tasks", icon: ICONS.checkCircle },
-    { to: "/candidates", label: "Candidates", icon: ICONS.candidates },
+    { to: `/positions${listSearch}`, label: appShellWording.text("nav.positions"), icon: ICONS.myProjects, end: true },
+    { to: "/tasks", label: appShellWording.text("mobileTabs.tasks"), icon: ICONS.checkCircle },
+    { to: "/candidates", label: appShellWording.text("nav.candidates"), icon: ICONS.candidates },
   ];
 }
 
@@ -21,19 +22,19 @@ export function positionTabs(projectId: string, isStaff: boolean): MobileTab[] {
   const base = `/projects/${projectId}`;
   const companies: MobileTab = {
     to: `${base}/companies/universe`,
-    label: "Companies",
+    label: appShellWording.text("mobileTabs.companies"),
     icon: ICONS.globe,
     activeWhen: (path) => path.startsWith(`${base}/companies/`),
   };
   return isStaff
     ? [
-        { to: base, label: "Brief", icon: ICONS.position, end: true },
+        { to: base, label: appShellWording.text("nav.brief"), icon: ICONS.position, end: true },
         companies,
-        { to: `${base}/outreach`, label: "Outreach", icon: ICONS.outreach },
+        { to: `${base}/outreach`, label: appShellWording.text("nav.outreach"), icon: ICONS.outreach },
       ]
     : [
-        { to: base, label: "Brief", icon: ICONS.position, end: true },
+        { to: base, label: appShellWording.text("nav.brief"), icon: ICONS.position, end: true },
         companies,
-        { to: `${base}/reports`, label: "Dashboard", icon: ICONS.dashboard },
+        { to: `${base}/reports`, label: appShellWording.text("nav.dashboard"), icon: ICONS.dashboard },
       ];
 }

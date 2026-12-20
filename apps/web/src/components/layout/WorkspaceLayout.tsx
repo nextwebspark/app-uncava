@@ -15,6 +15,7 @@ import { ICONS } from "./Icon";
 import { workspaceTabs } from "./mobile/mobileTabs";
 import { type SidebarGroup } from "./Sidebar";
 import { WorkspaceBreadcrumb } from "./Topbar";
+import { appShellWording } from "./wording";
 
 /** Screens that draw their own toolbar and rail edge to edge and scroll inside, as Strategy does. */
 const FULL_BLEED_ROUTES = ["/candidates/*", "/dashboards"];
@@ -73,9 +74,9 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const mainGroup: SidebarGroup = {
     label: "",
     items: [
-      { to: "/", label: "Home", icon: ICONS.home, end: true },
-      { to: `/positions${listSearch}`, label: "Positions", icon: ICONS.myProjects, count: clientOnly ? undefined : activeCount },
-      ...(clientOnly ? [] : [{ to: "/dashboards", label: "Dashboards", icon: ICONS.dashboard }]),
+      { to: "/", label: appShellWording.text("nav.home"), icon: ICONS.home, end: true },
+      { to: `/positions${listSearch}`, label: appShellWording.text("nav.positions"), icon: ICONS.myProjects, count: clientOnly ? undefined : activeCount },
+      ...(clientOnly ? [] : [{ to: "/dashboards", label: appShellWording.text("workspaceLayout.dashboards"), icon: ICONS.dashboard }]),
     ],
   };
 
@@ -84,23 +85,23 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     : [
         mainGroup,
         {
-          label: "Workspace",
+          label: appShellWording.text("nav.workspace"),
           items: [
-            { to: "/candidates", label: "Candidates", icon: ICONS.candidates, count: poolSize },
+            { to: "/candidates", label: appShellWording.text("nav.candidates"), icon: ICONS.candidates, count: poolSize },
             { to: "/clients", label: vocabulary.units, icon: ICONS.clients, count: clients && liveClients(clients).length },
-            { to: "/team", label: "Team", icon: ICONS.team, count: members?.length },
-            { to: "/settings", label: "Settings", icon: ICONS.settings },
+            { to: "/team", label: appShellWording.text("nav.team"), icon: ICONS.team, count: members?.length },
+            { to: "/settings", label: appShellWording.text("nav.settings"), icon: ICONS.settings },
           ],
         },
       ];
 
   const sections: Record<string, string> = {
-    "/positions": "Positions",
-    "/dashboards": "Dashboards",
-    "/candidates": "Candidates",
-    "/tasks": "My tasks",
+    "/positions": appShellWording.text("nav.positions"),
+    "/dashboards": appShellWording.text("workspaceLayout.dashboards"),
+    "/candidates": appShellWording.text("nav.candidates"),
+    "/tasks": appShellWording.text("workspaceLayout.myTasks"),
     "/clients": vocabulary.units,
-    "/team": "Team",
+    "/team": appShellWording.text("nav.team"),
   };
 
   return (
@@ -110,7 +111,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
       breadcrumb={<WorkspaceBreadcrumb section={sections[pathname] ?? null} />}
       navGroups={groups}
       mobileTabs={workspaceTabs(clientOnly, listSearch)}
-      mobileTitle={user?.workspace?.name ?? "Workspace"}
+      mobileTitle={user?.workspace?.name ?? appShellWording.text("nav.workspace")}
       contentClassName={
         fullBleed ? "flex h-full flex-col" : "mx-auto max-w-[1440px] px-4 pb-[60px] pt-5 sm:px-7 sm:pt-7"
       }

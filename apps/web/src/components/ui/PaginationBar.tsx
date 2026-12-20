@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Icon, ICONS } from "../layout/Icon";
 import { PAGE_SIZE_OPTIONS } from "../../lib/paging";
 import { formatNumber } from "../../lib/language/format";
+import { uiWording } from "./wording";
 
 /**
  * The mockup's pagination row, wired. An undefined {@code totalCount} is "not known yet", never "0 results".
@@ -44,16 +45,16 @@ export function PaginationBar({
 
   const countLabel = () => {
     if (totalCount === undefined) return "";
-    if (totalCount === 0) return "0 results";
+    if (totalCount === 0) return uiWording.text("paginationBar.noResults");
     const first = page * size + 1;
     const last = Math.min((page + 1) * size, totalCount);
-    return `${first} - ${last} of ${formatNumber(totalCount)}`;
+    return uiWording.text("paginationBar.firstLastOfTotalCount", { first, last, totalCount: formatNumber(totalCount) });
   };
 
   return (
     <div className="flex flex-none flex-wrap items-center gap-x-4 gap-y-2">
       <PageButton
-        label="Previous page"
+        label={uiWording.text("paginationBar.previousPage")}
         path={ICONS.back}
         disabled={page === 0}
         onClick={() => onPage(page - 1)}
@@ -62,7 +63,7 @@ export function PaginationBar({
         {page + 1}
       </span>
       <PageButton
-        label="Next page"
+        label={uiWording.text("paginationBar.nextPage")}
         path={ICONS.chevronRight}
         disabled={page >= lastPage}
         onClick={() => onPage(page + 1)}
@@ -72,7 +73,7 @@ export function PaginationBar({
       {/* `ms-auto` here rather than on `trailing`, so the size control and whatever the caller puts
           beside it travel to the right edge as one group. */}
       <label className="ms-auto flex items-center gap-2 font-sans text-[13px] text-u-text3">
-        Rows per page
+        {uiWording.text("paginationBar.rowsPerPage")}
         <select
           value={size}
           onChange={(event) => resize(Number(event.target.value))}

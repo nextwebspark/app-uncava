@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { toBrowsableUrl } from "./url";
+import { sharedWording } from "./shared/wording";
 
 /**
  * Zod pieces for the two field shapes a text input gets wrong on its own, shared by every form that
@@ -18,13 +19,13 @@ export const optionalNumber = (label: string, max: number) =>
     .trim()
     .transform((value) => (value === "" ? undefined : Number(value)))
     .refine((value) => value === undefined || Number.isFinite(value), {
-      message: `${label} must be a number`,
+      error: () => sharedWording.text("formFields.labelMustBeANumber", { label }),
     })
     .refine((value) => value === undefined || !Number.isFinite(value) || value >= 0, {
-      message: `${label} must be 0 or greater`,
+      error: () => sharedWording.text("formFields.labelMustBeOrGreater", { label }),
     })
     .refine((value) => value === undefined || value <= max, {
-      message: `That ${label.toLowerCase()} looks like a typo`,
+      error: () => sharedWording.text("formFields.thatLabelLooksLikeA", { label: label.toLowerCase() }),
     });
 
 /**
@@ -33,7 +34,7 @@ export const optionalNumber = (label: string, max: number) =>
  */
 export const optionalWholeNumber = (label: string, max: number) =>
   optionalNumber(label, max).refine((value) => value === undefined || Number.isInteger(value), {
-    message: `${label} must be a whole number`,
+    error: () => sharedWording.text("formFields.labelMustBeAWhole", { label }),
   });
 
 /**
@@ -48,5 +49,5 @@ export const optionalWebAddress = (label: string) =>
     .trim()
     .max(500)
     .refine((value) => value === "" || toBrowsableUrl(value) !== null, {
-      message: `That ${label} does not look like a web address`,
+      error: () => sharedWording.text("formFields.thatLabelDoesNotLook", { label }),
     });

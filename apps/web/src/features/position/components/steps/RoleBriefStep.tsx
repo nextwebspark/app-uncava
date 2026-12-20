@@ -4,6 +4,7 @@ import {
   NOTICE_PERIODS,
   noticePairLabel,
   noticePeriodOfPair,
+  noticePeriodText,
   pairOfNoticePeriod,
 } from "../../../../lib/noticePeriod";
 import { SENIORITY_LABELS, SENIORITY_TIERS, type SeniorityTier } from "../../../../lib/seniority";
@@ -44,19 +45,20 @@ const EMPLOYMENT_OPTIONS: ChipOption<EmploymentType>[] = OFFERED_EMPLOYMENT_TYPE
   label: EMPLOYMENT_TYPE_LABELS[value],
 }));
 
-const SENIORITY_OPTIONS: ChipOption<SeniorityTier>[] = SENIORITY_TIERS.map((value) => ({
-  value,
-  label: SENIORITY_LABELS[value],
-}));
+/** Read when drawn: at import the reader's language has not loaded yet. */
+const seniorityOptions = (): ChipOption<SeniorityTier>[] =>
+  SENIORITY_TIERS.map((value) => ({ value, label: SENIORITY_LABELS[value] }));
 
 const REASON_OPTIONS: ChipOption<MandateReason>[] = (
   Object.entries(MANDATE_REASON_LABELS) as [MandateReason, string][]
 ).map(([value, label]) => ({ value, label }));
 
 /** The four the brief offers — "None" is the executive's claim, not a period a mandate plans for. */
-const NOTICE_OPTIONS: ChipOption<string>[] = NOTICE_PERIODS.filter((period) => period.months > 0).map(
-  (period) => ({ value: period.label, label: period.label }),
-);
+const noticeOptions = (): ChipOption<string>[] =>
+  NOTICE_PERIODS.filter((period) => period.months > 0).map((period) => ({
+    value: period.value,
+    label: noticePeriodText(period.value),
+  }));
 
 /**
  * Step one: what the role is and why it exists. The reason and confidentiality are the mandate context's, notice the
@@ -140,7 +142,7 @@ export function RoleBriefStep({
       ? noticePairLabel(reporting.noticeValue, reporting.noticeUnit)
       : null;
   const noticeValue = noticePeriod ?? noticeRecorded;
-  const noticeOptions = withRecorded(NOTICE_OPTIONS, noticeValue, (label) => label);
+  const offeredNotice = withRecorded(noticeOptions(), noticeValue, (label) => label);
 
   const changeNotice = (chosen: string | null) => {
     if (chosen === noticeRecorded) return;
@@ -228,7 +230,7 @@ export function RoleBriefStep({
           <ChipGroup
             size="sm"
             label="Seniority"
-            options={SENIORITY_OPTIONS}
+            options={seniorityOptions()}
             value={details.seniority}
             allowClear
             onChange={(seniority) => onChangeDetails({ seniority })}
@@ -281,7 +283,7 @@ export function RoleBriefStep({
             />
           }
         >
-          <ChipGroup size="sm" label="Notice period" options={noticeOptions} value={noticeValue} allowClear onChange={changeNotice} />
+          <ChipGroup size="sm" label="Notice period" options={offeredNotice} value={noticeValue} allowClear onChange={changeNotice} />
         </FieldBlock>
       </div>
 

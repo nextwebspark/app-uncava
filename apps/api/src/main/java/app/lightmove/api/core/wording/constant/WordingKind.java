@@ -17,6 +17,8 @@ public enum WordingKind {
     HELP("help", 600),
     DIALOG("dialog", 600),
     BANNER("banner", 300),
+    /** A control's own words: translated with the release, never reworded (docs/platform-wording.md). */
+    CONTROL("control", 80),
     EMAIL("email", 1500),
     REPORT("report", 300);
 

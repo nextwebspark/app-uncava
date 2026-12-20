@@ -77,6 +77,7 @@ import { LazyPlatformRoutes } from "../features/platform/LazyPlatformRoutes";
 import { isPlatformStaff } from "../features/platform/platformSections";
 import { NotFoundPage } from "./NotFoundPage";
 import { PublicNotFoundPage } from "./PublicNotFoundPage";
+import { appShellWording } from "../components/layout/wording";
 
 /**
  * Routing follows the user's server-derived state (exists, verified, has a workspace), not a step counter, so a
@@ -262,7 +263,7 @@ function Booting() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4">
       <Logo />
-      <span role="status" aria-label="Loading" className="text-u-text3">
+      <span role="status" aria-label={appShellWording.text("routes.loading")} className="text-u-text3">
         <Spinner />
       </span>
     </div>

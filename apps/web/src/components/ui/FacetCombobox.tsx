@@ -3,6 +3,7 @@ import { Icon, ICONS } from "../layout/Icon";
 import { cn } from "../../lib/cn";
 import { useComboboxList } from "../../lib/useComboboxList";
 import { focusFieldWithin } from "../../lib/focusFieldWithin";
+import { uiWording } from "./wording";
 
 /** One offerable value: what a control stores, what it reads as, and the spellings that find it. */
 export interface ComboboxOption {
@@ -124,7 +125,7 @@ export function FacetCombobox({
           aria-autocomplete="list"
           aria-activedescendant={showList ? `${listId}-${list.active}` : undefined}
           value={shown}
-          placeholder={placeholder ?? `Search ${noun}…`}
+          placeholder={placeholder ?? uiWording.text("facetCombobox.searchNoun", { noun })}
           onChange={(event) => {
             setQuery(event.target.value);
             list.setActive(0);
@@ -165,7 +166,7 @@ export function FacetCombobox({
         {value !== "" && (
           <button
             type="button"
-            aria-label={`Clear ${noun.replace(/ies$/, "y").replace(/s$/, "")}`}
+            aria-label={uiWording.text("facetCombobox.clearNoun", { noun: noun.replace(/ies$/, "y").replace(/s$/, "") })}
             onMouseDown={(event) => {
               event.preventDefault();
               list.cancelBlur();
@@ -179,7 +180,9 @@ export function FacetCombobox({
         )}
         <button
           type="button"
-          aria-label={`${list.open ? "Hide" : "Show"} ${noun}`}
+          aria-label={list.open
+            ? uiWording.text("facetCombobox.hideNoun", { noun })
+            : uiWording.text("facetCombobox.showNoun", { noun })}
           // Toggled on mousedown: a click blurs the input first, and that timer would close the list
           // a beat after this reopened it.
           onMouseDown={(event) => {
@@ -231,7 +234,7 @@ export function FacetCombobox({
           aria-live="polite"
           className={cn("absolute z-20 mt-1 w-full", LIST_CLASS[variant].empty)}
         >
-          No {noun} match that.
+          {uiWording.text("facetCombobox.noNounMatchThat", { noun: noun ?? "" })}
         </div>
       )}
     </div>

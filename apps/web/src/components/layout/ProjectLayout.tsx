@@ -102,7 +102,7 @@ export function ProjectLayout() {
     // here, and neither is a navigation the user asked for.
     return (
       <NotFoundPage
-        title="We couldn't open that position"
+        title={appShellWording.text("projectLayout.weCouldntOpenThatPosition")}
         body={appShellWording.text("projectLayout.itMayHaveBeenDeleted")}
       />
     );
@@ -111,14 +111,14 @@ export function ProjectLayout() {
   const base = `/projects/${project.id}`;
   const groups: SidebarGroup[] = [
     {
-      label: "Position",
+      label: appShellWording.text("projectLayout.position"),
       items: [
-        { to: base, label: "Brief", icon: ICONS.position, end: true },
-        { to: `${base}/strategy`, label: "Strategy", icon: ICONS.strategy },
+        { to: base, label: appShellWording.text("nav.brief"), icon: ICONS.position, end: true },
+        { to: `${base}/strategy`, label: appShellWording.text("projectLayout.strategy"), icon: ICONS.strategy },
       ],
     },
     {
-      label: "Market mapping",
+      label: appShellWording.text("projectLayout.marketMapping"),
       // The three triage stages, each its own page: a consultant works one at a time and sends a
       // colleague the shortlist, not "the Companies screen, then the second tab".
       items: OFFERED_TRIAGE_STAGES.map((stage) => ({
@@ -129,13 +129,13 @@ export function ProjectLayout() {
       })),
     },
     ...(isStaff
-      ? [{ label: "Engage", items: [{ to: `${base}/outreach`, label: "Outreach", icon: ICONS.outreach }] }]
+      ? [{ label: appShellWording.text("projectLayout.engage"), items: [{ to: `${base}/outreach`, label: appShellWording.text("nav.outreach"), icon: ICONS.outreach }] }]
       : []),
     {
-      label: "Project",
+      label: appShellWording.text("projectLayout.project"),
       items: [
-        { to: `${base}/reports`, label: "Dashboard", icon: ICONS.dashboard },
-        { to: `${base}/team`, label: "Team & access", icon: ICONS.team },
+        { to: `${base}/reports`, label: appShellWording.text("nav.dashboard"), icon: ICONS.dashboard },
+        { to: `${base}/team`, label: appShellWording.text("projectLayout.teamAccess"), icon: ICONS.team },
       ],
     },
   ];
@@ -164,7 +164,7 @@ export function ProjectLayout() {
       }
       notice={isArchived(project) ? <PositionArchivedNotice project={project} /> : undefined}
       navGroups={groups.filter((group) => group.items.length > 0)}
-      navBackLink={{ to: origin.path, label: origin.label, title: `Back to ${origin.label}`, icon: ICONS.back }}
+      navBackLink={{ to: origin.path, label: origin.label, title: appShellWording.text("projectLayout.backToLabel", { label: origin.label }), icon: ICONS.back }}
       assistantContext={`${project.clientName} · ${project.positionTitle}`}
       assistantProjectId={isStrategyTab ? project.id : null}
       /* Wider than the mockups' 1160px on purpose — see WorkspaceLayout for the reasoning. */

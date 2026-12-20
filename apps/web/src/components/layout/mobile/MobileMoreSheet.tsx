@@ -11,6 +11,7 @@ import { Toggle } from "../../ui";
 import { Icon, ICONS } from "../Icon";
 import { useAccountActions, type AccountAction } from "../useAccountActions";
 import type { SidebarGroup, SidebarItem } from "../Sidebar";
+import { appShellWording } from "../wording";
 
 export const MOBILE_MORE_ID = "mobile-more";
 
@@ -49,7 +50,7 @@ export function MobileMoreSheet({
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label="More"
+        aria-label={appShellWording.text("nav.more")}
         className={cn(
           "fixed inset-y-0 end-0 z-[97] flex w-[min(360px,88vw)] animate-slide-in-end flex-col outline-none",
           "border-s border-u-border-strong bg-u-surface shadow-u-e3",
@@ -61,14 +62,14 @@ export function MobileMoreSheet({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={appShellWording.text("mobileMoreSheet.close")}
             className="grid size-11 flex-none place-items-center rounded-full text-u-text2 transition hover:bg-u-raised hover:text-u-text"
           >
             <Icon d={ICONS.close} size={20} />
           </button>
         </div>
 
-        <nav aria-label="All screens" className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+        <nav aria-label={appShellWording.text("mobileMoreSheet.allScreens")} className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
           {backLink && (
             <NavLink to={backLink.to} onClick={onClose} className={rowClass(false, "mt-3")}>
               <Icon d={backLink.icon} size={18} className="flex-none text-u-text3" />
@@ -102,8 +103,10 @@ export function MobileMoreSheet({
           ))}
 
           {user && (
-            <section aria-label="Account">
-              <h3 className="px-3 pb-1.5 pt-5 type-summary-label text-u-text3">Account</h3>
+            <section aria-label={appShellWording.text("nav.account")}>
+              <h3 className="px-3 pb-1.5 pt-5 type-summary-label text-u-text3">
+                {appShellWording.text("nav.account")}
+              </h3>
               <ul className="overflow-hidden rounded-u-card border border-u-border">
                 <li className="border-b border-u-border px-3 py-2.5">
                   <span className="block truncate text-body font-medium text-u-text">{user.fullName}</span>
@@ -126,7 +129,7 @@ export function MobileMoreSheet({
             }}
             className="mt-5 px-3 font-mono text-meta text-u-text3 underline decoration-dotted underline-offset-2"
           >
-            {APP_VERSION} · What's new
+            {appShellWording.text("nav.appVersionWhatsNew", { appVersion: APP_VERSION ?? "" })}
           </button>
         </nav>
       </div>

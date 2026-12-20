@@ -32,6 +32,7 @@ import { ColumnFilterEditor } from "./GridFilters";
 import { Popover } from "./Popover";
 import { TruncatedText } from "./TruncatedText";
 import { DEFAULT_COLUMN_MIN, type GridLayout } from "../../lib/useGridLayout";
+import { uiWording } from "./wording";
 
 /**
  * How a column claims horizontal space. `share` is a slice of the table's flexible width and `min` the
@@ -52,7 +53,10 @@ export type DataGridSortKind = "text" | "number" | "date";
 const SORT_HINTS: Record<DataGridSortKind, { asc: string; desc: string }> = {
   text: { asc: "A → Z", desc: "Z → A" },
   number: { asc: "1 → 9", desc: "9 → 1" },
-  date: { asc: "Old → New", desc: "New → Old" },
+  date: {
+    get asc() { return uiWording.text("dataGrid.oldNew"); },
+    get desc() { return uiWording.text("dataGrid.newOld"); },
+  },
 };
 
 
@@ -263,14 +267,14 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
 
   const setWidth = (column: GridColumn<TData>, width: number) => {
     onLayoutChange({ ...layout, widths: { ...layout.widths, [column.id]: width } });
-    setAnnouncement(`${titleOf(column)} width ${width} pixels`);
+    setAnnouncement(uiWording.text("dataGrid.titleWidthWidthPixels", { title: titleOf(column), width }));
   };
 
   const clearWidth = (column: GridColumn<TData>) => {
     const widths = { ...layout.widths };
     delete widths[column.id];
     onLayoutChange({ ...layout, widths });
-    setAnnouncement(`${titleOf(column)} width reset`);
+    setAnnouncement(uiWording.text("dataGrid.titleWidthReset", { title: titleOf(column) }));
   };
 
   const preview = (widths: Record<string, number>) => {
@@ -372,12 +376,12 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
     // frozen column on top of that would need every one of them re-measured and re-offset on every
     // resize, for a case no grid here has asked for yet.
     onLayoutChange({ ...layout, pinnedIds: freeze ? [column.id] : [] });
-    setAnnouncement(freeze ? `${titleOf(column)} frozen` : `${titleOf(column)} unfrozen`);
+    setAnnouncement(freeze ? uiWording.text("dataGrid.titleFrozen", { title: titleOf(column) }) : uiWording.text("dataGrid.titleUnfrozen", { title: titleOf(column) }));
   };
 
   const hideColumn = (column: GridColumn<TData>) => {
     column.toggleVisibility(false);
-    setAnnouncement(`${titleOf(column)} hidden`);
+    setAnnouncement(uiWording.text("dataGrid.titleHidden", { title: titleOf(column) }));
   };
 
   const onHeaderKeyDown = (event: KeyboardEvent, column: GridColumn<TData>) => {
@@ -591,7 +595,7 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
                   <span
                     role="separator"
                     aria-orientation="vertical"
-                    aria-label={`Resize ${titleOf(column)} column`}
+                    aria-label={uiWording.text("dataGrid.resizeTitleColumn", { title: titleOf(column) })}
                     tabIndex={0}
                     onPointerDown={(event) => startResize(event, column)}
                     onPointerMove={moveResize}
@@ -821,7 +825,7 @@ function HeaderMenu<TData extends RowData>({
 
   return (
     <Popover
-      label={`${titleOf(column)} column menu`}
+      label={uiWording.text("dataGrid.titleColumnMenu", { title: titleOf(column) })}
       align="left"
       width={220}
       hasPopup="dialog"
@@ -843,15 +847,17 @@ function HeaderMenu<TData extends RowData>({
             <>
               <div className="px-2.5 py-1.5">
                 <div className="mb-1 flex items-center justify-between gap-2">
-                  <span className="block font-sans text-[11px] font-medium text-u-text3">Filter by</span>
+                  <span className="block font-sans text-[11px] font-medium text-u-text3">
+                    {uiWording.text("dataGrid.filterBy")}
+                  </span>
                   {filter.kind === "check" && filter.selected.length > 0 && (
                     <button
                       type="button"
                       onClick={() => filter.onChange([])}
-                      aria-label="Clear selection"
+                      aria-label={uiWording.text("common.clearSelection")}
                       className="rounded px-1 font-sans text-[11px] font-medium text-u-accent hover:bg-u-raised"
                     >
-                      Clear
+                      {uiWording.text("dataGrid.clear")}
                     </button>
                   )}
                 </div>
@@ -863,7 +869,7 @@ function HeaderMenu<TData extends RowData>({
           {sortable && (
             <MenuItem
               icon={ICONS.arrowUp}
-              label="Sort ascending"
+              label={uiWording.text("dataGrid.sortAscending")}
               hint={hints?.asc}
               active={sorted === "asc"}
               onClick={() => {
@@ -875,7 +881,7 @@ function HeaderMenu<TData extends RowData>({
           {sortable && (
             <MenuItem
               icon={ICONS.arrowDown}
-              label="Sort descending"
+              label={uiWording.text("dataGrid.sortDescending")}
               hint={hints?.desc}
               active={sorted === "desc"}
               onClick={() => {
@@ -887,7 +893,7 @@ function HeaderMenu<TData extends RowData>({
           {canMoveLeft && (
             <MenuItem
               icon={ICONS.arrowLeft}
-              label="Move left"
+              label={uiWording.text("dataGrid.moveLeft")}
               onClick={() => {
                 onMove(column, -1);
                 close();
@@ -897,7 +903,7 @@ function HeaderMenu<TData extends RowData>({
           {canMoveRight && (
             <MenuItem
               icon={ICONS.arrowRight}
-              label="Move right"
+              label={uiWording.text("dataGrid.moveRight")}
               onClick={() => {
                 onMove(column, 1);
                 close();
@@ -909,7 +915,7 @@ function HeaderMenu<TData extends RowData>({
               {sections[0] && <MenuDivider />}
               <MenuItem
                 icon={frozen ? ICONS.unlock : ICONS.lock}
-                label={frozen ? "Unfreeze column" : "Freeze column"}
+                label={frozen ? uiWording.text("dataGrid.unfreezeColumn") : uiWording.text("dataGrid.freezeColumn")}
                 onClick={() => {
                   onFreeze(column, !frozen);
                   close();
@@ -921,7 +927,7 @@ function HeaderMenu<TData extends RowData>({
           {editable && (
             <MenuItem
               icon={ICONS.pencil}
-              label="Edit field"
+              label={uiWording.text("dataGrid.editField")}
               onClick={() => {
                 onEditColumn?.(column.id);
                 close();
@@ -931,7 +937,7 @@ function HeaderMenu<TData extends RowData>({
           {hideable && (
             <MenuItem
               icon={ICONS.eyeOff}
-              label="Hide column"
+              label={uiWording.text("dataGrid.hideColumn")}
               onClick={() => {
                 close();
                 onHide(column);
@@ -941,7 +947,7 @@ function HeaderMenu<TData extends RowData>({
           {deletable && (
             <MenuItem
               icon={ICONS.trash}
-              label="Delete column"
+              label={uiWording.text("dataGrid.deleteColumn")}
               tone="danger"
               onClick={() => {
                 close();
@@ -1029,7 +1035,11 @@ function moveColumn<TData extends RowData>(
   next.splice(from, 1);
   next.splice(next.indexOf(targetId) + (from < to ? 1 : 0), 0, moving.id);
   grid.setColumnOrder(next);
-  announce(`${titleOf(moving)} moved to column ${next.indexOf(moving.id) + 1} of ${next.length}`);
+  announce(uiWording.text("dataGrid.columnMoved", {
+    title: titleOf(moving),
+    position: next.indexOf(moving.id) + 1,
+    total: next.length,
+  }));
 }
 
 function cellOf(box: HTMLElement | null, id: string): HTMLElement | null {

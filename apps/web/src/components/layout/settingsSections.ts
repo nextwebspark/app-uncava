@@ -1,6 +1,7 @@
 import type { User } from "../../features/auth/api/types";
 import { isPureClient } from "../../features/auth/roles";
 import { ICONS } from "./Icon";
+import { appShellWording } from "./wording";
 
 /**
  * The settings sections that exist, in the mockup's groups.
@@ -36,52 +37,144 @@ export interface SettingsOffers {
 const NOTHING_OFFERED: SettingsOffers = { billing: false };
 
 export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
-  { to: "/settings/profile", label: "Profile", icon: ICONS.profile, group: "Your account" },
-  { to: "/settings/signature", label: "Email signature", icon: ICONS.pencil, group: "Your account", staffOnly: true },
+  {
+    to: "/settings/profile",
+    get label() { return appShellWording.text("settingsSections.profile"); },
+    icon: ICONS.profile,
+    group: "Your account",
+  },
+  {
+    to: "/settings/signature",
+    get label() { return appShellWording.text("settingsSections.emailSignature"); },
+    icon: ICONS.pencil,
+    group: "Your account",
+    staffOnly: true,
+  },
   {
     to: "/settings/email-templates",
-    label: "Email templates",
+    get label() { return appShellWording.text("settingsSections.emailTemplates"); },
     icon: ICONS.fileText,
     group: "Your account",
     staffOnly: true,
   },
-  { to: "/settings/notifications", label: "Notifications", icon: ICONS.bell, group: "Your account", staffOnly: true },
-  { to: "/settings/availability", label: "Availability", icon: ICONS.calendar, group: "Your account", staffOnly: true },
-  { to: "/settings/security", label: "Security", icon: ICONS.lock, group: "Your account" },
-  { to: "/settings/workspaces", label: "Workspaces", icon: ICONS.allProjects, group: "Your account" },
-  { to: "/settings/api-keys", label: "API keys", icon: ICONS.key, group: "Your account", staffOnly: true },
-  { to: "/settings/ai-apps", label: "Connected AI apps", icon: ICONS.sparkle, group: "Your account", staffOnly: true },
-  { to: "/settings/general", label: "General", icon: ICONS.settings, group: "Workspace" },
-  { to: "/settings/meetings", label: "Meetings & email", icon: ICONS.clock, group: "Workspace" },
+  {
+    to: "/settings/notifications",
+    get label() { return appShellWording.text("settingsSections.notifications"); },
+    icon: ICONS.bell,
+    group: "Your account",
+    staffOnly: true,
+  },
+  {
+    to: "/settings/availability",
+    get label() { return appShellWording.text("settingsSections.availability"); },
+    icon: ICONS.calendar,
+    group: "Your account",
+    staffOnly: true,
+  },
+  {
+    to: "/settings/security",
+    get label() { return appShellWording.text("nav.security"); },
+    icon: ICONS.lock,
+    group: "Your account",
+  },
+  {
+    to: "/settings/workspaces",
+    get label() { return appShellWording.text("settingsSections.workspaces"); },
+    icon: ICONS.allProjects,
+    group: "Your account",
+  },
+  {
+    to: "/settings/api-keys",
+    get label() { return appShellWording.text("settingsSections.apiKeys"); },
+    icon: ICONS.key,
+    group: "Your account",
+    staffOnly: true,
+  },
+  {
+    to: "/settings/ai-apps",
+    get label() { return appShellWording.text("settingsSections.connectedAiApps"); },
+    icon: ICONS.sparkle,
+    group: "Your account",
+    staffOnly: true,
+  },
+  {
+    to: "/settings/general",
+    get label() { return appShellWording.text("settingsSections.general"); },
+    icon: ICONS.settings,
+    group: "Workspace",
+  },
+  {
+    to: "/settings/meetings",
+    get label() { return appShellWording.text("settingsSections.meetingsEmail"); },
+    icon: ICONS.clock,
+    group: "Workspace",
+  },
   {
     to: "/team",
-    label: "Team",
+    get label() { return appShellWording.text("nav.team"); },
     icon: ICONS.members,
     group: "Workspace",
     everyStaff: true,
-    leavesShell: "Opens the Team page, outside Settings",
+    get leavesShell() { return appShellWording.text("settingsSections.opensTheTeamPageOutside"); },
   },
-  { to: "/settings/candidate-tags", label: "Candidate tags", icon: ICONS.tag, group: "Workspace" },
-  { to: "/settings/task-presets", label: "Task presets", icon: ICONS.checklist, group: "Workspace" },
+  {
+    to: "/settings/candidate-tags",
+    get label() { return appShellWording.text("settingsSections.candidateTags"); },
+    icon: ICONS.tag,
+    group: "Workspace",
+  },
+  {
+    to: "/settings/task-presets",
+    get label() { return appShellWording.text("settingsSections.taskPresets"); },
+    icon: ICONS.checklist,
+    group: "Workspace",
+  },
   {
     to: "/settings/pipeline-stages",
-    label: "Pipeline stages",
+    get label() { return appShellWording.text("settingsSections.pipelineStages"); },
     icon: ICONS.columns,
     group: "Workspace",
     everyStaff: true,
   },
-  { to: "/settings/integrations", label: "Integrations", icon: ICONS.plug, group: "Workspace" },
-  { to: "/settings/webhooks", label: "Webhooks", icon: ICONS.webhook, group: "Workspace" },
-  { to: "/settings/billing", label: "Billing", icon: ICONS.card, group: "Workspace", everyStaff: true, billing: true },
-  { to: "/settings/templates", label: "Templates", icon: ICONS.file, group: "Workspace" },
+  {
+    to: "/settings/integrations",
+    get label() { return appShellWording.text("settingsSections.integrations"); },
+    icon: ICONS.plug,
+    group: "Workspace",
+  },
+  {
+    to: "/settings/webhooks",
+    get label() { return appShellWording.text("settingsSections.webhooks"); },
+    icon: ICONS.webhook,
+    group: "Workspace",
+  },
+  {
+    to: "/settings/billing",
+    get label() { return appShellWording.text("settingsSections.billing"); },
+    icon: ICONS.card,
+    group: "Workspace",
+    everyStaff: true,
+    billing: true,
+  },
+  {
+    to: "/settings/templates",
+    get label() { return appShellWording.text("settingsSections.templates"); },
+    icon: ICONS.file,
+    group: "Workspace",
+  },
   {
     to: "/settings/report-templates",
-    label: "Confidential reports",
-    title: "Confidential report templates",
+    get label() { return appShellWording.text("settingsSections.confidentialReports"); },
+    get title() { return appShellWording.text("settingsSections.confidentialReportTemplates"); },
     icon: ICONS.fileCheck,
     group: "Workspace",
   },
-  { to: "/settings/data", label: "Data & retention", icon: ICONS.database, group: "Workspace" },
+  {
+    to: "/settings/data",
+    get label() { return appShellWording.text("settingsSections.dataRetention"); },
+    icon: ICONS.database,
+    group: "Workspace",
+  },
 ];
 
 /**

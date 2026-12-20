@@ -3,6 +3,7 @@ import { Icon, ICONS } from "../layout/Icon";
 import { cn } from "../../lib/cn";
 import { hasRoomForRails } from "../../lib/viewport";
 import { TOOLBAR_GHOST, ToolbarLabel } from "./Toolbar";
+import { uiWording } from "./wording";
 
 const WIDTHS = {
   default: "w-[min(300px,86vw)] lg:w-[21%] lg:min-w-[280px] lg:max-w-[330px]",
@@ -61,7 +62,7 @@ export function FilterRail({
             ref={closeButton}
             type="button"
             onClick={onClose}
-            aria-label={`Hide ${label.toLowerCase()}`}
+            aria-label={uiWording.text("filterRail.hideLabel", { label: label.toLowerCase() })}
             className="flex size-8 items-center justify-center rounded-[6px] text-u-text3 transition hover:bg-u-raised hover:text-u-text"
           >
             <Icon d={ICONS.close} size={16} />
@@ -88,7 +89,7 @@ export function FilterRailToggle({
   badge?: ReactNode;
   variant?: "default" | "toolbar";
 }) {
-  const label = open ? "Hide Filters" : "Show Filters";
+  const label = open ? uiWording.text("filterRail.hideFilters") : uiWording.text("filterRail.showFilters");
   return (
     <button
       type="button"

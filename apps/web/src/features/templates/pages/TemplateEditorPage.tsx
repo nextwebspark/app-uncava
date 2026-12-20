@@ -12,6 +12,7 @@ import { formatInstantDate } from "../../../lib/format";
 import {
   noticePairLabel,
   noticePeriodOfPair,
+  noticePeriodText,
   NOTICE_PERIODS,
   pairOfNoticePeriod,
 } from "../../../lib/noticePeriod";
@@ -412,8 +413,8 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
             >
               <option value="">Not set</option>
               {NOTICE_PERIODS.map((period) => (
-                <option key={period.label} value={period.label}>
-                  {period.label}
+                <option key={period.value} value={period.value}>
+                  {noticePeriodText(period.value)}
                 </option>
               ))}
               {noticeAsRecorded && (

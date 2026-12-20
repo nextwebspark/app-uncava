@@ -4,7 +4,7 @@ import { CountryField } from "../../../../components/ui/CountryField";
 import { SelectionCheckbox } from "../../../../components/ui/SelectionCheckbox";
 import { cn } from "../../../../lib/cn";
 import { formatNumber } from "../../../../lib/format";
-import { NOTICE_PERIOD_LABELS } from "../../../../lib/noticePeriod";
+import { NOTICE_PERIOD_VALUES, noticePeriodText } from "../../../../lib/noticePeriod";
 import type { CallSuggestion, PackageField } from "../../api/notetakerApi";
 import {
   editOf,
@@ -169,8 +169,10 @@ function SuggestionEditor({
           onChange={(event) => onEdit({ ...edit, text: event.target.value })}
           className="mt-1"
         >
-          {NOTICE_PERIOD_LABELS.map((option) => (
-            <option key={option}>{option}</option>
+          {NOTICE_PERIOD_VALUES.map((option) => (
+            <option key={option} value={option}>
+              {noticePeriodText(option)}
+            </option>
           ))}
         </Select>
       );

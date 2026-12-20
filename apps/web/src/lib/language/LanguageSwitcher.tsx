@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Icon, ICONS } from "../../components/layout/Icon";
 import { ListboxSelect } from "../../components/ui/ListboxSelect";
 import { cn } from "../cn";
+import { sharedWording } from "../shared/wording";
 import { languageSelectOptions } from "./languageOptions";
 import { applyLanguage, currentLanguage } from "./languageStore";
 import { PSEUDO } from "./languages";
@@ -24,7 +25,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
 
   return (
     <ListboxSelect
-      aria-label={`Language: ${held.label}`}
+      aria-label={sharedWording.text("languageSwitcher.languageLabel", { label: held.label })}
       value={held.value}
       options={options}
       onChange={(code) => applyLanguage(code, { now: true })}

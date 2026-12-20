@@ -4,6 +4,7 @@ import { cn } from "../../lib/cn";
 import { Popover } from "./Popover";
 import { FilterCheckRow } from "./FilterCheckRow";
 import { TOOLBAR_COUNT, TOOLBAR_COUNT_ACCENT, TOOLBAR_MENU, ToolbarLabel } from "./Toolbar";
+import { uiWording } from "./wording";
 
 /** One column a user may turn off: the table's column id, and the header it is known by. */
 export interface HideableColumn {
@@ -41,7 +42,7 @@ export function ColumnPicker({
     <Popover
       align="right"
       width={220}
-      title={isToolbar ? "Columns" : undefined}
+      title={isToolbar ? uiWording.text("columnPicker.columns") : undefined}
       triggerClassName={
         isToolbar
           ? TOOLBAR_MENU
@@ -50,9 +51,13 @@ export function ColumnPicker({
       trigger={(open) => (
         <>
           <Icon d={ICONS.columns} size={isToolbar ? 15 : 14} className="flex-none" />
-          {isToolbar ? <ToolbarLabel>Columns</ToolbarLabel> : "Columns"}
+          {isToolbar ? <ToolbarLabel>{uiWording.text("columnPicker.columns")}</ToolbarLabel> : uiWording.text("columnPicker.columns")}
           {hiddenCount > 0 && (
-            <span className={isToolbar ? TOOLBAR_COUNT : TOOLBAR_COUNT_ACCENT}>{hiddenCount} hidden</span>
+            <span className={isToolbar ? TOOLBAR_COUNT : TOOLBAR_COUNT_ACCENT}>
+              {uiWording.text("columnPicker.hiddenCount", {
+                hiddenCount: hiddenCount ?? "",
+              })}
+            </span>
           )}
           {isToolbar && (
             <Icon
@@ -114,7 +119,7 @@ export function ColumnPickerList({
         }}
         className="rounded-[5px] px-1 py-[7px] text-left font-sans text-[12px] font-medium text-u-text3 transition hover:bg-u-raised hover:text-u-text"
       >
-        Reset to default
+        {uiWording.text("columnPicker.resetToDefault")}
       </button>
     </div>
   );

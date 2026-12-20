@@ -3,6 +3,7 @@ import { toBrowsableUrl } from "../../lib/url";
 import { GRID_ICON_BUTTON } from "./DataGrid";
 import { Icon, ICONS } from "../layout/Icon";
 import { NetworkMark } from "./NetworkMark";
+import { uiWording } from "./wording";
 
 /**
  * One icon link to a company's site or network; no URL renders nothing (or, with `reserve`, an empty slot). The name is
@@ -31,7 +32,7 @@ export function CompanyLink({
       target="_blank"
       rel="noopener noreferrer"
       title={label}
-      aria-label={`${companyName} on ${label}`}
+      aria-label={uiWording.text("companyLink.companyNameOnLabel", { companyName, label })}
       className={GRID_ICON_BUTTON}
     >
       {icon}
@@ -57,13 +58,13 @@ export function CompanyLinks({
       <CompanyLink
         url={website}
         icon={<Icon d={ICONS.globe} size={13} />}
-        label="website"
+        label={uiWording.text("companyLink.website")}
         companyName={companyName}
       />
       <CompanyLink
         url={linkedinUrl}
         icon={<NetworkMark network="linkedin" size={14} />}
-        label="LinkedIn"
+        label={uiWording.text("companyLink.linkedIn")}
         companyName={companyName}
       />
     </span>

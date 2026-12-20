@@ -3,6 +3,7 @@ import { cn } from "../../lib/cn";
 import { focusFieldWithin } from "../../lib/focusFieldWithin";
 import { useComboboxList } from "../../lib/useComboboxList";
 import { rankedFor, type ComboboxOption } from "./FacetCombobox";
+import { uiWording } from "./wording";
 
 /**
  * Chips typed in a box: Enter or comma adds, × removes, Backspace on empty takes the last back; no repeats in any case.
@@ -97,7 +98,7 @@ export function TagListInput({
             {!disabled && (
               <button
                 type="button"
-                aria-label={`Remove ${value}`}
+                aria-label={uiWording.text("tagListInput.removeValue", { value })}
                 onClick={() => onChange(values.filter((existing) => existing !== value))}
                 className="text-u-text3 hover:text-u-offlimits"
               >

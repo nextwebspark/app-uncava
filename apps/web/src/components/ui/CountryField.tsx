@@ -1,6 +1,7 @@
 import { useCountries } from "../../lib/countries";
 import { Input } from "./index";
 import { FacetCombobox, type FacetComboboxVariant } from "./FacetCombobox";
+import { uiWording } from "./wording";
 
 /**
  * The country box everywhere, over one served vocabulary so spellings compare across screens (four boxes once gave
@@ -32,7 +33,7 @@ export function CountryField({
       <Input
         value={value}
         invalid={invalid}
-        placeholder={placeholder ?? "United Arab Emirates"}
+        placeholder={placeholder ?? uiWording.text("countryField.unitedArabEmirates")}
         onChange={(event) => onChange(event.target.value)}
         className={
           variant === "uncava"
@@ -46,7 +47,7 @@ export function CountryField({
   return (
     <FacetCombobox
       listId={listId}
-      noun="countries"
+      noun={uiWording.text("countryField.countries")}
       value={value}
       options={options}
       allowFreeText

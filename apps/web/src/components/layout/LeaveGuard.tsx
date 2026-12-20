@@ -73,13 +73,13 @@ export function LeaveGuard({
     <Modal
       open={refusedTarget !== null}
       onClose={handleStay}
-      title="Leave without saving?"
+      title={appShellWording.text("leaveGuard.leaveWithoutSaving")}
       footer={
         <>
           <Button variant="secondary" onClick={handleLeave}>
-            Leave anyway
+            {appShellWording.text("leaveGuard.leaveAnyway")}
           </Button>
-          <Button onClick={handleStay}>Stay on this page</Button>
+          <Button onClick={handleStay}>{appShellWording.text("leaveGuard.stayOnThisPage")}</Button>
         </>
       }
     >

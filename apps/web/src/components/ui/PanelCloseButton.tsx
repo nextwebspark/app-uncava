@@ -1,4 +1,5 @@
 import { Icon, ICONS } from "../layout/Icon";
+import { uiWording } from "./wording";
 
 /**
  * The dismiss control every panel puts in the same corner. Positioned absolutely, so the header it
@@ -10,7 +11,7 @@ export function PanelCloseButton({ onClose }: { onClose: () => void }) {
     <button
       type="button"
       onClick={onClose}
-      aria-label="Close"
+      aria-label={uiWording.text("panelCloseButton.close")}
       className="absolute end-3.5 top-3.5 rounded-md p-1.5 text-u-text3 transition hover:bg-u-raised hover:text-u-text"
     >
       <Icon d={ICONS.close} size={16} />
