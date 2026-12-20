@@ -81,7 +81,7 @@ const TEXT_NAME = /^(label|title|placeholder|heading|eyebrow|message|hint|noun|p
 const DISPLAY_CALLEE = /^(announce|setAnnouncement|setMessage|setStatusText|setNotice|setHint|alert|confirm)$/;
 /** Properties that hold a value the code reads, never words, whatever their neighbours hold. */
 const VALUE_NAMES =
-  /^(value|id|key|keys|shortcut|slug|code|type|kind|href|to|path|route|icon|tone|variant|status|mode|trigger|field|column|sort|order|role|scope|provider|currency|format|locale|language|testId|query|param)$/;
+  /^(value|id|key|keys|shortcut|slug|code|type|kind|href|to|path|route|icon|tone|variant|status|mode|trigger|field|column|sort|order|role|scope|provider|currency|format|locale|language|testId|query|param|size|density|align|side|placement|color|method)$/;
 const TEXT_PROPERTIES =
   /^(label|title|description|hint|placeholder|heading|eyebrow|subtitle|caption|tooltip|detail|sub|help|text|message|noun|verb|empty|cta)$|(Label|Title|Text|Hint|Description|Heading|Placeholder)$/;
 
@@ -182,8 +182,10 @@ function englishIn(path: string, source: string): number {
     } else if (ts.isPropertyAssignment(node) && isLiteral(node.initializer)) {
       const name = node.name.getText().replace(/["']/g, "");
       const text = node.initializer.getText().slice(1, -1);
-      const inLabelTable = ts.isObjectLiteralExpression(node.parent) && isLabelTable(node.parent) && /^[A-Z]/.test(text);
-      const drawn = !VALUE_NAMES.test(name) && (TEXT_PROPERTIES.test(name) || inLabelTable);
+      const inLabelTable = ts.isObjectLiteralExpression(node.parent) && isLabelTable(node.parent);
+      // `kind: "call"`, `value: "objected"`: a value the code reads. `role: "This role"` is words.
+      const value = VALUE_NAMES.test(name) && /^[a-z][a-z0-9_-]*$/.test(text);
+      const drawn = !value && (TEXT_PROPERTIES.test(name) || inLabelTable);
       if (drawn && hasWords(text) && !BRANDS.has(text) && !looksLikeClassList(text)) count += 1;
     } else if (ts.isConditionalExpression(node) && /(===|!==)\s*1\b/.test(node.condition.getText())) {
       // A count's noun chosen in code, literal or not: `n === 1 ? noun : plural`.

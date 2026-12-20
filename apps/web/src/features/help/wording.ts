@@ -12,6 +12,7 @@ export const helpWording = defineWording(
       area: "Help provider",
       text: "Reload the page to try again, or write to <link>{supportEmail}</link>.",
     },
+    "helpPanel.esc": { kind: "control", area: "Help panel", text: "Esc" },
     "helpPanel.closeAMenuDialogOr": { kind: "description", area: "Help panel", text: "Close a menu, dialog or panel" },
     "helpPanel.saveOrSendInMost": { kind: "description", area: "Help panel", text: "Save or send, in most forms" },
     "helpPanel.moveThroughTheWorkspaceAnd": {
@@ -36,7 +37,6 @@ export const helpWording = defineWording(
     "helpPanel.contactSupport": { kind: "control", area: "Help panel", text: "Contact support" },
     "helpPanel.versionAppVersion": { kind: "control", area: "Help panel", text: "Version {appVersion}" },
     "helpPanel.whatsNew": { kind: "control", area: "Help panel", text: "What's new" },
-    "helpPanel.noId": { kind: "control", area: "Help panel", text: "no id" },
     "articles.theWordsUncavaUses": { kind: "control", area: "Articles", text: "The words Uncava uses" },
     "articles.positionUniverseExecutiveCandidateAnd": {
       kind: "description",

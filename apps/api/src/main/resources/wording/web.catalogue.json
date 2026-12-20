@@ -7918,6 +7918,13 @@
       "text": "Contact support"
     },
     {
+      "key": "help.helpPanel.esc",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Esc"
+    },
+    {
       "key": "help.helpPanel.help",
       "page": "Help",
       "area": "Help panel",
@@ -7951,13 +7958,6 @@
       "area": "Help panel",
       "kind": "description",
       "text": "Move through the workspace and account menus"
-    },
-    {
-      "key": "help.helpPanel.noId",
-      "page": "Help",
-      "area": "Help panel",
-      "kind": "control",
-      "text": "no id"
     },
     {
       "key": "help.helpPanel.nothingFound",

@@ -18,7 +18,10 @@ const ARTICLES_SHOWN = 4;
 
 const SHORTCUTS: { keys: string; does: string }[] = [
   { keys: "?", get does() { return helpWording.text("helpPanel.openHelp"); } },
-  { keys: "Esc", get does() { return helpWording.text("helpPanel.closeAMenuDialogOr"); } },
+  {
+    get keys() { return helpWording.text("helpPanel.esc"); },
+    get does() { return helpWording.text("helpPanel.closeAMenuDialogOr"); },
+  },
   { keys: "⌘ Enter / Ctrl Enter", get does() { return helpWording.text("helpPanel.saveOrSendInMost"); } },
   { keys: "↑ ↓", get does() { return helpWording.text("helpPanel.moveThroughTheWorkspaceAnd"); } },
 ];
@@ -302,11 +305,12 @@ function ArticleRow({ article, external = false }: { article: HelpArticle; exter
 /** A mailto that names the workspace and the version, so a reply can start from the right place. */
 function SupportLink({ className, children }: { className?: string; children: ReactNode }) {
   const { user } = useAuth();
+  /** @untranslated Read by Uncava support, in English, whatever the sender reads in. */
   const body = [
     "",
     "",
     "—",
-    `Workspace: ${user?.workspace?.name ?? "none"} (${user?.workspace?.id ?? helpWording.text("helpPanel.noId")})`,
+    `Workspace: ${user?.workspace?.name ?? "none"} (${user?.workspace?.id ?? "no id"})`,
     `Version: ${APP_VERSION}`,
   ].join("\n");
   const href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Help with Uncava")}&body=${encodeURIComponent(body)}`;
