@@ -30,7 +30,7 @@ export function neverContactedDescription(months: number): string {
 }
 
 export function neverContactedSummary(total: number): string {
-  return total === 0 ? settingsWording.text("dataRetention.nobodyMatchesToday") : settingsWording.text("dataRetention.peopleMatchToday", { count: total });
+  return total === 0 ? settingsWording.text("dataRetention.nobodyMatchesToday") : settingsWording.text("dataRetention.matchToday", { count: total });
 }
 
 export function neverContactedAutoNote(autoErase: boolean): string {

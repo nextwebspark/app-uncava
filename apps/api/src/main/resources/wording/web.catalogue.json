@@ -12965,6 +12965,13 @@
       "text": "LinkedIn"
     },
     {
+      "key": "settings.dataRetention.matchToday",
+      "page": "Settings",
+      "area": "Data retention",
+      "kind": "description",
+      "text": "{count, plural, one {# person match today.} other {# people match today.}}"
+    },
+    {
       "key": "settings.dataRetention.neverContactedDescription",
       "page": "Settings",
       "area": "Data retention",
@@ -13075,13 +13082,6 @@
       "area": "Data retention",
       "kind": "control",
       "text": "{count, plural, one {# person} other {# people}}"
-    },
-    {
-      "key": "settings.dataRetention.peopleMatchToday",
-      "page": "Settings",
-      "area": "Data retention",
-      "kind": "description",
-      "text": "{count, plural, one {# person match today.} other {# people match today.}}"
     },
     {
       "key": "settings.dataRetention.peopleNoLongerDue",
@@ -13721,6 +13721,13 @@
       "text": "Keep for another {savedMonths} months from today"
     },
     {
+      "key": "settings.dueForDeletionDrawer.keptForAnotherMonthsToast",
+      "page": "Settings",
+      "area": "Due for deletion drawer",
+      "kind": "toast",
+      "text": "{count, plural, one {# person kept for another {savedMonths} months} other {# people kept for another {savedMonths} months}}"
+    },
+    {
       "key": "settings.dueForDeletionDrawer.nobodyIsDueForDeletion",
       "page": "Settings",
       "area": "Due for deletion drawer",
@@ -13733,13 +13740,6 @@
       "area": "Due for deletion drawer",
       "kind": "control",
       "text": "No owner"
-    },
-    {
-      "key": "settings.dueForDeletionDrawer.peopleKeptForAnotherMonthsToast",
-      "page": "Settings",
-      "area": "Due for deletion drawer",
-      "kind": "toast",
-      "text": "{count, plural, one {# person kept for another {savedMonths} months} other {# people kept for another {savedMonths} months}}"
     },
     {
       "key": "settings.dueForDeletionDrawer.selected",
@@ -14162,11 +14162,18 @@
       "text": "Uncava's shared {short} app isn't available yet. Use your own app to connect now."
     },
     {
-      "key": "settings.integrationCard.usesTheSharedAppConnectionsAskedToast",
+      "key": "settings.integrationCard.usesTheSharedAppAccountsAskedToast",
       "page": "Settings",
       "area": "Integration card",
       "kind": "toast",
       "text": "{title} uses the shared app. {connects, select, zoomAccount {{count, plural, one {# Zoom account was asked to connect again} other {# Zoom accounts were asked to connect again}}} other {{count, plural, one {# mailbox was asked to connect again} other {# mailboxes were asked to connect again}}}}"
+    },
+    {
+      "key": "settings.integrationCard.usesTheSharedAppOneAccountAskedToast",
+      "page": "Settings",
+      "area": "Integration card",
+      "kind": "toast",
+      "text": "{title} uses the shared app. {connects, select, zoomAccount {1 Zoom account was asked to connect again} other {1 mailbox was asked to connect again}}"
     },
     {
       "key": "settings.integrationCard.usesYourOwnAppToast",
@@ -14190,18 +14197,25 @@
       "text": "Your own app"
     },
     {
-      "key": "settings.integrationConnections.connectedThroughThisApp",
+      "key": "settings.integrationConnections.accountsAreConnectedThroughYourApp",
+      "page": "Settings",
+      "area": "Integration connections",
+      "kind": "dialog",
+      "text": "{connects, select, zoomAccount {{count, plural, one {# Zoom account is connected through your app.} other {# Zoom accounts are connected through your app.}}} other {{count, plural, one {# mailbox is connected through your app.} other {# mailboxes are connected through your app.}}}}"
+    },
+    {
+      "key": "settings.integrationConnections.accountsConnectedThroughThisApp",
       "page": "Settings",
       "area": "Integration connections",
       "kind": "description",
       "text": "{connects, select, zoomAccount {{count, plural, one {# Zoom account connected through this app.} other {# Zoom accounts connected through this app.}}} other {{count, plural, one {# mailbox connected through this app.} other {# mailboxes connected through this app.}}}}"
     },
     {
-      "key": "settings.integrationConnections.connectedThroughYourApp",
+      "key": "settings.integrationConnections.oneAccountIsConnectedThroughYourApp",
       "page": "Settings",
       "area": "Integration connections",
       "kind": "dialog",
-      "text": "{connects, select, zoomAccount {{count, plural, one {# Zoom account is connected through your app.} other {# Zoom accounts are connected through your app.}}} other {{count, plural, one {# mailbox is connected through your app.} other {# mailboxes are connected through your app.}}}}"
+      "text": "{connects, select, zoomAccount {1 Zoom account is connected through your app.} other {1 mailbox is connected through your app.}}"
     },
     {
       "key": "settings.integrationProviders.apiPermissions",
@@ -17333,6 +17347,13 @@
       "text": "Debrief {name}"
     },
     {
+      "key": "settings.settingsNotificationsPage.dueToday",
+      "page": "Settings",
+      "area": "Settings notifications page",
+      "kind": "control",
+      "text": "{count} due today"
+    },
+    {
       "key": "settings.settingsNotificationsPage.email",
       "page": "Settings",
       "area": "Settings notifications page",
@@ -17410,6 +17431,13 @@
       "text": "Notifications"
     },
     {
+      "key": "settings.settingsNotificationsPage.overdue",
+      "page": "Settings",
+      "area": "Settings notifications page",
+      "kind": "control",
+      "text": "{count} overdue"
+    },
+    {
       "key": "settings.settingsNotificationsPage.preview",
       "page": "Settings",
       "area": "Settings notifications page",
@@ -17457,6 +17485,13 @@
       "area": "Settings notifications page",
       "kind": "control",
       "text": "Tasks are moved to me"
+    },
+    {
+      "key": "settings.settingsNotificationsPage.unread",
+      "page": "Settings",
+      "area": "Settings notifications page",
+      "kind": "control",
+      "text": "{count} unread"
     },
     {
       "key": "settings.settingsNotificationsPage.whatReachesYouAndWhere",

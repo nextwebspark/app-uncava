@@ -50,7 +50,7 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
     mutationFn: () => dataRetentionApi.keepDue(chosen.map((person) => person.personId)),
     onSuccess: ({ kept }) => {
       settle();
-      toast(settingsWording.text("dueForDeletionDrawer.peopleKeptForAnotherMonthsToast", {
+      toast(settingsWording.text("dueForDeletionDrawer.keptForAnotherMonthsToast", {
         count: kept,
         savedMonths,
       }));

@@ -84,8 +84,9 @@ words (a button, a label, a placeholder, a title, an option, a column head, a ta
   A noun that changes by case (an account, a mailbox) is chosen inside the sentence, `{connects, select, …}`.
 - `src/lib/language/englishRatchet.test.ts` counts, file by file, what is still written in code: JSX text, text props,
   label-table values, a text-named default, a capitalised `??` fallback, an announcement, a drawn choice, a plural
-  chosen in code, and any other sentence or capitalised phrase returned, joined or passed on (`` `created ${day}` ``,
-  `"No statuses yet"`) — but not a comparison, a case, a key, a class list, a CSS selector, an error's or a log's text.
+  chosen in code, any other sentence or capitalised phrase returned, pushed or passed on (`` `created ${day}` ``,
+  `"No statuses yet"`), and any worded piece drawn beside a value (`name + " (removed)"`) — but not a comparison, a
+  case, a key, a class list, a CSS selector, an error's or a log's text.
   Brand names and `@untranslated` declarations, functions and properties are not counted. Counts only go down, and
   L2 takes them to zero outside the platform console, which stays in English.
 

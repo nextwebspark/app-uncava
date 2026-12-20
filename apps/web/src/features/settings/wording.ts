@@ -236,7 +236,7 @@ export const settingsWording = defineWording(
       area: "Disconnect AI app modal",
       text: "{ownerName}'s {clientName} loses access at once; its next request is refused. What it already read cannot be taken back. It can ask to connect again, and {ownerName} will see the consent screen.",
     },
-    "dueForDeletionDrawer.peopleKeptForAnotherMonthsToast": {
+    "dueForDeletionDrawer.keptForAnotherMonthsToast": {
       kind: "toast",
       area: "Due for deletion drawer",
       text: "{count, plural, one {# person kept for another {savedMonths} months} other {# people kept for another {savedMonths} months}}",
@@ -327,7 +327,7 @@ export const settingsWording = defineWording(
       area: "Integration card",
       text: "Uncava's shared {short} app isn't available yet. Use your own app to connect now.",
     },
-    "integrationCard.usesTheSharedAppConnectionsAskedToast": {
+    "integrationCard.usesTheSharedAppAccountsAskedToast": {
       kind: "toast",
       area: "Integration card",
       text: "{title} uses the shared app. {connects, select, zoomAccount {{count, plural, one {# Zoom account was asked to connect again} other {# Zoom accounts were asked to connect again}}} other {{count, plural, one {# mailbox was asked to connect again} other {# mailboxes were asked to connect again}}}}",
@@ -896,7 +896,7 @@ export const settingsWording = defineWording(
       text: "Nobody is deleted without your review.",
     },
     "dataRetention.nobodyMatchesToday": { kind: "description", area: "Data retention", text: "Nobody matches today." },
-    "dataRetention.peopleMatchToday": {
+    "dataRetention.matchToday": {
       kind: "description",
       area: "Data retention",
       text: "{count, plural, one {# person match today.} other {# people match today.}}",
@@ -1459,12 +1459,12 @@ export const settingsWording = defineWording(
       area: "Settings task presets page",
       text: "Titles your team typed by hand in the last 90 days.",
     },
-    "integrationConnections.connectedThroughThisApp": {
+    "integrationConnections.accountsConnectedThroughThisApp": {
       kind: "description",
       area: "Integration connections",
       text: "{connects, select, zoomAccount {{count, plural, one {# Zoom account connected through this app.} other {# Zoom accounts connected through this app.}}} other {{count, plural, one {# mailbox connected through this app.} other {# mailboxes connected through this app.}}}}",
     },
-    "integrationConnections.connectedThroughYourApp": {
+    "integrationConnections.accountsAreConnectedThroughYourApp": {
       kind: "dialog",
       area: "Integration connections",
       text: "{connects, select, zoomAccount {{count, plural, one {# Zoom account is connected through your app.} other {# Zoom accounts are connected through your app.}}} other {{count, plural, one {# mailbox is connected through your app.} other {# mailboxes are connected through your app.}}}}",
@@ -3411,6 +3411,31 @@ export const settingsWording = defineWording(
       kind: "control",
       area: "Workspace export card",
       text: "built {moment} by {name}",
+    },
+    "integrationConnections.oneAccountIsConnectedThroughYourApp": {
+      kind: "dialog",
+      area: "Integration connections",
+      text: "{connects, select, zoomAccount {1 Zoom account is connected through your app.} other {1 mailbox is connected through your app.}}",
+    },
+    "integrationCard.usesTheSharedAppOneAccountAskedToast": {
+      kind: "toast",
+      area: "Integration card",
+      text: "{title} uses the shared app. {connects, select, zoomAccount {1 Zoom account was asked to connect again} other {1 mailbox was asked to connect again}}",
+    },
+    "settingsNotificationsPage.dueToday": {
+      kind: "control",
+      area: "Settings notifications page",
+      text: "{count} due today",
+    },
+    "settingsNotificationsPage.overdue": {
+      kind: "control",
+      area: "Settings notifications page",
+      text: "{count} overdue",
+    },
+    "settingsNotificationsPage.unread": {
+      kind: "control",
+      area: "Settings notifications page",
+      text: "{count} unread",
     },
   },
 );

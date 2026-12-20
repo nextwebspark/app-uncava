@@ -201,8 +201,13 @@ function DigestPreview() {
     queryFn: ({ signal }) => notificationsApi.getUnreadCount(signal),
   });
   const parts = [formatInstantDate(new Date().toISOString())];
-  if (myTasks.data) parts.push(`${myTasks.data.counts.today} due today`, `${myTasks.data.counts.overdue} overdue`);
-  if (unread.data) parts.push(`${unread.data.unreadCount} unread`);
+  if (myTasks.data) {
+    parts.push(
+      settingsWording.text("settingsNotificationsPage.dueToday", { count: myTasks.data.counts.today }),
+      settingsWording.text("settingsNotificationsPage.overdue", { count: myTasks.data.counts.overdue }),
+    );
+  }
+  if (unread.data) parts.push(settingsWording.text("settingsNotificationsPage.unread", { count: unread.data.unreadCount }));
 
   return (
     <div className="mt-3.5 flex flex-wrap items-center gap-2.5 rounded-lg border border-u-border bg-u-surface px-3.5 py-2.5">

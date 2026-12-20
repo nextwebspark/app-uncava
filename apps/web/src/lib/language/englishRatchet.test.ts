@@ -163,13 +163,13 @@ function isDrawnLiteral(node: ts.Node): boolean {
  * `formatJustNow` takes the English it keeps in English; every other language reads Intl's own words.
  */
 const NOT_SHOWN_CALLEE =
-  /^(formatJustNow|cn|clsx|console\.\w+|Error|TypeError|RangeError|fetch|JSON\.\w+|localStorage\.\w+|sessionStorage\.\w+|require|URL|RegExp|document\.\w+|window\.\w+|matchMedia|encodeURIComponent|invariant|navigate|setSearchParams|CustomEvent|Event|Blob|\w+\.(querySelector|querySelectorAll|matchMedia|addEventListener|removeEventListener|setAttribute|getAttribute|startsWith|endsWith|includes|split|replace|replaceAll|indexOf|join|test|match|has|get|set|delete|postMessage|append|text|rich|push|open|dispatchEvent|download|createElement|closest))$/;
+  /^(formatJustNow|cn|clsx|console\.\w+|Error|TypeError|RangeError|fetch|JSON\.\w+|localStorage\.\w+|sessionStorage\.\w+|require|URL|RegExp|document\.\w+|window\.(?!confirm|alert|prompt)\w+|matchMedia|encodeURIComponent|invariant|navigate|setSearchParams|CustomEvent|Event|Blob|(?:[\w$]+\.)+(querySelector|querySelectorAll|matchMedia|addEventListener|removeEventListener|setAttribute|getAttribute|startsWith|endsWith|includes|split|replace|replaceAll|indexOf|join|test|match|has|get|delete|postMessage|text|rich|dispatchEvent|download|createElement|closest|searchParams\.set|headers\.set|localStorage\.setItem|sessionStorage\.setItem))$/;
 /** Attributes holding a value the browser or the code reads. */
 const VALUE_ATTRIBUTES =
   /^(className|class|href|to|id|key|type|name|role|data-[\w-]+|style|src|d|viewBox|fill|stroke|htmlFor|form|accept|autoComplete|inputMode|pattern|rel|target|method|action|lang|dir|value|defaultValue)$/;
 /** Properties whose lower-case token is a value the code reads, beside VALUE_NAMES. */
 const VALUE_PROPERTIES =
-  /^(className|queryKey|mutationKey|accept|pattern|name|event|channel|reason|source|category|purpose|via|unit|connects)$/;
+  /^(className|queryKey|mutationKey|accept|pattern|name|event|channel|reason|source|category|purpose|via|unit)$/;
 /** Properties holding a value whatever its case: `value: "Europe"` is stored, its label beside it is drawn. */
 const STRICT_VALUE_PROPERTIES = /^(value|id|key|code|slug|href|to|path|route|testId|queryKey|mutationKey)$/;
 /** A name for a class list or a CSS selector: `const BADGE_CLASS = "flex items-center"`. */
@@ -257,12 +257,25 @@ function isProse(node: ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | ts.
     (node.head.text + node.templateSpans.map((span) => `\u0000${span.literal.text}`).join(""))
       .split(/\s+/)
       .some((token) => /^[("“'‘]?[A-Za-z][A-Za-z'’-]+[)"”'’]?[.,;:!?…]?$/.test(token));
+  // Words a screen draws beside a value: a JSX child, a branch inside one, or a piece joined with `+` (" (removed)").
+  let drawnBeside = ts.isBinaryExpression(parent) && parent.operatorToken.kind === ts.SyntaxKind.PlusToken;
+  for (let up: ts.Node = parent; !drawnBeside && up; up = up.parent) {
+    if (ts.isJsxExpression(up)) {
+      drawnBeside = ts.isJsxElement(up.parent) || ts.isJsxFragment(up.parent);
+      break;
+    }
+    if (!ts.isConditionalExpression(up) && !ts.isBinaryExpression(up) && !ts.isParenthesizedExpression(up)) break;
+    if (ts.isConditionalExpression(up) && up.condition === node) break;
+  }
   return (
     !skipped &&
     apart &&
     hasWords(text) &&
     !BRANDS.has(text) &&
-    (/^[A-Z]/.test(text) || /[A-Za-z]{2,}[^{}]* [^{}]*[A-Za-z]{2,}/.test(text.replace(/\{x\}/g, "")) || ts.isTemplateExpression(node))
+    (drawnBeside ||
+      /^[A-Z]/.test(text) ||
+      /[A-Za-z]{2,}[^{}]* [^{}]*[A-Za-z]{2,}/.test(text.replace(/\{x\}/g, "")) ||
+      ts.isTemplateExpression(node))
   );
 }
 
@@ -279,7 +292,7 @@ function englishIn(path: string, source: string): number {
     if (ts.isVariableStatement(node) && ts.getJSDocTags(node.declarationList.declarations[0]).some((tag) => tag.tagName.text === "untranslated")) {
       return;
     }
-    if ((ts.isFunctionDeclaration(node) || ts.isPropertySignature(node)) && ts.getJSDocTags(node).some((tag) => tag.tagName.text === "untranslated")) {
+    if (ts.isFunctionDeclaration(node) && ts.getJSDocTags(node).some((tag) => tag.tagName.text === "untranslated")) {
       return;
     }
     if (ts.isJsxText(node)) {
@@ -313,7 +326,10 @@ function englishIn(path: string, source: string): number {
       const branches = [node.whenTrue, node.whenFalse];
       const wordLike = (branch: ts.Expression) =>
         isLiteral(branch) || ts.isIdentifier(branch) || ts.isPropertyAccessExpression(branch);
-      if (branches.every(wordLike) && !branches.every((branch) => ts.isIdentifier(branch) && /^(true|false|undefined)$/.test(branch.text))) {
+      // At least one branch reads as words: `ways.length === 1 ? ways[0].id : ""` picks a value.
+      const words = (branch: ts.Expression) =>
+        isLiteral(branch) ? /[A-Za-z]{2}/.test(branch.getText()) : !/(\bid|Id|value|key|code|count|length)$/.test(branch.getText());
+      if (branches.every(wordLike) && branches.some(words) && !branches.every((branch) => ts.isIdentifier(branch) && /^(true|false|undefined)$/.test(branch.text))) {
         count += 1;
         return;
       }
@@ -389,9 +405,12 @@ describe("English ratchet", () => {
       export function metaOf(date: string, kind: string): string {
         if (kind === "Some Value") throw new Error("Unknown kind of thing");
         const parts = [\`created \${date}\`, { kind: "call" }.kind];
+        parts.push(\`\${parts.length} still match\`);
         return parts.length ? parts.join(" · ") : "No statuses yet";
       }`;
-    // The template and the returned sentence.
-    expect(englishIn("sample.ts", sample)).toBe(2);
+    // Two templates and the returned sentence.
+    expect(englishIn("sample.ts", sample)).toBe(3);
+    const drawn = `export const Row = ({ name, removed }: { name: string; removed: boolean }) => <p>{name + (removed ? " (removed)" : "")}{removed && " · retired"}</p>;`;
+    expect(englishIn("sample.tsx", drawn)).toBe(2);
   });
 });

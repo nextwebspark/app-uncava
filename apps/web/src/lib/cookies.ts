@@ -14,16 +14,14 @@ export function readCookie(name: string): string | null {
  * `Secure` follows the page's protocol, since local dev is plain http.
  */
 export function writeCookie(name: string, value: string, maxAgeSeconds: number): void {
+  /** @untranslated A cookie's attributes, as the browser reads them. */
   const attributes = [
     `${name}=${encodeURIComponent(value)}`,
     "Path=/",
     `Max-Age=${maxAgeSeconds}`,
     "SameSite=Lax",
+    ...(window.location.protocol === "https:" ? ["Secure"] : []),
   ];
-
-  if (window.location.protocol === "https:") {
-    attributes.push("Secure");
-  }
 
   document.cookie = attributes.join("; ");
 }
