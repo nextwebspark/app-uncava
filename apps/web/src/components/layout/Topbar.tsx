@@ -1,7 +1,7 @@
-import { useWorkspaceMode } from "../../features/workspace/lib/vocabulary";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../features/auth/AuthProvider";
+import { useWorkspaceMode } from "../../features/workspace/lib/vocabulary";
 import type { PendingInvitation, WorkspaceSummary } from "../../features/auth/api/types";
 import * as authApi from "../../features/auth/api/authApi";
 import { invitationLabel, isDeadInvitation } from "../../features/auth/invitationLabel";

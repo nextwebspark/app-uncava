@@ -51,13 +51,15 @@ const initials = new Set();
 const firstNames = new Set();
 const PERSON = /^\p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){1,3}$/u;
 /** A field holding a person's name: their initials and first name are drawn on their own. */
-const NAME_FIELD = /^(?:full|first|last)?[Nn]ame$|^(?:inviter|owner|lead|createdBy|person|assignee|actor|archivedBy|addedBy|invitedBy|sharer)(?:Name)?$|^names$/;
+const NAME_FIELD = /^(?:full|first|last)Name$|^(?:inviter|owner|lead|createdBy|person|assignee|actor|archivedBy|addedBy|invitedBy|sharer)(?:Name)?$|^names$/;
+/** A record that is a person: a bare `name` on it is theirs, where on a company or a position it is not. */
+const PERSON_RECORD = (record) => "email" in record || "userId" in record || "memberId" in record;
 
-function remember(value, field = "") {
+function remember(value, field = "", person = false) {
   if (typeof value === "string") {
     if (value.trim()) served.add(value.trim());
     // A person's name, for the avatars' initials: "Yara Haddad" → "YH".
-    if (NAME_FIELD.test(field) && PERSON.test(value.trim())) {
+    if ((NAME_FIELD.test(field) || (person && field === "name")) && PERSON.test(value.trim())) {
       const words = value.trim().split(" ");
       initials.add(`${words[0][0]}${words[words.length - 1][0]}`);
       firstNames.add(words[0]);
@@ -65,7 +67,7 @@ function remember(value, field = "") {
   } else if (Array.isArray(value)) {
     value.forEach((item) => remember(item, field));
   } else if (value && typeof value === "object") {
-    Object.entries(value).forEach(([key, item]) => remember(item, key));
+    Object.entries(value).forEach(([key, item]) => remember(item, key, PERSON_RECORD(value)));
   }
 }
 
@@ -88,7 +90,7 @@ async function stubApi(context, { signedIn = true } = {}) {
 
 /** Dates, times and ages, wherever they sit in a string: pseudo formats them as English on purpose. */
 const FORMATTED = [
-  /(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),? )?\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: \d{4})?(?:, \d{1,2}:\d{2})?/gi,
+  /(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),? )?\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?![a-z])(?: \d{4})?(?:, \d{1,2}:\d{2})?/gi,
   /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\b/gi,
   /\b\d+[smhdw] ago\b/g,
   /\b\d+ (?:second|minute|hour|day|week|month|year)s? ago\b/g,
@@ -105,7 +107,7 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** A wire code or a one-word key ("ADMIN", "work") is not data a screen draws as words. */
 const CODE = /^[A-Z0-9_]+$|^[a-z0-9_]+$/;
 /** An id: a uuid or hex run, or a long token mixing letters and digits without a hyphen. */
-const ID = /^(?=.*\d)[0-9a-f-]{8,}$|^(?=(?:.*\d){2})(?=.*[A-Za-z])[A-Za-z0-9]{6,}$|^(?=.*\d)\S*…\S*$/i;
+const ID = /^(?=.*\d)[0-9a-f-]{8,}$|^(?![A-Za-z]{3,}\d+$)(?=(?:.*\d){2})(?=.*[A-Za-z])[A-Za-z0-9]{6,}$|^(?=.*\d)\S*…\S*$/i;
 
 /**
  * The English left in a string: every word without a pseudo accent, once the stub's data, dates and names are set
