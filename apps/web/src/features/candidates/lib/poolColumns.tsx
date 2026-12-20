@@ -27,6 +27,7 @@ import { PersonAvatar } from "../components/pool/PersonAvatar";
 import { TagPill } from "../components/pool/TagPill";
 import { ConsentChip } from "../components/consent/ConsentChip";
 import { markKindOfTone, poolChipLabelOf } from "./consentChoice";
+import { candidatesWording } from "../wording";
 
 export const poolTableFeatures = tableFeatures({
   columnOrderingFeature,
@@ -67,7 +68,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
   return helper.columns([
     helper.accessor("fullName", {
       id: "name",
-      header: "Person",
+      header: candidatesWording.text("poolColumns.person"),
       enableHiding: false,
       meta: { share: 18, min: 220, sortKind: "text" },
       cell: (info) => {
@@ -77,9 +78,9 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
             <PersonAvatar person={row} size="md" />
             <TruncatedText value={row.fullName} className="font-sans text-[13px] font-medium text-u-text" />
             {row.doNotContact && (
-              <span title="Do not contact" className="flex-none text-u-offlimits">
+              <span title={candidatesWording.text("common.doNotContact")} className="flex-none text-u-offlimits">
                 <Icon d={ICONS.ban} size={13} />
-                <span className="sr-only">Do not contact</span>
+                <span className="sr-only">{candidatesWording.text("common.doNotContact")}</span>
               </span>
             )}
           </span>
@@ -89,7 +90,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.display({
       id: "links",
-      header: "Links",
+      header: candidatesWording.text("poolColumns.links"),
       enableSorting: false,
       meta: { share: 0, min: 72 },
       cell: (info) => (
@@ -105,14 +106,14 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.accessor("title", {
       id: "title",
-      header: "Title",
+      header: candidatesWording.text("poolColumns.title"),
       meta: { share: 14, min: 160, sortKind: "text" },
       cell: (info) => <DataGridCell value={info.getValue()} />,
     }),
 
     helper.accessor("companyName", {
       id: "company",
-      header: "Company",
+      header: candidatesWording.text("poolColumns.company"),
       meta: { share: 14, min: 180, sortKind: "text" },
       cell: (info) => {
         const name = info.getValue();
@@ -128,7 +129,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.accessor((row) => [row.locationCity, row.locationCountry].filter(Boolean).join(", "), {
       id: "location",
-      header: "Location",
+      header: candidatesWording.text("poolColumns.location"),
       meta: { share: 11, min: 150, sortKind: "text" },
       cell: (info) =>
         info.getValue() ? <DataGridCell value={info.getValue()} /> : <DataGridCell value="Not recorded" muted />,
@@ -136,21 +137,21 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.accessor("yearsExperience", {
       id: "experience",
-      header: "Experience",
+      header: candidatesWording.text("poolColumns.experience"),
       meta: { share: 0, min: 120, sortKind: "number" },
       cell: (info) => <DataGridCell value={experienceOf(info.row.original)} />,
     }),
 
     helper.accessor("seniority", {
       id: "seniority",
-      header: "Seniority",
+      header: candidatesWording.text("poolColumns.seniority"),
       meta: { share: 0, min: 110 },
       cell: (info) => <DataGridCell value={info.getValue()} />,
     }),
 
     helper.display({
       id: "contact",
-      header: "Contact",
+      header: candidatesWording.text("poolColumns.contact"),
       enableSorting: false,
       meta: { share: 0, min: 88 },
       cell: (info) => <ContactMarks row={info.row.original} />,
@@ -158,7 +159,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.accessor((row) => row.positions.length, {
       id: "positions",
-      header: "Positions",
+      header: candidatesWording.text("poolColumns.positions"),
       meta: { share: 17, min: 200, sortKind: "number" },
       cell: (info) => {
         const positions = info.row.original.positions;
@@ -171,8 +172,8 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
                 <StatusChip
                   key={position.candidateId}
                   colour={status.colour}
-                  label={`${position.positionTitle ?? "A position"} · ${status.label}`}
-                  title={`${position.positionTitle ?? "A position"} — ${status.label}`}
+                  label={`${position.positionTitle ?? candidatesWording.text("common.aPosition")} · ${status.label}`}
+                  title={`${position.positionTitle ?? candidatesWording.text("common.aPosition")} — ${status.label}`}
                 />
               );
             })}
@@ -184,7 +185,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.display({
       id: "status",
-      header: "Status",
+      header: candidatesWording.text("poolColumns.status"),
       enableSorting: false,
       meta: { share: 12, min: 170 },
       cell: (info) => <StatusChips row={info.row.original} />,
@@ -192,7 +193,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.display({
       id: "tags",
-      header: "Tags",
+      header: candidatesWording.text("poolColumns.tags"),
       enableSorting: false,
       meta: { share: 14, min: 190 },
       cell: (info) => {
@@ -213,7 +214,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.display({
       id: "owner",
-      header: "Owner",
+      header: candidatesWording.text("poolColumns.owner"),
       enableSorting: false,
       meta: { share: 0, min: 88 },
       cell: (info) => {
@@ -221,14 +222,14 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
         const owner = ownerId ? membersByUserId.get(ownerId) : undefined;
         if (!owner) return <DataGridCell value="—" muted />;
         return (
-          <Avatar id={owner.userId} name={owner.fullName} src={owner.avatarUrl} size="sm" title={`Owner · ${owner.fullName}`} />
+          <Avatar id={owner.userId} name={owner.fullName} src={owner.avatarUrl} size="sm" title={candidatesWording.text("poolColumns.ownerFullName", { fullName: owner.fullName })} />
         );
       },
     }),
 
     helper.accessor("source", {
       id: "source",
-      header: "Source",
+      header: candidatesWording.text("poolColumns.source"),
       enableSorting: false,
       meta: { share: 0, min: 120 },
       cell: (info) => {
@@ -244,21 +245,21 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.accessor("createdAt", {
       id: "added",
-      header: "Added",
+      header: candidatesWording.text("poolColumns.added"),
       meta: { share: 0, min: 120, sortKind: "date" },
       cell: (info) => <DataGridCell value={formatInstantDate(info.getValue())} />,
     }),
 
     helper.accessor("doNotContact", {
       id: "doNotContact",
-      header: "Do not contact",
+      header: candidatesWording.text("common.doNotContact"),
       enableSorting: false,
       meta: { share: 0, min: 130 },
       cell: (info) =>
         info.getValue() ? (
           <span className="inline-flex items-center gap-1 font-mono text-meta font-medium text-u-offlimits">
             <Icon d={ICONS.ban} size={12} />
-            Do not contact
+            {candidatesWording.text("common.doNotContact")}
           </span>
         ) : (
           <DataGridCell value="—" muted />
@@ -267,7 +268,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.accessor("consentTone", {
       id: "consent",
-      header: "Consent",
+      header: candidatesWording.text("poolColumns.consent"),
       enableSorting: false,
       meta: { share: 0, min: 170 },
       cell: (info) => {
@@ -282,7 +283,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
     helper.accessor((row) => row.lastActivity?.occurredAt ?? "", {
       id: "activity",
-      header: "Last activity",
+      header: candidatesWording.text("common.lastActivity"),
       meta: { share: 15, min: 210, sortKind: "date" },
       cell: (info) => {
         const latest = info.row.original.lastActivity;
@@ -301,8 +302,8 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
 function experienceOf(row: PoolRow): string | null {
   const parts = [
-    row.yearsExperience != null && `${row.yearsExperience} yrs`,
-    row.careerRoles > 0 && `${row.careerRoles} ${row.careerRoles === 1 ? "role" : "roles"}`,
+    row.yearsExperience != null && candidatesWording.text("poolColumns.years", { years: row.yearsExperience }),
+    row.careerRoles > 0 && candidatesWording.text("poolColumns.roles", { careerRoles: row.careerRoles }),
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(" · ") : null;
 }
@@ -352,12 +353,12 @@ function ContactMarks({ row }: { row: PoolRow }) {
   return (
     <span className="flex items-center gap-2 text-u-text2">
       {row.hasEmail && (
-        <span title="An email on file" className="inline-flex items-center gap-1 font-mono text-[11px]">
+        <span title={candidatesWording.text("poolColumns.anEmailOnFile")} className="inline-flex items-center gap-1 font-mono text-[11px]">
           <Icon d={ICONS.mail} size={13} />✓
         </span>
       )}
       {row.hasPhone && (
-        <span title="A phone on file" className="inline-flex items-center gap-1 font-mono text-[11px]">
+        <span title={candidatesWording.text("poolColumns.aPhoneOnFile")} className="inline-flex items-center gap-1 font-mono text-[11px]">
           <Icon d={ICONS.phone} size={13} />✓
         </span>
       )}

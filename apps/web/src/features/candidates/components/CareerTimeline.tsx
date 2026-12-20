@@ -38,7 +38,7 @@ export function CareerTimeline({ career }: { career: readonly CandidateCareerEnt
                 )}
               />
               <div className="font-sans text-[13px] font-semibold text-u-text">
-                {group.company ?? "Employer not recorded"}
+                {group.company ?? candidatesWording.text("careerTimeline.employerNotRecorded")}
               </div>
               {group.posts.length === 1 ? (
                 <CareerPost post={group.posts[0]} />
@@ -61,7 +61,7 @@ export function CareerTimeline({ career }: { career: readonly CandidateCareerEnt
           onClick={() => setShowAll((current) => !current)}
           className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-u-accent transition hover:underline"
         >
-          {showAll ? "Show fewer" : `Show all ${career.length} posts`}
+          {showAll ? candidatesWording.text("careerTimeline.showFewer") : candidatesWording.text("careerTimeline.showAllCareerCountPosts", { careerCount: career.length })}
         </button>
       )}
     </>
@@ -80,7 +80,7 @@ function CareerPost({ post }: { post: CandidateCareerEntry }) {
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11.5px] text-u-text3">
           {post.period && <span>{post.period}</span>}
           {tenure && <span>· {tenure}</span>}
-          {current && <DetailPill label="Current" className="bg-u-direct-tint text-u-direct" />}
+          {current && <DetailPill label={candidatesWording.text("careerTimeline.current")} className="bg-u-direct-tint text-u-direct" />}
         </div>
       )}
     </div>

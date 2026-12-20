@@ -12,6 +12,8 @@ import type {
   PersonTimelineEntry,
   PoolConsentFilter,
 } from "../api/types";
+import { candidatesWording } from "../wording";
+import { formatList } from "../../../lib/language/format";
 
 /**
  * The words and marks of a consent answer (V280), as `Candidates.dc.html` and `CandidatesConsentDialogs.dc.html` draw
@@ -20,18 +22,18 @@ import type {
 export type ConsentMarkKind = "all" | "role" | "none" | "declined";
 
 export const CONSENT_LABELS: Record<ConsentMarkKind, string> = {
-  all: "Yes · all roles",
-  role: "Yes · this role only",
-  none: "No consent yet",
-  declined: "Declined",
+  get all() { return candidatesWording.text("consentChoice.yesAllRoles"); },
+  get role() { return candidatesWording.text("consentChoice.yesThisRoleOnly"); },
+  get none() { return candidatesWording.text("consentChoice.noConsentYet"); },
+  get declined() { return candidatesWording.text("consentChoice.declined"); },
 };
 
 /** A position card's word beside its mark. */
 export const CONSENT_SHORT_LABELS: Record<ConsentMarkKind, string> = {
-  all: "All roles",
-  role: "This role",
-  none: "No consent",
-  declined: "Declined",
+  get all() { return candidatesWording.text("consentChoice.allRoles"); },
+  get role() { return candidatesWording.text("consentChoice.thisRole"); },
+  get none() { return candidatesWording.text("consentChoice.noConsent"); },
+  get declined() { return candidatesWording.text("consentChoice.declined"); },
 };
 
 /** The tag on a note that proves an answer, whatever kind of note it was logged as. */
@@ -39,9 +41,9 @@ export const CONSENT_PROOF_TAGS: Record<
   NonNullable<PersonNote["consentProof"]>,
   { kind: ConsentMarkKind; label: string }
 > = {
-  all_roles: { kind: "all", label: "Consent · all roles" },
-  this_role: { kind: "role", label: "Consent · this role only" },
-  declined: { kind: "declined", label: "Declined" },
+  all_roles: { kind: "all", get label() { return candidatesWording.text("consentChoice.consentAllRoles"); } },
+  this_role: { kind: "role", get label() { return candidatesWording.text("consentChoice.consentThisRoleOnly"); } },
+  declined: { kind: "declined", get label() { return candidatesWording.text("consentChoice.declined"); } },
 };
 
 /** The days an email request waits for an answer before it lapses. */
@@ -188,12 +190,12 @@ function latest<T>(rows: readonly T[], at: (row: T) => string | null): T | null 
 }
 
 const HOW: Record<ConsentChannel, string> = {
-  phone: "On a call",
-  meeting: "In a meeting",
-  email: "By email",
-  message: "In a message",
-  in_writing: "In a note",
-  privacy_page: "On the consent page",
+  get phone() { return candidatesWording.text("consentChoice.onACall"); },
+  get meeting() { return candidatesWording.text("consentChoice.inAMeeting"); },
+  get email() { return candidatesWording.text("consentChoice.byEmail"); },
+  get message() { return candidatesWording.text("consentChoice.inAMessage"); },
+  get in_writing() { return candidatesWording.text("consentChoice.inANote"); },
+  get privacy_page() { return candidatesWording.text("consentChoice.onTheConsentPage"); },
 };
 
 function day(instant: string | null | undefined): string {
@@ -209,29 +211,29 @@ function shortDay(instant: string | null | undefined): string {
  * header's Do not contact onto a second line), else No consent, asked, ended or Declined.
  */
 export function consentChipLabelOf(state: ConsentState): string {
-  if (state.kind === "all") return "Consent · all roles";
-  if (state.kind === "declined") return "Declined";
+  if (state.kind === "all") return candidatesWording.text("consentChoice.consentAllRoles");
+  if (state.kind === "declined") return candidatesWording.text("consentChoice.declined");
   if (state.kind === "role") {
-    return state.roleIds.length === 1 ? "Consent · 1 role" : `Consent · ${state.roleIds.length} roles`;
+    return candidatesWording.text("consentChoice.consentRoles", { count: state.roleIds.length });
   }
-  if (state.asked) return `No consent · asked ${shortDay(state.asked.at)}`;
-  if (state.endedAt) return `Ended ${shortDay(state.endedAt)}`;
-  return "No consent";
+  if (state.asked) return candidatesWording.text("consentChoice.noConsentAskedOn", { day: shortDay(state.asked.at) });
+  if (state.endedAt) return candidatesWording.text("consentChoice.endedOn", { day: shortDay(state.endedAt) });
+  return candidatesWording.text("consentChoice.noConsent");
 }
 
 /** A grid row knows only its colour: the chip says what that colour means, never a role or a day it cannot see. */
 export function poolChipLabelOf(tone: ConsentStandingTone): string {
   switch (tone) {
     case "keep_on_file":
-      return "Consent · all roles";
+      return candidatesWording.text("consentChoice.consentAllRoles");
     case "for_a_position":
-      return "Consent · named roles";
+      return candidatesWording.text("consentChoice.consentNamedRoles");
     case "asked":
-      return "No consent · asked";
+      return candidatesWording.text("consentChoice.noConsentAsked");
     case "do_not_contact":
-      return "Declined";
+      return candidatesWording.text("consentChoice.declined");
     case "no_consent":
-      return "No consent";
+      return candidatesWording.text("consentChoice.noConsent");
   }
 }
 
@@ -242,37 +244,46 @@ export function consentTermsOf(state: ConsentState): string {
       const ends = state.answer?.endsAt;
       if (!ends) return "";
       return state.renewalAskedAt
-        ? `Ends ${day(ends)} · reminder sent ${shortDay(state.renewalAskedAt)}`
-        : `Ends ${formatMonthYear(ends) ?? ""}`;
+        ? candidatesWording.text("consentChoice.endsReminderSent", {
+          day: day(ends),
+          sentDay: shortDay(state.renewalAskedAt),
+        })
+        : candidatesWording.text("consentChoice.endsInMonth", { month: formatMonthYear(ends) ?? "" });
     }
     case "role":
-      if (state.roleIds.length > 1) return "While each search is open, and 12 months after";
+      if (state.roleIds.length > 1) return candidatesWording.text("consentChoice.whileEachSearchIsOpen");
       return state.answer?.endsAt
-        ? `Ends ${day(state.answer.endsAt)}`
-        : "While the search is open, and 12 months after";
+        ? candidatesWording.text("consentChoice.endsDay", { day: day(state.answer.endsAt) })
+        : candidatesWording.text("consentChoice.whileTheSearchIsOpen");
     case "declined":
-      return "Never ends · hidden from every client";
+      return candidatesWording.text("consentChoice.neverEndsHiddenFromEvery");
     case "none":
       if (state.asked) {
         return state.asked.until
-          ? `Asked by email ${shortDay(state.asked.at)} · lapses ${shortDay(state.asked.until)} if unanswered`
-          : `Asked by email ${shortDay(state.asked.at)}`;
+          ? candidatesWording.text("consentChoice.askedByEmailLapses", {
+            askedDay: shortDay(state.asked.at),
+            lapsesDay: shortDay(state.asked.until),
+          })
+          : candidatesWording.text("consentChoice.askedByEmailOn", { day: shortDay(state.asked.at) });
       }
-      return state.endedAt ? `Their yes for all roles ended ${day(state.endedAt)}, with no answer to the reminder` : "";
+      return state.endedAt ? candidatesWording.text("consentChoice.yesForAllRolesEnded", { day: day(state.endedAt) }) : "";
   }
 }
 
 /** One line: how and when it came, and what proves it. */
 export function consentProofLineOf(state: ConsentState): string {
   const answer = state.answer;
-  if (!answer) return state.asked ? `Asked by email · ${shortDay(state.asked.at)}` : "Not asked yet";
-  if (answer.onTheirPage) return `Answered on the consent page · ${day(answer.at)}`;
+  if (!answer) return state.asked ? candidatesWording.text("consentChoice.askedByEmailDot", { day: shortDay(state.asked.at) }) : candidatesWording.text("consentChoice.notAskedYet");
+  if (answer.onTheirPage) return candidatesWording.text("consentChoice.answeredOnTheConsentPage", { day: day(answer.at) });
   const when = answer.at ? `${shortDay(answer.at)}, ${formatInstantTime(answer.at) ?? ""}` : "";
   const proof = [
-    answer.noteId ? "note" : null,
-    answer.files > 0 ? `${answer.files} ${answer.files === 1 ? "file" : "files"}` : null,
-  ].filter(Boolean);
-  return [[answer.channel ? HOW[answer.channel] : "Recorded", when].filter(Boolean).join(" · "), proof.join(" and ")]
+    answer.noteId ? candidatesWording.text("consentChoice.proofNote") : null,
+    answer.files > 0 ? candidatesWording.text("consentChoice.files", { count: answer.files }) : null,
+  ].filter((part): part is string => Boolean(part));
+  return [
+    [answer.channel ? HOW[answer.channel] : candidatesWording.text("consentChoice.recorded"), when].filter(Boolean).join(" · "),
+    formatList(proof),
+  ]
     .filter(Boolean)
     .join(" · ");
 }
@@ -281,7 +292,7 @@ export function consentProofLineOf(state: ConsentState): string {
 export function namedRolesOf(state: ConsentState, titleOf: (projectId: string) => string | null): string {
   const titles = state.roleIds.map(titleOf).filter((title): title is string => !!title);
   const unseen = state.roleIds.length - titles.length;
-  if (unseen > 0) titles.push(unseen === 1 ? "1 other role" : `${unseen} other roles`);
+  if (unseen > 0) titles.push(candidatesWording.text("consentChoice.otherRoles", { count: unseen }));
   return titles.join(", ");
 }
 
@@ -303,7 +314,7 @@ export const PICKS_IN_A_POSITION: readonly ConsentPick[] = ["all", "role", "none
 export const PICKS_ON_THE_PERSON: readonly ConsentPick[] = ["all", "some", "none", "declined"];
 
 export function pickLabelOf(pick: ConsentPick): string {
-  return pick === "some" ? "Yes · only some roles" : CONSENT_LABELS[pick];
+  return pick === "some" ? candidatesWording.text("consentChoice.yesOnlySomeRoles") : CONSENT_LABELS[pick];
 }
 
 export function markOfPick(pick: ConsentPick): ConsentMarkKind {
@@ -396,11 +407,11 @@ export function answerMarkOf(details: Record<string, string>): ConsentMarkKind {
 
 /** The Candidates grid's Consent filter: may we approach them, and for what. */
 export const CONSENT_FILTER_OPTIONS: readonly { value: PoolConsentFilter; label: string }[] = [
-  { value: "all_roles", label: "All roles" },
-  { value: "named_roles", label: "Named roles only" },
-  { value: "none", label: "No consent yet" },
-  { value: "asked", label: "Asked, waiting" },
-  { value: "declined", label: "Declined" },
+  { value: "all_roles", get label() { return candidatesWording.text("consentChoice.allRoles"); } },
+  { value: "named_roles", get label() { return candidatesWording.text("consentChoice.namedRolesOnly"); } },
+  { value: "none", get label() { return candidatesWording.text("consentChoice.noConsentYet"); } },
+  { value: "asked", get label() { return candidatesWording.text("consentChoice.askedWaiting"); } },
+  { value: "declined", get label() { return candidatesWording.text("consentChoice.declined"); } },
 ];
 
 const CHANNEL_WORDS: Record<string, string> = {
@@ -454,18 +465,17 @@ export function consentHistoryLineOf(entry: PersonTimelineEntry): { mark: Consen
 }
 
 /** The firm's privacy details an email in its name needs, as the server's `readyForNotices` reads them. */
-export const COPY_NEEDS_FIRM_DETAILS =
-  "Add your firm's legal name, privacy contact and notice link in Settings → Data & retention to email a copy";
+export const copyNeedsFirmDetails = () => candidatesWording.text("consentChoice.copyNeedsFirmDetails");
 
 /**
  * Why the consent popup's "Email a copy" cannot go, or null when it can: the server skips the copy in each case, so the
  * box is drawn off with the reason rather than promising an email that never leaves.
  */
 export function emailCopyBlockOf(record: PersonRecord, firmReadyForNotices: boolean): string | null {
-  if (!firmReadyForNotices) return COPY_NEEDS_FIRM_DETAILS;
-  if (record.contacts.emails.length === 0) return "No email on file";
-  if (record.doNotContact) return "Do not contact is set";
-  if (record.processingRestriction) return "Processing restricted";
+  if (!firmReadyForNotices) return copyNeedsFirmDetails();
+  if (record.contacts.emails.length === 0) return candidatesWording.text("common.noEmailOnFile");
+  if (record.doNotContact) return candidatesWording.text("candidateProfile.doNotContactIsSet");
+  if (record.processingRestriction) return candidatesWording.text("consentChoice.processingRestricted");
   return null;
 }
 
@@ -480,7 +490,7 @@ export interface ConsentRoleOption {
 export function consentRoleOptionOf(position: PersonPosition): ConsentRoleOption {
   return {
     projectId: position.projectId,
-    title: position.positionTitle ?? "Untitled position",
+    title: position.positionTitle ?? candidatesWording.text("common.untitledPosition"),
     detail: position.statusLabel ?? null,
     closed: position.positionArchived === true,
   };

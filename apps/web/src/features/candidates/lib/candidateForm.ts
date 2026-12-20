@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { Resolver } from "react-hook-form";
 import { z } from "zod";
 import { formatNumber } from "../../../lib/format";
-import { optionalNumber, optionalWebAddress, optionalWholeNumber } from "../../../lib/formFields";
+import { optionalNumber, optionalWebAddress, optionalWholeNumber, type FieldLabel } from "../../../lib/formFields";
 import {
   allowanceTotalOf,
   annualBaseOf,
@@ -153,23 +153,23 @@ export function contactsWithPrimary(contacts: CandidateContacts, channel: "email
  * spreadsheet, which is what these screens exist to replace.
  */
 export const candidateSchema = z.object({
-  fullName: z.string().trim().min(1, "A name is required").max(200),
+  fullName: z.string().trim().min(1, { error: () => candidatesWording.text("candidateForm.aNameIsRequired") }).max(200),
   title: z.string().trim().max(200),
   seniority: z.string(),
   status: z.string(),
   employerName: z.string().trim().max(200),
   emails: contactEntries("email"),
   phones: contactEntries("phone"),
-  linkedinUrl: optionalWebAddress("LinkedIn URL"),
+  linkedinUrl: optionalWebAddress(() => candidatesWording.text("candidateForm.linkedinUrl")),
   locationCountry: z.string().trim().max(100),
   locationCity: z.string().trim().max(100),
   // The three background choices are the team's record, saved through their own door (#1468), never the profile save.
   // "" is "Not confirmed" / "Not recorded", which the report counts apart from any value — see LocalNational.
   localNational: z.enum(["", "uae_national", "ksa_national", "other_gcc_national", "not_local_national"]),
   // Citizenship, as its country's ISO code.
-  nationality: z.string().regex(/^([A-Z]{2})?$/, "Choose a country from the list"),
+  nationality: z.string().regex(/^([A-Z]{2})?$/, { error: () => candidatesWording.text("candidateForm.chooseACountryFromThe") }),
   gender: z.enum(["", "female", "male", "other"]),
-  yearsExperience: optionalWholeNumber("Years of experience", 70),
+  yearsExperience: optionalWholeNumber(() => candidatesWording.text("candidateForm.yearsOfExperience"), 70),
   summary: z.string().trim().max(4000),
   // The Add form's first note: filed as a note on the person, never read back onto the row. Held to the server's
   // own note limit; a 4000 cap once refused a note the server would have filed.
@@ -178,20 +178,20 @@ export const candidateSchema = z.object({
   // package because research listed nine languages would block the one section it was opened for.
   languages: z.string().trim().max(1200),
   currency: z.string().trim().max(3),
-  baseSalary: money("Base salary"),
+  baseSalary: money(() => candidatesWording.text("candidateForm.baseSalary")),
   // How the two figures were typed, not what is stored: the patch turns them into the annual base
   // and the bonus amount the server holds.
   baseCadence: z.enum(["annual", "monthly"]),
   bonus: bonusFigure(),
   bonusBasis: z.enum(["percent", "fixed"]),
   allowanceLines: z
-    .array(z.object({ label: z.string().trim().max(60), amount: money("Allowance") }))
-    .max(12, "A package lists 12 allowances at most"),
-  longTermIncentive: money("Long-term incentive"),
+    .array(z.object({ label: z.string().trim().max(60), amount: money(() => candidatesWording.text("candidateForm.allowance")) }))
+    .max(12, { error: () => candidatesWording.text("candidateForm.aPackageLists12Allowances") }),
+  longTermIncentive: money(() => candidatesWording.text("candidateForm.longTermIncentive")),
   longTermIncentiveTypes: z.array(z.enum(["options", "rsus", "cash", "none"])),
   noticePeriod: z.string().trim().max(100),
-  expectedBaseSalary: money("Expected base"),
-  expectedTotalPackage: money("Expected total package"),
+  expectedBaseSalary: money(() => candidatesWording.text("candidateForm.expectedBase")),
+  expectedTotalPackage: money(() => candidatesWording.text("candidateForm.expectedTotalPackage")),
   expectedPackageNote: textUpTo(EXPECTATION_NOTE_LENGTH),
   availableFrom: textUpTo(AVAILABLE_FROM_LENGTH),
   mobility: z.enum(["", ...CANDIDATE_MOBILITIES.map((option) => option.value)]),
@@ -205,11 +205,11 @@ export const candidateSchema = z.object({
         location: z.string().nullable().optional(),
       }),
     )
-    .max(CAREER_POSTS_PER_PROFILE, `A career history holds ${CAREER_POSTS_PER_PROFILE} posts at most`),
+    .max(CAREER_POSTS_PER_PROFILE, { error: () => candidatesWording.text("candidateForm.careerHistoryHoldsAtMost", { count: CAREER_POSTS_PER_PROFILE }) }),
 });
 
 /** A figure typed with the thousands separators the field shows it with — "420,000" is 420000. */
-function money(label: string) {
+function money(label: FieldLabel) {
   return z
     .string()
     .transform((value) => plainFigure(value))
@@ -228,7 +228,7 @@ function bonusFigure() {
   return z
     .string()
     .transform((value) => plainFigure(value.replace(/%/g, "")))
-    .pipe(optionalNumber("Bonus", Number.MAX_SAFE_INTEGER));
+    .pipe(optionalNumber(() => candidatesWording.text("candidateForm.bonus"), Number.MAX_SAFE_INTEGER));
 }
 
 /**
@@ -263,9 +263,9 @@ export type ParsedCandidateForm = z.output<typeof candidateSchema>;
 
 /** The three a GCC package is itemised in, offered as headings; a line left without a figure is not saved. */
 const DEFAULT_ALLOWANCE_LINES: CandidateForm["allowanceLines"] = [
-  { label: "Housing", amount: "" },
-  { label: "Transport", amount: "" },
-  { label: "Education", amount: "" },
+  { get label() { return candidatesWording.text("candidateForm.housing"); }, amount: "" },
+  { get label() { return candidatesWording.text("candidateForm.transport"); }, amount: "" },
+  { get label() { return candidatesWording.text("candidateForm.education"); }, amount: "" },
 ];
 
 export const EMPTY_FORM: CandidateForm = {
@@ -436,7 +436,7 @@ function compensationFormOf(
       allowanceLines.length > 0
         ? allowanceLines.map((line) => ({ label: line.label ?? "", amount: amountOf(line.amount) }))
         : allowances !== null
-          ? [{ label: "Allowances", amount: amountOf(allowances) }]
+          ? [{ label: candidatesWording.text("candidateForm.allowances"), amount: amountOf(allowances) }]
           : DEFAULT_ALLOWANCE_LINES,
   };
 }

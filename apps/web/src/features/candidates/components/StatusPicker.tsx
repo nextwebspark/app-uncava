@@ -5,6 +5,7 @@ import { cn } from "../../../lib/cn";
 import type { PipelineCatalog, PipelineStage, PipelineStatus } from "../../workspace/api/types";
 import { usePipelineCatalog } from "../../workspace/lib/usePipelineCatalog";
 import { findStatus, pipelineSwatchClass, statusStyle, tagsOutOfProcess } from "../lib/pipelineStatus";
+import { candidatesWording } from "../wording";
 
 type StatusPickerSize = "sm" | "md";
 
@@ -142,9 +143,9 @@ function StatusList({
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="Search statuses"
+          placeholder={candidatesWording.text("statusPicker.searchStatuses")}
           role="combobox"
-          aria-label={`Search statuses for ${label}`}
+          aria-label={candidatesWording.text("statusPicker.searchStatusesForLabel", { label })}
           aria-expanded
           aria-controls={listId}
           aria-autocomplete="list"
@@ -185,7 +186,9 @@ function StatusList({
                   >
                     <span className="min-w-0 flex-1 truncate">{status.label}</span>
                     {tagsOutOfProcess(group.stage, status) && (
-                      <span className="flex-none font-mono text-eyebrow text-u-text3">Out of process</span>
+                      <span className="flex-none font-mono text-eyebrow text-u-text3">
+                        {candidatesWording.text("statusPicker.outOfProcess")}
+                      </span>
                     )}
                     {isHeld && <Icon d={ICONS.check} size={13} className="flex-none text-u-accent" />}
                   </div>
@@ -194,7 +197,9 @@ function StatusList({
             </div>
           </div>
         ))}
-        {offered.length === 0 && <p className="px-2 py-3 text-note text-u-text3">No status matches</p>}
+        {offered.length === 0 && <p className="px-2 py-3 text-note text-u-text3">
+          {candidatesWording.text("statusPicker.noStatusMatches")}
+        </p>}
       </div>
     </div>
   );

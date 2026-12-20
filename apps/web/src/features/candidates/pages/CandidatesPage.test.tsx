@@ -362,7 +362,7 @@ describe("CandidatesPage", () => {
     expect(screen.queryByRole("region", { name: "Filters" })).not.toBeInTheDocument();
 
     await userEvent.click(within(grid).getByRole("button", { name: "Company column menu" }));
-    await userEvent.type(screen.getByRole("textbox", { name: "Filter by company" }), "Aldar");
+    await userEvent.type(screen.getByRole("textbox", { name: "Filter by Company" }), "Aldar");
     await waitFor(() =>
       expect(poolApi.listPool).toHaveBeenLastCalledWith(
         expect.objectContaining({ company: "Aldar" }),
@@ -395,7 +395,7 @@ describe("CandidatesPage", () => {
     const grid = await screen.findByRole("table", { name: "Candidates" });
     await screen.findAllByText("Fatima Al Mazrouei");
     await userEvent.click(within(grid).getByRole("button", { name: "Company column menu" }));
-    await userEvent.type(screen.getByRole("textbox", { name: "Filter by company" }), "Aldar");
+    await userEvent.type(screen.getByRole("textbox", { name: "Filter by Company" }), "Aldar");
     await waitFor(() =>
       expect(poolApi.listPool).toHaveBeenLastCalledWith(
         expect.objectContaining({ company: "Aldar" }),
@@ -447,7 +447,7 @@ describe("CandidatesPage", () => {
     await screen.findAllByText("Fatima Al Mazrouei");
 
     await userEvent.click(within(grid).getByRole("button", { name: "Person column menu" }));
-    await userEvent.type(screen.getByRole("textbox", { name: "Filter by person" }), "Fat");
+    await userEvent.type(screen.getByRole("textbox", { name: "Filter by Person" }), "Fat");
     await userEvent.keyboard("{Escape}");
     await userEvent.click(within(grid).getByRole("button", { name: "Location column menu" }));
     await userEvent.click(await screen.findByRole("checkbox", { name: "United Arab Emirates" }));

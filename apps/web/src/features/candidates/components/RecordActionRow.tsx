@@ -5,14 +5,15 @@ import { Popover } from "../../../components/ui/Popover";
 import { cn } from "../../../lib/cn";
 import type { PersonNoteKind } from "../api/types";
 import { NoteKindMark } from "./NoteKindMark";
+import { candidatesWording } from "../wording";
 
 type LoggedKind = Extract<PersonNoteKind, "call" | "meeting" | "linkedin" | "whatsapp">;
 
 const LOGS: readonly { kind: LoggedKind; label: string }[] = [
-  { kind: "call", label: "Log call" },
-  { kind: "meeting", label: "Log meeting" },
-  { kind: "linkedin", label: "Log LinkedIn" },
-  { kind: "whatsapp", label: "Log WhatsApp" },
+  { kind: "call", get label() { return candidatesWording.text("recordActionRow.logCall"); } },
+  { kind: "meeting", get label() { return candidatesWording.text("recordActionRow.logMeeting"); } },
+  { kind: "linkedin", get label() { return candidatesWording.text("recordActionRow.logLinkedIn"); } },
+  { kind: "whatsapp", get label() { return candidatesWording.text("recordActionRow.logWhatsApp"); } },
 ];
 
 /**
@@ -59,7 +60,7 @@ export function RecordActionRow({
   return (
     <div
       role="group"
-      aria-label="Actions"
+      aria-label={candidatesWording.text("recordActionRow.actions")}
       className={cn(
         isRail ? "grid grid-cols-[1fr_1fr_auto] items-center gap-2" : "mt-3.5 flex flex-wrap items-center gap-2",
         className,
@@ -77,22 +78,22 @@ export function RecordActionRow({
                 onClick={onWriteEmail}
               >
                 <Icon d={ICONS.mail} size={13} />
-                Write email
+                {candidatesWording.text("common.writeEmail")}
               </Button>
             </span>
           )}
           {onAddToSequence && (
-            <span title={sequenceHeldBy ?? "Add to sequence"} className={isRail ? "only:col-span-2" : undefined}>
+            <span title={sequenceHeldBy ?? candidatesWording.text("recordActionRow.addToSequence")} className={isRail ? "only:col-span-2" : undefined}>
               <Button
                 variant="secondary"
                 size="xs"
-                aria-label="Add to sequence"
+                aria-label={candidatesWording.text("recordActionRow.addToSequence")}
                 className={cn("whitespace-nowrap", isRail && "w-full")}
                 disabled={Boolean(sequenceHeldBy)}
                 onClick={onAddToSequence}
               >
                 <Icon d={ICONS.outreach} size={13} />
-                Sequence
+                {candidatesWording.text("recordActionRow.sequence")}
               </Button>
             </span>
           )}
@@ -100,10 +101,10 @@ export function RecordActionRow({
       )}
       <Button variant="secondary" size="xs" className={isRail ? "w-full" : undefined} onClick={onAddNote}>
         <Icon d={ICONS.noteBubble} size={13} />
-        Add note
+        {candidatesWording.text("common.addNote")}
       </Button>
       <Popover
-        label="Log"
+        label={candidatesWording.text("recordActionRow.log")}
         hasPopup="menu"
         width={200}
         placement="auto"
@@ -114,13 +115,13 @@ export function RecordActionRow({
         trigger={() => (
           <>
             <Icon d={ICONS.phoneCall} size={13} />
-            Log
+            {candidatesWording.text("recordActionRow.log")}
             <Icon d={ICONS.chevronDown} size={12} className="text-u-text3" />
           </>
         )}
       >
         {(close) => (
-          <div role="menu" aria-label="Log" className="flex flex-col">
+          <div role="menu" aria-label={candidatesWording.text("recordActionRow.log")} className="flex flex-col">
             {LOGS.map(({ kind, label }) => (
               <button
                 key={kind}
@@ -140,25 +141,25 @@ export function RecordActionRow({
           </div>
         )}
       </Popover>
-      <ActionMenu label="More actions" triggerClassName="size-8 border-u-border-strong bg-u-surface text-u-text2">
+      <ActionMenu label={candidatesWording.text("common.moreActions")} triggerClassName="size-8 border-u-border-strong bg-u-surface text-u-text2">
         {(close) => (
           <>
             <MenuItem icon={ICONS.calendar} onSelect={closingThen(close, onBookCall)}>
-              Book a meeting
+              {candidatesWording.text("common.bookAMeeting")}
             </MenuItem>
             <MenuItem icon={ICONS.checklist} onSelect={closingThen(close, onSetNextAction)}>
-              Set next action
+              {candidatesWording.text("common.setNextAction")}
             </MenuItem>
             {onAddToPosition && (
               <MenuItem icon={ICONS.position} onSelect={closingThen(close, onAddToPosition)}>
-                Add to position
+                {candidatesWording.text("common.addToPosition")}
               </MenuItem>
             )}
             {onRemove && (
               <>
                 <MenuSeparator />
                 <MenuItem icon={ICONS.trash} tone="danger" onSelect={closingThen(close, onRemove)}>
-                  Remove from mandate
+                  {candidatesWording.text("common.removeFromMandate")}
                 </MenuItem>
               </>
             )}

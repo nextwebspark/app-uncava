@@ -1,5 +1,6 @@
 import type { PersonDocument, PersonDocumentCategory } from "../api/types";
 import { compareCodes, formatNumber } from "../../../lib/language/format";
+import { candidatesWording } from "../wording";
 
 export const MAX_DOCUMENT_BYTES = 20 * 1024 * 1024;
 
@@ -13,13 +14,41 @@ export const DOCUMENT_CATEGORIES: {
   className: string;
 }[] = [
   { value: "cv", label: "CV", className: "bg-u-accent-tint text-u-accent" },
-  { value: "cover_letter", label: "Cover letter", className: "bg-u-adjacent-tint text-u-adjacent" },
-  { value: "reference", label: "Reference", className: "bg-u-direct-tint text-u-direct" },
-  { value: "certificate", label: "Certificate", className: "bg-u-chart-5/15 text-u-chart-5" },
-  { value: "assessment", label: "Assessment", className: "bg-u-inferred-tint text-u-inferred" },
-  { value: "confidential_report", label: "Confidential report", className: "bg-u-inferred-tint text-u-inferred" },
-  { value: "other", label: "Other", className: "bg-u-raised text-u-text2" },
-  { value: "consent_evidence", label: "Consent evidence", className: "bg-u-direct-tint text-u-direct" },
+  {
+    value: "cover_letter",
+    get label() { return candidatesWording.text("documents.coverLetter"); },
+    className: "bg-u-adjacent-tint text-u-adjacent",
+  },
+  {
+    value: "reference",
+    get label() { return candidatesWording.text("documents.reference"); },
+    className: "bg-u-direct-tint text-u-direct",
+  },
+  {
+    value: "certificate",
+    get label() { return candidatesWording.text("documents.certificate"); },
+    className: "bg-u-chart-5/15 text-u-chart-5",
+  },
+  {
+    value: "assessment",
+    get label() { return candidatesWording.text("documents.assessment"); },
+    className: "bg-u-inferred-tint text-u-inferred",
+  },
+  {
+    value: "confidential_report",
+    get label() { return candidatesWording.text("documents.confidentialReport"); },
+    className: "bg-u-inferred-tint text-u-inferred",
+  },
+  {
+    value: "other",
+    get label() { return candidatesWording.text("documents.other"); },
+    className: "bg-u-raised text-u-text2",
+  },
+  {
+    value: "consent_evidence",
+    get label() { return candidatesWording.text("documents.consentEvidence"); },
+    className: "bg-u-direct-tint text-u-direct",
+  },
 ];
 
 /** What a researcher may file a document as: only Uncava makes a confidential report, and a file moved in stays. */
@@ -61,8 +90,10 @@ export function pdfFileNameOf(fileName: string): string {
 }
 
 export function formatBytes(bytes: number): string {
-  if (bytes >= 1024 * 1024) return `${formatNumber(bytes / (1024 * 1024), { maximumFractionDigits: 1 })} MB`;
-  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  if (bytes >= 1024 * 1024) {
+    return candidatesWording.text("documents.megabytes", { size: formatNumber(bytes / (1024 * 1024), { maximumFractionDigits: 1 }) });
+  }
+  return candidatesWording.text("documents.kilobytes", { size: Math.max(1, Math.round(bytes / 1024)) });
 }
 
 export type UploadPlan =

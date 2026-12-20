@@ -57,29 +57,29 @@ export function RecordDetailsRail({
   const otherPositions = (person?.positions ?? []).filter((position) => position.projectId !== projectId);
   return (
     <aside
-      aria-label="Details"
+      aria-label={candidatesWording.text("recordDetailsRail.details")}
       className="hidden w-80 flex-none flex-col border-s border-u-border bg-u-bg xl:flex"
     >
       <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-5 pb-4 pt-1 [&>section:first-child]:border-t-0">
-        <DetailBlock title="Status" className={BLOCK}>
+        <DetailBlock title={candidatesWording.text("recordDetailsRail.status")} className={BLOCK}>
           <div className="flex min-w-0 flex-col items-start gap-1.5">{status}</div>
         </DetailBlock>
 
         {nextAction && (
-          <DetailBlock title="Next action" className={BLOCK}>
+          <DetailBlock title={candidatesWording.text("recordDetailsRail.nextAction")} className={BLOCK}>
             {nextAction}
           </DetailBlock>
         )}
 
         <DetailBlock
-          title="Contact"
+          title={candidatesWording.text("recordDetailsRail.contact")}
           className={BLOCK}
           aside={
             onEditContacts && (
               <button
                 type="button"
-                aria-label="Edit contact details"
-                title="Edit contact details"
+                aria-label={candidatesWording.text("common.editContactDetails")}
+                title={candidatesWording.text("common.editContactDetails")}
                 onClick={onEditContacts}
                 className="-my-1 flex rounded-md p-1 text-u-text3 transition hover:bg-u-raised hover:text-u-text"
               >
@@ -98,19 +98,21 @@ export function RecordDetailsRail({
         </DetailBlock>
 
         {canWrite && person && (
-          <DetailBlock title="Tags" className={BLOCK}>
+          <DetailBlock title={candidatesWording.text("recordDetailsRail.tags")} className={BLOCK}>
             <PersonTagsSection person={person} />
           </DetailBlock>
         )}
 
         {/* Staff only: whether the client sees them, and the mandates a client seat may not know of. */}
         {canWrite && (
-          <DetailBlock title="Process" className={BLOCK}>
+          <DetailBlock title={candidatesWording.text("recordDetailsRail.process")} className={BLOCK}>
             {clientVisibility}
             {(otherPositions.length > 0 || onAddToPosition) && (
               <div className="mt-2">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="type-micro-label text-u-text3">Also on</div>
+                  <div className="type-micro-label text-u-text3">
+                    {candidatesWording.text("recordDetailsRail.alsoOn")}
+                  </div>
                   {onAddToPosition && (
                     <button
                       type="button"
@@ -118,7 +120,7 @@ export function RecordDetailsRail({
                       className="flex items-center gap-1 text-meta font-semibold text-u-accent hover:underline"
                     >
                       <Icon d={ICONS.plus} size={10} />
-                      Add to position
+                      {candidatesWording.text("common.addToPosition")}
                     </button>
                   )}
                 </div>
@@ -142,7 +144,7 @@ export function RecordDetailsRail({
                             to={`/projects/${position.projectId}/companies`}
                             className="min-w-0 truncate text-note font-medium text-u-text hover:underline"
                           >
-                            {position.positionTitle ?? "Untitled position"}
+                            {position.positionTitle ?? candidatesWording.text("common.untitledPosition")}
                           </Link>
                           {position.statusLabel && (
                             <span className="ms-auto flex-none text-meta text-u-text2">{position.statusLabel}</span>
@@ -151,12 +153,12 @@ export function RecordDetailsRail({
                             <AlsoOnConsentMark
                               person={person}
                               projectId={position.projectId}
-                              positionTitle={position.positionTitle ?? "Untitled position"}
+                              positionTitle={position.positionTitle ?? candidatesWording.text("common.untitledPosition")}
                             />
                           )}
                         </div>
                         <div className="ms-3 font-mono text-meta text-u-text3">
-                          {[position.addedByName, `since ${formatInstantDate(position.addedAt)}`]
+                          {[position.addedByName, candidatesWording.text("recordDetailsRail.sinceDate", { date: formatInstantDate(position.addedAt) })]
                             .filter(Boolean)
                             .join(" · ")}
                         </div>
@@ -169,11 +171,13 @@ export function RecordDetailsRail({
           </DetailBlock>
         )}
 
-        <section aria-label="Record" className="border-t border-u-border pt-3 font-mono text-meta text-u-text3">
+        <section aria-label={candidatesWording.text("recordDetailsRail.record")} className="border-t border-u-border pt-3 font-mono text-meta text-u-text3">
           {[
-            `Added ${formatInstantDate(candidate.addedAt)}${canWrite && person?.addedByName ? ` by ${person.addedByName}` : ""}`,
+            canWrite && person?.addedByName
+              ? candidatesWording.text("recordDetailsRail.addedOnBy", { date: formatInstantDate(candidate.addedAt), name: person.addedByName })
+              : candidatesWording.text("recordDetailsRail.addedOn", { date: formatInstantDate(candidate.addedAt) }),
             CANDIDATE_SOURCE_STYLES[candidate.source]?.label,
-            candidate.enrichedAt && `Researched ${formatInstantDate(candidate.enrichedAt)}`,
+            candidate.enrichedAt && candidatesWording.text("recordDetailsRail.researchedOn", { date: formatInstantDate(candidate.enrichedAt) }),
           ]
             .filter(Boolean)
             .join(" · ")}

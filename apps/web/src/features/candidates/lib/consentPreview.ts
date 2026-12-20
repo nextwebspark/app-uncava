@@ -1,5 +1,6 @@
 import type { ConsentRequestSkipReason } from "../api/types";
 import { skipReasonLabel } from "./candidatePrivacy";
+import { candidatesWording } from "../wording";
 
 /**
  * The consent request email (V280) word for word with `EmailTemplates.buildConsentRequestEmail` and `ConsentWording`,
@@ -11,19 +12,21 @@ const SKIPS: Record<ConsentRequestSkipReason, string> = {
   do_not_contact: skipReasonLabel("do_not_contact"),
   processing_restricted: skipReasonLabel("processing_restricted"),
   suppressed: skipReasonLabel("suppressed"),
-  already_given: "Already agreed to all roles",
-  recently_asked: "Asked or declined in the last 14 days",
-  daily_cap: "Over today's limit",
+  get already_given() { return candidatesWording.text("consentPreview.alreadyAgreedToAllRoles"); },
+  get recently_asked() { return candidatesWording.text("consentPreview.askedOrDeclinedInThe"); },
+  get daily_cap() { return candidatesWording.text("consentPreview.overTodaysLimit"); },
 };
 
 export function consentSkipLabel(reason: ConsentRequestSkipReason): string {
   return SKIPS[reason];
 }
 
+/** @untranslated English's own article rule. */
 const VOWEL_SOUNDING_LETTERS = "AEFHILMNORSX";
+/** @untranslated English's own article rule. */
 const CONSONANT_SOUNDING_STARTS = ["eu", "one", "uni", "use", "usu", "ewe"];
 
-/** `IndefiniteArticle.before`: "a" or "an" by how the title sounds — "an Operations Director", "a Unit Head". */
+/** @untranslated `IndefiniteArticle.before`: "a" or "an" by how the title sounds — "an Operations Director", "a Unit Head". */
 export function withArticle(noun: string): string {
   const trimmed = noun.trim();
   const firstWord = trimmed.split(/[\s/-]/, 1)[0] ?? "";
@@ -48,17 +51,17 @@ interface ConsentAskPreview {
   close: string;
 }
 
-/** `ConsentWording.futureRolesSentenceOf`. */
+/** @untranslated `ConsentWording.futureRolesSentenceOf`. */
 function futureRolesSentenceOf(months: number): string {
   return `We would keep your details on file for ${months} months and contact you about other roles that may suit you.`;
 }
 
-/** `ConsentWording.thisRoleSentenceOf`; the request never names the client, so it says "a confidential client". */
+/** @untranslated `ConsentWording.thisRoleSentenceOf`; the request never names the client, so it says "a confidential client". */
 function thisRoleSentenceOf(roleTitle: string): string {
   return `We would consider you for ${withArticle(roleTitle)} role and share your profile with a confidential client for it, while the search is open and for 12 months after it closes.`;
 }
 
-/** The request about a named role, or about future roles when `roleTitle` is null (always so for a selection). */
+/** @untranslated The request about a named role, or about future roles when `roleTitle` is null (always so for a selection). */
 export function consentAskPreview({
   firm,
   firstName,

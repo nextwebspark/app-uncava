@@ -8,6 +8,7 @@ import type { DrawerSection, DrawerTab } from "../lib/drawerTabs";
 import { AddCandidateForm, type CandidateCompanyContext } from "./AddCandidateForm";
 import { CandidateProfile } from "./CandidateProfile";
 import type { RecordStepper } from "./RecordCornerControls";
+import { candidatesWording } from "../wording";
 
 export type { CandidateCompanyContext } from "./AddCandidateForm";
 
@@ -105,7 +106,7 @@ export function CandidateDrawer({
   if (frame === "page") return open ? profile : null;
 
   return (
-    <Drawer open={open} onClose={onClose} wide label={shown ? shown.fullName : "Add executive"}>
+    <Drawer open={open} onClose={onClose} wide label={shown ? shown.fullName : candidatesWording.text("common.addExecutive")}>
       {profile || (
         <AddCandidateForm
           projectId={projectId}

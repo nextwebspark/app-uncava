@@ -1,5 +1,6 @@
 import { TabList } from "../../../components/ui/TabList";
 import { DRAWER_TAB_LABELS, type DrawerTab } from "../lib/drawerTabs";
+import { candidatesWording } from "../wording";
 
 /**
  * Both person drawers' tab bar: one set of names, and a count only where it helps scanning. Text alone, as the
@@ -21,7 +22,7 @@ export function DrawerTabBar({
 }) {
   return (
     <TabList
-      label="Executive sections"
+      label={candidatesWording.text("drawerTabBar.executiveSections")}
       idPrefix={idPrefix}
       className="-mb-px mt-3.5 gap-3.5"
       value={value}

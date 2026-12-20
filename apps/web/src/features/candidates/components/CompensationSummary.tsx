@@ -11,6 +11,7 @@ import {
   recordedAllowanceLines,
   type PackagePart,
 } from "../lib/compensation";
+import { candidatesWording } from "../wording";
 
 /**
  * A package as the profile reads it: the four figures as tiles, then the total with how it is made
@@ -27,9 +28,9 @@ export function CompensationSummary({ compensation }: { compensation: CandidateC
   return (
     <>
       <DetailGrid>
-        <DetailTile label="Base" value={formatAmount(currency, compensation.baseSalary)} />
-        <DetailTile label="Bonus" value={formatAmount(currency, compensation.bonus)} />
-        <DetailTile label="Allowances" value={formatAmount(currency, compensation.allowances)} />
+        <DetailTile label={candidatesWording.text("compensationSummary.base")} value={formatAmount(currency, compensation.baseSalary)} />
+        <DetailTile label={candidatesWording.text("compensationSummary.bonus")} value={formatAmount(currency, compensation.bonus)} />
+        <DetailTile label={candidatesWording.text("compensationSummary.allowances")} value={formatAmount(currency, compensation.allowances)} />
         <DetailTile
           label="LTIP"
           value={ltipAmount && instruments ? `${ltipAmount} · ${instruments}` : (ltipAmount ?? instruments)}
@@ -38,7 +39,7 @@ export function CompensationSummary({ compensation }: { compensation: CandidateC
       {allowanceLines.length > 0 && (
         <div className="mt-3">
           <div className="mb-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-u-text3">
-            Allowance breakdown
+            {candidatesWording.text("compensationSummary.allowanceBreakdown")}
           </div>
           <ul className="overflow-hidden rounded-[7px] border border-u-border">
             {allowanceLines.map((line, index) => (
@@ -46,7 +47,7 @@ export function CompensationSummary({ compensation }: { compensation: CandidateC
                 key={`${line.label}-${index}`}
                 className="flex items-center gap-2 border-b border-u-border bg-u-raised px-2.5 py-[7px] font-mono text-[12.5px] last:border-b-0"
               >
-                <span className="min-w-0 flex-1 truncate text-u-text2">{line.label?.trim() || "Allowance"}</span>
+                <span className="min-w-0 flex-1 truncate text-u-text2">{line.label?.trim() || candidatesWording.text("compensationSummary.allowance")}</span>
                 <span className="flex-none font-bold text-u-text">
                   {formatAmount(currency, line.amount) ?? "—"}
                 </span>
@@ -58,10 +59,10 @@ export function CompensationSummary({ compensation }: { compensation: CandidateC
       <PackageTotal currency={currency} compensation={compensation} />
       <div className="mt-3">
         <DetailGrid>
-          <DetailTile label="Expected package" value={expectedPackageOf(currency, compensation.expectations)} full />
-          <DetailTile label="Notice period" value={compensation.noticePeriod} />
-          <DetailTile label="Available from" value={compensation.expectations?.availableFrom ?? null} />
-          <DetailTile label="Mobility" value={mobilityOf(compensation.expectations)} full />
+          <DetailTile label={candidatesWording.text("compensationSummary.expectedPackage")} value={expectedPackageOf(currency, compensation.expectations)} full />
+          <DetailTile label={candidatesWording.text("common.noticePeriod")} value={compensation.noticePeriod} />
+          <DetailTile label={candidatesWording.text("common.availableFrom")} value={compensation.expectations?.availableFrom ?? null} />
+          <DetailTile label={candidatesWording.text("compensationSummary.mobility")} value={mobilityOf(compensation.expectations)} full />
         </DetailGrid>
       </div>
     </>
@@ -96,7 +97,9 @@ export function PackageTotal({
     <div className="mt-3 rounded-[8px] border border-u-border bg-u-raised px-3 py-2.5">
       <div className="flex items-center justify-between">
         <span className="font-mono text-[12px] text-u-text2">
-          Total{live && <span className="ms-1.5 text-[10.5px] text-u-text3">· as typed</span>}
+          {candidatesWording.text("compensationSummary.total")}{live && <span className="ms-1.5 text-[10.5px] text-u-text3">
+            {candidatesWording.text("compensationSummary.asTyped")}
+          </span>}
         </span>
         <span
           data-testid="package-total"

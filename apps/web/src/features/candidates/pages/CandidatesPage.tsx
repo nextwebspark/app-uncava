@@ -16,8 +16,8 @@ import { useAddressedPanel } from "../../../lib/useAddressedPanel";
 import { candidatesWording } from "../wording";
 
 const VIEWS = [
-  { value: "people", label: "People" },
-  { value: "activity", label: "Activity" },
+  { value: "people", get label() { return candidatesWording.text("candidatesPage.people"); } },
+  { value: "activity", get label() { return candidatesWording.text("candidatesPage.activity"); } },
 ] as const;
 
 /**
@@ -75,7 +75,7 @@ export function CandidatesPage() {
 
   const toggle = (
     <SegmentedControl
-      label="Candidates view"
+      label={candidatesWording.text("candidatesPage.candidatesView")}
       options={VIEWS}
       value={activity ? "activity" : "people"}
       onChange={switchView}

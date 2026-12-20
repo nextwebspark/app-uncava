@@ -83,7 +83,7 @@ export function ExitReasonDialog({
       open
       onClose={onCancel}
       onSubmit={handleSubmit}
-      title={editing ? `Change why ${name} left` : `Why did ${name} leave?`}
+      title={editing ? candidatesWording.text("exitReasonDialog.changeWhyNameLeft", { name }) : candidatesWording.text("exitReasonDialog.whyDidNameLeave", { name })}
       subtitle={subtitle}
       footer={
         <>
@@ -91,32 +91,32 @@ export function ExitReasonDialog({
             {candidatesWording.text("exitReasonDialog.seenByYourTeamOnly")}
           </span>
           <Button type="button" variant="secondary" size="md" onClick={onCancel}>
-            Cancel
+            {candidatesWording.text("exitReasonDialog.cancel")}
           </Button>
           <Button type="submit" size="md" disabled={!ready} loading={saving}>
-            Done
+            {candidatesWording.text("exitReasonDialog.done")}
           </Button>
         </>
       }
     >
-      <Field label="Way out">
+      <Field label={candidatesWording.text("exitReasonDialog.wayOut")}>
         {ways.length === 1 ? (
           <span
             role="textbox"
             aria-readonly="true"
-            aria-label="Way out"
+            aria-label={candidatesWording.text("exitReasonDialog.wayOut")}
             className="block w-full truncate rounded-u-control border border-u-border bg-u-surface px-3 py-2.5 font-mono text-body text-u-text"
           >
             {ways[0].label}
           </span>
         ) : (
           <Select
-            aria-label="Way out"
+            aria-label={candidatesWording.text("exitReasonDialog.wayOut")}
             value={wayId}
             onChange={(event) => handleWay(event.target.value)}
             autoFocus={!way}
           >
-            {!way && <option value="">Choose a way out</option>}
+            {!way && <option value="">{candidatesWording.text("exitReasonDialog.chooseAWayOut")}</option>}
             {ways.map((option) => (
               <option key={option.id} value={option.id}>
                 {option.label}
@@ -127,7 +127,7 @@ export function ExitReasonDialog({
       </Field>
       {/* The hint always holds a line, so picking a way out changes words, never the dialog's height. */}
       <Field
-        label="Reason"
+        label={candidatesWording.text("exitReasonDialog.reason")}
         hint={
           !way
             ? candidatesWording.text("exitReasonDialog.eachWayOutOffersIts")
@@ -137,13 +137,13 @@ export function ExitReasonDialog({
         }
       >
         <Select
-          aria-label="Reason"
+          aria-label={candidatesWording.text("exitReasonDialog.reason")}
           value={reasonId}
           disabled={!asksReason}
           onChange={(event) => setReasonId(event.target.value)}
           autoFocus={way !== null && asksReason}
         >
-          <option value="">{!way ? "Choose a way out first" : asksReason ? "Choose a reason" : "None asked for"}</option>
+          <option value="">{!way ? candidatesWording.text("exitReasonDialog.chooseAWayOutFirst") : asksReason ? candidatesWording.text("exitReasonDialog.chooseAReason") : candidatesWording.text("exitReasonDialog.noneAskedFor")}</option>
           {reasons.map((option) => (
             <option key={option.id} value={option.id}>
               {option.label}
@@ -153,7 +153,7 @@ export function ExitReasonDialog({
       </Field>
       {(needsNote || note !== "") && (
         <Field
-          label="Note"
+          label={candidatesWording.text("exitReasonDialog.note")}
           action={
             <span className="font-mono text-meta text-u-text3">
               {note.length}/{EXIT_NOTE_LIMIT}
@@ -161,11 +161,11 @@ export function ExitReasonDialog({
           }
         >
           <TextArea
-            aria-label="Note"
+            aria-label={candidatesWording.text("exitReasonDialog.note")}
             value={note}
             rows={3}
             maxLength={EXIT_NOTE_LIMIT}
-            placeholder="Say why, in a line or two"
+            placeholder={candidatesWording.text("exitReasonDialog.sayWhyInALine")}
             onChange={(event) => setNote(event.target.value)}
           />
         </Field>

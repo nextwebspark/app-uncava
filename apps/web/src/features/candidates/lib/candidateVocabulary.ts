@@ -6,6 +6,7 @@ import type {
   CandidateSource,
   LocalNational,
 } from "../api/types";
+import { candidatesWording } from "../wording";
 
 /**
  * The wire tokens are what a consultant writes, so they are also the labels. The ladder itself is
@@ -25,13 +26,19 @@ export { NOTICE_PERIODS as CANDIDATE_NOTICE_PERIODS } from "../../../lib/noticeP
  * confirmed, is what no report counts; Not a local national is a status somebody confirmed.
  */
 export const LOCAL_NATIONALS: { value: LocalNational; label: string }[] = [
-  { value: "uae_national", label: "UAE national" },
-  { value: "ksa_national", label: "KSA national" },
-  { value: "other_gcc_national", label: "Other GCC national" },
-  { value: "not_local_national", label: "Not a local national" },
+  { value: "uae_national", get label() { return candidatesWording.text("candidateVocabulary.uaeNational"); } },
+  { value: "ksa_national", get label() { return candidatesWording.text("candidateVocabulary.ksaNational"); } },
+  {
+    value: "other_gcc_national",
+    get label() { return candidatesWording.text("candidateVocabulary.otherGccNational"); },
+  },
+  {
+    value: "not_local_national",
+    get label() { return candidatesWording.text("candidateVocabulary.notALocalNational"); },
+  },
 ];
 
-export const LOCAL_NATIONAL_UNSET = "Not confirmed";
+export const localNationalUnsetLabel = () => candidatesWording.text("candidateVocabulary.notConfirmed");
 
 export function localNationalLabel(status: LocalNational | null): string | null {
   return LOCAL_NATIONALS.find((option) => option.value === status)?.label ?? null;
@@ -42,9 +49,9 @@ export function localNationalLabel(status: LocalNational | null): string | null 
  * no gender at all rather than "Unknown", because the report counts those rows as unmeasured.
  */
 export const CANDIDATE_GENDERS: { value: CandidateGender; label: string }[] = [
-  { value: "female", label: "Female" },
-  { value: "male", label: "Male" },
-  { value: "other", label: "Other" },
+  { value: "female", get label() { return candidatesWording.text("candidateVocabulary.female"); } },
+  { value: "male", get label() { return candidatesWording.text("candidateVocabulary.male"); } },
+  { value: "other", get label() { return candidatesWording.text("candidateVocabulary.other"); } },
 ];
 
 export function candidateGenderLabel(gender: CandidateGender | null): string | null {
@@ -56,10 +63,10 @@ export function candidateGenderLabel(gender: CandidateGender | null): string | n
  * Not established, is a different fact from `none`, which somebody asked and recorded.
  */
 export const CANDIDATE_MOBILITIES: { value: CandidateMobility; label: string }[] = [
-  { value: "none", label: "Not open to relocating" },
-  { value: "country", label: "Open within the country" },
-  { value: "region", label: "Open within the region" },
-  { value: "international", label: "Open internationally" },
+  { value: "none", get label() { return candidatesWording.text("candidateVocabulary.notOpenToRelocating"); } },
+  { value: "country", get label() { return candidatesWording.text("candidateVocabulary.openWithinTheCountry"); } },
+  { value: "region", get label() { return candidatesWording.text("candidateVocabulary.openWithinTheRegion"); } },
+  { value: "international", get label() { return candidatesWording.text("candidateVocabulary.openInternationally"); } },
 ];
 
 export function candidateMobilityLabel(mobility: CandidateMobility | null | undefined): string | null {
@@ -68,9 +75,24 @@ export function candidateMobilityLabel(mobility: CandidateMobility | null | unde
 
 /** Which door a profile came through, in the colours the Companies grid gives the same three sources. */
 export const CANDIDATE_SOURCE_STYLES: Record<CandidateSource, { label: string; className: string }> = {
-  manual: { label: "Manual", className: "text-u-accent bg-u-accent-tint" },
-  csv: { label: "Import", className: "text-u-text2 bg-u-border" },
-  extension: { label: "Plugin", className: "text-u-direct bg-u-direct-tint" },
-  ai_sourced: { label: "Sourced", className: "text-u-text2 bg-u-border" },
-  people_search: { label: "People search", className: "text-u-text2 bg-u-border" },
+  manual: {
+    get label() { return candidatesWording.text("candidateVocabulary.manual"); },
+    className: "text-u-accent bg-u-accent-tint",
+  },
+  csv: {
+    get label() { return candidatesWording.text("candidateVocabulary.import"); },
+    className: "text-u-text2 bg-u-border",
+  },
+  extension: {
+    get label() { return candidatesWording.text("candidateVocabulary.plugin"); },
+    className: "text-u-direct bg-u-direct-tint",
+  },
+  ai_sourced: {
+    get label() { return candidatesWording.text("candidateVocabulary.sourced"); },
+    className: "text-u-text2 bg-u-border",
+  },
+  people_search: {
+    get label() { return candidatesWording.text("candidateVocabulary.peopleSearch"); },
+    className: "text-u-text2 bg-u-border",
+  },
 };

@@ -56,7 +56,7 @@ function RemoveCandidateConfirmation({
   const outOfScopeLabel = statusLabelOf("outOfScope", catalog);
 
   return (
-    <Modal open onClose={onCancel} title={`Remove ${candidate.fullName}?`}>
+    <Modal open onClose={onCancel} title={candidatesWording.text("removeCandidateDialog.removeFullName", { fullName: candidate.fullName })}>
       <p className="text-[13px]/[1.6] text-u-text2">
         {candidatesWording.text("removeCandidateDialog.thisRemovesThisMandatesResearch", {
           fullName: candidate.fullName,
@@ -76,21 +76,23 @@ function RemoveCandidateConfirmation({
             className="mt-[3px] size-3.5 flex-none accent-u-accent"
           />
           <span>
-            Also remove {candidate.companyName} — no one else is at it
+            {candidatesWording.text("removeCandidateDialog.alsoRemoveCompanyNameNoOne", {
+              companyName: candidate.companyName ?? "",
+            })}
           </span>
         </label>
       )}
 
       <div className="mt-5 flex justify-end gap-2">
         <Button variant="secondary" onClick={onCancel} disabled={removing}>
-          Cancel
+          {candidatesWording.text("removeCandidateDialog.cancel")}
         </Button>
         <Button
           variant="primary"
           loading={removing}
           onClick={() => onConfirm(candidate, { withCompany: offersCompany && withCompany })}
         >
-          Remove from mandate
+          {candidatesWording.text("common.removeFromMandate")}
         </Button>
       </div>
     </Modal>

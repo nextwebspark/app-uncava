@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 import type { CandidateExitReason } from "../api/types";
 import { useExitReasonChange } from "../lib/useExitReasonChange";
+import { candidatesWording } from "../wording";
 
 /**
  * "Why · Compensation ▾" for someone out of process, changed where it is read: picking a reason saves it, and one that
@@ -34,18 +35,18 @@ export function ExitReasonLine({
     <ReasonLabel className={className}>
       {canChange ? (
         <span className="relative inline-flex min-w-0 items-center gap-1 rounded px-1 hover:bg-u-surface" title={reason.hover}>
-          <span className={cn("truncate", given ? "text-u-text" : "italic text-u-text3")}>{given?.label ?? "Not given"}</span>
+          <span className={cn("truncate", given ? "text-u-text" : "italic text-u-text3")}>{given?.label ?? candidatesWording.text("common.notGiven")}</span>
           <span aria-hidden className="text-u-text3">
             ▾
           </span>
           <select
-            aria-label={`Why ${name} left`}
+            aria-label={candidatesWording.text("common.whyNameLeft", { name })}
             value={given?.reasonId ?? ""}
             disabled={reason.saving}
             onChange={(event) => reason.pick(event.target.value)}
             className="absolute inset-0 cursor-pointer opacity-0"
           >
-            {!given && <option value="">Not given</option>}
+            {!given && <option value="">{candidatesWording.text("common.notGiven")}</option>}
             {reason.offered.map((option) => (
               <option key={option.id} value={option.id}>
                 {option.label}
@@ -66,7 +67,7 @@ export function ExitReasonLine({
           onClick={reason.editNote}
           className="flex-none rounded px-1 text-u-accent hover:bg-u-surface"
         >
-          Edit note
+          {candidatesWording.text("common.editNote")}
         </button>
       )}
       {reason.dialog}
@@ -77,7 +78,7 @@ export function ExitReasonLine({
 function ReasonLabel({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <span className={cn("flex min-w-0 items-center gap-1.5 font-mono text-meta", className)}>
-      <span className="type-summary-label flex-none text-u-text3">Why</span>
+      <span className="type-summary-label flex-none text-u-text3">{candidatesWording.text("exitReasonLine.why")}</span>
       {children}
     </span>
   );

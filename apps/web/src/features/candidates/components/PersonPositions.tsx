@@ -123,11 +123,14 @@ function PositionCard({
           state={NO_POSITIONS_ORIGIN}
           className="block truncate text-[13px] font-semibold text-u-text hover:underline"
         >
-          {position.positionTitle ?? "Untitled position"}
+          {position.positionTitle ?? candidatesWording.text("common.untitledPosition")}
         </Link>
         <span className="block truncate font-mono text-[11px] text-u-text3">
-          Added by {position.addedByName ?? "someone"} · {formatInstantDate(position.addedAt)} ·{" "}
-          {CANDIDATE_SOURCE_STYLES[position.source]?.label ?? position.source}
+          {candidatesWording.text("personPositions.addedByOnSource", {
+            name: position.addedByName ?? candidatesWording.text("personPositions.someone"),
+            date: formatInstantDate(position.addedAt),
+            source: CANDIDATE_SOURCE_STYLES[position.source]?.label ?? position.source,
+          })}
         </span>
         <ExitReasonLine
           projectId={position.projectId}
@@ -146,7 +149,9 @@ function PositionCard({
       {consent}
       {position.workable ? (
         <StatusPicker
-          aria-label={`Status on ${position.positionTitle ?? "this position"}`}
+          aria-label={candidatesWording.text("personPositions.statusOnPositionTitle", {
+            positionTitle: position.positionTitle ?? candidatesWording.text("common.thisPosition"),
+          })}
           value={position.status}
           currentLabel={position.statusLabel}
           disabled={moving.isPending}
@@ -194,7 +199,7 @@ function PositionNextAction({
           onClick={() => onSetNextAction(position, null)}
           className="flex-none font-semibold text-u-accent hover:underline"
         >
-          Set next action
+          {candidatesWording.text("common.setNextAction")}
         </button>
       </div>
     );
@@ -205,7 +210,11 @@ function PositionNextAction({
       <Popover
         width={380}
         hasPopup="dialog"
-        label={`Next action on ${position.positionTitle ?? "this position"}: ${first.title}. ${open.length} open — show all`}
+        label={candidatesWording.text("personPositions.nextActionOnPosition", {
+          positionTitle: position.positionTitle ?? candidatesWording.text("common.thisPosition"),
+          title: first.title,
+          openCount: open.length,
+        })}
         triggerClassName="flex h-full min-w-0 flex-1 items-center gap-2 text-start"
         trigger={(isOpen) => (
           <>
@@ -213,7 +222,7 @@ function PositionNextAction({
             <span className="min-w-0 truncate font-medium text-u-text">{first.title}</span>
             <DueText dueAt={first.dueAt} className="flex-none font-mono text-meta font-semibold" />
             <span className="ms-auto flex flex-none items-center gap-1.5">
-              <Avatar id={first.assignee.userId} name={first.assignee.fullName ?? "Someone"} src={first.assignee.avatarUrl} size="xs" />
+              <Avatar id={first.assignee.userId} name={first.assignee.fullName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} src={first.assignee.avatarUrl} size="xs" />
               {open.length > 1 && (
                 <span className="rounded-full bg-u-raised px-1.5 font-mono text-meta font-semibold text-u-text2">
                   +{open.length - 1}

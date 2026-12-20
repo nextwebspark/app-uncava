@@ -92,10 +92,12 @@ export function LogDetailsFields({
         </p>
       )}
       <input
-        aria-label="Title (optional)"
+        aria-label={candidatesWording.text("logDetailsFields.titleOptional")}
         value={value.title}
         maxLength={200}
-        placeholder={chosen?.title ?? `Add a title, e.g. ${TITLE_EXAMPLES[kind] ?? TITLE_EXAMPLES.meeting}`}
+        placeholder={chosen?.title ?? candidatesWording.text("logDetailsFields.addATitleEG", {
+          titleExamples: TITLE_EXAMPLES[kind] ?? TITLE_EXAMPLES.meeting,
+        })}
         onChange={(event) => onChange({ ...value, title: event.target.value.replace(/[\r\n]/g, " ") })}
         className="w-full bg-transparent text-body font-semibold text-u-text outline-none placeholder:font-normal placeholder:text-u-text3"
       />
@@ -106,18 +108,18 @@ export function LogDetailsFields({
 const WHEN_ERROR_ID = "log-when-error";
 
 const TITLE_EXAMPLES: Partial<Record<PersonNoteKind, string>> = {
-  call: "First call",
-  linkedin: "InMail reply",
-  whatsapp: "Voice note",
-  meeting: "Coffee at DIFC",
+  get call() { return candidatesWording.text("logDetailsFields.firstCall"); },
+  get linkedin() { return candidatesWording.text("logDetailsFields.inMailReply"); },
+  get whatsapp() { return candidatesWording.text("logDetailsFields.voiceNote"); },
+  get meeting() { return candidatesWording.text("logDetailsFields.coffeeAtDifc"); },
 };
 
 /** What a log was most likely just after: the moments a consultant reaches for without typing a time. */
 const QUICK_TIMES: readonly { label: string; minutesAgo: number }[] = [
-  { label: "Just now", minutesAgo: 0 },
-  { label: "15 minutes ago", minutesAgo: 15 },
-  { label: "1 hour ago", minutesAgo: 60 },
-  { label: "Yesterday, same time", minutesAgo: 24 * 60 },
+  { get label() { return candidatesWording.text("logDetailsFields.justNow"); }, minutesAgo: 0 },
+  { get label() { return candidatesWording.text("logDetailsFields.fifteenMinutesAgo"); }, minutesAgo: 15 },
+  { get label() { return candidatesWording.text("logDetailsFields.oneHourAgo"); }, minutesAgo: 60 },
+  { get label() { return candidatesWording.text("logDetailsFields.yesterdaySameTime"); }, minutesAgo: 24 * 60 },
 ];
 
 export function WhenChip({
@@ -132,7 +134,7 @@ export function WhenChip({
   const label = whenLabelOf(value.date, value.time);
   return (
     <Popover
-      label={`When it happened: ${label}`}
+      label={candidatesWording.text("logDetailsFields.whenItHappenedLabel", { label })}
       hasPopup="dialog"
       width={268}
       triggerClassName={chipClassOf(invalid)}
@@ -165,13 +167,13 @@ export function WhenChip({
             <DateInput
               value={value.date}
               max={localDateOf(new Date())}
-              ariaLabel="Date it happened"
+              ariaLabel={candidatesWording.text("logDetailsFields.dateItHappened")}
               onChange={(date) => onChange({ ...value, date })}
               className="flex-1 py-1.5"
             />
             <TimeInput
               value={value.time}
-              ariaLabel="Time it happened"
+              ariaLabel={candidatesWording.text("logDetailsFields.timeItHappened")}
               invalid={invalid}
               describedBy={invalid ? WHEN_ERROR_ID : undefined}
               onChange={(time) => onChange({ ...value, time })}
@@ -193,10 +195,10 @@ function MeetingChip({
   chosen: Meeting | null;
   onChoose: (meetingId: string | null) => void;
 }) {
-  const label = chosen ? (chosen.title ?? "Untitled") : "Outside Uncava";
+  const label = chosen ? (chosen.title ?? candidatesWording.text("logDetailsFields.untitled")) : candidatesWording.text("logDetailsFields.outsideUncava");
   return (
     <Popover
-      label={`Which meeting: ${label}`}
+      label={candidatesWording.text("logDetailsFields.whichMeetingLabel", { label })}
       hasPopup="listbox"
       width={340}
       triggerClassName={chipClassOf(false)}
@@ -220,12 +222,12 @@ function MeetingChip({
           close();
         };
         return (
-          <div role="listbox" aria-label="Which meeting" className="flex flex-col">
+          <div role="listbox" aria-label={candidatesWording.text("logDetailsFields.whichMeeting")} className="flex flex-col">
             {meetings.map((meeting) => (
               <MeetingOption
                 key={meeting.id}
                 selected={meeting.id === chosen?.id}
-                title={meeting.title ?? "Untitled"}
+                title={meeting.title ?? candidatesWording.text("logDetailsFields.untitled")}
                 detail={`${meetingWhenOf(meeting.startsAt, meeting.endsAt)}${meeting.ownerName ? ` · ${meeting.ownerName}` : ""}`}
                 onSelect={() => choose(meeting.id)}
               />
@@ -233,7 +235,7 @@ function MeetingChip({
             {meetings.length > 0 && <div className="my-1.5 border-t border-u-border" />}
             <MeetingOption
               selected={chosen === null}
-              title="Outside Uncava"
+              title={candidatesWording.text("logDetailsFields.outsideUncava")}
               detail={candidatesWording.text("logDetailsFields.setTheDateAndTime")}
               onSelect={() => choose(null)}
             />
@@ -281,17 +283,17 @@ function chipClassOf(invalid: boolean): string {
 
 /** "Today, 15:14", "Yesterday, 09:30", "3 Nov, 15:14", or with the year once it is not this one. */
 export function whenLabelOf(date: string, time: string, now: Date = new Date()): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return time ? formatClock(time) : "Pick a time";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return time ? formatClock(time) : candidatesWording.text("logDetailsFields.pickATime");
   const today = dayKeyOf(now);
   const dayWords =
     date === today
-      ? "Today"
+      ? candidatesWording.text("logDetailsFields.today")
       : date === shiftDay(today, -1)
-        ? "Yesterday"
+        ? candidatesWording.text("logDetailsFields.yesterday")
         : date.slice(0, 4) === today.slice(0, 4)
           ? formatShortDate(date)
           : formatInstantDate(date);
-  return time ? `${dayWords}, ${formatClock(time)}` : (dayWords ?? "Pick a time");
+  return time ? `${dayWords}, ${formatClock(time)}` : (dayWords ?? candidatesWording.text("logDetailsFields.pickATime"));
 }
 
 function shortDayOf(isoInstant: string): string {

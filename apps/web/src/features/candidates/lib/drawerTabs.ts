@@ -1,3 +1,4 @@
+import { candidatesWording } from "../wording";
 /**
  * The tabs both person drawers draw, in `Position.dc.html`'s order, grouped by what the consultant is doing: who the
  * person is (Profile: background and package as folds), what the team thinks (Notes), what is on file (Documents),
@@ -16,14 +17,14 @@ export type DrawerTab =
   | "positions";
 
 export const DRAWER_TAB_LABELS: Readonly<Record<DrawerTab, string>> = {
-  copilot: "Copilot",
-  profile: "Profile",
-  notes: "Notes",
-  documents: "Documents",
-  assessment: "Assessment",
-  outreach: "Outreach",
-  activity: "Activity",
-  positions: "Positions",
+  get copilot() { return candidatesWording.text("drawerTabs.copilot"); },
+  get profile() { return candidatesWording.text("drawerTabs.profile"); },
+  get notes() { return candidatesWording.text("drawerTabs.notes"); },
+  get documents() { return candidatesWording.text("drawerTabs.documents"); },
+  get assessment() { return candidatesWording.text("drawerTabs.assessment"); },
+  get outreach() { return candidatesWording.text("drawerTabs.outreach"); },
+  get activity() { return candidatesWording.text("drawerTabs.activity"); },
+  get positions() { return candidatesWording.text("drawerTabs.positions"); },
 };
 
 /** Where a link lands inside the open executive: these live and die with `?candidate=`. */

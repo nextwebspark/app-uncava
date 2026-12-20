@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { EscapeLayerContext } from "../../../lib/useEscapeKey";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
+import { candidatesWording } from "../wording";
 
 /**
  * How the executive record moves along the list it was opened from, and between its two frames: the peek over the
@@ -58,7 +59,7 @@ export function RecordCornerControls({
     <div className="absolute end-3.5 top-3.5 flex items-center gap-0.5">
       {stepper && <StepperButtons stepper={stepper} held={held} />}
       {showClose && (
-        <button type="button" onClick={onClose} aria-label="Close" className={CORNER_BUTTON}>
+        <button type="button" onClick={onClose} aria-label={candidatesWording.text("recordCornerControls.close")} className={CORNER_BUTTON}>
           <Icon d={ICONS.close} size={16} />
         </button>
       )}
@@ -72,15 +73,18 @@ function StepperButtons({ stepper, held }: { stepper: RecordStepper; held?: stri
       {stepper.frame === "page" && stepper.lead}
       {stepper.frame === "page" && stepper.position && (
         <span className="me-1 font-u-num text-meta tabular-nums text-u-text3">
-          {stepper.position.index + 1} of {stepper.position.total}
+          {candidatesWording.text("recordCornerControls.indexOfTotal", {
+            index: stepper.position.index + 1,
+            total: stepper.position.total,
+          })}
         </span>
       )}
       {stepsShown(stepper) && (
         <>
           <button
             type="button"
-            aria-label="Previous executive"
-            title={held ?? "Previous executive (K)"}
+            aria-label={candidatesWording.text("recordCornerControls.previousExecutive")}
+            title={held ?? candidatesWording.text("recordCornerControls.previousExecutiveK")}
             disabled={!stepper.onPrevious || held !== undefined}
             onClick={stepper.onPrevious}
             className={CORNER_BUTTON}
@@ -89,8 +93,8 @@ function StepperButtons({ stepper, held }: { stepper: RecordStepper; held?: stri
           </button>
           <button
             type="button"
-            aria-label="Next executive"
-            title={held ?? "Next executive (J)"}
+            aria-label={candidatesWording.text("recordCornerControls.nextExecutive")}
+            title={held ?? candidatesWording.text("recordCornerControls.nextExecutiveJ")}
             disabled={!stepper.onNext || held !== undefined}
             onClick={stepper.onNext}
             className={CORNER_BUTTON}
@@ -102,8 +106,10 @@ function StepperButtons({ stepper, held }: { stepper: RecordStepper; held?: stri
       {stepper.onToggleFrame && (
         <button
           type="button"
-          aria-label={stepper.frame === "peek" ? "Open full page" : (stepper.toggleLabel ?? "Exit full page")}
-          title={stepper.frame === "peek" ? "Open full page" : `${stepper.toggleLabel ?? "Exit full page"} (Esc)`}
+          aria-label={stepper.frame === "peek" ? candidatesWording.text("recordCornerControls.openFullPage") : (stepper.toggleLabel ?? candidatesWording.text("recordCornerControls.exitFullPage"))}
+          title={stepper.frame === "peek" ? candidatesWording.text("recordCornerControls.openFullPage") : candidatesWording.text("recordCornerControls.toggleLabelEsc", {
+            toggleLabel: stepper.toggleLabel ?? candidatesWording.text("recordCornerControls.exitFullPage"),
+          })}
           onClick={stepper.onToggleFrame}
           className={cn(CORNER_BUTTON, "ms-1")}
         >
