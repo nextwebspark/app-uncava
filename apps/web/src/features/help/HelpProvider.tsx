@@ -4,6 +4,7 @@ import { PanelCloseButton } from "../../components/ui/PanelCloseButton";
 import { SUPPORT_EMAIL } from "../../lib/links";
 import type { HelpSection } from "./lib/helpSection";
 import { latestUnseen } from "./lib/whatsNew";
+import { helpWording } from "./wording";
 
 // Its own chunk: the panel brings the Markdown renderer, which nothing else on first load needs.
 // A chunk that fails to load (a deploy replaced it, the network dropped) says so rather than leaving the ? dead.
@@ -59,16 +60,14 @@ export function HelpProvider({ children }: { children: ReactNode }) {
 
 function HelpUnavailable({ onClose }: { onClose: () => void }) {
   return (
-    <Drawer open onClose={onClose} label="Help">
+    <Drawer open onClose={onClose} label={helpWording.text("helpProvider.help")}>
       <PanelCloseButton onClose={onClose} />
       <div className="px-5 pt-5">
-        <h2 className="text-subhead font-semibold">Help couldn't load</h2>
+        <h2 className="text-subhead font-semibold">{helpWording.text("helpProvider.helpCouldntLoad")}</h2>
         <p className="mt-2 text-body text-u-text2">
-          Reload the page to try again, or write to{" "}
-          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-u-accent hover:underline">
-            {SUPPORT_EMAIL}
-          </a>
-          .
+          {helpWording.rich("helpProvider.reloadThePageToTry", { supportEmail: SUPPORT_EMAIL }, {
+            link: (chunks) => <a href={`mailto:${SUPPORT_EMAIL}`} className="text-u-accent hover:underline">{chunks}</a>,
+          })}
         </p>
       </div>
     </Drawer>

@@ -6,7 +6,7 @@ import { Button, Field, Input } from "../../../components/ui";
 import { ApiRequestError } from "../../../lib/apiClient";
 import { messageFor } from "../../../lib/errorCodes";
 import * as authApi from "../api/authApi";
-import { AUTH_LINK_CLASS, AuthShell, LegalFooter, SubmitError, UNREACHABLE_MESSAGE } from "../components/AuthShell";
+import { AUTH_LINK_CLASS, AuthShell, LegalFooter, SubmitError, unreachableMessage } from "../components/AuthShell";
 import { signInWithLabel } from "../components/OAuthButtons";
 import { loginEmailSchema, type LoginEmailValues } from "../schemas";
 import { useAuthProviders } from "../useAuthProviders";
@@ -34,26 +34,25 @@ export function SsoSignInPage() {
     try {
       await authApi.discoverSso(values.email);
     } catch (error) {
-      setFormError(error instanceof ApiRequestError ? messageFor(error) : UNREACHABLE_MESSAGE);
+      setFormError(error instanceof ApiRequestError ? messageFor(error) : unreachableMessage());
     }
   };
 
   return (
     <AuthShell
-      title="Sign in with SSO"
+      title={signInWording.text("ssoSignInPage.signInWithSso")}
       subtitle={signInWording.text("ssoSignInPage.enterYourWorkEmailWell")}
       footer={<LegalFooter />}
       accountPrompt={
         <>
-          New to Uncava?{" "}
-          <Link to="/signup" className={AUTH_LINK_CLASS}>
-            Sign up
-          </Link>
+          {signInWording.rich("common.newToUncavaLinkSign", {}, {
+            link: (chunks) => <Link to="/signup" className={AUTH_LINK_CLASS}>{chunks}</Link>,
+          })}
         </>
       }
     >
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <Field label="Work email" error={errors.email?.message}>
+        <Field label={signInWording.text("common.workEmail")} error={errors.email?.message}>
           <Input
             type="email"
             autoComplete="username"
@@ -65,14 +64,14 @@ export function SsoSignInPage() {
         </Field>
 
         <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-          Continue
+          {signInWording.text("ssoSignInPage.continue")}
         </Button>
         <SubmitError message={formError} />
       </form>
 
       <div className="mt-4 text-center">
         <Link to="/login" state={{ email: watch("email") }} className={AUTH_LINK_CLASS}>
-          {signInWithLabel(providers?.providers ?? [], "email", "Sign in with email")}
+          {signInWithLabel(providers?.providers ?? [], "email", signInWording.text("ssoSignInPage.signInWithEmail"))}
         </Link>
       </div>
     </AuthShell>

@@ -2,6 +2,7 @@ import { ApiRequestError } from "../../lib/apiClient";
 import { titleCase } from "../../lib/format";
 import type { WorkspaceVocabulary } from "../workspace/lib/vocabulary";
 import type { PendingInvitation } from "./api/types";
+import { signInWording } from "./wording";
 
 /**
  * Whether an invitation is to the workspace already open: a role on top of the membership held there — a client
@@ -23,8 +24,10 @@ export function invitationLabel(
   vocabulary: WorkspaceVocabulary,
 ): string {
   return isInvitationHere(invitation, currentWorkspaceId)
-    ? `Invited as ${invitationRoleWord(invitation, vocabulary)} here`
-    : `Invited to ${invitation.workspaceName}`;
+    ? signInWording.text("invitationLabel.invitedAsRoleHere", {
+      role: invitationRoleWord(invitation, vocabulary),
+    })
+    : signInWording.text("invitationLabel.invitedToWorkspaceName", { workspaceName: invitation.workspaceName });
 }
 
 /** Revoked, accepted elsewhere or lapsed since it was listed: the list is stale and should be read again. */

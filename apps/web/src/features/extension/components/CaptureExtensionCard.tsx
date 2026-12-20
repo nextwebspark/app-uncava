@@ -25,7 +25,7 @@ export function CaptureExtensionCard() {
       </span>
       <div className="min-w-[240px] flex-1">
         <h2 className="text-body font-semibold text-u-text">
-          {isInstalled ? "Connect UNCAVA Capture" : extensionWording.text("captureExtensionCard.installTitle")}
+          {isInstalled ? extensionWording.text("captureExtensionCard.connectUncavaCapture") : extensionWording.text("captureExtensionCard.installTitle")}
         </h2>
         <p className="mt-0.5 text-note text-u-text3">
           {extensionWording.text(isInstalled ? "captureExtensionCard.connectBody" : "captureExtensionCard.installBody")}
@@ -33,11 +33,11 @@ export function CaptureExtensionCard() {
       </div>
       <div className="flex items-center gap-2">
         <Button size="sm" onClick={isInstalled ? openCaptureConnectPage : openCaptureStoreListing}>
-          {isInstalled ? "Connect" : "Add to Chrome"}
+          {isInstalled ? extensionWording.text("captureExtensionCard.connect") : extensionWording.text("common.addToChrome")}
           {!isInstalled && <Icon d={ICONS.externalLink} size={12} />}
         </Button>
         <Button size="sm" variant="ghost" onClick={snooze}>
-          Not now
+          {extensionWording.text("captureExtensionCard.notNow")}
         </Button>
       </div>
     </section>

@@ -89,7 +89,7 @@ export function VerifyEmailPage() {
       <Card className="w-[400px] max-w-[94vw] text-center [animation-delay:60ms]">
         {state === "verifying" && (
           <>
-            <h1 className="text-[19px] font-semibold">Verifying your email…</h1>
+            <h1 className="text-[19px] font-semibold">{signInWording.text("verifyEmailPage.verifyingYourEmail")}</h1>
             <p className="mt-2 font-mono text-xs text-u-text3">{signInWording.text("verifyEmailPage.oneMoment")}</p>
           </>
         )}
@@ -102,13 +102,13 @@ export function VerifyEmailPage() {
               </svg>
             </div>
 
-            <h1 className="text-[19px] font-semibold">Email verified</h1>
+            <h1 className="text-[19px] font-semibold">{signInWording.text("verifyEmailPage.emailVerified")}</h1>
             <p className="mb-6 mt-2 font-mono text-xs text-u-text3">
               {signInWording.text("verifyEmailPage.yourAccountIsConfirmed")}
             </p>
 
             <Button className="w-full" onClick={handleContinue} disabled={continuing}>
-              {continuing ? "One moment…" : "Continue"}
+              {continuing ? signInWording.text("verifyEmailPage.oneMomentEllipsis") : signInWording.text("verifyEmailPage.continue")}
             </Button>
           </>
         )}
@@ -121,13 +121,13 @@ export function VerifyEmailPage() {
               </svg>
             </div>
 
-            <h1 className="text-[19px] font-semibold">Verification failed</h1>
+            <h1 className="text-[19px] font-semibold">{signInWording.text("verifyEmailPage.verificationFailed")}</h1>
             <p className="mb-6 mt-2 font-mono text-xs text-u-text3">{message}</p>
 
             <SendNewLink knownEmail={user?.email ?? null} />
 
             <Link to="/login" className="mt-4 inline-block text-note text-u-accent hover:underline">
-              Back to sign in
+              {signInWording.text("common.backToSignIn")}
             </Link>
           </>
         )}
@@ -185,10 +185,12 @@ function SendNewLink({ knownEmail }: { knownEmail: string | null }) {
       {sendFailed && <SendFailedNotice />}
       {knownEmail ? (
         <p className="mb-3 text-center text-note text-u-text2">
-          We&rsquo;ll send it to <span className="font-medium text-u-text">{knownEmail}</span>.
+          {signInWording.rich("verifyEmailPage.wellSendItToSpan", { knownEmail }, {
+            span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
+          })}
         </p>
       ) : (
-        <Field label="Your email" error={fieldError ?? undefined}>
+        <Field label={signInWording.text("verifyEmailPage.yourEmail")} error={fieldError ?? undefined}>
           <Input
             type="email"
             autoComplete="email"
@@ -200,7 +202,7 @@ function SendNewLink({ knownEmail }: { knownEmail: string | null }) {
         </Field>
       )}
       <Button type="submit" loading={sending} className="w-full">
-        Send a new link
+        {signInWording.text("verifyEmailPage.sendANewLink")}
       </Button>
     </form>
   );

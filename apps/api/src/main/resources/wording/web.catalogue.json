@@ -4621,11 +4621,60 @@
       "text": "What researchers see when they pick a template."
     },
     {
+      "key": "connectApp.consentFrame.loading",
+      "page": "Connect an app",
+      "area": "Consent frame",
+      "kind": "control",
+      "text": "Loading"
+    },
+    {
+      "key": "connectApp.consentOutcomes.aiAppsAreForYour",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "control",
+      "text": "AI apps are for your firm's staff"
+    },
+    {
       "key": "connectApp.consentOutcomes.anAiAppCanConnect",
       "page": "Connect an app",
       "area": "Consent outcomes",
       "kind": "description",
       "text": "An AI app can connect only once your email address is verified. Follow the link we sent you, then start the connection again from the app."
+    },
+    {
+      "key": "connectApp.consentOutcomes.backToUncava",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "control",
+      "text": "Back to Uncava"
+    },
+    {
+      "key": "connectApp.consentOutcomes.clientNameIsConnected",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "control",
+      "text": "{clientName} is connected"
+    },
+    {
+      "key": "connectApp.consentOutcomes.itAppearsInSettingsConnected",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "description",
+      "text": "It appears in Settings → Connected AI apps, where you can disconnect it at any time."
+    },
+    {
+      "key": "connectApp.consentOutcomes.itCanNowReadGrantedSummary",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "description",
+      "text": "It can now read {grantedSummary} in {workspaceName}. You can close this window."
+    },
+    {
+      "key": "connectApp.consentOutcomes.notConnected",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "control",
+      "text": "Not connected"
     },
     {
       "key": "connectApp.consentOutcomes.nothingWasSharedAndYou",
@@ -4635,11 +4684,32 @@
       "text": "Nothing was shared, and you were not sent anywhere. Start the connection again from the app."
     },
     {
+      "key": "connectApp.consentOutcomes.resendTheLink",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "control",
+      "text": "Resend the link"
+    },
+    {
+      "key": "connectApp.consentOutcomes.thisConnectionCantGoAhead",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "control",
+      "text": "This connection can't go ahead"
+    },
+    {
       "key": "connectApp.consentOutcomes.uncavaCouldntConnectAndIt",
       "page": "Connect an app",
       "area": "Consent outcomes",
       "kind": "description",
       "text": "Uncava couldn't connect {clientName}, and it can read nothing. Start the connection again from the app."
+    },
+    {
+      "key": "connectApp.consentOutcomes.verifyYourEmailFirst",
+      "page": "Connect an app",
+      "area": "Consent outcomes",
+      "kind": "control",
+      "text": "Verify your email first"
     },
     {
       "key": "connectApp.consentOutcomes.wasToldNoAndCan",
@@ -4654,6 +4724,83 @@
       "area": "Consent outcomes",
       "kind": "description",
       "text": "You're signed in as a client contact of {workspaceName}, so {clientName} can't connect on your behalf. The positions shared with you stay open in Uncava as usual."
+    },
+    {
+      "key": "connectApp.consentRequest.companies",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "control",
+      "text": "Companies"
+    },
+    {
+      "key": "connectApp.consentRequest.compensation",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "control",
+      "text": "Compensation"
+    },
+    {
+      "key": "connectApp.consentRequest.contactDetails",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "control",
+      "text": "Contact details"
+    },
+    {
+      "key": "connectApp.consentRequest.eachPositionsCompaniesInUniverse",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "description",
+      "text": "Each position's companies: in universe, shortlisted and declined."
+    },
+    {
+      "key": "connectApp.consentRequest.eachPositionsExecutivesProfileCompany",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "description",
+      "text": "Each position's executives: profile, company and status."
+    },
+    {
+      "key": "connectApp.consentRequest.executives",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "control",
+      "text": "Executives"
+    },
+    {
+      "key": "connectApp.consentRequest.genderNationalityAndLocalNational",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "control",
+      "text": "Gender, nationality and local-national status"
+    },
+    {
+      "key": "connectApp.consentRequest.genderNationalityAndLocalNationalStatus",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "description",
+      "text": "Gender, nationality and local-national status your team recorded."
+    },
+    {
+      "key": "connectApp.consentRequest.nothing",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "control",
+      "text": "nothing"
+    },
+    {
+      "key": "connectApp.consentRequest.positions",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "connectApp.consentRequest.registeredItself",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "control",
+      "text": "Registered itself"
     },
     {
       "key": "connectApp.consentRequest.theAppAskedForAccess",
@@ -4677,11 +4824,32 @@
       "text": "The app's request was incomplete or not one Uncava accepts."
     },
     {
+      "key": "connectApp.consentRequest.theirEmailsAndPhoneNumbers",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "description",
+      "text": "Their emails and phone numbers."
+    },
+    {
+      "key": "connectApp.consentRequest.theirSalaryBonusAllowancesAnd",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "description",
+      "text": "Their salary, bonus, allowances and incentives."
+    },
+    {
       "key": "connectApp.consentRequest.thisRequestHasExpiredOr",
       "page": "Connect an app",
       "area": "Consent request",
       "kind": "description",
       "text": "This request has expired or was already answered."
+    },
+    {
+      "key": "connectApp.consentRequest.titleStageTypeDatesAnd",
+      "page": "Connect an app",
+      "area": "Consent request",
+      "kind": "description",
+      "text": "Title, stage, type, dates and counts."
     },
     {
       "key": "connectApp.consentRequest.uncavaCouldntCompleteTheConnection",
@@ -4691,11 +4859,46 @@
       "text": "Uncava couldn't complete the connection. Try again in a moment."
     },
     {
+      "key": "connectApp.oAuthConsentPage.allow",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "Allow"
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.clientNameWantsToReadYour",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "{clientName} wants to read your Uncava data"
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.deny",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "Deny"
+    },
+    {
       "key": "connectApp.oAuthConsentPage.eitherWayYouGoBack",
       "page": "Connect an app",
       "area": "OAuth consent page",
       "kind": "description",
       "text": "Either way you go back to {redirectHost}."
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.itRegisteredItselfAndWill",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "description",
+      "text": "It registered itself and will send you back to <code>{redirectHost}</code>. Allow it only if you set it up yourself or your firm told you to."
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.notYou",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "Not you?"
     },
     {
       "key": "connectApp.oAuthConsentPage.readOnlyItCantAdd",
@@ -4705,11 +4908,74 @@
       "text": "Read-only: it can't add, change or delete anything. It reaches only the positions you can open today, and loses them when you do. Disconnect it any time in Settings → Connected AI apps."
     },
     {
+      "key": "connectApp.oAuthConsentPage.theApp",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "The app"
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.thisWorkspace",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "this workspace"
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.uncavaCantConfirmWhoMade",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "description",
+      "text": "Uncava can't confirm who made this app"
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.unverified",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "Unverified"
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.verified",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "Verified"
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.whatItCanRead",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "description",
+      "text": "What it can read"
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.workspace",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "control",
+      "text": "Workspace"
+    },
+    {
+      "key": "connectApp.scopeChoices.personalData",
+      "page": "Connect an app",
+      "area": "Scope choices",
+      "kind": "control",
+      "text": "Personal data"
+    },
+    {
       "key": "connectApp.workspacePicker.oneWorkspacePerConnectionConnect",
       "page": "Connect an app",
       "area": "Workspace picker",
       "kind": "description",
       "text": "One workspace per connection. Connect again to add another."
+    },
+    {
+      "key": "connectApp.workspacePicker.workspace",
+      "page": "Connect an app",
+      "area": "Workspace picker",
+      "kind": "control",
+      "text": "Workspace"
     },
     {
       "key": "contactLookup.contactDetailsDialog.aLookupFoundNoneType",
@@ -5053,6 +5319,13 @@
       "area": "Workspace dashboards page",
       "kind": "error",
       "text": "You may no longer have access to them, or the request failed. Reload the page, and ask an admin if it keeps happening."
+    },
+    {
+      "key": "docs.mcpGuidePage.docs",
+      "page": "Developer docs",
+      "area": "MCP guide page",
+      "kind": "control",
+      "text": "Docs"
     },
     {
       "key": "emailTemplates.emailTemplateEditor.colleaguesTemplateSharedWithTheWorkspace",
@@ -7365,11 +7638,25 @@
       "text": "Zoom isn't set up for your workspace. Ask an admin to set it up in Settings → Integrations."
     },
     {
+      "key": "extension.captureExtensionCard.connect",
+      "page": "Browser extension",
+      "area": "Capture extension card",
+      "kind": "control",
+      "text": "Connect"
+    },
+    {
       "key": "extension.captureExtensionCard.connectBody",
       "page": "Browser extension",
       "area": "Home: get the extension",
       "kind": "banner",
       "text": "The extension is installed. Connect it to this workspace once, and it is ready on every LinkedIn profile and company page."
+    },
+    {
+      "key": "extension.captureExtensionCard.connectUncavaCapture",
+      "page": "Browser extension",
+      "area": "Capture extension card",
+      "kind": "control",
+      "text": "Connect UNCAVA Capture"
     },
     {
       "key": "extension.captureExtensionCard.installBody",
@@ -7386,11 +7673,39 @@
       "text": "Save executives from LinkedIn in one click"
     },
     {
+      "key": "extension.captureExtensionCard.notNow",
+      "page": "Browser extension",
+      "area": "Capture extension card",
+      "kind": "control",
+      "text": "Not now"
+    },
+    {
       "key": "extension.captureExtensionHint.pipelineEmpty",
       "page": "Browser extension",
       "area": "Pipeline view",
       "kind": "empty-state",
       "text": "Reading profiles on LinkedIn? Save them here in one click with UNCAVA Capture."
+    },
+    {
+      "key": "extension.common.addToChrome",
+      "page": "Browser extension",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add to Chrome"
+    },
+    {
+      "key": "extension.extensionConnectPage.connectingUncavaCapture",
+      "page": "Browser extension",
+      "area": "Extension connect page",
+      "kind": "control",
+      "text": "Connecting Uncava Capture…"
+    },
+    {
+      "key": "extension.extensionConnectPage.couldNotConnectTheExtension",
+      "page": "Browser extension",
+      "area": "Extension connect page",
+      "kind": "control",
+      "text": "Could not connect the extension"
     },
     {
       "key": "extension.extensionConnectPage.couldNotReachTheExtension",
@@ -7400,11 +7715,25 @@
       "text": "This page could not reach Uncava Capture. Add it from the Chrome Web Store, then come back and try again. If it is already installed, check it is turned on at chrome://extensions."
     },
     {
+      "key": "extension.extensionConnectPage.extensionNotDetected",
+      "page": "Browser extension",
+      "area": "Extension connect page",
+      "kind": "control",
+      "text": "Extension not detected"
+    },
+    {
       "key": "extension.extensionConnectPage.handingTheSessionToThe",
       "page": "Browser extension",
       "area": "Extension connect page",
       "kind": "description",
       "text": "Handing the session to the extension."
+    },
+    {
+      "key": "extension.extensionConnectPage.itAppearsInSettingsActive",
+      "page": "Browser extension",
+      "area": "Extension connect page",
+      "kind": "description",
+      "text": "It appears in Settings → Active sessions as <span>Uncava Capture</span>, and you can end it there at any time without signing out of this browser."
     },
     {
       "key": "extension.extensionConnectPage.theWorkspaceCouldNotCreate",
@@ -7421,11 +7750,431 @@
       "text": "Too many attempts to connect the extension. Try again in an hour."
     },
     {
+      "key": "extension.extensionConnectPage.tryAgain",
+      "page": "Browser extension",
+      "area": "Extension connect page",
+      "kind": "control",
+      "text": "Try again"
+    },
+    {
+      "key": "extension.extensionConnectPage.uncavaCaptureIsConnected",
+      "page": "Browser extension",
+      "area": "Extension connect page",
+      "kind": "control",
+      "text": "Uncava Capture is connected"
+    },
+    {
       "key": "extension.extensionConnectPage.youCanCloseThisTab",
       "page": "Browser extension",
       "area": "Extension connect page",
       "kind": "description",
       "text": "You can close this tab. Open the extension from your toolbar, or press ⌥⇧L, on any company page to capture it into a mandate."
+    },
+    {
+      "key": "help.articles.addCompaniesAndExecutivesStraight",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Add companies and executives straight from LinkedIn."
+    },
+    {
+      "key": "help.articles.askAnAiAppAbout",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Ask an AI app about your positions."
+    },
+    {
+      "key": "help.articles.bringALongListYou",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Bring a long list you already have into a position."
+    },
+    {
+      "key": "help.articles.connectClaudeChatGPTOrCursor",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "Connect Claude, ChatGPT or Cursor"
+    },
+    {
+      "key": "help.articles.connectYourMailboxAndSend",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Connect your mailbox and send sequences that stop on a reply."
+    },
+    {
+      "key": "help.articles.decideAboutCompaniesAndKeep",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Decide about companies and keep a record of why."
+    },
+    {
+      "key": "help.articles.everyoneInConversationOneExecutives",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Everyone in conversation, one executive's history, and writing from it."
+    },
+    {
+      "key": "help.articles.filterTheMarket",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "Filter the market"
+    },
+    {
+      "key": "help.articles.findExecutives",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "Find executives"
+    },
+    {
+      "key": "help.articles.findTargetCompaniesOnStrategy",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Find target companies on Strategy and add them to a position."
+    },
+    {
+      "key": "help.articles.importASpreadsheet",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "Import a spreadsheet"
+    },
+    {
+      "key": "help.articles.inUniverseShortlistedAndDeclined",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "In universe, Shortlisted and Declined"
+    },
+    {
+      "key": "help.articles.letUncavaMapThePeople",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Let Uncava map the people at your target companies."
+    },
+    {
+      "key": "help.articles.outreachAndYourMailbox",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "Outreach and your mailbox"
+    },
+    {
+      "key": "help.articles.positionUniverseExecutiveCandidateAnd",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "description",
+      "text": "Position, universe, executive, candidate and the rest."
+    },
+    {
+      "key": "help.articles.theWordsUncavaUses",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "The words Uncava uses"
+    },
+    {
+      "key": "help.articles.uncavaCaptureForChrome",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "Uncava Capture for Chrome"
+    },
+    {
+      "key": "help.articles.workYourConversations",
+      "page": "Help",
+      "area": "Articles",
+      "kind": "control",
+      "text": "Work your conversations"
+    },
+    {
+      "key": "help.helpPanel.articles",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Articles"
+    },
+    {
+      "key": "help.helpPanel.closeAMenuDialogOr",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "description",
+      "text": "Close a menu, dialog or panel"
+    },
+    {
+      "key": "help.helpPanel.contactSupport",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Contact support"
+    },
+    {
+      "key": "help.helpPanel.esc",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Esc"
+    },
+    {
+      "key": "help.helpPanel.help",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Help"
+    },
+    {
+      "key": "help.helpPanel.helpForThisPage",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Help for this page"
+    },
+    {
+      "key": "help.helpPanel.keyboardShortcuts",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Keyboard shortcuts"
+    },
+    {
+      "key": "help.helpPanel.moreArticles",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "More articles"
+    },
+    {
+      "key": "help.helpPanel.moveThroughTheWorkspaceAnd",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "description",
+      "text": "Move through the workspace and account menus"
+    },
+    {
+      "key": "help.helpPanel.nothingFound",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Nothing found"
+    },
+    {
+      "key": "help.helpPanel.openHelp",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "description",
+      "text": "Open Help"
+    },
+    {
+      "key": "help.helpPanel.opensInANewTab",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "(opens in a new tab)"
+    },
+    {
+      "key": "help.helpPanel.results",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Results"
+    },
+    {
+      "key": "help.helpPanel.saveOrSendInMost",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "description",
+      "text": "Save or send, in most forms"
+    },
+    {
+      "key": "help.helpPanel.searchHelp",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Search help"
+    },
+    {
+      "key": "help.helpPanel.showMore",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Show {count} more"
+    },
+    {
+      "key": "help.helpPanel.tryOtherWordsOrLink",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "dialog",
+      "text": "Try other words, or <link>ask Uncava support</link>."
+    },
+    {
+      "key": "help.helpPanel.versionAppVersion",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "Version {appVersion}"
+    },
+    {
+      "key": "help.helpPanel.whatsNew",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "What's new"
+    },
+    {
+      "key": "help.helpProvider.help",
+      "page": "Help",
+      "area": "Help provider",
+      "kind": "control",
+      "text": "Help"
+    },
+    {
+      "key": "help.helpProvider.helpCouldntLoad",
+      "page": "Help",
+      "area": "Help provider",
+      "kind": "control",
+      "text": "Help couldn't load"
+    },
+    {
+      "key": "help.helpProvider.reloadThePageToTry",
+      "page": "Help",
+      "area": "Help provider",
+      "kind": "dialog",
+      "text": "Reload the page to try again, or write to <link>{supportEmail}</link>."
+    },
+    {
+      "key": "help.whatsNew.aCardLandsExactlyWhere",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "A card lands exactly where you drop it, cards reorder within a column, and the chosen stage is clearly marked."
+    },
+    {
+      "key": "help.whatsNew.aFasterStrategyAssistant",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "A faster Strategy assistant"
+    },
+    {
+      "key": "help.whatsNew.aNextActionIsNow",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "A next action is now a task with an owner and a due date, listed in My tasks. @mention a colleague in a note, and the bell tells you when a task is yours, falls due, or an executive replies."
+    },
+    {
+      "key": "help.whatsNew.askTheStrategyAssistantTo",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "Ask the Strategy assistant to rank and tier the companies in your universe by how well they fit the role."
+    },
+    {
+      "key": "help.whatsNew.aSmootherPipelineBoard",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "A smoother Pipeline board"
+    },
+    {
+      "key": "help.whatsNew.betterBriefsFromAPosition",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "Better briefs from a position description"
+    },
+    {
+      "key": "help.whatsNew.clearerFormErrors",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "Clearer form errors"
+    },
+    {
+      "key": "help.whatsNew.helpRightWhereYouAre",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "Help, right where you are"
+    },
+    {
+      "key": "help.whatsNew.pressAnywhereForArticlesAbout",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "Press ? anywhere for articles about the page you're on, keyboard shortcuts and a way to reach us."
+    },
+    {
+      "key": "help.whatsNew.rankCompaniesAgainstTheBrief",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "Rank companies against the brief"
+    },
+    {
+      "key": "help.whatsNew.readingADescriptionGivesCompetency",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "Reading a description gives competency weights that add up to 100, and keeps a mandate reason only where the document states one."
+    },
+    {
+      "key": "help.whatsNew.setTheStagesAndStatuses",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "Set the stages and statuses your workspace uses, and work a position's executives on its new Pipeline page."
+    },
+    {
+      "key": "help.whatsNew.settingsPipelineStagesFoldsEach",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "Settings → Pipeline stages folds each stage into one row that opens onto its statuses; drag stages and statuses by the handle to reorder them."
+    },
+    {
+      "key": "help.whatsNew.tasksMentionsAndNotifications",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "Tasks, @mentions and notifications"
+    },
+    {
+      "key": "help.whatsNew.theAssistantAnswersNoticeablyQuicker",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "The assistant answers noticeably quicker and no longer gives up on a long question."
+    },
+    {
+      "key": "help.whatsNew.tidierPipelineStages",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "Tidier pipeline stages"
+    },
+    {
+      "key": "help.whatsNew.whenSomethingCantBeSaved",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "description",
+      "text": "When something can't be saved, the message now names the field to fix."
+    },
+    {
+      "key": "help.whatsNew.yourOwnPipelineOnA",
+      "page": "Help",
+      "area": "Whats new",
+      "kind": "control",
+      "text": "Your own pipeline, on a board"
     },
     {
       "key": "home.homePage.aNewWorkspaceReadyTo",
@@ -13469,11 +14218,53 @@
       "text": "Uncava sends from your own address and adds the signature itself."
     },
     {
+      "key": "signIn.acceptInvitePage.accept",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Accept"
+    },
+    {
+      "key": "signIn.acceptInvitePage.acceptInvitation",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Accept invitation"
+    },
+    {
+      "key": "signIn.acceptInvitePage.acceptJoin",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Accept & join"
+    },
+    {
       "key": "signIn.acceptInvitePage.askAnAdminToSend",
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "description",
       "text": "Ask an admin to send you another."
+    },
+    {
+      "key": "signIn.acceptInvitePage.asRole",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "as {role}"
+    },
+    {
+      "key": "signIn.acceptInvitePage.checkingYourInvitation",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Checking your invitation…"
+    },
+    {
+      "key": "signIn.acceptInvitePage.confirmationLinkSent",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Confirmation link sent"
     },
     {
       "key": "signIn.acceptInvitePage.confirmFirstOpenTheLink",
@@ -13497,11 +14288,74 @@
       "text": "Continue with the account for {email}, the address this invitation was sent to."
     },
     {
+      "key": "signIn.acceptInvitePage.emailAlreadyHasAnAccount",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "description",
+      "text": "{email} already has an account. <link>Log in to accept →</link><span>Never set a password, or forgotten it? <link2>Reset it</link2>, then accept.</span>"
+    },
+    {
+      "key": "signIn.acceptInvitePage.inviterInvitedYouAs",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "{inviter} invited you as {role}"
+    },
+    {
       "key": "signIn.acceptInvitePage.itMayHaveAlreadyBeen",
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "description",
       "text": "It may have already been used, or been revoked. Ask an admin to send you another."
+    },
+    {
+      "key": "signIn.acceptInvitePage.joinWorkspaceName",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Join {workspaceName}"
+    },
+    {
+      "key": "signIn.acceptInvitePage.loading",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Loading"
+    },
+    {
+      "key": "signIn.acceptInvitePage.noInvitation",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "No invitation"
+    },
+    {
+      "key": "signIn.acceptInvitePage.oneStepLeft",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "one step left"
+    },
+    {
+      "key": "signIn.acceptInvitePage.password",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Password"
+    },
+    {
+      "key": "signIn.acceptInvitePage.sendTheConfirmationLinkAgain",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Send the confirmation link again"
+    },
+    {
+      "key": "signIn.acceptInvitePage.signOutAndSwitchAccount",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "Sign out and switch account"
     },
     {
       "key": "signIn.acceptInvitePage.theAddressYourInvitationWas",
@@ -13518,11 +14372,25 @@
       "text": "The address your invitation was sent to."
     },
     {
+      "key": "signIn.acceptInvitePage.thisInvitationHasExpired",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "This invitation has expired"
+    },
+    {
       "key": "signIn.acceptInvitePage.thisInvitationIsForBut",
       "page": "Sign-in",
       "area": "Accept invite page",
       "kind": "description",
       "text": "This invitation is for {invitedEmail}, but you are signed in as {signedInEmail}. Sign out, then sign in as {invitedEmail} — with Google or LinkedIn, choose that account."
+    },
+    {
+      "key": "signIn.acceptInvitePage.thisInvitationIsNoLonger",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "This invitation is no longer valid"
     },
     {
       "key": "signIn.acceptInvitePage.thisLinkIsMissingIts",
@@ -13553,6 +14421,174 @@
       "text": "You'll be in as soon as you accept."
     },
     {
+      "key": "signIn.acceptInvitePage.youWereInvitedAs",
+      "page": "Sign-in",
+      "area": "Accept invite page",
+      "kind": "control",
+      "text": "You were invited as {role}"
+    },
+    {
+      "key": "signIn.authShell.byContinuingYouAgreeTo",
+      "page": "Sign-in",
+      "area": "Auth shell",
+      "kind": "description",
+      "text": "By continuing, you agree to the <link>Terms of Service</link> and <link2>Privacy Policy</link2>."
+    },
+    {
+      "key": "signIn.authShell.couldNotReachUncava",
+      "page": "Sign-in",
+      "area": "Auth shell",
+      "kind": "error",
+      "text": "Could not reach Uncava. Check your connection and try again."
+    },
+    {
+      "key": "signIn.common.acceptAndContinue",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Accept and continue"
+    },
+    {
+      "key": "signIn.common.backToSignIn",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Back to sign in"
+    },
+    {
+      "key": "signIn.common.confirmPassword",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Confirm password"
+    },
+    {
+      "key": "signIn.common.fullName",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Full name"
+    },
+    {
+      "key": "signIn.common.fullNamePlaceholder",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Yara Haddad"
+    },
+    {
+      "key": "signIn.common.newToUncavaLinkSign",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "description",
+      "text": "New to Uncava? <link>Sign up</link>"
+    },
+    {
+      "key": "signIn.common.passwordPlaceholder",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "8+ characters"
+    },
+    {
+      "key": "signIn.common.reEnterYourPassword",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Re-enter your password"
+    },
+    {
+      "key": "signIn.common.signOut",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Sign out"
+    },
+    {
+      "key": "signIn.common.workEmail",
+      "page": "Sign-in",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Work email"
+    },
+    {
+      "key": "signIn.dpaUpdateSheet.acceptTheDataProcessingAgreement",
+      "page": "Sign-in",
+      "area": "DPA update sheet",
+      "kind": "control",
+      "text": "Accept the Data Processing Agreement"
+    },
+    {
+      "key": "signIn.dpaUpdateSheet.asAnAdminAcceptIt",
+      "page": "Sign-in",
+      "area": "DPA update sheet",
+      "kind": "dialog",
+      "text": "As an admin, accept it for {firm} to keep using this workspace."
+    },
+    {
+      "key": "signIn.dpaUpdateSheet.iAcceptTheDataProcessing",
+      "page": "Sign-in",
+      "area": "DPA update sheet",
+      "kind": "dialog",
+      "text": "I accept the Data Processing Agreement on behalf of this organization."
+    },
+    {
+      "key": "signIn.dpaUpdateSheet.onlyAdminsAreAskedYour",
+      "page": "Sign-in",
+      "area": "DPA update sheet",
+      "kind": "dialog",
+      "text": "Only admins are asked. Your colleagues keep working as usual."
+    },
+    {
+      "key": "signIn.dpaUpdateSheet.readTheDataProcessingAgreement",
+      "page": "Sign-in",
+      "area": "DPA update sheet",
+      "kind": "dialog",
+      "text": "Read the Data Processing Agreement<span> (opens in a new tab)</span>"
+    },
+    {
+      "key": "signIn.dpaUpdateSheet.yourFirm",
+      "page": "Sign-in",
+      "area": "DPA update sheet",
+      "kind": "control",
+      "text": "Your firm"
+    },
+    {
+      "key": "signIn.forgotPasswordPage.checkYourInbox",
+      "page": "Sign-in",
+      "area": "Forgot password page",
+      "kind": "control",
+      "text": "Check your inbox"
+    },
+    {
+      "key": "signIn.forgotPasswordPage.ifAnAccountExistsFor",
+      "page": "Sign-in",
+      "area": "Forgot password page",
+      "kind": "description",
+      "text": "If an account exists for <span>{sentTo}</span>, a reset link is on its way. It expires in 30 minutes."
+    },
+    {
+      "key": "signIn.forgotPasswordPage.rememberedItLinkBackTo",
+      "page": "Sign-in",
+      "area": "Forgot password page",
+      "kind": "description",
+      "text": "Remembered it? <link>Back to sign in</link>"
+    },
+    {
+      "key": "signIn.forgotPasswordPage.resetYourPassword",
+      "page": "Sign-in",
+      "area": "Forgot password page",
+      "kind": "control",
+      "text": "Reset your password"
+    },
+    {
+      "key": "signIn.forgotPasswordPage.sendResetLink",
+      "page": "Sign-in",
+      "area": "Forgot password page",
+      "kind": "control",
+      "text": "Send reset link"
+    },
+    {
       "key": "signIn.forgotPasswordPage.wellEmailYouALink",
       "page": "Sign-in",
       "area": "Forgot password page",
@@ -13560,11 +14596,116 @@
       "text": "We’ll email you a link to choose a new one."
     },
     {
+      "key": "signIn.invitationLabel.invitedAsRoleHere",
+      "page": "Sign-in",
+      "area": "Invitation label",
+      "kind": "control",
+      "text": "Invited as {role} here"
+    },
+    {
+      "key": "signIn.invitationLabel.invitedToWorkspaceName",
+      "page": "Sign-in",
+      "area": "Invitation label",
+      "kind": "control",
+      "text": "Invited to {workspaceName}"
+    },
+    {
+      "key": "signIn.legalConsent.iAgreeToTheLink",
+      "page": "Sign-in",
+      "area": "Legal consent",
+      "kind": "description",
+      "text": "I agree to the <link>Terms<span> (opens in a new tab)</span></link> and the <link2>Privacy Policy<span2> (opens in a new tab)</span2></link2>."
+    },
+    {
+      "key": "signIn.loginPage.continue",
+      "page": "Sign-in",
+      "area": "Login page",
+      "kind": "control",
+      "text": "Continue"
+    },
+    {
+      "key": "signIn.loginPage.continueWithSso",
+      "page": "Sign-in",
+      "area": "Login page",
+      "kind": "control",
+      "text": "Continue with SSO"
+    },
+    {
+      "key": "signIn.loginPage.executiveSearchWorkspace",
+      "page": "Sign-in",
+      "area": "Login page",
+      "kind": "control",
+      "text": "Executive search workspace"
+    },
+    {
+      "key": "signIn.loginPage.forgotPassword",
+      "page": "Sign-in",
+      "area": "Login page",
+      "kind": "control",
+      "text": "Forgot password?"
+    },
+    {
+      "key": "signIn.loginPage.password",
+      "page": "Sign-in",
+      "area": "Login page",
+      "kind": "control",
+      "text": "Password"
+    },
+    {
+      "key": "signIn.loginPage.signIn",
+      "page": "Sign-in",
+      "area": "Login page",
+      "kind": "control",
+      "text": "Sign in"
+    },
+    {
+      "key": "signIn.loginPage.signInAnotherWay",
+      "page": "Sign-in",
+      "area": "Login page",
+      "kind": "control",
+      "text": "Sign in another way"
+    },
+    {
+      "key": "signIn.loginPage.signInToUncava",
+      "page": "Sign-in",
+      "area": "Login page",
+      "kind": "control",
+      "text": "Sign in to Uncava"
+    },
+    {
       "key": "signIn.loginPage.yourAccountWasDeleted",
       "page": "Sign-in",
       "area": "Login page",
       "kind": "description",
       "text": "Your account was deleted."
+    },
+    {
+      "key": "signIn.oAuthButtons.continueWithLabel",
+      "page": "Sign-in",
+      "area": "OAuth buttons",
+      "kind": "control",
+      "text": "Continue with {label}"
+    },
+    {
+      "key": "signIn.oAuthButtons.or",
+      "page": "Sign-in",
+      "area": "OAuth buttons",
+      "kind": "control",
+      "text": "or"
+    },
+    {
+      "key": "signIn.oAuthButtons.signInWithProvidersOrEmail",
+      "page": "Sign-in",
+      "area": "OAuth buttons",
+      "kind": "control",
+      "text": "Sign in with {providers} or email"
+    },
+    {
+      "key": "signIn.oAuthButtons.signInWithProvidersOrSso",
+      "page": "Sign-in",
+      "area": "OAuth buttons",
+      "kind": "control",
+      "text": "Sign in with {providers} or SSO"
     },
     {
       "key": "signIn.oAuthCallbackPage.signingYouIn",
@@ -13623,6 +14764,41 @@
       "text": "Your provider reports that address as unverified. Verify it with them, then try again."
     },
     {
+      "key": "signIn.passwordInput.hideWhatYouTyped",
+      "page": "Sign-in",
+      "area": "Password input",
+      "kind": "control",
+      "text": "Hide what you typed"
+    },
+    {
+      "key": "signIn.passwordInput.showWhatYouTyped",
+      "page": "Sign-in",
+      "area": "Password input",
+      "kind": "control",
+      "text": "Show what you typed"
+    },
+    {
+      "key": "signIn.providerTermsPage.backToSignUp",
+      "page": "Sign-in",
+      "area": "Provider terms page",
+      "kind": "control",
+      "text": "Back to sign up"
+    },
+    {
+      "key": "signIn.providerTermsPage.cancel",
+      "page": "Sign-in",
+      "area": "Provider terms page",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "signIn.providerTermsPage.createAccount",
+      "page": "Sign-in",
+      "area": "Provider terms page",
+      "kind": "control",
+      "text": "Create account"
+    },
+    {
       "key": "signIn.providerTermsPage.createYourAccountWith",
       "page": "Sign-in",
       "area": "Provider terms page",
@@ -13630,11 +14806,81 @@
       "text": "Create your account with {providerLabel}"
     },
     {
+      "key": "signIn.providerTermsPage.loading",
+      "page": "Sign-in",
+      "area": "Provider terms page",
+      "kind": "control",
+      "text": "Loading"
+    },
+    {
+      "key": "signIn.providerTermsPage.oneMoreStep",
+      "page": "Sign-in",
+      "area": "Provider terms page",
+      "kind": "control",
+      "text": "One more step"
+    },
+    {
+      "key": "signIn.providerTermsPage.thisSignUpHasExpired",
+      "page": "Sign-in",
+      "area": "Provider terms page",
+      "kind": "control",
+      "text": "This sign-up has expired"
+    },
+    {
+      "key": "signIn.providerTermsPage.tryAgain",
+      "page": "Sign-in",
+      "area": "Provider terms page",
+      "kind": "control",
+      "text": "Try again"
+    },
+    {
+      "key": "signIn.resetPasswordPage.chooseANewPassword",
+      "page": "Sign-in",
+      "area": "Reset password page",
+      "kind": "control",
+      "text": "Choose a new password"
+    },
+    {
+      "key": "signIn.resetPasswordPage.newPassword",
+      "page": "Sign-in",
+      "area": "Reset password page",
+      "kind": "control",
+      "text": "New password"
+    },
+    {
+      "key": "signIn.resetPasswordPage.requestANewLink",
+      "page": "Sign-in",
+      "area": "Reset password page",
+      "kind": "control",
+      "text": "Request a new link"
+    },
+    {
       "key": "signIn.resetPasswordPage.resetLinksWorkOnceAnd",
       "page": "Sign-in",
       "area": "Reset password page",
       "kind": "description",
       "text": "Reset links work once and expire after 30 minutes. Request a fresh one — it only takes a moment."
+    },
+    {
+      "key": "signIn.resetPasswordPage.setPasswordAndSignIn",
+      "page": "Sign-in",
+      "area": "Reset password page",
+      "kind": "control",
+      "text": "Set password and sign in"
+    },
+    {
+      "key": "signIn.resetPasswordPage.thisLinkHasExpiredOr",
+      "page": "Sign-in",
+      "area": "Reset password page",
+      "kind": "control",
+      "text": "This link has expired or was already used"
+    },
+    {
+      "key": "signIn.resetPasswordPage.thisLinkIsIncomplete",
+      "page": "Sign-in",
+      "area": "Reset password page",
+      "kind": "control",
+      "text": "This link is incomplete"
     },
     {
       "key": "signIn.resetPasswordPage.useAtLeastEightCharacters",
@@ -13649,6 +14895,160 @@
       "area": "Reset password page",
       "kind": "description",
       "text": "You’ll be signed in as soon as it’s set."
+    },
+    {
+      "key": "signIn.schemas.alreadyListedAbove",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Already listed above"
+    },
+    {
+      "key": "signIn.schemas.chooseWhoYouHireFor",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Choose who you hire for"
+    },
+    {
+      "key": "signIn.schemas.enterA6DigitCode",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Enter a 6-digit code or a recovery code"
+    },
+    {
+      "key": "signIn.schemas.enterARecoveryCodeLike",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Enter a recovery code, like ABCD-EFGH-IJKL-MNOP"
+    },
+    {
+      "key": "signIn.schemas.enterThe6DigitCode",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Enter the 6-digit code from your authenticator app"
+    },
+    {
+      "key": "signIn.schemas.enterYourEmail",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Enter your email"
+    },
+    {
+      "key": "signIn.schemas.enterYourFullName",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Enter your full name"
+    },
+    {
+      "key": "signIn.schemas.enterYourOrganizationsName",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Enter your organization's name"
+    },
+    {
+      "key": "signIn.schemas.enterYourPassword",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Enter your password"
+    },
+    {
+      "key": "signIn.schemas.enterYourWorkEmail",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Enter your work email"
+    },
+    {
+      "key": "signIn.schemas.includeAtLeastOneNumber",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Include at least one number"
+    },
+    {
+      "key": "signIn.schemas.reEnterYourPassword",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Re-enter your password"
+    },
+    {
+      "key": "signIn.schemas.thatNameIsTooLong",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "That name is too long"
+    },
+    {
+      "key": "signIn.schemas.thosePasswordsDontMatch",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Those passwords don't match"
+    },
+    {
+      "key": "signIn.schemas.useAtLeast8Characters",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Use at least 8 characters"
+    },
+    {
+      "key": "signIn.schemas.useAtMost72Characters",
+      "page": "Sign-in",
+      "area": "Schemas",
+      "kind": "error",
+      "text": "Use at most 72 characters — fewer if they are accented or emoji"
+    },
+    {
+      "key": "signIn.sendFailedNotice.weCouldntSendTheEmail",
+      "page": "Sign-in",
+      "area": "Send failed notice",
+      "kind": "description",
+      "text": "We couldn’t send the email. Try again, or <link>contact Uncava support</link>."
+    },
+    {
+      "key": "signIn.signupPage.alreadyHaveAnAccountLink",
+      "page": "Sign-in",
+      "area": "Signup page",
+      "kind": "description",
+      "text": "Already have an account? <link>Sign in</link>"
+    },
+    {
+      "key": "signIn.signupPage.continue",
+      "page": "Sign-in",
+      "area": "Signup page",
+      "kind": "control",
+      "text": "Continue"
+    },
+    {
+      "key": "signIn.signupPage.createYourAccount",
+      "page": "Sign-in",
+      "area": "Signup page",
+      "kind": "control",
+      "text": "Create your account"
+    },
+    {
+      "key": "signIn.signupPage.logInInstead",
+      "page": "Sign-in",
+      "area": "Signup page",
+      "kind": "control",
+      "text": "Log in instead →"
+    },
+    {
+      "key": "signIn.signupPage.password",
+      "page": "Sign-in",
+      "area": "Signup page",
+      "kind": "control",
+      "text": "Password"
     },
     {
       "key": "signIn.signupPage.stepOneYourDetails",
@@ -13672,11 +15072,67 @@
       "text": "Your company domain — not a personal address."
     },
     {
+      "key": "signIn.signupVerifyStepPage.changeEmail",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "Change email"
+    },
+    {
+      "key": "signIn.signupVerifyStepPage.checking",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "Checking…"
+    },
+    {
+      "key": "signIn.signupVerifyStepPage.confirmYourEmail",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "Confirm your email"
+    },
+    {
+      "key": "signIn.signupVerifyStepPage.iveConfirmedIt",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "I've confirmed it"
+    },
+    {
+      "key": "signIn.signupVerifyStepPage.resendAgainInCooldownS",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "Resend again in {cooldown}s"
+    },
+    {
+      "key": "signIn.signupVerifyStepPage.resendTheLink",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "Resend the link"
+    },
+    {
+      "key": "signIn.signupVerifyStepPage.sending",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "Sending…"
+    },
+    {
       "key": "signIn.signupVerifyStepPage.sentToItCanTake",
       "page": "Sign-in",
       "area": "Signup verify step page",
       "kind": "description",
       "text": "Sent to {email} — it can take a minute. Check spam and promotions."
+    },
+    {
+      "key": "signIn.signupVerifyStepPage.signingOut",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "Signing out…"
     },
     {
       "key": "signIn.signupVerifyStepPage.stepTwoCheckYourInbox",
@@ -13693,6 +15149,20 @@
       "text": "We haven’t seen the click yet. Open the newest email from Uncava — older links stop working."
     },
     {
+      "key": "signIn.signupVerifyStepPage.weSentALinkTo",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "description",
+      "text": "We sent a link to <span>{email}</span>. Open it and you will be signed in and brought straight to the next step — here, or in whichever browser opens the link."
+    },
+    {
+      "key": "signIn.signupVerifyStepPage.wrongAddress",
+      "page": "Sign-in",
+      "area": "Signup verify step page",
+      "kind": "control",
+      "text": "Wrong address?"
+    },
+    {
       "key": "signIn.signupVerifyStepPage.yourEmailDomainIsHow",
       "page": "Sign-in",
       "area": "Signup verify step page",
@@ -13700,11 +15170,95 @@
       "text": "Your email domain is how we know which firm you work at — so we confirm it before creating anything in that firm’s name."
     },
     {
+      "key": "signIn.ssoSignInPage.continue",
+      "page": "Sign-in",
+      "area": "SSO sign in page",
+      "kind": "control",
+      "text": "Continue"
+    },
+    {
       "key": "signIn.ssoSignInPage.enterYourWorkEmailWell",
       "page": "Sign-in",
       "area": "SSO sign in page",
       "kind": "description",
       "text": "Enter your work email. We'll take you to your organisation's sign-in page."
+    },
+    {
+      "key": "signIn.ssoSignInPage.signInWithEmail",
+      "page": "Sign-in",
+      "area": "SSO sign in page",
+      "kind": "control",
+      "text": "Sign in with email"
+    },
+    {
+      "key": "signIn.ssoSignInPage.signInWithSso",
+      "page": "Sign-in",
+      "area": "SSO sign in page",
+      "kind": "control",
+      "text": "Sign in with SSO"
+    },
+    {
+      "key": "signIn.stepper.account",
+      "page": "Sign-in",
+      "area": "Stepper",
+      "kind": "control",
+      "text": "Account"
+    },
+    {
+      "key": "signIn.stepper.organization",
+      "page": "Sign-in",
+      "area": "Stepper",
+      "kind": "control",
+      "text": "Organization"
+    },
+    {
+      "key": "signIn.stepper.signupProgress",
+      "page": "Sign-in",
+      "area": "Stepper",
+      "kind": "control",
+      "text": "Signup progress"
+    },
+    {
+      "key": "signIn.stepper.verify",
+      "page": "Sign-in",
+      "area": "Stepper",
+      "kind": "control",
+      "text": "Verify"
+    },
+    {
+      "key": "signIn.termsUpdateSheet.termsChanged",
+      "page": "Sign-in",
+      "area": "Terms update sheet",
+      "kind": "dialog",
+      "text": "Our Terms and Privacy Policy changed. Read what changed, then accept them to keep using Uncava."
+    },
+    {
+      "key": "signIn.termsUpdateSheet.termsChangedOn",
+      "page": "Sign-in",
+      "area": "Terms update sheet",
+      "kind": "dialog",
+      "text": "Our Terms and Privacy Policy changed on {changedOn}. Read what changed, then accept them to keep using Uncava."
+    },
+    {
+      "key": "signIn.termsUpdateSheet.weveUpdatedOurTerms",
+      "page": "Sign-in",
+      "area": "Terms update sheet",
+      "kind": "control",
+      "text": "We've updated our terms"
+    },
+    {
+      "key": "signIn.termsUpdateSheet.whatChangedSpanOpensIn",
+      "page": "Sign-in",
+      "area": "Terms update sheet",
+      "kind": "dialog",
+      "text": "What changed<span> (opens in a new tab)</span>"
+    },
+    {
+      "key": "signIn.twoFactorChallengePage.code",
+      "page": "Sign-in",
+      "area": "Two factor challenge page",
+      "kind": "control",
+      "text": "Code"
     },
     {
       "key": "signIn.twoFactorChallengePage.couldNotReachUncavaCheck",
@@ -13728,11 +15282,67 @@
       "text": "Enter the 6-digit code from your authenticator app."
     },
     {
+      "key": "signIn.twoFactorChallengePage.recoveryCode",
+      "page": "Sign-in",
+      "area": "Two factor challenge page",
+      "kind": "control",
+      "text": "Recovery code"
+    },
+    {
+      "key": "signIn.twoFactorChallengePage.recoveryCodePlaceholder",
+      "page": "Sign-in",
+      "area": "Two factor challenge page",
+      "kind": "control",
+      "text": "ABCD-EFGH-IJKL-MNOP"
+    },
+    {
+      "key": "signIn.twoFactorChallengePage.twoFactorAuthentication",
+      "page": "Sign-in",
+      "area": "Two factor challenge page",
+      "kind": "control",
+      "text": "Two-factor authentication"
+    },
+    {
+      "key": "signIn.twoFactorChallengePage.useARecoveryCodeInstead",
+      "page": "Sign-in",
+      "area": "Two factor challenge page",
+      "kind": "control",
+      "text": "Use a recovery code instead"
+    },
+    {
+      "key": "signIn.twoFactorChallengePage.useYourAuthenticatorAppInstead",
+      "page": "Sign-in",
+      "area": "Two factor challenge page",
+      "kind": "control",
+      "text": "Use your authenticator app instead"
+    },
+    {
+      "key": "signIn.twoFactorChallengePage.verify",
+      "page": "Sign-in",
+      "area": "Two factor challenge page",
+      "kind": "control",
+      "text": "Verify"
+    },
+    {
+      "key": "signIn.verifyEmailPage.continue",
+      "page": "Sign-in",
+      "area": "Verify email page",
+      "kind": "control",
+      "text": "Continue"
+    },
+    {
       "key": "signIn.verifyEmailPage.couldNotVerifyYourEmail",
       "page": "Sign-in",
       "area": "Verify email page",
       "kind": "error",
       "text": "Could not verify your email. Please try again."
+    },
+    {
+      "key": "signIn.verifyEmailPage.emailVerified",
+      "page": "Sign-in",
+      "area": "Verify email page",
+      "kind": "control",
+      "text": "Email verified"
     },
     {
       "key": "signIn.verifyEmailPage.enterTheEmailYouSigned",
@@ -13756,6 +15366,20 @@
       "text": "One moment."
     },
     {
+      "key": "signIn.verifyEmailPage.oneMomentEllipsis",
+      "page": "Sign-in",
+      "area": "Verify email page",
+      "kind": "control",
+      "text": "One moment…"
+    },
+    {
+      "key": "signIn.verifyEmailPage.sendANewLink",
+      "page": "Sign-in",
+      "area": "Verify email page",
+      "kind": "control",
+      "text": "Send a new link"
+    },
+    {
       "key": "signIn.verifyEmailPage.thatDoesntLookLikeA",
       "page": "Sign-in",
       "area": "Verify email page",
@@ -13770,11 +15394,39 @@
       "text": "This link is missing its verification code."
     },
     {
+      "key": "signIn.verifyEmailPage.verificationFailed",
+      "page": "Sign-in",
+      "area": "Verify email page",
+      "kind": "control",
+      "text": "Verification failed"
+    },
+    {
+      "key": "signIn.verifyEmailPage.verifyingYourEmail",
+      "page": "Sign-in",
+      "area": "Verify email page",
+      "kind": "control",
+      "text": "Verifying your email…"
+    },
+    {
+      "key": "signIn.verifyEmailPage.wellSendItToSpan",
+      "page": "Sign-in",
+      "area": "Verify email page",
+      "kind": "description",
+      "text": "We’ll send it to <span>{knownEmail}</span>."
+    },
+    {
       "key": "signIn.verifyEmailPage.yourAccountIsConfirmed",
       "page": "Sign-in",
       "area": "Verify email page",
       "kind": "description",
       "text": "Your account is confirmed."
+    },
+    {
+      "key": "signIn.verifyEmailPage.yourEmail",
+      "page": "Sign-in",
+      "area": "Verify email page",
+      "kind": "control",
+      "text": "Your email"
     },
     {
       "key": "signIn.workspaceMoveNotice.youNoLongerHaveAccess",
@@ -14071,11 +15723,207 @@
       "text": "Uncava lost track of this search"
     },
     {
+      "key": "startPage.startPage.aPosition",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "A position"
+    },
+    {
+      "key": "startPage.startPage.brief",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "Brief"
+    },
+    {
+      "key": "startPage.startPage.candidates",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "Candidates"
+    },
+    {
+      "key": "startPage.startPage.dashboard",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "Dashboard"
+    },
+    {
+      "key": "startPage.startPage.everyoneYourFirmHasMapped",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "description",
+      "text": "Everyone your firm has mapped"
+    },
+    {
+      "key": "startPage.startPage.home",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "Home"
+    },
+    {
+      "key": "startPage.startPage.inUniverse",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "In universe"
+    },
+    {
+      "key": "startPage.startPage.oneOfYourDashboards",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "One of your dashboards"
+    },
+    {
+      "key": "startPage.startPage.oneYouAreOnOn",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "description",
+      "text": "One you are on, on the tab you choose"
+    },
+    {
+      "key": "startPage.startPage.outreach",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "Outreach"
+    },
+    {
+      "key": "startPage.startPage.positions",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "startPage.startPage.strategy",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "Strategy"
+    },
+    {
+      "key": "startPage.startPage.tasks",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "control",
+      "text": "Tasks"
+    },
+    {
+      "key": "startPage.startPage.theListOfPositions",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "description",
+      "text": "The list of positions"
+    },
+    {
+      "key": "startPage.startPage.whatNeedsYouToday",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "description",
+      "text": "What needs you today"
+    },
+    {
+      "key": "startPage.startPage.yoursOrOneSharedWith",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "description",
+      "text": "Yours or one shared with you"
+    },
+    {
+      "key": "startPage.startPage.yourTasksDueAndComing",
+      "page": "Start page",
+      "area": "Start page",
+      "kind": "description",
+      "text": "Your tasks, due and coming up"
+    },
+    {
+      "key": "startPage.startPageNotice.chooseAnother",
+      "page": "Start page",
+      "area": "Start page notice",
+      "kind": "control",
+      "text": "Choose another"
+    },
+    {
+      "key": "startPage.startPageNotice.openOnHome",
+      "page": "Start page",
+      "area": "Start page notice",
+      "kind": "control",
+      "text": "Open on Home"
+    },
+    {
       "key": "startPage.startPageNotice.yourStartPageIsNo",
       "page": "Start page",
       "area": "Start page notice",
       "kind": "description",
       "text": "Your start page is no longer available to you, so Uncava opened Home."
+    },
+    {
+      "key": "startPage.startPageSection.chooseADashboard",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Choose a dashboard"
+    },
+    {
+      "key": "startPage.startPageSection.chooseAPosition",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Choose a position"
+    },
+    {
+      "key": "startPage.startPageSection.dashboard",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Dashboard"
+    },
+    {
+      "key": "startPage.startPageSection.openOn",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Open on"
+    },
+    {
+      "key": "startPage.startPageSection.openThePositionOn",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Open the position on"
+    },
+    {
+      "key": "startPage.startPageSection.position",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
+      "key": "startPage.startPageSection.saveStartPage",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Save start page"
+    },
+    {
+      "key": "startPage.startPageSection.startPage",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Start page"
+    },
+    {
+      "key": "startPage.startPageSection.thisWorkspace",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "this workspace"
     },
     {
       "key": "startPage.startPageSection.uncavaOpensOnHomeToast",
@@ -14090,6 +15938,27 @@
       "area": "Start page section",
       "kind": "toast",
       "text": "Uncava will open here next time"
+    },
+    {
+      "key": "startPage.startPageSection.whereUncavaOpensInName",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "description",
+      "text": "Where Uncava opens in {name} when you sign in or open it without a link. A link you follow still opens where it points."
+    },
+    {
+      "key": "startPage.startPageSection.yourDashboardsCouldNotBe",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Your dashboards could not be loaded"
+    },
+    {
+      "key": "startPage.startPageSection.yourPositionsCouldNotBe",
+      "page": "Start page",
+      "area": "Start page section",
+      "kind": "control",
+      "text": "Your positions could not be loaded"
     },
     {
       "key": "startPage.startPageSection.yourStartPageIsNo",

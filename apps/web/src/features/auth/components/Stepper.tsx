@@ -1,4 +1,5 @@
 import { cn } from "../../../lib/cn";
+import { signInWording } from "../wording";
 
 /**
  * The progress indicator from Signup.dc.html, plus the Verify step the mockup does not model.
@@ -14,9 +15,9 @@ export interface Step {
 }
 
 export const SIGNUP_STEPS: Step[] = [
-  { n: 1, label: "Account" },
-  { n: 2, label: "Verify" },
-  { n: 3, label: "Organization" },
+  { n: 1, get label() { return signInWording.text("stepper.account"); } },
+  { n: 2, get label() { return signInWording.text("stepper.verify"); } },
+  { n: 3, get label() { return signInWording.text("stepper.organization"); } },
 ];
 
 export function Stepper({
@@ -36,7 +37,7 @@ export function Stepper({
 }) {
   return (
     <nav
-      aria-label="Signup progress"
+      aria-label={signInWording.text("stepper.signupProgress")}
       className="flex animate-fade-up items-center [animation-delay:40ms]"
     >
       {steps.map((step, index) => {

@@ -1,4 +1,5 @@
 import type { PositionSection, StartPage, StartPageKind } from "../api/types";
+import { startPageWording } from "../wording";
 
 const SECTION_PATH: Record<PositionSection, string> = {
   BRIEF: "",
@@ -37,24 +38,54 @@ export interface StartPageOption {
 }
 
 export const START_PAGE_OPTIONS: StartPageOption[] = [
-  { kind: "HOME", label: "Home", hint: "What needs you today", staffOnly: false },
-  { kind: "POSITIONS", label: "Positions", hint: "The list of positions", staffOnly: false },
-  { kind: "CANDIDATES", label: "Candidates", hint: "Everyone your firm has mapped", staffOnly: true },
-  { kind: "TASKS", label: "Tasks", hint: "Your tasks, due and coming up", staffOnly: true },
-  { kind: "DASHBOARD", label: "One of your dashboards", hint: "Yours or one shared with you", staffOnly: true },
-  { kind: "POSITION", label: "A position", hint: "One you are on, on the tab you choose", staffOnly: false },
+  {
+    kind: "HOME",
+    get label() { return startPageWording.text("startPage.home"); },
+    get hint() { return startPageWording.text("startPage.whatNeedsYouToday"); },
+    staffOnly: false,
+  },
+  {
+    kind: "POSITIONS",
+    get label() { return startPageWording.text("startPage.positions"); },
+    get hint() { return startPageWording.text("startPage.theListOfPositions"); },
+    staffOnly: false,
+  },
+  {
+    kind: "CANDIDATES",
+    get label() { return startPageWording.text("startPage.candidates"); },
+    get hint() { return startPageWording.text("startPage.everyoneYourFirmHasMapped"); },
+    staffOnly: true,
+  },
+  {
+    kind: "TASKS",
+    get label() { return startPageWording.text("startPage.tasks"); },
+    get hint() { return startPageWording.text("startPage.yourTasksDueAndComing"); },
+    staffOnly: true,
+  },
+  {
+    kind: "DASHBOARD",
+    get label() { return startPageWording.text("startPage.oneOfYourDashboards"); },
+    get hint() { return startPageWording.text("startPage.yoursOrOneSharedWith"); },
+    staffOnly: true,
+  },
+  {
+    kind: "POSITION",
+    get label() { return startPageWording.text("startPage.aPosition"); },
+    get hint() { return startPageWording.text("startPage.oneYouAreOnOn"); },
+    staffOnly: false,
+  },
 ];
 
 export const POSITION_SECTIONS: { section: PositionSection; label: string; staffOnly: boolean }[] = [
-  { section: "BRIEF", label: "Brief", staffOnly: false },
-  { section: "STRATEGY", label: "Strategy", staffOnly: false },
-  { section: "UNIVERSE", label: "In universe", staffOnly: false },
-  { section: "OUTREACH", label: "Outreach", staffOnly: true },
-  { section: "DASHBOARD", label: "Dashboard", staffOnly: false },
+  { section: "BRIEF", get label() { return startPageWording.text("startPage.brief"); }, staffOnly: false },
+  { section: "STRATEGY", get label() { return startPageWording.text("startPage.strategy"); }, staffOnly: false },
+  { section: "UNIVERSE", get label() { return startPageWording.text("startPage.inUniverse"); }, staffOnly: false },
+  { section: "OUTREACH", get label() { return startPageWording.text("startPage.outreach"); }, staffOnly: true },
+  { section: "DASHBOARD", get label() { return startPageWording.text("startPage.dashboard"); }, staffOnly: false },
 ];
 
 /** The start page in a few words, for Home's Options. */
 export function startPageLabel(startPage: StartPage | null | undefined): string {
-  if (!startPage?.available) return "Home";
-  return START_PAGE_OPTIONS.find((option) => option.kind === startPage.kind)?.label ?? "Home";
+  if (!startPage?.available) return startPageWording.text("startPage.home");
+  return START_PAGE_OPTIONS.find((option) => option.kind === startPage.kind)?.label ?? startPageWording.text("startPage.home");
 }

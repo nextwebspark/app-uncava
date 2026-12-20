@@ -7,6 +7,7 @@ import { TERMS_URL } from "../../../lib/links";
 import { useAuth } from "../AuthProvider";
 import { useRequiredTick } from "../useRequiredTick";
 import { LegalConsent } from "./LegalConsent";
+import { signInWording } from "../wording";
 
 /**
  * Pages a signed-in person may open that are not the app: someone else's booking or privacy page, the public guide,
@@ -61,26 +62,27 @@ function TermsUpdateDialog({ version }: { version: string }) {
       open
       onClose={() => {}}
       dismissible={false}
-      title="We've updated our terms"
+      title={signInWording.text("termsUpdateSheet.weveUpdatedOurTerms")}
       footer={
         <div className="flex w-full flex-col gap-3">
           <Button type="button" loading={accepting} onClick={handleAccept} className="w-full">
-            Accept and continue
+            {signInWording.text("common.acceptAndContinue")}
           </Button>
           <button
             type="button"
             onClick={handleSignOut}
             className="text-center text-note font-medium text-u-text3 hover:text-u-text2"
           >
-            Sign out
+            {signInWording.text("common.signOut")}
           </button>
         </div>
       }
     >
       <FormError message={formError} />
       <p className="text-body text-u-text2">
-        Our Terms and Privacy Policy changed{changedOn ? ` on ${changedOn}` : ""}. Read what changed, then accept
-        them to keep using Uncava.
+        {changedOn
+          ? signInWording.text("termsUpdateSheet.termsChangedOn", { changedOn })
+          : signInWording.text("termsUpdateSheet.termsChanged")}
       </p>
       <a
         href={TERMS_URL}
@@ -88,8 +90,9 @@ function TermsUpdateDialog({ version }: { version: string }) {
         rel="noopener noreferrer"
         className="my-4 inline-flex text-note font-medium text-u-accent hover:underline"
       >
-        What changed
-        <span className="sr-only"> (opens in a new tab)</span>
+        {signInWording.rich("termsUpdateSheet.whatChangedSpanOpensIn", {}, {
+          span: (chunks) => <span className="sr-only">{chunks}</span>,
+        })}
       </a>
       <LegalConsent {...tick.consent} className="mb-0" />
     </Modal>

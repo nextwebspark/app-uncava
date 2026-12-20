@@ -6,7 +6,7 @@ import { Button, Field, Input } from "../../../components/ui";
 import { ApiRequestError } from "../../../lib/apiClient";
 import { EMAIL_FIELD_ERROR_CODES, fieldLabelOf, messageFor, type ApiErrorCode } from "../../../lib/errorCodes";
 import { useAuth } from "../AuthProvider";
-import { AUTH_LINK_CLASS, AuthShell, SubmitError, UNREACHABLE_MESSAGE } from "../components/AuthShell";
+import { AUTH_LINK_CLASS, AuthShell, SubmitError, unreachableMessage } from "../components/AuthShell";
 import { OAuthButtons } from "../components/OAuthButtons";
 import { LegalConsent } from "../components/LegalConsent";
 import { SIGNUP_STEPS, Stepper } from "../components/Stepper";
@@ -61,7 +61,7 @@ export function SignupPage() {
       navigate("/signup/verify-email", { replace: true });
     } catch (error) {
       if (!(error instanceof ApiRequestError)) {
-        setFormError(UNREACHABLE_MESSAGE);
+        setFormError(unreachableMessage());
         return;
       }
 
@@ -97,15 +97,14 @@ export function SignupPage() {
     <AuthShell
       wide
       languageSwitcher
-      title="Create your account"
+      title={signInWording.text("signupPage.createYourAccount")}
       subtitle={signInWording.text("signupPage.stepOneYourDetails")}
       above={<Stepper steps={SIGNUP_STEPS} current={1} />}
       accountPrompt={
         <>
-          Already have an account?{" "}
-          <Link to="/login" className={AUTH_LINK_CLASS}>
-            Sign in
-          </Link>
+          {signInWording.rich("signupPage.alreadyHaveAnAccountLink", {}, {
+            link: (chunks) => <Link to="/login" className={AUTH_LINK_CLASS}>{chunks}</Link>,
+          })}
         </>
       }
     >
@@ -115,18 +114,18 @@ export function SignupPage() {
       <OAuthButtons onError={setFormError} placement="above" />
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <Field label="Full name" error={errors.fullName?.message}>
+        <Field label={signInWording.text("common.fullName")} error={errors.fullName?.message}>
           <Input
             autoComplete="name"
             autoFocus={!carriedFullName}
-            placeholder="Yara Haddad"
+            placeholder={signInWording.text("common.fullNamePlaceholder")}
             invalid={!!errors.fullName}
             {...register("fullName")}
           />
         </Field>
 
         <Field
-          label="Work email"
+          label={signInWording.text("common.workEmail")}
           error={errors.email?.message}
           hint={signInWording.text("signupPage.yourCompanyDomainNotA")}
         >
@@ -147,30 +146,30 @@ export function SignupPage() {
               state={{ email: registeredEmail }}
               className="font-medium text-u-accent hover:underline"
             >
-              Log in instead →
+              {signInWording.text("signupPage.logInInstead")}
             </Link>
           </p>
         )}
 
         <Field
-          label="Password"
+          label={signInWording.text("signupPage.password")}
           error={errors.password?.message}
           hint={signInWording.text("signupPage.useAtLeastEightCharacters")}
         >
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder="8+ characters"
+            placeholder={signInWording.text("common.passwordPlaceholder")}
             invalid={!!errors.password}
             {...register("password")}
           />
         </Field>
 
-        <Field label="Confirm password" error={errors.confirmPassword?.message}>
+        <Field label={signInWording.text("common.confirmPassword")} error={errors.confirmPassword?.message}>
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder="Re-enter your password"
+            placeholder={signInWording.text("common.reEnterYourPassword")}
             invalid={!!errors.confirmPassword}
             {...register("confirmPassword")}
           />
@@ -185,7 +184,7 @@ export function SignupPage() {
         />
 
         <Button type="submit" loading={isSubmitting} className="w-full">
-          Continue
+          {signInWording.text("signupPage.continue")}
         </Button>
         <SubmitError message={formError} />
       </form>

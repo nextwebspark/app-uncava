@@ -49,5 +49,39 @@ export const extensionWording = defineWording(
       area: "Pipeline view",
       text: "Reading profiles on LinkedIn? Save them here in one click with UNCAVA Capture.",
     },
+    "captureExtensionCard.connectUncavaCapture": {
+      kind: "control",
+      area: "Capture extension card",
+      text: "Connect UNCAVA Capture",
+    },
+    "captureExtensionCard.connect": { kind: "control", area: "Capture extension card", text: "Connect" },
+    "common.addToChrome": { kind: "control", area: "Shared", text: "Add to Chrome" },
+    "captureExtensionCard.notNow": { kind: "control", area: "Capture extension card", text: "Not now" },
+    "extensionConnectPage.uncavaCaptureIsConnected": {
+      kind: "control",
+      area: "Extension connect page",
+      text: "Uncava Capture is connected",
+    },
+    "extensionConnectPage.itAppearsInSettingsActive": {
+      kind: "description",
+      area: "Extension connect page",
+      text: "It appears in Settings → Active sessions as <span>Uncava Capture</span>, and you can end it there at any time without signing out of this browser.",
+    },
+    "extensionConnectPage.extensionNotDetected": {
+      kind: "control",
+      area: "Extension connect page",
+      text: "Extension not detected",
+    },
+    "extensionConnectPage.tryAgain": { kind: "control", area: "Extension connect page", text: "Try again" },
+    "extensionConnectPage.couldNotConnectTheExtension": {
+      kind: "control",
+      area: "Extension connect page",
+      text: "Could not connect the extension",
+    },
+    "extensionConnectPage.connectingUncavaCapture": {
+      kind: "control",
+      area: "Extension connect page",
+      text: "Connecting Uncava Capture…",
+    },
   },
 );

@@ -17,7 +17,7 @@ export function CaptureExtensionHint({ className }: { className?: string }) {
         rel="noopener noreferrer"
         className="font-medium text-u-accent hover:underline"
       >
-        Add to Chrome
+        {extensionWording.text("common.addToChrome")}
       </a>
     </p>
   );

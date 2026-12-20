@@ -1,5 +1,6 @@
 import { MCP_GUIDE_PATH } from "../../docs/lib/paths";
 import { SHORTLIST_OFFERED } from "../../triage/lib/triageStages";
+import { helpWording } from "../wording";
 
 const bodies = import.meta.glob<string>("../../../../../../docs/help/*.md", {
   query: "?raw",
@@ -19,53 +20,58 @@ export interface HelpArticle {
 }
 
 const CATALOG: Omit<HelpArticle, "body">[] = [
-  { slug: "words", title: "The words Uncava uses", summary: "Position, universe, executive, candidate and the rest.", pages: [] },
+  {
+    slug: "words",
+    get title() { return helpWording.text("articles.theWordsUncavaUses"); },
+    get summary() { return helpWording.text("articles.positionUniverseExecutiveCandidateAnd"); },
+    pages: [],
+  },
   {
     slug: "filter-the-market",
-    title: "Filter the market",
-    summary: "Find target companies on Strategy and add them to a position.",
+    get title() { return helpWording.text("articles.filterTheMarket"); },
+    get summary() { return helpWording.text("articles.findTargetCompaniesOnStrategy"); },
     pages: [/^\/projects\/[^/]+\/strategy/],
   },
   {
     slug: "companies-pages",
-    title: "In universe, Shortlisted and Declined",
-    summary: "Decide about companies and keep a record of why.",
+    get title() { return helpWording.text("articles.inUniverseShortlistedAndDeclined"); },
+    get summary() { return helpWording.text("articles.decideAboutCompaniesAndKeep"); },
     pages: [/^\/projects\/[^/]+\/companies/],
   },
   {
     slug: "find-executives",
-    title: "Find executives",
-    summary: "Let Uncava map the people at your target companies.",
+    get title() { return helpWording.text("articles.findExecutives"); },
+    get summary() { return helpWording.text("articles.letUncavaMapThePeople"); },
     pages: [/^\/projects\/[^/]+\/companies\/universe/],
   },
   {
     slug: "import-spreadsheet",
-    title: "Import a spreadsheet",
-    summary: "Bring a long list you already have into a position.",
+    get title() { return helpWording.text("articles.importASpreadsheet"); },
+    get summary() { return helpWording.text("articles.bringALongListYou"); },
     pages: [/^\/projects\/[^/]+\/companies/],
   },
   {
     slug: "chrome-extension",
-    title: "Uncava Capture for Chrome",
-    summary: "Add companies and executives straight from LinkedIn.",
+    get title() { return helpWording.text("articles.uncavaCaptureForChrome"); },
+    get summary() { return helpWording.text("articles.addCompaniesAndExecutivesStraight"); },
     pages: [/^\/projects\/[^/]+\/companies/, /^\/candidates/],
   },
   {
     slug: "outreach-conversations",
-    title: "Work your conversations",
-    summary: "Everyone in conversation, one executive's history, and writing from it.",
+    get title() { return helpWording.text("articles.workYourConversations"); },
+    get summary() { return helpWording.text("articles.everyoneInConversationOneExecutives"); },
     pages: [/^\/projects\/[^/]+\/outreach\/?$/],
   },
   {
     slug: "outreach-mailbox",
-    title: "Outreach and your mailbox",
-    summary: "Connect your mailbox and send sequences that stop on a reply.",
+    get title() { return helpWording.text("articles.outreachAndYourMailbox"); },
+    get summary() { return helpWording.text("articles.connectYourMailboxAndSend"); },
     pages: [/^\/projects\/[^/]+\/outreach/],
   },
   {
     slug: "ai-apps",
-    title: "Connect Claude, ChatGPT or Cursor",
-    summary: "Ask an AI app about your positions.",
+    get title() { return helpWording.text("articles.connectClaudeChatGPTOrCursor"); },
+    get summary() { return helpWording.text("articles.askAnAiAppAbout"); },
     pages: [/^\/settings\/ai-apps/],
     href: MCP_GUIDE_PATH,
   },
@@ -73,10 +79,12 @@ const CATALOG: Omit<HelpArticle, "body">[] = [
 
 export const HELP_ARTICLES: HelpArticle[] = CATALOG.filter(
   (article) => SHORTLIST_OFFERED || article.slug !== "companies-pages",
-).map((article) => ({
-  ...article,
-  body: article.href ? null : (bodies[`../../../../../../docs/help/${article.slug}.md`] ?? ""),
-}));
+).map((article) =>
+  Object.defineProperties({} as HelpArticle, {
+    ...Object.getOwnPropertyDescriptors(article),
+    body: { value: article.href ? null : (bodies[`../../../../../../docs/help/${article.slug}.md`] ?? ""), enumerable: true },
+  }),
+);
 
 export function articlesForPage(pathname: string): HelpArticle[] {
   return HELP_ARTICLES.filter((article) => article.pages.some((page) => page.test(pathname))).slice(0, 3);

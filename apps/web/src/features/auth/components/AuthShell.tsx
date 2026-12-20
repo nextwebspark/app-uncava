@@ -4,6 +4,7 @@ import { cn } from "../../../lib/cn";
 import { LanguageSwitcher } from "../../../lib/language/LanguageSwitcher";
 import { PRIVACY_URL, TERMS_URL } from "../../../lib/links";
 import { ThemeToggle } from "../../theme/ThemeToggle";
+import { signInWording } from "../wording";
 
 /** The signed-out screens' frame: the theme switch, the lockup, one card, and the line beneath it. */
 export function AuthShell({
@@ -50,7 +51,7 @@ export function AuthShell({
 /** A secondary link on a signed-out card: "Forgot password?", "Continue with SSO", "Sign up". */
 export const AUTH_LINK_CLASS = "text-body font-medium text-u-accent hover:underline";
 
-export const UNREACHABLE_MESSAGE = "Could not reach Uncava. Check your connection and try again.";
+export const unreachableMessage = () => signInWording.text("authShell.couldNotReachUncava");
 
 /** A refused submit, said in one red line under its button. */
 export function SubmitError({ message }: { message: string | null }) {
@@ -68,15 +69,10 @@ export function LegalFooter() {
 
   return (
     <p className="mt-6 border-t border-u-border pt-4 text-center text-meta text-u-text3">
-      By continuing, you agree to the{" "}
-      <a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-        Terms of Service
-      </a>{" "}
-      and{" "}
-      <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-        Privacy Policy
-      </a>
-      .
+      {signInWording.rich("authShell.byContinuingYouAgreeTo", {}, {
+        link: (chunks) => <a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>{chunks}</a>,
+        link2: (chunks) => <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>{chunks}</a>,
+      })}
     </p>
   );
 }

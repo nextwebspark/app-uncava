@@ -5,6 +5,7 @@ import { messageFor } from "../../../lib/errorCodes";
 import type { DpaUpdate } from "../api/types";
 import { useAuth } from "../AuthProvider";
 import { OUTSIDE_THE_APP } from "./TermsUpdateSheet";
+import { signInWording } from "../wording";
 
 /**
  * Login.dc.html `screen=updated-dpa` (#1332, B18): a workspace that has not accepted the current Data Processing
@@ -27,7 +28,7 @@ export function DpaUpdateSheet() {
     <DpaUpdateDialog
       key={`${user.workspace?.id}:${user.dpaUpdate.version}`}
       update={user.dpaUpdate}
-      firm={user.workspace?.name ?? "Your firm"}
+      firm={user.workspace?.name ?? signInWording.text("dpaUpdateSheet.yourFirm")}
     />
   );
 }
@@ -61,26 +62,28 @@ function DpaUpdateDialog({ update, firm }: { update: DpaUpdate; firm: string }) 
       open
       onClose={() => {}}
       dismissible={false}
-      title="Accept the Data Processing Agreement"
+      title={signInWording.text("dpaUpdateSheet.acceptTheDataProcessingAgreement")}
       footer={
         <div className="flex w-full flex-col gap-3">
           <Button type="button" loading={accepting} disabled={!ticked} onClick={handleAccept} className="w-full">
-            Accept and continue
+            {signInWording.text("common.acceptAndContinue")}
           </Button>
           <button
             type="button"
             onClick={handleSignOut}
             className="text-center text-note font-medium text-u-text3 hover:text-u-text2"
           >
-            Sign out
+            {signInWording.text("common.signOut")}
           </button>
-          <p className="font-mono text-meta text-u-text3">Only admins are asked. Your colleagues keep working as usual.</p>
+          <p className="font-mono text-meta text-u-text3">
+            {signInWording.text("dpaUpdateSheet.onlyAdminsAreAskedYour")}
+          </p>
         </div>
       }
     >
       <FormError message={formError} />
       <p className="text-body text-u-text2">
-        As an admin, accept it for {firm} to keep using this workspace.
+        {signInWording.text("dpaUpdateSheet.asAnAdminAcceptIt", { firm })}
       </p>
       <a
         href={update.url}
@@ -88,15 +91,16 @@ function DpaUpdateDialog({ update, firm }: { update: DpaUpdate; firm: string }) 
         rel="noopener noreferrer"
         className="my-4 inline-flex text-note font-medium text-u-accent hover:underline"
       >
-        Read the Data Processing Agreement
-        <span className="sr-only"> (opens in a new tab)</span>
+        {signInWording.rich("dpaUpdateSheet.readTheDataProcessingAgreement", {}, {
+          span: (chunks) => <span className="sr-only">{chunks}</span>,
+        })}
       </a>
       <ConsentCheckbox
         checked={ticked}
         onChange={setTicked}
         className="mb-0"
       >
-        I accept the Data Processing Agreement on behalf of this organization.
+        {signInWording.text("dpaUpdateSheet.iAcceptTheDataProcessing")}
       </ConsentCheckbox>
     </Modal>
   );

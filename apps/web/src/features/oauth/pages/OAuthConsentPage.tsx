@@ -85,7 +85,7 @@ function ConsentForm({ clientRequest, user }: { clientRequest: AuthorizeRequest;
   if (outcome) {
     return (
       <ConsentFrame>
-        <OutcomeView outcome={outcome} clientName={context.data?.clientName ?? "The app"} />
+        <OutcomeView outcome={outcome} clientName={context.data?.clientName ?? connectAppWording.text("oAuthConsentPage.theApp")} />
       </ConsentFrame>
     );
   }
@@ -112,7 +112,7 @@ function ConsentForm({ clientRequest, user }: { clientRequest: AuthorizeRequest;
       <ConsentFrame>
         <RefusedOutcome
           clientName={context.data.clientName}
-          workspaceName={current?.name ?? user.workspace?.name ?? "this workspace"}
+          workspaceName={current?.name ?? user.workspace?.name ?? connectAppWording.text("oAuthConsentPage.thisWorkspace")}
         />
       </ConsentFrame>
     );
@@ -177,7 +177,7 @@ function ConsentAsk({
         <ClientMark client={context} />
         <div className="min-w-0">
           <h1 className="text-[17px] font-semibold leading-[1.35] text-u-text">
-            {context.clientName} wants to read your Uncava data
+            {connectAppWording.text("oAuthConsentPage.clientNameWantsToReadYour", { clientName: context.clientName })}
           </h1>
           <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[12px] text-u-text3">
             <span>{clientSubtitle(context)}</span>
@@ -187,7 +187,7 @@ function ConsentAsk({
                 context.verified ? "bg-u-direct-tint text-u-direct" : "bg-u-signal-tint text-u-signal",
               )}
             >
-              {context.verified ? "Verified" : "Unverified"}
+              {context.verified ? connectAppWording.text("oAuthConsentPage.verified") : connectAppWording.text("oAuthConsentPage.unverified")}
             </span>
           </div>
         </div>
@@ -198,11 +198,11 @@ function ConsentAsk({
           role="note"
           className="mt-4 rounded-lg border border-u-signal bg-u-signal-tint px-3 py-2.5 text-[12.5px] leading-[1.55] text-u-text"
         >
-          <div className="font-semibold">Uncava can't confirm who made this app</div>
+          <div className="font-semibold">{connectAppWording.text("oAuthConsentPage.uncavaCantConfirmWhoMade")}</div>
           <div className="mt-0.5 text-u-text2">
-            It registered itself and will send you back to{" "}
-            <code className="font-mono text-[12px] font-medium text-u-text">{context.redirectHost}</code>. Allow it
-            only if you set it up yourself or your firm told you to.
+            {connectAppWording.rich("oAuthConsentPage.itRegisteredItselfAndWill", { redirectHost: context.redirectHost }, {
+              code: (chunks) => <code className="font-mono text-[12px] font-medium text-u-text">{chunks}</code>,
+            })}
           </div>
         </div>
       )}
@@ -220,17 +220,21 @@ function ConsentAsk({
           onClick={() => void signOut()}
           className="flex-none text-[12px] font-medium text-u-accent hover:underline"
         >
-          Not you?
+          {connectAppWording.text("oAuthConsentPage.notYou")}
         </button>
       </div>
 
       <div className="mt-[18px]">
-        <span className="type-micro-label mb-1.5 block font-mono text-u-text3">Workspace</span>
+        <span className="type-micro-label mb-1.5 block font-mono text-u-text3">
+          {connectAppWording.text("oAuthConsentPage.workspace")}
+        </span>
         <WorkspacePicker workspaces={eligible} value={workspace.id} onChange={setWorkspaceId} />
       </div>
 
       <div className="mt-[18px]">
-        <span className="type-micro-label mb-1.5 block font-mono text-u-text3">What it can read</span>
+        <span className="type-micro-label mb-1.5 block font-mono text-u-text3">
+          {connectAppWording.text("oAuthConsentPage.whatItCanRead")}
+        </span>
         <ScopeChoices requested={context.requestedScopes} ticked={ticked} onToggle={toggle} />
       </div>
 
@@ -246,7 +250,7 @@ function ConsentAsk({
           disabled={pressed !== null}
           onClick={() => void answer("deny")}
         >
-          Deny
+          {connectAppWording.text("oAuthConsentPage.deny")}
         </Button>
         <Button
           className="flex-1"
@@ -254,7 +258,7 @@ function ConsentAsk({
           disabled={pressed !== null || ticked.length === 0}
           onClick={() => void answer("allow")}
         >
-          Allow
+          {connectAppWording.text("oAuthConsentPage.allow")}
         </Button>
       </div>
       <p className="mt-3 text-center font-mono text-[11.5px] text-u-text3">

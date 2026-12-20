@@ -13,9 +13,8 @@ import { providerLabel } from "../components/OAuthButtons";
 import { landingAfterSignIn, safeReturnTo } from "../returnTo";
 import { useRequiredTick } from "../useRequiredTick";
 import { TWO_FACTOR_SIGN_IN_PATH } from "./TwoFactorChallengePage";
+import { unreachableMessage } from "../components/AuthShell";
 import { signInWording } from "../wording";
-
-const UNREACHABLE = "Could not reach Uncava. Check your connection and try again.";
 
 /**
  * A first sign-in with Google or LinkedIn (Signup.dc.html `step=terms`): the provider proved the address, but nothing
@@ -55,7 +54,7 @@ export function ProviderTermsPage() {
       setFormError(
         error instanceof ApiRequestError
           ? messageFor(error)
-          : UNREACHABLE,
+          : unreachableMessage(),
       );
     }
   };
@@ -67,33 +66,33 @@ export function ProviderTermsPage() {
 
       <Card className="w-[440px] max-w-[94vw] [animation-delay:80ms]">
         {pending.isPending ? (
-          <div className="grid place-items-center py-6 text-u-text3" role="status" aria-label="Loading">
+          <div className="grid place-items-center py-6 text-u-text3" role="status" aria-label={signInWording.text("providerTermsPage.loading")}>
             <Spinner />
           </div>
         ) : pending.isError && codeOf(pending.error) !== "REGISTRATION_EXPIRED" ? (
           <>
-            <h1 className="type-title">One more step</h1>
+            <h1 className="type-title">{signInWording.text("providerTermsPage.oneMoreStep")}</h1>
             <p className="mb-6 mt-1 text-body text-u-text2">
-              {pending.error instanceof ApiRequestError ? messageFor(pending.error) : UNREACHABLE}
+              {pending.error instanceof ApiRequestError ? messageFor(pending.error) : unreachableMessage()}
             </p>
             <Button type="button" loading={pending.isFetching} onClick={() => void pending.refetch()} className="w-full">
-              Try again
+              {signInWording.text("providerTermsPage.tryAgain")}
             </Button>
           </>
         ) : pending.isError ? (
           <>
-            <h1 className="type-title">This sign-up has expired</h1>
+            <h1 className="type-title">{signInWording.text("providerTermsPage.thisSignUpHasExpired")}</h1>
             <p className="mb-6 mt-1 text-body text-u-text2">{messageFor(pending.error)}</p>
             <Link
               to="/signup"
               className="block text-center text-note font-medium text-u-accent hover:underline"
             >
-              Back to sign up
+              {signInWording.text("providerTermsPage.backToSignUp")}
             </Link>
           </>
         ) : (
           <>
-            <h1 className="type-title">One more step</h1>
+            <h1 className="type-title">{signInWording.text("providerTermsPage.oneMoreStep")}</h1>
             <p className="mb-5 mt-1 font-mono text-note text-u-text3">
               {signInWording.text("providerTermsPage.createYourAccountWith", {
                 providerLabel: providerLabel(pending.data.provider),
@@ -113,13 +112,13 @@ export function ProviderTermsPage() {
             <LegalConsent {...tick.consent} />
 
             <Button type="button" loading={submitting} onClick={handleCreate} className="w-full">
-              Create account
+              {signInWording.text("providerTermsPage.createAccount")}
             </Button>
             <Link
               to="/login"
               className="mt-3.5 block text-center text-note font-medium text-u-text3 hover:text-u-text2"
             >
-              Cancel
+              {signInWording.text("providerTermsPage.cancel")}
             </Link>
           </>
         )}

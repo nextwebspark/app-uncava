@@ -35,10 +35,10 @@ export function StartPageNotice() {
           to="/settings/profile#start-page"
           className="flex items-center rounded-u-control border border-u-border-strong px-3 py-1.5 text-note font-medium text-u-text2 hover:text-u-text"
         >
-          Choose another
+          {startPageWording.text("startPageNotice.chooseAnother")}
         </Link>
         <Button variant="ghost" size="sm" loading={saving} onClick={() => void handleOpenOnHome()}>
-          Open on Home
+          {startPageWording.text("startPageNotice.openOnHome")}
         </Button>
       </div>
     </div>

@@ -9,6 +9,7 @@ import { startOAuthSignIn } from "../oauthPopup";
 import { TWO_FACTOR_SIGN_IN_PATH } from "../pages/TwoFactorChallengePage";
 import { landingAfterSignIn, takeReturnTo } from "../returnTo";
 import { useAuthProviders } from "../useAuthProviders";
+import { signInWording } from "../wording";
 
 /**
  * The "Continue with …" buttons, one per provider the server reports as wired (registration ids, so a new provider
@@ -25,9 +26,12 @@ export function providerLabel(id: string): string {
 }
 
 /** "Sign in with LinkedIn, Google or SSO", naming only the providers the server reports; `fallback` when it reports none. */
-export function signInWithLabel(providerIds: readonly string[], last: string, fallback: string): string {
+export function signInWithLabel(providerIds: readonly string[], alternative: "sso" | "email", fallback: string): string {
   if (providerIds.length === 0) return fallback;
-  return `Sign in with ${providerIds.map(providerLabel).join(", ")} or ${last}`;
+  const providers = providerIds.map(providerLabel).join(", ");
+  return alternative === "sso"
+    ? signInWording.text("oAuthButtons.signInWithProvidersOrSso", { providers })
+    : signInWording.text("oAuthButtons.signInWithProvidersOrEmail", { providers });
 }
 
 export interface OAuthButtonsProps {
@@ -126,7 +130,7 @@ export function OAuthButtons({
   const divider = (
     <div className="my-[18px] flex items-center gap-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-u-text3">
       <span className="h-px flex-1 bg-u-border" />
-      <span>or</span>
+      <span>{signInWording.text("oAuthButtons.or")}</span>
       <span className="h-px flex-1 bg-u-border" />
     </div>
   );
@@ -154,7 +158,7 @@ export function OAuthButtons({
               onClick={() => signIn(id)}
             >
               <Mark />
-              Continue with {label}
+              {signInWording.text("oAuthButtons.continueWithLabel", { label })}
             </Button>
           );
         })}

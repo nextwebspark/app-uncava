@@ -8,7 +8,7 @@ import { messageFor } from "../../../lib/errorCodes";
 import { isMfaChallenge } from "../api/types";
 import { useAuth } from "../AuthProvider";
 import { SSO_SIGN_IN_PATH } from "../authPaths";
-import { AUTH_LINK_CLASS, AuthShell, LegalFooter, SubmitError, UNREACHABLE_MESSAGE } from "../components/AuthShell";
+import { AUTH_LINK_CLASS, AuthShell, LegalFooter, SubmitError, unreachableMessage } from "../components/AuthShell";
 import { OAuthButtons, signInWithLabel } from "../components/OAuthButtons";
 import { PasswordInput } from "../components/PasswordInput";
 import { messageForOAuthError } from "../oauthErrors";
@@ -115,7 +115,7 @@ export function LoginPage() {
       // step homeFor names, not at the page they were reaching for.
       navigate(landingAfterSignIn(answer, returnTo), { replace: true });
     } catch (error) {
-      setFormError(error instanceof ApiRequestError ? messageFor(error) : UNREACHABLE_MESSAGE);
+      setFormError(error instanceof ApiRequestError ? messageFor(error) : unreachableMessage());
     }
   };
 
@@ -125,15 +125,14 @@ export function LoginPage() {
   return (
     <AuthShell
       languageSwitcher
-      title="Sign in to Uncava"
-      subtitle="Executive search workspace"
+      title={signInWording.text("loginPage.signInToUncava")}
+      subtitle={signInWording.text("loginPage.executiveSearchWorkspace")}
       footer={<LegalFooter />}
       accountPrompt={
         <>
-          New to Uncava?{" "}
-          <Link to="/signup" className={AUTH_LINK_CLASS}>
-            Sign up
-          </Link>
+          {signInWording.rich("common.newToUncavaLinkSign", {}, {
+            link: (chunks) => <Link to="/signup" className={AUTH_LINK_CLASS}>{chunks}</Link>,
+          })}
         </>
       }
     >
@@ -141,7 +140,7 @@ export function LoginPage() {
       {step === "email" && <OAuthButtons onError={setFormError} placement="above" />}
 
       <form onSubmit={step === "email" ? handleContinue : handleSubmit(onSubmit)} noValidate>
-        <Field label="Work email" error={errors.email?.message}>
+        <Field label={signInWording.text("common.workEmail")} error={errors.email?.message}>
           <Input
             type="email"
             autoComplete="username"
@@ -153,7 +152,7 @@ export function LoginPage() {
         </Field>
 
         {step === "password" && (
-          <Field label="Password" error={errors.password?.message}>
+          <Field label={signInWording.text("loginPage.password")} error={errors.password?.message}>
             <PasswordInput
               autoComplete="current-password"
               autoFocus
@@ -165,7 +164,7 @@ export function LoginPage() {
         )}
 
         <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-          {step === "email" ? "Continue" : "Sign in"}
+          {step === "email" ? signInWording.text("loginPage.continue") : signInWording.text("loginPage.signIn")}
         </Button>
         <SubmitError message={formError} />
       </form>
@@ -173,16 +172,16 @@ export function LoginPage() {
       {step === "email" ? (
         <div className="mt-4 text-center">
           <Link to={SSO_SIGN_IN_PATH} state={{ email: typedEmail }} className={AUTH_LINK_CLASS}>
-            Continue with SSO
+            {signInWording.text("loginPage.continueWithSso")}
           </Link>
         </div>
       ) : (
         <div className="mt-4 flex flex-col items-center gap-3">
           <Link to="/forgot-password" state={{ email: typedEmail }} className={AUTH_LINK_CLASS}>
-            Forgot password?
+            {signInWording.text("loginPage.forgotPassword")}
           </Link>
           <button type="button" onClick={backToEmail} className={AUTH_LINK_CLASS}>
-            {signInWithLabel(providers?.providers ?? [], "SSO", "Sign in another way")}
+            {signInWithLabel(providers?.providers ?? [], "sso", signInWording.text("loginPage.signInAnotherWay"))}
           </button>
         </div>
       )}

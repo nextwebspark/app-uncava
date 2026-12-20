@@ -61,17 +61,33 @@ const TEXT_ATTRIBUTES = new Set([
   "actionLabel",
 ]);
 /** Names that read the same in every language, counted nowhere. */
-const BRANDS = new Set(["Uncava", "LinkedIn", "Apollo", "ContactOut", "Google", "Microsoft", "Outlook", "Gmail", "Chrome", "WhatsApp"]);
+const BRANDS = new Set([
+  "Uncava",
+  "UNCAVA Capture",
+  "LinkedIn",
+  "Apollo",
+  "ContactOut",
+  "Google",
+  "Microsoft",
+  "Outlook",
+  "Gmail",
+  "Chrome",
+  "WhatsApp",
+]);
 
 /** A parameter or prop named for words, whose default is drawn: `cancelLabel = "Cancel"`. */
 const TEXT_NAME = /^(label|title|placeholder|heading|eyebrow|message|hint|noun|plural|singular|caption|tooltip|description|aria-label|ariaLabel|emptyText|noMatch)$|(Label|Title|Text|Placeholder|Heading|Message|Hint)$/;
 /** Calls whose argument a reader hears or sees: a live-region announcement, a status line. */
 const DISPLAY_CALLEE = /^(announce|setAnnouncement|setMessage|setStatusText|setNotice|setHint|alert|confirm)$/;
+/** Properties that hold a value the code reads, never words, whatever their neighbours hold. */
+const VALUE_NAMES =
+  /^(value|id|key|keys|shortcut|slug|code|type|kind|href|to|path|route|icon|tone|variant|status|mode|trigger|field|column|sort|order|role|scope|provider|currency|format|locale|language|testId|query|param|size|density|align|side|placement|color|method)$/;
 const TEXT_PROPERTIES =
   /^(label|title|description|hint|placeholder|heading|eyebrow|subtitle|caption|tooltip|detail|sub|help|text|message|noun|verb|empty|cta)$|(Label|Title|Text|Hint|Description|Heading|Placeholder)$/;
 
 /** Words a reader reads, in a place they are drawn: not a CONSTANT, a class list or a dotted, slashed or snake key. */
 function hasWords(text: string): boolean {
+  if (/^(null|true|false|undefined|NaN)$/.test(text.trim())) return false;
   const tokens = text.split(/\s+/).filter(Boolean);
   const wordy = tokens.filter((token) => /^[("“'‘]?[A-Za-z][A-Za-z'’-]*[)"”'’]?[.,;:!?…]?$/.test(token)).length;
   return (
@@ -106,12 +122,21 @@ function isDrawnLiteral(node: ts.Node): boolean {
   if (ts.isBinaryExpression(parent) && parent.right === node) {
     const operator = parent.operatorToken.kind;
     if (operator === ts.SyntaxKind.QuestionQuestionToken || operator === ts.SyntaxKind.BarBarToken) {
-      return /^[A-Z]/.test(node.getText().slice(1));
+      return /^[A-Z]/.test(node.getText().slice(1)) || /\w \w/.test(node.getText());
     }
   }
   if ((ts.isParameter(parent) || ts.isBindingElement(parent)) && parent.initializer === node) {
     const name = (ts.isBindingElement(parent) && parent.propertyName ? parent.propertyName : parent.name).getText();
     return TEXT_NAME.test(name.replace(/["']/g, ""));
+  }
+  // A form's field errors: setErrors({ dashboard: "Choose a dashboard" }).
+  if (
+    ts.isPropertyAssignment(parent) &&
+    ts.isObjectLiteralExpression(parent.parent) &&
+    ts.isCallExpression(parent.parent.parent) &&
+    /^set(Errors?|FieldErrors?)$/.test(parent.parent.parent.expression.getText())
+  ) {
+    return true;
   }
   if (ts.isCallExpression(parent) && parent.arguments.includes(node as ts.Expression)) {
     return DISPLAY_CALLEE.test(parent.expression.getText().split(".").pop() ?? "");
@@ -152,12 +177,16 @@ function englishIn(path: string, source: string): number {
         : ts.isJsxExpression(value) && value.expression && isLiteral(value.expression)
           ? value.expression
           : null;
-      if (literal && hasWords(literal.getText().slice(1, -1))) count += 1;
+      const text = literal?.getText().slice(1, -1) ?? "";
+      if (literal && hasWords(text) && !BRANDS.has(text)) count += 1;
     } else if (ts.isPropertyAssignment(node) && isLiteral(node.initializer)) {
       const name = node.name.getText().replace(/["']/g, "");
       const text = node.initializer.getText().slice(1, -1);
       const inLabelTable = ts.isObjectLiteralExpression(node.parent) && isLabelTable(node.parent);
-      if ((TEXT_PROPERTIES.test(name) || inLabelTable) && hasWords(text) && !looksLikeClassList(text)) count += 1;
+      // `kind: "call"`, `value: "objected"`: a value the code reads. `role: "This role"` is words.
+      const value = VALUE_NAMES.test(name) && /^[a-z][a-z0-9_-]*$/.test(text);
+      const drawn = !value && (TEXT_PROPERTIES.test(name) || inLabelTable);
+      if (drawn && hasWords(text) && !BRANDS.has(text) && !looksLikeClassList(text)) count += 1;
     } else if (ts.isConditionalExpression(node) && /(===|!==)\s*1\b/.test(node.condition.getText())) {
       // A count's noun chosen in code, literal or not: `n === 1 ? noun : plural`.
       const branches = [node.whenTrue, node.whenFalse];
@@ -166,7 +195,7 @@ function englishIn(path: string, source: string): number {
       if (branches.every(wordLike) && !branches.every((branch) => ts.isIdentifier(branch) && /^(true|false|undefined)$/.test(branch.text))) {
         count += 1;
       }
-    } else if (isLiteral(node) && isDrawnLiteral(node) && hasWords(node.getText().slice(1, -1))) {
+    } else if (isLiteral(node) && isDrawnLiteral(node) && hasWords(node.getText().slice(1, -1)) && !BRANDS.has(node.getText().slice(1, -1))) {
       count += 1;
     }
     ts.forEachChild(node, visit);

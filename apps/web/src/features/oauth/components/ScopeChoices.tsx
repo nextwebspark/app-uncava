@@ -2,6 +2,7 @@ import { CheckBox } from "../../../components/ui/FilterCheckRow";
 import { cn } from "../../../lib/cn";
 import type { ApiKeyScope } from "../../settings/api/types";
 import { CONSENT_SCOPES } from "../lib/consentRequest";
+import { connectAppWording } from "../wording";
 
 /** The scopes the app asked for, one checkbox row each; personal data says so. */
 export function ScopeChoices({
@@ -38,7 +39,7 @@ export function ScopeChoices({
                 <span className="text-[13px] font-medium text-u-text">{label}</span>
                 {personalData && (
                   <span className="rounded-full bg-u-offlimits-tint px-[7px] py-px font-mono text-[9px] font-semibold uppercase tracking-[0.06em] text-u-offlimits">
-                    Personal data
+                    {connectAppWording.text("scopeChoices.personalData")}
                   </span>
                 )}
               </span>
