@@ -16,6 +16,7 @@ const sources = import.meta.glob<string>(
     "../../**/*.{ts,tsx}",
     "!../../**/*.test.{ts,tsx}",
     "!../../test/**",
+    "!../../features/*/test/**",
     "!../../features/platform/**",
     "!../../**/wording.ts",
     "!../wording/**",

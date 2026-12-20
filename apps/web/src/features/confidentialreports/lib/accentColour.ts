@@ -1,3 +1,4 @@
+import { confidentialReportsWording } from "../wording";
 /**
  * The accent colour Standard draws its headings, rules and rating bars in. Six hex digits, with or without the `#`,
  * and dark enough against white paper to read in print: WCAG's 4.5 : 1, the contrast normal-size text needs.
@@ -7,11 +8,11 @@ export const MIN_PRINT_CONTRAST = 4.5;
 
 /** The mockup's swatches, the neutral dark (Standard's own default) among them. */
 export const ACCENT_SWATCHES: readonly { hex: string; name: string }[] = [
-  { hex: "#0F5C63", name: "Teal" },
-  { hex: "#1F2A44", name: "Navy" },
-  { hex: "#7A1F2B", name: "Burgundy" },
-  { hex: "#1F2A37", name: "Neutral dark, the default" },
-  { hex: "#D9A93F", name: "Gold" },
+  { hex: "#0F5C63", get name() { return confidentialReportsWording.text("accentColour.teal"); } },
+  { hex: "#1F2A44", get name() { return confidentialReportsWording.text("accentColour.navy"); } },
+  { hex: "#7A1F2B", get name() { return confidentialReportsWording.text("accentColour.burgundy"); } },
+  { hex: "#1F2A37", get name() { return confidentialReportsWording.text("accentColour.neutralDarkTheDefault"); } },
+  { hex: "#D9A93F", get name() { return confidentialReportsWording.text("accentColour.gold"); } },
 ];
 
 const HEX = /^#?[0-9a-fA-F]{6}$/;

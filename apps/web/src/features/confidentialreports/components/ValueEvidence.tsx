@@ -1,4 +1,5 @@
 import type { DraftEvidence } from "../api/types";
+import { confidentialReportsWording } from "../wording";
 
 /** Where this came from: the passages a drafted value rests on, folded until asked for. */
 export function ValueEvidence({
@@ -22,7 +23,7 @@ export function ValueEvidence({
         aria-controls={listId}
         className="mt-1.5 font-mono text-meta font-medium text-u-text3 hover:text-u-text"
       >
-        {open ? "Hide where this came from" : "Where this came from"}
+        {open ? confidentialReportsWording.text("valueEvidence.hideWhereThisCameFrom") : confidentialReportsWording.text("valueEvidence.whereThisCameFrom")}
       </button>
       {open && (
         <ul id={listId} className="mt-1.5 grid gap-1.5">

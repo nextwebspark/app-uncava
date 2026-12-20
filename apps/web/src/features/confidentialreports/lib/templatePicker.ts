@@ -29,7 +29,7 @@ export function templateOptionsOf(templates: readonly ReportTemplateSummary[]): 
       key: template.id,
       name: template.name,
       meta: ready
-        ? [template.fileName, `uploaded ${formatInstantDate(template.createdAt)}`].filter(Boolean).join(" · ")
+        ? [template.fileName, confidentialReportsWording.text("templatePicker.uploadedOn", { date: formatInstantDate(template.createdAt) })].filter(Boolean).join(" · ")
         : confidentialReportsWording.text("templatePicker.notReadyYetAnAdmin"),
       ready,
       isDefault: ready && template.isDefault,
@@ -37,7 +37,7 @@ export function templateOptionsOf(templates: readonly ReportTemplateSummary[]): 
   });
   const standard: TemplateOption = {
     key: STANDARD_KEY,
-    name: "Standard",
+    name: confidentialReportsWording.text("common.standard"),
     meta: confidentialReportsWording.text("templatePicker.builtInBrandedWithYour"),
     ready: true,
     isDefault: !uploaded.some((option) => option.isDefault),

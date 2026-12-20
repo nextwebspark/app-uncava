@@ -114,7 +114,7 @@ export function CreateConfidentialReportDialog({
     <Modal
       open={open}
       onClose={handleClose}
-      title="Create confidential report"
+      title={confidentialReportsWording.text("common.createConfidentialReport")}
       subtitle={confidentialReportsWording.text("createConfidentialReportDialog.forOnYouCheckEvery", {
         candidateName,
         positionTitle,
@@ -126,21 +126,21 @@ export function CreateConfidentialReportDialog({
             {confidentialReportsWording.text("createConfidentialReportDialog.seenByYourTeamOnly")}
           </span>
           <Button variant="secondary" onClick={handleClose}>
-            Cancel
+            {confidentialReportsWording.text("createConfidentialReportDialog.cancel")}
           </Button>
           <Button
             onClick={handleStart}
             loading={actions.start.isPending}
             disabled={!documents.isSuccess || templates.data === undefined || upload.isPending}
           >
-            Start draft
+            {confidentialReportsWording.text("createConfidentialReportDialog.startDraft")}
           </Button>
         </div>
       }
     >
       <div className="pb-1">
         <span id="cr-template-label" className="mb-1.5 block font-mono type-micro-label text-u-text3">
-          Template
+          {confidentialReportsWording.text("createConfidentialReportDialog.template")}
         </span>
         <div
           role="radiogroup"
@@ -170,7 +170,7 @@ export function CreateConfidentialReportDialog({
                     {option.name}
                     {option.isDefault && (
                       <span className="rounded-sm bg-u-raised px-1.5 py-px font-mono text-eyebrow font-bold uppercase tracking-wide text-u-text3">
-                        Default
+                        {confidentialReportsWording.text("createConfidentialReportDialog.default")}
                       </span>
                     )}
                   </span>
@@ -200,9 +200,9 @@ export function CreateConfidentialReportDialog({
 
         {options.length > 0 ? (
           <label className="mt-4 block">
-            <span className="mb-1.5 block font-mono type-micro-label text-u-text3">CV</span>
+            <span className="mb-1.5 block font-mono type-micro-label text-u-text3">{confidentialReportsWording.text("common.cv")}</span>
             <Select
-              aria-label="CV"
+              aria-label={confidentialReportsWording.text("common.cv")}
               value={cvVersionId}
               onChange={(event) => setChosen(event.target.value)}
               className="text-note"
@@ -212,7 +212,9 @@ export function CreateConfidentialReportDialog({
                   {option.label}
                 </option>
               ))}
-              <option value={NO_CV}>No CV — from the record alone</option>
+              <option value={NO_CV}>
+                {confidentialReportsWording.text("createConfidentialReportDialog.noCvFromTheRecord")}
+              </option>
             </Select>
           </label>
         ) : (
@@ -231,13 +233,13 @@ export function CreateConfidentialReportDialog({
                 onClick={() => fileInput.current?.click()}
                 className="flex-none self-center text-meta font-semibold text-u-accent hover:underline disabled:opacity-50"
               >
-                {upload.isPending ? "Uploading…" : "Upload a CV"}
+                {upload.isPending ? confidentialReportsWording.text("createConfidentialReportDialog.uploading") : confidentialReportsWording.text("createConfidentialReportDialog.uploadACv")}
               </button>
               <input
                 ref={fileInput}
                 type="file"
                 hidden
-                aria-label="CV file"
+                aria-label={confidentialReportsWording.text("createConfidentialReportDialog.cvFile")}
                 accept={CV_ACCEPT}
                 onChange={(event) => {
                   const file = event.target.files?.[0];
@@ -270,7 +272,7 @@ function cvOptionsOf(documents: PersonDocument[]): CvOption[] {
           version.fileName,
           `v${version.versionNo}`,
           formatInstantDate(version.uploadedAt),
-          document.primaryCv && index === 0 ? "primary CV" : null,
+          document.primaryCv && index === 0 ? confidentialReportsWording.text("createConfidentialReportDialog.primaryCv") : null,
         ]
           .filter(Boolean)
           .join(" · "),

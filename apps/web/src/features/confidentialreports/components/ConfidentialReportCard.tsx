@@ -7,7 +7,7 @@ import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { cn } from "../../../lib/cn";
 import { dayKeyOf, daysBetween } from "../../../lib/datetime";
 import { messageFor } from "../../../lib/errorCodes";
-import { countOf, formatInstantDate, joinNames } from "../../../lib/format";
+import { formatInstantDate, joinNames } from "../../../lib/format";
 import { saveBlob } from "../../../lib/saveBlob";
 import type { CandidateCompensation, PersonDocumentVersion } from "../../candidates/api/types";
 import type { CandidateScorecard } from "../../candidates/api/scorecardTypes";
@@ -26,11 +26,14 @@ import { CreateConfidentialReportDialog } from "./CreateConfidentialReportDialog
 import { confidentialReportsWording } from "../wording";
 
 const FAILURES: Record<ConfidentialReportFailure, string> = {
-  cvUnreadable:
-    "The CV couldn't be read — it may be a scanned image. Choose another CV, or create the draft from the record alone.",
-  aiUnavailable: "The AI couldn't answer just now. Try again in a moment.",
-  processingRestricted: "Processing of this person's data is restricted, so nothing was read or drafted.",
-  stoppedUnexpectedly: "The draft stopped before it finished. Try again.",
+  get cvUnreadable() { return confidentialReportsWording.text("confidentialReportCard.theCvCouldntBeRead"); },
+  get aiUnavailable() { return confidentialReportsWording.text("confidentialReportCard.theAiCouldntAnswerJust"); },
+  get processingRestricted() {
+    return confidentialReportsWording.text("confidentialReportCard.processingOfThisPersonsData");
+  },
+  get stoppedUnexpectedly() {
+    return confidentialReportsWording.text("confidentialReportCard.theDraftStoppedBeforeIt");
+  },
 };
 
 /**
@@ -82,13 +85,13 @@ export function ConfidentialReportCard({
         {report.status === "none" && (
           <Row
             glyph={<Glyph />}
-            title="Confidential report"
+            title={confidentialReportsWording.text("common.confidentialReport")}
             line={confidentialReportsWording.text("confidentialReportCard.theReportTheReadsOn", {
               contactLower: vocabulary.contactLower,
             })}
           >
             <Button size="xs" onClick={() => openCreate()}>
-              Create confidential report
+              {confidentialReportsWording.text("common.createConfidentialReport")}
             </Button>
           </Row>
         )}
@@ -98,7 +101,9 @@ export function ConfidentialReportCard({
               <span className="size-4 animate-spin rounded-full border-2 border-u-border-strong border-t-u-accent" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-note font-semibold text-u-text">Creating the draft</div>
+              <div className="text-note font-semibold text-u-text">
+                {confidentialReportsWording.text("confidentialReportCard.creatingTheDraft")}
+              </div>
               <div className="mt-0.5 text-meta text-u-text3">
                 {confidentialReportsWording.text("confidentialReportCard.readingTheCvTheRecord")}
               </div>
@@ -106,11 +111,11 @@ export function ConfidentialReportCard({
           </div>
         )}
         {report.status === "review" && (
-          <Row glyph={<Glyph />} title="Confidential report" line={reviewLineOf(report)} mono>
+          <Row glyph={<Glyph />} title={confidentialReportsWording.text("common.confidentialReport")} line={reviewLineOf(report)} mono>
             <Button size="xs" onClick={() => setDialog("review")}>
-              Review draft
+              {confidentialReportsWording.text("confidentialReportCard.reviewDraft")}
             </Button>
-            <ActionMenu label="More for this draft" triggerClassName="size-[30px] border-u-border-strong">
+            <ActionMenu label={confidentialReportsWording.text("confidentialReportCard.moreForThisDraft")} triggerClassName="size-[30px] border-u-border-strong">
               {(close) =>
                 report.documentId ? (
                   <MenuItem
@@ -122,7 +127,7 @@ export function ConfidentialReportCard({
                       onOpenDocuments?.();
                     }}
                   >
-                    Open in Documents
+                    {confidentialReportsWording.text("confidentialReportCard.openInDocuments")}
                   </MenuItem>
                 ) : (
                   <MenuItem
@@ -133,7 +138,7 @@ export function ConfidentialReportCard({
                       setDialog("discard");
                     }}
                   >
-                    Discard draft
+                    {confidentialReportsWording.text("confidentialReportCard.discardDraft")}
                   </MenuItem>
                 )
               }
@@ -165,7 +170,7 @@ export function ConfidentialReportCard({
               </div>
             </div>
             <Button size="xs" variant="secondary" onClick={() => openCreate({ prefer: templateKeyOf(report) })}>
-              Try again
+              {confidentialReportsWording.text("confidentialReportCard.tryAgain")}
             </Button>
           </div>
         )}
@@ -198,8 +203,8 @@ export function ConfidentialReportCard({
       )}
       <ConfirmDialog
         open={dialog === "discard"}
-        title="Discard this draft?"
-        confirmLabel="Discard draft"
+        title={confidentialReportsWording.text("confidentialReportCard.discardThisDraft")}
+        confirmLabel={confidentialReportsWording.text("confidentialReportCard.discardDraft")}
         pending={actions.discard.isPending}
         onConfirm={() =>
           actions.discard.mutate(undefined, {
@@ -237,7 +242,7 @@ function CreatedRow({
   const current = templateKeyOf(report);
   const templates = useQuery({ queryKey: REPORT_TEMPLATES_KEY, queryFn: ({ signal }) => listReportTemplates(signal) });
   const hasAnother = templateOptionsOf(templates.data ?? []).some((option) => option.ready && option.key !== current);
-  const templateName = templateNameOf(report) ?? "Deleted template";
+  const templateName = templateNameOf(report) ?? confidentialReportsWording.text("confidentialReportCard.deletedTemplate");
   const { documents, download } = usePersonDocuments(actions.scope);
   const document = documents.data?.find((each) => each.id === report.documentId);
   const latest: PersonDocumentVersion | undefined = document?.versions[0];
@@ -261,10 +266,10 @@ function CreatedRow({
     <Row
       glyph={
         <span className="grid h-[38px] w-8 flex-none place-items-end justify-center rounded-sm border border-u-border bg-u-accent-tint pb-1 font-mono text-eyebrow font-bold uppercase tracking-tight text-u-accent">
-          docx
+          {confidentialReportsWording.text("confidentialReportCard.docx")}
         </span>
       }
-      title="Confidential report"
+      title={confidentialReportsWording.text("common.confidentialReport")}
       line={meta}
       mono
     >
@@ -272,28 +277,30 @@ function CreatedRow({
         <Button
           size="xs"
           variant="secondary"
-          title={carried.length > 0 ? `PDF, with ${joinNames(carried)} at the end` : "PDF of the report"}
+          title={carried.length > 0 ? confidentialReportsWording.text("confidentialReportCard.pdfWithAttachments", {
+            joinNames: joinNames(carried),
+          }) : confidentialReportsWording.text("confidentialReportCard.pdfOfTheReport")}
           loading={pdf.isPending}
           onClick={() => pdf.mutate()}
         >
           <Icon d={ICONS.download} size={12} />
-          PDF
+          {confidentialReportsWording.text("common.formatPdf")}
         </Button>
       )}
       {document && latest && (
         <Button
           size="xs"
           variant="secondary"
-          title="DOCX, the report alone — to edit in Word"
+          title={confidentialReportsWording.text("confidentialReportCard.docxTheReportAloneTo")}
           onClick={() => void download(document, latest)}
         >
           <Icon d={ICONS.download} size={12} />
-          DOCX
+          {confidentialReportsWording.text("common.formatDocx")}
         </Button>
       )}
       <span className="relative flex-none">
         <ActionMenu
-          label={gone.length > 0 ? "More for this report — an attached document was deleted" : "More for this report"}
+          label={gone.length > 0 ? confidentialReportsWording.text("confidentialReportCard.moreForThisReportAn") : confidentialReportsWording.text("confidentialReportCard.moreForThisReport")}
           width={260}
           triggerClassName="size-[30px] border-u-border-strong"
         >
@@ -315,7 +322,7 @@ function CreatedRow({
                   onEdit();
                 }}
               >
-                Edit and re-create
+                {confidentialReportsWording.text("confidentialReportCard.editAndReCreate")}
               </MenuItem>
               <MenuItem
                 icon={ICONS.file}
@@ -329,7 +336,7 @@ function CreatedRow({
                   onStartAgain({ prefer: current });
                 }}
               >
-                Start a new draft
+                {confidentialReportsWording.text("confidentialReportCard.startANewDraft")}
               </MenuItem>
               {templates.isSuccess && hasAnother && (
                 <MenuItem
@@ -340,7 +347,7 @@ function CreatedRow({
                     onStartAgain({ avoid: current });
                   }}
                 >
-                  Create from another template
+                  {confidentialReportsWording.text("confidentialReportCard.createFromAnotherTemplate")}
                 </MenuItem>
               )}
               {onOpenDocuments && (
@@ -351,7 +358,7 @@ function CreatedRow({
                     onOpenDocuments();
                   }}
                 >
-                  Open in Documents
+                  {confidentialReportsWording.text("confidentialReportCard.openInDocuments")}
                 </MenuItem>
               )}
             </>
@@ -366,11 +373,9 @@ function CreatedRow({
 /** What the PDF carries, or which attachment was deleted since and is left out. */
 function menuHeadOf(carried: readonly string[], gone: readonly string[]): string {
   if (gone.length > 0) {
-    const one = gone.length === 1;
-    return `${joinNames(gone)} ${one ? "was" : "were"} deleted. The PDF now leaves ${one ? "it" : "them"} out.`;
+    return confidentialReportsWording.text("confidentialReportCard.attachmentsGone", { names: joinNames(gone), count: gone.length });
   }
-  const carries = carried.length > 0 ? countOf(carried.length, "attachment") : "no attachments";
-  return `The PDF carries ${carries}; the DOCX is the report alone.`;
+  return confidentialReportsWording.text("confidentialReportCard.pdfCarries", { carried: carried.length });
 }
 
 /** A retry offers the CV the failed draft read, except the one that could not be read; otherwise the primary CV. */
@@ -387,14 +392,16 @@ function reviewLineOf(report: ConfidentialReport): string {
   const fields = report.draft?.fields ?? [];
   const unsettled = fields.filter((field) => stateOf(field, undefined) === "unsettled").length;
   const empty = fields.filter((field) => stateOf(field, undefined) === "empty").length;
-  const waits = [unsettled ? `${countOf(unsettled, "value")} to settle` : null, empty ? `${empty} empty` : null].filter(
-    Boolean,
-  );
   const expiresSoon =
     report.expiresAt !== null &&
     daysBetween(dayKeyOf(new Date()), dayKeyOf(new Date(report.expiresAt))) <= EXPIRY_NOTICE_DAYS;
-  const expiry = expiresSoon ? ` · expires ${formatInstantDate(report.expiresAt)}` : "";
-  return `Draft ready · ${waits.join(" · ") || "nothing waits on you"}${expiry}`;
+  return confidentialReportsWording.text("confidentialReportCard.reviewLine", {
+    waits: unsettled && empty ? "both" : unsettled ? "unsettled" : empty ? "empty" : "none",
+    unsettled,
+    empty,
+    expires: expiresSoon ? "yes" : "no",
+    date: expiresSoon ? formatInstantDate(report.expiresAt) : "",
+  });
 }
 
 function Frame({ children }: { children: ReactNode }) {

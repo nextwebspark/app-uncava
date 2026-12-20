@@ -111,12 +111,12 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
   });
   const preview = useMutation({
     mutationFn: () => reportSettingsApi.downloadPreview(branding, saved.pdfPreview ? "pdf" : "docx"),
-    onSuccess: (blob) => saveBlob(blob, `Confidential report preview.${saved.pdfPreview ? "pdf" : "docx"}`),
+    onSuccess: (blob) => saveBlob(blob, confidentialReportsWording.text("standardBrandingPage.previewFileName", { extension: saved.pdfPreview ? "pdf" : "docx" })),
     onError: (error) => toast.error(messageFor(error)),
   });
   const startingPoint = useMutation({
     mutationFn: () => reportSettingsApi.downloadStandardStartingPoint(),
-    onSuccess: (blob) => saveBlob(blob, "Standard confidential report.docx"),
+    onSuccess: (blob) => saveBlob(blob, confidentialReportsWording.text("common.standardFileName")),
     onError: (error) => toast.error(messageFor(error)),
   });
 
@@ -152,11 +152,11 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
       }
     : saved.workspaceLogo
       ? {
-          title: "Your workspace logo",
+          title: confidentialReportsWording.text("standardBrandingPage.yourWorkspaceLogo"),
           line: confidentialReportsWording.text("standardBrandingPage.fromGeneralIfItLooks"),
         }
       : {
-          title: "No logo",
+          title: confidentialReportsWording.text("standardBrandingPage.noLogo"),
           line: confidentialReportsWording.text("standardBrandingPage.theWorkspaceNameIsSet"),
         };
 
@@ -166,9 +166,11 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
         <div className="min-w-0 flex-[1_1_360px]">
           <ReportTemplatesBackLink />
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="type-title">Standard</h1>
-            <TemplatePill tone="neutral">Built in</TemplatePill>
-            {standardIsDefault && <TemplatePill tone="accent">Default</TemplatePill>}
+            <h1 className="type-title">{confidentialReportsWording.text("standardBrandingPage.standard")}</h1>
+            <TemplatePill tone="neutral">{confidentialReportsWording.text("common.builtIn")}</TemplatePill>
+            {standardIsDefault && <TemplatePill tone="accent">
+              {confidentialReportsWording.text("standardBrandingPage.default")}
+            </TemplatePill>}
           </div>
           <p className="mt-1 max-w-[620px] font-mono text-note text-u-text3">
             {confidentialReportsWording.text("standardBrandingPage.uncavasLayoutInYourBranding")}
@@ -178,18 +180,20 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
           variant="secondary"
           size="sm"
           loading={startingPoint.isPending}
-          title="The same layout as a tagged Word file, without the Prepared with Uncava line. Change it in Word and upload it as your own template."
+          title={confidentialReportsWording.text("standardBrandingPage.theSameLayoutAsA")}
           onClick={() => startingPoint.mutate()}
         >
           <Icon d={ICONS.download} size={14} />
-          Download as a starting point
+          {confidentialReportsWording.text("common.downloadAsAStartingPoint")}
         </Button>
       </div>
 
       <div className="flex flex-wrap items-start gap-4">
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
-          <section aria-label="Logo" className="rounded-u-card border border-u-border bg-u-raised p-4">
-            <div className="type-heading text-u-text">Logo</div>
+          <section aria-label={confidentialReportsWording.text("standardBrandingPage.logo")} className="rounded-u-card border border-u-border bg-u-raised p-4">
+            <div className="type-heading text-u-text">
+              {confidentialReportsWording.text("standardBrandingPage.logo")}
+            </div>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <span className="grid h-[52px] w-24 flex-none place-items-center overflow-hidden rounded-u-chip border border-u-border bg-u-paper">
                 {logo.kind === "none" ? (
@@ -212,7 +216,7 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
                     onClick={() => removeLogo.mutate()}
                     className="text-note font-medium text-u-accent hover:underline disabled:opacity-60"
                   >
-                    Use the workspace logo
+                    {confidentialReportsWording.text("standardBrandingPage.useTheWorkspaceLogo")}
                   </button>
                 )}
                 <Button
@@ -221,13 +225,13 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
                   loading={upload.isPending}
                   onClick={() => fileInput.current?.click()}
                 >
-                  {saved.printLogo ? "Replace" : "Upload print logo"}
+                  {saved.printLogo ? confidentialReportsWording.text("standardBrandingPage.replace") : confidentialReportsWording.text("standardBrandingPage.uploadPrintLogo")}
                 </Button>
                 <input
                   ref={fileInput}
                   type="file"
                   accept="image/png,image/jpeg"
-                  aria-label="Print logo file"
+                  aria-label={confidentialReportsWording.text("standardBrandingPage.printLogoFile")}
                   className="hidden"
                   onChange={handleFile}
                 />
@@ -245,9 +249,11 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
             </div>
           </section>
 
-          <section aria-label="Accent colour" className="rounded-u-card border border-u-border bg-u-raised p-4">
+          <section aria-label={confidentialReportsWording.text("standardBrandingPage.accentColour")} className="rounded-u-card border border-u-border bg-u-raised p-4">
             <div className="flex items-baseline gap-2.5">
-              <span className="type-heading text-u-text">Accent colour</span>
+              <span className="type-heading text-u-text">
+                {confidentialReportsWording.text("standardBrandingPage.accentColour")}
+              </span>
               <span className="text-note text-u-text3">
                 {confidentialReportsWording.text("standardBrandingPage.headingsRulesAndTheRating")}
               </span>
@@ -256,11 +262,11 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
                 onClick={() => setAccentDraft(saved.defaultAccentColour)}
                 className="ms-auto text-note font-medium text-u-accent hover:underline"
               >
-                Use the default
+                {confidentialReportsWording.text("standardBrandingPage.useTheDefault")}
               </button>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
-              <div role="radiogroup" aria-label="Accent colour" className="flex gap-2" {...swatchKeys}>
+              <div role="radiogroup" aria-label={confidentialReportsWording.text("standardBrandingPage.accentColour")} className="flex gap-2" {...swatchKeys}>
                 {ACCENT_SWATCHES.map((swatch, index) => {
                   const isChosen = index === chosenSwatch;
                   return (
@@ -296,7 +302,7 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
                 <Input
                   value={accentText}
                   onChange={(event) => setAccentDraft(event.target.value)}
-                  aria-label="Accent colour, as hex"
+                  aria-label={confidentialReportsWording.text("standardBrandingPage.accentColourAsHex")}
                   maxLength={7}
                   className="w-[76px] border-none bg-transparent p-0 font-mono text-note"
                 />
@@ -317,17 +323,17 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
           </section>
 
           <section
-            aria-label="Last page"
+            aria-label={confidentialReportsWording.text("common.lastPage")}
             className="flex items-start gap-2.5 rounded-u-card border border-u-border bg-u-raised p-4"
           >
             <Toggle
               checked={showCreditLine}
               onChange={setCreditLineDraft}
-              label="Show Prepared with Uncava on the last page"
+              label={confidentialReportsWording.text("standardBrandingPage.showPreparedWithUncavaOn")}
             />
             <span>
               <span className="block text-body font-medium text-u-text">
-                Show “Prepared with Uncava” on the last page
+                {confidentialReportsWording.text("standardBrandingPage.showPreparedWithUncavaLabel")}
               </span>
               <span className="mt-0.5 block text-note text-u-text3">
                 {confidentialReportsWording.text("standardBrandingPage.aSmallLineAtThe")}
@@ -335,14 +341,16 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
             </span>
           </section>
 
-          <section aria-label="Attach by default" className="rounded-u-card border border-u-border bg-u-raised p-4">
-            <div className="type-heading text-u-text">Attach by default</div>
+          <section aria-label={confidentialReportsWording.text("common.attachByDefault")} className="rounded-u-card border border-u-border bg-u-raised p-4">
+            <div className="type-heading text-u-text">
+              {confidentialReportsWording.text("common.attachByDefault")}
+            </div>
             <p className="mt-0.5 text-note text-u-text3">
               {confidentialReportsWording.text("standardBrandingPage.tickedOnEveryNewReport")}
             </p>
             <div className="mt-3">
               <AttachmentCategoryTicks
-                label="Attach by default"
+                label={confidentialReportsWording.text("common.attachByDefault")}
                 ticked={defaultAttachments}
                 onChange={setAttachDraft}
               />
@@ -351,28 +359,32 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
 
           <div className="flex justify-end gap-2">
             <Button variant="secondary" size="md" onClick={() => navigate(REPORT_TEMPLATES_PATH)}>
-              Cancel
+              {confidentialReportsWording.text("standardBrandingPage.cancel")}
             </Button>
             <Button size="md" loading={save.isPending} disabled={!accent || !changed} onClick={() => save.mutate()}>
-              Save branding
+              {confidentialReportsWording.text("standardBrandingPage.saveBranding")}
             </Button>
           </div>
         </div>
 
         <section
-          aria-label="Preview"
+          aria-label={confidentialReportsWording.text("standardBrandingPage.preview")}
           className="min-w-0 flex-[0_1_360px] rounded-u-card border border-u-border bg-u-raised p-4 lg:sticky lg:top-0"
         >
           <div className="flex items-baseline gap-2">
-            <span className="type-heading text-u-text">Preview</span>
-            <span className="text-note text-u-text3">A fictional candidate</span>
+            <span className="type-heading text-u-text">
+              {confidentialReportsWording.text("standardBrandingPage.preview")}
+            </span>
+            <span className="text-note text-u-text3">
+              {confidentialReportsWording.text("standardBrandingPage.aFictionalCandidate")}
+            </span>
             <button
               type="button"
               disabled={preview.isPending || !accent}
               onClick={() => preview.mutate()}
               className="ms-auto text-note font-medium text-u-accent hover:underline disabled:opacity-60"
             >
-              {preview.isPending ? "Making the preview…" : "Download full preview"}
+              {preview.isPending ? confidentialReportsWording.text("standardBrandingPage.makingThePreview") : confidentialReportsWording.text("standardBrandingPage.downloadFullPreview")}
             </button>
           </div>
           <div className="mt-3.5">
@@ -381,7 +393,7 @@ function BrandingForm({ saved }: { saved: ReportSettings }) {
               showCreditLine={showCreditLine}
               logo={logo}
               firmName={firmName}
-              clientLine={`Group Finance · ${firmName}`}
+              clientLine={confidentialReportsWording.text("standardBrandingPage.sampleClientLine", { firmName })}
               consultantName={user?.fullName ?? ""}
               consultantLines={[user?.title, [user?.email, user?.phone].filter(Boolean).join(" · ")].filter(
                 (line): line is string => !!line,

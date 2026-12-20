@@ -45,17 +45,19 @@ export function TemplateRatingBlock({
       )}
     >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="type-heading text-u-text">Template scale</span>
+        <span className="type-heading text-u-text">
+          {confidentialReportsWording.text("templateRatingBlock.templateScale")}
+        </span>
         <span className="text-body text-u-text2">
           {levelNames[0] || "1"} <span className="text-u-text3">· · ·</span> {levelNames[levels - 1] || levels}
         </span>
         <span className="text-note text-u-text3">{ratingLineOf(rating)}</span>
       </div>
 
-      <div role="table" aria-label="Score bands" className="mt-3 flex flex-col gap-1">
+      <div role="table" aria-label={confidentialReportsWording.text("templateRatingBlock.scoreBands")} className="mt-3 flex flex-col gap-1">
         <div role="row" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 type-summary-label text-u-text3">
-          <span role="columnheader">Level</span>
-          <span role="columnheader">Score out of 10</span>
+          <span role="columnheader">{confidentialReportsWording.text("templateRatingBlock.level")}</span>
+          <span role="columnheader">{confidentialReportsWording.text("templateRatingBlock.scoreOutOf10")}</span>
         </div>
         {rating.levels.map((_, index) => {
           const from = index === 0 ? "0" : (bandDrafts[index - 1] ?? "");
@@ -65,11 +67,11 @@ export function TemplateRatingBlock({
               <span role="cell" className="flex items-center gap-2 text-body text-u-text">
                 {index + 1}
                 <Input
-                  aria-label={`Level ${index + 1} name`}
+                  aria-label={confidentialReportsWording.text("templateRatingBlock.levelIndexName", { index: index + 1 })}
                   value={levelDrafts[index] ?? ""}
                   maxLength={LONGEST_LEVEL}
                   invalid={!namesValid}
-                  placeholder="Name it"
+                  placeholder={confidentialReportsWording.text("templateRatingBlock.nameIt")}
                   onChange={(event) =>
                     setLevelDrafts((drafts) => drafts.map((draft, at) => (at === index ? event.target.value : draft)))
                   }
@@ -83,7 +85,7 @@ export function TemplateRatingBlock({
                 ) : (
                   <Input
                     inputMode="decimal"
-                    aria-label={`Level ${index + 1} ends at`}
+                    aria-label={confidentialReportsWording.text("templateRatingBlock.levelIndexEndsAt", { index: index + 1 })}
                     value={bandDrafts[index]}
                     invalid={!valid}
                     onChange={(event) =>
@@ -116,34 +118,36 @@ export function TemplateRatingBlock({
           className="font-medium text-u-accent hover:underline"
           onClick={() => setBandDrafts(equalBandsOf(levels).map(String))}
         >
-          Equal bands
+          {confidentialReportsWording.text("templateRatingBlock.equalBands")}
         </button>
       </div>
 
       <div className="mt-4">
-        <div className="type-micro-label font-mono text-u-text3">The template's rows</div>
+        <div className="type-micro-label font-mono text-u-text3">
+          {confidentialReportsWording.text("templateRatingBlock.theTemplatesRows")}
+        </div>
         {rating.rows.length > 0 && (
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {rating.rows.map((row, index) => (
               <TemplatePill key={`${row}-${index}`} tone="neutral">
-                {row || `Row ${index + 1}`}
+                {row || confidentialReportsWording.text("templateRatingBlock.rowIndex", { index: index + 1 })}
               </TemplatePill>
             ))}
           </div>
         )}
-        <div role="radiogroup" aria-label="The template's rows" className="mt-2 flex flex-col" {...modeKeys}>
+        <div role="radiogroup" aria-label={confidentialReportsWording.text("templateRatingBlock.theTemplatesRows")} className="mt-2 flex flex-col" {...modeKeys}>
           <RowsOption
             mode="examples"
             chosen={mode}
             onPick={setMode}
-            title="Example rows: replaced by the position's competencies"
+            title={confidentialReportsWording.text("templateRatingBlock.exampleRowsReplacedByThe")}
             line={confidentialReportsWording.text("templateRatingBlock.eachReportListsTheCompetencies")}
           />
           <RowsOption
             mode="fixed"
             chosen={mode}
             onPick={setMode}
-            title="A fixed list: keep these rows"
+            title={confidentialReportsWording.text("templateRatingBlock.aFixedListKeepThese")}
             line={confidentialReportsWording.text("templateRatingBlock.eachRowTakesTheScore")}
           />
         </div>
@@ -152,14 +156,18 @@ export function TemplateRatingBlock({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {rating.flagged && (
           <>
-            <TemplatePill tone="inferred">AI unsure · confirm scale</TemplatePill>
+            <TemplatePill tone="inferred">
+              {confidentialReportsWording.text("templateRatingBlock.aiUnsureConfirmScale")}
+            </TemplatePill>
             <span className="min-w-0 flex-1 text-note text-u-text2">
               {confidentialReportsWording.text("templateRatingBlock.checkTheLevelsNamesAnd")}
             </span>
           </>
         )}
         {rating.confirmed && !rating.flagged && !changed && (
-          <span className="flex-1 text-note font-medium text-u-direct">✓ Confirmed</span>
+          <span className="flex-1 text-note font-medium text-u-direct">
+            {confidentialReportsWording.text("common.confirmed")}
+          </span>
         )}
         {(rating.flagged || changed) && (
           <Button
@@ -169,7 +177,7 @@ export function TemplateRatingBlock({
             onClick={() => onSave(levelNames, bands, mode === "examples")}
             className="ms-auto"
           >
-            {rating.flagged ? "Confirm" : "Save scale"}
+            {rating.flagged ? confidentialReportsWording.text("templateRatingBlock.confirm") : confidentialReportsWording.text("templateRatingBlock.saveScale")}
           </Button>
         )}
       </div>

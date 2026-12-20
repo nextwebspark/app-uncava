@@ -16,6 +16,7 @@ import {
   roleTagsOf,
   type WrittenEdits,
 } from "./writtenParts";
+import { confidentialReportsWording } from "../wording";
 
 /** What the researcher did to one value on the review panel: picked an alternative, or wrote it. */
 export type FieldEdit = { picked: number } | { value: string };
@@ -51,29 +52,29 @@ export function chipOf(
   from: string | null,
   state: "unsettled" | "empty" | "set",
 ): SourceChipLook {
-  if (state === "unsettled") return { label: "Pick one", tone: "signal", ai: false };
-  if (state === "empty") return { label: "Needs input", tone: "signal", ai: false };
+  if (state === "unsettled") return { label: confidentialReportsWording.text("reportDraft.pickOne"), tone: "signal", ai: false };
+  if (state === "empty") return { label: confidentialReportsWording.text("reportDraft.needsInput"), tone: "signal", ai: false };
   switch (source) {
     case "cv":
-      return { label: "CV", tone: "cv", ai: false };
+      return { label: confidentialReportsWording.text("common.cv"), tone: "cv", ai: false };
     case "assessment":
-      return { label: "Assessment", tone: "inferred", ai: false };
+      return { label: confidentialReportsWording.text("reportDraft.assessment"), tone: "inferred", ai: false };
     case "ai":
-      return { label: "AI wrote", tone: "inferred", ai: true };
+      return { label: confidentialReportsWording.text("reportDraft.aiWrote"), tone: "inferred", ai: true };
     case "call":
       return { label: callLabelOf(from), tone: "call", ai: false };
     case "you":
-      return { label: "You", tone: "you", ai: false };
+      return { label: confidentialReportsWording.text("reportDraft.you"), tone: "you", ai: false };
     case "position":
-      return { label: "Position", tone: "neutral", ai: false };
+      return { label: confidentialReportsWording.text("reportDraft.position"), tone: "neutral", ai: false };
     default:
-      return { label: "Record", tone: "neutral", ai: false };
+      return { label: confidentialReportsWording.text("reportDraft.record"), tone: "neutral", ai: false };
   }
 }
 
 /** "Call · 14 Sep 2026, 12:40" → "Call · 14 Sep 2026": the day, without the moment in it. */
 function callLabelOf(from: string | null): string {
-  if (!from) return "Call";
+  if (!from) return confidentialReportsWording.text("reportDraft.call");
   const comma = from.indexOf(",");
   return comma > 0 ? from.slice(0, comma) : from;
 }
@@ -170,33 +171,39 @@ export function currentPackageOf(pay: CandidateCompensation | null | undefined):
     ["base", pay.baseSalary],
     ["bonus", pay.bonus],
     ["allowances", pay.allowances],
-    ["LTIP", pay.longTermIncentive],
+    ["longTermIncentive", pay.longTermIncentive],
   ];
   const known = parts.filter((part): part is [string, number] => part[1] !== null);
   if (known.length === 0) return null;
   const total = known.reduce((sum, [, amount]) => sum + amount, 0);
   const currency = pay.currency ? `${pay.currency} ` : "";
-  return `${currency}${formatNumber(total)} — ${known.map(([label, amount]) => `${label} ${formatNumber(amount)}`).join(" · ")}`;
+  return `${currency}${formatNumber(total)} — ${known.map(([part, amount]) => confidentialReportsWording.text("reportDraft.packagePart", { part, amount: formatNumber(amount) })).join(" · ")}`;
 }
 
 /** "AED 4,000,000 total (base 1,700,000)", with their own words after it; null where none is recorded. */
 export function expectedPackageOf(pay: CandidateCompensation | null | undefined): string | null {
   const expected = pay?.expectations;
   if (!expected || (expected.expectedTotalPackage === null && expected.expectedBaseSalary === null)) return null;
-  const currency = pay?.currency ? `${pay.currency} ` : "";
+  const currency = { hasCurrency: pay?.currency ? "yes" : "no", currency: pay?.currency ?? "" };
   const figures =
     expected.expectedTotalPackage !== null
-      ? `${currency}${formatNumber(expected.expectedTotalPackage)} total${
-          expected.expectedBaseSalary !== null ? ` (base ${formatNumber(expected.expectedBaseSalary)})` : ""
-        }`
-      : `${currency}${formatNumber(expected.expectedBaseSalary ?? 0)} base`;
+      ? confidentialReportsWording.text("reportDraft.expectedTotal", {
+        ...currency,
+        total: formatNumber(expected.expectedTotalPackage),
+        hasBase: expected.expectedBaseSalary !== null ? "yes" : "no",
+        base: formatNumber(expected.expectedBaseSalary ?? 0),
+      })
+      : confidentialReportsWording.text("reportDraft.expectedBaseOnly", { ...currency, base: formatNumber(expected.expectedBaseSalary ?? 0) });
   return expected.expectedPackageNote ? `${figures} — ${expected.expectedPackageNote}` : figures;
 }
 
 /** Short enough that the server's file-name limit never cuts the extension, as Create names the report. */
 const LONGEST_FILE_STEM = 200;
 
-/** "Fatima_Al_Mazrouei_Confidential_report_preview.pdf": Create's name for the report, marked as a preview. */
+/**
+ * "Fatima_Al_Mazrouei_Confidential_report_preview.pdf": Create's name for the report, marked as a preview.
+ * @untranslated The server names the created report this way; a report's own language arrives with L5.
+ */
 export function previewFileNameOf(candidateName: string): string {
   const stem = candidateName.trim().replace(/\s+/g, "_").slice(0, LONGEST_FILE_STEM);
   return `${stem}_Confidential_report_preview.pdf`;
@@ -209,5 +216,5 @@ export function isDraftGone(code: string | undefined): boolean {
 
 /** The template a report is written in, by name; null for an uploaded one deleted since. */
 export function templateNameOf(report: ConfidentialReport): string | null {
-  return report.template === "uploaded" ? report.templateName : "Standard";
+  return report.template === "uploaded" ? report.templateName : confidentialReportsWording.text("common.standard");
 }

@@ -4,7 +4,7 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Button, Modal, useToast } from "../../../components/ui";
 import { ApiRequestError } from "../../../lib/apiClient";
 import { codeOf, messageFor, messageForCode } from "../../../lib/errorCodes";
-import { countOf, formatInstantDate } from "../../../lib/format";
+import { formatInstantDate } from "../../../lib/format";
 import { saveBlob } from "../../../lib/saveBlob";
 import { useAuth } from "../../auth/AuthProvider";
 import type { CandidateCompensation } from "../../candidates/api/types";
@@ -62,10 +62,14 @@ interface ReportSectionSpec {
 }
 
 const SECTIONS: readonly ReportSectionSpec[] = [
-  { id: "cover", title: "Cover", fields: ["positionTitle", "client"] },
+  {
+    id: "cover",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.cover"); },
+    fields: ["positionTitle", "client"],
+  },
   {
     id: "details",
-    title: "Candidate details",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.candidateDetails"); },
     fields: [
       "candidateName",
       "currentRole",
@@ -78,14 +82,47 @@ const SECTIONS: readonly ReportSectionSpec[] = [
       "mobility",
     ],
   },
-  { id: "package", title: "Package", fields: [] },
-  { id: "career", title: "Career summary", hint: "Repeats for each employer, with the roles inside", fields: [] },
-  { id: "education", title: "Education and training", fields: [] },
-  { id: "evaluation", title: "Evaluation", fields: ["summary", "brings", "workingStyle", "motivation"] },
-  { id: "written", title: "Written for this template", fields: [] },
-  { id: "competencies", title: "Competency assessment", fields: [] },
-  { id: "consultant", title: "Consultant", fields: [] },
-  { id: "attach", title: "Attach at the end", fields: [] },
+  {
+    id: "package",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.package"); },
+    fields: [],
+  },
+  {
+    id: "career",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.careerSummary"); },
+    get hint() { return confidentialReportsWording.text("confidentialReportReview.repeatsForEachEmployerWith"); },
+    fields: [],
+  },
+  {
+    id: "education",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.educationAndTraining"); },
+    fields: [],
+  },
+  {
+    id: "evaluation",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.evaluation"); },
+    fields: ["summary", "brings", "workingStyle", "motivation"],
+  },
+  {
+    id: "written",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.writtenForThisTemplate"); },
+    fields: [],
+  },
+  {
+    id: "competencies",
+    get title() { return confidentialReportsWording.text("common.competencyAssessment"); },
+    fields: [],
+  },
+  {
+    id: "consultant",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.consultant"); },
+    fields: [],
+  },
+  {
+    id: "attach",
+    get title() { return confidentialReportsWording.text("confidentialReportReview.attachAtTheEnd"); },
+    fields: [],
+  },
 ];
 
 /** The refusals Create answers for one attachment, each naming it. */
@@ -96,58 +133,58 @@ const ATTACHMENT_REFUSALS: ReadonlySet<string> = new Set([
 ]);
 
 const FIELD_LABELS: Record<Exclude<DraftFieldKey, "client">, string> = {
-  positionTitle: "Position",
-  candidateName: "Name",
-  currentRole: "Current role",
-  location: "Location",
-  nationality: "Nationality",
-  contact: "Contact",
-  languages: "Languages",
-  noticePeriod: "Notice period",
-  availableFrom: "Available from",
-  mobility: "Mobility",
-  summary: "Summary",
-  brings: "What they bring",
-  workingStyle: "Working style",
-  motivation: "Motivation",
+  get positionTitle() { return confidentialReportsWording.text("confidentialReportReview.position"); },
+  get candidateName() { return confidentialReportsWording.text("confidentialReportReview.name"); },
+  get currentRole() { return confidentialReportsWording.text("confidentialReportReview.currentRole"); },
+  get location() { return confidentialReportsWording.text("confidentialReportReview.location"); },
+  get nationality() { return confidentialReportsWording.text("confidentialReportReview.nationality"); },
+  get contact() { return confidentialReportsWording.text("confidentialReportReview.contact"); },
+  get languages() { return confidentialReportsWording.text("confidentialReportReview.languages"); },
+  get noticePeriod() { return confidentialReportsWording.text("confidentialReportReview.noticePeriod"); },
+  get availableFrom() { return confidentialReportsWording.text("confidentialReportReview.availableFrom"); },
+  get mobility() { return confidentialReportsWording.text("confidentialReportReview.mobility"); },
+  get summary() { return confidentialReportsWording.text("confidentialReportReview.summary"); },
+  get brings() { return confidentialReportsWording.text("confidentialReportReview.whatTheyBring"); },
+  get workingStyle() { return confidentialReportsWording.text("confidentialReportReview.workingStyle"); },
+  get motivation() { return confidentialReportsWording.text("confidentialReportReview.motivation"); },
 };
 
 /** The Assessment tab's section each evaluation part is read from, as that tab names it. */
 const ASSESSMENT_SECTION: Partial<Record<DraftFieldKey, string>> = {
-  summary: "Career summary",
-  brings: "Core value",
-  workingStyle: "Personality & working style",
-  motivation: "Motivation for the role",
+  get summary() { return confidentialReportsWording.text("confidentialReportReview.careerSummary"); },
+  get brings() { return confidentialReportsWording.text("confidentialReportReview.coreValue"); },
+  get workingStyle() { return confidentialReportsWording.text("confidentialReportReview.personalityWorkingStyle"); },
+  get motivation() { return confidentialReportsWording.text("confidentialReportReview.motivationForTheRole"); },
 };
 
 const NOTES: Partial<Record<DraftFieldKey, string>> = {
-  nationality: "Only ever from the record — the AI never guesses it.",
-  contact: "A personal email, never their employer's. Filled from the record, never sent to the AI.",
-  brings: "One point per line.",
+  get nationality() { return confidentialReportsWording.text("confidentialReportReview.onlyEverFromTheRecord"); },
+  get contact() { return confidentialReportsWording.text("confidentialReportReview.aPersonalEmailNeverTheir"); },
+  get brings() { return confidentialReportsWording.text("confidentialReportReview.onePointPerLine"); },
 };
 
 const NOTICE_LOOK: Record<DraftNotice, { tone: "info" | "warn"; text: string }> = {
   assessmentDraft: {
     tone: "info",
-    text: "The assessment is still a draft. Its scores and written report go in as they are now.",
+    get text() { return confidentialReportsWording.text("confidentialReportReview.theAssessmentIsStillA"); },
   },
   cvMayBeOutOfDate: {
     tone: "warn",
-    text: "This CV may be out of date: the record has them in a role the CV doesn't show as current. The career rows come from the CV.",
+    get text() { return confidentialReportsWording.text("confidentialReportReview.thisCvMayBeOut"); },
   },
   noCv: {
     tone: "warn",
-    text: "No CV was chosen. Career and education come from the record, which can be out of date.",
+    get text() { return confidentialReportsWording.text("confidentialReportReview.noCvWasChosenCareer"); },
   },
   aiOff: {
     tone: "info",
-    text: "AI-drafted assessments are off for this workspace, so nothing was read from the CV or written by the AI.",
+    get text() { return confidentialReportsWording.text("confidentialReportReview.aiDraftedAssessmentsAreOff"); },
   },
 };
 
-const LEFT_OUT_PLACEHOLDER = "Needs input — left empty, this part is left out";
-const DISPUTED_PLACEHOLDER = "Needs input — write what the report should say";
-const NOT_RECORDED = "Not recorded — left out of the report";
+const leftOutPlaceholder = () => confidentialReportsWording.text("confidentialReportReview.leftOutPlaceholder");
+const disputedPlaceholder = () => confidentialReportsWording.text("confidentialReportReview.disputedPlaceholder");
+const notRecordedLeftOut = () => confidentialReportsWording.text("confidentialReportReview.notRecordedLeftOut");
 
 /**
  * Review confidential report (`PositionConfidentialReport.dc.html`): every value the report will say, with where it
@@ -309,7 +346,7 @@ export function ConfidentialReportReview({
             maxLength={longestOf(key)}
             value={valueOf(field, edit)}
             missing={state === "empty"}
-            placeholder={state === "empty" ? (disputed ? DISPUTED_PLACEHOLDER : LEFT_OUT_PLACEHOLDER) : undefined}
+            placeholder={state === "empty" ? (disputed ? disputedPlaceholder() : leftOutPlaceholder()) : undefined}
             autoFocus={disputed}
             onChange={(value) => edits.setField(key, { value })}
           />
@@ -327,7 +364,7 @@ export function ConfidentialReportReview({
             onClick={() => (edit ? edits.clearField(key) : edits.setField(key, { value: "" }))}
             className="mt-1.5 font-mono text-meta font-medium text-u-text3 hover:text-u-text"
           >
-            {edit ? "Pick from the sources instead" : "Write it yourself"}
+            {edit ? confidentialReportsWording.text("confidentialReportReview.pickFromTheSourcesInstead") : confidentialReportsWording.text("confidentialReportReview.writeItYourself")}
           </button>
         )}
         {note && <p className="mt-1.5 text-meta text-u-text3">{note}</p>}
@@ -355,7 +392,7 @@ export function ConfidentialReportReview({
         <ValueRow
           key={id}
           id={id}
-          label={entry.title || "Untitled"}
+          label={entry.title || confidentialReportsWording.text("confidentialReportReview.untitled")}
           chip={<SourceChip look={chipOf(edited ? "you" : entry.source, null, missing ? "empty" : "set")} />}
         >
           <ReportValueInput
@@ -364,7 +401,7 @@ export function ConfidentialReportReview({
             maxLength={LONGEST_VALUE}
             value={text}
             missing={missing}
-            placeholder={missing ? LEFT_OUT_PLACEHOLDER : undefined}
+            placeholder={missing ? leftOutPlaceholder() : undefined}
             onChange={(value) => edits.setEntry(list, index, value)}
           />
           {missing && <p className="mt-1.5 text-meta text-u-text3">
@@ -400,7 +437,7 @@ export function ConfidentialReportReview({
                       maxLength={LONGEST_VALUE}
                       value={value}
                       missing={value.trim() === ""}
-                      placeholder={value.trim() === "" ? LEFT_OUT_PLACEHOLDER : undefined}
+                      placeholder={value.trim() === "" ? leftOutPlaceholder() : undefined}
                       onChange={(next) => edits.setEntryWritten(list, index, part.key, next)}
                     />
                     {typed === undefined && part.evidence.length > 0 && (
@@ -427,10 +464,10 @@ export function ConfidentialReportReview({
         return (
           <>
             {section.fields.map(renderField)}
-            <ReadOnlyRow label="Date" chip={<SourceChip look={{ label: "Today", tone: "neutral", ai: false }} />}>
+            <ReadOnlyRow label={confidentialReportsWording.text("confidentialReportReview.date")} chip={<SourceChip look={{ label: confidentialReportsWording.text("confidentialReportReview.today"), tone: "neutral", ai: false }} />}>
               {formatInstantDate(new Date().toISOString())}
             </ReadOnlyRow>
-            <ReadOnlyRow label="Prepared by" chip={<SourceChip look={chipOf("you", null, "set")} />}>
+            <ReadOnlyRow label={confidentialReportsWording.text("confidentialReportReview.preparedBy")} chip={<SourceChip look={chipOf("you", null, "set")} />}>
               {user?.fullName}
             </ReadOnlyRow>
           </>
@@ -442,17 +479,17 @@ export function ConfidentialReportReview({
         return (
           <>
             <ReadOnlyRow
-              label="Current package"
+              label={confidentialReportsWording.text("confidentialReportReview.currentPackage")}
               chip={<SourceChip look={chipOf("record", null, currentPackageOf(compensation) ? "set" : "empty")} />}
               note={confidentialReportsWording.text("confidentialReportReview.filledFromTheRecordNever")}
             >
-              {currentPackageOf(compensation) ?? NOT_RECORDED}
+              {currentPackageOf(compensation) ?? notRecordedLeftOut()}
             </ReadOnlyRow>
             <ReadOnlyRow
-              label="Expected package"
+              label={confidentialReportsWording.text("confidentialReportReview.expectedPackage")}
               chip={<SourceChip look={chipOf("record", null, expectedPackageOf(compensation) ? "set" : "empty")} />}
             >
-              {expectedPackageOf(compensation) ?? NOT_RECORDED}
+              {expectedPackageOf(compensation) ?? notRecordedLeftOut()}
             </ReadOnlyRow>
           </>
         );
@@ -498,7 +535,7 @@ export function ConfidentialReportReview({
                 maxLength={LONGEST_VALUE}
                 value={value}
                 missing={value.trim() === ""}
-                placeholder={value.trim() === "" ? LEFT_OUT_PLACEHOLDER : undefined}
+                placeholder={value.trim() === "" ? leftOutPlaceholder() : undefined}
                 onChange={(next) => edits.setWritten(part.tag, next)}
               />
               {typed === undefined && part.evidence.length > 0 && (
@@ -517,7 +554,7 @@ export function ConfidentialReportReview({
       case "consultant":
         return (
           <ReadOnlyRow
-            label="Consultant"
+            label={confidentialReportsWording.text("confidentialReportReview.consultant")}
             chip={<SourceChip look={chipOf("you", null, "set")} />}
             note={confidentialReportsWording.text("confidentialReportReview.fromYourOwnProfileWhoever")}
           >
@@ -540,40 +577,37 @@ export function ConfidentialReportReview({
     scroller.current?.querySelector(`#cr-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const footLine = awaiting
-    ? confidentialReportsWording.text("confidentialReportReview.settleWhereTheSourcesDisagree", {
-      count: countOf(awaiting, "value"),
-    })
+    ? confidentialReportsWording.text("confidentialReportReview.settleWhereTheSourcesDisagree", { awaiting })
     : unnamed
       ? confidentialReportsWording.text("confidentialReportReview.giveTheCandidateAName")
       : !empty
         ? confidentialReportsWording.text("confidentialReportReview.changesHereGoIntoThis")
-        : empty === 1
-          ? confidentialReportsWording.text("confidentialReportReview.onePartIsEmpty")
-          : confidentialReportsWording.text("confidentialReportReview.partsAreEmpty", {
-            count: countOf(empty, "part"),
-          });
+        : confidentialReportsWording.text("confidentialReportReview.partsAreEmpty", { empty });
 
   return (
     <Modal
       open={open}
       onClose={handleDismiss}
       dismissible={!pending}
-      title="Review confidential report"
-      subtitle={`${candidateName} · ${positionTitle} · ${
-        templateName ? `${templateName} template` : "its template was deleted"
-      }`}
+      title={confidentialReportsWording.text("confidentialReportReview.reviewConfidentialReport")}
+      subtitle={confidentialReportsWording.text("confidentialReportReview.subtitle", {
+        candidate: candidateName,
+        position: positionTitle,
+        named: templateName ? "yes" : "no",
+        template: templateName ?? "",
+      })}
       headerAside={
         settings.data?.pdfPreview ? (
           <Button
             size="sm"
             variant="secondary"
-            title="The report as it stands, your changes included; nothing is saved or filed"
+            title={confidentialReportsWording.text("confidentialReportReview.theReportAsItStands")}
             loading={actions.preview.isPending}
             disabled={pending || isStale || isGone || unnamed}
             onClick={handlePreview}
           >
             <Icon d={ICONS.eye} size={13} />
-            Preview PDF
+            {confidentialReportsWording.text("confidentialReportReview.previewPdf")}
           </Button>
         ) : undefined
       }
@@ -591,7 +625,7 @@ export function ConfidentialReportReview({
           )}
           {isStale && (
             <Button variant="secondary" onClick={handleReload}>
-              Reload
+              {confidentialReportsWording.text("confidentialReportReview.reload")}
             </Button>
           )}
           <Button
@@ -600,17 +634,17 @@ export function ConfidentialReportReview({
             disabled={pending || isStale}
             loading={actions.keep.isPending}
           >
-            Keep as draft
+            {confidentialReportsWording.text("confidentialReportReview.keepAsDraft")}
           </Button>
           <Button onClick={handleCreate} disabled={!canCreate || pending} loading={actions.create.isPending}>
-            {actions.create.isPending ? "Creating…" : "Create report"}
+            {actions.create.isPending ? confidentialReportsWording.text("confidentialReportReview.creating") : confidentialReportsWording.text("confidentialReportReview.createReport")}
           </Button>
         </div>
       }
     >
       <div className="-mx-5 flex min-h-0 flex-1 md:-mx-[22px]">
         <nav
-          aria-label="Report sections"
+          aria-label={confidentialReportsWording.text("confidentialReportReview.reportSections")}
           className="hidden w-[210px] flex-none overflow-y-auto border-e border-u-border px-2.5 py-3.5 md:block"
         >
           {sections.map((section) => {
@@ -625,7 +659,7 @@ export function ConfidentialReportReview({
                 <span className="min-w-0 flex-1 truncate">{section.title}</span>
                 {waits > 0 && (
                   <span
-                    aria-label={`${waits} waiting on you`}
+                    aria-label={confidentialReportsWording.text("confidentialReportReview.waitingOnYou", { waits })}
                     className="flex-none rounded-full bg-u-signal-tint px-1.5 font-mono text-eyebrow font-bold text-u-signal"
                   >
                     {waits}

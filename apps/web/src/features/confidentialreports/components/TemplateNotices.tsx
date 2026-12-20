@@ -2,8 +2,6 @@ import type { ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 import type { ReportTemplate } from "../api/types";
 import {
-  countOfLines,
-  countOfParts,
   notUnderstoodOf,
   undecidedLeftoversOf,
   type TemplateRefusal,
@@ -46,18 +44,18 @@ export function TemplateSummaryLines({
       {!template.standardTags && (
         <DotLine tone="direct">
           {confidentialReportsWording.text("templateNotices.filledFromTheCvThe", {
-            countOfParts: countOfParts(template.filled),
+            parts: template.filled,
           })}
         </DotLine>
       )}
       {notUnderstood > 0 && (
         <DotLine tone="offlimits">
-          {countOfParts(notUnderstood)} not understood, kept as the template has {notUnderstood === 1 ? "it" : "them"}
+          {confidentialReportsWording.text("templateNotices.notUnderstood", { parts: notUnderstood })}
         </DotLine>
       )}
       {lines > 0 && (
         <DotLine tone="inferred">
-          {countOfLines(lines)} left as the template has {lines === 1 ? "it" : "them"}, to keep or remove
+          {confidentialReportsWording.text("templateNotices.linesLeft", { lines })}
         </DotLine>
       )}
       {template.taggedByHand && !template.standardTags && (
@@ -66,7 +64,7 @@ export function TemplateSummaryLines({
       {showToConfirm && template.unconfirmed - lines > 0 && (
         <DotLine tone="inferred">
           {confidentialReportsWording.text("templateNotices.toConfirmBeforePublishing", {
-            countOfParts: countOfParts(template.unconfirmed - lines),
+            parts: template.unconfirmed - lines,
           })}
         </DotLine>
       )}

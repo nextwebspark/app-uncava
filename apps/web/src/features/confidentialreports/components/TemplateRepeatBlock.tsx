@@ -42,27 +42,33 @@ export function TemplateRepeatBlock({
       {repeat.filled && repeat.examples > 0 && (
         <div
           role="radiogroup"
-          aria-label={`The examples after the first in ${repeat.fieldLabel}`}
+          aria-label={confidentialReportsWording.text("templateRepeatBlock.theExamplesAfterTheFirst", {
+            fieldLabel: repeat.fieldLabel,
+          })}
           className="mt-2 flex flex-wrap gap-2"
           {...keys}
         >
-          <ExamplesOption mode="remove" chosen={mode} disabled={pending} onPick={pick} title="Take them out" />
-          <ExamplesOption mode="keep" chosen={mode} disabled={pending} onPick={pick} title="Keep them in each report" />
+          <ExamplesOption mode="remove" chosen={mode} disabled={pending} onPick={pick} title={confidentialReportsWording.text("templateRepeatBlock.takeThemOut")} />
+          <ExamplesOption mode="keep" chosen={mode} disabled={pending} onPick={pick} title={confidentialReportsWording.text("templateRepeatBlock.keepThemInEachReport")} />
         </div>
       )}
       {repeat.flagged && repeat.filled && (
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          <TemplatePill tone="inferred">AI unsure · confirm</TemplatePill>
+          <TemplatePill tone="inferred">
+            {confidentialReportsWording.text("common.aiUnsureConfirm")}
+          </TemplatePill>
           <span className="min-w-0 flex-1 text-note text-u-text2">
             {confidentialReportsWording.text("templateRepeatBlock.checkInThePreviewThat")}
           </span>
           <Button size="xs" variant="secondary" disabled={pending} onClick={() => onChange(repeat.keepExamples)}>
-            Confirm
+            {confidentialReportsWording.text("templateRepeatBlock.confirm")}
           </Button>
         </div>
       )}
       {repeat.confirmed && !repeat.flagged && (
-        <div className="mt-2 text-note font-medium text-u-direct">✓ Confirmed</div>
+        <div className="mt-2 text-note font-medium text-u-direct">
+          {confidentialReportsWording.text("common.confirmed")}
+        </div>
       )}
     </div>
   );

@@ -1,7 +1,6 @@
 import { Button } from "../../../components/ui";
 import { cn } from "../../../lib/cn";
 import type { TemplateLeftover, TemplateLeftoverDecision } from "../api/types";
-import { countOfLines } from "../lib/reportTemplates";
 import { TemplatePill } from "./TemplatePills";
 import { confidentialReportsWording } from "../wording";
 
@@ -21,11 +20,17 @@ export function TemplateLeftoversBlock({
   const undecided = leftovers.filter((leftover) => leftover.decision === null);
 
   return (
-    <section aria-label="Left as the template has it" className="rounded-u-card border border-u-border bg-u-raised p-4">
+    <section aria-label={confidentialReportsWording.text("templateLeftoversBlock.leftAsTheTemplateHas")} className="rounded-u-card border border-u-border bg-u-raised p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="type-heading text-u-text">Left as the template has it</span>
+        <span className="type-heading text-u-text">
+          {confidentialReportsWording.text("templateLeftoversBlock.leftAsTheTemplateHas")}
+        </span>
         {undecided.length > 0 && (
-          <TemplatePill tone="inferred">{countOfLines(undecided.length)} to decide</TemplatePill>
+          <TemplatePill tone="inferred">
+            {confidentialReportsWording.text("templateLeftoversBlock.linesToDecide", {
+              lines: undecided.length,
+            })}
+          </TemplatePill>
         )}
         {undecided.length > 1 && (
           <Button
@@ -35,7 +40,9 @@ export function TemplateLeftoversBlock({
             onClick={() => onDecide(undecided.map((leftover) => leftover.paragraph), "remove")}
             className="ms-auto"
           >
-            Remove all {undecided.length}
+            {confidentialReportsWording.text("templateLeftoversBlock.removeAllUndecided", {
+              undecidedCount: undecided.length,
+            })}
           </Button>
         )}
       </div>
@@ -55,8 +62,10 @@ export function TemplateLeftoversBlock({
             <div className="min-w-0 flex-[1_1_260px]">
               <div className="break-words font-mono text-note text-u-text">{leftover.text}</div>
               <div className="mt-0.5 text-meta text-u-text3">
-                {leftover.section}
-                {leftover.reason === "contact" && " · held an email or phone"}
+                {confidentialReportsWording.text("templateLeftoversBlock.sectionReason", {
+                  section: leftover.section,
+                  contact: leftover.reason === "contact" ? "yes" : "no",
+                })}
               </div>
             </div>
             <div role="group" aria-label={`“${leftover.text}”`} className="flex flex-none gap-1.5">
@@ -65,14 +74,14 @@ export function TemplateLeftoversBlock({
                 leftover={leftover}
                 pending={pending}
                 onDecide={onDecide}
-                label="Keep"
+                label={confidentialReportsWording.text("templateLeftoversBlock.keep")}
               />
               <DecisionButton
                 decision="remove"
                 leftover={leftover}
                 pending={pending}
                 onDecide={onDecide}
-                label="Remove"
+                label={confidentialReportsWording.text("templateLeftoversBlock.remove")}
               />
             </div>
           </li>
