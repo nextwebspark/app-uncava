@@ -883,6 +883,27 @@
       "text": "Note for {targetName}"
     },
     {
+      "key": "assistant.assistantChangesCard.made",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Made"
+    },
+    {
+      "key": "assistant.assistantChangesCard.notConfirmed",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Not confirmed"
+    },
+    {
+      "key": "assistant.assistantChangesCard.noteForTargetName",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Note for {targetName}"
+    },
+    {
       "key": "assistant.assistantChangesCard.nothingHasChangedYet",
       "page": "Assistant",
       "area": "Assistant changes card",
