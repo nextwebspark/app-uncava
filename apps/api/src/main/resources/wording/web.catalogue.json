@@ -4698,6 +4698,13 @@
       "text": "These changes were already confirmed, from here or another tab."
     },
     {
+      "key": "errors.ASSISTANT_DISABLED",
+      "page": "Errors",
+      "area": "ASSISTANT_DISABLED",
+      "kind": "error",
+      "text": "The assistant is turned off for now. Contact Uncava support to turn it back on."
+    },
+    {
       "key": "errors.ASSISTANT_PROPOSAL_ALREADY_ACCEPTED",
       "page": "Errors",
       "area": "ASSISTANT_PROPOSAL_ALREADY_ACCEPTED",

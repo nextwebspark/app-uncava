@@ -4,10 +4,10 @@
  * Removing a row removes the decision only. Depends on {@code strategy}, never the reverse.
  */
 @ApplicationModule(allowedDependencies = {
+        "companyuniverse :: api",
         "customcolumn :: api",
         "project :: api",
-        "strategy :: api",
-        "companyuniverse :: api"
+        "strategy :: api"
 })
 package app.lightmove.api.triagecompany;
 

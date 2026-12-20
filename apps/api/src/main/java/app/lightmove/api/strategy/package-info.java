@@ -6,8 +6,8 @@
  * {@link app.lightmove.api.strategy.service.TriagedCompanyLookup}, which this package owns.
  */
 @ApplicationModule(allowedDependencies = {
-        "project :: api",
-        "companyuniverse :: api"
+        "companyuniverse :: api",
+        "project :: api"
 })
 package app.lightmove.api.strategy;
 

@@ -1,6 +1,7 @@
 package app.lightmove.api.assistant;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -18,6 +19,8 @@ import app.lightmove.api.core.tenant.WorkspaceScope;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.model.MandateStages;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -62,6 +65,9 @@ class AssistantIntegrationTest extends FlowTestSupport {
 
     @Autowired
     private TriageCompanyReadService triageReads;
+
+    @Autowired
+    private MeterRegistry meters;
 
     @BeforeEach
     void freshUniverse() {
@@ -110,6 +116,127 @@ class AssistantIntegrationTest extends FlowTestSupport {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.turns.length()").value(2))
                 .andExpect(jsonPath("$.turns[1].question").value("And in Qatar?"));
+    }
+
+    @Test
+    @DisplayName("an answer keeps what its rounds took, and is timed under how it ended")
+    void keepsWhatAnAnswersRoundsTook() throws Exception {
+        Firm firm = firm("Assistant Measures Firm");
+        long answeredBefore = answersTimed("answered");
+
+        JsonNode turn = askAndAwait(firm.admin, firm.projectId, null, "Top retailers in UAE");
+
+        assertThat(db.queryForMap("""
+                SELECT rounds, context_tokens, peak_context_tokens, cached_tokens, feedback
+                FROM app_lm_assistant_turn WHERE id = ?::uuid""", turn.get("id").asText()))
+                .satisfies(row -> {
+                    assertThat(((Number) row.get("rounds")).intValue()).isPositive();
+                    assertThat(((Number) row.get("context_tokens")).intValue()).isEqualTo(StubChatModel.PROMPT_TOKENS);
+                    assertThat(((Number) row.get("peak_context_tokens")).intValue())
+                            .isEqualTo(StubChatModel.PROMPT_TOKENS);
+                    assertThat(row.get("cached_tokens")).as("the test model says nothing of a cache").isNull();
+                    assertThat(row.get("feedback")).isNull();
+                });
+        assertThat(db.queryForObject("""
+                SELECT metadata ->> 'outcome' FROM app_lm_audit_event
+                WHERE event_type = 'ASSISTANT_ASKED' AND metadata ->> 'turnId' = ?""",
+                String.class, turn.get("id").asText())).isEqualTo("ANSWERED");
+        assertThat(answersTimed("answered")).isEqualTo(answeredBefore + 1);
+    }
+
+    @Test
+    @DisplayName("an answer is rated by its own person, a second rating replacing the first")
+    void ratesAnAnswer() throws Exception {
+        Firm firm = firm("Assistant Feedback Firm");
+        JsonNode turn = askAndAwait(firm.admin, firm.projectId, null, "Top retailers in UAE");
+        String turnId = turn.get("id").asText();
+
+        mvc.perform(rate(firm.admin, turnId, "{\"rating\":\"HELPFUL\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.feedback").value("HELPFUL"))
+                .andExpect(jsonPath("$.feedbackReason").isEmpty());
+        mvc.perform(rate(firm.admin, turnId, "{\"rating\":\"UNHELPFUL\",\"reason\":\"  Missed Qatar  \"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.feedback").value("UNHELPFUL"))
+                .andExpect(jsonPath("$.feedbackReason").value("Missed Qatar"));
+
+        mvc.perform(get("/api/v1/assistant/threads/" + turn.get("threadId").asText())
+                        .header("Authorization", "Bearer " + firm.admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.turns[0].feedback").value("UNHELPFUL"))
+                .andExpect(jsonPath("$.turns[0].feedbackReason").value("Missed Qatar"));
+        assertThat(db.queryForObject("SELECT feedback_at IS NOT NULL FROM app_lm_assistant_turn WHERE id = ?::uuid",
+                Boolean.class, turnId)).isTrue();
+
+        mvc.perform(rate(login(firm.saraEmail), turnId, "{\"rating\":\"HELPFUL\"}"))
+                .andExpect(status().isNotFound());
+        mvc.perform(rate(firm.admin, turnId, "{\"reason\":\"No thumb\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+        mvc.perform(rate(firm.admin, turnId, "{\"rating\":\"HELPFUL\",\"reason\":\"" + "x".repeat(501) + "\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+    }
+
+    @Test
+    @DisplayName("a chat is read and rated only while its person may still work its position")
+    void readsAChatOnlyWhileItsPositionMayBeWorked() throws Exception {
+        Firm firm = firm("Assistant Seat Firm");
+        String saraMember = memberIdOf(firm.admin, firm.saraEmail);
+        mvc.perform(put("/api/v1/projects/" + firm.projectId + "/members/" + saraMember)
+                        .header("Authorization", "Bearer " + firm.admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"role\":\"RESEARCHER\"}"))
+                .andExpect(status().isOk());
+        String sara = login(firm.saraEmail);
+        JsonNode turn = askAndAwait(sara, firm.projectId, null, "Top retailers in UAE");
+        String threadId = turn.get("threadId").asText();
+        mvc.perform(get("/api/v1/assistant/threads/" + threadId).header("Authorization", "Bearer " + sara))
+                .andExpect(status().isOk());
+
+        mvc.perform(delete("/api/v1/projects/" + firm.projectId + "/members/" + saraMember)
+                        .header("Authorization", "Bearer " + firm.admin))
+                .andExpect(status().isOk());
+
+        mvc.perform(get("/api/v1/assistant/threads/" + threadId).header("Authorization", "Bearer " + sara))
+                .andExpect(status().isNotFound());
+        mvc.perform(rate(sara, turn.get("id").asText(), "{\"rating\":\"HELPFUL\"}"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    @DisplayName("a chat whose position is gone is not read back")
+    void keepsAChatWithNoPositionClosed() throws Exception {
+        Firm firm = firm("Assistant Unmoored Firm");
+        String threadId = askAndAwait(firm.admin, firm.projectId, null, "Top retailers").get("threadId").asText();
+        db.update("UPDATE app_lm_assistant_thread SET project_id = NULL WHERE id = ?::uuid", threadId);
+
+        mvc.perform(get("/api/v1/assistant/threads/" + threadId).header("Authorization", "Bearer " + firm.admin))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    @DisplayName("Strategy offers AI Research while the assistant is switched on")
+    void offersAiResearchOnStrategy() throws Exception {
+        Firm firm = firm("Assistant Offered Firm");
+
+        mvc.perform(get("/api/v1/projects/" + firm.projectId + "/strategy")
+                        .header("Authorization", "Bearer " + firm.admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.assistantOffered").value(true));
+    }
+
+    @Test
+    @DisplayName("a client seat is offered no AI Research: the server answers for the caller, not only the switch")
+    void offersAClientSeatNothing() throws Exception {
+        Firm firm = firm("Assistant Client Seat Firm");
+        String rep = seatedClientOn(firm.admin, firm.projectId, "rep@assistant-client.example");
+
+        mvc.perform(get("/api/v1/projects/" + firm.projectId + "/strategy").header("Authorization", "Bearer " + rep))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.assistantOffered").value(false));
+        mvc.perform(ask(rep, firm.projectId, null, "Top retailers"))
+                .andExpect(status().isForbidden());
     }
 
     @Test
@@ -495,7 +622,7 @@ class AssistantIntegrationTest extends FlowTestSupport {
                 .andExpect(status().isCreated());
         model.callToolWhenSystemContains(AGENT_MARKER, "listMappedExecutives", "{}");
 
-        askAndAwait(firm.admin, firm.projectId, null, "Who have we mapped so far?");
+        JsonNode turn = askAndAwait(firm.admin, firm.projectId, null, "Who have we mapped so far?");
 
         assertThat(toolResult("listMappedExecutives"))
                 .contains("Fatima Al Mazrouei")
@@ -503,6 +630,7 @@ class AssistantIntegrationTest extends FlowTestSupport {
                 .doesNotContain("fatima@aldar.example")
                 .doesNotContain("compensation")
                 .doesNotContain("customFields");
+        assertThat(stepsOf(turn)).contains("Listing mapped executives — 1 executive");
     }
 
     @Test
@@ -516,12 +644,13 @@ class AssistantIntegrationTest extends FlowTestSupport {
         file(firm, "a2", "inUniverse");
         model.callToolWhenSystemContains(AGENT_MARKER, "listMandateCompanies", "{\"stage\":\"shortlisted\"}");
 
-        askAndAwait(firm.admin, firm.projectId, null, "Split my shortlist into tiers by fit");
+        JsonNode turn = askAndAwait(firm.admin, firm.projectId, null, "Split my shortlist into tiers by fit");
 
         assertThat(toolResult("listMandateCompanies"))
                 .contains("ACWA Power")
                 .contains("oil & energy")
                 .doesNotContain("Marafiq");
+        assertThat(stepsOf(turn)).contains("Reading the shortlisted companies — 1 company");
     }
 
     @Test
@@ -535,7 +664,8 @@ class AssistantIntegrationTest extends FlowTestSupport {
                 UUID.class, UUID.fromString(turnId)).toString();
         model.callToolWhenSystemContains(AGENT_MARKER, "readCompanyDetails", "{\"keys\":[\"a2\",\"a1\"]}");
 
-        askAndAwait(firm.admin, firm.projectId, threadId, "Rank these by relevance to the job description");
+        JsonNode turn = askAndAwait(firm.admin, firm.projectId, threadId,
+                "Rank these by relevance to the job description");
 
         assertThat(toolResult("readCompanyDetails"))
                 .contains("Marafiq")
@@ -543,6 +673,7 @@ class AssistantIntegrationTest extends FlowTestSupport {
                 .contains("ACWA Power");
         assertThat(agentPrompt().getInstructions().stream().map(Message::getText))
                 .anyMatch(text -> text.contains("<suggested_companies"));
+        assertThat(stepsOf(turn)).contains("Reading 2 companies — 2 read");
     }
 
     private void file(Firm firm, String apolloAccountId, String stage) throws Exception {
@@ -572,6 +703,12 @@ class AssistantIntegrationTest extends FlowTestSupport {
                 .orElseThrow();
         JsonNode parsed = json.readTree(data);
         return parsed.isString() ? parsed.asString() : data;
+    }
+
+    private static List<String> stepsOf(JsonNode turn) {
+        return turn.get("steps").valueStream()
+                .map(step -> step.get("label").asString() + " — " + step.path("detail").asString())
+                .toList();
     }
 
     private String auditedSkills(JsonNode turn) {
@@ -617,6 +754,18 @@ class AssistantIntegrationTest extends FlowTestSupport {
                 .content("{\"question\":\"" + question + "\"" + thread + "}");
     }
 
+    private MockHttpServletRequestBuilder rate(String token, String turnId, String json) {
+        return post("/api/v1/assistant/turns/" + turnId + "/feedback")
+                .header("Authorization", "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json);
+    }
+
+    private long answersTimed(String outcome) {
+        return meters.find("assistant.answers").tag("outcome", outcome).timers().stream()
+                .mapToLong(Timer::count).sum();
+    }
+
     private MockHttpServletRequestBuilder accept(String token, String turnId, String json) {
         return post("/api/v1/assistant/turns/" + turnId + "/accept")
                 .header("Authorization", "Bearer " + token)
@@ -625,6 +774,35 @@ class AssistantIntegrationTest extends FlowTestSupport {
     }
 
     private record Firm(String admin, String projectId, String saraEmail) {}
+
+    /** A pure client representative of the project's client record, seated on it. @return their bearer token */
+    private String seatedClientOn(String admin, String projectId, String repEmail) throws Exception {
+        String clientId = db.queryForObject("SELECT client_id::text FROM app_lm_project WHERE id = ?::uuid",
+                String.class, projectId);
+        String representativeId = body(mvc.perform(post("/api/v1/clients/" + clientId + "/representatives")
+                        .header("Authorization", "Bearer " + admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"fullName":"Ext Rep","position":"Chair","email":"%s"}
+                                """.formatted(repEmail)))
+                .andExpect(status().isCreated())
+                .andReturn()).get("id").asText();
+        String rep = body(mvc.perform(post("/api/v1/onboarding/accept-invitation-signup")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"token":"%s","fullName":"Ext Rep","password":"%s","termsAccepted":true}
+                                """.formatted(email.latestTokenFor(repEmail), PASSWORD)))
+                .andExpect(status().isCreated())
+                .andReturn()).get("accessToken").asText();
+        mvc.perform(post("/api/v1/projects/" + projectId + "/representatives")
+                        .header("Authorization", "Bearer " + admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"representativeId":"%s"}
+                                """.formatted(representativeId)))
+                .andExpect(status().isOk());
+        return rep;
+    }
 
     private Firm firm(String firmName) throws Exception {
         String alok = "alok@" + domain;

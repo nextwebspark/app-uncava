@@ -7,13 +7,14 @@
         "account :: api",
         "billing :: api",
         "candidate :: api",
+        "companyuniverse :: api",
         "enrichment :: api",
         "position :: api",
         "project :: api",
         "publicapi :: api",
         "strategy :: api",
         "triagecompany :: api",
-        "companyuniverse :: api",
+        "universe :: api",
         "workspace :: api"
 })
 package app.lightmove.api.assistant;
