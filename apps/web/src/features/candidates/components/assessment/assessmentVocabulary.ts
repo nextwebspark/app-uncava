@@ -1,10 +1,21 @@
 import type { WorkspaceVocabulary } from "../../../workspace/lib/vocabulary";
 import type { ScorecardPanel } from "../../api/scorecardTypes";
 import type { ReportSection } from "../../lib/useScorecardEditor";
+import { candidatesWording } from "../../wording";
 
 export const PANEL_LOOK: Record<ScorecardPanel, { label: string; dot: string; text: string; tint: string }> = {
-  technical: { label: "Technical", dot: "bg-u-inferred", text: "text-u-inferred", tint: "bg-u-inferred-tint" },
-  behavioural: { label: "Behavioural", dot: "bg-u-signal", text: "text-u-signal", tint: "bg-u-signal-tint" },
+  technical: {
+    get label() { return candidatesWording.text("assessmentVocabulary.technical"); },
+    dot: "bg-u-inferred",
+    text: "text-u-inferred",
+    tint: "bg-u-inferred-tint",
+  },
+  behavioural: {
+    get label() { return candidatesWording.text("assessmentVocabulary.behavioural"); },
+    dot: "bg-u-signal",
+    text: "text-u-signal",
+    tint: "bg-u-signal-tint",
+  },
 };
 
 export function reportSectionsOf(
@@ -13,24 +24,24 @@ export function reportSectionsOf(
   return [
     {
       id: "careerSummary",
-      title: "Career summary",
-      placeholder: "The arc of their career, as it bears on this role.",
+      title: candidatesWording.text("assessmentVocabulary.careerSummary"),
+      placeholder: candidatesWording.text("assessmentVocabulary.theArcOfTheirCareer"),
     },
     {
       id: "coreValue",
-      title: `Core value to the ${vocabulary.unitLower}`,
-      placeholder: "What they would bring that the brief asks for.",
+      title: candidatesWording.text("assessmentVocabulary.coreValueToTheUnitLower", { unitLower: vocabulary.unitLower }),
+      placeholder: candidatesWording.text("assessmentVocabulary.whatTheyWouldBringThat"),
     },
     {
       id: "concerns",
-      title: "Concerns / areas to probe",
-      placeholder: "Gaps, risks and what to ask at interview.",
+      title: candidatesWording.text("assessmentVocabulary.concernsAreasToProbe"),
+      placeholder: candidatesWording.text("assessmentVocabulary.gapsRisksAndWhatTo"),
     },
     {
       id: "workingStyle",
-      title: "Personality & working style",
-      placeholder: "How they lead and work with others — what you observed, not inferred.",
+      title: candidatesWording.text("assessmentVocabulary.personalityWorkingStyle"),
+      placeholder: candidatesWording.text("assessmentVocabulary.howTheyLeadAndWork"),
     },
-    { id: "motivation", title: "Motivation for the role", placeholder: "Why this move, and why now." },
+    { id: "motivation", title: candidatesWording.text("assessmentVocabulary.motivationForTheRole"), placeholder: candidatesWording.text("assessmentVocabulary.whyThisMoveAndWhy") },
   ];
 }

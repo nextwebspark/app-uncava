@@ -62,6 +62,7 @@ import { candidatesWording } from "../../wording";
 
 const TAB_ID_PREFIX = "person-drawer";
 
+/** @untranslated The do-not-contact reason the API stores, which every colleague reads. */
 const DEFAULT_REASON = "Marked from the candidate drawer.";
 
 /**
@@ -89,7 +90,7 @@ export function PersonDrawer({
   });
 
   return (
-    <Drawer open={personId !== null} onClose={onClose} label={record.data?.fullName ?? "Candidate"} wide>
+    <Drawer open={personId !== null} onClose={onClose} label={record.data?.fullName ?? candidatesWording.text("personDrawer.candidate")} wide>
       <div className="flex h-full flex-col">
         {record.isError ? (
           <div className="relative p-5">
@@ -180,13 +181,13 @@ function PersonDrawerBody({
   const consentOfPosition = (position: PersonPosition) => {
     const state = consentStateOf(person.privacy, position.projectId);
     const label = CONSENT_LABELS[state.kind];
-    const title = position.positionTitle ?? "this position";
+    const title = position.positionTitle ?? "";
     return (
       <ConsentChip
         kind={state.kind}
         label={CONSENT_SHORT_LABELS[state.kind]}
         title={[label, consentTermsOf(state)].filter(Boolean).join(" · ")}
-        ariaLabel={`Consent on ${title}: ${label}. Change or see the proof`}
+        ariaLabel={candidatesWording.text("personDrawer.consentOnTitleLabelChange", { title, titled: position.positionTitle ? "yes" : "no", label })}
         onOpen={position.workable ? () => setConsentScope({ projectId: position.projectId }) : undefined}
       />
     );
@@ -234,7 +235,7 @@ function PersonDrawerBody({
         <PanelCloseButton onClose={onClose} />
         {hasMenu && (
           <div className="absolute end-12 top-3.5">
-            <ActionMenu label={`More for ${person.fullName}`} width={256}>
+            <ActionMenu label={candidatesWording.text("personDrawer.moreForFullName", { fullName: person.fullName })} width={256}>
               {(close) => (
                 <>
                   {offersRefresh && (
@@ -245,7 +246,7 @@ function PersonDrawerBody({
                         refreshing.mutate();
                       }}
                     >
-                      Refresh research
+                      {candidatesWording.text("common.refreshResearch")}
                     </MenuItem>
                   )}
                   {offersRefresh && dataProtection && <MenuSeparator />}
@@ -258,7 +259,7 @@ function PersonDrawerBody({
                           setNoticing(true);
                         }}
                       >
-                        Send privacy notice…
+                        {candidatesWording.text("personDrawer.sendPrivacyNotice")}
                       </MenuItem>
                       <MenuItem
                         icon={ICONS.check}
@@ -267,7 +268,7 @@ function PersonDrawerBody({
                           setMarkingNotified(true);
                         }}
                       >
-                        Mark as notified…
+                        {candidatesWording.text("personDrawer.markAsNotified")}
                       </MenuItem>
                       {(offersRestriction || offersExport || offersErasure) && <MenuSeparator />}
                       {!offersRestriction ? null : restriction ? (
@@ -278,7 +279,7 @@ function PersonDrawerBody({
                             lifting.mutate();
                           }}
                         >
-                          Lift restriction
+                          {candidatesWording.text("personDrawer.liftRestriction")}
                         </MenuItem>
                       ) : (
                         <MenuItem
@@ -288,7 +289,7 @@ function PersonDrawerBody({
                             setRestricting(true);
                           }}
                         >
-                          Restrict processing…
+                          {candidatesWording.text("personDrawer.restrictProcessing")}
                         </MenuItem>
                       )}
                       {offersExport && (
@@ -299,7 +300,7 @@ function PersonDrawerBody({
                             setExportingData(true);
                           }}
                         >
-                          Export personal data…
+                          {candidatesWording.text("personDrawer.exportPersonalData")}
                         </MenuItem>
                       )}
                       {offersErasure && (
@@ -311,7 +312,7 @@ function PersonDrawerBody({
                             setErasing(true);
                           }}
                         >
-                          Delete person permanently…
+                          {candidatesWording.text("personDrawer.deletePersonPermanently")}
                         </MenuItem>
                       )}
                     </>
@@ -334,15 +335,15 @@ function PersonDrawerBody({
         >
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-1.5">
-              <span className="type-label text-u-text3">Owner</span>
+              <span className="type-label text-u-text3">{candidatesWording.text("poolFilters.owner")}</span>
               <Select
-                aria-label="Owner"
+                aria-label={candidatesWording.text("poolFilters.owner")}
                 value={person.ownerUserId ?? ""}
                 disabled={owning.isPending}
                 onChange={(event) => owning.mutate(event.target.value || null)}
                 className="h-7 w-auto py-0 text-[12.5px]"
               >
-                <option value="">Nobody</option>
+                <option value="">{candidatesWording.text("poolFilters.nobody")}</option>
                 {lookups.staff.map((member) => (
                   <option key={member.userId} value={member.userId}>
                     {member.fullName}
@@ -354,7 +355,9 @@ function PersonDrawerBody({
               <ConsentChip
                 kind={consent.kind}
                 label={consentLabel}
-                title={`${consentChipTitleOf(consent, consentLabel, titleOfPosition)} · Click to change or see the proof`}
+                title={candidatesWording.text("personDrawer.consentChipTitleClickToChangeOr", {
+                  consentChipTitle: consentChipTitleOf(consent, consentLabel, titleOfPosition),
+                })}
                 onOpen={() => setConsentScope({ projectId: null })}
               />
             )}
@@ -374,53 +377,63 @@ function PersonDrawerBody({
               )}
             >
               <Icon d={ICONS.ban} size={12} />
-              Do not contact
+              {candidatesWording.text("common.doNotContact")}
             </button>
             {restriction && (
               <span
-                title="No AI, research, outreach or new positions until the restriction is lifted"
+                title={candidatesWording.text("personDrawer.noAiResearchOutreachOr")}
                 className="flex h-7 items-center gap-1.5 rounded-full bg-u-signal-tint px-2.5 font-mono text-meta font-semibold text-u-signal"
               >
                 <Icon d={ICONS.lock} size={12} />
-                Processing restricted
+                {candidatesWording.text("candidatePrivacy.processingRestricted")}
               </span>
             )}
           </div>
           <PersonTagsSection person={person} className="mt-2.5" />
           {optedOutAt && (
             <div role="note" className="mt-3 rounded-u-card border border-u-offlimits/30 bg-u-offlimits-tint px-3 py-2 text-note text-u-text2">
-              <b className="font-semibold text-u-offlimits">Opted out by email.</b> {firstNameOf(person.fullName)} used
-              the link to stop emails on {formatInstantDate(optedOutAt)}. Every sequence stopped, do not contact is set,
-              and they&apos;re on the suppression list.
+              {candidatesWording.rich("personDrawer.bOptedOutByEmail", { firstName: firstNameOf(person.fullName), instantDate: formatInstantDate(optedOutAt) }, {
+                b: (chunks) => <b className="font-semibold text-u-offlimits">{chunks}</b>,
+              })}
             </div>
           )}
           {doNotContact && !optedOutAt && (
             <div role="note" className="mt-3 rounded-u-card border border-u-offlimits/30 bg-u-offlimits-tint px-3 py-2 text-[12.5px] text-u-text2">
-              <b className="font-semibold text-u-offlimits">Do not contact.</b>
+              <b className="font-semibold text-u-offlimits">{candidatesWording.text("personSections.doNotContact")}</b>
               {doNotContact.reason && ` ${doNotContact.reason}`}
               <span className="mt-0.5 block font-mono text-[11px] text-u-text3">
-                Set by {doNotContact.setByName ?? "someone"}
-                {doNotContact.setAt && ` · ${formatInstantDateTime(doNotContact.setAt)}`}
+                {candidatesWording.text("personDrawer.setByOn", {
+                  named: doNotContact.setByName ? "yes" : "no",
+                  name: doNotContact.setByName ?? "",
+                  dated: doNotContact.setAt ? "yes" : "no",
+                  when: (doNotContact.setAt ? formatInstantDateTime(doNotContact.setAt) : null) ?? "",
+                })}
               </span>
             </div>
           )}
           {restriction && (
             <div
               role="note"
-              aria-label="Processing restricted"
+              aria-label={candidatesWording.text("candidatePrivacy.processingRestricted")}
               className="mt-3 flex items-start gap-2.5 rounded-u-card border border-u-signal/35 bg-u-signal-tint px-3 py-2"
             >
               <Icon d={ICONS.lock} size={14} className="mt-0.5 flex-none text-u-signal" />
               <div className="min-w-0 flex-1">
-                <div className="text-body font-semibold text-u-signal">Processing restricted</div>
+                <div className="text-body font-semibold text-u-signal">
+                  {candidatesWording.text("candidatePrivacy.processingRestricted")}
+                </div>
                 <div className="mt-0.5 text-note text-u-text2">{restriction.reason}</div>
                 <div className="mt-0.5 font-mono text-meta text-u-text3">
-                  Restricted by {restriction.restrictedByName ?? "someone"} ·{" "}
-                  {formatInstantDateTime(restriction.restrictedAt) ?? "—"}
+                  {candidatesWording.text("personDrawer.restrictedByRestrictedByNameInstantDateTime", {
+                    restrictedByName: restriction.restrictedByName ?? "", named: restriction.restrictedByName ? "yes" : "no",
+                    instantDateTime: formatInstantDateTime(restriction.restrictedAt) ?? "—",
+                  })}
                 </div>
                 {!restriction.mayLift && (
                   <div className="mt-0.5 text-note text-u-text3">
-                    Only {restriction.restrictedByName ?? "whoever restricted them"} or an admin can lift it.
+                    {candidatesWording.text("personDrawer.onlyRestrictedByNameOrAnAdmin", {
+                      restrictedByName: restriction.restrictedByName ?? "", named: restriction.restrictedByName ? "yes" : "no",
+                    })}
                   </div>
                 )}
               </div>
@@ -432,7 +445,7 @@ function PersonDrawerBody({
                   onClick={() => lifting.mutate()}
                   className="flex-none"
                 >
-                  Lift restriction
+                  {candidatesWording.text("personDrawer.liftRestriction")}
                 </Button>
               )}
             </div>
@@ -513,7 +526,7 @@ function PersonDrawerBody({
         )}
         {tab === "positions" && (
           <PositionsSection
-            title="Positions"
+            title={candidatesWording.text("poolFilters.positions")}
             personName={person.fullName}
             positions={person.positions}
             onSetNextAction={setNextActionOn}
@@ -525,7 +538,7 @@ function PersonDrawerBody({
                 className="flex items-center gap-1 text-note font-semibold text-u-accent hover:underline"
               >
                 <Icon d={ICONS.plus} size={11} />
-                Add to position
+                {candidatesWording.text("common.addToPosition")}
               </button>
             }
             empty={
@@ -538,10 +551,10 @@ function PersonDrawerBody({
       <DrawerFooter>
         <Button variant="secondary" className="ms-auto" onClick={startNote}>
           <Icon d={ICONS.plus} size={14} />
-          Add note
+          {candidatesWording.text("common.addNote")}
         </Button>
         <Button variant="secondary" onClick={onClose}>
-          Close
+          {candidatesWording.text("recordCornerControls.close")}
         </Button>
       </DrawerFooter>
 
@@ -660,7 +673,7 @@ function PersonConsentPopup({
         position
           ? {
               projectId: position.projectId,
-              title: position.positionTitle ?? "Untitled position",
+              title: position.positionTitle ?? candidatesWording.text("common.untitledPosition"),
               context: position.statusLabel ?? null,
             }
           : null

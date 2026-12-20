@@ -2,6 +2,7 @@ import { Chip } from "../../../../components/ui/Chip";
 import { useRadioGroupKeys } from "../../../../components/ui/useRadioGroupKeys";
 import type { TimelineGroup } from "../../api/types";
 import { TIMELINE_GROUPS } from "../../lib/timelineGroups";
+import { candidatesWording } from "../../wording";
 
 /** The timeline's group chips, shared by the feed and a person's own timeline. */
 export function GroupChips({
@@ -21,7 +22,7 @@ export function GroupChips({
     <div
       ref={keys.ref}
       role="radiogroup"
-      aria-label="Kind of activity"
+      aria-label={candidatesWording.text("groupChips.kindOfActivity")}
       onKeyDown={keys.onKeyDown}
       className="flex flex-wrap gap-1.5"
     >

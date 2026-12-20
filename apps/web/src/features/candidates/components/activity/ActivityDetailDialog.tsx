@@ -93,7 +93,7 @@ export function ActivityDetailDialog({
             {candidatesWording.text("activityDetailDialog.readOnlyChangesAreMade")}
           </span>
           <Button type="button" variant="secondary" size="sm" onClick={onClose}>
-            Close
+            {candidatesWording.text("recordCornerControls.close")}
           </Button>
           {way?.kind === "action" && (
             <Button type="button" size="sm" onClick={go(way.run)}>
@@ -123,7 +123,7 @@ export function ActivityDetailDialog({
               {fullDateTime(entry.occurredAt)}
             </time>
             <span className="block text-meta text-u-text3">
-              {entry.projectId === null ? "About the person · every position" : (entry.projectTitle ?? "This position")}
+              {entry.projectId === null ? candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition") : (entry.projectTitle ?? candidatesWording.text("noteParts.thisPosition"))}
             </span>
           </div>
         </div>
@@ -172,7 +172,9 @@ function DetailBody({
     case "CONSENT_ANSWERED":
       return details.noteId ? (
         <div className="flex flex-col gap-2">
-          <div className="type-micro-label text-u-text3">Answer and proof</div>
+          <div className="type-micro-label text-u-text3">
+            {candidatesWording.text("activityDetailDialog.answerAndProof")}
+          </div>
           <ConsentProof scope={scope} noteId={details.noteId} showsAnswer framed />
         </div>
       ) : null;
@@ -202,11 +204,11 @@ function DetailBody({
           </div>
           <Facts
             rows={[
-              ["How", details.automation
+              [candidatesWording.text("activityDetailDialog.howLabel"), details.automation
                 ? candidatesWording.text("activityDetailDialog.movedAutomaticallyByThePipelines")
                 : candidatesWording.text("activityDetailDialog.movedByHand")],
-              ["Why", details.reason ?? null],
-              ["Set off by", details.automation ? causeOf(entry) : null],
+              [candidatesWording.text("activityDetailDialog.whyLabel"), details.reason ?? null],
+              [candidatesWording.text("activityDetailDialog.setOffByLabel"), details.automation ? causeOf(entry) : null],
             ]}
           />
         </>
@@ -235,11 +237,11 @@ function DetailBody({
         <>
           <Facts
             rows={[
-              ["Channel", details.channel === "PHONE" ? "Phone" : "Email"],
-              ["Result", Number(details.found ?? "0") > 0 ? candidatesWording.text("activityDetailDialog.foundCount", {
+              [candidatesWording.text("activityDetailDialog.channelLabel"), details.channel === "PHONE" ? candidatesWording.text("activityDetailDialog.phone") : candidatesWording.text("activityDetailDialog.email")],
+              [candidatesWording.text("activityDetailDialog.resultLabel"), Number(details.found ?? "0") > 0 ? candidatesWording.text("activityDetailDialog.foundCount", {
                 found: details.found,
               }) : candidatesWording.text("activityDetailDialog.noneFoundTheMissIs")],
-              ["Provider", details.via === "CONTACTOUT" || !details.via ? "ContactOut" : details.via],
+              [candidatesWording.text("activityDetailDialog.providerLabel"), details.via === "CONTACTOUT" || !details.via ? "ContactOut" : details.via],
             ]}
           />
           <Callout>{candidatesWording.text("activityDetailDialog.theHistoryKeepsNoAddress")}</Callout>
@@ -248,7 +250,7 @@ function DetailBody({
     case "CONTACTS_EDITED":
       return (
         <>
-          <Facts rows={[["On file now", `${details.emails ?? "?"} emails · ${details.phones ?? "?"} phones`]]} />
+          <Facts rows={[[candidatesWording.text("activityDetailDialog.onFileNowLabel"), candidatesWording.text("activityDetailDialog.onFileNow", { emails: details.emails ?? "?", phones: details.phones ?? "?" })]]} />
           <Callout>{candidatesWording.text("activityDetailDialog.theHistoryKeepsCountsOnly")}</Callout>
         </>
       );
@@ -257,8 +259,8 @@ function DetailBody({
       return (
         <Facts
           rows={[
-            ["Sequence", details.sequence ?? null],
-            ["Why it stopped", entry.kind === "OUTREACH_STOPPED" ? stopReasonOf(entry) : null],
+            [candidatesWording.text("activityDetailDialog.sequenceLabel"), details.sequence ?? null],
+            [candidatesWording.text("activityDetailDialog.whyItStoppedLabel"), entry.kind === "OUTREACH_STOPPED" ? stopReasonOf(entry) : null],
           ]}
         />
       );
@@ -267,8 +269,8 @@ function DetailBody({
       return (
         <Facts
           rows={[
-            ["How", doorOf(details.door)],
-            ["Matched", entry.kind === "MAPPED"
+            [candidatesWording.text("activityDetailDialog.howLabel"), doorOf(details.door)],
+            [candidatesWording.text("activityDetailDialog.matchedLabel"), entry.kind === "MAPPED"
               ? candidatesWording.text("activityDetailDialog.alreadyInYourCandidatesSo")
               : null],
           ]}
@@ -276,9 +278,9 @@ function DetailBody({
       );
     case "TAGGED":
     case "UNTAGGED":
-      return <Facts rows={[["Tag", details.tag ?? candidatesWording.text("activityDetailDialog.aTagThatHasSince")]]} />;
+      return <Facts rows={[[candidatesWording.text("activityDetailDialog.tagLabel"), details.tag ?? candidatesWording.text("activityDetailDialog.aTagThatHasSince")]]} />;
     case "OWNER_CHANGED":
-      return <Facts rows={[["Owner", details.owner ?? "Nobody"]]} />;
+      return <Facts rows={[[candidatesWording.text("activityDetailDialog.ownerLabel"), details.owner ?? candidatesWording.text("poolFilters.nobody")]]} />;
     case "AI_ASSESSED":
       return (
         <Callout>
@@ -288,7 +290,7 @@ function DetailBody({
         </Callout>
       );
     case "TRIAGE_STATUS_CHANGED":
-      return <Facts rows={[["With their company", withCompanyOf(entry)]]} />;
+      return <Facts rows={[[candidatesWording.text("activityDetailDialog.withTheirCompanyLabel"), withCompanyOf(entry)]]} />;
   }
   return null;
 }
@@ -310,10 +312,10 @@ function NoteDetail({ entry, projectId, candidateId }: { entry: PersonTimelineEn
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-1.5">
         <Pill>{noteTitleOf(note.kind)}</Pill>
-        {note.pinned && <Pill>Pinned</Pill>}
-        <Pill>{note.projectId === null ? "About the person · every position" : "This position"}</Pill>
+        {note.pinned && <Pill>{candidatesWording.text("noteParts.pinned")}</Pill>}
+        <Pill>{note.projectId === null ? candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition") : candidatesWording.text("noteParts.thisPosition")}</Pill>
       </div>
-      {note.outcome && <Facts rows={[["Outcome", outcomeLabel(note.outcome)]]} />}
+      {note.outcome && <Facts rows={[[candidatesWording.text("activityDetailDialog.outcomeLabel"), outcomeLabel(note.outcome)]]} />}
       {note.body.trim() && (
         <div className="max-h-[40dvh] overflow-y-auto rounded-xl border border-u-border bg-u-bg p-3.5">
           <NoteText body={note.body} format={note.format} className="text-body text-u-text" />
@@ -321,7 +323,10 @@ function NoteDetail({ entry, projectId, candidateId }: { entry: PersonTimelineEn
       )}
       {note.editedAt && (
         <p className="text-meta text-u-text3">
-          Last edited by {note.editedByName ?? "someone"} · {fullDateTime(note.editedAt)}
+          {candidatesWording.text("activityDetailDialog.lastEditedByEditedByNameFullDateTime", {
+            editedByName: note.editedByName ?? "", named: note.editedByName ? "yes" : "no",
+            fullDateTime: fullDateTime(note.editedAt),
+          })}
         </p>
       )}
     </div>
@@ -330,13 +335,13 @@ function NoteDetail({ entry, projectId, candidateId }: { entry: PersonTimelineEn
 
 /** "Call note", "Meeting note"; a general one is just "Note". */
 function noteTitleOf(kind: PersonNoteKind): string {
-  return kind === "general" ? noteKindLabel(kind) : `${noteKindLabel(kind)} note`;
+  return kind === "general" ? noteKindLabel(kind) : candidatesWording.text("activityDetailDialog.noteKindLabelNote", { noteKindLabel: noteKindLabel(kind) });
 }
 
 /** Why a sequence ended, as its `reason` names it; a consultant's own Stop carries none. */
 function stopReasonOf(entry: PersonTimelineEntry): string | null {
   const { reason } = entry.details;
-  return reason ? (STOP_REASONS[reason] ?? null) : "Stopped by hand";
+  return reason ? (STOP_REASONS[reason] ?? null) : candidatesWording.text("activityDetailDialog.stoppedByHand");
 }
 
 function withCompanyOf(entry: PersonTimelineEntry): string {
@@ -365,8 +370,8 @@ function EmailDetail({
   const lineFacts = (
     <Facts
       rows={[
-        ["Sequence", entry.details.sequence ?? null],
-        ["Step", entry.details.step ?? null],
+        [candidatesWording.text("activityDetailDialog.sequenceLabel"), entry.details.sequence ?? null],
+        [candidatesWording.text("activityDetailDialog.stepLabel"), entry.details.step ?? null],
       ]}
     />
   );
@@ -405,18 +410,22 @@ function EmailBody({ message, executive }: { message: ConversationMessage; execu
   return (
     <div className="flex flex-col gap-3">
       <dl className="grid grid-cols-[56px_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-u-border pb-3 text-note">
-        <dt className="text-u-text3">From</dt>
+        <dt className="text-u-text3">{candidatesWording.text("activityDetailDialog.from")}</dt>
         <dd className="truncate text-u-text">{isInbound ? executive.fullName : (message.senderName ?? message.fromAddress ?? "—")}</dd>
-        <dt className="text-u-text3">To</dt>
-        <dd className="truncate text-u-text">{isInbound ? (message.senderName ?? "Your team") : executive.fullName}</dd>
-        <dt className="text-u-text3">{isInbound ? "Received" : "Sent"}</dt>
+        <dt className="text-u-text3">{candidatesWording.text("activityDetailDialog.to")}</dt>
+        <dd className="truncate text-u-text">{isInbound ? (message.senderName ?? candidatesWording.text("activityDetailDialog.yourTeam")) : executive.fullName}</dd>
+        <dt className="text-u-text3">{isInbound ? candidatesWording.text("activityDetailDialog.received") : candidatesWording.text("activityDetailDialog.sent")}</dt>
         <dd className="font-mono text-meta text-u-text">{fullDateTime(message.at)}</dd>
         {message.sequenceName && (
           <>
-            <dt className="text-u-text3">Sequence</dt>
+            <dt className="text-u-text3">{candidatesWording.text("activityDetailDialog.sequenceLabel")}</dt>
             <dd className="text-u-text2">
               {message.sequenceName}
-              {message.stepNumber ? ` · step ${message.stepNumber}${message.stepCount ? ` of ${message.stepCount}` : ""}` : ""}
+              {message.stepNumber
+                ? message.stepCount
+                  ? ` · ${candidatesWording.text("activityDetailDialog.stepOfCount", { step: message.stepNumber, count: message.stepCount })}`
+                  : ` · ${candidatesWording.text("activityDetailDialog.step", { step: message.stepNumber })}`
+                : ""}
             </dd>
           </>
         )}
@@ -459,9 +468,9 @@ function MeetingDetail({ entry, projectId, candidateId }: { entry: PersonTimelin
   const lineFacts = (
     <Facts
       rows={[
-        [isCancelled ? "Was booked for" : "When", shortDateTime(entry.details.startsAt)],
-        ["Moved from", shortDateTime(entry.details.previousStartsAt)],
-        ["Booked", String(entry.details.viaLink) === "true"
+        [isCancelled ? candidatesWording.text("activityDetailDialog.wasBookedForLabel") : candidatesWording.text("activityDetailDialog.whenLabel"), shortDateTime(entry.details.startsAt)],
+        [candidatesWording.text("activityDetailDialog.movedFromLabel"), shortDateTime(entry.details.previousStartsAt)],
+        [candidatesWording.text("activityDetailDialog.bookedLabel"), String(entry.details.viaLink) === "true"
           ? candidatesWording.text("activityDetailDialog.byTheExecutiveThroughThe")
           : null],
       ]}
@@ -497,15 +506,15 @@ function MeetingDetail({ entry, projectId, candidateId }: { entry: PersonTimelin
   return (
     <Facts
       rows={[
-        ["Call", meeting.title],
-        ["When", `${shortDateTime(meeting.startsAt)} – ${formatInstantTime(meeting.endsAt) ?? "—"}`],
-        ["Duration", Number.isFinite(minutes) && minutes > 0 ? `${minutes} minutes` : null],
-        ["Moved from", shortDateTime(entry.details.previousStartsAt)],
-        ["Video", meeting.videoProvider],
-        ["Calendar", meeting.ownerName ? `${meeting.ownerName}'s` : null],
-        ["Booked", meeting.viaLink
+        [candidatesWording.text("activityDetailDialog.callLabel"), meeting.title],
+        [candidatesWording.text("activityDetailDialog.whenLabel"), `${shortDateTime(meeting.startsAt)} – ${formatInstantTime(meeting.endsAt) ?? "—"}`],
+        [candidatesWording.text("activityDetailDialog.durationLabel"), Number.isFinite(minutes) && minutes > 0 ? candidatesWording.text("activityDetailDialog.minutes", { minutes }) : null],
+        [candidatesWording.text("activityDetailDialog.movedFromLabel"), shortDateTime(entry.details.previousStartsAt)],
+        [candidatesWording.text("activityDetailDialog.videoLabel"), meeting.videoProvider],
+        [candidatesWording.text("activityDetailDialog.calendarLabel"), meeting.ownerName ? candidatesWording.text("activityDetailDialog.namesCalendar", { name: meeting.ownerName }) : null],
+        [candidatesWording.text("activityDetailDialog.bookedLabel"), meeting.viaLink
           ? candidatesWording.text("activityDetailDialog.byTheExecutiveThroughThe")
-          : meeting.bookedInUncava ? "In Uncava" : "On the calendar"],
+          : meeting.bookedInUncava ? candidatesWording.text("activityDetailDialog.inUncava") : candidatesWording.text("activityDetailDialog.onTheCalendar")],
       ]}
     />
   );
@@ -527,8 +536,8 @@ function ChangesDetail({ entry }: { entry: PersonTimelineEntry }) {
       {fromCall && (
         <Facts
           rows={[
-            ["Call", entry.details.call ?? null],
-            ["Held", shortDateTime(entry.details.callAt)],
+            [candidatesWording.text("activityDetailDialog.callLabel"), entry.details.call ?? null],
+            [candidatesWording.text("activityDetailDialog.heldLabel"), shortDateTime(entry.details.callAt)],
           ]}
         />
       )}
@@ -537,9 +546,15 @@ function ChangesDetail({ entry }: { entry: PersonTimelineEntry }) {
           <table className="w-full border-collapse text-body">
             <thead>
               <tr className="text-start">
-                <th className="type-micro-label pb-2 pe-3 text-start text-u-text3">Field</th>
-                <th className="type-micro-label pb-2 pe-3 text-start text-u-text3">Before</th>
-                <th className="type-micro-label pb-2 text-start text-u-text3">After</th>
+                <th className="type-micro-label pb-2 pe-3 text-start text-u-text3">
+                  {candidatesWording.text("activityDetailDialog.field")}
+                </th>
+                <th className="type-micro-label pb-2 pe-3 text-start text-u-text3">
+                  {candidatesWording.text("activityDetailDialog.before")}
+                </th>
+                <th className="type-micro-label pb-2 text-start text-u-text3">
+                  {candidatesWording.text("activityDetailDialog.after")}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -548,12 +563,12 @@ function ChangesDetail({ entry }: { entry: PersonTimelineEntry }) {
                   <td className="py-2 pe-3 text-u-text2">{fieldLabel(change.field)}</td>
                   {change.from === null && change.to === null ? (
                     <td colSpan={2} className="py-2 text-u-text3">
-                      Edited
+                      {candidatesWording.text("activityDetailDialog.edited")}
                     </td>
                   ) : (
                     <>
                       <td className="py-2 pe-3 text-u-text3 line-through decoration-u-offlimits">{change.from ?? "—"}</td>
-                      <td className="py-2 font-medium text-u-text">{change.to ?? "Cleared"}</td>
+                      <td className="py-2 font-medium text-u-text">{change.to ?? candidatesWording.text("activityDetailDialog.cleared")}</td>
                     </>
                   )}
                 </tr>
@@ -562,7 +577,7 @@ function ChangesDetail({ entry }: { entry: PersonTimelineEntry }) {
           </table>
         </div>
       ) : entry.details.fields ? (
-        <Facts rows={[["Fields", entry.details.fields.split(",").filter(Boolean).map(fieldLabel).join(", ")]]} />
+        <Facts rows={[[candidatesWording.text("activityDetailDialog.fieldsLabel"), entry.details.fields.split(",").filter(Boolean).map(fieldLabel).join(", ")]]} />
       ) : (
         <Callout>
           {String(entry.details.backgroundConfirmed) === "true"
@@ -590,9 +605,9 @@ function DocumentDetail({
     <div className="flex flex-col gap-3">
       <Facts
         rows={[
-          ["Document", entry.details.document ?? document?.title ?? null],
-          ["Version", entry.details.version ?? null],
-          ["File", version?.fileName ?? null],
+          [candidatesWording.text("activityDetailDialog.documentLabel"), entry.details.document ?? document?.title ?? null],
+          [candidatesWording.text("activityDetailDialog.versionLabel"), entry.details.version ?? null],
+          [candidatesWording.text("activityDetailDialog.fileLabel"), version?.fileName ?? null],
         ]}
       />
       {isRemoval ? (
@@ -602,7 +617,7 @@ function DocumentDetail({
       ) : document && version ? (
         <Button type="button" variant="secondary" size="sm" className="w-fit" onClick={() => onPreview(document, version)}>
           <Icon d={ICONS.eye} size={14} />
-          Preview
+          {candidatesWording.text("activityDetailDialog.preview")}
         </Button>
       ) : (
         <Callout>{candidatesWording.text("activityDetailDialog.thisDocumentOrThisVersion")}</Callout>
@@ -642,11 +657,11 @@ function TaskDetail({
     <div className="flex flex-col gap-3">
       <Facts
         rows={[
-          ["Task", entry.details.title ?? entry.details.text ?? null],
-          ["Due", shortDateTime(task?.dueAt ?? entry.details.dueAt)],
-          ["Assigned to", task?.assignee.fullName ?? entry.details.assignee ?? null],
-          ["Was with", entry.details.previousAssignee ?? null],
-          ["Now", TASK_STATES[task?.status ?? state ?? ""] ?? null],
+          [candidatesWording.text("activityDetailDialog.taskLabel"), entry.details.title ?? entry.details.text ?? null],
+          [candidatesWording.text("activityDetailDialog.dueLabel"), shortDateTime(task?.dueAt ?? entry.details.dueAt)],
+          [candidatesWording.text("activityDetailDialog.assignedToLabel"), task?.assignee.fullName ?? entry.details.assignee ?? null],
+          [candidatesWording.text("activityDetailDialog.wasWithLabel"), entry.details.previousAssignee ?? null],
+          [candidatesWording.text("activityDetailDialog.nowLabel"), TASK_STATES[task?.status ?? state ?? ""] ?? null],
         ]}
       />
       {tasks.isError && <ReadFailed error={tasks.error} onRetry={() => void tasks.refetch()} />}
@@ -655,9 +670,9 @@ function TaskDetail({
 }
 
 const TASK_STATES: Record<string, string> = {
-  open: "Open",
-  done: "Done",
-  cancelled: "Cancelled",
+  get open() { return candidatesWording.text("activityDetailDialog.open"); },
+  get done() { return candidatesWording.text("activityItems.taskDone"); },
+  get cancelled() { return candidatesWording.text("activityDetailDialog.cancelled"); },
 };
 
 type Way = { kind: "action"; label: string; run: () => void } | { kind: "link"; label: string; to: string };
@@ -677,7 +692,7 @@ function wayOf(entry: PersonTimelineEntry, position: PositionOfLine | null, to: 
       case "STATUS_CHANGED":
       case "EXIT_REASON_CHANGED":
       case "TRIAGE_STATUS_CHANGED":
-        return { kind: "action", label: "Open Positions", run: () => to.onOpenTab("positions") };
+        return { kind: "action", label: candidatesWording.text("activityDetailDialog.openPositions"), run: () => to.onOpenTab("positions") };
     }
   }
   const conversation = position ? `/projects/${position.projectId}/outreach?candidate=${position.candidateId}` : null;
@@ -688,45 +703,45 @@ function wayOf(entry: PersonTimelineEntry, position: PositionOfLine | null, to: 
       return entry.details.noteId && entry.noteExcerpt !== null
         ? {
             kind: "action",
-            label: isContactNote(noteKindOf(entry.details.kind)) ? "Open in Outreach" : "Open in Notes",
+            label: isContactNote(noteKindOf(entry.details.kind)) ? candidatesWording.text("activityDetailDialog.openInOutreach") : candidatesWording.text("activityDetailDialog.openInNotes"),
             run: () => to.onShowNote(entry.details.noteId),
           }
-        : { kind: "action", label: "Open Notes", run: () => to.onOpenTab("notes") };
+        : { kind: "action", label: candidatesWording.text("activityDetailDialog.openNotes"), run: () => to.onOpenTab("notes") };
     case "EMAIL_SENT":
     case "EMAIL_REPLIED":
     case "OUTREACH_ENROLLED":
     case "OUTREACH_STOPPED":
-      return conversation ? { kind: "link", label: "Open conversation", to: conversation } : null;
+      return conversation ? { kind: "link", label: candidatesWording.text("activityDetailDialog.openConversation"), to: conversation } : null;
     case "MEETING_BOOKED":
     case "MEETING_RESCHEDULED":
     case "MEETING_CANCELLED":
     case "UPDATED_FROM_CALL":
-      return { kind: "action", label: "Open in Meetings", run: to.onOpenMeetings };
+      return { kind: "action", label: candidatesWording.text("activityDetailDialog.openInMeetings"), run: to.onOpenMeetings };
     case "PROFILE_EDITED":
     case "RESEARCHED":
-      return { kind: "action", label: "Open Background", run: () => to.onOpenTab("profile", "background") };
+      return { kind: "action", label: candidatesWording.text("activityDetailDialog.openBackground"), run: () => to.onOpenTab("profile", "background") };
     case "CONTACT_FOUND":
     case "CONTACTS_EDITED":
     case "DO_NOT_CONTACT_SET":
     case "DO_NOT_CONTACT_CLEARED":
-      return { kind: "action", label: "Show contact details", run: to.onShowContacts };
+      return { kind: "action", label: candidatesWording.text("activityDetailDialog.showContactDetails"), run: to.onShowContacts };
     case "DOCUMENT_ADDED":
     case "DOCUMENT_VERSION_ADDED":
     case "DOCUMENT_REMOVED":
     case "DOCUMENT_VERSION_REMOVED":
-      return { kind: "action", label: "Open Documents", run: () => to.onOpenTab("documents") };
+      return { kind: "action", label: candidatesWording.text("activityDetailDialog.openDocuments"), run: () => to.onOpenTab("documents") };
     case "AI_ASSESSED":
       return entry.details.scope === "BACKGROUND"
-        ? { kind: "action", label: "Open Background", run: () => to.onOpenTab("profile", "background") }
-        : { kind: "action", label: "Open Assessment", run: () => to.onOpenTab("assessment") };
+        ? { kind: "action", label: candidatesWording.text("activityDetailDialog.openBackground"), run: () => to.onOpenTab("profile", "background") }
+        : { kind: "action", label: candidatesWording.text("activityDetailDialog.openAssessment"), run: () => to.onOpenTab("assessment") };
     case "ASSESSMENT_REVIEWED":
-      return { kind: "action", label: "Open Assessment", run: () => to.onOpenTab("assessment") };
+      return { kind: "action", label: candidatesWording.text("activityDetailDialog.openAssessment"), run: () => to.onOpenTab("assessment") };
     case "TASK_CREATED":
     case "TASK_COMPLETED":
     case "TASK_REOPENED":
     case "TASK_REASSIGNED":
     case "TASK_CANCELLED":
-      return entry.details.taskId ? { kind: "action", label: "Open task", run: () => to.onOpenTask(entry.details.taskId) } : null;
+      return entry.details.taskId ? { kind: "action", label: candidatesWording.text("activityDetailDialog.openTask"), run: () => to.onOpenTask(entry.details.taskId) } : null;
   }
   return null;
 }
@@ -739,28 +754,34 @@ function titleOf(entry: PersonTimelineEntry): string {
     case "NOTE_REMOVED":
       return noteTitleOf(noteKindOf(entry.details.kind));
     case "EMAIL_SENT":
-      return "Email sent";
+      return candidatesWording.text("activityDetailDialog.emailSent");
     case "EMAIL_REPLIED":
-      return "Reply";
+      return candidatesWording.text("activityDetailDialog.reply");
     case "MEETING_BOOKED":
-      return "Call booked";
+      return candidatesWording.text("activityDetailDialog.callBooked");
     case "MEETING_RESCHEDULED":
-      return "Call moved";
+      return candidatesWording.text("activityDetailDialog.callMoved");
     case "MEETING_CANCELLED":
-      return "Call cancelled";
+      return candidatesWording.text("activityDetailDialog.callCancelled");
     case "STATUS_CHANGED":
-      return `Status changed to ${statusLabel(entry.details.to, entry.details.toLabel)}`;
+      return candidatesWording.text("activityDetailDialog.statusChangedToStatusLabel", {
+        statusLabel: statusLabel(entry.details.to, entry.details.toLabel),
+      });
     case "EXIT_REASON_CHANGED":
-      return `Why they left: ${entry.details.reason}`;
+      return candidatesWording.text("activityDetailDialog.whyTheyLeftReason", { reason: entry.details.reason });
     case "PROFILE_EDITED":
       return entry.changes && entry.changes.length > 0
-        ? `Profile edited · ${entry.changes.length} ${entry.changes.length === 1 ? "field" : "fields"}`
-        : "Profile edited";
+        ? candidatesWording.text("activityDetailDialog.profileEditedChangesCountChangesCount", {
+          changesCount: entry.changes.length,
+        })
+        : candidatesWording.text("activityDetailDialog.profileEdited");
     case "UPDATED_FROM_CALL":
-      return "Changes from a call";
+      return candidatesWording.text("activityDetailDialog.changesFromACall");
     case "ADDED_TO_POOL":
     case "MAPPED":
-      return entry.projectId === null ? "Added to your candidates" : `Added to ${entry.projectTitle ?? "this position"}`;
+      return entry.projectId === null ? candidatesWording.text("activityDetailDialog.addedToYourCandidates") : candidatesWording.text("activityDetailDialog.addedToProjectTitle", {
+        projectTitle: entry.projectTitle ?? "", titled: entry.projectTitle ? "yes" : "no",
+      });
   }
   const verb = verbOf(entry);
   return verb.charAt(0).toUpperCase() + verb.slice(1);
@@ -804,7 +825,7 @@ function ReadFailed({ error, onRetry }: { error: unknown; onRetry: () => void })
         {candidatesWording.text("activityDetailDialog.couldntLoadTheDetails")} {messageFor(error)}
       </span>
       <button type="button" onClick={onRetry} className="font-medium underline-offset-2 hover:underline">
-        Try again
+        {candidatesWording.text("candidateProfile.tryAgain")}
       </button>
     </div>
   );

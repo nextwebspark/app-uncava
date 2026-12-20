@@ -59,12 +59,12 @@ export interface ConsentReplySource {
 }
 
 const PLACEHOLDERS: Record<PersonNoteKind, string> = {
-  general: "What they agreed to, and how you know…",
-  call: "What they said on the call, in their words if you can…",
-  meeting: "Where you met, and what they agreed to…",
-  email: "What they wrote, or quote their reply…",
-  linkedin: "What they said on LinkedIn; paste a screenshot if you have one…",
-  whatsapp: "What they said on WhatsApp; paste a screenshot if you have one…",
+  get general() { return candidatesWording.text("consentPopup.whatTheyAgreedToAnd"); },
+  get call() { return candidatesWording.text("consentPopup.whatTheySaidOnThe"); },
+  get meeting() { return candidatesWording.text("consentPopup.whereYouMetAndWhat"); },
+  get email() { return candidatesWording.text("consentPopup.whatTheyWroteOrQuote"); },
+  get linkedin() { return candidatesWording.text("consentPopup.whatTheySaidOnLinkedIn"); },
+  get whatsapp() { return candidatesWording.text("consentPopup.whatTheySaidOnWhatsApp"); },
 };
 
 const PICKED: Record<ConsentMarkKind, string> = {
@@ -232,7 +232,7 @@ export function ConsentPopup({
   const latestReply = useLatestEmailReply(replySources, kind === "email" && !!pick && !fixing && !quoted);
   const quote = () => {
     if (!latestReply || !editorRef.current) return;
-    const by = `${first}, by email, ${formatShortDate(latestReply.at) ?? ""}`;
+    const by = candidatesWording.text("consentPopup.quoteAttribution", { first, date: formatShortDate(latestReply.at) ?? "" });
     editorRef.current.insertDoc({
       type: "doc",
       content: [
@@ -257,25 +257,25 @@ export function ConsentPopup({
   const termsLine = consentTermsOf(state);
   const nowTitle =
     now === "all"
-      ? `${CONSENT_LABELS.all}. ${termsLine}.`
+      ? candidatesWording.text("consentPopup.labelAndTerms", { label: CONSENT_LABELS.all, terms: termsLine })
       : now === "role"
         ? position
-          ? `${nowLabel}. ${termsLine}.`
-          : `${nowLabel} only: ${namedRolesOf(state, roleTitleOf)}. ${termsLine}.`
+          ? candidatesWording.text("consentPopup.labelAndTerms", { label: nowLabel, terms: termsLine })
+          : candidatesWording.text("consentPopup.labelOnlyRolesAndTerms", { label: nowLabel, roles: namedRolesOf(state, roleTitleOf), terms: termsLine })
         : now === "declined"
-          ? "Declined. Never ends."
-          : "No consent yet.";
+          ? candidatesWording.text("consentPopup.declinedNeverEnds")
+          : candidatesWording.text("consentPopup.noConsentYet");
   const nowLine =
     now === "none"
       ? state.asked
-        ? `${termsLine}, back to No consent yet.`
+        ? candidatesWording.text("consentPopup.termsLineBackToNoConsent", { termsLine })
         : state.endedAt
-          ? `${termsLine}. Record a fresh yes below, or ask them again.`
-          : "Record what they said below, or ask them by email."
+          ? candidatesWording.text("consentPopup.termsLineRecordAFreshYes", { termsLine })
+          : candidatesWording.text("consentPopup.recordWhatTheySaidBelow")
       : [
           state.answer || now !== "declined" ? `${consentProofLineOf(state)}.` : "",
-          now === "all" && !state.renewalAskedAt ? `A fresh yes restarts the ${months} months.` : "",
-          now === "declined" ? "Only an admin can undo it, from the suppression list." : "",
+          now === "all" && !state.renewalAskedAt ? candidatesWording.text("consentPopup.aFreshYesRestartsThe", { months }) : "",
+          now === "declined" ? candidatesWording.text("consentPopup.onlyAnAdminCanUndoIt") : "",
         ]
           .filter(Boolean)
           .join(" ");
@@ -301,14 +301,14 @@ export function ConsentPopup({
   });
   const showComposer = !!pick && !locked && !same;
   const proofTitle = fixing
-    ? "What was wrong? (required)"
+    ? candidatesWording.text("consentPopup.whatWasWrongRequired")
     : pick === "declined"
-      ? "How they said no"
-      : "How they said yes";
+      ? candidatesWording.text("consentPopup.howTheySaidNo")
+      : candidatesWording.text("consentPopup.howTheySaidYes");
   const placeholder = fixing
-    ? "e.g. Recorded on the wrong person."
+    ? candidatesWording.text("consentPopup.fixingPlaceholder")
     : pick === "declined"
-      ? "e.g. On the call they asked us not to contact them again."
+      ? candidatesWording.text("consentPopup.declinedPlaceholder")
       : PLACEHOLDERS[kind];
   return (
     <Modal
@@ -316,11 +316,14 @@ export function ConsentPopup({
       onClose={onClose}
       dismissible={!saving.isPending}
       closeButton
-      title={`Consent from ${person.fullName}`}
+      title={candidatesWording.text("consentPopup.consentFromFullName", { fullName: person.fullName })}
       subtitle={
         position
           ? [position.title, position.context].filter(Boolean).join(" · ")
-          : `About ${first}, on ${positionCount === 1 ? "1 position" : `${positionCount} positions`}`
+          : candidatesWording.text("consentPopup.aboutFirstOnPositionCount", {
+            first,
+            positionCount,
+          })
       }
       headerAside={<ConsentChip kind={now} label={nowLabel} size="md" />}
       className="md:w-[760px]"
@@ -336,12 +339,12 @@ export function ConsentPopup({
                 onClick={onAskByEmail}
                 className="text-note font-semibold text-u-accent hover:underline"
               >
-                Ask by email instead
+                {candidatesWording.text("consentPopup.askByEmailInstead")}
               </button>
             )}
             <span className="flex-1" />
             <Button variant="secondary" disabled={saving.isPending} onClick={onClose}>
-              Cancel
+              {candidatesWording.text("removeCandidateDialog.cancel")}
             </Button>
             <Button
               variant={pick === "declined" ? "danger" : "primary"}
@@ -350,7 +353,7 @@ export function ConsentPopup({
               title={saveBlock ?? undefined}
               onClick={save}
             >
-              Save
+              {candidatesWording.text("profileSectionForm.save")}
             </Button>
           </div>
         </div>
@@ -358,7 +361,7 @@ export function ConsentPopup({
     >
       <div className="flex flex-col gap-4 pb-2">
         <FormError message={error} />
-        <div aria-label="Current answer" className="overflow-hidden rounded-u-card border border-u-border bg-u-raised">
+        <div aria-label={candidatesWording.text("consentPopup.currentAnswer")} className="overflow-hidden rounded-u-card border border-u-border bg-u-raised">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 px-3 py-2">
             <span className="min-w-0 flex-1 text-note text-u-text2">
               <b className="font-semibold text-u-text">{nowTitle}</b> {nowLine}
@@ -370,13 +373,13 @@ export function ConsentPopup({
               <Button
                 variant="secondary"
                 size="xs"
-                title={`Record a fresh yes: the ${months} months start again from today`}
+                title={candidatesWording.text("consentPopup.recordAFreshYesThe", { months })}
                 onClick={() => {
                   setPick("all");
                   setRenewing(true);
                 }}
               >
-                Renew
+                {candidatesWording.text("consentPopup.renew")}
               </Button>
             )}
           </div>
@@ -392,7 +395,7 @@ export function ConsentPopup({
 
         <div>
           <div id={ANSWER_LABEL_ID} className="mb-2 type-micro-label text-u-text3">
-            Their answer
+            {candidatesWording.text("consentPopup.theirAnswer")}
           </div>
           <div
             ref={keys.ref}
@@ -414,7 +417,7 @@ export function ConsentPopup({
                   aria-disabled={off || undefined}
                   title={
                     option === "some" && noRoles
-                      ? "None of their positions is one you work on, so none can be named here"
+                      ? candidatesWording.text("consentPopup.noneOfTheirPositionsIs")
                       : undefined
                   }
                   tabIndex={on || (pick === null && option === picks[0]) ? 0 : -1}
@@ -428,7 +431,9 @@ export function ConsentPopup({
                   <ConsentMark kind={mark} size={9} onChip={on} />
                   {pickLabelOf(option)}
                   {option === nowPick && (
-                    <span className={cn("font-normal", on ? "opacity-75" : "text-u-text3")}>now</span>
+                    <span className={cn("font-normal", on ? "opacity-75" : "text-u-text3")}>
+                      {candidatesWording.text("consentPopup.now")}
+                    </span>
                   )}
                 </button>
               );
@@ -448,7 +453,7 @@ export function ConsentPopup({
         </div>
 
         {showComposer && (
-          <div aria-label="Proof" role="group" className="flex flex-col gap-2.5">
+          <div aria-label={candidatesWording.text("consentPopup.proof")} role="group" className="flex flex-col gap-2.5">
             <div className="flex items-baseline gap-2">
               <span className="type-micro-label text-u-text3">{proofTitle}</span>
               <span className="font-mono text-meta text-u-text3">
@@ -465,16 +470,16 @@ export function ConsentPopup({
                 ariaLabel={proofTitle}
                 placeholder={placeholder}
                 onSubmit={save}
-                submitLabel="Save"
+                submitLabel={candidatesWording.text("profileSectionForm.save")}
                 canSubmit={!saveBlock && !saving.isPending}
-                expandTitle={`Consent from ${person.fullName}`}
+                expandTitle={candidatesWording.text("consentPopup.consentFromFullName", { fullName: person.fullName })}
                 editorRef={editorRef}
                 evidence={evidence}
                 header={
                   fixing ? undefined : (
                     <div className="flex items-start gap-3">
                       <div className="min-w-0 flex-1">
-                        <NoteKindPicker value={kind} onChange={setKind} label="How it happened" />
+                        <NoteKindPicker value={kind} onChange={setKind} label={candidatesWording.text("consentPopup.howItHappened")} />
                       </div>
                       <span className="flex-none">
                         <WhenChip value={when} invalid={inFuture} onChange={setWhen} />
@@ -487,15 +492,18 @@ export function ConsentPopup({
                 <div className="mt-2 flex items-center gap-2 rounded-md bg-u-raised px-2.5 py-1.5 text-note text-u-text2">
                   <Icon d={ICONS.mail} size={13} className="flex-none text-u-text3" />
                   <span className="min-w-0 flex-1 truncate">
-                    {first}&apos;s latest reply, {formatShortDate(latestReply.at)}: &ldquo;
-                    {latestReply.text}&rdquo;
+                    {candidatesWording.text("consentPopup.firstSLatestReplyShortDate", {
+                      first,
+                      shortDate: formatShortDate(latestReply.at) ?? "",
+                      text: latestReply.text,
+                    })}
                   </span>
                   <button
                     type="button"
                     onClick={quote}
                     className="flex-none text-note font-semibold text-u-accent hover:underline"
                   >
-                    Quote it
+                    {candidatesWording.text("consentPopup.quoteIt")}
                   </button>
                 </div>
               )}
@@ -517,7 +525,7 @@ export function ConsentPopup({
                   className="flex items-center gap-2 text-start text-note text-u-text2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <CheckBox checked={emailCopy && copyBlockedBy === null} size="sm" />
-                  Email {first} a copy, with a link to change their mind
+                  {candidatesWording.text("consentPopup.emailFirstACopyWith", { first })}
                 </button>
                 {copyBlockedBy !== null && (
                   <p id={COPY_BLOCK_ID} className="ps-6 font-mono text-meta text-u-text3">
@@ -531,9 +539,9 @@ export function ConsentPopup({
                 role="alert"
                 className="rounded-u-card border border-u-offlimits/35 bg-u-offlimits-tint px-3 py-2 text-note text-u-text2"
               >
-                <b className="text-u-offlimits">Do not contact, everywhere.</b> {first} goes on the suppression list: no
-                email, call or sequence on any position, and hidden from every client. It never ends; only an admin can
-                undo it. No email is sent.
+                {candidatesWording.rich("consentPopup.bDoNotContactEverywhere", { first }, {
+                  b: (chunks) => <b className="text-u-offlimits">{chunks}</b>,
+                })}
               </div>
             )}
           </div>
@@ -552,7 +560,9 @@ export function ConsentPopup({
                 size={12}
                 className={cn("flex-none transition-transform", !historyOpen && "-rotate-90")}
               />
-              History · {historyLines.length}
+              {candidatesWording.text("consentPopup.historyHistoryLinesCount", {
+                historyLinesCount: historyLines.length,
+              })}
             </button>
             {historyOpen && (
               <ul className="mt-2 flex flex-col gap-1.5">
@@ -603,16 +613,35 @@ function toldOf({
 }): string {
   if (!pick || now === "declined") return "";
   if (same) {
-    return `That is already their answer.${pick === "all" ? " Renew records a fresh yes." : ""}${pick === "none" ? " To ask them, use Ask by email instead." : ""}`;
+    return pick === "all"
+      ? candidatesWording.text("consentPopup.sameAnswerRenew")
+      : pick === "none"
+        ? candidatesWording.text("consentPopup.sameAnswerAskByEmail")
+        : candidatesWording.text("consentPopup.sameAnswer");
   }
   const endMonth = formatMonthYear(ends) ?? "";
   if (renewing) return candidatesWording.text("consentPopup.aFreshYesTheMonths", { months, endMonth });
-  const narrows = now === "all" ? " Their yes for all roles ends." : "";
   switch (pick) {
     case "all":
-      return `Contact ${first} about any role, now or later, and show their profile to each role's client. Ends ${endMonth}, ${months} months from today${renewalDaysBefore > 0 ? `; we email them ${renewalDaysBefore} days before` : ""}.${now === "role" ? " Their yes for named roles still runs." : ""}`;
+      return now === "role"
+        ? candidatesWording.text("consentPopup.contactFirstAboutAnyRole", {
+          first,
+          endMonth,
+          months,
+          renewalDaysBefore: Math.max(0, renewalDaysBefore),
+        })
+        : candidatesWording.text("consentPopup.contactFirstAboutAnyRoleNow", {
+          first,
+          endMonth,
+          months,
+          renewalDaysBefore: Math.max(0, renewalDaysBefore),
+        });
     case "role":
-      return `Contact them about ${positionTitle ? `the ${positionTitle} search` : "this search"}, and show their profile to its client, while it is open and 12 months after it closes.${narrows}`;
+      return candidatesWording.text("consentPopup.contactThemAboutTheSearch", {
+        search: positionTitle ? "named" : "this",
+        title: positionTitle ?? "",
+        narrows: now === "all" ? "yes" : "no",
+      });
     case "some":
       return someRoles;
     case "none":
@@ -639,14 +668,15 @@ function someRolesToldOf({
   keptTitles: readonly string[];
   heldRolesInWords: string;
 }): string {
-  const lasts = "each while its search is open and 12 months after it closes.";
   if (now === "all") {
-    const kept = keptTitles.length > 0 ? `Only ${listOfNames(keptTitles)}` : "Only the roles you tick";
-    return `${kept}, ${lasts} Their yes for all roles ends.`;
+    return keptTitles.length > 0
+      ? candidatesWording.text("consentPopup.onlyRolesEachWhileOpen", { roles: listOfNames(keptTitles) })
+      : candidatesWording.text("consentPopup.onlyTickedRolesEachWhileOpen");
   }
-  const adds = tickedTitles.length > 0 ? `Adds ${listOfNames(tickedTitles)}` : "Only the roles you tick";
-  const stillRuns = now === "role" && heldRolesInWords ? ` Their yes for ${heldRolesInWords} still runs.` : "";
-  return `${adds}, ${lasts}${stillRuns}`;
+  const held = { stillRuns: now === "role" && heldRolesInWords ? "yes" : "no", held: heldRolesInWords };
+  return tickedTitles.length > 0
+    ? candidatesWording.text("consentPopup.addsRolesEachWhileOpen", { roles: listOfNames(tickedTitles), ...held })
+    : candidatesWording.text("consentPopup.tickedRolesEachWhileOpen", held);
 }
 
 function saveErrorOf(error: unknown): string {

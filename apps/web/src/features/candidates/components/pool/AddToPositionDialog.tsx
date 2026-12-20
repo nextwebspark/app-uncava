@@ -52,7 +52,7 @@ export function AddToPositionDialog({
     chosen,
     setChosen,
   );
-  const target = targetName ?? `${personIds.length} ${personIds.length === 1 ? "person" : "people"}`;
+  const targetValues = { target: targetName ? "named" : "counted", targetName: targetName ?? "", count: personIds.length };
   const alreadyIn = chosen ? (alreadyInByPosition.get(chosen) ?? 0) : 0;
   const toAdd = personIds.length - alreadyIn;
   const withoutConsent = chosen && withoutConsentFor ? withoutConsentFor(chosen) : 0;
@@ -60,7 +60,7 @@ export function AddToPositionDialog({
   const adding = useMutation({
     mutationFn: (projectId: string) => poolApi.addToPosition(projectId, personIds),
     onSuccess: (result, projectId) => {
-      const title = positions.find((position) => position.id === projectId)?.positionTitle ?? "the position";
+      const title = positions.find((position) => position.id === projectId)?.positionTitle ?? null;
       const message = addedMessageOf(result, title, targetName);
       if (result.added === 0 && result.suppressed + result.restricted > 0) toast.error(message);
       else toast(message);
@@ -77,18 +77,18 @@ export function AddToPositionDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title={`Add ${target} to a position`}
+      title={candidatesWording.text("addToPositionDialog.addTargetToAPosition", { ...targetValues })}
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {candidatesWording.text("removeCandidateDialog.cancel")}
           </Button>
           <Button
             disabled={!chosen || toAdd <= 0}
             loading={adding.isPending}
             onClick={() => chosen && adding.mutate(chosen)}
           >
-            {!chosen || toAdd <= 0 ? "Nothing to add" : toAdd === 1 ? "Add 1 person" : `Add ${toAdd} people`}
+            {!chosen || toAdd <= 0 ? candidatesWording.text("addToPositionDialog.nothingToAdd") : candidatesWording.text("addToPositionDialog.toAdd", { toAdd })}
           </Button>
         </div>
       }
@@ -102,7 +102,7 @@ export function AddToPositionDialog({
       <div
         ref={keys.ref}
         role="radiogroup"
-        aria-label="Position"
+        aria-label={candidatesWording.text("addToPositionDialog.position")}
         onKeyDown={keys.onKeyDown}
         className="flex max-h-[320px] flex-col gap-1.5 overflow-y-auto"
       >
@@ -127,7 +127,10 @@ export function AddToPositionDialog({
               </span>
               {held > 0 && (
                 <span className="flex-none font-mono text-[11px] text-u-text3">
-                  {personIds.length === 1 ? "Already in it" : `${held} already in it`}
+                  {candidatesWording.text("addToPositionDialog.personIdsCount", {
+                    who: personIds.length > 1 ? "many" : "one",
+                    held,
+                  })}
                 </span>
               )}
             </button>
@@ -136,18 +139,17 @@ export function AddToPositionDialog({
       </div>
       {chosen && (
         <p className="mt-3 rounded-[8px] bg-u-raised px-3 py-2 text-[12.5px] text-u-text2">
-          {toAdd <= 0 ? "Nobody new" : toAdd === 1 ? "1 person" : `${toAdd} people`} will be added as Identified.
-          {alreadyIn > 0 &&
-            ` ${alreadyIn === 1 ? "1 is" : `${alreadyIn} are`} already in this position and ${alreadyIn === 1 ? "stays as is" : "stay as they are"}.`}
+          {candidatesWording.text("addToPositionDialog.willBeAddedAsIdentified", { count: Math.max(0, toAdd) })}
+          {alreadyIn > 0 && ` ${candidatesWording.text("addToPositionDialog.alreadyInThisPosition", { count: alreadyIn })}`}
         </p>
       )}
       {chosen && withoutConsent > 0 && (
         <p role="note" className="mt-2 rounded-u-chip bg-u-signal-tint px-3 py-2 text-note text-u-text2">
-          <b className="text-u-signal">No consent yet.</b>{" "}
-          {personIds.length === 1
-            ? "They haven't agreed to be considered for this role or for all roles."
-            : `${withoutConsent} of ${toAdd} haven't agreed to be considered for this role or for all roles.`}{" "}
-          Adding them isn&apos;t blocked: ask them for consent once they&apos;re on it.
+          {candidatesWording.rich(
+            "addToPositionDialog.noConsentYetNote",
+            { who: personIds.length > 1 ? "many" : "one", withoutConsent, toAdd },
+            { b: (chunks) => <b className="text-u-signal">{chunks}</b> },
+          )}
         </p>
       )}
     </Modal>
@@ -177,30 +179,30 @@ export function AddPersonToPositionDialog({ person, onClose }: { person: PersonR
 }
 
 /** What adding said: who went in, and who the suppression list left out. */
-export function addedMessageOf(result: MapToPositionResult, title: string, targetName: string | null): string {
-  const onList =
-    result.suppressed === 1
-      ? "1 person is on your workspace's suppression list"
-      : `${result.suppressed} people are on your workspace's suppression list`;
-  const restricted =
-    result.restricted === 1
-      ? "1 person's processing is restricted"
-      : `${result.restricted} people's processing is restricted`;
+export function addedMessageOf(result: MapToPositionResult, positionTitle: string | null, targetName: string | null): string {
+  const title = positionTitle ?? "";
+  const titled = positionTitle ? "yes" : "no";
   const leftOut = result.suppressed + result.restricted;
   if (result.added === 0) {
-    if (leftOut === 0) return `Everyone was already in ${title}`;
+    if (leftOut === 0) return candidatesWording.text("addToPositionDialog.everyoneWasAlreadyInTitle", { title, titled });
     if (targetName && leftOut === 1 && result.alreadyIn === 0) {
-      return result.suppressed === 1
-        ? `${targetName} is on your workspace's suppression list, so they can't be added`
-        : `${targetName}'s processing is restricted, so they can't be added`;
+      return candidatesWording.text("addToPositionDialog.targetCantBeAdded", {
+        reason: result.suppressed > 0 ? "suppressed" : "restricted",
+        targetName,
+      });
     }
-    const reasons = [result.suppressed > 0 && onList, result.restricted > 0 && restricted].filter(Boolean);
-    return `Nobody was added to ${title}: ${reasons.join("; ")}`;
+    const reasons = [
+      result.suppressed > 0 && candidatesWording.text("addToPositionDialog.suppressed", { suppressed: result.suppressed }),
+      result.restricted > 0 && candidatesWording.text("addToPositionDialog.restricted", { restricted: result.restricted }),
+    ].filter(Boolean);
+    return candidatesWording.text("addToPositionDialog.nobodyWasAddedToTitle", { title, titled, reasons: reasons.join("; ") });
   }
-  const who =
-    result.added === 1 && targetName ? targetName : `${result.added} ${result.added === 1 ? "person" : "people"}`;
-  let message = `Added ${who} to ${title}`;
-  if (result.suppressed > 0) message += `. ${onList} and ${result.suppressed === 1 ? "was" : "were"} left out`;
-  if (result.restricted > 0) message += `. ${restricted}, so they were left out`;
-  return message;
+  const parts = [
+    result.added === 1 && targetName
+      ? candidatesWording.text("addToPositionDialog.addedNameToTitle", { name: targetName, title, titled })
+      : candidatesWording.text("addToPositionDialog.addedPeopleToTitle", { count: result.added, title, titled }),
+  ];
+  if (result.suppressed > 0) parts.push(candidatesWording.text("addToPositionDialog.suppressedLeftOut", { count: result.suppressed }));
+  if (result.restricted > 0) parts.push(candidatesWording.text("addToPositionDialog.restrictedLeftOut", { count: result.restricted }));
+  return parts.join(". ");
 }

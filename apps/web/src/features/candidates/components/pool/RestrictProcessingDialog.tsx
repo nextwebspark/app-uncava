@@ -41,8 +41,8 @@ export function RestrictProcessingDialog({
     <ConfirmDialog
       open
       tone="primary"
-      title={`Restrict processing for ${person.fullName}`}
-      confirmLabel="Restrict"
+      title={candidatesWording.text("restrictProcessingDialog.restrictProcessingForFullName", { fullName: person.fullName })}
+      confirmLabel={candidatesWording.text("restrictProcessingDialog.restrict")}
       pending={restricting.isPending}
       confirmDisabled={!reason.trim()}
       onConfirm={() => restricting.mutate()}
@@ -51,7 +51,7 @@ export function RestrictProcessingDialog({
       <FormError message={error} />
       <p>{candidatesWording.text("restrictProcessingDialog.uncavaKeepsWhatsOnFile")}</p>
       <Field
-        label="Reason"
+        label={candidatesWording.text("exitReasonPill.reason")}
         action={<span className="text-meta text-u-text3">{`${reason.length} / ${REASON_LIMIT}`}</span>}
         hint={candidatesWording.text("restrictProcessingDialog.shownOnTheDrawerTo")}
       >
@@ -60,7 +60,7 @@ export function RestrictProcessingDialog({
           onChange={(event) => setReason(event.target.value.slice(0, REASON_LIMIT))}
           rows={3}
           maxLength={REASON_LIMIT}
-          placeholder="e.g. Asked on 20 Sep what we hold about her; restricted until we reply"
+          placeholder={candidatesWording.text("restrictProcessingDialog.eGAskedOn20")}
           autoFocus
         />
       </Field>
@@ -73,7 +73,7 @@ export function RestrictProcessingDialog({
         />
         <span className="flex flex-col">
           <span className="text-body font-medium text-u-text">
-            Also add them to the suppression list, so no one can add them again
+            {candidatesWording.text("restrictProcessingDialog.alsoAddThemToThe")}
           </span>
           <span className="text-note text-u-text3">{suppressionLineOf(person)}</span>
         </span>

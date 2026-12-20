@@ -1,6 +1,7 @@
 import { cn } from "../../../../lib/cn";
 import type { ConsentMarkKind } from "../../lib/consentChoice";
 import { ConsentMark } from "./ConsentMark";
+import { candidatesWording } from "../../wording";
 
 const TONES: Record<ConsentMarkKind, string> = {
   all: "border-u-direct bg-u-direct text-u-surface",
@@ -53,7 +54,7 @@ export function ConsentChip({
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label={ariaLabel ?? `Consent: ${label}. Change or see the proof`}
+      aria-label={ariaLabel ?? candidatesWording.text("common.consentLabelChangeOrSee", { label })}
       title={title}
       onClick={onOpen}
       className={cn(classes, "cursor-pointer hover:brightness-105")}

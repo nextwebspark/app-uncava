@@ -59,8 +59,8 @@ export function DocumentCard({
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
             {document.primaryCv && (
-              <span title="Primary CV — the one the header opens" className="flex-none text-u-accent">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-label="Primary CV">
+              <span title={candidatesWording.text("documentCard.primaryCvTheOneThe")} className="flex-none text-u-accent">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-label={candidatesWording.text("documentCard.primaryCv")}>
                   <path d={ICONS.star} />
                 </svg>
               </span>
@@ -77,7 +77,7 @@ export function DocumentCard({
                   autoFocus
                   value={draft}
                   maxLength={255}
-                  aria-label="Document title"
+                  aria-label={candidatesWording.text("documentCard.documentTitle")}
                   onChange={(event) => setDraft(event.target.value)}
                   onKeyDown={(event) => {
                     if (event.key === "Escape") {
@@ -91,7 +91,7 @@ export function DocumentCard({
                   type="submit"
                   className="rounded-[6px] bg-u-accent-solid px-2.5 py-1 text-[12px] font-semibold text-white"
                 >
-                  Save
+                  {candidatesWording.text("profileSectionForm.save")}
                 </button>
               </form>
             ) : (
@@ -104,15 +104,15 @@ export function DocumentCard({
             title={formatFull(latest.uploadedAt) ?? undefined}
             className="mt-1 font-mono text-[11px] text-u-text3"
           >
-            {formatBytes(latest.sizeBytes)} · {latest.uploadedByName ?? "Someone"} · {shortWhen(latest.uploadedAt)}
+            {formatBytes(latest.sizeBytes)} · {latest.uploadedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} · {shortWhen(latest.uploadedAt)}
           </p>
         </div>
         <div className="flex flex-none items-center gap-0.5">
           {latest.previewable && (
             <button
               type="button"
-              title="Preview"
-              aria-label={`Preview ${document.title}`}
+              title={candidatesWording.text("documentCard.preview")}
+              aria-label={candidatesWording.text("common.previewTitle", { title: document.title })}
               onClick={() => onPreview(document, latest)}
               className={ICON_BUTTON}
             >
@@ -121,15 +121,15 @@ export function DocumentCard({
           )}
           <button
             type="button"
-            title="Download"
-            aria-label={`Download ${document.title}`}
+            title={candidatesWording.text("documentCard.download")}
+            aria-label={candidatesWording.text("documentCard.downloadTitle", { title: document.title })}
             onClick={() => void documents.download(document, latest)}
             className={ICON_BUTTON}
           >
             <Icon d={ICONS.importInto} size={14} />
           </button>
           <Popover
-            label={`More for ${document.title}`}
+            label={candidatesWording.text("documentCard.moreForTitle", { title: document.title })}
             align="right"
             placement="auto"
             width={236}
@@ -137,7 +137,7 @@ export function DocumentCard({
             trigger={() => <Icon d={ICONS.more} size={14} />}
           >
             {(close) => (
-              <div role="menu" aria-label={`${document.title} actions`}>
+              <div role="menu" aria-label={candidatesWording.text("documentCard.titleActions", { title: document.title })}>
                 {latest.pdfConvertible && (
                   <button
                     type="button"
@@ -149,7 +149,7 @@ export function DocumentCard({
                     }}
                   >
                     <Icon d={ICONS.download} size={13} className="text-u-text3" />
-                    Download as PDF
+                    {candidatesWording.text("documentCard.downloadAsPdf")}
                   </button>
                 )}
                 <button
@@ -163,7 +163,7 @@ export function DocumentCard({
                   }}
                 >
                   <Icon d={ICONS.pencil} size={13} className="text-u-text3" />
-                  Rename
+                  {candidatesWording.text("documentCard.rename")}
                 </button>
                 {document.category === "cv" && !document.primaryCv && (
                   <button
@@ -176,13 +176,15 @@ export function DocumentCard({
                     }}
                   >
                     <Icon d={ICONS.star} size={13} className="text-u-accent" />
-                    Make primary CV
+                    {candidatesWording.text("documentCard.makePrimaryCv")}
                   </button>
                 )}
                 {document.category !== "confidential_report" && (
                   <>
-                    <p className="type-micro-label px-2 pb-1 pt-2 text-u-text3">Category</p>
-                    <div role="group" aria-label="Category" className="flex flex-wrap gap-1 px-2 pb-2">
+                    <p className="type-micro-label px-2 pb-1 pt-2 text-u-text3">
+                      {candidatesWording.text("documentCard.category")}
+                    </p>
+                    <div role="group" aria-label={candidatesWording.text("documentCard.category")} className="flex flex-wrap gap-1 px-2 pb-2">
                       {FILEABLE_CATEGORIES.map((category) => (
                         <button
                           key={category.value}
@@ -217,8 +219,8 @@ export function DocumentCard({
                   disabled={!document.removable}
                   title={
                     document.removable
-                      ? "Delete the document and every version"
-                      : "Only whoever filed it, or a workspace admin, can delete it"
+                      ? candidatesWording.text("documentCard.deleteTheDocumentAndEvery")
+                      : candidatesWording.text("documentCard.onlyWhoeverFiledItOr")
                   }
                   className={cn(MENU_ITEM, "text-u-offlimits")}
                   onClick={() => {
@@ -227,7 +229,7 @@ export function DocumentCard({
                   }}
                 >
                   <Icon d={ICONS.trash} size={13} />
-                  Delete document
+                  {candidatesWording.text("documentCard.deleteDocument")}
                 </button>
               </div>
             )}
@@ -252,7 +254,7 @@ export function DocumentCard({
             className="-ms-1.5 flex items-center gap-1 rounded-[5px] px-1.5 py-0.5 font-mono text-[11.5px] text-u-accent hover:bg-u-raised"
           >
             <Icon d={ICONS.exportOut} size={11} />
-            Upload new version
+            {candidatesWording.text("documentCard.uploadNewVersion")}
           </button>
           {document.versions.length > 1 && (
             <button
@@ -266,14 +268,16 @@ export function DocumentCard({
                 size={11}
                 className={cn("transition-transform", !historyOpen && "-rotate-90")}
               />
-              {historyOpen ? "Hide" : "Show"} {document.versions.length} versions
+              {historyOpen
+                ? candidatesWording.text("documentCard.hideVersions", { count: document.versions.length })
+                : candidatesWording.text("documentCard.showVersions", { count: document.versions.length })}
             </button>
           )}
         </div>
       )}
 
       {historyOpen && (
-        <ol aria-label="Versions" className="ms-[42px] mt-2 border-t border-u-border">
+        <ol aria-label={candidatesWording.text("documentCard.versions")} className="ms-[42px] mt-2 border-t border-u-border">
           {document.versions.map((version, index) => (
             <li key={version.id} className="flex items-center gap-2 border-b border-u-border py-1.5">
               <VersionPill versionNo={version.versionNo} />
@@ -281,17 +285,19 @@ export function DocumentCard({
                 <div className="flex items-center gap-1.5">
                   <span className="min-w-0 truncate text-[12.5px] font-medium text-u-text">{version.fileName}</span>
                   {index === 0 && (
-                    <span className="type-micro-label flex-none text-[9.5px] text-u-direct">Current</span>
+                    <span className="type-micro-label flex-none text-[9.5px] text-u-direct">
+                      {candidatesWording.text("documentCard.currentVersion")}
+                    </span>
                   )}
                 </div>
                 <p className="font-mono text-[11px] text-u-text3">
-                  {formatBytes(version.sizeBytes)} · {version.uploadedByName ?? "Someone"} ·{" "}
+                  {formatBytes(version.sizeBytes)} · {version.uploadedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} ·{" "}
                   {formatInstantDateTime(version.uploadedAt)}
                 </p>
               </div>
               {confirming === version.id ? (
                 <ConfirmRow
-                  question={`Delete v${version.versionNo}?`}
+                  question={candidatesWording.text("documentCard.deleteVersion", { version: version.versionNo })}
                   onYes={() => {
                     setConfirming(null);
                     documents.removingVersion.mutate({ documentId: document.id, versionId: version.id });
@@ -306,7 +312,7 @@ export function DocumentCard({
                       onClick={() => onPreview(document, version)}
                       className="rounded-[5px] px-1.5 py-1 font-mono text-[11.5px] text-u-text3 hover:bg-u-raised hover:text-u-text"
                     >
-                      Preview
+                      {candidatesWording.text("documentCard.preview")}
                     </button>
                   )}
                   <button
@@ -314,20 +320,20 @@ export function DocumentCard({
                     onClick={() => void documents.download(document, version)}
                     className="rounded-[5px] px-1.5 py-1 font-mono text-[11.5px] text-u-text3 hover:bg-u-raised hover:text-u-text"
                   >
-                    Download
+                    {candidatesWording.text("documentCard.download")}
                   </button>
                   <button
                     type="button"
                     disabled={!version.removable}
                     title={
                       version.removable
-                        ? "Delete this file"
-                        : "Only whoever uploaded it, or a workspace admin, can delete it"
+                        ? candidatesWording.text("documentCard.deleteThisFile")
+                        : candidatesWording.text("documentCard.onlyWhoeverUploadedItOr")
                     }
                     onClick={() => setConfirming(version.id)}
                     className="rounded-[5px] px-1.5 py-1 font-mono text-[11.5px] text-u-text3 hover:bg-u-raised hover:text-u-offlimits disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    Delete
+                    {candidatesWording.text("noteParts.delete")}
                   </button>
                 </>
               )}
@@ -344,10 +350,10 @@ function ConfirmRow({ question, onYes, onNo }: { question: string; onYes: () => 
     <span role="group" aria-label={question} className="ms-auto mt-1.5 flex items-center justify-end gap-2 font-mono text-[11.5px]">
       <span className="text-u-text2">{question}</span>
       <button type="button" onClick={onYes} className="font-semibold text-u-offlimits hover:underline">
-        Yes, delete
+        {candidatesWording.text("documentCard.yesDelete")}
       </button>
       <button type="button" onClick={onNo} className="text-u-text3 hover:text-u-text">
-        No
+        {candidatesWording.text("candidateProfile.no")}
       </button>
     </span>
   );

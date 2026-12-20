@@ -62,13 +62,13 @@ export function TagPicker({
 
   return (
     <Popover
-      label="Add a tag"
+      label={candidatesWording.text("tagPicker.addATag")}
       width={260}
       triggerClassName="flex items-center gap-1 rounded-full border border-dashed border-u-border-strong px-2 py-px font-mono text-[11px] text-u-text3 hover:text-u-text2"
       trigger={() => (
         <>
           <Icon d={ICONS.plus} size={11} />
-          Tag
+          {candidatesWording.text("tagPicker.tag")}
         </>
       )}
     >
@@ -77,8 +77,8 @@ export function TagPicker({
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Find or create a tag…"
-            aria-label="Find or create a tag"
+            placeholder={candidatesWording.text("tagPicker.findOrCreateATag")}
+            aria-label={candidatesWording.text("tagPicker.findOrCreateATag2")}
             maxLength={40}
             className="mb-1.5 w-full rounded-[6px] border border-u-border-strong bg-u-raised px-2 py-1 text-[13px] text-u-text outline-none"
           />
@@ -116,15 +116,13 @@ export function TagPicker({
               onClick={() => creating.mutate(typed)}
               className="mt-1 w-full rounded-[5px] px-1.5 py-1 text-start font-mono text-[12px] text-u-accent hover:bg-u-raised"
             >
-              Create &quot;{typed}&quot;
+              {candidatesWording.text("tagPicker.createTyped", { typed })}
             </button>
           )}
           <p className="mt-2 border-t border-u-border pt-2 text-[11px]/[1.5] text-u-text3">
-            Tags are shared by your whole team. Rename or retire them in{" "}
-            <Link to="/settings/candidate-tags" className="text-u-accent hover:underline">
-              Settings
-            </Link>
-            .
+            {candidatesWording.rich("tagPicker.tagsAreSharedByYour", {}, {
+              link: (chunks) => <Link to="/settings/candidate-tags" className="text-u-accent hover:underline">{chunks}</Link>,
+            })}
           </p>
         </div>
       )}

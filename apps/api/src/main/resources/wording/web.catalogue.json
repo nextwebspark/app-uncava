@@ -1310,11 +1310,53 @@
       "text": "The role has no title yet."
     },
     {
+      "key": "candidates.activityDetailDialog.aboutThePersonEveryPosition",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "About the person · every position"
+    },
+    {
+      "key": "candidates.activityDetailDialog.addedToProjectTitle",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "{titled, select, yes {Added to {projectTitle}} other {Added to this position}}"
+    },
+    {
+      "key": "candidates.activityDetailDialog.addedToYourCandidates",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Added to your candidates"
+    },
+    {
+      "key": "candidates.activityDetailDialog.after",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "After"
+    },
+    {
       "key": "candidates.activityDetailDialog.alreadyInYourCandidatesSo",
       "page": "Candidates",
       "area": "Activity detail dialog",
       "kind": "description",
       "text": "Already in your candidates, so added rather than duplicated"
+    },
+    {
+      "key": "candidates.activityDetailDialog.answerAndProof",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Answer and proof"
+    },
+    {
+      "key": "candidates.activityDetailDialog.assignedToLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Assigned to"
     },
     {
       "key": "candidates.activityDetailDialog.aTagThatHasSince",
@@ -1324,11 +1366,88 @@
       "text": "A tag that has since been retired"
     },
     {
+      "key": "candidates.activityDetailDialog.before",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Before"
+    },
+    {
+      "key": "candidates.activityDetailDialog.bookedLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Booked"
+    },
+    {
       "key": "candidates.activityDetailDialog.byTheExecutiveThroughThe",
       "page": "Candidates",
       "area": "Activity detail dialog",
       "kind": "description",
       "text": "By the executive, through the booking link"
+    },
+    {
+      "key": "candidates.activityDetailDialog.calendarLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Calendar"
+    },
+    {
+      "key": "candidates.activityDetailDialog.callBooked",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Call booked"
+    },
+    {
+      "key": "candidates.activityDetailDialog.callCancelled",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Call cancelled"
+    },
+    {
+      "key": "candidates.activityDetailDialog.callLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Call"
+    },
+    {
+      "key": "candidates.activityDetailDialog.callMoved",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Call moved"
+    },
+    {
+      "key": "candidates.activityDetailDialog.cancelled",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Cancelled"
+    },
+    {
+      "key": "candidates.activityDetailDialog.changesFromACall",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Changes from a call"
+    },
+    {
+      "key": "candidates.activityDetailDialog.channelLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Channel"
+    },
+    {
+      "key": "candidates.activityDetailDialog.cleared",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Cleared"
     },
     {
       "key": "candidates.activityDetailDialog.couldntLoadTheDetails",
@@ -1345,11 +1464,123 @@
       "text": "Deleted. The history keeps no copy of the file."
     },
     {
+      "key": "candidates.activityDetailDialog.documentLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Document"
+    },
+    {
+      "key": "candidates.activityDetailDialog.dueLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Due"
+    },
+    {
+      "key": "candidates.activityDetailDialog.durationLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Duration"
+    },
+    {
+      "key": "candidates.activityDetailDialog.edited",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Edited"
+    },
+    {
+      "key": "candidates.activityDetailDialog.email",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "candidates.activityDetailDialog.emailSent",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Email sent"
+    },
+    {
+      "key": "candidates.activityDetailDialog.field",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Field"
+    },
+    {
+      "key": "candidates.activityDetailDialog.fieldsLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Fields"
+    },
+    {
+      "key": "candidates.activityDetailDialog.fileLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "File"
+    },
+    {
       "key": "candidates.activityDetailDialog.foundCount",
       "page": "Candidates",
       "area": "Activity detail dialog",
       "kind": "description",
       "text": "{found} found"
+    },
+    {
+      "key": "candidates.activityDetailDialog.from",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "From"
+    },
+    {
+      "key": "candidates.activityDetailDialog.heldLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Held"
+    },
+    {
+      "key": "candidates.activityDetailDialog.howLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "How"
+    },
+    {
+      "key": "candidates.activityDetailDialog.inUncava",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "In Uncava"
+    },
+    {
+      "key": "candidates.activityDetailDialog.lastEditedByEditedByNameFullDateTime",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "description",
+      "text": "{named, select, yes {Last edited by {editedByName} · {fullDateTime}} other {Last edited by someone · {fullDateTime}}}"
+    },
+    {
+      "key": "candidates.activityDetailDialog.matchedLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Matched"
+    },
+    {
+      "key": "candidates.activityDetailDialog.minutes",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "{minutes} minutes"
     },
     {
       "key": "candidates.activityDetailDialog.movedAutomaticallyByThePipelines",
@@ -1366,6 +1597,20 @@
       "text": "Moved by hand"
     },
     {
+      "key": "candidates.activityDetailDialog.movedFromLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Moved from"
+    },
+    {
+      "key": "candidates.activityDetailDialog.namesCalendar",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "{name}'s"
+    },
+    {
       "key": "candidates.activityDetailDialog.noneFoundTheMissIs",
       "page": "Candidates",
       "area": "Activity detail dialog",
@@ -1380,6 +1625,13 @@
       "text": "No profile field this history tracks changed in this save (a position's own columns are not listed), or it was saved before Uncava kept what changed."
     },
     {
+      "key": "candidates.activityDetailDialog.noteKindLabelNote",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "{noteKindLabel} note"
+    },
+    {
       "key": "candidates.activityDetailDialog.noThemAlone",
       "page": "Candidates",
       "area": "Activity detail dialog",
@@ -1387,11 +1639,263 @@
       "text": "No, them alone"
     },
     {
+      "key": "candidates.activityDetailDialog.nowLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Now"
+    },
+    {
+      "key": "candidates.activityDetailDialog.onFileNow",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "{emails} emails · {phones} phones"
+    },
+    {
+      "key": "candidates.activityDetailDialog.onFileNowLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "On file now"
+    },
+    {
+      "key": "candidates.activityDetailDialog.onTheCalendar",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "On the calendar"
+    },
+    {
+      "key": "candidates.activityDetailDialog.open",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openAssessment",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open Assessment"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openBackground",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open Background"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openConversation",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open conversation"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openDocuments",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open Documents"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openInMeetings",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open in Meetings"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openInNotes",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open in Notes"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openInOutreach",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open in Outreach"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openNotes",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open Notes"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openPositions",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open Positions"
+    },
+    {
+      "key": "candidates.activityDetailDialog.openTask",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Open task"
+    },
+    {
+      "key": "candidates.activityDetailDialog.outcomeLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Outcome"
+    },
+    {
+      "key": "candidates.activityDetailDialog.ownerLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Owner"
+    },
+    {
+      "key": "candidates.activityDetailDialog.phone",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Phone"
+    },
+    {
+      "key": "candidates.activityDetailDialog.preview",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Preview"
+    },
+    {
+      "key": "candidates.activityDetailDialog.profileEdited",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Profile edited"
+    },
+    {
+      "key": "candidates.activityDetailDialog.profileEditedChangesCountChangesCount",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Profile edited · {changesCount, plural, one {# field} other {# fields}}"
+    },
+    {
+      "key": "candidates.activityDetailDialog.providerLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Provider"
+    },
+    {
       "key": "candidates.activityDetailDialog.readOnlyChangesAreMade",
       "page": "Candidates",
       "area": "Activity detail dialog",
       "kind": "dialog",
       "text": "Read-only. Changes are made on the tab itself."
+    },
+    {
+      "key": "candidates.activityDetailDialog.received",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Received"
+    },
+    {
+      "key": "candidates.activityDetailDialog.reply",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Reply"
+    },
+    {
+      "key": "candidates.activityDetailDialog.resultLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Result"
+    },
+    {
+      "key": "candidates.activityDetailDialog.sent",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Sent"
+    },
+    {
+      "key": "candidates.activityDetailDialog.sequenceLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Sequence"
+    },
+    {
+      "key": "candidates.activityDetailDialog.setOffByLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Set off by"
+    },
+    {
+      "key": "candidates.activityDetailDialog.showContactDetails",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Show contact details"
+    },
+    {
+      "key": "candidates.activityDetailDialog.statusChangedToStatusLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Status changed to {statusLabel}"
+    },
+    {
+      "key": "candidates.activityDetailDialog.step",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "step {step}"
+    },
+    {
+      "key": "candidates.activityDetailDialog.stepLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Step"
+    },
+    {
+      "key": "candidates.activityDetailDialog.stepOfCount",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "step {step} of {count}"
+    },
+    {
+      "key": "candidates.activityDetailDialog.stoppedByHand",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Stopped by hand"
+    },
+    {
+      "key": "candidates.activityDetailDialog.tagLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Tag"
+    },
+    {
+      "key": "candidates.activityDetailDialog.taskLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Task"
     },
     {
       "key": "candidates.activityDetailDialog.theAiDraftedAScorecard",
@@ -1485,11 +1989,81 @@
       "text": "This note was deleted. The history names it and never keeps a copy."
     },
     {
+      "key": "candidates.activityDetailDialog.to",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "To"
+    },
+    {
+      "key": "candidates.activityDetailDialog.versionLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Version"
+    },
+    {
+      "key": "candidates.activityDetailDialog.videoLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Video"
+    },
+    {
+      "key": "candidates.activityDetailDialog.wasBookedForLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Was booked for"
+    },
+    {
+      "key": "candidates.activityDetailDialog.wasWithLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Was with"
+    },
+    {
       "key": "candidates.activityDetailDialog.whatTheyWroteIsntKept",
       "page": "Candidates",
       "area": "Activity detail dialog",
       "kind": "description",
       "text": "What they wrote isn't kept for this mailbox."
+    },
+    {
+      "key": "candidates.activityDetailDialog.whenLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "When"
+    },
+    {
+      "key": "candidates.activityDetailDialog.whyItStoppedLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Why it stopped"
+    },
+    {
+      "key": "candidates.activityDetailDialog.whyLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Why"
+    },
+    {
+      "key": "candidates.activityDetailDialog.whyTheyLeftReason",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Why they left: {reason}"
+    },
+    {
+      "key": "candidates.activityDetailDialog.withTheirCompanyLabel",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "With their company"
     },
     {
       "key": "candidates.activityDetailDialog.yesTheCompanyMovedToo",
@@ -1499,11 +2073,186 @@
       "text": "Yes, the company moved too"
     },
     {
+      "key": "candidates.activityDetailDialog.yourTeam",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Your team"
+    },
+    {
+      "key": "candidates.activityFilterMenu.nothingYet",
+      "page": "Candidates",
+      "area": "Activity filter menu",
+      "kind": "control",
+      "text": "Nothing yet"
+    },
+    {
+      "key": "candidates.activityFilterMenu.only",
+      "page": "Candidates",
+      "area": "Activity filter menu",
+      "kind": "control",
+      "text": "Only"
+    },
+    {
+      "key": "candidates.activityFilterMenu.onlyLabel",
+      "page": "Candidates",
+      "area": "Activity filter menu",
+      "kind": "control",
+      "text": "Only {label}"
+    },
+    {
+      "key": "candidates.activityFilterMenu.onlyLabelSoFar",
+      "page": "Candidates",
+      "area": "Activity filter menu",
+      "kind": "control",
+      "text": "Only {label} so far"
+    },
+    {
+      "key": "candidates.activityItems.aCall",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "A call"
+    },
+    {
       "key": "candidates.activityItems.alreadyInYourCandidatesSo",
       "page": "Candidates",
       "area": "Activity items",
       "kind": "description",
       "text": "Already in your candidates, so added rather than duplicated"
+    },
+    {
+      "key": "candidates.activityItems.aNounThatHasSince",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "A {noun} that has since been deleted"
+    },
+    {
+      "key": "candidates.activityItems.assignedTo",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Assigned to {name}"
+    },
+    {
+      "key": "candidates.activityItems.cancelled",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Cancelled"
+    },
+    {
+      "key": "candidates.activityItems.changedTo",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "changed to"
+    },
+    {
+      "key": "candidates.activityItems.cleared",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Cleared"
+    },
+    {
+      "key": "candidates.activityItems.dueOn",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Due {when}"
+    },
+    {
+      "key": "candidates.activityItems.edited",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Edited"
+    },
+    {
+      "key": "candidates.activityItems.editedByByNameFullDateTime",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "{named, select, yes {Edited by {byName} · {fullDateTime}} other {Edited by someone · {fullDateTime}}}"
+    },
+    {
+      "key": "candidates.activityItems.hideChanges",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Hide changes"
+    },
+    {
+      "key": "candidates.activityItems.namedAndVerbsCountMore",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "{named} and {verbsCount} more"
+    },
+    {
+      "key": "candidates.activityItems.nameMadeEntriesCountChangesSpan",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "{name} made {entriesCount, plural, one {# change} other {# changes}}, {span}"
+    },
+    {
+      "key": "candidates.activityItems.nameSEntriesCountChanges",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "{name}'s {entriesCount, plural, one {# change} other {# changes}}"
+    },
+    {
+      "key": "candidates.activityItems.nameVerbValueEditedFullDateTime",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "{name} {verb}{hasAside, select, yes {, {aside}} other {}}, edited, {fullDateTime}. Open details"
+    },
+    {
+      "key": "candidates.activityItems.nameVerbValueFullDateTimeOpen",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "{name} {verb}{hasAside, select, yes {, {aside}} other {}}, {fullDateTime}. Open details"
+    },
+    {
+      "key": "candidates.activityItems.open",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Open"
+    },
+    {
+      "key": "candidates.activityItems.readTheWholeNote",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Read the whole note"
+    },
+    {
+      "key": "candidates.activityItems.spanFieldLabelSpanEdited",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "<span>{fieldLabel}</span> edited"
+    },
+    {
+      "key": "candidates.activityItems.spanNameSpanMadeEntriesCount",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "<span>{name}</span> made {entriesCount, plural, one {# change} other {# changes}}"
+    },
+    {
+      "key": "candidates.activityItems.taskDone",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Done"
     },
     {
       "key": "candidates.activityItems.thisNoteWasDeleted",
@@ -1513,6 +2262,41 @@
       "text": "This note was deleted."
     },
     {
+      "key": "candidates.activityItems.wasShortDateTime",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Was {shortDateTime}"
+    },
+    {
+      "key": "candidates.activityItems.whyReason",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Why: {reason}"
+    },
+    {
+      "key": "candidates.activityTimeline.allActivity",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "All activity"
+    },
+    {
+      "key": "candidates.activityTimeline.chosenCountPeople",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "{chosenCount, plural, one {# person} other {# people}}"
+    },
+    {
+      "key": "candidates.activityTimeline.clearFilters",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Clear filters"
+    },
+    {
       "key": "candidates.activityTimeline.couldntLoadTheActivity",
       "page": "Candidates",
       "area": "Activity timeline",
@@ -1520,11 +2304,60 @@
       "text": "Couldn't load the activity."
     },
     {
+      "key": "candidates.activityTimeline.dayEvents",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "· {count, plural, one {# event} other {# events}}"
+    },
+    {
+      "key": "candidates.activityTimeline.doneBy",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Done by"
+    },
+    {
       "key": "candidates.activityTimeline.endOfTheMatchingActivity",
       "page": "Candidates",
       "area": "Activity timeline",
       "kind": "description",
       "text": "End of the matching activity"
+    },
+    {
+      "key": "candidates.activityTimeline.entriesCountEntriesCount",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "{entriesCount, plural, one {# event} other {# events}}"
+    },
+    {
+      "key": "candidates.activityTimeline.everyone",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Everyone"
+    },
+    {
+      "key": "candidates.activityTimeline.filterByKind",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Filter by kind"
+    },
+    {
+      "key": "candidates.activityTimeline.filterByPerson",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Filter by person"
+    },
+    {
+      "key": "candidates.activityTimeline.filterByPosition",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Filter by position"
     },
     {
       "key": "candidates.activityTimeline.nothingMatchesTheseFilters",
@@ -1555,11 +2388,32 @@
       "text": "Nothing recorded on this position yet."
     },
     {
+      "key": "candidates.activityTimeline.position",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
+      "key": "candidates.activityTimeline.showAll",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "Show all"
+    },
+    {
       "key": "candidates.activityTimeline.showingTheLatestEventsOlder",
       "page": "Candidates",
       "area": "Activity timeline",
       "kind": "description",
       "text": "Showing the latest {entriesCount} events. Older ones are kept but not shown here."
+    },
+    {
+      "key": "candidates.activityTimeline.shownCountOfEntriesCount",
+      "page": "Candidates",
+      "area": "Activity timeline",
+      "kind": "control",
+      "text": "{shownCount} of {entriesCount}"
     },
     {
       "key": "candidates.activityTimeline.startOfThisPersonsHistory",
@@ -1583,11 +2437,95 @@
       "text": "Tick several to combine, or choose Only."
     },
     {
+      "key": "candidates.activityView.allTime",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "All time"
+    },
+    {
+      "key": "candidates.activityView.candidateActivity",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Candidate activity"
+    },
+    {
+      "key": "candidates.activityView.edited",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Edited"
+    },
+    {
+      "key": "candidates.activityView.everyone",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Everyone"
+    },
+    {
+      "key": "candidates.activityView.last12Months",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Last 12 months"
+    },
+    {
+      "key": "candidates.activityView.last30Days",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Last 30 days"
+    },
+    {
+      "key": "candidates.activityView.last7Days",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Last 7 days"
+    },
+    {
+      "key": "candidates.activityView.loadOlderActivity",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Load older activity"
+    },
+    {
       "key": "candidates.activityView.nothingRecordedForThisFilter",
       "page": "Candidates",
       "area": "Activity view",
       "kind": "description",
       "text": "Nothing recorded for this filter. Widen the date range or pick everyone."
+    },
+    {
+      "key": "candidates.activityView.position",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
+      "key": "candidates.activityView.when",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "When"
+    },
+    {
+      "key": "candidates.activityView.who",
+      "page": "Candidates",
+      "area": "Activity view",
+      "kind": "control",
+      "text": "Who"
+    },
+    {
+      "key": "candidates.activityVisuals.automation",
+      "page": "Candidates",
+      "area": "Activity visuals",
+      "kind": "control",
+      "text": "Automation"
     },
     {
       "key": "candidates.addCandidateForm.addedAsANewPersonToast",
@@ -1709,11 +2647,130 @@
       "text": "{fullName} was added, but their background was not saved. Set it on their profile."
     },
     {
+      "key": "candidates.addToPositionDialog.addedNameToTitle",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "toast",
+      "text": "{titled, select, yes {Added {name} to {title}} other {Added {name} to the position}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.addedPeopleToTitle",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "toast",
+      "text": "{titled, select, yes {{count, plural, one {Added # person to {title}} other {Added # people to {title}}}} other {{count, plural, one {Added # person to the position} other {Added # people to the position}}}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.addTargetToAPosition",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "control",
+      "text": "{target, select, named {Add {targetName} to a position} other {{count, plural, one {Add # person to a position} other {Add # people to a position}}}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.alreadyInThisPosition",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "description",
+      "text": "{count, plural, one {# is already in this position and stays as is.} other {# are already in this position and stay as they are.}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.everyoneWasAlreadyInTitle",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "toast",
+      "text": "{titled, select, yes {Everyone was already in {title}} other {Everyone was already in the position}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.nobodyWasAddedToTitle",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "toast",
+      "text": "{titled, select, yes {Nobody was added to {title}: {reasons}} other {Nobody was added to the position: {reasons}}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.noConsentYetNote",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "description",
+      "text": "<b>No consent yet.</b> {who, select, one {They haven't agreed to be considered for this role or for all roles.} other {{withoutConsent} of {toAdd} haven't agreed to be considered for this role or for all roles.}} Adding them isn't blocked: ask them for consent once they're on it."
+    },
+    {
+      "key": "candidates.addToPositionDialog.nothingToAdd",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "control",
+      "text": "Nothing to add"
+    },
+    {
+      "key": "candidates.addToPositionDialog.personIdsCount",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "control",
+      "text": "{who, select, one {Already in it} other {{held} already in it}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.position",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
+      "key": "candidates.addToPositionDialog.restricted",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "description",
+      "text": "{restricted, plural, one {# person's processing is restricted} other {# people's processing is restricted}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.restrictedLeftOut",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "description",
+      "text": "{count, plural, one {# person's processing is restricted, so they were left out} other {# people's processing is restricted, so they were left out}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.suppressed",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "description",
+      "text": "{suppressed, plural, one {# person is on your workspace's suppression list} other {# people are on your workspace's suppression list}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.suppressedLeftOut",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "description",
+      "text": "{count, plural, one {# person is on your workspace's suppression list and was left out} other {# people are on your workspace's suppression list and were left out}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.targetCantBeAdded",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "toast",
+      "text": "{reason, select, suppressed {{targetName} is on your workspace's suppression list, so they can't be added} other {{targetName}'s processing is restricted, so they can't be added}}"
+    },
+    {
       "key": "candidates.addToPositionDialog.theyAreAddedAsIdentified",
       "page": "Candidates",
       "area": "Add to position dialog",
       "kind": "dialog",
       "text": "They are added as Identified and appear on that position's In universe page. Their notes, contacts and history come with them."
+    },
+    {
+      "key": "candidates.addToPositionDialog.toAdd",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "control",
+      "text": "{toAdd, plural, one {Add # person} other {Add # people}}"
+    },
+    {
+      "key": "candidates.addToPositionDialog.willBeAddedAsIdentified",
+      "page": "Candidates",
+      "area": "Add to position dialog",
+      "kind": "description",
+      "text": "{count, plural, =0 {Nobody new will be added as Identified.} one {# person will be added as Identified.} other {# people will be added as Identified.}}"
     },
     {
       "key": "candidates.addToPositionDialog.youAreNotOnAny",
@@ -1737,6 +2794,41 @@
       "text": "AI-suggested — saving the Background section confirms it"
     },
     {
+      "key": "candidates.askConsentByEmailDialog.about",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "About"
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.askFullNameByEmail",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "Ask {fullName} by email"
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.askPeopleCountPeopleByEmail",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "{peopleCount, plural, one {Ask # person by email} other {Ask # people by email}}"
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.askPeopleCountPeopleCount",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "Ask {peopleCount, plural, one {# person} other {# people}}"
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.consentRequestPreview",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "Consent request preview"
+    },
+    {
       "key": "candidates.askConsentByEmailDialog.consentRequestSentToast",
       "page": "Candidates",
       "area": "Ask consent by email dialog",
@@ -1758,6 +2850,13 @@
       "text": "Each gets one email from Uncava in your firm's name. No role is named, so it asks about future roles: two answers, Yes or No."
     },
     {
+      "key": "candidates.askConsentByEmailDialog.fullNameCantBeAskedBlocked",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "dialog",
+      "text": "{fullName} can't be asked: {reason, select, noEmail {no email on file} declined {declined: do not contact} restricted {processing restricted} agreed {already agreed to all roles} other {asked {date}, still waiting}}."
+    },
+    {
       "key": "candidates.askConsentByEmailDialog.getsOneEmailAtFrom",
       "page": "Candidates",
       "area": "Ask consent by email dialog",
@@ -1770,6 +2869,13 @@
       "area": "Ask consent by email dialog",
       "kind": "dialog",
       "text": "{first} gets one email at their address from Uncava in your firm's name; replies go to your privacy contact. The answer lands here."
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.noRoleNamedFutureRoles",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "No role named: future roles only"
     },
     {
       "key": "candidates.askConsentByEmailDialog.oneConsentRequestSentToast",
@@ -1786,6 +2892,76 @@
       "text": "Opening the email records nothing: they confirm their answer on the page it links to. No answer in {askDays} days and the request lapses, back to No consent yet. Silence is never consent."
     },
     {
+      "key": "candidates.askConsentByEmailDialog.sendRequest",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "Send request"
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.sentAskedSkippedCountSkipped",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "{sent} asked · {skippedCount} skipped"
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.skipped",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "Skipped"
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.theRoleTheEmailAsks",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "The role the email asks about"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.afterSave",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "After save"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.aiDraftsDecided",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "AI drafts decided"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.aiScore",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "AI score"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.behavioural",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Behavioural"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.changeButton",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Change"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.clearButton",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Clear"
+    },
+    {
       "key": "candidates.assessmentReviewDialog.everyAiDraftHasBeen",
       "page": "Candidates",
       "area": "Assessment review dialog",
@@ -1798,6 +2974,27 @@
       "area": "Assessment review dialog",
       "kind": "description",
       "text": "{weightInPanel}% in group · up to {maxPoints} pts"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.keepButton",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Keep"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.keptOnFileNotCounted",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "· kept on file, not counted"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.keyboardLegend",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "<k>{keep}</k> keep · <k>{change}</k> change · <k>{clear}</k> clear · <k>↑</k><k>↓</k> move"
     },
     {
       "key": "candidates.assessmentReviewDialog.leftEmptyForYouTo",
@@ -1821,6 +3018,55 @@
       "text": "Nothing is saved until you save."
     },
     {
+      "key": "candidates.assessmentReviewDialog.notNow",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Not now"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.outOf100Overall",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "/ 100 overall"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.reload",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Reload"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.reviewAiDrafts",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Review AI drafts"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.saveDecidedCountDecidedCount",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Save {decidedCount, plural, one {# decision} other {# decisions}}"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.saveDecisions",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Save decisions"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.saveSubmit",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Save & submit"
+    },
+    {
       "key": "candidates.assessmentReviewDialog.scoredZeroWhileCitingSources",
       "page": "Candidates",
       "area": "Assessment review dialog",
@@ -1835,11 +3081,74 @@
       "text": "Someone saved this assessment after you opened it. Reload to see their changes — your decisions here stay."
     },
     {
+      "key": "candidates.assessmentReviewDialog.spanDecidedCountOfTotalDecided",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "dialog",
+      "text": "<span>{decidedCount} of {total} decided</span> · keep, change or clear each one"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.technical",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Technical"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.valueTotalAiTotalTo",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "{named, select, yes {{candidateName} · } other {}}{total, plural, one {# AI draft to review} other {# AI drafts to review}}"
+    },
+    {
       "key": "candidates.assessmentReviewDialog.yourOtherUnsavedChangesTo",
       "page": "Candidates",
       "area": "Assessment review dialog",
       "kind": "dialog",
       "text": "Your other unsaved changes to this assessment are saved with these."
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.yourRationaleForName",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Your rationale for {name}"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.yourScore",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Your score"
+    },
+    {
+      "key": "candidates.assessmentReviewDialog.yourWordsForName",
+      "page": "Candidates",
+      "area": "Assessment review dialog",
+      "kind": "control",
+      "text": "Your words for {name}"
+    },
+    {
+      "key": "candidates.assessmentTab.aiDecisions",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "AI decisions"
+    },
+    {
+      "key": "candidates.assessmentTab.aiDraft",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "AI draft"
+    },
+    {
+      "key": "candidates.assessmentTab.aiDraftAsDrafted",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "AI draft → as drafted"
     },
     {
       "key": "candidates.assessmentTab.aiDraftedAssessmentsAreOff",
@@ -1856,11 +3165,158 @@
       "text": "AI drafted {draftedAt} · it never changes a score or section you wrote. You review each one."
     },
     {
+      "key": "candidates.assessmentTab.aiDraftRemoved",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "AI draft → removed"
+    },
+    {
+      "key": "candidates.assessmentTab.aiDraftRewritten",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "AI draft → rewritten"
+    },
+    {
+      "key": "candidates.assessmentTab.aiDraftsNeedYourDecision",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "{pending, plural, one {# AI draft needs your decision} other {# AI drafts need your decision}}"
+    },
+    {
+      "key": "candidates.assessmentTab.aiScoreChanged",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "AI {ai} → {score}"
+    },
+    {
+      "key": "candidates.assessmentTab.aiScoreCleared",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "AI {ai} → cleared"
+    },
+    {
+      "key": "candidates.assessmentTab.assessmentView",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Assessment view"
+    },
+    {
+      "key": "candidates.assessmentTab.assessWithAi",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Assess with AI"
+    },
+    {
+      "key": "candidates.assessmentTab.averagePoints",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "/10 avg · {points}/{share} pts"
+    },
+    {
+      "key": "candidates.assessmentTab.briefCriterion",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Brief criterion:"
+    },
+    {
+      "key": "candidates.assessmentTab.changed",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Changed"
+    },
+    {
+      "key": "candidates.assessmentTab.cleared",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Cleared"
+    },
+    {
+      "key": "candidates.assessmentTab.clearedNotSaved",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Cleared · not saved"
+    },
+    {
+      "key": "candidates.assessmentTab.clearScore",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Clear score"
+    },
+    {
+      "key": "candidates.assessmentTab.competencyScores",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Competency scores"
+    },
+    {
+      "key": "candidates.assessmentTab.criterion",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Criterion"
+    },
+    {
+      "key": "candidates.assessmentTab.decidedAsByDecidedByNameInstantDate",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "{named, select, yes {{outcome, select, kept {Kept} changed {Edited} cleared {Cleared} other {Scored}} by {decidedByName} · {instantDate}} other {{outcome, select, kept {Kept} changed {Edited} cleared {Cleared} other {Scored}} by someone · {instantDate}}}"
+    },
+    {
+      "key": "candidates.assessmentTab.draft",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Draft"
+    },
+    {
+      "key": "candidates.assessmentTab.editedNotSaved",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Edited · not saved"
+    },
+    {
       "key": "candidates.assessmentTab.everyScoreAndSectionIs",
       "page": "Candidates",
       "area": "Assessment tab",
       "kind": "description",
       "text": "Every score and section is your team's — nothing is left for the AI to draft"
+    },
+    {
+      "key": "candidates.assessmentTab.evidenceRationale",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Evidence / rationale"
+    },
+    {
+      "key": "candidates.assessmentTab.hasEvidence",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Has evidence"
+    },
+    {
+      "key": "candidates.assessmentTab.inGroup",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "in group"
     },
     {
       "key": "candidates.assessmentTab.insufficientEvidenceToDraft",
@@ -1877,6 +3333,27 @@
       "text": "Insufficient evidence — add a note or log a call to score this. Uncava does not score behaviour from a career history."
     },
     {
+      "key": "candidates.assessmentTab.kept",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Kept"
+    },
+    {
+      "key": "candidates.assessmentTab.keptNotCounted",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Kept, not counted"
+    },
+    {
+      "key": "candidates.assessmentTab.labelCompetencies",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "{label} competencies"
+    },
+    {
       "key": "candidates.assessmentTab.missingEvidenceIsAnOpen",
       "page": "Candidates",
       "area": "Assessment tab",
@@ -1891,11 +3368,25 @@
       "text": "Missing evidence is an open question, not an automatic negative assessment."
     },
     {
+      "key": "candidates.assessmentTab.needsInput",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Needs input"
+    },
+    {
       "key": "candidates.assessmentTab.noAiDraftKeptChanged",
       "page": "Candidates",
       "area": "Assessment tab",
       "kind": "empty-state",
       "text": "No AI draft kept, changed or cleared yet."
+    },
+    {
+      "key": "candidates.assessmentTab.noLongerInTheBrief",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "No longer in the brief"
     },
     {
       "key": "candidates.assessmentTab.nothingNewSinceTheAi",
@@ -1905,11 +3396,53 @@
       "text": "Nothing new since the AI drafted {draftedAt} — add a note, log a call or upload a document, and it can draft again"
     },
     {
+      "key": "candidates.assessmentTab.nothingToScoreAgainstYet",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "description",
+      "text": "Nothing to score against yet"
+    },
+    {
+      "key": "candidates.assessmentTab.notStarted",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Not started"
+    },
+    {
       "key": "candidates.assessmentTab.onlyYourTeamSeesThis",
       "page": "Candidates",
       "area": "Assessment tab",
       "kind": "description",
       "text": "Only your team sees this log."
+    },
+    {
+      "key": "candidates.assessmentTab.openTheBriefsCriteria",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Open the brief's criteria"
+    },
+    {
+      "key": "candidates.assessmentTab.overallScore",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Overall score"
+    },
+    {
+      "key": "candidates.assessmentTab.pendingNoneCounts",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "description",
+      "text": "{scores, plural, =0 {} one {# score} other {# scores}}{both, select, yes { · } other {}}{sections, plural, =0 {} one {# report section} other {# report sections}} · none counts until you keep, change or clear it"
+    },
+    {
+      "key": "candidates.assessmentTab.points",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Points"
     },
     {
       "key": "candidates.assessmentTab.readyToCaptureYourWritten",
@@ -1919,6 +3452,27 @@
       "text": "Ready to capture your written assessment?"
     },
     {
+      "key": "candidates.assessmentTab.reloadKeepingMine",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Reload, keeping mine"
+    },
+    {
+      "key": "candidates.assessmentTab.reviewDrafts",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Review drafts"
+    },
+    {
+      "key": "candidates.assessmentTab.savedInstantDate",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Saved {instantDate}"
+    },
+    {
       "key": "candidates.assessmentTab.saveOrDiscardYourChanges",
       "page": "Candidates",
       "area": "Assessment tab",
@@ -1926,11 +3480,39 @@
       "text": "Save or discard your changes before the AI drafts"
     },
     {
+      "key": "candidates.assessmentTab.score",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Score"
+    },
+    {
+      "key": "candidates.assessmentTab.scoredNotSaved",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Scored · not saved"
+    },
+    {
       "key": "candidates.assessmentTab.scoresOutOfTenCriteriaScored",
       "page": "Candidates",
       "area": "Assessment tab",
       "kind": "description",
       "text": "Scores out of 10 · {scoredCount} / {criteriaCount} criteria scored"
+    },
+    {
+      "key": "candidates.assessmentTab.shareOfTotal",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "{share}% of total"
+    },
+    {
+      "key": "candidates.assessmentTab.sizeOfDraftedAiDrafts",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "{size} of {drafted} AI drafts decided"
     },
     {
       "key": "candidates.assessmentTab.someoneSavedThisAssessmentAfter",
@@ -1961,6 +3543,27 @@
       "text": "The brief has no competencies. Add them in the position's Assessment Criteria step, and they arrive here weighted and ready to score."
     },
     {
+      "key": "candidates.assessmentTab.unsavedChanges",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Unsaved changes"
+    },
+    {
+      "key": "candidates.assessmentTab.weight",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Weight"
+    },
+    {
+      "key": "candidates.assessmentTab.writeAssessmentReport",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "Write assessment report"
+    },
+    {
       "key": "candidates.assessmentTab.yourTeamSeesThisAssessment",
       "page": "Candidates",
       "area": "Assessment tab",
@@ -1973,6 +3576,90 @@
       "area": "Assessment tab",
       "kind": "banner",
       "text": "Your unsaved changes from earlier are back."
+    },
+    {
+      "key": "candidates.assessmentVocabulary.behavioural",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Behavioural"
+    },
+    {
+      "key": "candidates.assessmentVocabulary.careerSummary",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Career summary"
+    },
+    {
+      "key": "candidates.assessmentVocabulary.concernsAreasToProbe",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Concerns / areas to probe"
+    },
+    {
+      "key": "candidates.assessmentVocabulary.coreValueToTheUnitLower",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Core value to the {unitLower}"
+    },
+    {
+      "key": "candidates.assessmentVocabulary.gapsRisksAndWhatTo",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Gaps, risks and what to ask at interview."
+    },
+    {
+      "key": "candidates.assessmentVocabulary.howTheyLeadAndWork",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "How they lead and work with others — what you observed, not inferred."
+    },
+    {
+      "key": "candidates.assessmentVocabulary.motivationForTheRole",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Motivation for the role"
+    },
+    {
+      "key": "candidates.assessmentVocabulary.personalityWorkingStyle",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Personality & working style"
+    },
+    {
+      "key": "candidates.assessmentVocabulary.technical",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Technical"
+    },
+    {
+      "key": "candidates.assessmentVocabulary.theArcOfTheirCareer",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "The arc of their career, as it bears on this role."
+    },
+    {
+      "key": "candidates.assessmentVocabulary.whatTheyWouldBringThat",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "What they would bring that the brief asks for."
+    },
+    {
+      "key": "candidates.assessmentVocabulary.whyThisMoveAndWhy",
+      "page": "Candidates",
+      "area": "Assessment vocabulary",
+      "kind": "control",
+      "text": "Why this move, and why now."
     },
     {
       "key": "candidates.candidateDrawerById.andRemovedFromThisMandateToast",
@@ -3403,6 +5090,13 @@
       "text": "A position"
     },
     {
+      "key": "candidates.common.assessmentReport",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Assessment report"
+    },
+    {
       "key": "candidates.common.availableFrom",
       "page": "Candidates",
       "area": "Shared",
@@ -3415,6 +5109,13 @@
       "area": "Shared",
       "kind": "control",
       "text": "Book a meeting"
+    },
+    {
+      "key": "candidates.common.consentLabelChangeOrSee",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Consent: {label}. Change or see the proof"
     },
     {
       "key": "candidates.common.doNotContact",
@@ -3436,6 +5137,20 @@
       "area": "Shared",
       "kind": "control",
       "text": "Edit note"
+    },
+    {
+      "key": "candidates.common.everyPosition",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Every position"
+    },
+    {
+      "key": "candidates.common.fromControllerNameViaUncavaReply",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "dialog",
+      "text": "From: {controllerName} via Uncava · Reply-to: {privacyContactEmail}"
     },
     {
       "key": "candidates.common.lastActivity",
@@ -3494,6 +5209,20 @@
       "text": "Not recorded"
     },
     {
+      "key": "candidates.common.previewTitle",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Preview {title}"
+    },
+    {
+      "key": "candidates.common.refreshResearch",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Refresh research"
+    },
+    {
       "key": "candidates.common.removeFromMandate",
       "page": "Candidates",
       "area": "Shared",
@@ -3508,6 +5237,13 @@
       "text": "Set next action"
     },
     {
+      "key": "candidates.common.setOwner",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Set owner"
+    },
+    {
       "key": "candidates.common.thisPosition",
       "page": "Candidates",
       "area": "Shared",
@@ -3520,6 +5256,13 @@
       "area": "Shared",
       "kind": "control",
       "text": "Untitled position"
+    },
+    {
+      "key": "candidates.common.whatYouSawThatEarns",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "What you saw that earns this score — a role, a result, what a referee said…"
     },
     {
       "key": "candidates.common.whyNameLeft",
@@ -3956,11 +5699,32 @@
       "text": "Yes · this role only"
     },
     {
+      "key": "candidates.consentPopup.aboutFirstOnPositionCount",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "About {first}, on {positionCount, plural, one {# position} other {# positions}}"
+    },
+    {
       "key": "candidates.consentPopup.addAtMostPicturesAndToast",
       "page": "Candidates",
       "area": "Consent popup",
       "kind": "toast",
       "text": "Add at most {maxConsentEvidence} pictures and files"
+    },
+    {
+      "key": "candidates.consentPopup.addsRolesEachWhileOpen",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Adds {roles}, each while its search is open and 12 months after it closes.{stillRuns, select, yes { Their yes for {held} still runs.} other {}}"
+    },
+    {
+      "key": "candidates.consentPopup.aFreshYesRestartsThe",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "A fresh yes restarts the {months} months."
     },
     {
       "key": "candidates.consentPopup.aFreshYesTheMonths",
@@ -3977,6 +5741,20 @@
       "text": "{first}'s answer cleared, back to No consent yet"
     },
     {
+      "key": "candidates.consentPopup.askByEmailInstead",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Ask by email instead"
+    },
+    {
+      "key": "candidates.consentPopup.bDoNotContactEverywhere",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "dialog",
+      "text": "<b>Do not contact, everywhere.</b> {first} goes on the suppression list: no email, call or sequence on any position, and hidden from every client. It never ends; only an admin can undo it. No email is sent."
+    },
+    {
       "key": "candidates.consentPopup.checkWhatIsMarkedBelow",
       "page": "Candidates",
       "area": "Consent popup",
@@ -3989,6 +5767,13 @@
       "area": "Consent popup",
       "kind": "description",
       "text": "Choose their answer first"
+    },
+    {
+      "key": "candidates.consentPopup.consentFromFullName",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Consent from {fullName}"
     },
     {
       "key": "candidates.consentPopup.consentSavedCopyOnItsWayToast",
@@ -4005,6 +5790,41 @@
       "text": "Consent saved for {first}. The proof is on the Notes tab"
     },
     {
+      "key": "candidates.consentPopup.contactFirstAboutAnyRole",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Contact {first} about any role, now or later, and show their profile to each role's client. Ends {endMonth}, {months} months from today{renewalDaysBefore, plural, =0 {} one {; we email them # day before} other {; we email them # days before}}. Their yes for named roles still runs."
+    },
+    {
+      "key": "candidates.consentPopup.contactFirstAboutAnyRoleNow",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Contact {first} about any role, now or later, and show their profile to each role's client. Ends {endMonth}, {months} months from today{renewalDaysBefore, plural, =0 {} one {; we email them # day before} other {; we email them # days before}}."
+    },
+    {
+      "key": "candidates.consentPopup.contactThemAboutTheSearch",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "{search, select, named {Contact them about the {title} search, and show their profile to its client, while it is open and 12 months after it closes.} other {Contact them about this search, and show their profile to its client, while it is open and 12 months after it closes.}}{narrows, select, yes { Their yes for all roles ends.} other {}}"
+    },
+    {
+      "key": "candidates.consentPopup.currentAnswer",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Current answer"
+    },
+    {
+      "key": "candidates.consentPopup.declinedNeverEnds",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Declined. Never ends."
+    },
+    {
       "key": "candidates.consentPopup.declinedNeverEndsOnlyAn",
       "page": "Candidates",
       "area": "Consent popup",
@@ -4019,11 +5839,102 @@
       "text": "{first} declined: on the suppression list and hidden from every client"
     },
     {
+      "key": "candidates.consentPopup.declinedPlaceholder",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "e.g. On the call they asked us not to contact them again."
+    },
+    {
       "key": "candidates.consentPopup.doesntWantToBeContacted",
       "page": "Candidates",
       "area": "Consent popup",
       "kind": "description",
       "text": "{first} doesn't want to be contacted, for any role. Outreach stops on every position."
+    },
+    {
+      "key": "candidates.consentPopup.emailFirstACopyWith",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Email {first} a copy, with a link to change their mind"
+    },
+    {
+      "key": "candidates.consentPopup.firstSLatestReplyShortDate",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "{first}'s latest reply, {shortDate}: “{text}”"
+    },
+    {
+      "key": "candidates.consentPopup.fixingPlaceholder",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "e.g. Recorded on the wrong person."
+    },
+    {
+      "key": "candidates.consentPopup.historyHistoryLinesCount",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "History · {historyLinesCount}"
+    },
+    {
+      "key": "candidates.consentPopup.howItHappened",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "How it happened"
+    },
+    {
+      "key": "candidates.consentPopup.howTheySaidNo",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "How they said no"
+    },
+    {
+      "key": "candidates.consentPopup.howTheySaidYes",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "How they said yes"
+    },
+    {
+      "key": "candidates.consentPopup.labelAndTerms",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "{label}. {terms}."
+    },
+    {
+      "key": "candidates.consentPopup.labelOnlyRolesAndTerms",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "{label} only: {roles}. {terms}."
+    },
+    {
+      "key": "candidates.consentPopup.noConsentYet",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "No consent yet."
+    },
+    {
+      "key": "candidates.consentPopup.noneOfTheirPositionsIs",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "None of their positions is one you work on, so none can be named here"
+    },
+    {
+      "key": "candidates.consentPopup.now",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "now"
     },
     {
       "key": "candidates.consentPopup.onlyAnAdminCanUndo",
@@ -4033,11 +5944,95 @@
       "text": "Only an admin can undo a Declined, from the suppression list"
     },
     {
+      "key": "candidates.consentPopup.onlyAnAdminCanUndoIt",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Only an admin can undo it, from the suppression list."
+    },
+    {
+      "key": "candidates.consentPopup.onlyRolesEachWhileOpen",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Only {roles}, each while its search is open and 12 months after it closes. Their yes for all roles ends."
+    },
+    {
+      "key": "candidates.consentPopup.onlyTickedRolesEachWhileOpen",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Only the roles you tick, each while its search is open and 12 months after it closes. Their yes for all roles ends."
+    },
+    {
+      "key": "candidates.consentPopup.proof",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Proof"
+    },
+    {
+      "key": "candidates.consentPopup.quoteAttribution",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "{first}, by email, {date}"
+    },
+    {
+      "key": "candidates.consentPopup.quoteIt",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Quote it"
+    },
+    {
+      "key": "candidates.consentPopup.recordAFreshYesThe",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Record a fresh yes: the {months} months start again from today"
+    },
+    {
       "key": "candidates.consentPopup.recordedByMistakeTheirAnswer",
       "page": "Candidates",
       "area": "Consent popup",
       "kind": "description",
       "text": "Recorded by mistake: their answer goes back to No consent yet. Say what happened below. If they changed their mind, choose Declined."
+    },
+    {
+      "key": "candidates.consentPopup.recordWhatTheySaidBelow",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Record what they said below, or ask them by email."
+    },
+    {
+      "key": "candidates.consentPopup.renew",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Renew"
+    },
+    {
+      "key": "candidates.consentPopup.sameAnswer",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "That is already their answer."
+    },
+    {
+      "key": "candidates.consentPopup.sameAnswerAskByEmail",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "That is already their answer. To ask them, use Ask by email instead."
+    },
+    {
+      "key": "candidates.consentPopup.sameAnswerRenew",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "That is already their answer. Renew records a fresh yes."
     },
     {
       "key": "candidates.consentPopup.sayWhatWasRecordedBy",
@@ -4047,11 +6042,32 @@
       "text": "Say what was recorded by mistake"
     },
     {
+      "key": "candidates.consentPopup.termsLineBackToNoConsent",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "{termsLine}, back to No consent yet."
+    },
+    {
+      "key": "candidates.consentPopup.termsLineRecordAFreshYes",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "{termsLine}. Record a fresh yes below, or ask them again."
+    },
+    {
       "key": "candidates.consentPopup.thatIsAlreadyTheirAnswer",
       "page": "Candidates",
       "area": "Consent popup",
       "kind": "description",
       "text": "That is already their answer"
+    },
+    {
+      "key": "candidates.consentPopup.theirAnswer",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Their answer"
     },
     {
       "key": "candidates.consentPopup.theSameComposerAsEvery",
@@ -4089,6 +6105,62 @@
       "text": "Tick at least one role"
     },
     {
+      "key": "candidates.consentPopup.tickedRolesEachWhileOpen",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "description",
+      "text": "Only the roles you tick, each while its search is open and 12 months after it closes.{stillRuns, select, yes { Their yes for {held} still runs.} other {}}"
+    },
+    {
+      "key": "candidates.consentPopup.whatTheyAgreedToAnd",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "What they agreed to, and how you know…"
+    },
+    {
+      "key": "candidates.consentPopup.whatTheySaidOnLinkedIn",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "What they said on LinkedIn; paste a screenshot if you have one…"
+    },
+    {
+      "key": "candidates.consentPopup.whatTheySaidOnThe",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "What they said on the call, in their words if you can…"
+    },
+    {
+      "key": "candidates.consentPopup.whatTheySaidOnWhatsApp",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "What they said on WhatsApp; paste a screenshot if you have one…"
+    },
+    {
+      "key": "candidates.consentPopup.whatTheyWroteOrQuote",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "What they wrote, or quote their reply…"
+    },
+    {
+      "key": "candidates.consentPopup.whatWasWrongRequired",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "What was wrong? (required)"
+    },
+    {
+      "key": "candidates.consentPopup.whereYouMetAndWhat",
+      "page": "Candidates",
+      "area": "Consent popup",
+      "kind": "control",
+      "text": "Where you met, and what they agreed to…"
+    },
+    {
       "key": "candidates.consentPopup.writeWhatHappenedOrAdd",
       "page": "Candidates",
       "area": "Consent popup",
@@ -4124,6 +6196,13 @@
       "text": "Over today's limit"
     },
     {
+      "key": "candidates.consentProof.hideProof",
+      "page": "Candidates",
+      "area": "Consent proof",
+      "kind": "control",
+      "text": "Hide proof"
+    },
+    {
       "key": "candidates.consentProof.loadingTheProof",
       "page": "Candidates",
       "area": "Consent proof",
@@ -4145,6 +6224,27 @@
       "text": "No words were written with this answer."
     },
     {
+      "key": "candidates.consentProof.proofOfConsent",
+      "page": "Candidates",
+      "area": "Consent proof",
+      "kind": "control",
+      "text": "Proof of consent"
+    },
+    {
+      "key": "candidates.consentProof.recordedByAuthor",
+      "page": "Candidates",
+      "area": "Consent proof",
+      "kind": "control",
+      "text": "{named, select, yes {Recorded by {author}} other {Recorded by someone}}"
+    },
+    {
+      "key": "candidates.consentProof.seeProof",
+      "page": "Candidates",
+      "area": "Consent proof",
+      "kind": "control",
+      "text": "See proof"
+    },
+    {
       "key": "candidates.consentProof.thisProofIsNoLonger",
       "page": "Candidates",
       "area": "Consent proof",
@@ -4159,11 +6259,32 @@
       "text": "Both go in the audit log beside this, as your record of the request."
     },
     {
+      "key": "candidates.dataRequestFields.eGDsr2026014",
+      "page": "Candidates",
+      "area": "Data request fields",
+      "kind": "control",
+      "text": "e.g. DSR-2026-014, never their name"
+    },
+    {
       "key": "candidates.dataRequestFields.lettersNumbersAndSymbolsOnly",
       "page": "Candidates",
       "area": "Data request fields",
       "kind": "error",
       "text": "Letters, numbers and . _ / # - only"
+    },
+    {
+      "key": "candidates.dataRequestFields.receivedOn",
+      "page": "Candidates",
+      "area": "Data request fields",
+      "kind": "control",
+      "text": "Received on"
+    },
+    {
+      "key": "candidates.dataRequestFields.theirRequestOptional",
+      "page": "Candidates",
+      "area": "Data request fields",
+      "kind": "control",
+      "text": "Their request (optional)"
     },
     {
       "key": "candidates.dataRequestFields.useYourOwnReferenceNever",
@@ -4180,11 +6301,207 @@
       "text": "When they asked on their privacy page"
     },
     {
+      "key": "candidates.dataRequestFields.yourReference",
+      "page": "Candidates",
+      "area": "Data request fields",
+      "kind": "control",
+      "text": "Your reference"
+    },
+    {
+      "key": "candidates.documentCard.category",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Category"
+    },
+    {
+      "key": "candidates.documentCard.currentVersion",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Current"
+    },
+    {
+      "key": "candidates.documentCard.deleteDocument",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Delete document"
+    },
+    {
+      "key": "candidates.documentCard.deleteTheDocumentAndEvery",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Delete the document and every version"
+    },
+    {
       "key": "candidates.documentCard.deleteThisDocumentAndEvery",
       "page": "Candidates",
       "area": "Document card",
       "kind": "description",
       "text": "Delete this document and every version?"
+    },
+    {
+      "key": "candidates.documentCard.deleteThisFile",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Delete this file"
+    },
+    {
+      "key": "candidates.documentCard.deleteVersion",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Delete v{version}?"
+    },
+    {
+      "key": "candidates.documentCard.documentTitle",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Document title"
+    },
+    {
+      "key": "candidates.documentCard.download",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Download"
+    },
+    {
+      "key": "candidates.documentCard.downloadAsPdf",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Download as PDF"
+    },
+    {
+      "key": "candidates.documentCard.downloadTitle",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Download {title}"
+    },
+    {
+      "key": "candidates.documentCard.hideVersions",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "{count, plural, one {Hide # version} other {Hide # versions}}"
+    },
+    {
+      "key": "candidates.documentCard.makePrimaryCv",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Make primary CV"
+    },
+    {
+      "key": "candidates.documentCard.moreForTitle",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "More for {title}"
+    },
+    {
+      "key": "candidates.documentCard.onlyWhoeverFiledItOr",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "description",
+      "text": "Only whoever filed it, or a workspace admin, can delete it"
+    },
+    {
+      "key": "candidates.documentCard.onlyWhoeverUploadedItOr",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "description",
+      "text": "Only whoever uploaded it, or a workspace admin, can delete it"
+    },
+    {
+      "key": "candidates.documentCard.preview",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Preview"
+    },
+    {
+      "key": "candidates.documentCard.primaryCv",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Primary CV"
+    },
+    {
+      "key": "candidates.documentCard.primaryCvTheOneThe",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Primary CV — the one the header opens"
+    },
+    {
+      "key": "candidates.documentCard.rename",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Rename"
+    },
+    {
+      "key": "candidates.documentCard.showVersions",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "{count, plural, one {Show # version} other {Show # versions}}"
+    },
+    {
+      "key": "candidates.documentCard.titleActions",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "{title} actions"
+    },
+    {
+      "key": "candidates.documentCard.uploadNewVersion",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Upload new version"
+    },
+    {
+      "key": "candidates.documentCard.versions",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Versions"
+    },
+    {
+      "key": "candidates.documentCard.yesDelete",
+      "page": "Candidates",
+      "area": "Document card",
+      "kind": "control",
+      "text": "Yes, delete"
+    },
+    {
+      "key": "candidates.documentParts.file",
+      "page": "Candidates",
+      "area": "Document parts",
+      "kind": "control",
+      "text": "file"
+    },
+    {
+      "key": "candidates.documentPreviewSheet.closePreview",
+      "page": "Candidates",
+      "area": "Document preview sheet",
+      "kind": "control",
+      "text": "Close preview"
+    },
+    {
+      "key": "candidates.documentPreviewSheet.download",
+      "page": "Candidates",
+      "area": "Document preview sheet",
+      "kind": "control",
+      "text": "Download"
     },
     {
       "key": "candidates.documentPreviewSheet.downloadItToReadIt",
@@ -4199,6 +6516,41 @@
       "area": "Document preview sheet",
       "kind": "description",
       "text": "Served by Uncava itself, never through a shareable link. Opening and downloading are both recorded."
+    },
+    {
+      "key": "candidates.documentPreviewSheet.thisFileCantBePreviewed",
+      "page": "Candidates",
+      "area": "Document preview sheet",
+      "kind": "description",
+      "text": "This file can’t be previewed yet"
+    },
+    {
+      "key": "candidates.documentPreviewSheet.titleVersionVersionNo",
+      "page": "Candidates",
+      "area": "Document preview sheet",
+      "kind": "control",
+      "text": "{title}, version {versionNo}"
+    },
+    {
+      "key": "candidates.documentPreviewSheet.version",
+      "page": "Candidates",
+      "area": "Document preview sheet",
+      "kind": "control",
+      "text": "Version"
+    },
+    {
+      "key": "candidates.documentPreviewSheet.versionNumber",
+      "page": "Candidates",
+      "area": "Document preview sheet",
+      "kind": "control",
+      "text": "Version {version}"
+    },
+    {
+      "key": "candidates.documentPreviewSheet.versionNumberCurrent",
+      "page": "Candidates",
+      "area": "Document preview sheet",
+      "kind": "control",
+      "text": "Version {version} (current)"
     },
     {
       "key": "candidates.documents.assessment",
@@ -4299,6 +6651,76 @@
       "text": "Already uploaded as {label} v{versionNo}"
     },
     {
+      "key": "candidates.documentsPanel.aNewVersionKeepsIts",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "A new version keeps its document's category"
+    },
+    {
+      "key": "candidates.documentsPanel.bNoConsentYetB",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "description",
+      "text": "<b>No consent yet.</b> {personName} hasn't agreed to us keeping their details. Uploading their CV isn't blocked: record their answer, or ask them by email."
+    },
+    {
+      "key": "candidates.documentsPanel.categoryOfName",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Category of {name}"
+    },
+    {
+      "key": "candidates.documentsPanel.chooseFilesToUpload",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Choose files to upload"
+    },
+    {
+      "key": "candidates.documentsPanel.chooseTheNewVersion",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Choose the new version"
+    },
+    {
+      "key": "candidates.documentsPanel.clear",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Clear"
+    },
+    {
+      "key": "candidates.documentsPanel.dropFilesAnywhereOnThis",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "description",
+      "text": "Drop files anywhere on this tab"
+    },
+    {
+      "key": "candidates.documentsPanel.dropToAddToPersonName",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "description",
+      "text": "Drop to add to {personName}’s documents"
+    },
+    {
+      "key": "candidates.documentsPanel.keepAsASeparateDocument",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Keep as a separate document"
+    },
+    {
+      "key": "candidates.documentsPanel.largerThanBytes",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "error",
+      "text": "Larger than {bytes}"
+    },
+    {
       "key": "candidates.documentsPanel.newDocument",
       "page": "Candidates",
       "area": "Documents panel",
@@ -4313,11 +6735,88 @@
       "text": "New document, kept apart from the file of the same name"
     },
     {
+      "key": "candidates.documentsPanel.newDocumentsAndVersionsToast",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "toast",
+      "text": "{created, plural, one {# new document} other {# new documents}} and {versions, plural, one {# new version} other {# new versions}} — on the timeline"
+    },
+    {
+      "key": "candidates.documentsPanel.newDocumentsToast",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "toast",
+      "text": "{created, plural, one {# new document} other {# new documents}} — on the timeline"
+    },
+    {
+      "key": "candidates.documentsPanel.newVersionOf",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "New version of {title} (v{from} → v{to})"
+    },
+    {
+      "key": "candidates.documentsPanel.newVersionsToast",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "toast",
+      "text": "{versions, plural, one {# new version} other {# new versions}} — on the timeline"
+    },
+    {
+      "key": "candidates.documentsPanel.noDocumentsYet",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "No documents yet"
+    },
+    {
+      "key": "candidates.documentsPanel.nothingToUpload",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Nothing to upload"
+    },
+    {
       "key": "candidates.documentsPanel.pdfWordOdtRtfTxt",
       "page": "Candidates",
       "area": "Documents panel",
       "kind": "description",
       "text": "PDF, Word, ODT, RTF, TXT, PNG or JPEG · up to {maxSize} each"
+    },
+    {
+      "key": "candidates.documentsPanel.readyToUpload",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Ready to upload"
+    },
+    {
+      "key": "candidates.documentsPanel.recordTheirAnswer",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Record their answer"
+    },
+    {
+      "key": "candidates.documentsPanel.removeName",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Remove {name}"
+    },
+    {
+      "key": "candidates.documentsPanel.upload",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Upload"
+    },
+    {
+      "key": "candidates.documentsPanel.uploadReady",
+      "page": "Candidates",
+      "area": "Documents panel",
+      "kind": "control",
+      "text": "Upload {ready, plural, one {# file} other {# files}}"
     },
     {
       "key": "candidates.documentsPanel.youChooseEachFilesCategory",
@@ -4390,11 +6889,74 @@
       "text": "Profile"
     },
     {
+      "key": "candidates.erasePersonDialog.addToTheSuppressionList",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "Add to the suppression list so they're never added again"
+    },
+    {
+      "key": "candidates.erasePersonDialog.bAnEmailToThis",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "dialog",
+      "text": "<b>An email to this person is sending right now. Try again in a minute.</b> Nothing was deleted."
+    },
+    {
+      "key": "candidates.erasePersonDialog.bNothingKeepsThisLetter",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "dialog",
+      "text": "<b>Nothing keeps this letter.</b> Save or copy it before you close."
+    },
+    {
+      "key": "candidates.erasePersonDialog.copyAsText",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "Copy as text"
+    },
+    {
       "key": "candidates.erasePersonDialog.couldntCopyDownloadItInsteadToast",
       "page": "Candidates",
       "area": "Erase person dialog",
       "kind": "toast",
       "text": "Couldn't copy — download it instead"
+    },
+    {
+      "key": "candidates.erasePersonDialog.deleteFullNamePermanently",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "Delete {fullName} permanently?"
+    },
+    {
+      "key": "candidates.erasePersonDialog.deletePermanently",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "Delete permanently"
+    },
+    {
+      "key": "candidates.erasePersonDialog.documentsGone",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "<b>{count}</b> {count, plural, one {document} other {documents}} ({files, plural, one {# file} other {# files}})"
+    },
+    {
+      "key": "candidates.erasePersonDialog.downloadLetter",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "Download letter"
+    },
+    {
+      "key": "candidates.erasePersonDialog.emailsGone",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "<b>{count}</b> {count, plural, one {email} other {emails}} and {runs, plural, one {# outreach run} other {# outreach runs}}"
     },
     {
       "key": "candidates.erasePersonDialog.everythingUncavaHoldsAboutThem",
@@ -4404,6 +6966,13 @@
       "text": "Everything Uncava holds about them goes, on every position and for everyone in the workspace. This cannot be undone."
     },
     {
+      "key": "candidates.erasePersonDialog.fullNameWasDeletedPermanently",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "{fullName} was deleted permanently"
+    },
+    {
       "key": "candidates.erasePersonDialog.letterCopiedToast",
       "page": "Candidates",
       "area": "Erase person dialog",
@@ -4411,11 +6980,46 @@
       "text": "Letter copied"
     },
     {
+      "key": "candidates.erasePersonDialog.meetingsGone",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "<b>{count}</b> {count, plural, one {meeting} other {meetings}}"
+    },
+    {
+      "key": "candidates.erasePersonDialog.notesGone",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "<b>{count}</b> {count, plural, one {note} other {notes}}"
+    },
+    {
+      "key": "candidates.erasePersonDialog.positionsGone",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "<b>{count}</b> {count, plural, one {position} other {positions}}"
+    },
+    {
+      "key": "candidates.erasePersonDialog.recordingsGone",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "<b>{count}</b> {count, plural, one {call recording} other {call recordings}}"
+    },
+    {
       "key": "candidates.erasePersonDialog.sendThemTheConfirmationLetter",
       "page": "Candidates",
       "area": "Erase person dialog",
       "kind": "dialog",
       "text": "Send them the confirmation letter. It says what was deleted, what is kept and why, and what Uncava can't reach."
+    },
+    {
+      "key": "candidates.erasePersonDialog.tasksGone",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "<b>{count}</b> {count, plural, one {task} other {tasks}}"
     },
     {
       "key": "candidates.erasePersonDialog.theAuditLogRecordsThe",
@@ -4430,6 +7034,20 @@
       "area": "Erase person dialog",
       "kind": "dialog",
       "text": "Their LinkedIn profile and email addresses are kept as one-way hashes. Every way in checks them first, and an admin can remove the entry."
+    },
+    {
+      "key": "candidates.erasePersonDialog.typeBFullNameBTo",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "dialog",
+      "text": "Type <b>{fullName}</b> to confirm."
+    },
+    {
+      "key": "candidates.erasePersonDialog.whatGoes",
+      "page": "Candidates",
+      "area": "Erase person dialog",
+      "kind": "control",
+      "text": "What goes"
     },
     {
       "key": "candidates.erasePersonDialog.withThemTheirProfileContacts",
@@ -4607,6 +7225,13 @@
       "text": "Why {name} left: {label}"
     },
     {
+      "key": "candidates.groupChips.kindOfActivity",
+      "page": "Candidates",
+      "area": "Group chips",
+      "kind": "control",
+      "text": "Kind of activity"
+    },
+    {
       "key": "candidates.lastCall.lastCallWhen",
       "page": "Candidates",
       "area": "Last call",
@@ -4775,11 +7400,25 @@
       "text": "Yesterday, same time"
     },
     {
+      "key": "candidates.markNotifiedDialog.markAsNotified",
+      "page": "Candidates",
+      "area": "Mark notified dialog",
+      "kind": "control",
+      "text": "Mark as notified"
+    },
+    {
       "key": "candidates.markNotifiedDialog.markedAsNotifiedToast",
       "page": "Candidates",
       "area": "Mark notified dialog",
       "kind": "toast",
       "text": "Marked as notified"
+    },
+    {
+      "key": "candidates.markNotifiedDialog.markFullNameAsNotified",
+      "page": "Candidates",
+      "area": "Mark notified dialog",
+      "kind": "control",
+      "text": "Mark {fullName} as notified"
     },
     {
       "key": "candidates.markNotifiedDialog.todayOrEarlierKeptOn",
@@ -4794,6 +7433,13 @@
       "area": "Mark notified dialog",
       "kind": "dialog",
       "text": "Use this when you told them yourself that your firm holds their details, for example on a call or in your own email."
+    },
+    {
+      "key": "candidates.markNotifiedDialog.when",
+      "page": "Candidates",
+      "area": "Mark notified dialog",
+      "kind": "control",
+      "text": "When"
     },
     {
       "key": "candidates.noteKinds.call",
@@ -5097,11 +7743,81 @@
       "text": "Who reads this note"
     },
     {
+      "key": "candidates.peopleToolbar.downloadEveryoneMatchingThisView",
+      "page": "Candidates",
+      "area": "People toolbar",
+      "kind": "description",
+      "text": "Download everyone matching this view as a CSV — recorded in the audit trail"
+    },
+    {
+      "key": "candidates.peopleToolbar.export",
+      "page": "Candidates",
+      "area": "People toolbar",
+      "kind": "control",
+      "text": "Export"
+    },
+    {
+      "key": "candidates.peopleToolbar.searchCandidates",
+      "page": "Candidates",
+      "area": "People toolbar",
+      "kind": "control",
+      "text": "Search candidates"
+    },
+    {
+      "key": "candidates.peopleToolbar.searchNameTitleCompanyOr",
+      "page": "Candidates",
+      "area": "People toolbar",
+      "kind": "control",
+      "text": "Search name, title, company or email…"
+    },
+    {
+      "key": "candidates.peopleToolbar.shownOfPoolPeople",
+      "page": "Candidates",
+      "area": "People toolbar",
+      "kind": "control",
+      "text": "{shown} of {pool} people"
+    },
+    {
+      "key": "candidates.peopleView.askForConsent",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Ask for consent"
+    },
+    {
+      "key": "candidates.peopleView.candidates",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Candidates"
+    },
+    {
       "key": "candidates.peopleView.everyoneYourTeamMapsOn",
       "page": "Candidates",
       "area": "People view",
       "kind": "empty-state",
       "text": "Everyone your team maps on a position lands here — added by hand, captured with the plugin, imported from a spreadsheet, or found by Find executives. Someone who is already here is added to the next position, never duplicated."
+    },
+    {
+      "key": "candidates.peopleView.export",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Export"
+    },
+    {
+      "key": "candidates.peopleView.exporting",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Exporting…"
+    },
+    {
+      "key": "candidates.peopleView.goToYourPositions",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Go to your positions"
     },
     {
       "key": "candidates.peopleView.nobodyMatchesLoosenAFilter",
@@ -5118,6 +7834,48 @@
       "text": "Nobody ticked has a LinkedIn profile to research"
     },
     {
+      "key": "candidates.peopleView.noCandidatesYet",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "No candidates yet"
+    },
+    {
+      "key": "candidates.peopleView.people",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "people"
+    },
+    {
+      "key": "candidates.peopleView.person",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "person"
+    },
+    {
+      "key": "candidates.peopleView.position",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
+      "key": "candidates.peopleView.privacyNotice",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Privacy notice"
+    },
+    {
+      "key": "candidates.peopleView.refreshing",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Refreshing…"
+    },
+    {
       "key": "candidates.peopleView.refreshingResearchForOnePersonToast",
       "page": "Candidates",
       "area": "People view",
@@ -5132,11 +7890,53 @@
       "text": "Refreshing research for {sent} people — profiles update in a minute or two"
     },
     {
+      "key": "candidates.peopleView.selectEveryPersonShown",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Select every person shown"
+    },
+    {
+      "key": "candidates.peopleView.selectFullName",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Select {fullName}"
+    },
+    {
+      "key": "candidates.peopleView.tag",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "Tag"
+    },
+    {
       "key": "candidates.peopleView.theCandidatesCouldNotBe",
       "page": "Candidates",
       "area": "People view",
       "kind": "description",
       "text": "The candidates could not be loaded."
+    },
+    {
+      "key": "candidates.peopleView.totalCountOfPoolSizePeople",
+      "page": "Candidates",
+      "area": "People view",
+      "kind": "control",
+      "text": "{totalCount} of {poolSize} people"
+    },
+    {
+      "key": "candidates.personDrawer.bOptedOutByEmail",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "description",
+      "text": "<b>Opted out by email.</b> {firstName} used the link to stop emails on {instantDate}. Every sequence stopped, do not contact is set, and they're on the suppression list."
+    },
+    {
+      "key": "candidates.personDrawer.candidate",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "Candidate"
     },
     {
       "key": "candidates.personDrawer.clearDoNotContact",
@@ -5153,11 +7953,53 @@
       "text": "Clear do not contact. If they objected, an admin lifts that from the suppression list in Settings → Data & retention first"
     },
     {
+      "key": "candidates.personDrawer.consentChipTitleClickToChangeOr",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "{consentChipTitle} · Click to change or see the proof"
+    },
+    {
+      "key": "candidates.personDrawer.consentOnTitleLabelChange",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "{titled, select, yes {Consent on {title}: {label}. Change or see the proof} other {Consent on this position: {label}. Change or see the proof}}"
+    },
+    {
+      "key": "candidates.personDrawer.deletePersonPermanently",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "Delete person permanently…"
+    },
+    {
       "key": "candidates.personDrawer.doNotContactIsSet",
       "page": "Candidates",
       "area": "Person drawer",
       "kind": "description",
       "text": "Do not contact is set — lookups are off for this person."
+    },
+    {
+      "key": "candidates.personDrawer.exportPersonalData",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "Export personal data…"
+    },
+    {
+      "key": "candidates.personDrawer.liftRestriction",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "Lift restriction"
+    },
+    {
+      "key": "candidates.personDrawer.markAsNotified",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "Mark as notified…"
     },
     {
       "key": "candidates.personDrawer.markDoNotContactShown",
@@ -5174,11 +8016,32 @@
       "text": "Mark do not contact — they asked us to stop. Works like the stop link in our emails"
     },
     {
+      "key": "candidates.personDrawer.moreForFullName",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "More for {fullName}"
+    },
+    {
+      "key": "candidates.personDrawer.noAiResearchOutreachOr",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "description",
+      "text": "No AI, research, outreach or new positions until the restriction is lifted"
+    },
+    {
       "key": "candidates.personDrawer.notInAnyPositionRight",
       "page": "Candidates",
       "area": "Person drawer",
       "kind": "description",
       "text": "Not in any position right now. Everything on file stays for the next search."
+    },
+    {
+      "key": "candidates.personDrawer.onlyRestrictedByNameOrAnAdmin",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "description",
+      "text": "{named, select, yes {Only {restrictedByName} or an admin can lift it.} other {Only whoever restricted them or an admin can lift it.}}"
     },
     {
       "key": "candidates.personDrawer.refreshingTheirResearchTheProfileToast",
@@ -5188,6 +8051,13 @@
       "text": "Refreshing their research — the profile updates in a minute or two"
     },
     {
+      "key": "candidates.personDrawer.restrictedByRestrictedByNameInstantDateTime",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "{named, select, yes {Restricted by {restrictedByName} · {instantDateTime}} other {Restricted by someone · {instantDateTime}}}"
+    },
+    {
       "key": "candidates.personDrawer.restrictionLiftedToast",
       "page": "Candidates",
       "area": "Person drawer",
@@ -5195,11 +8065,46 @@
       "text": "Restriction lifted"
     },
     {
+      "key": "candidates.personDrawer.restrictProcessing",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "Restrict processing…"
+    },
+    {
+      "key": "candidates.personDrawer.sendPrivacyNotice",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "Send privacy notice…"
+    },
+    {
+      "key": "candidates.personDrawer.setByOn",
+      "page": "Candidates",
+      "area": "Person drawer",
+      "kind": "control",
+      "text": "{named, select, yes {{dated, select, yes {Set by {name} · {when}} other {Set by {name}}}} other {{dated, select, yes {Set by someone · {when}} other {Set by someone}}}}"
+    },
+    {
+      "key": "candidates.personNotesTab.callsMeetingsAndMessages",
+      "page": "Candidates",
+      "area": "Person notes tab",
+      "kind": "control",
+      "text": "Calls, meetings and messages"
+    },
+    {
       "key": "candidates.personNotesTab.noNotesYetWhatYou",
       "page": "Candidates",
       "area": "Person notes tab",
       "kind": "empty-state",
       "text": "No notes yet. What you write here sits with the whole team."
+    },
+    {
+      "key": "candidates.personNotesTab.noPositionAboutThePerson",
+      "page": "Candidates",
+      "area": "Person notes tab",
+      "kind": "control",
+      "text": "No position — about the person"
     },
     {
       "key": "candidates.personNotesTab.noteSavedToast",
@@ -5214,6 +8119,13 @@
       "area": "Person notes tab",
       "kind": "toast",
       "text": "Note saved — your team sees it on every position"
+    },
+    {
+      "key": "candidates.personNotesTab.positionThisNoteIsAbout",
+      "page": "Candidates",
+      "area": "Person notes tab",
+      "kind": "control",
+      "text": "Position this note is about"
     },
     {
       "key": "candidates.personPositions.addedByOnSource",
@@ -5286,11 +8198,46 @@
       "text": "Status on this position"
     },
     {
+      "key": "candidates.personProfileTab.addedToTheCandidatesInstantDate",
+      "page": "Candidates",
+      "area": "Person profile tab",
+      "kind": "description",
+      "text": "{named, select, yes {Added to the candidates {instantDate} by {addedByName} · {label}} other {Added to the candidates {instantDate} by someone · {label}}}"
+    },
+    {
       "key": "candidates.personProfileTab.noSummaryWrittenYet",
       "page": "Candidates",
       "area": "Person profile tab",
       "kind": "empty-state",
       "text": "No summary written yet."
+    },
+    {
+      "key": "candidates.personProfileTab.nothingOnFile",
+      "page": "Candidates",
+      "area": "Person profile tab",
+      "kind": "control",
+      "text": "Nothing on file"
+    },
+    {
+      "key": "candidates.personProfileTab.notWrittenYet",
+      "page": "Candidates",
+      "area": "Person profile tab",
+      "kind": "control",
+      "text": "Not written yet"
+    },
+    {
+      "key": "candidates.personProfileTab.titleAtCompany",
+      "page": "Candidates",
+      "area": "Person profile tab",
+      "kind": "control",
+      "text": "{title} at {company}"
+    },
+    {
+      "key": "candidates.personProfileTab.years",
+      "page": "Candidates",
+      "area": "Person profile tab",
+      "kind": "control",
+      "text": "{years, plural, one {# year} other {# years}}"
     },
     {
       "key": "candidates.personSections.bProcessingRestrictedBReason",
@@ -5851,6 +8798,13 @@
       "area": "Pool filters",
       "kind": "control",
       "text": "Yes"
+    },
+    {
+      "key": "candidates.positionConsentControls.consentOnPositionTitleConsentLabels",
+      "page": "Candidates",
+      "area": "Position consent controls",
+      "kind": "control",
+      "text": "Consent on {positionTitle}: {consentLabels}"
     },
     {
       "key": "candidates.possibleDuplicateDialog.addedOn",
@@ -6497,11 +9451,25 @@
       "text": "Tags"
     },
     {
+      "key": "candidates.recordObjectionDialog.markDoNotContact",
+      "page": "Candidates",
+      "area": "Record objection dialog",
+      "kind": "control",
+      "text": "Mark do not contact"
+    },
+    {
       "key": "candidates.recordObjectionDialog.markedDoNotContactTheirToast",
       "page": "Candidates",
       "area": "Record objection dialog",
       "kind": "toast",
       "text": "Marked do not contact. Their emails have stopped and your admins have been told."
+    },
+    {
+      "key": "candidates.recordObjectionDialog.markFullNameDoNotContact",
+      "page": "Candidates",
+      "area": "Record objection dialog",
+      "kind": "control",
+      "text": "Mark {fullName} do not contact?"
     },
     {
       "key": "candidates.recordObjectionDialog.onlyAnAdminCanUndo",
@@ -6630,6 +9598,20 @@
       "text": "Work status"
     },
     {
+      "key": "candidates.restrictProcessingDialog.alsoAddThemToThe",
+      "page": "Candidates",
+      "area": "Restrict processing dialog",
+      "kind": "control",
+      "text": "Also add them to the suppression list, so no one can add them again"
+    },
+    {
+      "key": "candidates.restrictProcessingDialog.eGAskedOn20",
+      "page": "Candidates",
+      "area": "Restrict processing dialog",
+      "kind": "control",
+      "text": "e.g. Asked on 20 Sep what we hold about her; restricted until we reply"
+    },
+    {
       "key": "candidates.restrictProcessingDialog.processingRestrictedAndAddedToToast",
       "page": "Candidates",
       "area": "Restrict processing dialog",
@@ -6642,6 +9624,20 @@
       "area": "Restrict processing dialog",
       "kind": "toast",
       "text": "Processing restricted"
+    },
+    {
+      "key": "candidates.restrictProcessingDialog.restrict",
+      "page": "Candidates",
+      "area": "Restrict processing dialog",
+      "kind": "control",
+      "text": "Restrict"
+    },
+    {
+      "key": "candidates.restrictProcessingDialog.restrictProcessingForFullName",
+      "page": "Candidates",
+      "area": "Restrict processing dialog",
+      "kind": "control",
+      "text": "Restrict processing for {fullName}"
     },
     {
       "key": "candidates.restrictProcessingDialog.shownOnTheDrawerTo",
@@ -6686,6 +9682,41 @@
       "text": "Uncava keeps what's on file but stops using it: no AI, no research or contact lookups, no outreach, and nobody can add them to a new position. Use it while a request from them is open. Anyone on the team can lift it."
     },
     {
+      "key": "candidates.rolePicker.alreadyAYes",
+      "page": "Candidates",
+      "area": "Role picker",
+      "kind": "control",
+      "text": "Already a yes"
+    },
+    {
+      "key": "candidates.rolePicker.clear",
+      "page": "Candidates",
+      "area": "Role picker",
+      "kind": "control",
+      "text": "Clear"
+    },
+    {
+      "key": "candidates.rolePicker.closed",
+      "page": "Candidates",
+      "area": "Role picker",
+      "kind": "control",
+      "text": "Closed"
+    },
+    {
+      "key": "candidates.rolePicker.findARole",
+      "page": "Candidates",
+      "area": "Role picker",
+      "kind": "control",
+      "text": "Find a role"
+    },
+    {
+      "key": "candidates.rolePicker.findARole2",
+      "page": "Candidates",
+      "area": "Role picker",
+      "kind": "control",
+      "text": "Find a role…"
+    },
+    {
       "key": "candidates.rolePicker.noneOfTheirPositionsIs",
       "page": "Candidates",
       "area": "Role picker",
@@ -6712,6 +9743,55 @@
       "area": "Role picker",
       "kind": "description",
       "text": "{hiddenCount} other positions aren't yours to record for."
+    },
+    {
+      "key": "candidates.rolePicker.rolesTheyAgreedTo",
+      "page": "Candidates",
+      "area": "Role picker",
+      "kind": "control",
+      "text": "Roles they agreed to"
+    },
+    {
+      "key": "candidates.rolePicker.selectAll",
+      "page": "Candidates",
+      "area": "Role picker",
+      "kind": "control",
+      "text": "Select all"
+    },
+    {
+      "key": "candidates.rolePicker.tickTheRolesTheySaid",
+      "page": "Candidates",
+      "area": "Role picker",
+      "kind": "description",
+      "text": "Tick the roles they said yes to · <b>{covered} of {rolesCount}</b>"
+    },
+    {
+      "key": "candidates.scoreStepper.lowerName",
+      "page": "Candidates",
+      "area": "Score stepper",
+      "kind": "control",
+      "text": "Lower {name}"
+    },
+    {
+      "key": "candidates.scoreStepper.nameScore",
+      "page": "Candidates",
+      "area": "Score stepper",
+      "kind": "control",
+      "text": "{name} score"
+    },
+    {
+      "key": "candidates.scoreStepper.raiseName",
+      "page": "Candidates",
+      "area": "Score stepper",
+      "kind": "control",
+      "text": "Raise {name}"
+    },
+    {
+      "key": "candidates.scoreStepper.scoreForName",
+      "page": "Candidates",
+      "area": "Score stepper",
+      "kind": "control",
+      "text": "Score for {name}"
     },
     {
       "key": "candidates.sendPrivacyNoticeDialog.beforeAnyoneCanSendA",
@@ -6749,11 +9829,25 @@
       "text": "{firstName} gets an email from Uncava in your firm's name, saying you hold their details, where they came from, and how to object or ask for a copy."
     },
     {
+      "key": "candidates.sendPrivacyNoticeDialog.noticePreview",
+      "page": "Candidates",
+      "area": "Send privacy notice dialog",
+      "kind": "control",
+      "text": "Notice preview"
+    },
+    {
       "key": "candidates.sendPrivacyNoticeDialog.onePrivacyNoticeSentToast",
       "page": "Candidates",
       "area": "Send privacy notice dialog",
       "kind": "toast",
       "text": "1 privacy notice sent"
+    },
+    {
+      "key": "candidates.sendPrivacyNoticeDialog.openDataRetention",
+      "page": "Candidates",
+      "area": "Send privacy notice dialog",
+      "kind": "control",
+      "text": "Open Data & retention"
     },
     {
       "key": "candidates.sendPrivacyNoticeDialog.privacyNoticeSentToast",
@@ -6770,6 +9864,48 @@
       "text": "{sent} privacy notices sent"
     },
     {
+      "key": "candidates.sendPrivacyNoticeDialog.sendAPrivacyNoticeTo",
+      "page": "Candidates",
+      "area": "Send privacy notice dialog",
+      "kind": "control",
+      "text": "Send a privacy notice to {fullName}"
+    },
+    {
+      "key": "candidates.sendPrivacyNoticeDialog.sendNotice",
+      "page": "Candidates",
+      "area": "Send privacy notice dialog",
+      "kind": "control",
+      "text": "Send notice"
+    },
+    {
+      "key": "candidates.sendPrivacyNoticeDialog.sendPeopleCount",
+      "page": "Candidates",
+      "area": "Send privacy notice dialog",
+      "kind": "control",
+      "text": "Send {peopleCount, plural, one {notice} other {notices}}"
+    },
+    {
+      "key": "candidates.sendPrivacyNoticeDialog.sendPrivacyNoticesToPeopleCount",
+      "page": "Candidates",
+      "area": "Send privacy notice dialog",
+      "kind": "control",
+      "text": "{peopleCount, plural, one {Send privacy notices to # person} other {Send privacy notices to # people}}"
+    },
+    {
+      "key": "candidates.sendPrivacyNoticeDialog.sentSentSkippedCountSkipped",
+      "page": "Candidates",
+      "area": "Send privacy notice dialog",
+      "kind": "control",
+      "text": "{sent} sent · {skippedCount} skipped"
+    },
+    {
+      "key": "candidates.sendPrivacyNoticeDialog.skipped",
+      "page": "Candidates",
+      "area": "Send privacy notice dialog",
+      "kind": "control",
+      "text": "Skipped"
+    },
+    {
       "key": "candidates.sendPrivacyNoticeDialog.thePersonIsMarkedNotified",
       "page": "Candidates",
       "area": "Send privacy notice dialog",
@@ -6781,14 +9917,21 @@
       "page": "Candidates",
       "area": "Set owner dialog",
       "kind": "toast",
-      "text": "Cleared the owner of {target}"
+      "text": "{target, select, named {Cleared the owner of {targetName}} other {{count, plural, one {Cleared the owner of # person} other {Cleared the owner of # people}}}}"
     },
     {
       "key": "candidates.setOwnerDialog.nowOwnsToast",
       "page": "Candidates",
       "area": "Set owner dialog",
       "kind": "toast",
-      "text": "{name} now owns {target}"
+      "text": "{target, select, named {{name} now owns {targetName}} other {{count, plural, one {{name} now owns # person} other {{name} now owns # people}}}}"
+    },
+    {
+      "key": "candidates.setOwnerDialog.setTheOwnerOfTarget",
+      "page": "Candidates",
+      "area": "Set owner dialog",
+      "kind": "control",
+      "text": "{target, select, named {Set the owner of {targetName}} other {{count, plural, one {Set the owner of # person} other {Set the owner of # people}}}}"
     },
     {
       "key": "candidates.setOwnerDialog.theOwnerKeepsTheRelationship",
@@ -6796,6 +9939,13 @@
       "area": "Set owner dialog",
       "kind": "dialog",
       "text": "The owner keeps the relationship across searches. It changes nobody's access."
+    },
+    {
+      "key": "candidates.sourceList.sources",
+      "page": "Candidates",
+      "area": "Source list",
+      "kind": "control",
+      "text": "Sources"
     },
     {
       "key": "candidates.statusPicker.noStatusMatches",
@@ -6826,11 +9976,53 @@
       "text": "Search statuses for {label}"
     },
     {
+      "key": "candidates.subjectAccessExportDialog.aiProposals",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "description",
+      "text": "What the AI proposed about them, and how it works"
+    },
+    {
+      "key": "candidates.subjectAccessExportDialog.bCheckItBeforeYou",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "dialog",
+      "text": "<b>Check it before you send it.</b> Notes and call transcripts can mention other people. Remove their details where they are not needed."
+    },
+    {
+      "key": "candidates.subjectAccessExportDialog.download",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "control",
+      "text": "Download"
+    },
+    {
+      "key": "candidates.subjectAccessExportDialog.emailsMeetings",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "description",
+      "text": "Emails, meetings, call recordings' transcripts and the timeline"
+    },
+    {
       "key": "candidates.subjectAccessExportDialog.exportedEverythingHeldOnRecordedToast",
       "page": "Candidates",
       "area": "Subject access export dialog",
       "kind": "toast",
       "text": "Exported everything held on {fullName} — recorded in the audit log"
+    },
+    {
+      "key": "candidates.subjectAccessExportDialog.exportEverythingHeldOnFullName",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "control",
+      "text": "Export everything held on {fullName}"
+    },
+    {
+      "key": "candidates.subjectAccessExportDialog.notesDocuments",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "description",
+      "text": "Notes, including deleted ones not yet purged, and documents"
     },
     {
       "key": "candidates.subjectAccessExportDialog.oneZipFileToAnswer",
@@ -6840,6 +10032,20 @@
       "text": "One zip file to answer their request for a copy of their data: a readable page, the same data as JSON, and the latest file of each document."
     },
     {
+      "key": "candidates.subjectAccessExportDialog.positions",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "description",
+      "text": "Every position they are on, with its status, scorecard and tasks"
+    },
+    {
+      "key": "candidates.subjectAccessExportDialog.profileContacts",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "description",
+      "text": "Their profile, contacts and where each one came from"
+    },
+    {
       "key": "candidates.subjectAccessExportDialog.recordedInTheAuditLog",
       "page": "Candidates",
       "area": "Subject access export dialog",
@@ -6847,18 +10053,81 @@
       "text": "Recorded in the audit log. Only admins can export a person's data."
     },
     {
+      "key": "candidates.subjectAccessExportDialog.whatsInIt",
+      "page": "Candidates",
+      "area": "Subject access export dialog",
+      "kind": "control",
+      "text": "What's in it"
+    },
+    {
+      "key": "candidates.tagPeopleDialog.addOrRemove",
+      "page": "Candidates",
+      "area": "Tag people dialog",
+      "kind": "control",
+      "text": "Add or remove"
+    },
+    {
+      "key": "candidates.tagPeopleDialog.addTagCount",
+      "page": "Candidates",
+      "area": "Tag people dialog",
+      "kind": "control",
+      "text": "{count, plural, one {Add # tag} other {Add # tags}}"
+    },
+    {
+      "key": "candidates.tagPeopleDialog.addTags",
+      "page": "Candidates",
+      "area": "Tag people dialog",
+      "kind": "control",
+      "text": "Add tags"
+    },
+    {
+      "key": "candidates.tagPeopleDialog.getOfPersonIdsCountHaveIt",
+      "page": "Candidates",
+      "area": "Tag people dialog",
+      "kind": "control",
+      "text": "{get} of {personIdsCount} have it"
+    },
+    {
+      "key": "candidates.tagPeopleDialog.removeTagCount",
+      "page": "Candidates",
+      "area": "Tag people dialog",
+      "kind": "control",
+      "text": "{count, plural, one {Remove # tag} other {Remove # tags}}"
+    },
+    {
+      "key": "candidates.tagPeopleDialog.removeTags",
+      "page": "Candidates",
+      "area": "Tag people dialog",
+      "kind": "control",
+      "text": "Remove tags"
+    },
+    {
       "key": "candidates.tagPeopleDialog.taggedToast",
       "page": "Candidates",
       "area": "Tag people dialog",
       "kind": "toast",
-      "text": "Tagged {target}"
+      "text": "{target, select, named {Tagged {targetName}} other {{count, plural, one {Tagged # person} other {Tagged # people}}}}"
+    },
+    {
+      "key": "candidates.tagPeopleDialog.tagTarget",
+      "page": "Candidates",
+      "area": "Tag people dialog",
+      "kind": "control",
+      "text": "{target, select, named {Tag {targetName}} other {{count, plural, one {Tag # person} other {Tag # people}}}}"
     },
     {
       "key": "candidates.tagPeopleDialog.untaggedToast",
       "page": "Candidates",
       "area": "Tag people dialog",
       "kind": "toast",
-      "text": "Untagged {target}"
+      "text": "{target, select, named {Untagged {targetName}} other {{count, plural, one {Untagged # person} other {Untagged # people}}}}"
+    },
+    {
+      "key": "candidates.tagPicker.addATag",
+      "page": "Candidates",
+      "area": "Tag picker",
+      "kind": "control",
+      "text": "Add a tag"
     },
     {
       "key": "candidates.tagPicker.createdTheTagForYourToast",
@@ -6866,6 +10135,48 @@
       "area": "Tag picker",
       "kind": "toast",
       "text": "Created the tag \"{label}\" for your team"
+    },
+    {
+      "key": "candidates.tagPicker.createTyped",
+      "page": "Candidates",
+      "area": "Tag picker",
+      "kind": "control",
+      "text": "Create \"{typed}\""
+    },
+    {
+      "key": "candidates.tagPicker.findOrCreateATag",
+      "page": "Candidates",
+      "area": "Tag picker",
+      "kind": "control",
+      "text": "Find or create a tag…"
+    },
+    {
+      "key": "candidates.tagPicker.findOrCreateATag2",
+      "page": "Candidates",
+      "area": "Tag picker",
+      "kind": "control",
+      "text": "Find or create a tag"
+    },
+    {
+      "key": "candidates.tagPicker.tag",
+      "page": "Candidates",
+      "area": "Tag picker",
+      "kind": "control",
+      "text": "Tag"
+    },
+    {
+      "key": "candidates.tagPicker.tagsAreSharedByYour",
+      "page": "Candidates",
+      "area": "Tag picker",
+      "kind": "description",
+      "text": "Tags are shared by your whole team. Rename or retire them in <link>Settings</link>."
+    },
+    {
+      "key": "candidates.tagPill.removeTagLabel",
+      "page": "Candidates",
+      "area": "Tag pill",
+      "kind": "control",
+      "text": "Remove tag {label}"
     },
     {
       "key": "candidates.tagStyle.accent",

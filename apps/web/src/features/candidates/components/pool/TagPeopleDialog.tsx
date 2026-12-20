@@ -11,8 +11,8 @@ import { TagPill } from "./TagPill";
 import { candidatesWording } from "../../wording";
 
 const TAG_MODES = [
-  { value: "add", label: "Add tags" },
-  { value: "remove", label: "Remove tags" },
+  { value: "add", get label() { return candidatesWording.text("tagPeopleDialog.addTags"); } },
+  { value: "remove", get label() { return candidatesWording.text("tagPeopleDialog.removeTags"); } },
 ] as const;
 
 /** Puts tags on every person ticked, or takes them off. Mount it only while open. */
@@ -36,14 +36,14 @@ export function TagPeopleDialog({
   const toast = useToast();
   const [remove, setRemove] = useState(false);
   const [chosen, setChosen] = useState<string[]>([]);
-  const target = `${personIds.length} ${personIds.length === 1 ? "person" : "people"}`;
+  const targetValues = { target: "counted", targetName: "", count: personIds.length };
 
   const saving = useMutation({
     mutationFn: () => poolApi.retagPeople(personIds, chosen, remove),
     onSuccess: () => {
       toast(remove
-        ? candidatesWording.text("tagPeopleDialog.untaggedToast", { target })
-        : candidatesWording.text("tagPeopleDialog.taggedToast", { target }));
+        ? candidatesWording.text("tagPeopleDialog.untaggedToast", { ...targetValues })
+        : candidatesWording.text("tagPeopleDialog.taggedToast", { ...targetValues }));
       void queryClient.invalidateQueries({ queryKey: poolApi.POOL_KEY });
       void queryClient.invalidateQueries({ queryKey: poolApi.TAGS_KEY });
       onDone?.();
@@ -59,20 +59,22 @@ export function TagPeopleDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title={`Tag ${target}`}
+      title={candidatesWording.text("tagPeopleDialog.tagTarget", { ...targetValues })}
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {candidatesWording.text("removeCandidateDialog.cancel")}
           </Button>
           <Button disabled={chosen.length === 0} loading={saving.isPending} onClick={() => saving.mutate()}>
-            {remove ? "Remove" : "Add"} {chosen.length === 1 ? "1 tag" : `${chosen.length} tags`}
+            {remove
+              ? candidatesWording.text("tagPeopleDialog.removeTagCount", { count: chosen.length })
+              : candidatesWording.text("tagPeopleDialog.addTagCount", { count: chosen.length })}
           </Button>
         </div>
       }
     >
       <SegmentedControl
-        label="Add or remove"
+        label={candidatesWording.text("tagPeopleDialog.addOrRemove")}
         options={TAG_MODES}
         value={remove ? "remove" : "add"}
         onChange={(mode) => setRemove(mode === "remove")}
@@ -98,7 +100,10 @@ export function TagPeopleDialog({
               </span>
               <TagPill tag={tag} />
               <span className="ms-auto font-mono text-[11px] text-u-text3">
-                {holdersByTag.get(tag.id) ?? 0} of {personIds.length} have it
+                {candidatesWording.text("tagPeopleDialog.getOfPersonIdsCountHaveIt", {
+                  get: holdersByTag.get(tag.id) ?? 0,
+                  personIdsCount: personIds.length,
+                })}
               </span>
             </button>
           </li>

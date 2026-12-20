@@ -190,7 +190,10 @@ export function PeopleView({
           <GridFilterButton
             filters={columnFilters}
             resultLabel={
-              page.data ? `${formatNumber(page.data.totalCount)} of ${formatNumber(page.data.poolSize)} people` : undefined
+              page.data ? candidatesWording.text("peopleView.totalCountOfPoolSizePeople", {
+                totalCount: formatNumber(page.data.totalCount),
+                poolSize: formatNumber(page.data.poolSize),
+              }) : undefined
             }
           />
         }
@@ -218,11 +221,11 @@ export function PeopleView({
           {poolIsEmpty ? (
             <EmptyState
               icon={<Icon d={ICONS.candidates} size={22} />}
-              title="No candidates yet"
+              title={candidatesWording.text("peopleView.noCandidatesYet")}
               body={candidatesWording.text("peopleView.everyoneYourTeamMapsOn")}
             >
               <Link to="/positions" className="font-mono text-[12.5px] font-semibold text-u-accent hover:underline">
-                Go to your positions
+                {candidatesWording.text("peopleView.goToYourPositions")}
               </Link>
             </EmptyState>
           ) : (
@@ -230,7 +233,7 @@ export function PeopleView({
               <div className="flex min-h-0 flex-1 flex-col">
                 <DataGrid
                   table={table}
-                  label="Candidates"
+                  label={candidatesWording.text("peopleView.candidates")}
                   columnFilters={columnFilters}
                   layout={layout}
                   onLayoutChange={setLayout}
@@ -253,7 +256,7 @@ export function PeopleView({
                     <SelectionCheckbox
                       checked={rows.length > 0 && tickedOnPage === rows.length}
                       indeterminate={tickedOnPage > 0 && tickedOnPage < rows.length}
-                      label="Select every person shown"
+                      label={candidatesWording.text("peopleView.selectEveryPersonShown")}
                       onChange={() =>
                         setRowSelection((current) => {
                           const next = { ...current };
@@ -270,7 +273,7 @@ export function PeopleView({
                   rowLead={(row) => (
                     <SelectionCheckbox
                       checked={Boolean(rowSelection[row.personId])}
-                      label={`Select ${row.fullName}`}
+                      label={candidatesWording.text("peopleView.selectFullName", { fullName: row.fullName })}
                       onChange={table.getRow(row.personId).getToggleSelectedHandler()}
                     />
                   )}
@@ -278,28 +281,28 @@ export function PeopleView({
                 {selectedPeople > 0 && (
                   <SelectionActionBar
                     count={selectedPeople}
-                    noun="person"
-                    plural="people"
+                    noun={candidatesWording.text("peopleView.person")}
+                    plural={candidatesWording.text("peopleView.people")}
                     onClear={() => setRowSelection(NOTHING_SELECTED)}
                   >
-                    <SelectionAction icon={ICONS.position} label="Add to position" onClick={() => setDialog("position")} />
-                    <SelectionAction icon={ICONS.tag} label="Tag" onClick={() => setDialog("tag")} />
-                    <SelectionAction icon={ICONS.profile} label="Set owner" onClick={() => setDialog("owner")} />
+                    <SelectionAction icon={ICONS.position} label={candidatesWording.text("common.addToPosition")} onClick={() => setDialog("position")} />
+                    <SelectionAction icon={ICONS.tag} label={candidatesWording.text("peopleView.tag")} onClick={() => setDialog("tag")} />
+                    <SelectionAction icon={ICONS.profile} label={candidatesWording.text("common.setOwner")} onClick={() => setDialog("owner")} />
                     <SelectionAction
                       icon={ICONS.sparkle}
-                      label={refreshing.isPending ? "Refreshing…" : "Refresh research"}
+                      label={refreshing.isPending ? candidatesWording.text("peopleView.refreshing") : candidatesWording.text("common.refreshResearch")}
                       disabled={refreshing.isPending}
                       onClick={() => refreshing.mutate(selectedIds)}
                     />
                     {dataProtection && (
-                      <SelectionAction icon={ICONS.mail} label="Privacy notice" onClick={() => setDialog("notice")} />
+                      <SelectionAction icon={ICONS.mail} label={candidatesWording.text("peopleView.privacyNotice")} onClick={() => setDialog("notice")} />
                     )}
                     {tracking.canAsk && (
-                      <SelectionAction icon={ICONS.shield} label="Ask for consent" onClick={() => setDialog("consent")} />
+                      <SelectionAction icon={ICONS.shield} label={candidatesWording.text("peopleView.askForConsent")} onClick={() => setDialog("consent")} />
                     )}
                     <SelectionAction
                       icon={ICONS.exportOut}
-                      label={exporting ? "Exporting…" : "Export"}
+                      label={exporting ? candidatesWording.text("peopleView.exporting") : candidatesWording.text("peopleView.export")}
                       disabled={exporting}
                       onClick={() => onExport(selectedIds)}
                     />
@@ -347,7 +350,7 @@ export function PeopleView({
             kind: "selection",
             people: selectedIds.map((personId) => ({
               personId,
-              fullName: rows.find((row) => row.personId === personId)?.fullName ?? "Someone",
+              fullName: rows.find((row) => row.personId === personId)?.fullName ?? candidatesWording.text("personPositions.someoneOnItsOwn"),
             })),
           }}
           onClose={() => setDialog(null)}
@@ -363,7 +366,7 @@ export function PeopleView({
             kind: "selection",
             people: selectedIds.map((personId) => ({
               personId,
-              fullName: rows.find((row) => row.personId === personId)?.fullName ?? "Someone",
+              fullName: rows.find((row) => row.personId === personId)?.fullName ?? candidatesWording.text("personPositions.someoneOnItsOwn"),
             })),
           }}
           firm={tracking.firm}
@@ -435,7 +438,7 @@ function PersonCard({
   return (
     <article className="flex items-start gap-3 rounded-u-card border border-u-border bg-u-surface px-3.5 py-3">
       <span className="pt-1.5">
-        <SelectionCheckbox checked={selected} label={`Select ${row.fullName}`} onChange={onToggle} />
+        <SelectionCheckbox checked={selected} label={candidatesWording.text("peopleView.selectFullName", { fullName: row.fullName })} onChange={onToggle} />
       </span>
       <button type="button" onClick={onOpen} className="flex min-w-0 flex-1 items-start gap-2.5 text-start">
         <CompanyLogo name={row.companyName ?? row.fullName} logo={row.companyLogoUrl} size={28} />
@@ -444,7 +447,7 @@ function PersonCard({
             <span className="truncate text-body font-semibold text-u-text">{row.fullName}</span>
             {row.doNotContact && (
               <span className="flex-none rounded-full bg-u-offlimits/15 px-1.5 text-meta font-medium text-u-offlimits">
-                Do not contact
+                {candidatesWording.text("common.doNotContact")}
               </span>
             )}
           </span>
@@ -452,7 +455,7 @@ function PersonCard({
           {where && <span className="block truncate text-meta text-u-text3">{where}</span>}
           {latest && (
             <span className="mt-1 block truncate text-meta text-u-text3">
-              {latest.positionTitle ?? "Position"} · {latest.statusLabel ?? latest.status}
+              {latest.positionTitle ?? candidatesWording.text("peopleView.position")} · {latest.statusLabel ?? latest.status}
               {row.positions.length > 1 && ` · +${row.positions.length - 1}`}
             </span>
           )}

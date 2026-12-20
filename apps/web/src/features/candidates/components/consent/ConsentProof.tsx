@@ -54,9 +54,9 @@ export function ConsentProof({
     );
   }
   const tag = note.consentProof ? CONSENT_PROOF_TAGS[note.consentProof] : null;
-  const author = note.authorName ?? "Someone";
+  const author = note.authorName ?? "";
   return (
-    <section id={id} aria-label="Proof of consent" className={cn(frame, "flex flex-col gap-2.5", className)}>
+    <section id={id} aria-label={candidatesWording.text("consentProof.proofOfConsent")} className={cn(frame, "flex flex-col gap-2.5", className)}>
       {showsAnswer && tag && <ConsentChip kind={tag.kind} label={tag.label} size="sm" className="self-start" />}
       <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-note text-u-text2">
         <span className="flex items-center gap-1.5 font-medium text-u-text">
@@ -66,7 +66,7 @@ export function ConsentProof({
         </span>
         <span className="flex items-center gap-1.5 text-u-text3">
           <Avatar id={note.authorUserId} name={author} src={note.authorAvatarUrl} size="xs" />
-          Recorded by {author}
+          {candidatesWording.text("consentProof.recordedByAuthor", { author, named: note.authorName ? "yes" : "no" })}
         </span>
       </div>
       {note.body.trim() ? (
@@ -110,7 +110,7 @@ export function ProofToggle({
         className,
       )}
     >
-      {open ? "Hide proof" : "See proof"}
+      {open ? candidatesWording.text("consentProof.hideProof") : candidatesWording.text("consentProof.seeProof")}
       <Icon d={ICONS.chevronDown} size={12} className={cn("transition-transform", open && "rotate-180")} />
     </button>
   );

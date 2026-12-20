@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Icon, ICONS } from "../../../../components/layout/Icon";
 import { Button, TextArea } from "../../../../components/ui";
@@ -25,10 +26,10 @@ const CHANGE_FROM = 5;
 type ReviewGroup = "technical" | "behavioural" | "report" | "retired";
 
 const GROUP_TITLE: Record<ReviewGroup, string> = {
-  technical: "Technical",
-  behavioural: "Behavioural",
-  report: "Assessment report",
-  retired: "No longer in the brief",
+  get technical() { return candidatesWording.text("assessmentReviewDialog.technical"); },
+  get behavioural() { return candidatesWording.text("assessmentReviewDialog.behavioural"); },
+  get report() { return candidatesWording.text("common.assessmentReport"); },
+  get retired() { return candidatesWording.text("assessmentTab.noLongerInTheBrief"); },
 };
 
 type ReviewItem =
@@ -99,14 +100,18 @@ export function AssessmentReviewDialog({
   };
   const save = (markReviewed: boolean) => editor.review(inForce, markReviewed);
 
-  const subtitle = `${candidateName ? `${candidateName} · ` : ""}${total} AI ${total === 1 ? "draft" : "drafts"} to review`;
+  const subtitle = candidatesWording.text("assessmentReviewDialog.valueTotalAiTotalTo", {
+    named: candidateName ? "yes" : "no",
+    candidateName: candidateName ?? "",
+    total,
+  });
 
   return (
     <Modal
       open
       onClose={editor.closeReview}
       dismissible={!pending}
-      title="Review AI drafts"
+      title={candidatesWording.text("assessmentReviewDialog.reviewAiDrafts")}
       subtitle={subtitle}
       closeButton
       initialFocusRef={firstRow}
@@ -117,7 +122,7 @@ export function AssessmentReviewDialog({
             {candidatesWording.text("assessmentReviewDialog.nothingIsSavedUntilYou")}
           </span>
           <Button variant="secondary" disabled={pending} onClick={editor.closeReview}>
-            Not now
+            {candidatesWording.text("assessmentReviewDialog.notNow")}
           </Button>
           {allDecided ? (
             <>
@@ -127,17 +132,17 @@ export function AssessmentReviewDialog({
                 disabled={pending}
                 onClick={() => save(false)}
               >
-                Save decisions
+                {candidatesWording.text("assessmentReviewDialog.saveDecisions")}
               </Button>
               <Button loading={editor.reviewingSubmit} disabled={pending} onClick={() => save(true)}>
-                Save & submit
+                {candidatesWording.text("assessmentReviewDialog.saveSubmit")}
               </Button>
             </>
           ) : (
             <Button loading={pending} disabled={decidedCount === 0} onClick={() => save(false)}>
               {decidedCount === 0
-                ? "Save decisions"
-                : `Save ${decidedCount} ${decidedCount === 1 ? "decision" : "decisions"}`}
+                ? candidatesWording.text("assessmentReviewDialog.saveDecisions")
+                : candidatesWording.text("assessmentReviewDialog.saveDecidedCountDecidedCount", { decidedCount })}
             </Button>
           )}
         </div>
@@ -157,26 +162,24 @@ export function AssessmentReviewDialog({
               onClick={() => void editor.reload()}
               className="flex-none font-semibold underline-offset-2 hover:underline"
             >
-              Reload
+              {candidatesWording.text("assessmentReviewDialog.reload")}
             </button>
           </div>
         )}
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <p className="text-note text-u-text2">
-              <span className="font-semibold text-u-text">
-                {decidedCount} of {total} decided
-              </span>{" "}
-              · keep, change or clear each one
+              {candidatesWording.rich("assessmentReviewDialog.spanDecidedCountOfTotalDecided", { decidedCount, total }, {
+                span: (chunks) => <span className="font-semibold text-u-text">{chunks}</span>,
+              })}
             </p>
             <span aria-hidden="true" className="hidden text-meta text-u-text3 md:inline">
-              <Kbd>K</Kbd> keep · <Kbd>C</Kbd> change · <Kbd>X</Kbd> clear · <Kbd>↑</Kbd>
-              <Kbd>↓</Kbd> move
+              {candidatesWording.rich("assessmentReviewDialog.keyboardLegend", { keep: "K", change: "C", clear: "X" }, { k: (chunks) => <Kbd>{chunks}</Kbd> })}
             </span>
           </div>
           <div
             role="progressbar"
-            aria-label="AI drafts decided"
+            aria-label={candidatesWording.text("assessmentReviewDialog.aiDraftsDecided")}
             aria-valuemin={0}
             aria-valuemax={total}
             aria-valuenow={decidedCount}
@@ -204,7 +207,9 @@ export function AssessmentReviewDialog({
                   <span aria-hidden="true" className={cn("size-1.5 rounded-full", PANEL_LOOK[group].dot)} />
                 ) : null}
                 {GROUP_TITLE[group]}
-                {group === "retired" && <span className="normal-case">· kept on file, not counted</span>}
+                {group === "retired" && <span className="normal-case">
+                  {candidatesWording.text("assessmentReviewDialog.keptOnFileNotCounted")}
+                </span>}
               </h3>
               <ul>
                 {inGroup.map((item) => {
@@ -235,10 +240,12 @@ export function AssessmentReviewDialog({
         </p>}
 
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-u-border pt-3 text-note">
-          <span className="type-micro-label font-mono text-u-text3">After save</span>
+          <span className="type-micro-label font-mono text-u-text3">
+            {candidatesWording.text("assessmentReviewDialog.afterSave")}
+          </span>
           <span>
             <span className="font-semibold text-u-text">{after.overall}</span>
-            <span className="text-u-text3"> / 100 overall</span>
+            <span className="text-u-text3">{` ${candidatesWording.text("assessmentReviewDialog.outOf100Overall")}`}</span>
           </span>
           {after.panels
             .filter((panel) => panel.criteria.length > 0)
@@ -313,7 +320,7 @@ function ReviewRow({
               kind === "clear" || isChanging ? "bg-u-raised text-u-text3 line-through" : "bg-u-inferred-tint text-u-inferred",
             )}
           >
-            <span className="sr-only">AI score </span>
+            <span className="sr-only">{`${candidatesWording.text("assessmentReviewDialog.aiScore")} `}</span>
             {item.criterion.score ?? "—"}/10
           </span>
         )}
@@ -330,7 +337,7 @@ function ReviewRow({
 
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
         <DecisionButton
-          label="Keep"
+          label={candidatesWording.text("assessmentReviewDialog.keepButton")}
           hint="K"
           name={item.name}
           pressed={kind === "keep"}
@@ -341,7 +348,7 @@ function ReviewRow({
         {!isRetired && (
           <>
             <DecisionButton
-              label="Change"
+              label={candidatesWording.text("assessmentReviewDialog.changeButton")}
               hint="C"
               name={item.name}
               pressed={isChanging}
@@ -350,7 +357,7 @@ function ReviewRow({
               onClick={() => (isChanging ? onDecide(null, false) : onStartChange())}
             />
             <DecisionButton
-              label="Clear"
+              label={candidatesWording.text("assessmentReviewDialog.clearButton")}
               hint="X"
               name={item.name}
               pressed={kind === "clear"}
@@ -372,7 +379,7 @@ function ReviewRow({
       {decision?.kind === "rescore" && (
         <div className="mt-2.5 flex flex-col gap-2 rounded-u-control border border-u-border bg-u-sunken p-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-meta text-u-text3">Your score</span>
+            <span className="text-meta text-u-text3">{candidatesWording.text("assessmentReviewDialog.yourScore")}</span>
             <ScoreStepper
               name={item.name}
               score={decision.score}
@@ -382,13 +389,13 @@ function ReviewRow({
             />
           </div>
           <TextArea
-            aria-label={`Your rationale for ${item.name}`}
+            aria-label={candidatesWording.text("assessmentReviewDialog.yourRationaleForName", { name: item.name })}
             rows={3}
             value={decision.evidence}
             disabled={disabled}
             maxLength={MAX_EVIDENCE}
             onChange={(event) => onDecide({ ...decision, evidence: event.target.value }, false)}
-            placeholder="What you saw that earns this score — a role, a result, what a referee said…"
+            placeholder={candidatesWording.text("common.whatYouSawThatEarns")}
             className="text-note"
           />
         </div>
@@ -396,7 +403,7 @@ function ReviewRow({
       {decision?.kind === "rewrite" && (
         <div className="mt-2.5">
           <TextArea
-            aria-label={`Your words for ${item.name}`}
+            aria-label={candidatesWording.text("assessmentReviewDialog.yourWordsForName", { name: item.name })}
             rows={5}
             value={decision.text}
             disabled={disabled}
@@ -453,7 +460,7 @@ function DecisionButton({
   );
 }
 
-function Kbd({ children }: { children: string }) {
+function Kbd({ children }: { children: ReactNode }) {
   return (
     <kbd
       aria-hidden="true"

@@ -34,9 +34,11 @@ export function DataRequestFields({
   const referenceProblem = referenceProblemOf(reference, fullName);
   return (
     <div className="mt-1 flex flex-col">
-      <span className="type-label text-u-text3">Their request (optional)</span>
+      <span className="type-label text-u-text3">
+        {candidatesWording.text("dataRequestFields.theirRequestOptional")}
+      </span>
       <div className="mt-2 grid grid-cols-1 gap-x-3 sm:grid-cols-2">
-        <Field label="Your reference" error={referenceProblem} hint="e.g. DSR-2026-014, never their name">
+        <Field label={candidatesWording.text("dataRequestFields.yourReference")} error={referenceProblem} hint={candidatesWording.text("dataRequestFields.eGDsr2026014")}>
           <Input
             value={reference}
             onChange={(event) => onReferenceChange(event.target.value)}
@@ -45,7 +47,7 @@ export function DataRequestFields({
             invalid={referenceProblem !== undefined}
           />
         </Field>
-        <Field label="Received on" hint={prefilled ? candidatesWording.text("dataRequestFields.whenTheyAskedOnTheir") : undefined}>
+        <Field label={candidatesWording.text("dataRequestFields.receivedOn")} hint={prefilled ? candidatesWording.text("dataRequestFields.whenTheyAskedOnTheir") : undefined}>
           <DateInput value={receivedOn} max={todayIso()} onChange={onReceivedOnChange} />
         </Field>
       </div>

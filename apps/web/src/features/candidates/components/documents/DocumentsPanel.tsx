@@ -81,7 +81,7 @@ export function DocumentsPanel({
           asNewDocument: false,
           forDocumentId: forDocument?.id ?? null,
           state: tooLarge ? ("failed" as const) : ("ready" as const),
-          message: tooLarge ? `Larger than ${formatBytes(MAX_DOCUMENT_BYTES)}` : null,
+          message: tooLarge ? candidatesWording.text("documentsPanel.largerThanBytes", { bytes: formatBytes(MAX_DOCUMENT_BYTES) }) : null,
           duplicateOf: null,
         };
       }),
@@ -121,11 +121,9 @@ export function DocumentsPanel({
     sendingNow.current = false;
     setSending(false);
     documents.refresh();
-    const parts = [
-      created > 0 ? `${created} new ${created === 1 ? "document" : "documents"}` : null,
-      versions > 0 ? `${versions} new ${versions === 1 ? "version" : "versions"}` : null,
-    ].filter(Boolean);
-    if (parts.length > 0) toast(`${parts.join(" and ")} — on the timeline`);
+    if (created > 0 && versions > 0) toast(candidatesWording.text("documentsPanel.newDocumentsAndVersionsToast", { created, versions }));
+    else if (created > 0) toast(candidatesWording.text("documentsPanel.newDocumentsToast", { created }));
+    else if (versions > 0) toast(candidatesWording.text("documentsPanel.newVersionsToast", { versions }));
   };
 
   const handleDragOver = (event: DragEvent) => {
@@ -158,7 +156,7 @@ export function DocumentsPanel({
         type="file"
         multiple
         accept={DOCUMENT_ACCEPT}
-        aria-label="Choose files to upload"
+        aria-label={candidatesWording.text("documentsPanel.chooseFilesToUpload")}
         className="hidden"
         onChange={(event) => {
           add(event.target.files);
@@ -170,7 +168,7 @@ export function DocumentsPanel({
         ref={versionInput}
         type="file"
         accept={DOCUMENT_ACCEPT}
-        aria-label="Choose the new version"
+        aria-label={candidatesWording.text("documentsPanel.chooseTheNewVersion")}
         className="hidden"
         onChange={(event) => {
           add(event.target.files, versionTarget.current);
@@ -183,7 +181,9 @@ export function DocumentsPanel({
           <Icon d={ICONS.uploadCloud} size={17} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-semibold text-u-text">Drop files anywhere on this tab</p>
+          <p className="text-[13px] font-semibold text-u-text">
+            {candidatesWording.text("documentsPanel.dropFilesAnywhereOnThis")}
+          </p>
           <p className="mt-0.5 font-mono text-[11.5px] text-u-text3">
             {candidatesWording.text("documentsPanel.pdfWordOdtRtfTxt", {
               maxSize: formatBytes(MAX_DOCUMENT_BYTES),
@@ -196,21 +196,23 @@ export function DocumentsPanel({
           onClick={() => filesInput.current?.click()}
         >
           <Icon d={ICONS.exportOut} size={13} />
-          Upload
+          {candidatesWording.text("documentsPanel.upload")}
         </Button>
       </div>
 
       {tray.length > 0 && (
-        <section aria-label="Ready to upload" className="mt-3 rounded-[10px] border border-u-border-strong bg-u-surface shadow-u-e3">
+        <section aria-label={candidatesWording.text("documentsPanel.readyToUpload")} className="mt-3 rounded-[10px] border border-u-border-strong bg-u-surface shadow-u-e3">
           <div className="flex items-center justify-between px-3 py-2.5">
-            <span className="type-micro-label text-u-text3">Ready to upload</span>
+            <span className="type-micro-label text-u-text3">
+              {candidatesWording.text("documentsPanel.readyToUpload")}
+            </span>
             <button
               type="button"
               disabled={sending}
               onClick={() => setTray([])}
               className="font-mono text-[12px] text-u-text3 hover:text-u-text disabled:opacity-50"
             >
-              Clear
+              {candidatesWording.text("documentsPanel.clear")}
             </button>
           </div>
           <ul>
@@ -232,11 +234,12 @@ export function DocumentsPanel({
               className="mx-3 mb-2.5 flex flex-wrap items-center gap-2 rounded-u-chip bg-u-signal-tint px-2.5 py-2 text-note text-u-text2"
             >
               <span className="min-w-0 flex-1">
-                <b className="text-u-signal">No consent yet.</b> {personName} hasn&apos;t agreed to us keeping their
-                details. Uploading their CV isn&apos;t blocked: record their answer, or ask them by email.
+                {candidatesWording.rich("documentsPanel.bNoConsentYetB", { personName }, {
+                  b: (chunks) => <b className="text-u-signal">{chunks}</b>,
+                })}
               </span>
               <Button variant="secondary" size="xs" onClick={noConsent.onRecord}>
-                Record their answer
+                {candidatesWording.text("documentsPanel.recordTheirAnswer")}
               </Button>
             </p>
           )}
@@ -253,7 +256,7 @@ export function DocumentsPanel({
               loading={sending}
               onClick={() => void send()}
             >
-              {ready === 0 ? "Nothing to upload" : `Upload ${ready === 1 ? "1 file" : `${ready} files`}`}
+              {ready === 0 ? candidatesWording.text("documentsPanel.nothingToUpload") : candidatesWording.text("documentsPanel.uploadReady", { ready })}
             </Button>
           </div>
         </section>
@@ -296,7 +299,11 @@ export function DocumentsPanel({
         <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-[12px] border-2 border-dashed border-u-accent bg-u-accent-tint/80 backdrop-blur-[1px]">
           <div className="text-center">
             <Icon d={ICONS.uploadCloud} size={26} className="mx-auto text-u-accent" />
-            <p className="mt-2 text-[14px] font-semibold text-u-text">Drop to add to {personName}’s documents</p>
+            <p className="mt-2 text-[14px] font-semibold text-u-text">
+              {candidatesWording.text("documentsPanel.dropToAddToPersonName", {
+                personName,
+              })}
+            </p>
             <p className="mt-0.5 font-mono text-[11.5px] text-u-text3">
               {candidatesWording.text("documentsPanel.youChooseEachFilesCategory")}
             </p>
@@ -333,10 +340,10 @@ function TrayRow({
         </div>
         <Select
           density="compact"
-          aria-label={`Category of ${item.file.name}`}
+          aria-label={candidatesWording.text("documentsPanel.categoryOfName", { name: item.file.name })}
           value={item.category}
           disabled={disabled || outcome.becomesVersion || item.state !== "ready"}
-          title={outcome.becomesVersion ? "A new version keeps its document's category" : undefined}
+          title={outcome.becomesVersion ? candidatesWording.text("documentsPanel.aNewVersionKeepsIts") : undefined}
           onChange={(event) => onCategory(event.target.value as PersonDocumentCategory)}
           className="w-auto flex-none"
         >
@@ -349,7 +356,7 @@ function TrayRow({
         <button
           type="button"
           disabled={disabled}
-          aria-label={`Remove ${item.file.name}`}
+          aria-label={candidatesWording.text("documentsPanel.removeName", { name: item.file.name })}
           onClick={onRemove}
           className="grid flex-none place-items-center rounded-[5px] p-1 text-u-text3 hover:bg-u-raised hover:text-u-text"
         >
@@ -367,9 +374,9 @@ function TrayRow({
               checked={item.asNewDocument}
               disabled={disabled}
               onChange={onKeepApart}
-              label="Keep as a separate document"
+              label={candidatesWording.text("documentsPanel.keepAsASeparateDocument")}
             />
-            Keep as a separate document
+            {candidatesWording.text("documentsPanel.keepAsASeparateDocument")}
           </label>
         )}
       </div>
@@ -398,7 +405,7 @@ function outcomeOf(
   if (target?.versions[0]) {
     const current = target.versions[0].versionNo;
     return {
-      line: `New version of ${target.title} (v${current} → v${current + 1})`,
+      line: candidatesWording.text("documentsPanel.newVersionOf", { title: target.title, from: current, to: current + 1 }),
       icon: ICONS.fileText,
       className: "text-u-accent",
       canKeepApart: false,
@@ -408,7 +415,7 @@ function outcomeOf(
   const plan = planUpload(item.file.name, documents, item.asNewDocument);
   if (plan.kind === "version") {
     return {
-      line: `New version of ${plan.document.versions[0].fileName} (v${plan.next - 1} → v${plan.next})`,
+      line: candidatesWording.text("documentsPanel.newVersionOf", { title: plan.document.versions[0].fileName, from: plan.next - 1, to: plan.next }),
       icon: ICONS.fileText,
       className: "text-u-accent",
       canKeepApart: true,
@@ -432,7 +439,9 @@ function EmptyDocuments() {
       <span className="mx-auto grid size-10 place-items-center rounded-[10px] bg-u-raised text-u-text3">
         <Icon d={ICONS.fileText} size={18} />
       </span>
-      <p className="mt-2.5 text-[13px] font-semibold text-u-text">No documents yet</p>
+      <p className="mt-2.5 text-[13px] font-semibold text-u-text">
+        {candidatesWording.text("documentsPanel.noDocumentsYet")}
+      </p>
     </div>
   );
 }

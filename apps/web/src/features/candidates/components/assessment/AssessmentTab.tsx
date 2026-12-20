@@ -29,8 +29,8 @@ import { candidatesWording } from "../../wording";
 type AssessmentView = "scores" | "report";
 
 const VIEWS = [
-  { value: "scores", label: "Competency scores" },
-  { value: "report", label: "Assessment report" },
+  { value: "scores", get label() { return candidatesWording.text("assessmentTab.competencyScores"); } },
+  { value: "report", get label() { return candidatesWording.text("common.assessmentReport"); } },
 ] as const;
 
 const MAX_EVIDENCE = 2000;
@@ -85,13 +85,15 @@ export function AssessmentTab({
   if (tally.criteriaCount === 0 && scorecard.retired.length === 0) {
     return (
       <div className="flex flex-col items-start gap-2 py-6">
-        <p className="text-body font-semibold text-u-text">Nothing to score against yet</p>
+        <p className="text-body font-semibold text-u-text">
+          {candidatesWording.text("assessmentTab.nothingToScoreAgainstYet")}
+        </p>
         <p className="text-note text-u-text3">{candidatesWording.text("assessmentTab.theBriefHasNoCompetencies")}</p>
         <Link
           to={`/projects/${projectId}?step=assessment`}
           className="mt-1 inline-flex items-center gap-1 text-note font-semibold text-u-accent hover:underline"
         >
-          Open the brief's criteria
+          {candidatesWording.text("assessmentTab.openTheBriefsCriteria")}
           <Icon d={ICONS.arrowRight} size={12} />
         </Link>
       </div>
@@ -105,13 +107,15 @@ export function AssessmentTab({
       {editor.stale && (
         <Banner tone="danger">
           <span className="flex-1">{candidatesWording.text("assessmentTab.someoneSavedThisAssessmentAfter")}</span>
-          <BannerButton onClick={() => void editor.reload()}>Reload, keeping mine</BannerButton>
+          <BannerButton onClick={() => void editor.reload()}>
+            {candidatesWording.text("assessmentTab.reloadKeepingMine")}
+          </BannerButton>
         </Banner>
       )}
       {editor.restored && editor.isDirty && !editor.stale && (
         <Banner tone="info">
           <span className="flex-1">{candidatesWording.text("assessmentTab.yourUnsavedChangesFromEarlier")}</span>
-          <BannerButton onClick={editor.discard}>Discard</BannerButton>
+          <BannerButton onClick={editor.discard}>{candidatesWording.text("candidateProfile.discard")}</BannerButton>
         </Banner>
       )}
       {editor.pendingDrafts.length > 0 && <ReviewBanner editor={editor} />}
@@ -125,7 +129,7 @@ export function AssessmentTab({
         </span>
         {!isDraftingOff && (
           <AiActionButton
-            label="Assess with AI"
+            label={candidatesWording.text("assessmentTab.assessWithAi")}
             isBusy={editor.isAssessing}
             disabled={editor.isDirty || editor.isSaving || editor.aiDrafting !== "open"}
             describedBy={AI_LINE_ID}
@@ -136,7 +140,9 @@ export function AssessmentTab({
 
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-u-border py-3.5">
         <div className="min-w-24 flex-1">
-          <div className="type-micro-label font-mono text-u-text3">Overall score</div>
+          <div className="type-micro-label font-mono text-u-text3">
+            {candidatesWording.text("assessmentTab.overallScore")}
+          </div>
           <div className="mt-0.5 flex items-baseline gap-1.5">
             <span className="type-figure text-u-text">{tally.overall}</span>
             <span className="text-note text-u-text3">/ 100</span>
@@ -162,7 +168,7 @@ export function AssessmentTab({
 
       {report && <ConfidentialReportCard projectId={projectId} scorecard={scorecard} {...report} />}
 
-      <SegmentedControl label="Assessment view" options={VIEWS} value={view} onChange={setView} className="mt-3" />
+      <SegmentedControl label={candidatesWording.text("assessmentTab.assessmentView")} options={VIEWS} value={view} onChange={setView} className="mt-3" />
 
       {view === "scores" ? (
         <>
@@ -203,7 +209,7 @@ export function AssessmentTab({
               className="inline-flex items-center gap-1.5 rounded-u-control border border-u-border-strong bg-u-surface px-3 py-1.5 text-note font-medium text-u-text hover:border-u-text3"
             >
               <Icon d={ICONS.pencil} size={12} />
-              Write assessment report
+              {candidatesWording.text("assessmentTab.writeAssessmentReport")}
             </button>
           </div>
         </>
@@ -221,13 +227,13 @@ export function AssessmentTab({
 function PanelSection({ panel, editor }: { panel: LivePanel; editor: ScorecardEditor }) {
   const look = PANEL_LOOK[panel.panel];
   return (
-    <section aria-label={`${look.label} competencies`} className="border-b border-u-border py-4">
+    <section aria-label={candidatesWording.text("assessmentTab.labelCompetencies", { label: look.label })} className="border-b border-u-border py-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-2">
           <span aria-hidden="true" className={cn("size-2 rounded-full", look.dot)} />
           <span className={cn("type-micro-label font-mono", look.text)}>{look.label}</span>
           <span className={cn("rounded-sm px-1.5 py-px font-mono text-meta", look.tint, look.text)}>
-            {panel.share}% of total
+            {candidatesWording.text("assessmentTab.shareOfTotal", { share: panel.share })}
           </span>
         </span>
         <span className="flex items-baseline gap-1">
@@ -235,15 +241,23 @@ function PanelSection({ panel, editor }: { panel: LivePanel; editor: ScorecardEd
             {panel.average ?? "—"}
           </span>
           <span className="font-mono text-meta text-u-text3">
-            /10 avg · {panel.points}/{panel.share} pts
+            {candidatesWording.text("assessmentTab.averagePoints", { points: panel.points, share: panel.share })}
           </span>
         </span>
       </div>
       <div className="mt-2.5 hidden items-center px-3 pb-1 sm:flex" aria-hidden="true">
-        <span className="type-micro-label min-w-0 flex-1 font-mono text-u-text3">Criterion</span>
-        <span className="type-micro-label w-14 flex-none text-center font-mono text-u-text3">Weight</span>
-        <span className="type-micro-label w-28 flex-none text-center font-mono text-u-text3">Score</span>
-        <span className="type-micro-label w-14 flex-none text-end font-mono text-u-text3">Points</span>
+        <span className="type-micro-label min-w-0 flex-1 font-mono text-u-text3">
+          {candidatesWording.text("assessmentTab.criterion")}
+        </span>
+        <span className="type-micro-label w-14 flex-none text-center font-mono text-u-text3">
+          {candidatesWording.text("assessmentTab.weight")}
+        </span>
+        <span className="type-micro-label w-28 flex-none text-center font-mono text-u-text3">
+          {candidatesWording.text("assessmentTab.score")}
+        </span>
+        <span className="type-micro-label w-14 flex-none text-end font-mono text-u-text3">
+          {candidatesWording.text("assessmentTab.points")}
+        </span>
       </div>
       <div className="mt-1 flex flex-col gap-2">
         {panel.criteria.map((criterion) => (
@@ -288,13 +302,13 @@ function CriterionRow({
           />
           <span className="truncate text-note font-semibold text-u-text">{criterion.name}</span>
           {evidence.trim() && (
-            <Icon d={ICONS.fileText} size={11} className="flex-none text-u-text3" aria-label="Has evidence" />
+            <Icon d={ICONS.fileText} size={11} className="flex-none text-u-text3" aria-label={candidatesWording.text("assessmentTab.hasEvidence")} />
           )}
           {tag && <RowTag tag={tag} />}
         </button>
         <span className="flex w-14 flex-none flex-col items-center">
           <span className={cn("font-mono text-meta font-medium", look.text)}>{criterion.weightInPanel}%</span>
-          <span className="text-eyebrow text-u-text3">in group</span>
+          <span className="text-eyebrow text-u-text3">{candidatesWording.text("assessmentTab.inGroup")}</span>
         </span>
         <ScoreStepper
           name={criterion.name}
@@ -316,21 +330,23 @@ function CriterionRow({
         <div id={bodyId} className="flex flex-col gap-2 border-t border-u-border bg-u-sunken px-3 py-3">
           {criterion.description && (
             <p className="text-note text-u-text2">
-              <span className="font-semibold text-u-text3">Brief criterion: </span>
+              <span className="font-semibold text-u-text3">{`${candidatesWording.text("assessmentTab.briefCriterion")} `}</span>
               {criterion.description}
             </p>
           )}
           <SourceList sources={editor.sourcesOf(key)} />
           {state.kind === "decided" && <DecidedLine decision={state.decision} />}
           <label className="flex flex-col gap-1">
-            <span className="type-micro-label font-mono text-u-text3">Evidence / rationale</span>
+            <span className="type-micro-label font-mono text-u-text3">
+              {candidatesWording.text("assessmentTab.evidenceRationale")}
+            </span>
             <TextArea
               rows={3}
               value={evidence}
               disabled={editor.isAssessing}
               maxLength={MAX_EVIDENCE}
               onChange={(event) => editor.setEvidence(key, event.target.value)}
-              placeholder="What you saw that earns this score — a role, a result, what a referee said…"
+              placeholder={candidatesWording.text("common.whatYouSawThatEarns")}
               className="text-note"
             />
           </label>
@@ -345,7 +361,7 @@ function CriterionRow({
                 onClick={() => editor.setScore(key, null)}
                 className="flex-none text-meta font-medium text-u-text3 hover:text-u-text"
               >
-                Clear score
+                {candidatesWording.text("assessmentTab.clearScore")}
               </button>
             )}
           </div>
@@ -360,23 +376,20 @@ function ReviewBanner({ editor }: { editor: ScorecardEditor }) {
   const pending = editor.pendingDrafts.length;
   const sections = editor.pendingDrafts.filter(isReportDraftKey).length;
   const scores = pending - sections;
-  const parts = [
-    scores > 0 && `${scores} ${scores === 1 ? "score" : "scores"}`,
-    sections > 0 && `${sections} report ${sections === 1 ? "section" : "sections"}`,
-  ].filter(Boolean);
+
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-u-control bg-u-inferred-tint px-3 py-2.5">
       <Icon d={ICONS.sparkle} size={14} className="flex-none text-u-inferred" />
       <span className="min-w-0 flex-1">
         <span className="block text-note font-semibold text-u-text">
-          {pending} AI {pending === 1 ? "draft needs" : "drafts need"} your decision
+          {candidatesWording.text("assessmentTab.aiDraftsNeedYourDecision", { pending })}
         </span>
         <span className="block text-meta text-u-text2">
-          {parts.join(" · ")} · none counts until you keep, change or clear it
+          {candidatesWording.text("assessmentTab.pendingNoneCounts", { scores, sections, both: scores > 0 && sections > 0 ? "yes" : "no" })}
         </span>
       </span>
       <Button size="xs" disabled={editor.isBusy} onClick={editor.openReview}>
-        Review drafts
+        {candidatesWording.text("assessmentTab.reviewDrafts")}
       </Button>
     </div>
   );
@@ -395,7 +408,11 @@ function InsufficientEvidence({ verb }: { verb: "score" | "draft" }) {
 function DecidedLine({ decision }: { decision: AssessmentAiDecision }) {
   return (
     <p className="text-meta text-u-text3">
-      {DECIDED_AS[decision.outcome]} by {decision.decidedByName ?? "Someone"} · {formatInstantDate(decision.decidedAt)}
+      {candidatesWording.text("assessmentTab.decidedAsByDecidedByNameInstantDate", {
+        outcome: decision.outcome,
+        decidedByName: decision.decidedByName ?? "", named: decision.decidedByName ? "yes" : "no",
+        instantDate: formatInstantDate(decision.decidedAt) ?? "",
+      })}
     </p>
   );
 }
@@ -410,12 +427,6 @@ type DraftState =
 
 type RowTagLook = { text: string; tone: "ai" | "quiet" };
 
-const DECIDED_AS: Record<AssessmentAiDecision["outcome"], string> = {
-  kept: "Kept",
-  changed: "Edited",
-  cleared: "Cleared",
-  scored: "Scored",
-};
 
 function criterionStateOf(editor: ScorecardEditor, draftKey: string, key: string, score: number | null): DraftState {
   if (editor.isAiDrafted(key)) return { kind: "draft" };
@@ -443,11 +454,13 @@ function decidedStateOf(editor: ScorecardEditor, draftKey: string): DraftState {
 function tagOf(state: DraftState): RowTagLook | null {
   switch (state.kind) {
     case "draft":
-      return { text: "AI draft", tone: "ai" };
+      return { text: candidatesWording.text("assessmentTab.aiDraft"), tone: "ai" };
     case "changedHere":
-      return { text: `${state.cleared ? "Cleared" : "Edited"} · not saved`, tone: "quiet" };
+      return { text: state.cleared
+        ? candidatesWording.text("assessmentTab.clearedNotSaved")
+        : candidatesWording.text("assessmentTab.editedNotSaved"), tone: "quiet" };
     case "scoredHere":
-      return { text: "Scored · not saved", tone: "quiet" };
+      return { text: candidatesWording.text("assessmentTab.scoredNotSaved"), tone: "quiet" };
     default:
       return null;
   }
@@ -470,7 +483,7 @@ function RowTag({ tag }: { tag: RowTagLook }) {
 function RetiredScores({ criteria, editor }: { criteria: readonly ScorecardCriterion[]; editor: ScorecardEditor }) {
   const [open, setOpen] = useState(() => criteria.some((criterion) => criterion.aiDrafted));
   return (
-    <section aria-label="No longer in the brief" className="border-b border-u-border py-3">
+    <section aria-label={candidatesWording.text("assessmentTab.noLongerInTheBrief")} className="border-b border-u-border py-3">
       <button
         type="button"
         aria-expanded={open}
@@ -478,9 +491,9 @@ function RetiredScores({ criteria, editor }: { criteria: readonly ScorecardCrite
         className="flex w-full items-center gap-1.5 text-start text-note font-medium text-u-text3 hover:text-u-text2"
       >
         <Icon d={ICONS.chevronRight} size={12} className={cn("transition-transform", open && "rotate-90")} />
-        No longer in the brief
+        {candidatesWording.text("assessmentTab.noLongerInTheBrief")}
         <span className="font-mono text-meta">{criteria.length}</span>
-        <span className="ms-auto text-meta">Kept, not counted</span>
+        <span className="ms-auto text-meta">{candidatesWording.text("assessmentTab.keptNotCounted")}</span>
       </button>
       {open && (
         <ul className="mt-2 flex flex-col gap-1.5">
@@ -491,7 +504,7 @@ function RetiredScores({ criteria, editor }: { criteria: readonly ScorecardCrite
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5">
                     <span className="text-u-text2">{criterion.name}</span>
-                    {criterion.aiDrafted && <RowTag tag={{ text: "AI draft", tone: "ai" }} />}
+                    {criterion.aiDrafted && <RowTag tag={{ text: candidatesWording.text("assessmentTab.aiDraft"), tone: "ai" }} />}
                   </span>
                   {criterion.evidence && (
                     <span className="mt-0.5 block text-meta text-u-text3">{criterion.evidence}</span>
@@ -563,7 +576,7 @@ function ReportSections({ editor }: { editor: ScorecardEditor }) {
                     text.trim() ? "bg-u-raised text-u-text2" : "bg-u-signal-tint text-u-signal",
                   )}
                 >
-                  {text.trim() ? "Draft" : "Needs input"}
+                  {text.trim() ? candidatesWording.text("assessmentTab.draft") : candidatesWording.text("assessmentTab.needsInput")}
                 </span>
               )}
             </button>
@@ -595,15 +608,15 @@ function ReportSections({ editor }: { editor: ScorecardEditor }) {
 }
 
 const OUTCOME_LOOK: Record<Exclude<AssessmentAiDecision["outcome"], "scored">, { label: string; ink: string }> = {
-  kept: { label: "Kept", ink: "text-u-direct" },
-  changed: { label: "Changed", ink: "text-u-accent" },
-  cleared: { label: "Cleared", ink: "text-u-text3" },
+  kept: { get label() { return candidatesWording.text("assessmentTab.kept"); }, ink: "text-u-direct" },
+  changed: { get label() { return candidatesWording.text("assessmentTab.changed"); }, ink: "text-u-accent" },
+  cleared: { get label() { return candidatesWording.text("assessmentTab.cleared"); }, ink: "text-u-text3" },
 };
 
 const SECTION_CHANGE: Record<Exclude<AssessmentAiDecision["outcome"], "scored">, string> = {
-  kept: "AI draft → as drafted",
-  changed: "AI draft → rewritten",
-  cleared: "AI draft → removed",
+  get kept() { return candidatesWording.text("assessmentTab.aiDraftAsDrafted"); },
+  get changed() { return candidatesWording.text("assessmentTab.aiDraftRewritten"); },
+  get cleared() { return candidatesWording.text("assessmentTab.aiDraftRemoved"); },
 };
 
 /**
@@ -628,7 +641,7 @@ function AiDecisionsLog({ editor, scorecard }: { editor: ScorecardEditor; scorec
   if (drafted === 0 && !scorecard.aiDraftedAt) return null;
 
   return (
-    <section aria-label="AI decisions" className="mt-3 flex flex-col gap-2 border-t border-u-border py-3">
+    <section aria-label={candidatesWording.text("assessmentTab.aiDecisions")} className="mt-3 flex flex-col gap-2 border-t border-u-border py-3">
       <button
         type="button"
         aria-expanded={open}
@@ -641,9 +654,11 @@ function AiDecisionsLog({ editor, scorecard }: { editor: ScorecardEditor; scorec
           size={12}
           className={cn("flex-none text-u-text3 transition-transform", open && "rotate-90")}
         />
-        <span className="text-note font-semibold text-u-text">AI decisions</span>
+        <span className="text-note font-semibold text-u-text">
+          {candidatesWording.text("assessmentTab.aiDecisions")}
+        </span>
         <span className="text-meta text-u-text3">
-          {decided.size} of {drafted} AI drafts decided
+          {candidatesWording.text("assessmentTab.sizeOfDraftedAiDrafts", { size: decided.size, drafted })}
         </span>
       </button>
       {open && (
@@ -665,7 +680,7 @@ function AiDecisionsLog({ editor, scorecard }: { editor: ScorecardEditor; scorec
               </span>
               {" · "}
               <span className="text-u-text3">
-                {line.decidedByName ?? "Someone"} · {formatShortDate(line.decidedAt)}
+                {line.decidedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} · {formatShortDate(line.decidedAt)}
               </span>
             </div>
           ))}
@@ -685,7 +700,9 @@ function AiDecisionsLog({ editor, scorecard }: { editor: ScorecardEditor; scorec
 
 function criterionChangeOf(line: AssessmentAiDecision): string {
   const ai = line.aiScore ?? "—";
-  return line.outcome === "cleared" ? `AI ${ai} → cleared` : `AI ${ai} → ${line.finalScore ?? "—"}`;
+  return line.outcome === "cleared"
+    ? candidatesWording.text("assessmentTab.aiScoreCleared", { ai })
+    : candidatesWording.text("assessmentTab.aiScoreChanged", { ai, score: line.finalScore ?? "—" });
 }
 
 function StatusChip({
@@ -702,19 +719,23 @@ function StatusChip({
       <span className="flex flex-col items-end gap-0.5">
         <span className="inline-flex items-center gap-1 rounded-sm bg-u-direct-tint px-1.5 py-0.5 text-meta font-medium text-u-direct">
           <Icon d={ICONS.check} size={11} />
-          Reviewed
+          {candidatesWording.text("candidateProfile.reviewed")}
         </span>
         <span className="font-mono text-eyebrow text-u-text3">
-          {scorecard.reviewedByName ?? "Someone"} · {formatInstantDate(scorecard.reviewedAt)}
+          {scorecard.reviewedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} · {formatInstantDate(scorecard.reviewedAt)}
         </span>
       </span>
     );
   }
   return (
     <span className="flex flex-col items-end gap-0.5">
-      <span className="rounded-sm bg-u-inferred-tint px-1.5 py-0.5 text-meta font-medium text-u-inferred">Draft</span>
+      <span className="rounded-sm bg-u-inferred-tint px-1.5 py-0.5 text-meta font-medium text-u-inferred">
+        {candidatesWording.text("assessmentTab.draft")}
+      </span>
       <span className="font-mono text-eyebrow text-u-text3">
-        {isDirty ? "Unsaved changes" : scorecard.updatedAt ? `Saved ${formatInstantDate(scorecard.updatedAt)}` : "Not started"}
+        {isDirty ? candidatesWording.text("assessmentTab.unsavedChanges") : scorecard.updatedAt ? candidatesWording.text("assessmentTab.savedInstantDate", {
+          instantDate: formatInstantDate(scorecard.updatedAt),
+        }) : candidatesWording.text("assessmentTab.notStarted")}
       </span>
     </span>
   );

@@ -1,5 +1,6 @@
 import { Icon, ICONS } from "../../../../components/layout/Icon";
 import { cn } from "../../../../lib/cn";
+import { candidatesWording } from "../../wording";
 
 /**
  * −, the score, +. Unscored reads "—"; the first + lands on `firstScore`, and Clear score takes it back to
@@ -25,12 +26,12 @@ export function ScoreStepper({
     <span className="flex w-28 flex-none justify-center">
       <span
         role="group"
-        aria-label={`Score for ${name}`}
+        aria-label={candidatesWording.text("scoreStepper.scoreForName", { name })}
         className="flex h-7 items-center overflow-hidden rounded-u-control border border-u-border bg-u-surface"
       >
         <button
           type="button"
-          aria-label={`Lower ${name}`}
+          aria-label={candidatesWording.text("scoreStepper.lowerName", { name })}
           disabled={isLocked || score === null || score <= 0}
           onClick={() => score !== null && onChange(score - 1)}
           className={step}
@@ -39,7 +40,7 @@ export function ScoreStepper({
         </button>
         <output
           aria-live="polite"
-          aria-label={`${name} score`}
+          aria-label={candidatesWording.text("scoreStepper.nameScore", { name })}
           className={cn(
             "grid h-full w-9 place-items-center border-x border-u-border font-mono text-note font-semibold",
             isAiDraft ? "bg-u-inferred-tint text-u-inferred" : "text-u-text",
@@ -49,7 +50,7 @@ export function ScoreStepper({
         </output>
         <button
           type="button"
-          aria-label={`Raise ${name}`}
+          aria-label={candidatesWording.text("scoreStepper.raiseName", { name })}
           disabled={isLocked || (score !== null && score >= 10)}
           onClick={() => onChange(score === null ? firstScore : score + 1)}
           className={step}
