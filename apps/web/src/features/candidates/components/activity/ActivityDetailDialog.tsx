@@ -16,6 +16,7 @@ import type { DrawerTab } from "../../lib/drawerTabs";
 import type { ProfileSection } from "../../lib/useProfileSections";
 import {
   actorOf,
+  automationCauseNounOf,
   automationCauseOf,
   doorOf,
   fieldLabel,
@@ -38,6 +39,7 @@ import { ConsentProof } from "../consent/ConsentProof";
 import { ActorFace, EntryKindTile } from "./ActivityVisuals";
 import { formatInstantTime } from "../../../../lib/datetime";
 import { candidatesWording } from "../../wording";
+import { sentenceStart } from "../../../../lib/language/format";
 
 export interface ActivityDestinations {
   onShowNote: (noteId: string) => void;
@@ -783,14 +785,11 @@ function titleOf(entry: PersonTimelineEntry): string {
         projectTitle: entry.projectTitle ?? "", titled: entry.projectTitle ? "yes" : "no",
       });
   }
-  const verb = verbOf(entry);
-  return verb.charAt(0).toUpperCase() + verb.slice(1);
+  return sentenceStart(verbOf(entry));
 }
 
-/** "Dana Aboud's email", "The reply": what set a rule off, as a value rather than the card's "after …" phrase. */
 function causeOf(entry: PersonTimelineEntry): string | null {
-  const cause = automationCauseOf(entry)?.replace(/^after /, "");
-  return cause ? cause.charAt(0).toUpperCase() + cause.slice(1) : null;
+  return automationCauseNounOf(entry);
 }
 
 function Facts({ rows }: { rows: [string, ReactNode | null][] }) {

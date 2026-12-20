@@ -71,7 +71,7 @@ const CALL_FIELDS: Record<string, string> = {
   get bonus() { return candidatesWording.text("compensation.bonus"); },
   get allowances() { return candidatesWording.text("compensation.allowances"); },
   get location() { return candidatesWording.text("poolColumns.location"); },
-  get motivation() { return candidatesWording.text("candidateActivity.motivation"); },
+  get motivation() { return candidatesWording.text("common.motivation"); },
   get expectedPackage() { return candidatesWording.text("compensationSummary.expectedPackage"); },
   get openToRelocate() { return candidatesWording.text("common.openToRelocate"); },
   get task() { return candidatesWording.text("candidateActivity.aTask"); },
@@ -81,11 +81,10 @@ const CALL_FIELDS: Record<string, string> = {
 function callFieldsOf(keys: string | undefined): string | null {
   const labels = (keys ?? "")
     .split(",")
-    .filter((key) => key && key !== "task")
+    .filter(Boolean)
     .map((key) => CALL_FIELDS[key] ?? key);
   return labels.length === 0 ? null : formatList(labels);
 }
-
 
 export function timelineLines(
   entries: readonly PersonTimelineEntry[],
@@ -93,7 +92,7 @@ export function timelineLines(
   { withPerson = false }: { withPerson?: boolean } = {},
 ): TimelineLine[] {
   return entries.map((entry) => {
-    const person = withPerson ? (entry.personName ?? "someone") : null;
+    const person = withPerson ? (entry.personName ?? "") : null;
     const { text, detail } = phraseOf(entry, currentProjectId, person);
     return {
       key: entry.id,
@@ -120,7 +119,7 @@ function phraseOf(
   const { details } = entry;
   const door = details.door ? (DOORS[details.door] ?? null) : null;
   const base = {
-    who: person ? "named" : "none",
+    who: person === null ? "none" : person ? "named" : "someone",
     person: person ?? "",
     place: here ? "here" : entry.projectTitle ? "titled" : "none",
     title: entry.projectTitle ?? "",
@@ -220,7 +219,7 @@ function phraseOf(
       if (details.scope === "BACKGROUND") return { text: say("candidateActivity.aiSuggestedBackground"), detail: null };
       return {
         text: details.scope ? say("candidateActivity.aiAssessedOn") : say("candidateActivity.aiAssessed"),
-        detail: here ? candidatesWording.text("candidateActivity.scoredAgainstThisBrief") : null,
+        detail: here ? candidatesWording.text("common.scoredAgainstThisBrief") : null,
       };
     case "ASSESSMENT_REVIEWED":
       return { text: say("candidateActivity.reviewedAssessmentOn"), detail: null };
@@ -397,8 +396,6 @@ function actorNameOf(entry: PersonTimelineEntry): string {
   return entry.actorName ?? candidatesWording.text("candidateActivity.actorSomeone");
 }
 
-
-
 /**
  * A person's latest line as the Candidates grid's Last activity cell reads it: what was done, without
  * the actor, sentence-cased; and who did it, when — "Today 10:12" or "22 Sep".
@@ -422,7 +419,6 @@ export function shortWhen(isoInstant: string, now: Date = new Date()): string {
   if (day === today) return candidatesWording.text("candidateActivity.todayAt", { time: formatInstantTime(at) ?? "" });
   return day.slice(0, 4) === today.slice(0, 4) ? (formatShortDate(at) ?? "—") : formatDate(at);
 }
-
 
 /** The label the line was written with; an older line carries only one of the seven built-in keys. */
 export function statusLabel(value: string | undefined, snapshot: string | undefined): string {
@@ -449,7 +445,6 @@ const CONSENT_PURPOSES: Record<string, string> = {
 export function consentPurposePhrase(purpose: string | undefined): string {
   return CONSENT_PURPOSES[purpose ?? ""] ?? candidatesWording.text("candidateActivity.consentPurpose");
 }
-
 
 /** A logged call's or message's outcome before its words: "No answer · Rang twice". */
 function noteDetailOf(excerpt: string | null | undefined, outcome: string | null | undefined): string | null {

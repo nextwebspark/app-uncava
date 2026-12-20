@@ -357,7 +357,6 @@ export function freshYesEndOf(months: number, running: string | null | undefined
   return held && held.getTime() > end.getTime() ? held : end;
 }
 
-
 /**
  * A consent line's verb (V280): "recorded consent: all roles", or the person's own answer on their page. A line from
  * before V280 names a purpose and a status instead, and an answer that names neither never reads as a no.
@@ -377,7 +376,6 @@ export function consentAnswerPhraseOf(entry: Pick<PersonTimelineEntry, "details"
     : candidatesWording.text("consentChoice.legacyRecorded", values);
 }
 
-
 /** The mark a consent line draws, by the answer it records. */
 export function answerMarkOf(details: Record<string, string>): ConsentMarkKind {
   if (details.choice === "all_roles") return "all";
@@ -396,7 +394,6 @@ export const CONSENT_FILTER_OPTIONS: readonly { value: PoolConsentFilter; label:
   { value: "asked", get label() { return candidatesWording.text("consentChoice.askedWaiting"); } },
   { value: "declined", get label() { return candidatesWording.text("consentChoice.declined"); } },
 ];
-
 
 /** One line of the popup's history, newest first: every answer, every ask, and an answer that ended on its own. */
 export function consentHistoryLineOf(entry: PersonTimelineEntry): { mark: ConsentMarkKind; line: string } | null {

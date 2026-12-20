@@ -361,7 +361,7 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
             </span>
             <span className="block text-meta text-u-text3">
               {candidatesWording.text("activityItems.documentCategory", { category: preview.category })}
-              {preview.version && ` · Version ${preview.version}`}
+              {preview.version && ` · ${candidatesWording.text("activityItems.documentVersion", { version: preview.version })}`}
             </span>
           </span>
         </span>
