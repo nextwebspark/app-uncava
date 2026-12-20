@@ -36,10 +36,10 @@ export function TranscriptSheet({
   const countsFrom = lines[0]?.at ?? call?.startsAt ?? null;
 
   return createPortal(
-    <Drawer open onClose={onClose} wide label={outreachWording.text("common.transcript")}>
+    <Drawer open onClose={onClose} wide label={outreachWording.text("transcriptSheet.transcript")}>
       <header className="relative border-b border-u-border px-5 pb-3.5 pt-[18px]">
         <PanelCloseButton onClose={onClose} />
-        <div className="pe-10 text-subhead font-semibold">{call ? (call.title ?? outreachWording.text("transcriptSheet.untitled")) : outreachWording.text("common.transcript")}</div>
+        <div className="pe-10 text-subhead font-semibold">{call ? (call.title ?? outreachWording.text("transcriptSheet.untitled")) : outreachWording.text("transcriptSheet.transcript")}</div>
         {call && <div className="mt-0.5 font-mono text-meta text-u-text3">{meetingDayOf(call.startsAt)}</div>}
         <input
           type="search"

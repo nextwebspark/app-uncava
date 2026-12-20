@@ -116,10 +116,10 @@ export function CandidateDetailsPane({
             ))
           )}
         </DetailRow>
-        <DetailRow label={outreachWording.text("common.location")}>{location || <span className="text-u-text3">—</span>}</DetailRow>
+        <DetailRow label={outreachWording.text("candidateDetailsPane.location")}>{location || <span className="text-u-text3">—</span>}</DetailRow>
         {contact.doNotContact && (
           <p className="text-meta font-semibold text-u-offlimits">
-            {outreachWording.text("common.markedDoNotContact")}
+            {outreachWording.text("candidateDetailsPane.markedDoNotContact")}
           </p>
         )}
       </DetailBlock>
@@ -131,7 +131,7 @@ export function CandidateDetailsPane({
         <DetailRow label={outreachWording.text("candidateDetailsPane.firstContacted")} mono>
           {keyDateOf(keyDates.firstContactedAt)}
         </DetailRow>
-        <DetailRow label={outreachWording.text("common.replied")} mono>
+        <DetailRow label={outreachWording.text("candidateDetailsPane.replied")} mono>
           {keyDateOf(keyDates.repliedAt)}
         </DetailRow>
         <DetailRow label={outreachWording.text("candidateDetailsPane.lastUpdated")} mono>
@@ -146,7 +146,7 @@ export function CandidateDetailsPane({
 
       <DetailBlock
         title={outreachWording.text("candidateDetailsPane.currentSequence")}
-        aside={run ? <span className="font-mono text-eyebrow uppercase text-u-text3">{RUN_STATES[run.status].label}</span> : null}
+        aside={run ? <span className="font-mono text-eyebrow text-u-text3">{RUN_STATES[run.status].label.toUpperCase()}</span> : null}
       >
         {run ? (
           <>

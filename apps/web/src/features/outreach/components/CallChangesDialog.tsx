@@ -171,7 +171,7 @@ export function CallChangesDialog({
     });
   };
 
-  const title = answer?.title ?? outreachWording.text("common.recordedCall");
+  const title = answer?.title ?? outreachWording.text("callChangesDialog.recordedCall");
   const subtitle = answer ? `${title} · ${meetingDayOf(answer.startsAt)}` : undefined;
 
   return (
@@ -245,7 +245,7 @@ export function CallChangesDialog({
                   onClick={() => keepAll(false)}
                   className="font-medium text-u-accent hover:underline disabled:opacity-60"
                 >
-                  {outreachWording.text("common.none")}
+                  {outreachWording.text("callChangesDialog.none")}
                 </button>
               </span>
             )}
@@ -346,14 +346,14 @@ function DialogFooter({
     return (
       <>
         <Button variant="secondary" onClick={onClose}>
-          {outreachWording.text("common.close")}
+          {outreachWording.text("callChangesDialog.close")}
         </Button>
         {canRetry && <Button onClick={onRetry}>{outreachWording.text("common.tryAgain")}</Button>}
       </>
     );
   }
   if (phase === "empty") {
-    return <Button onClick={onClose}>{outreachWording.text("common.close")}</Button>;
+    return <Button onClick={onClose}>{outreachWording.text("callChangesDialog.close")}</Button>;
   }
   return (
     <div className="flex w-full items-center justify-end gap-2">
@@ -361,7 +361,7 @@ function DialogFooter({
         {outreachWording.text("callChangesDialog.nothingIsSavedUntilYou")}
       </span>
       <Button variant="secondary" disabled={pending} onClick={onClose}>
-        {outreachWording.text("common.notNow")}
+        {outreachWording.text("callChangesDialog.notNow")}
       </Button>
       <Button loading={pending} onClick={onApply}>
         {applying === 0 ? outreachWording.text("callChangesDialog.skipAll") : outreachWording.text("callChangesDialog.applying", { applying })}

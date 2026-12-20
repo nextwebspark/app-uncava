@@ -7,12 +7,12 @@ type LoggedKind = "call" | "meeting" | "linkedin" | "whatsapp";
 const KINDS: readonly { kind: LoggedKind; label: string; action: string }[] = [
   {
     kind: "call",
-    get label() { return outreachWording.text("common.call"); },
+    get label() { return outreachWording.text("logContactRow.call"); },
     get action() { return outreachWording.text("logContactRow.logCall"); },
   },
   {
     kind: "meeting",
-    get label() { return outreachWording.text("common.meeting"); },
+    get label() { return outreachWording.text("logContactRow.meeting"); },
     get action() { return outreachWording.text("logContactRow.logMeeting"); },
   },
   { kind: "linkedin", label: "LinkedIn", get action() { return outreachWording.text("logContactRow.logLinkedIn"); } },
@@ -55,7 +55,7 @@ export function LogContactRow({
       {onAddNote && (
         <button type="button" onClick={onAddNote} className={LOG_CHIP}>
           <Icon d={ICONS.pencil} size={12} />
-          {outreachWording.text("common.addNote")}
+          {outreachWording.text("logContactRow.addNote")}
         </button>
       )}
     </div>

@@ -384,7 +384,7 @@ function endingOf(run: OutreachRun, steps: readonly OutreachStep[], firstName: s
         tone: "bg-u-signal-tint",
         leadClassName: "text-u-signal",
         lead: outreachWording.text("outreachSection.stoppedLead", {
-          label: run.stopReason ? STOP_NOTES[run.stopReason] : outreachWording.text("common.stopped"),
+          label: run.stopReason ? STOP_NOTES[run.stopReason] : outreachWording.text("outreachSection.stopped"),
           ...dated,
         }),
         rest,
