@@ -1,5 +1,6 @@
 import { Icon, ICONS } from "../layout/Icon";
 import { PAGER_ICON_BUTTON } from "./PaginationBar";
+import { uiWording } from "./wording";
 
 /**
  * The pagination row's full-screen switch, drawn in {@code PaginationBar}'s square-button vocabulary
@@ -12,7 +13,7 @@ export function FullscreenButton({ active, onToggle }: { active: boolean; onTogg
   return (
     <button
       type="button"
-      aria-label="Full screen"
+      aria-label={uiWording.text("fullscreenButton.fullScreen")}
       aria-pressed={active}
       onClick={onToggle}
       className={PAGER_ICON_BUTTON}

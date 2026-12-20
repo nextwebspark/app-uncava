@@ -13,6 +13,7 @@ import {
   formatList,
   formatNumber,
 } from "./language/format";
+import { sharedWording } from "./shared/wording";
 
 /** Tiny display helpers shared across features — the roster, drawers and tables all speak these. */
 
@@ -67,10 +68,10 @@ export function describeDue(
   const days = daysBetween(dayKeyOf(now), dayKeyOf(due));
   const clock = formatInstantTime(due) ?? "";
   if (due.getTime() < now.getTime()) {
-    return { label: days === 0 ? `Overdue · ${clock}` : `Overdue · ${formatInstantDate(due)}`, tone: "overdue" };
+    return { label: days === 0 ? sharedWording.text("format.overdueClock", { clock }) : sharedWording.text("format.overdueInstantDate", { instantDate: formatInstantDate(due) }), tone: "overdue" };
   }
-  if (days === 0) return { label: `Today · ${clock}`, tone: "today" };
-  if (days === 1) return { label: `Tomorrow · ${clock}`, tone: "plain" };
+  if (days === 0) return { label: sharedWording.text("format.todayClock", { clock }), tone: "today" };
+  if (days === 1) return { label: sharedWording.text("format.tomorrowClock", { clock }), tone: "plain" };
   return { label: formatInstantDateTime(due) ?? "", tone: "plain" };
 }
 

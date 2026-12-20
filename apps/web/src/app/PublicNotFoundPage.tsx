@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { AuthLogo, buttonClassName, Card } from "../components/ui";
+import { appShellWording } from "../components/layout/wording";
 
 export function PublicNotFoundPage() {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -14,19 +15,22 @@ export function PublicNotFoundPage() {
       <AuthLogo />
       <Card className="w-[420px] max-w-[94vw] text-center">
         <h1 ref={heading} tabIndex={-1} className="text-title font-semibold leading-tight outline-none">
-          We couldn&rsquo;t find that page
+          {appShellWording.text("publicNotFoundPage.weCouldntFindThatPage")}
         </h1>
         <p className="mb-6 mt-2 text-sm text-u-text2">
-          The address may be mistyped, or the link may be out of date.
+          {appShellWording.text("publicNotFoundPage.theAddressMayBeMistyped")}
         </p>
         <Link to="/login" className={buttonClassName("primary", "w-full")}>
-          Sign in
+          {appShellWording.text("publicNotFoundPage.signIn")}
         </Link>
         <p className="mt-4 text-note text-u-text2">
-          New to Uncava?{" "}
-          <Link to="/signup" className="text-u-accent hover:underline">
-            Create an account
-          </Link>
+          {appShellWording.rich("publicNotFoundPage.newToUncavaCreateAccount", {}, {
+            link: (chunks) => (
+              <Link to="/signup" className="text-u-accent hover:underline">
+                {chunks}
+              </Link>
+            ),
+          })}
         </p>
       </Card>
     </div>

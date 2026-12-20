@@ -16,9 +16,9 @@ const MOST_LISTED = 30;
 type PersonAction = "note" | "call" | "status";
 
 const PERSON_ACTION_TITLES: Record<PersonAction, string> = {
-  note: "Write a note about…",
-  call: "Book a meeting with…",
-  status: "Change the status of…",
+  get note() { return appShellWording.text("positionQuickActions.writeANoteAbout"); },
+  get call() { return appShellWording.text("positionQuickActions.bookAMeetingWith"); },
+  get status() { return appShellWording.text("positionQuickActions.changeTheStatusOf"); },
 };
 
 /**
@@ -61,14 +61,14 @@ export function PositionQuickActions({
     <BottomSheet
       open={open}
       onClose={close}
-      label={picking ? PERSON_ACTION_TITLES[picking] : "Quick actions"}
+      label={picking ? PERSON_ACTION_TITLES[picking] : appShellWording.text("positionQuickActions.quickActions")}
       title={
         picking ? (
           <span className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setPicking(null)}
-              aria-label="Back to quick actions"
+              aria-label={appShellWording.text("positionQuickActions.backToQuickActions")}
               className="-ml-1 grid size-8 place-items-center rounded-full text-u-text2 hover:bg-u-raised"
             >
               <Icon d={ICONS.arrowLeft} size={16} />
@@ -76,7 +76,7 @@ export function PositionQuickActions({
             {PERSON_ACTION_TITLES[picking]}
           </span>
         ) : (
-          "Quick actions"
+          appShellWording.text("positionQuickActions.quickActions")
         )
       }
     >
@@ -86,32 +86,32 @@ export function PositionQuickActions({
         <div className="pb-1">
           <BottomSheetAction
             icon={<Icon d={ICONS.building} size={18} />}
-            label="Add company"
+            label={appShellWording.text("positionQuickActions.addCompany")}
             hint={appShellWording.text("positionQuickActions.fromTheMarketOrTyped")}
             onClick={() => goAdd("company")}
           />
           <BottomSheetAction
             icon={<Icon d={ICONS.userPlus} size={18} />}
-            label="Add executive"
+            label={appShellWording.text("positionQuickActions.addExecutive")}
             hint={appShellWording.text("positionQuickActions.mapSomeoneToThisPosition")}
             onClick={() => goAdd("executive")}
           />
           <div role="separator" className="mx-3 my-1.5 h-px bg-u-border" />
           <BottomSheetAction
             icon={<Icon d={ICONS.pencil} size={18} />}
-            label="Write a note"
+            label={appShellWording.text("positionQuickActions.writeANote")}
             hint={appShellWording.text("positionQuickActions.afterACallAMeeting")}
             onClick={() => setPicking("note")}
           />
           <BottomSheetAction
             icon={<Icon d={ICONS.calendar} size={18} />}
-            label="Book a meeting"
+            label={appShellWording.text("positionQuickActions.bookAMeeting")}
             hint={appShellWording.text("positionQuickActions.pickATimeOnYour")}
             onClick={() => setPicking("call")}
           />
           <BottomSheetAction
             icon={<Icon d={ICONS.pipeline} size={18} />}
-            label="Change status"
+            label={appShellWording.text("positionQuickActions.changeStatus")}
             hint={appShellWording.text("positionQuickActions.moveSomeoneAlongThePipeline")}
             onClick={() => setPicking("status")}
           />
@@ -147,8 +147,8 @@ function ExecutivePicker({ projectId, onPick }: { projectId: string; onPick: (ca
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search name, title or company"
-          aria-label="Search executives"
+          placeholder={appShellWording.text("positionQuickActions.searchNameTitleOrCompany")}
+          aria-label={appShellWording.text("positionQuickActions.searchExecutives")}
           className="h-11 min-w-0 flex-1 bg-transparent text-base text-u-text outline-none placeholder:text-u-text3"
         />
       </label>

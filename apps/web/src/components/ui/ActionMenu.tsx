@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Icon, ICONS } from "../layout/Icon";
 import { Popover } from "./Popover";
+import { uiWording } from "./wording";
 
 /** A row's ⋯: the row stays just the item, and what can be done to it opens here. */
 export function ActionMenu({
@@ -20,7 +21,7 @@ export function ActionMenu({
   return (
     <Popover
       label={label}
-      title="Options"
+      title={uiWording.text("actionMenu.options")}
       align="right"
       placement="auto"
       width={width}

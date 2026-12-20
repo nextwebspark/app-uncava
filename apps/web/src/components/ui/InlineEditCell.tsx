@@ -3,6 +3,7 @@ import { useSubmitShortcut } from "../../lib/useSubmitShortcut";
 import { Icon, ICONS } from "../layout/Icon";
 import { Input } from "./index";
 import { DataGridCell } from "./DataGrid";
+import { uiWording } from "./wording";
 
 /**
  * A grid cell that reads first and edits in place, single-line to fit the fixed 52px row. Explicit Save and Cancel
@@ -72,7 +73,7 @@ export function InlineEditCell({
       <button
         type="button"
         onClick={open}
-        title="Click to edit"
+        title={uiWording.text("inlineEditCell.clickToEdit")}
         className="flex w-full min-w-0 rounded-[4px] text-start transition hover:bg-u-raised"
       >
         <DataGridCell value={value} muted />
@@ -99,8 +100,8 @@ export function InlineEditCell({
           a beat before the click handler below it runs, saving twice or racing the two calls. */}
       <button
         type="button"
-        title="Save"
-        aria-label="Save"
+        title={uiWording.text("inlineEditCell.save")}
+        aria-label={uiWording.text("inlineEditCell.save")}
         disabled={saving || !dirty}
         onMouseDown={(event) => event.preventDefault()}
         onClick={commit}
@@ -110,8 +111,8 @@ export function InlineEditCell({
       </button>
       <button
         type="button"
-        title="Cancel"
-        aria-label="Cancel"
+        title={uiWording.text("inlineEditCell.cancel")}
+        aria-label={uiWording.text("inlineEditCell.cancel")}
         disabled={saving}
         onMouseDown={(event) => event.preventDefault()}
         onClick={cancel}

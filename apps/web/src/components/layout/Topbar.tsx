@@ -18,6 +18,7 @@ import { useSingleFlight } from "../../lib/useSingleFlight";
 import { Icon, ICONS } from "./Icon";
 import { useAccountActions, type AccountAction } from "./useAccountActions";
 import { useDropdownMenu } from "./useDropdownMenu";
+import { appShellWording } from "./wording";
 
 /**
  * The 46px header: the workspace menu on the workspace's own name at the left, the account menu on the avatar at
@@ -79,7 +80,7 @@ export function ProjectBreadcrumb({
       <WorkspaceMenu />
       <span className="hidden items-center gap-2 lg:flex">
         {CRUMB_SEPARATOR}
-        <Link to={positionsHref} className={CRUMB_LINK}>Positions</Link>
+        <Link to={positionsHref} className={CRUMB_LINK}>{appShellWording.text("topbar.positions")}</Link>
       </span>
       <span className="hidden min-w-0 shrink items-center gap-2 sm:flex">
         {CRUMB_SEPARATOR}
@@ -116,7 +117,9 @@ export function SettingsBreadcrumb({ section }: { section: string }) {
       <WorkspaceMenu />
       <span className="hidden items-center gap-2 sm:flex">
         {CRUMB_SEPARATOR}
-        <span className="whitespace-nowrap text-sm font-medium text-u-text2">Settings</span>
+        <span className="whitespace-nowrap text-sm font-medium text-u-text2">
+          {appShellWording.text("topbar.settings")}
+        </span>
       </span>
       {CRUMB_SEPARATOR}
       <span className={CRUMB_HERE}>{section}</span>
@@ -167,8 +170,6 @@ function WorkspaceMenu() {
   const handleAccept = (invitation: PendingInvitation) =>
     moveTo(() => acceptAndSwitch(() => authApi.acceptInvitationById(invitation.id)));
 
-  const invitationCount = invitations.length === 1 ? "1 invitation" : `${invitations.length} invitations`;
-
   return (
     <div className="relative min-w-0 flex-none" ref={menu.rootRef}>
       <button
@@ -176,7 +177,11 @@ function WorkspaceMenu() {
         type="button"
         onClick={menu.toggle}
         {...menu.triggerProps}
-        aria-label={`Workspace: ${workspace.name}${invitations.length > 0 ? ` · ${invitationCount}` : ""}`}
+        aria-label={
+          invitations.length > 0
+            ? appShellWording.text("topbar.workspaceNameInvitations", { name: workspace.name, count: invitations.length })
+            : appShellWording.text("topbar.workspaceName", { name: workspace.name })
+        }
         title={workspace.name}
         className={cn(
           "flex min-w-0 items-center gap-2 rounded-lg hover:bg-u-raised aria-expanded:bg-u-raised",
@@ -209,27 +214,29 @@ function WorkspaceMenu() {
         <div
           ref={menu.menuRef}
           {...menu.menuProps}
-          aria-label="Workspace"
+          aria-label={appShellWording.text("topbar.workspace")}
           className="absolute left-0 top-10 z-[80] w-[min(280px,calc(100vw-24px))] rounded-[10px] border border-u-border-strong bg-u-surface p-1.5 shadow-u-e3"
         >
           <div role="presentation" className="mb-1.5 flex items-center gap-2.5 border-b border-u-border p-2.5">
             <WorkspaceMark workspace={workspace} size={30} />
             <div className="min-w-0">
               <div className="truncate text-body font-semibold">{workspace.name}</div>
-              <div className="text-meta text-u-text3">Current workspace</div>
+              <div className="text-meta text-u-text3">{appShellWording.text("topbar.currentWorkspace")}</div>
             </div>
           </div>
 
           {invitations.length > 0 && (
             <>
-              <MenuHeading>Invitations</MenuHeading>
+              <MenuHeading>{appShellWording.text("topbar.invitations")}</MenuHeading>
               {invitations.map((invitation) => (
                 <MenuItem key={invitation.id} disabled={busy} onClick={() => void handleAccept(invitation)}>
                   <Icon d={ICONS.userPlus} size={15} className="flex-none" />
                   <span className="min-w-0 flex-1 truncate">
                     {invitationLabel(invitation, workspace.id, vocabulary)}
                   </span>
-                  <span className="flex-none text-meta font-medium text-u-accent">Accept</span>
+                  <span className="flex-none text-meta font-medium text-u-accent">
+                    {appShellWording.text("topbar.accept")}
+                  </span>
                 </MenuItem>
               ))}
               <MenuDivider />
@@ -237,7 +244,7 @@ function WorkspaceMenu() {
           )}
           {others.length > 0 && (
             <>
-              <MenuHeading>Switch to</MenuHeading>
+              <MenuHeading>{appShellWording.text("topbar.switchTo")}</MenuHeading>
               {others.map((other) => (
                 <MenuItem key={other.id} disabled={busy} onClick={() => void handleSwitch(other)}>
                   <WorkspaceMark workspace={other} size={20} />
@@ -251,23 +258,23 @@ function WorkspaceMenu() {
           {isAdmin && (
             <MenuItem onClick={() => go("/settings/general")}>
               <Icon d={ICONS.settings} size={15} className="flex-none" />
-              Workspace settings
+              {appShellWording.text("topbar.workspaceSettings")}
             </MenuItem>
           )}
           {isStaff && (
             <MenuItem onClick={() => go("/team")}>
               <Icon d={ICONS.members} size={15} className="flex-none" />
-              Team
+              {appShellWording.text("topbar.team")}
             </MenuItem>
           )}
           <MenuItem onClick={() => go("/settings/workspaces")}>
             <Icon d={ICONS.allProjects} size={15} className="flex-none" />
-            Manage workspaces
+            {appShellWording.text("topbar.manageWorkspaces")}
           </MenuItem>
           {isStaff && (
             <MenuItem onClick={() => go("/settings/workspaces?create=1")}>
               <Icon d={ICONS.plus} size={15} className="flex-none" />
-              Create workspace
+              {appShellWording.text("topbar.createWorkspace")}
             </MenuItem>
           )}
         </div>
@@ -303,7 +310,7 @@ function AccountMenu() {
         type="button"
         onClick={menu.toggle}
         {...menu.triggerProps}
-        aria-label={`Account: ${user.fullName}`}
+        aria-label={appShellWording.text("topbar.accountFullName", { fullName: user.fullName })}
         className="flex rounded-full outline-offset-2 hover:ring-2 hover:ring-u-border-strong focus-visible:outline-2 focus-visible:outline-u-accent aria-expanded:ring-2 aria-expanded:ring-u-border-strong"
       >
         <Avatar id={user.id} name={user.fullName} src={user.avatarUrl} />
@@ -313,7 +320,7 @@ function AccountMenu() {
         <div
           ref={menu.menuRef}
           {...menu.menuProps}
-          aria-label="Account"
+          aria-label={appShellWording.text("topbar.account")}
           className="absolute right-0 top-10 z-[80] w-[min(260px,calc(100vw-24px))] rounded-[10px] border border-u-border-strong bg-u-surface p-1.5 shadow-u-e3"
         >
           <div role="presentation" className="mb-1.5 border-b border-u-border p-2.5">
@@ -331,7 +338,7 @@ function AccountMenu() {
                 <Icon d={action.icon} size={15} className="flex-none" />
                 <span className="flex-1">{action.label}</span>
                 {action.checked !== undefined && (
-                  <span aria-hidden="true" className="text-meta text-u-text3">{action.checked ? "On" : "Off"}</span>
+                  <span aria-hidden="true" className="text-meta text-u-text3">{action.checked ? appShellWording.text("topbar.on") : appShellWording.text("topbar.off")}</span>
                 )}
                 {action.key === "extension" && (
                   <Icon d={ICONS.externalLink} size={12} className="flex-none text-u-text3" />
@@ -340,7 +347,9 @@ function AccountMenu() {
                   <kbd aria-hidden="true" className="font-mono text-meta text-u-text3">?</kbd>
                 )}
                 {action.key === "platform" && (
-                  <span aria-hidden="true" className="text-meta text-u-text3">Uncava staff</span>
+                  <span aria-hidden="true" className="text-meta text-u-text3">
+                    {appShellWording.text("topbar.uncavaStaff")}
+                  </span>
                 )}
               </MenuItem>
             </Fragment>
@@ -358,8 +367,8 @@ function HelpButton() {
     <button
       type="button"
       onClick={() => openHelp()}
-      aria-label={hasUnseenNews ? "Help — something new to read" : "Help"}
-      title="Help (?)"
+      aria-label={hasUnseenNews ? appShellWording.text("topbar.helpSomethingNewToRead") : appShellWording.text("topbar.help")}
+      title={appShellWording.text("topbar.help2")}
       className="relative grid size-8 flex-none place-items-center rounded-full text-u-text2 transition hover:bg-u-raised hover:text-u-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-u-accent"
     >
       <Icon d={ICONS.help} size={17} />

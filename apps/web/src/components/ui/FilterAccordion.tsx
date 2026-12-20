@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Icon, ICONS } from "../layout/Icon";
 import { cn } from "../../lib/cn";
 import { SelectionPill } from "./SelectionPill";
+import { uiWording } from "./wording";
 
 export interface SelectedTag {
   value: string;
@@ -64,7 +65,7 @@ export function FilterAccordion({
           {summarised && (
             <button
               type="button"
-              aria-label={`Clear ${label}`}
+              aria-label={uiWording.text("filterAccordion.clearLabel", { label })}
               onClick={(event) => {
                 event.stopPropagation();
                 onReset();
@@ -88,7 +89,7 @@ export function FilterAccordion({
               }}
               className="flex-none px-1 py-[2px] font-sans text-[11px] font-semibold text-u-text3 transition hover:text-u-text"
             >
-              Reset
+              {uiWording.text("filterAccordion.reset")}
             </button>
           )}
           <Icon

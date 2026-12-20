@@ -2,6 +2,7 @@ import { Link, matchPath } from "react-router-dom";
 import { cn } from "../../../lib/cn";
 import { Icon, ICONS } from "../Icon";
 import { MOBILE_MORE_ID } from "./MobileMoreSheet";
+import { appShellWording } from "../wording";
 
 export interface MobileTab {
   to: string;
@@ -37,7 +38,7 @@ export function MobileTabBar({
 
   return (
     <nav
-      aria-label="Quick navigation"
+      aria-label={appShellWording.text("mobileTabBar.quickNavigation")}
       data-mobile-nav=""
       className="fixed inset-x-0 bottom-0 z-[85] border-t border-u-border-strong bg-u-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
@@ -50,7 +51,7 @@ export function MobileTabBar({
             <button
               type="button"
               onClick={onQuickAction}
-              aria-label="Quick actions"
+              aria-label={appShellWording.text("mobileTabBar.quickActions")}
               className="grid size-12 -translate-y-2 place-items-center rounded-full bg-u-accent text-u-bg shadow-u-e3 transition active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-u-accent"
             >
               <Icon d={ICONS.plus} size={22} />
@@ -69,7 +70,7 @@ export function MobileTabBar({
             className={cn(tabClass(false), moreOpen && "text-u-text")}
           >
             <Icon d={ICONS.menu} size={20} />
-            <span>More</span>
+            <span>{appShellWording.text("mobileTabBar.more")}</span>
           </button>
         </li>
       </ul>

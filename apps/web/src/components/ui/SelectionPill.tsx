@@ -1,5 +1,6 @@
 import { Icon, ICONS } from "../layout/Icon";
 import { cn } from "../../lib/cn";
+import { uiWording } from "./wording";
 
 type PillTone = "accent" | "offlimits";
 
@@ -29,7 +30,7 @@ export function SelectionPill({
       {onRemove && (
         <button
           type="button"
-          aria-label={`Remove ${label}`}
+          aria-label={uiWording.text("selectionPill.removeLabel", { label })}
           onClick={(event) => {
             // The pill row sits inside headers that are themselves the open/close control.
             event.stopPropagation();

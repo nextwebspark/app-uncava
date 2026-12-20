@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { cn } from "../../lib/cn";
 import { formatDate } from "../../lib/format";
 import { Icon, ICONS } from "../layout/Icon";
+import { uiWording } from "./wording";
 
 /**
  * A date field that displays the mockups' "15 Sep 2026" shape instead of the browser's dd/mm/yyyy.
@@ -51,7 +52,7 @@ export function DateInput({
       )}
     >
       <span className={value ? "text-u-text" : "text-u-text3"}>
-        {value ? formatDate(value) : "Select date"}
+        {value ? formatDate(value) : uiWording.text("dateInput.selectDate")}
       </span>
       <Icon d={ICONS.calendar} size={14} className="text-u-text3" />
       <input

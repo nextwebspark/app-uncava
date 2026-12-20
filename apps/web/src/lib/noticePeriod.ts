@@ -1,3 +1,4 @@
+import { sharedWording } from "./shared/wording";
 /**
  * The five notice periods, one vocabulary for the brief (`noticeValue` + `noticeUnit`) and a candidate (the label).
  * Neither column is narrowed to them: a value outside stays offered as recorded. `None` is a claim (starts now), not
@@ -7,18 +8,18 @@
 export type NoticeUnit = "DAYS" | "WEEKS" | "MONTHS";
 
 export const NOTICE_UNIT_LABELS: Record<NoticeUnit, string> = {
-  MONTHS: "Months",
-  WEEKS: "Weeks",
-  DAYS: "Days",
+  get MONTHS() { return sharedWording.text("noticePeriod.months"); },
+  get WEEKS() { return sharedWording.text("noticePeriod.weeks"); },
+  get DAYS() { return sharedWording.text("noticePeriod.days"); },
 };
 
 /** The label is the candidate contract's stored value; the months are the brief's own count. */
 export const NOTICE_PERIODS: { label: string; months: number }[] = [
-  { label: "None", months: 0 },
-  { label: "1 month", months: 1 },
-  { label: "2 months", months: 2 },
-  { label: "3 months", months: 3 },
-  { label: "6 months", months: 6 },
+  { get label() { return sharedWording.text("noticePeriod.none"); }, months: 0 },
+  { get label() { return sharedWording.text("noticePeriod.month"); }, months: 1 },
+  { get label() { return sharedWording.text("noticePeriod.months2"); }, months: 2 },
+  { get label() { return sharedWording.text("noticePeriod.months3"); }, months: 3 },
+  { get label() { return sharedWording.text("noticePeriod.months4"); }, months: 6 },
 ];
 
 export const NOTICE_PERIOD_LABELS = NOTICE_PERIODS.map((period) => period.label);
@@ -54,5 +55,5 @@ export function noticePairLabel(value: number, unit: NoticeUnit): string {
 /** The compensation section's one-line summary. "None notice" is not a sentence. */
 export function noticeSummaryOf(label: string | null): string | null {
   if (!label) return null;
-  return label === "None" ? "No notice period" : `${label} notice`;
+  return label === "None" ? sharedWording.text("noticePeriod.noNoticePeriod") : sharedWording.text("noticePeriod.labelNotice", { label });
 }

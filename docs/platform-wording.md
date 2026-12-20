@@ -3,7 +3,8 @@
 Platform → Wording lets Uncava's super admins refine the English people read without a release: an error, a toast,
 an empty state, a page's description or help text, a dialog's explanation, a banner, a system email's paragraph,
 and a confidential report's labels. Buttons, tabs, nav items, column headers, field labels, pills and placeholders
-stay in code. It is a section of the platform console (`docs/platform-console.md`), above every tenant and inside
+are never offered here: they are catalogued as `control` texts for translators only (`docs/languages.md`), and the
+API never loads them. It is a section of the platform console (`docs/platform-console.md`), above every tenant and inside
 none. Mockup: `../uncava-design/PlatformWording.dc.html`.
 
 ## What is rewordable, and what is not yet
@@ -79,8 +80,8 @@ none. Mockup: `../uncava-design/PlatformWording.dc.html`.
   on its next render. `useWording` is for a screen that must redraw the moment an edit arrives (the Wording console).
   Template values print as a template literal would; a JSX value that would draw nothing (`null`) is passed as `""`.
 - **Moving a feature's text** is mechanical (one PR per group of features): every toast, and every sentence drawn
-  inside a component. A control's words stay in code (titles, headings, labels, aria-labels, options, buttons, links,
-  pills), and so do a timeline's phrases. A string read at module level is left until its constant becomes something
+  inside a component. A control's words (titles, headings, labels, aria-labels, options, buttons, links, pills) now
+  move too, as kind `control`, so they can be translated (`docs/languages.md`); a timeline's phrases stay in code. A string read at module level is left until its constant becomes something
   read at render, since it would never see a published edit; text split by markup (`<b>`) stays where it is. A
   sentence a value completes in code (`1 person` / `{n} people`, a title or `the position`) becomes one whole text per
   case, so an editor never rewords around a word chosen in code; a count with its noun (`3 parts`) stays one

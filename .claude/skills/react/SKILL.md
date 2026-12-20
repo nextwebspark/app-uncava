@@ -139,7 +139,11 @@ Position, the workspace's own unit and contact words from `useWorkspaceVocabular
 A sentence a screen shows (a toast, an error, an empty state, a description, help, a dialog's body, a banner) goes in
 the feature's `wording.ts` through `defineWording` and is drawn with `useWording`, so Platform → Wording can reword it
 (`docs/platform-wording.md`); then `npm run wording:catalogue`. `src/lib/wordingRatchet.test.ts` fails when a screen
-gains long hard-coded English. Buttons, labels, placeholders and titles stay in the component.
+gains long hard-coded English. A control's own words (a button, a label, a placeholder, a title, an option, a column)
+go there too, as kind `control`: translated with the release, never offered in Platform → Wording. A module-level
+table's text is a getter, read at render, since a text read at import is English before the reader's language loads;
+a count's noun is an ICU plural (`{count, plural, one {# change} other {# changes}}`), never a ternary on `=== 1`.
+`src/lib/language/englishRatchet.test.ts` counts every word still written in code, and counts only go down.
 
 ## Traps this codebase has already fallen into
 

@@ -1,6 +1,27 @@
 {
   "entries": [
     {
+      "key": "appShell.leaveGuard.leaveAnyway",
+      "page": "App shell",
+      "area": "Leave guard",
+      "kind": "control",
+      "text": "Leave anyway"
+    },
+    {
+      "key": "appShell.leaveGuard.leaveWithoutSaving",
+      "page": "App shell",
+      "area": "Leave guard",
+      "kind": "control",
+      "text": "Leave without saving?"
+    },
+    {
+      "key": "appShell.leaveGuard.stayOnThisPage",
+      "page": "App shell",
+      "area": "Leave guard",
+      "kind": "control",
+      "text": "Stay on this page"
+    },
+    {
       "key": "appShell.leaveGuard.yourLastChangeHasntBeen",
       "page": "App shell",
       "area": "Leave guard",
@@ -8,11 +29,193 @@
       "text": "Your last change hasn't been saved. If you leave now, it will be lost."
     },
     {
+      "key": "appShell.mobileMoreSheet.account",
+      "page": "App shell",
+      "area": "Mobile more sheet",
+      "kind": "control",
+      "text": "Account"
+    },
+    {
+      "key": "appShell.mobileMoreSheet.allScreens",
+      "page": "App shell",
+      "area": "Mobile more sheet",
+      "kind": "control",
+      "text": "All screens"
+    },
+    {
+      "key": "appShell.mobileMoreSheet.appVersionWhatsNew",
+      "page": "App shell",
+      "area": "Mobile more sheet",
+      "kind": "control",
+      "text": "{appVersion} · What's new"
+    },
+    {
+      "key": "appShell.mobileMoreSheet.close",
+      "page": "App shell",
+      "area": "Mobile more sheet",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "appShell.mobileMoreSheet.more",
+      "page": "App shell",
+      "area": "Mobile more sheet",
+      "kind": "control",
+      "text": "More"
+    },
+    {
+      "key": "appShell.mobileTabBar.more",
+      "page": "App shell",
+      "area": "Mobile tab bar",
+      "kind": "control",
+      "text": "More"
+    },
+    {
+      "key": "appShell.mobileTabBar.quickActions",
+      "page": "App shell",
+      "area": "Mobile tab bar",
+      "kind": "control",
+      "text": "Quick actions"
+    },
+    {
+      "key": "appShell.mobileTabBar.quickNavigation",
+      "page": "App shell",
+      "area": "Mobile tab bar",
+      "kind": "control",
+      "text": "Quick navigation"
+    },
+    {
+      "key": "appShell.mobileTabs.brief",
+      "page": "App shell",
+      "area": "Mobile tabs",
+      "kind": "control",
+      "text": "Brief"
+    },
+    {
+      "key": "appShell.mobileTabs.candidates",
+      "page": "App shell",
+      "area": "Mobile tabs",
+      "kind": "control",
+      "text": "Candidates"
+    },
+    {
+      "key": "appShell.mobileTabs.companies",
+      "page": "App shell",
+      "area": "Mobile tabs",
+      "kind": "control",
+      "text": "Companies"
+    },
+    {
+      "key": "appShell.mobileTabs.dashboard",
+      "page": "App shell",
+      "area": "Mobile tabs",
+      "kind": "control",
+      "text": "Dashboard"
+    },
+    {
+      "key": "appShell.mobileTabs.home",
+      "page": "App shell",
+      "area": "Mobile tabs",
+      "kind": "control",
+      "text": "Home"
+    },
+    {
+      "key": "appShell.mobileTabs.outreach",
+      "page": "App shell",
+      "area": "Mobile tabs",
+      "kind": "control",
+      "text": "Outreach"
+    },
+    {
+      "key": "appShell.mobileTabs.positions",
+      "page": "App shell",
+      "area": "Mobile tabs",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "appShell.mobileTabs.tasks",
+      "page": "App shell",
+      "area": "Mobile tabs",
+      "kind": "control",
+      "text": "Tasks"
+    },
+    {
+      "key": "appShell.notFoundPage.goToHome",
+      "page": "App shell",
+      "area": "Not found page",
+      "kind": "control",
+      "text": "Go to Home"
+    },
+    {
+      "key": "appShell.notFoundPage.theAddressMayBeMistyped",
+      "page": "App shell",
+      "area": "Not found page",
+      "kind": "description",
+      "text": "The address may be mistyped, the link may be out of date, or it may point somewhere you don't have access to."
+    },
+    {
+      "key": "appShell.notFoundPage.weCouldntOpenThatPage",
+      "page": "App shell",
+      "area": "Not found page",
+      "kind": "description",
+      "text": "We couldn't open that page"
+    },
+    {
+      "key": "appShell.positionQuickActions.addCompany",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Add company"
+    },
+    {
+      "key": "appShell.positionQuickActions.addExecutive",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Add executive"
+    },
+    {
       "key": "appShell.positionQuickActions.afterACallAMeeting",
       "page": "App shell",
       "area": "Position quick actions",
       "kind": "help",
       "text": "After a call, a meeting, an email"
+    },
+    {
+      "key": "appShell.positionQuickActions.backToQuickActions",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Back to quick actions"
+    },
+    {
+      "key": "appShell.positionQuickActions.bookAMeeting",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Book a meeting"
+    },
+    {
+      "key": "appShell.positionQuickActions.bookAMeetingWith",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Book a meeting with…"
+    },
+    {
+      "key": "appShell.positionQuickActions.changeStatus",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Change status"
+    },
+    {
+      "key": "appShell.positionQuickActions.changeTheStatusOf",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Change the status of…"
     },
     {
       "key": "appShell.positionQuickActions.fromTheMarketOrTyped",
@@ -64,11 +267,46 @@
       "text": "Pick a time on your calendar"
     },
     {
+      "key": "appShell.positionQuickActions.quickActions",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Quick actions"
+    },
+    {
+      "key": "appShell.positionQuickActions.searchExecutives",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Search executives"
+    },
+    {
+      "key": "appShell.positionQuickActions.searchNameTitleOrCompany",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Search name, title or company"
+    },
+    {
       "key": "appShell.positionQuickActions.weCouldntLoadThisPositions",
       "page": "App shell",
       "area": "Position quick actions",
       "kind": "error",
       "text": "We couldn't load this position's executives."
+    },
+    {
+      "key": "appShell.positionQuickActions.writeANote",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Write a note"
+    },
+    {
+      "key": "appShell.positionQuickActions.writeANoteAbout",
+      "page": "App shell",
+      "area": "Position quick actions",
+      "kind": "control",
+      "text": "Write a note about…"
     },
     {
       "key": "appShell.projectLayout.archivedToast",
@@ -78,11 +316,606 @@
       "text": "{positionTitle} archived"
     },
     {
+      "key": "appShell.projectLayout.backToLabel",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Back to {label}"
+    },
+    {
+      "key": "appShell.projectLayout.brief",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Brief"
+    },
+    {
+      "key": "appShell.projectLayout.dashboard",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Dashboard"
+    },
+    {
+      "key": "appShell.projectLayout.engage",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Engage"
+    },
+    {
       "key": "appShell.projectLayout.itMayHaveBeenDeleted",
       "page": "App shell",
       "area": "Project layout",
       "kind": "description",
       "text": "It may have been deleted, or you may not be on its team. Ask the mandate's lead if you think you should have access."
+    },
+    {
+      "key": "appShell.projectLayout.marketMapping",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Market mapping"
+    },
+    {
+      "key": "appShell.projectLayout.outreach",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Outreach"
+    },
+    {
+      "key": "appShell.projectLayout.position",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
+      "key": "appShell.projectLayout.project",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Project"
+    },
+    {
+      "key": "appShell.projectLayout.strategy",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Strategy"
+    },
+    {
+      "key": "appShell.projectLayout.teamAccess",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "Team & access"
+    },
+    {
+      "key": "appShell.projectLayout.weCouldntOpenThatPosition",
+      "page": "App shell",
+      "area": "Project layout",
+      "kind": "control",
+      "text": "We couldn't open that position"
+    },
+    {
+      "key": "appShell.publicNotFoundPage.newToUncavaCreateAccount",
+      "page": "App shell",
+      "area": "Public not found page",
+      "kind": "control",
+      "text": "New to Uncava? <link>Create an account</link>"
+    },
+    {
+      "key": "appShell.publicNotFoundPage.signIn",
+      "page": "App shell",
+      "area": "Public not found page",
+      "kind": "control",
+      "text": "Sign in"
+    },
+    {
+      "key": "appShell.publicNotFoundPage.theAddressMayBeMistyped",
+      "page": "App shell",
+      "area": "Public not found page",
+      "kind": "description",
+      "text": "The address may be mistyped, or the link may be out of date."
+    },
+    {
+      "key": "appShell.publicNotFoundPage.weCouldntFindThatPage",
+      "page": "App shell",
+      "area": "Public not found page",
+      "kind": "control",
+      "text": "We couldn’t find that page"
+    },
+    {
+      "key": "appShell.routes.loading",
+      "page": "App shell",
+      "area": "Routes",
+      "kind": "control",
+      "text": "Loading"
+    },
+    {
+      "key": "appShell.settingsLayout.backToWorkspace",
+      "page": "App shell",
+      "area": "Settings layout",
+      "kind": "control",
+      "text": "Back to workspace"
+    },
+    {
+      "key": "appShell.settingsLayout.settings",
+      "page": "App shell",
+      "area": "Settings layout",
+      "kind": "control",
+      "text": "Settings"
+    },
+    {
+      "key": "appShell.settingsLayout.workspace",
+      "page": "App shell",
+      "area": "Settings layout",
+      "kind": "control",
+      "text": "Workspace"
+    },
+    {
+      "key": "appShell.settingsLayout.yourAccount",
+      "page": "App shell",
+      "area": "Settings layout",
+      "kind": "control",
+      "text": "Your account"
+    },
+    {
+      "key": "appShell.settingsSections.apiKeys",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "API keys"
+    },
+    {
+      "key": "appShell.settingsSections.availability",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Availability"
+    },
+    {
+      "key": "appShell.settingsSections.billing",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Billing"
+    },
+    {
+      "key": "appShell.settingsSections.candidateTags",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Candidate tags"
+    },
+    {
+      "key": "appShell.settingsSections.confidentialReports",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Confidential reports"
+    },
+    {
+      "key": "appShell.settingsSections.confidentialReportTemplates",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Confidential report templates"
+    },
+    {
+      "key": "appShell.settingsSections.connectedAiApps",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Connected AI apps"
+    },
+    {
+      "key": "appShell.settingsSections.dataRetention",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Data & retention"
+    },
+    {
+      "key": "appShell.settingsSections.emailSignature",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Email signature"
+    },
+    {
+      "key": "appShell.settingsSections.emailTemplates",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Email templates"
+    },
+    {
+      "key": "appShell.settingsSections.general",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "General"
+    },
+    {
+      "key": "appShell.settingsSections.integrations",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Integrations"
+    },
+    {
+      "key": "appShell.settingsSections.meetingsEmail",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Meetings & email"
+    },
+    {
+      "key": "appShell.settingsSections.notifications",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Notifications"
+    },
+    {
+      "key": "appShell.settingsSections.opensTheTeamPageOutside",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "description",
+      "text": "Opens the Team page, outside Settings"
+    },
+    {
+      "key": "appShell.settingsSections.pipelineStages",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Pipeline stages"
+    },
+    {
+      "key": "appShell.settingsSections.profile",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Profile"
+    },
+    {
+      "key": "appShell.settingsSections.security",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Security"
+    },
+    {
+      "key": "appShell.settingsSections.taskPresets",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Task presets"
+    },
+    {
+      "key": "appShell.settingsSections.team",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Team"
+    },
+    {
+      "key": "appShell.settingsSections.templates",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Templates"
+    },
+    {
+      "key": "appShell.settingsSections.webhooks",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Webhooks"
+    },
+    {
+      "key": "appShell.settingsSections.workspaces",
+      "page": "App shell",
+      "area": "Settings sections",
+      "kind": "control",
+      "text": "Workspaces"
+    },
+    {
+      "key": "appShell.sidebar.appVersionWhatsNew",
+      "page": "App shell",
+      "area": "Sidebar",
+      "kind": "control",
+      "text": "{appVersion} · What's new"
+    },
+    {
+      "key": "appShell.sidebar.collapse",
+      "page": "App shell",
+      "area": "Sidebar",
+      "kind": "control",
+      "text": "Collapse"
+    },
+    {
+      "key": "appShell.sidebar.collapseSidebar",
+      "page": "App shell",
+      "area": "Sidebar",
+      "kind": "control",
+      "text": "Collapse sidebar"
+    },
+    {
+      "key": "appShell.sidebar.expandSidebar",
+      "page": "App shell",
+      "area": "Sidebar",
+      "kind": "control",
+      "text": "Expand sidebar"
+    },
+    {
+      "key": "appShell.sidebar.main",
+      "page": "App shell",
+      "area": "Sidebar",
+      "kind": "control",
+      "text": "Main"
+    },
+    {
+      "key": "appShell.sidebar.whatsNew",
+      "page": "App shell",
+      "area": "Sidebar",
+      "kind": "control",
+      "text": "What's new"
+    },
+    {
+      "key": "appShell.topbar.accept",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Accept"
+    },
+    {
+      "key": "appShell.topbar.account",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Account"
+    },
+    {
+      "key": "appShell.topbar.accountFullName",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Account: {fullName}"
+    },
+    {
+      "key": "appShell.topbar.createWorkspace",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Create workspace"
+    },
+    {
+      "key": "appShell.topbar.currentWorkspace",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Current workspace"
+    },
+    {
+      "key": "appShell.topbar.help",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Help"
+    },
+    {
+      "key": "appShell.topbar.help2",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Help (?)"
+    },
+    {
+      "key": "appShell.topbar.helpSomethingNewToRead",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Help — something new to read"
+    },
+    {
+      "key": "appShell.topbar.invitations",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Invitations"
+    },
+    {
+      "key": "appShell.topbar.manageWorkspaces",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Manage workspaces"
+    },
+    {
+      "key": "appShell.topbar.off",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Off"
+    },
+    {
+      "key": "appShell.topbar.on",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "On"
+    },
+    {
+      "key": "appShell.topbar.positions",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "appShell.topbar.settings",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Settings"
+    },
+    {
+      "key": "appShell.topbar.switchTo",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Switch to"
+    },
+    {
+      "key": "appShell.topbar.team",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Team"
+    },
+    {
+      "key": "appShell.topbar.uncavaStaff",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Uncava staff"
+    },
+    {
+      "key": "appShell.topbar.workspace",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Workspace"
+    },
+    {
+      "key": "appShell.topbar.workspaceName",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Workspace: {name}"
+    },
+    {
+      "key": "appShell.topbar.workspaceNameInvitations",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Workspace: {name} · {count, plural, one {# invitation} other {# invitations}}"
+    },
+    {
+      "key": "appShell.topbar.workspaceSettings",
+      "page": "App shell",
+      "area": "Topbar",
+      "kind": "control",
+      "text": "Workspace settings"
+    },
+    {
+      "key": "appShell.useAccountActions.connectChromeExtension",
+      "page": "App shell",
+      "area": "Account actions",
+      "kind": "control",
+      "text": "Connect Chrome extension"
+    },
+    {
+      "key": "appShell.useAccountActions.darkMode",
+      "page": "App shell",
+      "area": "Account actions",
+      "kind": "control",
+      "text": "Dark mode"
+    },
+    {
+      "key": "appShell.useAccountActions.getChromeExtension",
+      "page": "App shell",
+      "area": "Account actions",
+      "kind": "control",
+      "text": "Get Chrome extension"
+    },
+    {
+      "key": "appShell.useAccountActions.helpShortcuts",
+      "page": "App shell",
+      "area": "Account actions",
+      "kind": "control",
+      "text": "Help & shortcuts"
+    },
+    {
+      "key": "appShell.useAccountActions.platform",
+      "page": "App shell",
+      "area": "Account actions",
+      "kind": "control",
+      "text": "Platform"
+    },
+    {
+      "key": "appShell.useAccountActions.security",
+      "page": "App shell",
+      "area": "Account actions",
+      "kind": "control",
+      "text": "Security"
+    },
+    {
+      "key": "appShell.useAccountActions.signOut",
+      "page": "App shell",
+      "area": "Account actions",
+      "kind": "control",
+      "text": "Sign out"
+    },
+    {
+      "key": "appShell.useAccountActions.yourProfile",
+      "page": "App shell",
+      "area": "Account actions",
+      "kind": "control",
+      "text": "Your profile"
+    },
+    {
+      "key": "appShell.workspaceLayout.candidates",
+      "page": "App shell",
+      "area": "Workspace layout",
+      "kind": "control",
+      "text": "Candidates"
+    },
+    {
+      "key": "appShell.workspaceLayout.dashboards",
+      "page": "App shell",
+      "area": "Workspace layout",
+      "kind": "control",
+      "text": "Dashboards"
+    },
+    {
+      "key": "appShell.workspaceLayout.home",
+      "page": "App shell",
+      "area": "Workspace layout",
+      "kind": "control",
+      "text": "Home"
+    },
+    {
+      "key": "appShell.workspaceLayout.positions",
+      "page": "App shell",
+      "area": "Workspace layout",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "appShell.workspaceLayout.settings",
+      "page": "App shell",
+      "area": "Workspace layout",
+      "kind": "control",
+      "text": "Settings"
+    },
+    {
+      "key": "appShell.workspaceLayout.team",
+      "page": "App shell",
+      "area": "Workspace layout",
+      "kind": "control",
+      "text": "Team"
+    },
+    {
+      "key": "appShell.workspaceLayout.workspace",
+      "page": "App shell",
+      "area": "Workspace layout",
+      "kind": "control",
+      "text": "Workspace"
     },
     {
       "key": "assistant.assistantChangesCard.aWayOutNeedsIts",
@@ -12097,6 +12930,454 @@
       "text": "Firm persona saved"
     },
     {
+      "key": "shared.format.overdueClock",
+      "page": "Across the app",
+      "area": "Format",
+      "kind": "control",
+      "text": "Overdue · {clock}"
+    },
+    {
+      "key": "shared.format.overdueInstantDate",
+      "page": "Across the app",
+      "area": "Format",
+      "kind": "control",
+      "text": "Overdue · {instantDate}"
+    },
+    {
+      "key": "shared.format.todayClock",
+      "page": "Across the app",
+      "area": "Format",
+      "kind": "control",
+      "text": "Today · {clock}"
+    },
+    {
+      "key": "shared.format.tomorrowClock",
+      "page": "Across the app",
+      "area": "Format",
+      "kind": "control",
+      "text": "Tomorrow · {clock}"
+    },
+    {
+      "key": "shared.formFields.labelMustBeANumber",
+      "page": "Across the app",
+      "area": "Form fields",
+      "kind": "error",
+      "text": "{label} must be a number"
+    },
+    {
+      "key": "shared.formFields.labelMustBeAWhole",
+      "page": "Across the app",
+      "area": "Form fields",
+      "kind": "error",
+      "text": "{label} must be a whole number"
+    },
+    {
+      "key": "shared.formFields.labelMustBeOrGreater",
+      "page": "Across the app",
+      "area": "Form fields",
+      "kind": "error",
+      "text": "{label} must be 0 or greater"
+    },
+    {
+      "key": "shared.formFields.thatLabelDoesNotLook",
+      "page": "Across the app",
+      "area": "Form fields",
+      "kind": "error",
+      "text": "That {label} does not look like a web address"
+    },
+    {
+      "key": "shared.formFields.thatLabelLooksLikeA",
+      "page": "Across the app",
+      "area": "Form fields",
+      "kind": "error",
+      "text": "That {label} looks like a typo"
+    },
+    {
+      "key": "shared.languageSwitcher.languageLabel",
+      "page": "Across the app",
+      "area": "Language switcher",
+      "kind": "control",
+      "text": "Language: {label}"
+    },
+    {
+      "key": "shared.noticePeriod.days",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "Days"
+    },
+    {
+      "key": "shared.noticePeriod.labelNotice",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "{label} notice"
+    },
+    {
+      "key": "shared.noticePeriod.month",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "1 month"
+    },
+    {
+      "key": "shared.noticePeriod.months",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "Months"
+    },
+    {
+      "key": "shared.noticePeriod.months2",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "2 months"
+    },
+    {
+      "key": "shared.noticePeriod.months3",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "3 months"
+    },
+    {
+      "key": "shared.noticePeriod.months4",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "6 months"
+    },
+    {
+      "key": "shared.noticePeriod.none",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "None"
+    },
+    {
+      "key": "shared.noticePeriod.noNoticePeriod",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "No notice period"
+    },
+    {
+      "key": "shared.noticePeriod.weeks",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "Weeks"
+    },
+    {
+      "key": "shared.seniority.board",
+      "page": "Across the app",
+      "area": "Seniority",
+      "kind": "control",
+      "text": "Board"
+    },
+    {
+      "key": "shared.seniority.cSuite",
+      "page": "Across the app",
+      "area": "Seniority",
+      "kind": "control",
+      "text": "C-Suite"
+    },
+    {
+      "key": "shared.timeZones.amman",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Amman"
+    },
+    {
+      "key": "shared.timeZones.anchorage",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Anchorage"
+    },
+    {
+      "key": "shared.timeZones.athens",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Athens"
+    },
+    {
+      "key": "shared.timeZones.auckland",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Auckland"
+    },
+    {
+      "key": "shared.timeZones.baghdad",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Baghdad"
+    },
+    {
+      "key": "shared.timeZones.bangkok",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Bangkok"
+    },
+    {
+      "key": "shared.timeZones.beijingShanghai",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Beijing, Shanghai"
+    },
+    {
+      "key": "shared.timeZones.beirut",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Beirut"
+    },
+    {
+      "key": "shared.timeZones.berlin",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Berlin"
+    },
+    {
+      "key": "shared.timeZones.cairo",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Cairo"
+    },
+    {
+      "key": "shared.timeZones.casablanca",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Casablanca"
+    },
+    {
+      "key": "shared.timeZones.centralTimeChicago",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Central Time (Chicago)"
+    },
+    {
+      "key": "shared.timeZones.coordinatedUniversalTime",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Coordinated Universal Time"
+    },
+    {
+      "key": "shared.timeZones.dhaka",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Dhaka"
+    },
+    {
+      "key": "shared.timeZones.doha",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Doha"
+    },
+    {
+      "key": "shared.timeZones.dubaiAbuDhabi",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Dubai, Abu Dhabi"
+    },
+    {
+      "key": "shared.timeZones.easternTimeNewYork",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Eastern Time (New York)"
+    },
+    {
+      "key": "shared.timeZones.hongKong",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Hong Kong"
+    },
+    {
+      "key": "shared.timeZones.honolulu",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Honolulu"
+    },
+    {
+      "key": "shared.timeZones.istanbul",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Istanbul"
+    },
+    {
+      "key": "shared.timeZones.johannesburg",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Johannesburg"
+    },
+    {
+      "key": "shared.timeZones.karachi",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Karachi"
+    },
+    {
+      "key": "shared.timeZones.kuwaitCity",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Kuwait City"
+    },
+    {
+      "key": "shared.timeZones.lagos",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Lagos"
+    },
+    {
+      "key": "shared.timeZones.london",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "London"
+    },
+    {
+      "key": "shared.timeZones.manama",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Manama"
+    },
+    {
+      "key": "shared.timeZones.mexicoCity",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Mexico City"
+    },
+    {
+      "key": "shared.timeZones.moscow",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Moscow"
+    },
+    {
+      "key": "shared.timeZones.mountainTimeDenver",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Mountain Time (Denver)"
+    },
+    {
+      "key": "shared.timeZones.mumbaiNewDelhi",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Mumbai, New Delhi"
+    },
+    {
+      "key": "shared.timeZones.muscat",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Muscat"
+    },
+    {
+      "key": "shared.timeZones.nairobi",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Nairobi"
+    },
+    {
+      "key": "shared.timeZones.pacificTimeLosAngeles",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Pacific Time (Los Angeles)"
+    },
+    {
+      "key": "shared.timeZones.paris",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Paris"
+    },
+    {
+      "key": "shared.timeZones.perth",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Perth"
+    },
+    {
+      "key": "shared.timeZones.riyadhJeddah",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Riyadh, Jeddah"
+    },
+    {
+      "key": "shared.timeZones.seoul",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Seoul"
+    },
+    {
+      "key": "shared.timeZones.singapore",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Singapore"
+    },
+    {
+      "key": "shared.timeZones.sOPaulo",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "São Paulo"
+    },
+    {
+      "key": "shared.timeZones.sydney",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Sydney"
+    },
+    {
+      "key": "shared.timeZones.tehran",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Tehran"
+    },
+    {
+      "key": "shared.timeZones.tokyo",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "Tokyo"
+    },
+    {
       "key": "signatures.layoutSketch.writeItYourOwnWay",
       "page": "Email signatures",
       "area": "Layout sketch",
@@ -13796,6 +15077,664 @@
       "area": "Templates list",
       "kind": "error",
       "text": "The templates could not be loaded. Refresh to try again."
+    },
+    {
+      "key": "ui.actionMenu.options",
+      "page": "Shared controls",
+      "area": "Action menu",
+      "kind": "control",
+      "text": "Options"
+    },
+    {
+      "key": "ui.badge.archived",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Archived"
+    },
+    {
+      "key": "ui.badge.atRisk",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "At risk"
+    },
+    {
+      "key": "ui.badge.brief",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Brief"
+    },
+    {
+      "key": "ui.badge.closed",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Closed"
+    },
+    {
+      "key": "ui.badge.complete",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Complete"
+    },
+    {
+      "key": "ui.badge.mapping",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Mapping"
+    },
+    {
+      "key": "ui.badge.offTrack",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Off track"
+    },
+    {
+      "key": "ui.badge.onTrack",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "On track"
+    },
+    {
+      "key": "ui.badge.outreachLive",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Outreach live"
+    },
+    {
+      "key": "ui.badge.shortlistDelivered",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Shortlist delivered"
+    },
+    {
+      "key": "ui.badge.universe",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Universe"
+    },
+    {
+      "key": "ui.badge.universeLocked",
+      "page": "Shared controls",
+      "area": "Badge",
+      "kind": "control",
+      "text": "Universe locked"
+    },
+    {
+      "key": "ui.columnPicker.columns",
+      "page": "Shared controls",
+      "area": "Column picker",
+      "kind": "control",
+      "text": "Columns"
+    },
+    {
+      "key": "ui.columnPicker.hiddenCountHidden",
+      "page": "Shared controls",
+      "area": "Column picker",
+      "kind": "control",
+      "text": "{hiddenCount} hidden"
+    },
+    {
+      "key": "ui.columnPicker.resetToDefault",
+      "page": "Shared controls",
+      "area": "Column picker",
+      "kind": "control",
+      "text": "Reset to default"
+    },
+    {
+      "key": "ui.companyDrawerHeader.nothingRecordedAboutWhereIt",
+      "page": "Shared controls",
+      "area": "Company drawer header",
+      "kind": "description",
+      "text": "Nothing recorded about where it sits"
+    },
+    {
+      "key": "ui.companyLink.companyNameOnLabel",
+      "page": "Shared controls",
+      "area": "Company link",
+      "kind": "control",
+      "text": "{companyName} on {label}"
+    },
+    {
+      "key": "ui.companyLink.linkedIn",
+      "page": "Shared controls",
+      "area": "Company link",
+      "kind": "control",
+      "text": "LinkedIn"
+    },
+    {
+      "key": "ui.companyLink.website",
+      "page": "Shared controls",
+      "area": "Company link",
+      "kind": "control",
+      "text": "website"
+    },
+    {
+      "key": "ui.countryField.countries",
+      "page": "Shared controls",
+      "area": "Country field",
+      "kind": "control",
+      "text": "countries"
+    },
+    {
+      "key": "ui.countryField.unitedArabEmirates",
+      "page": "Shared controls",
+      "area": "Country field",
+      "kind": "control",
+      "text": "United Arab Emirates"
+    },
+    {
+      "key": "ui.currencySelect.noCurrencyMatches",
+      "page": "Shared controls",
+      "area": "Currency select",
+      "kind": "control",
+      "text": "No currency matches"
+    },
+    {
+      "key": "ui.currencySelect.notSet",
+      "page": "Shared controls",
+      "area": "Currency select",
+      "kind": "control",
+      "text": "Not set"
+    },
+    {
+      "key": "ui.currencySelect.searchByCodeOrName",
+      "page": "Shared controls",
+      "area": "Currency select",
+      "kind": "control",
+      "text": "Search by code or name"
+    },
+    {
+      "key": "ui.currencySelect.searchLabel",
+      "page": "Shared controls",
+      "area": "Currency select",
+      "kind": "control",
+      "text": "Search {label}"
+    },
+    {
+      "key": "ui.dataGrid.clear",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Clear"
+    },
+    {
+      "key": "ui.dataGrid.clearSelection",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Clear selection"
+    },
+    {
+      "key": "ui.dataGrid.deleteColumn",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Delete column"
+    },
+    {
+      "key": "ui.dataGrid.editField",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Edit field"
+    },
+    {
+      "key": "ui.dataGrid.filterBy",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Filter by"
+    },
+    {
+      "key": "ui.dataGrid.freezeColumn",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Freeze column"
+    },
+    {
+      "key": "ui.dataGrid.hideColumn",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Hide column"
+    },
+    {
+      "key": "ui.dataGrid.moveLeft",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Move left"
+    },
+    {
+      "key": "ui.dataGrid.moveRight",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Move right"
+    },
+    {
+      "key": "ui.dataGrid.newOld",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "New → Old"
+    },
+    {
+      "key": "ui.dataGrid.oldNew",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Old → New"
+    },
+    {
+      "key": "ui.dataGrid.resizeTitleColumn",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Resize {title} column"
+    },
+    {
+      "key": "ui.dataGrid.sortAscending",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Sort ascending"
+    },
+    {
+      "key": "ui.dataGrid.sortDescending",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Sort descending"
+    },
+    {
+      "key": "ui.dataGrid.titleColumnMenu",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "{title} column menu"
+    },
+    {
+      "key": "ui.dataGrid.titleMovedToColumnValue",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "description",
+      "text": "{title} moved to column {value} of {nextCount}"
+    },
+    {
+      "key": "ui.dataGrid.unfreezeColumn",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "Unfreeze column"
+    },
+    {
+      "key": "ui.dateInput.selectDate",
+      "page": "Shared controls",
+      "area": "Date input",
+      "kind": "control",
+      "text": "Select date"
+    },
+    {
+      "key": "ui.facetCombobox.clearNoun",
+      "page": "Shared controls",
+      "area": "Facet combobox",
+      "kind": "control",
+      "text": "Clear {noun}"
+    },
+    {
+      "key": "ui.facetCombobox.hideNoun",
+      "page": "Shared controls",
+      "area": "Facet combobox",
+      "kind": "control",
+      "text": "Hide {noun}"
+    },
+    {
+      "key": "ui.facetCombobox.noNounMatchThat",
+      "page": "Shared controls",
+      "area": "Facet combobox",
+      "kind": "description",
+      "text": "No {noun} match that."
+    },
+    {
+      "key": "ui.facetCombobox.searchNoun",
+      "page": "Shared controls",
+      "area": "Facet combobox",
+      "kind": "control",
+      "text": "Search {noun}…"
+    },
+    {
+      "key": "ui.facetCombobox.showNoun",
+      "page": "Shared controls",
+      "area": "Facet combobox",
+      "kind": "control",
+      "text": "Show {noun}"
+    },
+    {
+      "key": "ui.filterAccordion.clearLabel",
+      "page": "Shared controls",
+      "area": "Filter accordion",
+      "kind": "control",
+      "text": "Clear {label}"
+    },
+    {
+      "key": "ui.filterAccordion.reset",
+      "page": "Shared controls",
+      "area": "Filter accordion",
+      "kind": "control",
+      "text": "Reset"
+    },
+    {
+      "key": "ui.filterRail.hideFilters",
+      "page": "Shared controls",
+      "area": "Filter rail",
+      "kind": "control",
+      "text": "Hide Filters"
+    },
+    {
+      "key": "ui.filterRail.hideLabel",
+      "page": "Shared controls",
+      "area": "Filter rail",
+      "kind": "control",
+      "text": "Hide {label}"
+    },
+    {
+      "key": "ui.filterRail.showFilters",
+      "page": "Shared controls",
+      "area": "Filter rail",
+      "kind": "control",
+      "text": "Show Filters"
+    },
+    {
+      "key": "ui.fullscreenButton.fullScreen",
+      "page": "Shared controls",
+      "area": "Fullscreen button",
+      "kind": "control",
+      "text": "Full screen"
+    },
+    {
+      "key": "ui.gridFilters.addFilter",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Add filter"
+    },
+    {
+      "key": "ui.gridFilters.choose",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Choose…"
+    },
+    {
+      "key": "ui.gridFilters.chooseAColumnToFilter",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Choose a column to filter"
+    },
+    {
+      "key": "ui.gridFilters.clearAll",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Clear all"
+    },
+    {
+      "key": "ui.gridFilters.clearAllFilters",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Clear all filters"
+    },
+    {
+      "key": "ui.gridFilters.clearFilter",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Clear filter"
+    },
+    {
+      "key": "ui.gridFilters.contains",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "contains"
+    },
+    {
+      "key": "ui.gridFilters.filter",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Filter"
+    },
+    {
+      "key": "ui.gridFilters.filterCountApplied",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Filter, {count} applied"
+    },
+    {
+      "key": "ui.gridFilters.filters",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Filters"
+    },
+    {
+      "key": "ui.gridFilters.isAnyOf",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "is any of"
+    },
+    {
+      "key": "ui.gridFilters.labelValues",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "{label} values"
+    },
+    {
+      "key": "ui.gridFilters.noFiltersApplied",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "description",
+      "text": "No filters applied."
+    },
+    {
+      "key": "ui.gridFilters.noMatch",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "No match"
+    },
+    {
+      "key": "ui.gridFilters.removeLabelFilter",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Remove {label} filter"
+    },
+    {
+      "key": "ui.gridFilters.search",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Search…"
+    },
+    {
+      "key": "ui.gridFilters.searchLabelOptions",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Search {label} options"
+    },
+    {
+      "key": "ui.index.uncava",
+      "page": "Shared controls",
+      "area": "Index",
+      "kind": "control",
+      "text": "Uncava"
+    },
+    {
+      "key": "ui.inlineEditCell.cancel",
+      "page": "Shared controls",
+      "area": "Inline edit cell",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "ui.inlineEditCell.clickToEdit",
+      "page": "Shared controls",
+      "area": "Inline edit cell",
+      "kind": "control",
+      "text": "Click to edit"
+    },
+    {
+      "key": "ui.inlineEditCell.save",
+      "page": "Shared controls",
+      "area": "Inline edit cell",
+      "kind": "control",
+      "text": "Save"
+    },
+    {
+      "key": "ui.listboxSelect.searchLabel",
+      "page": "Shared controls",
+      "area": "Listbox select",
+      "kind": "control",
+      "text": "Search {label}"
+    },
+    {
+      "key": "ui.paginationBar.firstLastOfTotalCount",
+      "page": "Shared controls",
+      "area": "Pagination bar",
+      "kind": "control",
+      "text": "{first} - {last} of {totalCount}"
+    },
+    {
+      "key": "ui.paginationBar.nextPage",
+      "page": "Shared controls",
+      "area": "Pagination bar",
+      "kind": "control",
+      "text": "Next page"
+    },
+    {
+      "key": "ui.paginationBar.previousPage",
+      "page": "Shared controls",
+      "area": "Pagination bar",
+      "kind": "control",
+      "text": "Previous page"
+    },
+    {
+      "key": "ui.paginationBar.results",
+      "page": "Shared controls",
+      "area": "Pagination bar",
+      "kind": "control",
+      "text": "0 results"
+    },
+    {
+      "key": "ui.paginationBar.rowsPerPage",
+      "page": "Shared controls",
+      "area": "Pagination bar",
+      "kind": "control",
+      "text": "Rows per page"
+    },
+    {
+      "key": "ui.panelCloseButton.close",
+      "page": "Shared controls",
+      "area": "Panel close button",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "ui.selectionActionBar.clearSelection",
+      "page": "Shared controls",
+      "area": "Selection action bar",
+      "kind": "control",
+      "text": "Clear selection"
+    },
+    {
+      "key": "ui.selectionActionBar.clearSelectionEsc",
+      "page": "Shared controls",
+      "area": "Selection action bar",
+      "kind": "control",
+      "text": "Clear selection (Esc)"
+    },
+    {
+      "key": "ui.selectionActionBar.countSelected",
+      "page": "Shared controls",
+      "area": "Selection action bar",
+      "kind": "control",
+      "text": "<count>{count}</count> selected"
+    },
+    {
+      "key": "ui.selectionActionBar.countValueSelected",
+      "page": "Shared controls",
+      "area": "Selection action bar",
+      "kind": "control",
+      "text": "{count} {value} selected"
+    },
+    {
+      "key": "ui.selectionPill.removeLabel",
+      "page": "Shared controls",
+      "area": "Selection pill",
+      "kind": "control",
+      "text": "Remove {label}"
+    },
+    {
+      "key": "ui.skeleton.loading",
+      "page": "Shared controls",
+      "area": "Skeleton",
+      "kind": "control",
+      "text": "Loading"
+    },
+    {
+      "key": "ui.tagListInput.removeValue",
+      "page": "Shared controls",
+      "area": "Tag list input",
+      "kind": "control",
+      "text": "Remove {value}"
+    },
+    {
+      "key": "ui.toast.dismiss",
+      "page": "Shared controls",
+      "area": "Toast",
+      "kind": "control",
+      "text": "Dismiss"
+    },
+    {
+      "key": "ui.toast.retry",
+      "page": "Shared controls",
+      "area": "Toast",
+      "kind": "control",
+      "text": "Retry"
+    },
+    {
+      "key": "ui.toast.undo",
+      "page": "Shared controls",
+      "area": "Toast",
+      "kind": "control",
+      "text": "Undo"
+    },
+    {
+      "key": "ui.toolbar.clearSearch",
+      "page": "Shared controls",
+      "area": "Toolbar",
+      "kind": "control",
+      "text": "Clear search"
     },
     {
       "key": "units.agencyClientView.clientSavedToast",

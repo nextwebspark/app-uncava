@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { Icon, ICONS } from "../components/layout/Icon";
 import { WorkspaceShell } from "../components/layout/WorkspaceLayout";
 import { Button, EmptyState } from "../components/ui";
+import { appShellWording } from "../components/layout/wording";
 
 /**
  * Where an unknown URL and an unreadable project id both land, rendered in the shell rather than
@@ -10,8 +11,8 @@ import { Button, EmptyState } from "../components/ui";
  * the copy names neither cause: from here the app cannot tell "gone" from "not yours".
  */
 export function NotFoundPage({
-  title = "We couldn't open that page",
-  body = "The address may be mistyped, the link may be out of date, or it may point somewhere you don't have access to.",
+  title = appShellWording.text("notFoundPage.weCouldntOpenThatPage"),
+  body = appShellWording.text("notFoundPage.theAddressMayBeMistyped"),
 }: {
   title?: string;
   body?: string;
@@ -22,7 +23,7 @@ export function NotFoundPage({
     <WorkspaceShell>
       <EmptyState icon={<Icon d={ICONS.search} size={24} />} title={title} body={body}>
         <Button variant="secondary" onClick={() => navigate("/")}>
-          Go to Home
+          {appShellWording.text("notFoundPage.goToHome")}
         </Button>
       </EmptyState>
     </WorkspaceShell>

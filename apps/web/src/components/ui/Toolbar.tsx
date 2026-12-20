@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Icon, ICONS } from "../layout/Icon";
 import { cn } from "../../lib/cn";
 import { SegmentedControl } from "./SegmentedControl";
+import { uiWording } from "./wording";
 
 /**
  * The toolbar row Strategy, In universe and Outreach share: view switch, search, controls, actions pushed right. One
@@ -152,7 +153,7 @@ export function ToolbarSearch({
         <button
           type="button"
           onClick={() => onChange("")}
-          aria-label="Clear search"
+          aria-label={uiWording.text("toolbar.clearSearch")}
           className="grid size-5 flex-none place-items-center rounded text-u-text3 hover:bg-u-raised hover:text-u-text"
         >
           <Icon d={ICONS.close} size={12} />

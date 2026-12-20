@@ -7,6 +7,7 @@ import type {
   TextareaHTMLAttributes,
 } from "react";
 import { cn } from "../../lib/cn";
+import { uiWording } from "./wording";
 
 export { Avatar } from "./Avatar";
 export { AvatarStack, type StackedPerson } from "./AvatarStack";
@@ -267,7 +268,9 @@ export function Logo() {
   return (
     <div className="flex animate-fade-up items-center gap-3.5">
       <AppIcon className="h-12" />
-      <span className="font-brand text-[16px] font-normal uppercase tracking-[0.38em] text-u-text">Uncava</span>
+      <span className="font-brand text-[16px] font-normal uppercase tracking-[0.38em] text-u-text">
+        {uiWording.text("index.uncava")}
+      </span>
     </div>
   );
 }
@@ -277,7 +280,9 @@ export function AuthLogo() {
   return (
     <div className="flex animate-fade-up items-center gap-3.5">
       <AppIcon className="h-14" />
-      <span className="font-brand text-[19px] font-normal uppercase tracking-[0.38em] text-u-text">Uncava</span>
+      <span className="font-brand text-[19px] font-normal uppercase tracking-[0.38em] text-u-text">
+        {uiWording.text("index.uncava")}
+      </span>
     </div>
   );
 }

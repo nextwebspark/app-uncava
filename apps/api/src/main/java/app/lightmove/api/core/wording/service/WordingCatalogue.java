@@ -25,7 +25,10 @@ import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
-/** Every editable text as this release shipped it ({@code wording/*.catalogue.json}); a duplicated key fails boot. */
+/**
+ * Every editable text as this release shipped it ({@code wording/*.catalogue.json}); a duplicated key fails boot. A
+ * control's words are catalogued for translators only: they are never loaded, so nothing offers or overrides them.
+ */
 @Component
 public class WordingCatalogue {
 
@@ -42,7 +45,7 @@ public class WordingCatalogue {
         Map<String, Pattern> words = new LinkedHashMap<>();
         for (Resource resource : resources()) {
             WordingCatalogueFile file = parse(json, resource);
-            file.entries().forEach(fileEntry -> {
+            file.entries().stream().filter(WordingCatalogue::isRewordable).forEach(fileEntry -> {
                 WordingEntry entry = entryOf(fileEntry);
                 if (read.putIfAbsent(entry.key(), entry) != null) {
                     throw new IllegalStateException("Wording key " + entry.key() + " is catalogued twice");
@@ -100,6 +103,10 @@ public class WordingCatalogue {
         } catch (IOException | JacksonException unreadable) {
             throw new IllegalStateException("Could not read " + resource.getDescription(), unreadable);
         }
+    }
+
+    private static boolean isRewordable(WordingCatalogueFileEntry file) {
+        return !WordingKind.CONTROL.getValue().equals(file.kind());
     }
 
     private static WordingEntry entryOf(WordingCatalogueFileEntry file) {

@@ -16,6 +16,7 @@ import {
   type SettingsGroupLabel,
 } from "./settingsSections";
 import { SettingsBreadcrumb } from "./Topbar";
+import { appShellWording } from "./wording";
 
 /**
  * The settings pages that are a grid rather than a form. They take the whole main area with a definite
@@ -34,7 +35,7 @@ export function SettingsLayout() {
 
   const visible = visibleSettingsSections(user, { billing });
   const groups: SidebarGroup[] = GROUP_ORDER.map((group) => ({
-    label: group,
+    label: GROUP_LABELS[group],
     items: visible
       .filter((section) => section.group === group)
       .map(({ to, label, icon, leavesShell }): SidebarItem => ({ to, label, icon, leavesShell })),
@@ -46,9 +47,9 @@ export function SettingsLayout() {
     <AppShell
       breadcrumb={<SettingsBreadcrumb section={section?.title ?? section?.label ?? "Settings"} />}
       navGroups={groups}
-      navBackLink={{ to: "/", label: "Back to workspace", icon: ICONS.back }}
+      navBackLink={{ to: "/", label: appShellWording.text("settingsLayout.backToWorkspace"), icon: ICONS.back }}
       mobileTabs={workspaceTabs(isPureClient(user?.workspace?.roles ?? []))}
-      mobileTitle="Settings"
+      mobileTitle={appShellWording.text("settingsLayout.settings")}
       contentClassName={
         GRID_PAGES.has(pathname)
           ? "flex h-full w-full flex-col"
@@ -71,6 +72,11 @@ function isWide(pathname: string): boolean {
 }
 
 const GROUP_ORDER: SettingsGroupLabel[] = ["Your account", "Workspace"];
+
+const GROUP_LABELS: Record<SettingsGroupLabel, string> = {
+  get "Your account"() { return appShellWording.text("settingsLayout.yourAccount"); },
+  get Workspace() { return appShellWording.text("settingsLayout.workspace"); },
+};
 
 /** `/settings` itself: the section this person last had open, or the one their role most likely came for. */
 export function SettingsLanding() {

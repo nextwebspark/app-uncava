@@ -3,6 +3,7 @@ import { cn } from "../../lib/cn";
 import { CompanyLinks } from "./CompanyLink";
 import { CompanyLogo } from "./CompanyLogo";
 import { PanelCloseButton } from "./PanelCloseButton";
+import { uiWording } from "./wording";
 
 /**
  * The top of every company panel: mark, name, its two links, a line of context, and whatever badges
@@ -61,7 +62,7 @@ export function CompanyDrawerHeader({
             {badges}
           </div>
           <p className="mt-1 font-mono text-[11.5px] text-u-text3">
-            {context.filter(Boolean).join(" · ") || "Nothing recorded about where it sits"}
+            {context.filter(Boolean).join(" · ") || uiWording.text("companyDrawerHeader.nothingRecordedAboutWhereIt")}
           </p>
           {byline && <div className="mt-2">{byline}</div>}
           {action && <div className="mt-3">{action}</div>}

@@ -12,6 +12,7 @@ import {
 import { FilterCheckRow } from "./FilterCheckRow";
 import { Popover } from "./Popover";
 import { TOOLBAR_GHOST, ToolbarLabel } from "./Toolbar";
+import { uiWording } from "./wording";
 
 /** Past this many options a checkbox list gets a search box of its own. */
 const CHECK_SEARCH_THRESHOLD = 8;
@@ -77,7 +78,7 @@ function TextFilterInput({
             filter.onChange("");
             inputRef.current?.focus();
           }}
-          aria-label="Clear filter"
+          aria-label={uiWording.text("gridFilters.clearFilter")}
           className="absolute end-1 top-1/2 grid size-5 -translate-y-1/2 flex-none place-items-center rounded text-u-text3 hover:bg-u-raised hover:text-u-text"
         >
           <Icon d={ICONS.close} size={12} />
@@ -106,8 +107,8 @@ function CheckFilterList({ filter }: { filter: DataGridCheckFilter }) {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search…"
-          aria-label={`Search ${filter.label} options`}
+          placeholder={uiWording.text("gridFilters.search")}
+          aria-label={uiWording.text("gridFilters.searchLabelOptions", { label: filter.label })}
           className={FILTER_INPUT}
         />
       )}
@@ -122,7 +123,9 @@ function CheckFilterList({ filter }: { filter: DataGridCheckFilter }) {
             />
           </div>
         ))}
-        {options.length === 0 && <span className="px-1 py-1.5 font-sans text-[12px] text-u-text3">No match</span>}
+        {options.length === 0 && <span className="px-1 py-1.5 font-sans text-[12px] text-u-text3">
+          {uiWording.text("gridFilters.noMatch")}
+        </span>}
       </div>
     </div>
   );
@@ -146,11 +149,11 @@ function FilterPanelRow({
       <div className="grid grid-cols-[88px_64px_minmax(0,1fr)_28px] items-center gap-1.5">
         <span className="truncate font-sans text-[12.5px] font-medium text-u-text">{filter.label}</span>
         <span className="truncate font-sans text-[12px] text-u-text3">
-          {filter.kind === "check" ? "is any of" : "contains"}
+          {filter.kind === "check" ? uiWording.text("gridFilters.isAnyOf") : uiWording.text("gridFilters.contains")}
         </span>
         {filter.kind === "check" ? (
           <Popover
-            label={`${filter.label} values`}
+            label={uiWording.text("gridFilters.labelValues", { label: filter.label })}
             hasPopup="listbox"
             placement="auto"
             width="trigger"
@@ -159,7 +162,7 @@ function FilterPanelRow({
             trigger={(open) => (
               <>
                 <span className={cn("truncate", filter.selected.length === 0 && "text-u-text3")}>
-                  {filter.selected.length > 0 ? filterSummary(filter) : "Choose…"}
+                  {filter.selected.length > 0 ? filterSummary(filter) : uiWording.text("gridFilters.choose")}
                 </span>
                 <Icon
                   d={ICONS.chevronDown}
@@ -176,7 +179,7 @@ function FilterPanelRow({
         )}
         <button
           type="button"
-          aria-label={`Remove ${filter.label} filter`}
+          aria-label={uiWording.text("gridFilters.removeLabelFilter", { label: filter.label })}
           onClick={onRemove}
           className="grid size-7 place-items-center rounded-[6px] text-u-text3 transition hover:bg-u-raised hover:text-u-text"
         >
@@ -196,7 +199,7 @@ function AddFilterMenu({
   onAdd: (id: string) => void;
 }) {
   return (
-    <div role="group" aria-label="Choose a column to filter" className="mx-1.5 flex flex-col rounded-[6px] border border-u-border bg-u-bg p-1">
+    <div role="group" aria-label={uiWording.text("gridFilters.chooseAColumnToFilter")} className="mx-1.5 flex flex-col rounded-[6px] border border-u-border bg-u-bg p-1">
       {columns.map(([id, filter]) => (
         <button
           key={id}
@@ -274,15 +277,15 @@ export function GridFilterButton({
 
   const popover = (
     <Popover
-      label={count > 0 ? `Filter, ${count} applied` : "Filter"}
-      title="Filter"
+      label={count > 0 ? uiWording.text("gridFilters.filterCountApplied", { count }) : uiWording.text("gridFilters.filter")}
+      title={uiWording.text("gridFilters.filter")}
       align="left"
       width={440}
       hasPopup="dialog"
       trigger={() => (
         <>
           <Icon d={ICONS.filter} size={14} className="flex-none" />
-          <ToolbarLabel>Filter</ToolbarLabel>
+          <ToolbarLabel>{uiWording.text("gridFilters.filter")}</ToolbarLabel>
           {count > 0 && (
             <span className="grid h-[18px] min-w-[18px] place-items-center rounded-[4px] bg-u-accent-solid px-[5px] font-sans text-[11px] font-bold text-white">
               {count}
@@ -299,12 +302,16 @@ export function GridFilterButton({
       {(close) => (
         <div className="flex flex-col gap-1">
           <div className="flex items-baseline justify-between gap-3 px-1.5 pb-1 pt-1">
-            <span className="font-sans text-[13px] font-semibold text-u-text">Filters</span>
+            <span className="font-sans text-[13px] font-semibold text-u-text">
+              {uiWording.text("gridFilters.filters")}
+            </span>
             {count > 0 && resultLabel && <span className="font-mono text-[11px] text-u-text3">{resultLabel}</span>}
           </div>
 
           {shown.length === 0 ? (
-            <p className="px-1.5 py-2 font-sans text-[12.5px] text-u-text3">No filters applied.</p>
+            <p className="px-1.5 py-2 font-sans text-[12.5px] text-u-text3">
+              {uiWording.text("gridFilters.noFiltersApplied")}
+            </p>
           ) : (
             <ul className="flex flex-col gap-1.5 px-1.5">
               {shown.map(([id, filter]) => (
@@ -331,7 +338,7 @@ export function GridFilterButton({
               className={PANEL_TEXT_BUTTON}
             >
               <Icon d={ICONS.plus} size={13} />
-              Add filter
+              {uiWording.text("gridFilters.addFilter")}
             </button>
             <button
               type="button"
@@ -339,7 +346,7 @@ export function GridFilterButton({
               onClick={() => clearAll("add")}
               className={PANEL_TEXT_BUTTON}
             >
-              Clear all
+              {uiWording.text("gridFilters.clearAll")}
             </button>
           </div>
         </div>
@@ -363,8 +370,8 @@ export function GridFilterButton({
           <button
             type="button"
             onClick={() => clearAll("trigger")}
-            aria-label="Clear all filters"
-            title="Clear all filters"
+            aria-label={uiWording.text("gridFilters.clearAllFilters")}
+            title={uiWording.text("gridFilters.clearAllFilters")}
             className="grid w-[30px] place-items-center text-u-accent transition hover:bg-u-accent-tint"
           >
             <Icon d={ICONS.close} size={13} />

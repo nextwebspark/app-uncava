@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type R
 import { cn } from "../../lib/cn";
 import { Icon, ICONS } from "../layout/Icon";
 import { Popover } from "./Popover";
+import { uiWording } from "./wording";
 
 export interface ListboxOption<T extends string> {
   value: T;
@@ -227,7 +228,7 @@ function OptionList<T extends string>({
             onKeyDown={onKeyDown}
             placeholder={searchPlaceholder}
             role="combobox"
-            aria-label={`Search ${label.toLowerCase()}`}
+            aria-label={uiWording.text("listboxSelect.searchLabel", { label: label.toLowerCase() })}
             aria-expanded
             aria-controls={listId}
             aria-autocomplete="list"

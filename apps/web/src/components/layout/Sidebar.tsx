@@ -5,6 +5,7 @@ import { useHelp } from "../../features/help/HelpProvider";
 import { APP_VERSION } from "../../lib/version";
 import { Icon, ICONS } from "./Icon";
 import { useSidebarCollapsed } from "./useSidebarCollapsed";
+import { appShellWording } from "./wording";
 
 export interface SidebarItem {
   to: string;
@@ -54,7 +55,7 @@ export function Sidebar({
   return (
     <nav
       id="app-nav"
-      aria-label="Main"
+      aria-label={appShellWording.text("sidebar.main")}
       className={cn(
         // No z-index of its own: a rail with one floats above an open drawer's scrim instead of dimming under it.
         "hidden flex-none flex-col overflow-hidden px-2.5 py-3.5 lg:flex",
@@ -100,22 +101,22 @@ export function Sidebar({
         <button
           type="button"
           onClick={toggle}
-          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? appShellWording.text("sidebar.expandSidebar") : appShellWording.text("sidebar.collapseSidebar")}
           className={rowClass("text-u-text2")}
         >
           <Icon d={collapsed ? ICONS.expand : ICONS.collapse} className="flex-none" />
-          <span className={cn("whitespace-nowrap", labelsHidden)}>Collapse</span>
+          <span className={cn("whitespace-nowrap", labelsHidden)}>{appShellWording.text("sidebar.collapse")}</span>
         </button>
         <button
           type="button"
           onClick={() => openHelp("whatsNew")}
-          title="What's new"
+          title={appShellWording.text("sidebar.whatsNew")}
           className={cn(
             "px-2.5 pt-2 text-left font-mono text-[11px] text-u-text3 underline decoration-dotted underline-offset-2 hover:text-u-accent",
             labelsHidden,
           )}
         >
-          {APP_VERSION} · What's new
+          {appShellWording.text("sidebar.appVersionWhatsNew", { appVersion: APP_VERSION ?? "" })}
         </button>
       </div>
     </nav>

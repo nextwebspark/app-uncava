@@ -4,11 +4,14 @@ import { Children, type ReactNode } from "react";
 import { currentLanguage, currentWorkspaceMode, translationOf } from "../language/languageStore";
 import { ENGLISH, PSEUDO, type LanguageSpec } from "../language/languages";
 import { pseudoOf } from "../language/pseudo";
-import { editedText } from "./wordingStore";
 import { compareCodes } from "../language/format";
+import { editedText } from "./wordingStore";
 
-/** Text a super admin may reword without a release: the shipped default, or a published edit once fetched. */
-export type WordingKind = "error" | "toast" | "empty-state" | "description" | "help" | "dialog" | "banner";
+/**
+ * What a text is on screen. A super admin may reword every kind but `control` without a release: a control's own
+ * words (a button, a label, a column, an option) are translated with the release and never offered for rewording.
+ */
+export type WordingKind = "error" | "toast" | "empty-state" | "description" | "help" | "dialog" | "banner" | "control";
 
 export interface WordingEntrySpec {
   kind: WordingKind;
