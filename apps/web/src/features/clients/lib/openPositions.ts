@@ -1,3 +1,4 @@
+import { unitsWording } from "../wording";
 export function openPositionsLabel(count: number): string {
-  return `${count} open ${count === 1 ? "position" : "positions"}`;
+  return unitsWording.text("openPositions.openPositionsCount", { count });
 }

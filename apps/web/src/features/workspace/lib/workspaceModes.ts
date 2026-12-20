@@ -1,14 +1,15 @@
 import type { ChoiceCardOption } from "../../../components/ui";
 import { WORKSPACE_MODES, type WorkspaceMode } from "../../auth/api/types";
+import { workspaceWording } from "../wording";
 
 const COPY: Record<WorkspaceMode, { title: string; body: string }> = {
   AGENCY: {
-    title: "Search firm",
-    body: "You run searches for client companies.",
+    get title() { return workspaceWording.text("workspaceModes.searchFirm"); },
+    get body() { return workspaceWording.text("workspaceModes.youRunSearchesForClient"); },
   },
   COMPANY: {
-    title: "In-house talent team",
-    body: "You hire for your own company's business units.",
+    get title() { return workspaceWording.text("workspaceModes.inHouseTalentTeam"); },
+    get body() { return workspaceWording.text("workspaceModes.youHireForYourOwn"); },
   },
 };
 

@@ -92,7 +92,7 @@ export function ClientsPage() {
   const newClientButton = (
     <Button onClick={() => setNewClientOpen(true)} size="sm">
       <Icon d={ICONS.plus} size={15} />
-      New {vocabulary.unitLower}
+      {unitsWording.text("common.newUnitLower", { unitLower: vocabulary.unitLower })}
     </Button>
   );
 
@@ -103,10 +103,10 @@ export function ClientsPage() {
       <>
         <PageHeader
           title={vocabulary.units}
-          subtitle={`${vocabulary.unitsLower} shared across reqs`}
+          subtitle={unitsWording.text("clientsPage.unitsLowerSharedAcrossReqs", { unitsLower: vocabulary.unitsLower })}
           action={newClientButton}
         />
-        <TableSkeleton columns={[vocabulary.unit, vocabulary.contacts, "Open positions", "Viewers"]} />
+        <TableSkeleton columns={[vocabulary.unit, vocabulary.contacts, unitsWording.text("common.openPositions"), unitsWording.text("common.viewers")]} />
       </>
     );
   }
@@ -117,7 +117,7 @@ export function ClientsPage() {
   if (isError) {
     return (
       <>
-        <PageHeader title={vocabulary.units} subtitle={`${vocabulary.unitsLower} shared across reqs`} />
+        <PageHeader title={vocabulary.units} subtitle={unitsWording.text("clientsPage.unitsLowerSharedAcrossReqs", { unitsLower: vocabulary.unitsLower })} />
         <EmptyState
           icon={<Icon d={ICONS.lock} size={24} />}
           title={unitsWording.text("clientsPage.couldntLoadTheTitle", { unitsLower: vocabulary.unitsLower })}
@@ -131,7 +131,11 @@ export function ClientsPage() {
     <>
       <PageHeader
         title={vocabulary.units}
-        subtitle={`${live.length} ${live.length === 1 ? vocabulary.unitLower : vocabulary.unitsLower} · shared across reqs`}
+        subtitle={unitsWording.text("clientsPage.unitsSharedAcrossReqs", {
+          liveCount: live.length,
+          unitLower: vocabulary.unitLower,
+          unitsLower: vocabulary.unitsLower,
+        })}
         action={newClientButton}
       />
 
@@ -149,7 +153,7 @@ export function ClientsPage() {
             query={query}
             onQueryChange={setQuery}
             onQueryBlur={flushQuery}
-            placeholder={`Search ${vocabulary.unitsLower}…`}
+            placeholder={unitsWording.text("clientsPage.searchUnitsLower", { unitsLower: vocabulary.unitsLower })}
             chips={chips}
             activeChip={chip}
             onChipChange={setChip}

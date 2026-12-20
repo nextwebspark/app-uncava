@@ -1,5 +1,6 @@
 import type { WorkspaceVocabulary } from "../../workspace/lib/vocabulary";
 import type { Client } from "../api/types";
+import { unitsWording } from "../wording";
 
 /**
  * The Clients screen's list logic — chips and search — extracted pure so it is testable without a DOM,
@@ -12,10 +13,10 @@ export type ChipKey = (typeof CLIENT_CHIP_KEYS)[number];
 
 export function chipsFor(vocabulary: WorkspaceVocabulary): { key: ChipKey; label: string }[] {
   return [
-    { key: "all", label: `All ${vocabulary.unitsLower}` },
-    { key: "active", label: "Active positions" },
-    { key: "noreps", label: `No ${vocabulary.contactLower}` },
-    { key: "archived", label: "Archived" },
+    { key: "all", label: unitsWording.text("filtering.allUnitsLower", { unitsLower: vocabulary.unitsLower }) },
+    { key: "active", label: unitsWording.text("filtering.activePositions") },
+    { key: "noreps", label: unitsWording.text("filtering.noContactLower", { contactLower: vocabulary.contactLower }) },
+    { key: "archived", label: unitsWording.text("filtering.archived") },
   ];
 }
 

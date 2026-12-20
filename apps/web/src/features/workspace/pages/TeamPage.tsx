@@ -1,3 +1,6 @@
+import { formatNumber } from "../../../lib/language/format";
+import { lazily } from "../../../lib/lazily";
+import { workspaceRoleLabel } from "../lib/vocabulary";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PageHeader } from "../../../components/layout/PageHeader";
@@ -11,7 +14,6 @@ import { EMPTY_GRID_LAYOUT, layoutColumnsOf, useGridLayout } from "../../../lib/
 import { useGridPaging } from "../../../lib/useGridPaging";
 import { useGridSort, WORKSPACE_SCOPE } from "../../../lib/useGridSort";
 import { cn } from "../../../lib/cn";
-import { titleCase } from "../../../lib/format";
 import { filterSpec, useLocalGridFilters } from "../../../lib/useLocalGridFilters";
 import { useAuth } from "../../auth/AuthProvider";
 import type { WorkspaceRole } from "../../auth/api/types";
@@ -25,27 +27,26 @@ import { MembersList } from "../components/MembersList";
 import {
   MEMBER_COLUMN_VISIBILITY,
   MEMBER_SORT_FIELDS,
-  memberColumns,
+  memberColumnsOf,
   type MemberSortField,
 } from "../lib/memberColumns";
 import { workspaceWording } from "../wording";
 
-const MEMBER_LAYOUT_COLUMNS = layoutColumnsOf(memberColumns);
-const HIDEABLE_MEMBER_COLUMNS = hideableColumnsOf(memberColumns);
+const memberLayoutColumns = lazily(() => layoutColumnsOf(memberColumnsOf()));
+const hideableMemberColumns = lazily(() => hideableColumnsOf(memberColumnsOf()));
 
-const TEAM_SUBTITLE = "each position has its own lead";
 
 const DEFAULT_MEMBER_SORT = { field: "name", direction: "asc" } as const;
 
-const MEMBER_COLUMN_FILTERS = [
+const memberColumnFilters = lazily(() => [
   filterSpec<Member, WorkspaceRole>({
     id: "roles",
-    label: "Workspace role",
+    label: workspaceWording.text("teamPage.workspaceRole"),
     valuesOf: (member) => member.roles,
-    labelOf: titleCase,
+    labelOf: workspaceRoleLabel,
     order: ["ADMIN", "MEMBER", "CLIENT"],
   }),
-];
+]);
 
 /**
  * The one roster: who's here, their workspace role and how many positions they carry, and the invitations still
@@ -66,7 +67,7 @@ export function TeamPage() {
     WORKSPACE_SCOPE,
     MEMBER_COLUMN_VISIBILITY,
   );
-  const [layout, setLayout] = useGridLayout("members", MEMBER_LAYOUT_COLUMNS);
+  const [layout, setLayout] = useGridLayout("members", memberLayoutColumns());
   const paging = useGridPaging();
 
   const { data: members = [], isError } = useQuery({
@@ -100,7 +101,7 @@ export function TeamPage() {
     filters: columnFilters,
     inForce: columnFiltered,
     key: columnFilterKey,
-  } = useLocalGridFilters(members, MEMBER_COLUMN_FILTERS);
+  } = useLocalGridFilters(members, memberColumnFilters());
 
   const { reset: resetPage, clampTo } = paging;
   useEffect(() => {
@@ -115,7 +116,7 @@ export function TeamPage() {
   if (isError) {
     return (
       <>
-        <PageHeader title="Team" subtitle={workspaceWording.text("teamPage.eachPositionHasItsOwn")} />
+        <PageHeader title={workspaceWording.text("teamPage.team")} subtitle={workspaceWording.text("teamPage.eachPositionHasItsOwn")} />
         <EmptyState
           icon={<Icon d={ICONS.lock} size={24} />}
           title={workspaceWording.text("teamPage.couldntLoadTheRosterTitle")}
@@ -128,8 +129,8 @@ export function TeamPage() {
   return (
     <>
       <PageHeader
-        title="Team"
-        subtitle={`${members.length} ${members.length === 1 ? "member" : "members"} · ${TEAM_SUBTITLE}`}
+        title={workspaceWording.text("teamPage.team")}
+        subtitle={workspaceWording.text("teamPage.subtitleLine", { count: members.length })}
         action={
           isAdmin && (
             <Button
@@ -138,7 +139,7 @@ export function TeamPage() {
               onClick={() => setInviteOpen(true)}
             >
               <Icon d={ICONS.plus} size={15} />
-              Invite
+              {workspaceWording.text("teamPage.invite")}
             </Button>
           )
         }
@@ -148,10 +149,13 @@ export function TeamPage() {
       <div
         className={cn("mb-3.5 items-center gap-2.5", Object.keys(columnFilters).length > 0 ? "flex" : "hidden md:flex")}
       >
-        <GridFilterButton filters={columnFilters} resultLabel={`${rows.length} of ${members.length} members`} />
+        <GridFilterButton filters={columnFilters} resultLabel={workspaceWording.text("teamPage.rowsOfMembers", {
+          rows: formatNumber(rows.length),
+          members: members.length,
+        })} />
         <div className="ms-auto hidden md:flex">
           <ColumnPicker
-            columns={HIDEABLE_MEMBER_COLUMNS}
+            columns={hideableMemberColumns()}
             visibility={columnVisibility}
             defaults={MEMBER_COLUMN_VISIBILITY}
             onChange={setColumnVisibility}

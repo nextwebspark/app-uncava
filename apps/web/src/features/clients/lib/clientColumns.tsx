@@ -17,6 +17,7 @@ import type { WorkspaceVocabulary } from "../../workspace/lib/vocabulary";
 import type { Client, ClientRepStatus, ViewerSummary } from "../api/types";
 import { ClientMark } from "../components/ClientMark";
 import { openPositionsLabel } from "./openPositions";
+import { unitsWording } from "../wording";
 
 /** The registry is one query of tens of rows, so the grid sorts and pages it itself. */
 export const clientTableFeatures = tableFeatures({
@@ -63,7 +64,7 @@ export function clientColumnsFor(vocabulary: WorkspaceVocabulary) {
 
     helper.accessor("activeMandates", {
       id: "mandates",
-      header: "Open positions",
+      header: unitsWording.text("common.openPositions"),
       meta: { share: 0, min: 104 },
       sortFn: (a, b) => compareNumber(a.original.activeMandates, b.original.activeMandates),
       cell: (info) => <DataGridCell value={String(info.getValue())} />,
@@ -71,7 +72,7 @@ export function clientColumnsFor(vocabulary: WorkspaceVocabulary) {
 
     helper.display({
       id: "viewers",
-      header: "Viewers",
+      header: unitsWording.text("common.viewers"),
       enableSorting: false,
       meta: { share: 1, min: 140 },
       cell: (info) => <ViewerCell viewers={info.row.original.viewers} />,
@@ -124,13 +125,12 @@ export function ViewerCell({ viewers }: { viewers: ViewerSummary }) {
   const dot = viewers.active > 0 ? "bg-u-direct" : viewers.invited > 0 ? "bg-u-accent" : "bg-u-border-strong";
   const label =
     viewers.active === 0 && viewers.invited === 0
-      ? "None"
-      : [
-          viewers.active > 0 ? `${viewers.active} active` : null,
-          viewers.invited > 0 ? `${viewers.invited} invited` : null,
-        ]
-          .filter(Boolean)
-          .join(" · ");
+      ? unitsWording.text("clientColumns.none")
+      : unitsWording.text("clientColumns.viewerCounts", {
+        active: viewers.active,
+        invited: viewers.invited,
+        both: viewers.active > 0 && viewers.invited > 0 ? "yes" : "no",
+      });
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs text-u-text2">
       <span className={`size-[7px] rounded-full ${dot}`} />

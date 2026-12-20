@@ -1,10 +1,10 @@
+import { workspaceRoleLabel } from "../lib/vocabulary";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Button, Select, useToast } from "../../../components/ui";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { codeOf, messageFor } from "../../../lib/errorCodes";
-import { titleCase } from "../../../lib/format";
 import { useAuth } from "../../auth/AuthProvider";
 import type { WorkspaceRole } from "../../auth/api/types";
 import { INVITE_ROLES } from "../../auth/schemas";
@@ -67,20 +67,20 @@ export function MemberRoleSelect({ member }: { member: Member }) {
         value={primaryRole}
         onChange={(event) => handleChange(event.target.value as WorkspaceRole)}
         disabled={changeRoles.isPending}
-        aria-label={`Workspace role for ${member.fullName}`}
+        aria-label={workspaceWording.text("memberManagement.workspaceRoleForFullName", { fullName: member.fullName })}
         density="compact"
         className="w-[120px] shrink-0"
       >
         {INVITE_ROLES.map((option) => (
           <option key={option} value={option}>
-            {titleCase(option)}
+            {workspaceRoleLabel(option)}
           </option>
         ))}
       </Select>
       <ConfirmDialog
         open={confirmDemote}
-        title="Make yourself a Member?"
-        confirmLabel="Make me a Member"
+        title={workspaceWording.text("memberManagement.makeYourselfAMember")}
+        confirmLabel={workspaceWording.text("memberManagement.makeMeAMember")}
         confirmDisabled={isLastAdmin}
         pending={changeRoles.isPending}
         onConfirm={() => changeRoles.mutate("MEMBER")}
@@ -123,8 +123,8 @@ export function RemoveMemberButton({ member, labelled = false }: { member: Membe
     <>
       <button
         type="button"
-        aria-label={isSelf ? "Leave workspace" : `Remove ${member.fullName}`}
-        title={isSelf ? "Leave workspace" : "Remove from workspace"}
+        aria-label={isSelf ? workspaceWording.text("memberManagement.leaveWorkspace") : workspaceWording.text("memberManagement.removeFullName", { fullName: member.fullName })}
+        title={isSelf ? workspaceWording.text("memberManagement.leaveWorkspace") : workspaceWording.text("memberManagement.removeFromWorkspace")}
         onClick={() => setConfirmRemove(true)}
         className={
           labelled
@@ -132,12 +132,12 @@ export function RemoveMemberButton({ member, labelled = false }: { member: Membe
             : "grid size-8 flex-none place-items-center rounded-md text-u-text3 transition hover:bg-u-offlimits-tint hover:text-u-offlimits"
         }
       >
-        {labelled ? (isSelf ? "Leave" : "Remove") : <Icon d={ICONS.close} size={15} />}
+        {labelled ? (isSelf ? workspaceWording.text("memberManagement.leave") : workspaceWording.text("memberManagement.remove")) : <Icon d={ICONS.close} size={15} />}
       </button>
       <ConfirmDialog
         open={confirmRemove}
-        title={isSelf ? "Leave this workspace?" : `Remove ${member.fullName}?`}
-        confirmLabel={isSelf ? "Leave" : "Remove"}
+        title={isSelf ? workspaceWording.text("memberManagement.leaveThisWorkspace") : workspaceWording.text("memberManagement.removeFullNameTitle", { fullName: member.fullName })}
+        confirmLabel={isSelf ? workspaceWording.text("memberManagement.leave") : workspaceWording.text("memberManagement.remove")}
         pending={remove.isPending}
         onConfirm={() => remove.mutate()}
         onClose={() => setConfirmRemove(false)}
@@ -178,7 +178,7 @@ export function PendingInvitations({ canManage }: { canManage: boolean }) {
           onClick={() => void (canManage ? list : pending).refetch()}
           className="font-medium text-u-accent hover:underline"
         >
-          Try again
+          {workspaceWording.text("common.tryAgain")}
         </button>
       </p>
     );
@@ -203,7 +203,9 @@ export function PendingInvitations({ canManage }: { canManage: boolean }) {
         id="pending-invitations"
         className="type-micro-label mb-2 font-mono text-u-text3"
       >
-        Outstanding invitations · {invitations.length}
+        {workspaceWording.text("memberManagement.outstandingInvitations", {
+          invitationsCount: invitations.length,
+        })}
       </h2>
       <div className="rounded-u-card border border-u-border bg-u-raised px-5 py-2">
         {invitations.map((invitation) => (
@@ -261,14 +263,16 @@ function InvitationRow({ invitation }: { invitation: Invitation }) {
       <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
         <div className="break-all font-mono text-body sm:truncate">{invitation.email}</div>
         <div className="mt-0.5 font-mono text-meta text-u-text3">
-          {titleCase(invitation.role)} · first sent {sentAgo(invitation.createdAt)}
-          {invitation.invitedByName && ` · last sent by ${invitation.invitedByName}`}
-          {invitation.emailFailed ? (
-            <span className="text-u-offlimits"> · email didn't send, resend it</span>
-          ) : (
-            new Date(invitation.expiresAt).getTime() < Date.now() && (
-              <span className="text-u-offlimits"> · link expired, resend to renew</span>
-            )
+          {workspaceWording.rich(
+            "memberManagement.invitationLine",
+            {
+              role: invitation.role,
+              sent: sentAgo(invitation.createdAt),
+              resent: invitation.invitedByName ? "yes" : "no",
+              by: invitation.invitedByName ?? "",
+              problem: invitation.emailFailed ? "failed" : new Date(invitation.expiresAt).getTime() < Date.now() ? "expired" : "none",
+            },
+            { warn: (chunks) => <span className="text-u-offlimits">{chunks}</span> },
           )}
         </div>
       </div>
@@ -279,7 +283,7 @@ function InvitationRow({ invitation }: { invitation: Invitation }) {
         loading={resend.isPending}
         onClick={() => resend.mutate()}
       >
-        Resend
+        {workspaceWording.text("memberManagement.resend")}
       </Button>
       <Button
         variant="ghost"
@@ -288,12 +292,12 @@ function InvitationRow({ invitation }: { invitation: Invitation }) {
         disabled={busy}
         onClick={() => setIsConfirmingRevoke(true)}
       >
-        Revoke
+        {workspaceWording.text("memberManagement.revoke")}
       </Button>
       <ConfirmDialog
         open={isConfirmingRevoke}
-        title={`Revoke the invitation to ${invitation.email}?`}
-        confirmLabel="Revoke"
+        title={workspaceWording.text("memberManagement.revokeTheInvitationToEmail", { email: invitation.email })}
+        confirmLabel={workspaceWording.text("memberManagement.revoke")}
         pending={revoke.isPending}
         onConfirm={() => revoke.mutate()}
         onClose={() => setIsConfirmingRevoke(false)}

@@ -5,12 +5,11 @@ import type { DataGridColumnFilter } from "../../../lib/gridFilters";
 import { useDataGridTable } from "../../../lib/useDataGridTable";
 import type { GridLayout } from "../../../lib/useGridLayout";
 import type { GridSort } from "../../../lib/useGridSort";
-import { titleCase } from "../../../lib/format";
 import { useAuth } from "../../auth/AuthProvider";
 import type { Member } from "../api/types";
 import {
   MEMBER_COLUMN_PINNING,
-  memberColumns,
+  memberColumnsOf,
   memberTableFeatures,
   type MemberSortField,
 } from "../lib/memberColumns";
@@ -53,7 +52,7 @@ export function MembersList({
   const { user } = useAuth();
   const table = useDataGridTable<typeof memberTableFeatures, Member, MemberSortField>({
     features: memberTableFeatures,
-    columns: memberColumns,
+    columns: memberColumnsOf(),
     data: members,
     getRowId: (member) => member.memberId,
     pinning: MEMBER_COLUMN_PINNING,
@@ -71,7 +70,7 @@ export function MembersList({
   return (
     <DataGrid
       table={table}
-      label="Team"
+      label={workspaceWording.text("membersList.team")}
       fit="content"
       layout={layout}
       onLayoutChange={onLayoutChange}
@@ -113,12 +112,18 @@ function MemberCard({
         <div className="min-w-0 flex-1">
           <div className="truncate text-[13px]">{member.fullName}</div>
           <div className="truncate font-mono text-[11px] text-u-text3">
-            {isSelf && "(you) · "}
-            {canManage ? member.email : `${member.roles.map(titleCase).join(" · ")} · ${member.email}`}
+            {workspaceWording.text("membersList.memberLine", {
+              self: isSelf ? "yes" : "no",
+              manage: canManage ? "yes" : "no",
+              admin: member.roles.includes("ADMIN") ? "yes" : "no",
+              member: member.roles.includes("MEMBER") ? "yes" : "no",
+              client: member.roles.includes("CLIENT") ? "yes" : "no",
+              email: member.email,
+            })}
           </div>
         </div>
         <div className="flex-none font-mono text-[11px] text-u-text3">
-          {activeCount} active {activeCount === 1 ? "position" : "positions"}
+          {workspaceWording.text("common.activePositionsCount", { count: activeCount })}
         </div>
       </div>
       {canManage && (

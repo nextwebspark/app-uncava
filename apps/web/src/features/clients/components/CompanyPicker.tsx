@@ -45,7 +45,7 @@ export function CompanyPicker({
   onRejectExisting,
   error,
   autoFocus,
-  label = "Company",
+  label = unitsWording.text("companyPicker.company"),
   source = WORKSPACE_COMPANY_SEARCH,
   asksCustomDetails = true,
 }: {
@@ -119,7 +119,7 @@ export function CompanyPicker({
             {pickedCompanyName(pick)}
           </span>
           <span className="block truncate font-mono text-[11px] text-u-text3">
-            {pick.source === "universe" ? companyLocation(pick.company) || "—" : "new company record"}
+            {pick.source === "universe" ? companyLocation(pick.company) || "—" : unitsWording.text("companyPicker.newCompanyRecord")}
           </span>
           {pick.source === "universe" && pick.company.industry && (
             <span className="block truncate font-mono text-[10px] text-u-text3">
@@ -132,7 +132,7 @@ export function CompanyPicker({
           onClick={() => onPick(null)}
           className="font-mono text-[11px] text-u-accent hover:underline"
         >
-          Change
+          {unitsWording.text("companyPicker.change")}
         </button>
       </div>
     );
@@ -145,7 +145,7 @@ export function CompanyPicker({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           invalid={!!error}
-          placeholder="Search company database…"
+          placeholder={unitsWording.text("companyPicker.searchCompanyDatabase")}
           autoFocus={autoFocus}
         />
       </Field>
@@ -160,7 +160,7 @@ export function CompanyPicker({
         <div className="max-h-[280px] overflow-y-auto rounded-lg border border-u-border">
           {isFetching && (
             <div className="flex items-center gap-2 px-3 py-3 font-mono text-[11.5px] text-u-text3">
-              <Spinner /> Searching…
+              <Spinner /> {unitsWording.text("companyPicker.searching")}
             </div>
           )}
           {!isFetching &&
@@ -195,7 +195,7 @@ export function CompanyPicker({
               onClick={handleAddCustom}
               className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left font-mono text-[11.5px] text-u-accent hover:bg-u-raised"
             >
-              ＋ None of these — add “{trimmed}” as a new company
+              {unitsWording.text("companyPicker.noneOfTheseAddTrimmed", { trimmed })}
             </button>
           )}
         </div>
@@ -242,10 +242,10 @@ function SuggestionRow({
       </span>
       {alreadyClient ? (
         <span className="rounded-md bg-u-direct-tint px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-u-direct">
-          Existing
+          {unitsWording.text("companyPicker.existing")}
         </span>
       ) : (
-        <span className="font-mono text-[11px] text-u-accent">Select →</span>
+        <span className="font-mono text-[11px] text-u-accent">{unitsWording.text("companyPicker.select")}</span>
       )}
     </button>
   );
@@ -277,9 +277,9 @@ function NewCompanyForm({
   return (
     <div className="mt-4 rounded-lg border border-u-border bg-u-raised p-3.5">
       <div className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-        New company record
+        {unitsWording.text("companyPicker.newCompanyRecordHeading")}
       </div>
-      <Field label="Company name" error={error ?? undefined}>
+      <Field label={unitsWording.text("companyPicker.companyName")} error={error ?? undefined}>
         <Input
           value={name}
           onChange={(event) => {
@@ -287,11 +287,11 @@ function NewCompanyForm({
             setError(null);
           }}
           invalid={!!error}
-          placeholder="e.g. Meridian Energy Group"
+          placeholder={unitsWording.text("companyPicker.companyNamePlaceholder")}
           autoFocus
         />
       </Field>
-      <Field label="Domain · optional, helps us match the company">
+      <Field label={unitsWording.text("companyPicker.domainOptionalHelpsUsMatch")}>
         <Input
           value={domain}
           onChange={(event) => setDomain(event.target.value)}
@@ -299,14 +299,14 @@ function NewCompanyForm({
         />
       </Field>
       {/* A universe pick brings its own country; a typed record has none, and its brief opens at it. */}
-      <Field label="Country · optional">
+      <Field label={unitsWording.text("companyPicker.countryOptional")}>
         <CountryField listId="new-client-country" value={hqCountry} onChange={setHqCountry} />
       </Field>
       <div className="flex justify-end gap-2">
         <Button variant="secondary" onClick={onCancel}>
-          Cancel
+          {unitsWording.text("companyPicker.cancel")}
         </Button>
-        <Button onClick={handleConfirm}>Use this company</Button>
+        <Button onClick={handleConfirm}>{unitsWording.text("companyPicker.useThisCompany")}</Button>
       </div>
     </div>
   );

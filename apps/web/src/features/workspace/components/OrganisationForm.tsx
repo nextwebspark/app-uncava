@@ -24,7 +24,7 @@ import { workspaceWording } from "../wording";
 export function OrganisationForm({
   editing,
   subtitle,
-  submitLabel = "Continue",
+  submitLabel = workspaceWording.text("organisationForm.continue"),
   submit,
   onDone,
 }: {
@@ -96,7 +96,9 @@ export function OrganisationForm({
 
   return (
     <>
-      <h1 className="text-[19px] font-semibold leading-tight">About your organization</h1>
+      <h1 className="text-[19px] font-semibold leading-tight">
+        {workspaceWording.text("organisationForm.aboutYourOrganization")}
+      </h1>
       <p className="mb-6 mt-1 font-mono text-xs text-u-text3">{subtitle}</p>
 
       <FormError message={formError} />
@@ -115,7 +117,7 @@ export function OrganisationForm({
         />
 
         <FirmNameField
-          label={mode === "AGENCY" ? "Your firm's name" : mode === "COMPANY" ? "Your company's name" : "Your organization's name"}
+          label={mode === "AGENCY" ? workspaceWording.text("organisationForm.yourFirmsName") : mode === "COMPANY" ? workspaceWording.text("organisationForm.yourCompanysName") : workspaceWording.text("organisationForm.yourOrganizationsName")}
           name={name}
           onNameChange={(next) => setValue("name", next, { shouldValidate: !!errors.name })}
           match={match}
@@ -132,12 +134,10 @@ export function OrganisationForm({
             name="dpaAccepted"
             render={({ field, fieldState }) => (
               <ConsentCheckbox checked={field.value} onChange={field.onChange} error={fieldState.error?.message}>
-                I accept the{" "}
-                <a href={dpaUrl} target="_blank" rel="noopener noreferrer" className="text-u-accent hover:underline">
-                  Data Processing Agreement
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>{" "}
-                on behalf of this organization.
+                {workspaceWording.rich("organisationForm.acceptDataProcessingAgreement", {}, {
+                  span: (chunks) => <span className="sr-only">{chunks}</span>,
+                  link: (chunks) => <a href={dpaUrl} target="_blank" rel="noopener noreferrer" className="text-u-accent hover:underline">{chunks}</a>,
+                })}
               </ConsentCheckbox>
             )}
           />
@@ -147,7 +147,7 @@ export function OrganisationForm({
           <div role="alert" className="mb-4 flex items-center justify-between gap-3 text-note text-u-offlimits">
             <span>{workspaceWording.text("organisationForm.couldNotLoadTheSign")}</span>
             <Button type="button" variant="secondary" size="xs" onClick={() => void legal.refetch()}>
-              Try again
+              {workspaceWording.text("common.tryAgain")}
             </Button>
           </div>
         )}

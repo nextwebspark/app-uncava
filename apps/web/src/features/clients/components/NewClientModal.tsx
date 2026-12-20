@@ -113,19 +113,19 @@ export function NewClientModal({
     create.mutate();
   };
 
-  const createLabel = contactEmail.trim() ? "Create & send invite" : `Create ${vocabulary.unitLower}`;
+  const createLabel = contactEmail.trim() ? unitsWording.text("newClientModal.createSendInvite") : unitsWording.text("newClientModal.createUnitLower", { unitLower: vocabulary.unitLower });
 
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title={`New ${vocabulary.unitLower}`}
+      title={unitsWording.text("common.newUnitLower", { unitLower: vocabulary.unitLower })}
       footer={
         // The actions arrive with the pick: until a company is chosen there is nothing to create.
         isReady && (
           <>
             <Button variant="secondary" onClick={onClose}>
-              Cancel
+              {unitsWording.text("newClientModal.cancel")}
             </Button>
             <Button loading={create.isPending} onClick={submit}>
               {createLabel}
@@ -169,32 +169,31 @@ export function NewClientModal({
       {isReady && (
         <>
           <div className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-            Primary {vocabulary.contactLower}
-            <span className="ml-1 font-normal normal-case tracking-normal text-u-text3">
-              · optional — gets an invite. Add more from the {vocabulary.unitLower} panel later.
-            </span>
+            {unitsWording.rich("newClientModal.primaryContactLabel", { contactLower: vocabulary.contactLower, unitLower: vocabulary.unitLower }, {
+              span: (chunks) => <span className="ml-1 font-normal normal-case tracking-normal text-u-text3">{chunks}</span>,
+            })}
           </div>
           <div className="flex gap-2.5">
             <div className="flex-1">
-              <Field label="Full name">
+              <Field label={unitsWording.text("common.fullName")}>
                 <Input
                   value={contactName}
                   onChange={(event) => setContactName(event.target.value)}
-                  placeholder="e.g. Khalid Al-Otaibi"
+                  placeholder={unitsWording.text("newClientModal.namePlaceholder")}
                 />
               </Field>
             </div>
             <div className="flex-1">
-              <Field label="Position">
+              <Field label={unitsWording.text("newClientModal.position")}>
                 <Input
                   value={contactPosition}
                   onChange={(event) => setContactPosition(event.target.value)}
-                  placeholder="e.g. Group CHRO"
+                  placeholder={unitsWording.text("newClientModal.titlePlaceholder")}
                 />
               </Field>
             </div>
           </div>
-          <Field label="Work email">
+          <Field label={unitsWording.text("common.workEmail")}>
             <Input
               type="email"
               value={contactEmail}

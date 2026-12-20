@@ -8,12 +8,14 @@ import { industryDisplayName } from "../../../lib/format";
 import * as companiesApi from "../../strategy/api/companiesApi";
 import type { HiringPersona } from "../api/types";
 import { compareWords } from "../../../lib/language/format";
+import { workspaceWording } from "../wording";
 
 /** Mirrors the `@Size` caps on both persona update requests. */
 const MAX_LIST_ITEMS = 20;
 const MAX_TEXT_LENGTH = 2000;
 const FACETS_STALE_MS = 10 * 60 * 1000;
-const REGIONS = ["GCC", "MENA", "Levant", "Europe", "Global"];
+/** Suggested regions; a chosen one is stored as the words picked, in the picker's language. */
+const regions = () => ["GCC", "MENA", workspaceWording.text("personaFields.regionLevant"), workspaceWording.text("personaFields.regionEurope"), workspaceWording.text("personaFields.regionGlobal")];
 
 /**
  * A hiring company's persona as editable fields — the firm's own in Settings, an agency client's in its
@@ -41,7 +43,7 @@ export function PersonaFields({
 
   return (
     <>
-      <Field label="Main business">
+      <Field label={workspaceWording.text("personaFields.mainBusiness")}>
         <TextArea
           rows={3}
           maxLength={MAX_TEXT_LENGTH}
@@ -53,41 +55,41 @@ export function PersonaFields({
       </Field>
 
       <div className="grid grid-cols-1 gap-x-4 md:grid-cols-2">
-        <ListField label="Sectors">
+        <ListField label={workspaceWording.text("personaFields.sectors")}>
           <TagListInput
-            ariaLabel="Add a sector"
+            ariaLabel={workspaceWording.text("personaFields.addASector")}
             values={value.sectors}
             onChange={(sectors) => update({ sectors })}
             options={sectorOptions}
             listId={`${idPrefix}-sector-suggestions`}
-            placeholder="Pick or type a sector"
+            placeholder={workspaceWording.text("personaFields.pickOrTypeASector")}
             maxItems={MAX_LIST_ITEMS}
           />
         </ListField>
-        <ListField label="Geographies">
+        <ListField label={workspaceWording.text("personaFields.geographies")}>
           <TagListInput
-            ariaLabel="Add a geography"
+            ariaLabel={workspaceWording.text("personaFields.addAGeography")}
             values={value.geographies}
             onChange={(geographies) => update({ geographies })}
             options={geographyOptions}
             listId={`${idPrefix}-geography-suggestions`}
-            placeholder="Pick a country, or type GCC, Levant…"
+            placeholder={workspaceWording.text("personaFields.pickACountryOrType")}
             maxItems={MAX_LIST_ITEMS}
           />
         </ListField>
       </div>
 
-      <ListField label="Main competitors">
+      <ListField label={workspaceWording.text("personaFields.mainCompetitors")}>
         <TagListInput
-          ariaLabel="Add a competitor"
+          ariaLabel={workspaceWording.text("personaFields.addACompetitor")}
           values={value.competitors}
           onChange={(competitors) => update({ competitors })}
-          placeholder="Type a firm, press Enter"
+          placeholder={workspaceWording.text("personaFields.typeAFirmPressEnter")}
           maxItems={MAX_LIST_ITEMS}
         />
       </ListField>
 
-      <Field label="Anything else the assistant should know">
+      <Field label={workspaceWording.text("personaFields.anythingElseTheAssistantShould")}>
         <TextArea
           rows={2}
           maxLength={MAX_TEXT_LENGTH}
@@ -124,7 +126,7 @@ function useSectorOptions(): ComboboxOption[] | undefined {
 function useGeographyOptions(): ComboboxOption[] | undefined {
   const { options, isError } = useCountries();
   return useMemo(
-    () => (isError ? undefined : [...REGIONS.map((region) => ({ value: region, label: region })), ...options]),
+    () => (isError ? undefined : [...regions().map((region) => ({ value: region, label: region })), ...options]),
     [options, isError],
   );
 }

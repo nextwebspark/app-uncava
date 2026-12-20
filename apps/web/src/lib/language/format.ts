@@ -181,6 +181,15 @@ export function ordinalCategory(n: number, formatLocale: string): Intl.LDMLPlura
   return cached(`ordinal|${formatLocale}`, () => new Intl.PluralRules(formatLocale, { type: "ordinal" })).select(n);
 }
 
+/** "AED 499" in English, as Uncava has always written it; other languages put the code where their locale does ("499 AED"). */
+export function formatCurrencyAmount(currency: string, amount: number, shape: NumberShape = {}): string {
+  if (formatsInEnglish()) return `${currency} ${formatNumber(amount, shape)}`;
+  const locale = localeOf();
+  return cached(`currency|${locale}|${currency}|${shape.minimumFractionDigits ?? ""}|${shape.maximumFractionDigits ?? ""}`, () =>
+    new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "code", ...shape }),
+  ).format(amount);
+}
+
 /** "a", "a and b", "a, b and c"; "a, b und c"; "a, b et c". */
 export function formatList(items: readonly string[]): string {
   const locale = localeOf();

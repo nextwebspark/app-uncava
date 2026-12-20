@@ -3,6 +3,7 @@ import { useComboboxList } from "../../../lib/useComboboxList";
 import type { Client } from "../api/types";
 import { useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
 import { ComboboxOption, NewNameOption } from "./ComboboxRows";
+import { unitsWording } from "../wording";
 
 const LIST_ID = "business-unit-options";
 
@@ -50,7 +51,7 @@ export function BusinessUnitCombobox({
         aria-activedescendant={showList && list.active >= 0 ? `${LIST_ID}-${list.active}` : undefined}
         autoComplete="off"
         value={value}
-        placeholder={`Search or name a new ${vocabulary.unitLower}`}
+        placeholder={unitsWording.text("businessUnitCombobox.searchOrNameANew", { unitLower: vocabulary.unitLower })}
         onChange={(event) => {
           onChange(event.target.value);
           list.setActive(-1);
@@ -73,7 +74,9 @@ export function BusinessUnitCombobox({
           ))}
           {offerNew && (
             <NewNameOption listId={LIST_ID} index={matches.length} list={list}>
-              Create <span className="font-medium text-u-text">“{value.trim()}”</span>
+              {unitsWording.rich("businessUnitCombobox.createOption", { value: value.trim() }, {
+                span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
+              })}
             </NewNameOption>
           )}
         </ul>
