@@ -81,7 +81,7 @@ export function IndustryFilter({
     <div className="flex flex-col gap-2.5">
       <TagCombobox
         listId={LIST_ID}
-        noun={strategyWording.text("industryFilter.industries")}
+        kind="industries"
         tags={selected.map((value) => ({ value, label: leafOf(value)?.label ?? value }))}
         options={offered}
         emptyText={strategyWording.text("industryFilter.noIndustryMatchesThat")}

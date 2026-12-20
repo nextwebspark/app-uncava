@@ -74,7 +74,7 @@ export function SearchBar({
     : counting && !counts
       ? sourcingWording.text("searchBar.counting")
       : counts?.counted
-        ? sourcingWording.text("searchBar.sumMatchSum2ToBuy", {
+        ? sourcingWording.text("searchBar.matchAndToBuy", {
           sum: sum(included, "match"),
           sum2: sum(included, "toBuy"),
           sum3: sum(included, "onFile"),
@@ -316,7 +316,7 @@ function TitlesField({
               </button>
             )}
           </div>
-          <WordsEditor words={words} onChange={setWords} ariaLabel={sourcingWording.text("searchBar.addATitleWord")} placeholder={sourcingWording.text("searchBar.addATitleWord2")} />
+          <WordsEditor words={words} onChange={setWords} ariaLabel={sourcingWording.text("searchBar.addATitleWord")} placeholder={sourcingWording.text("searchBar.addATitleWordLabel")} />
           <p className="mt-1.5 px-1 text-note text-u-text3">
             {full
               ? sourcingWording.text("searchBar.wordsAtMostBesidesC", { maxTerms: MAX_TERMS })
@@ -394,7 +394,7 @@ function WordListField({
             words={words}
             onChange={onChange}
             full={words.length >= max}
-            ariaLabel={sourcingWording.text("searchBar.addAWordToLabel", { label: label.toLowerCase() })}
+            ariaLabel={sourcingWording.text("searchBar.addAWordToLeaveOut")}
             placeholder={placeholder}
           />
           <p className="mt-1.5 px-1 text-note text-u-text3">
@@ -428,7 +428,7 @@ function WhereField({
       {() => (
         <div className="p-1">
           <div className={POPOVER_HEADING}>
-            <span className="flex-1">{sourcingWording.text("searchBar.wherePeopleMayLive2")}</span>
+            <span className="flex-1">{sourcingWording.text("searchBar.wherePeopleMayLiveHeading")}</span>
             {criteria.countryCodes.length > 0 && (
               <button
                 type="button"
@@ -465,7 +465,7 @@ function WhereField({
             }
             className="mt-2 h-8 w-full rounded-md border border-u-border-strong bg-u-surface px-2 text-note"
           >
-            <option value="">{sourcingWording.text("searchBar.addACountry2")}</option>
+            <option value="">{sourcingWording.text("searchBar.addACountryLabel")}</option>
             {countries
               .filter((country) => !criteria.countryCodes.includes(country.code))
               .map((country) => (
@@ -520,7 +520,7 @@ function CompaniesField({
             company.searchable ? (
               <FilterCheckRow
                 key={company.triageCompanyId}
-                label={sourcingWording.text("searchBar.companyNameMatchMatchToBuyTo", {
+                label={sourcingWording.text("searchBar.companyMatchAndToBuy", {
                   companyName: company.companyName,
                   match: company.match,
                   toBuy: company.toBuy,
@@ -530,8 +530,7 @@ function CompaniesField({
               />
             ) : (
               <p key={company.triageCompanyId} className="px-2 py-1.5 text-note text-u-text3">
-                {company.companyName}{" "}
-                <span className="text-u-signal">{sourcingWording.text("searchBar.noLinkedInPageAddIt")}</span>
+                {sourcingWording.rich("searchBar.noLinkedInPage", { company: company.companyName }, { signal: (chunks) => <span className="text-u-signal">{chunks}</span> })}
               </p>
             ),
           )}
@@ -560,7 +559,7 @@ function PerCompanyField({
     >
       {(close) => (
         <div className="p-1">
-          <div className={POPOVER_HEADING}>{sourcingWording.text("searchBar.profilesBoughtPerCompany2")}</div>
+          <div className={POPOVER_HEADING}>{sourcingWording.text("searchBar.profilesBoughtPerCompanyHeading")}</div>
           <div role="listbox" aria-label={sourcingWording.text("searchBar.profilesBoughtPerCompany")}>
             {choices.map((choice) => (
               <button

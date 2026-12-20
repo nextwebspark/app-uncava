@@ -64,7 +64,7 @@ export function KeywordFilter({
         <>
           <TagCombobox
             listId={LIST_ID}
-            noun={strategyWording.text("keywordFilter.keywords")}
+            kind="keywords"
             tags={selected.map((value) => ({ value, label: value }))}
             options={offered}
             emptyText={isSearchable && data !== undefined

@@ -58,6 +58,6 @@ export function signalsOf(person: PersonResult, limit = 3): PersonSignals {
   );
   all.push(...languages);
   const certifications = person.details?.certifications.length ?? 0;
-  if (certifications > 0) all.push(strategyWording.text("personHighlights.certificationsCertifications", { certifications }));
+  if (certifications > 0) all.push(strategyWording.text("personHighlights.certificationCount", { certifications }));
   return { chips: all.slice(0, limit), overflow: Math.max(0, all.length - limit) };
 }

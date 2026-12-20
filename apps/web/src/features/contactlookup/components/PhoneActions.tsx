@@ -124,9 +124,7 @@ export function AddedCodePill({ phone, reach }: { phone: CandidatePhone; reach: 
   if (!isReachable(reach) || !code) return null;
   return (
     <span
-      title={contactLookupWording.text("phoneActions.addedFromTheSavedNumberIs", {
-        addedFrom: addedFromOf(phone, code, reach),
-      })}
+      title={contactLookupWording.text("phoneActions.addedFromTitle", addedFromOf(phone, code, reach))}
       className="inline-flex flex-none items-center rounded bg-u-raised px-1.5 py-0.5 font-mono text-meta text-u-text3"
     >
       {contactLookupWording.text("phoneActions.codeFrom", { code, source: phone.countrySource === "location" ? "location" : "firm" })}
@@ -155,20 +153,17 @@ function textTitleOf(reach: PhoneReach): string | undefined {
 
 function callTitleOf(phone: CandidatePhone, reach: PhoneReach): string {
   const code = addedCallingCodeOf(phone);
-  if (code && phone.international) return contactLookupWording.text("phoneActions.callInternationalAddedFrom", {
-    international: phone.international,
-    addedFrom: addedFromOf(phone, code, reach),
-  });
+  if (code && phone.international) return contactLookupWording.text("phoneActions.callAddedFrom", { international: phone.international, ...addedFromOf(phone, code, reach) });
   return phone.lineType === "landline" ? contactLookupWording.text("phoneActions.callNumberLandline", { number: phone.number }) : contactLookupWording.text("phoneActions.callNumber", { number: phone.number });
 }
 
-function addedFromOf(phone: CandidatePhone, code: string, reach: PhoneReach): string {
-  const firstName = reach.personName.split(" ")[0];
-  return phone.countrySource === "location" && reach.locationCountry
-    ? contactLookupWording.text("phoneActions.addedFromSLocation", {
-      code,
-      firstName,
-      locationCountry: reach.locationCountry,
-    })
-    : contactLookupWording.text("phoneActions.addedFromYourFirmsCountry", { code });
+/** Where an added calling code came from, for the texts that say so. */
+function addedFromOf(phone: CandidatePhone, code: string, reach: PhoneReach): { source: string; code: string; firstName: string; country: string } {
+  const fromLocation = phone.countrySource === "location" && reach.locationCountry;
+  return {
+    source: fromLocation ? "location" : "firm",
+    code,
+    firstName: reach.personName.split(" ")[0],
+    country: reach.locationCountry ?? "",
+  };
 }

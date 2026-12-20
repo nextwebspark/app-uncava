@@ -60,7 +60,7 @@ export function LocationFilter({
     <div className="flex flex-col gap-2">
       <TagCombobox
         listId="people-locations"
-        noun={strategyWording.text("locationFilter.places")}
+        kind="places"
         tags={locations.map((location) => ({ value: location, label: location }))}
         options={options}
         emptyText={isAsking && suggestions.isSuccess ? strategyWording.text("locationFilter.noPlacesMatch") : null}
@@ -81,7 +81,7 @@ export function LocationFilter({
             <option value="">{strategyWording.text("locationFilter.thePlaceOnly")}</option>
             {RADII.map((miles) => (
               <option key={miles} value={miles}>
-                {strategyWording.text("locationFilter.milesMiles", { miles })}
+                {strategyWording.text("locationFilter.withinMiles", { miles })}
               </option>
             ))}
           </select>

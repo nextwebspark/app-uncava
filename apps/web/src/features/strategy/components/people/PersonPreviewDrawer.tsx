@@ -122,7 +122,7 @@ function PersonProfile({
               {person.held && <DetailPill label={strategyWording.text("common.inMandate")} className="bg-u-accent-tint text-u-accent" />}
               {details?.updatedAt && (
                 <span className="font-mono text-[11px] text-u-text3">
-                  {strategyWording.text("personPreviewDrawer.profileUpdatedUpdatedAt", {
+                  {strategyWording.text("personPreviewDrawer.profileUpdated", {
                     updatedAt: details.updatedAt.slice(0, 10),
                   })}
                 </span>
@@ -255,9 +255,7 @@ function ContactSection({ projectId, person, fold }: { projectId: string; person
   let body: ReactNode;
   if (candidateId === null) {
     body = <p className="text-[13px]/[1.6] text-u-text2">
-      {strategyWording.text("personPreviewDrawer.availabilityAddThemToThe", {
-        availability: availability ?? "",
-      })}
+      {[availability, strategyWording.text("personPreviewDrawer.addToFind")].filter(Boolean).join(" ")}
     </p>;
   } else if (candidate.data) {
     body = (
@@ -295,6 +293,6 @@ function availabilityLine(details: PersonDetails | null): string | null {
   ].filter((kind): kind is string => Boolean(kind));
   if (held.length === 0) return null;
   const listed = formatList(held);
-  return strategyWording.text("personPreviewDrawer.contactOutHasListedForThis", { listed });
+  return strategyWording.text("personPreviewDrawer.listedContacts", { list: listed });
 }
 

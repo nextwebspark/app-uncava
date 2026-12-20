@@ -37,7 +37,7 @@ export function PersonCard({
   const signals = signalsOf(person);
   const candidateFacts: { icon: string; text: string | null }[] = [
     { icon: ICONS.mapPin, text: person.location },
-    { icon: ICONS.briefcase, text: years === null ? null : strategyWording.text("personCard.yearsYrsExperience", { years }) },
+    { icon: ICONS.briefcase, text: years === null ? null : strategyWording.text("personCard.yearsExperience", { years }) },
     { icon: ICONS.trendingUp, text: person.details?.seniority ?? null },
   ];
   const facts = candidateFacts.filter((fact): fact is { icon: string; text: string } => Boolean(fact.text));

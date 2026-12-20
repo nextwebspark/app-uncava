@@ -290,7 +290,7 @@ export function FindExecutivesPanel({
             disabled={pickedCount === 0 || suggestions.adding}
             className="inline-flex h-[34px] items-center rounded-md bg-u-accent-solid px-3.5 text-body font-semibold text-white hover:bg-u-accent-solid-hover disabled:opacity-50"
           >
-            {suggestions.adding ? sourcingWording.text("findExecutivesPanel.adding") : sourcingWording.text("findExecutivesPanel.addPickedCountToInUniverse", { pickedCount: pickedCount || "" }).replace("  ", " ")}
+            {suggestions.adding ? sourcingWording.text("findExecutivesPanel.adding") : sourcingWording.text("findExecutivesPanel.addToInUniverse", { count: pickedCount })}
           </button>
         </div>
       }

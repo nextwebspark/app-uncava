@@ -374,11 +374,11 @@ function StrategyEditor({ toggle }: { toggle: ReactNode }) {
       // Every one skipped is a company the mandate already holds, and it keeps the stage it is at —
       // so saying so is the difference between "nothing happened" and "they were already there".
       toast(
-        strategyWording.text("strategyPage.addedAddedToast", {
+        strategyWording.text("strategyPage.companiesMovedToast", {
           added: result.added,
           label: stageByStatus(status).label,
-        }) +
-          (result.skipped > 0 ? strategyWording.text("common.skippedAlreadyInThisMandateToast", { skipped: result.skipped }) : ""),
+          skipped: result.skipped,
+          }),
       );
     },
     onError: (error) => toast.error(messageFor(error)),

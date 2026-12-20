@@ -253,15 +253,13 @@ export function PeopleStrategyEditor({
       // Mirrors the Companies bar: an employer the mandate already holds keeps its stage, and saying
       // so is the difference between "moved" and "joined it where it was".
       toast(
-        strategyWording.text("peopleStrategyEditor.addedAddedToast", {
+        strategyWording.text("peopleStrategyEditor.peopleAddedToast", {
           added: result.added,
           label: stageByStatus(status).label,
-        }) +
-          (result.elsewhere > 0 ? strategyWording.text("peopleStrategyEditor.elsewhereAtACompanyAlreadyToast", { elsewhere: result.elsewhere }) : "") +
-          (result.skipped > 0 ? strategyWording.text("common.skippedAlreadyInThisMandateToast", { skipped: result.skipped }) : "") +
-          (result.unavailable > 0 ? strategyWording.text("peopleStrategyEditor.unavailableNeedAFreshSearchToast", {
-            unavailable: result.unavailable,
-          }) : ""),
+          elsewhere: result.elsewhere,
+          skipped: result.skipped,
+          unavailable: result.unavailable,
+          }),
       );
     },
     onError: (error) => toast.error(messageFor(error)),
@@ -342,7 +340,7 @@ export function PeopleStrategyEditor({
           value={filter.name ?? ""}
           onChange={(name) => applyFilter({ ...filter, name: name || null })}
           label={strategyWording.text("peopleStrategyEditor.searchPeopleByName")}
-          placeholder={strategyWording.text("peopleStrategyEditor.searchPeopleByName2")}
+          placeholder={strategyWording.text("peopleStrategyEditor.searchPeopleByNameLabel")}
           maxLength={120}
           onEnter={() => {
             if (canSearch) void handleSearch();

@@ -11,6 +11,7 @@ export function CopyContactButton({
   className,
   onPress,
 }: {
+  /** @untranslated Which value this copies; the texts choose their words by it. */
   what: "Email" | "Phone";
   value: string;
   size?: number;

@@ -24,14 +24,14 @@ export function useSuggestions(projectId: string, open: boolean) {
     onSuccess: (added) => {
       void queryClient.invalidateQueries({ queryKey: key });
       void rowsChanged(projectId);
-      const parts = [added.added > 0 ? sourcingWording.text("useSuggestions.addedPeopleToInUniverse", { people: added.added }) : sourcingWording.text("useSuggestions.nobodyWasAdded")];
-      if (added.alreadyOnPosition > 0) parts.push(sourcingWording.text("useSuggestions.alreadyOnPositionAlreadyOnThisPosition", {
-        alreadyOnPosition: added.alreadyOnPosition,
-      }));
-      if (added.expired > 0) parts.push(sourcingWording.text("useSuggestions.expiredExpiredSearchAgain", { expired: added.expired }));
-      if (added.withheld > 0) parts.push(sourcingWording.text("useSuggestions.withheldOnTheSuppressionList", { withheld: added.withheld }));
-      if (added.added > 0) toast.success(parts.join(" · "));
-      else toast(parts.join(" · "));
+      const line = sourcingWording.text("useSuggestions.addedToast", {
+        added: added.added,
+        already: added.alreadyOnPosition,
+        expired: added.expired,
+        withheld: added.withheld,
+      });
+      if (added.added > 0) toast.success(line);
+      else toast(line);
     },
     onError: (error) => toast.error(messageFor(error)),
   });

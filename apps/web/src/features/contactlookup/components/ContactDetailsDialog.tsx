@@ -41,16 +41,14 @@ interface ChannelFind {
   onFind: () => void;
 }
 
-const CHANNEL_WORDS: Record<Channel, { heading: string; noun: string; none: string; placeholder: string }> = {
+const CHANNEL_WORDS: Record<Channel, { heading: string; none: string; placeholder: string }> = {
   email: {
     get heading() { return contactLookupWording.text("contactDetailsDialog.email"); },
-    get noun() { return contactLookupWording.text("contactDetailsDialog.email2"); },
     get none() { return contactLookupWording.text("contactDetailsDialog.noEmailAddressYet"); },
     placeholder: "name@company.com",
   },
   phone: {
     get heading() { return contactLookupWording.text("contactDetailsDialog.phone"); },
-    get noun() { return contactLookupWording.text("contactDetailsDialog.phone2"); },
     get none() { return contactLookupWording.text("contactDetailsDialog.noPhoneNumberYet"); },
     placeholder: "+971 50 000 0000",
   },
@@ -238,7 +236,7 @@ function ChannelSection({
                 className="flex w-full items-center gap-2 px-3 py-2.5 text-start text-note text-u-text3 transition hover:bg-u-raised hover:text-u-text"
               >
                 <Icon d={ICONS.plus} size={13} />
-                {contactLookupWording.text("contactDetailsDialog.addNoun", { noun: words.noun })}
+                {contactLookupWording.text("contactDetailsDialog.addChannel", { channel })}
               </button>
             </li>
           )}
@@ -277,7 +275,7 @@ function ContactLine({
   const { control, register, formState } = useFormContext<ContactEntriesForm>();
   const name = channel === "email" ? "emails" : "phones";
   const words = CHANNEL_WORDS[channel];
-  const label = `${words.heading} ${index + 1}`;
+  const label = contactLookupWording.text("contactDetailsDialog.rowLabel", { heading: words.heading, index: index + 1 });
   const valueError = formState.errors[name]?.[index]?.value?.message;
 
   return (
@@ -346,7 +344,7 @@ function ContactLine({
           <button
             type="button"
             onClick={onRemove}
-            aria-label={contactLookupWording.text("contactDetailsDialog.removeNounIndex", { noun: words.noun, index: index + 1 })}
+            aria-label={contactLookupWording.text("contactDetailsDialog.removeChannel", { channel, index: index + 1 })}
             title={contactLookupWording.text("contactDetailsDialog.remove")}
             className="grid size-7 place-items-center rounded-u-control text-u-text3 transition hover:bg-u-offlimits-tint hover:text-u-offlimits"
           >
@@ -393,7 +391,7 @@ function EmptyChannel({
       <div className="flex flex-none flex-wrap items-center gap-2">
         <Button type="button" variant="secondary" size="xs" onClick={onAdd} className="gap-1.5">
           <Icon d={ICONS.plus} size={13} />
-          {contactLookupWording.text("contactDetailsDialog.addNoun", { noun: words.noun })}
+          {contactLookupWording.text("contactDetailsDialog.addChannel", { channel })}
         </Button>
         {find && <FindAction find={find} />}
       </div>

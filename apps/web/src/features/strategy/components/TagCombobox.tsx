@@ -19,7 +19,7 @@ interface ComboboxOption {
  */
 export function TagCombobox({
   listId,
-  noun,
+  kind,
   tags,
   options,
   emptyText,
@@ -30,7 +30,8 @@ export function TagCombobox({
 }: {
   listId: string;
   /** Plural, lower-case — it names the input, its placeholder and the chevron. */
-  noun: string;
+  /** What the box searches: its words choose by it. */
+  kind: "industries" | "keywords" | "places";
   tags: { value: string; label: string }[];
   options: ComboboxOption[];
   /** What an exhausted list says, or null while the caller cannot yet tell that it is exhausted. */
@@ -87,8 +88,8 @@ export function TagCombobox({
             aria-autocomplete="list"
             aria-activedescendant={showList ? `${listId}-${list.active}` : undefined}
             value={query}
-            placeholder={strategyWording.text("tagCombobox.searchNoun", { noun })}
-            aria-label={strategyWording.text("tagCombobox.searchNoun2", { noun })}
+            placeholder={strategyWording.text("tagCombobox.searchPlaceholder", { kind })}
+            aria-label={strategyWording.text("tagCombobox.searchLabel", { kind })}
             onChange={(event) => {
               handleQueryChange(event.target.value);
               list.setActive(0);
@@ -100,8 +101,8 @@ export function TagCombobox({
           <button
             type="button"
             aria-label={list.open
-              ? strategyWording.text("tagCombobox.hideNoun", { noun })
-              : strategyWording.text("tagCombobox.showNoun", { noun })}
+              ? strategyWording.text("tagCombobox.hide", { kind })
+              : strategyWording.text("tagCombobox.show", { kind })}
             // Toggled on mousedown: a click blurs the input first, and that timer would close the
             // list a beat after this reopened it.
             onMouseDown={(event) => {

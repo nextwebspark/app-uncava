@@ -85,7 +85,7 @@ export function SaveSearchMenu({
               onChange={(event) => setName(event.target.value)}
               onKeyDown={(event) => event.key === "Enter" && submit()}
               placeholder={strategyWording.text("saveSearchMenu.nameThisSearch")}
-              aria-label={strategyWording.text("saveSearchMenu.nameThisSearch2")}
+              aria-label={strategyWording.text("saveSearchMenu.nameThisSearchLabel")}
               maxLength={120}
               className="w-full rounded-[7px] border border-u-border-strong bg-u-raised px-2.5 py-[7px] font-sans text-[13px] text-u-text outline-none placeholder:text-u-text3 focus:border-u-text3"
             />
@@ -138,7 +138,7 @@ export function SaveSearchMenu({
                   selected === id ? "bg-u-raised font-semibold text-u-text" : "text-u-text3 hover:text-u-text2",
                 )}
               >
-                {id === "mine" ? strategyWording.text("saveSearchMenu.mine") : strategyWording.text("saveSearchMenu.shared")} ({id === "mine" ? mine.length : shared.length})
+                {strategyWording.text("saveSearchMenu.tab", { tab: id, count: id === "mine" ? mine.length : shared.length })}
               </button>
             ))}
           </div>

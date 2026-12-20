@@ -87,7 +87,7 @@ export function StrategyToolbar({
     <div className={TOOLBAR_ROW}>
       {leading}
       <div className="contents" onBlur={onQueryBlur}>
-        <ToolbarSearch value={query} onChange={onQuery} label={strategyWording.text("common.searchCompanies2")} placeholder={strategyWording.text("strategyToolbar.searchCompanies")} />
+        <ToolbarSearch value={query} onChange={onQuery} label={strategyWording.text("common.searchCompaniesLabel")} placeholder={strategyWording.text("strategyToolbar.searchCompanies")} />
       </div>
 
       <SaveSearchMenu

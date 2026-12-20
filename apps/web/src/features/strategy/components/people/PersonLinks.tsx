@@ -61,6 +61,6 @@ export function ContactAvailabilityMarks({ person }: { person: PersonResult }) {
 }
 
 function emailTitle(flags: { personalEmail: boolean; workEmail: boolean }): string {
-  const kinds = [flags.workEmail && "work", flags.personalEmail && "personal"].filter(Boolean).join(" and ");
-  return strategyWording.text("personLinks.aKindsEmailOnFile", { kinds });
+  const kinds = flags.workEmail && flags.personalEmail ? "both" : flags.workEmail ? "work" : flags.personalEmail ? "personal" : "none";
+  return strategyWording.text("personLinks.emailOnFile", { kinds });
 }

@@ -74,9 +74,9 @@ const millisOf = (instant: string | null) => (instant === null ? Number.NaN : Da
 export function timeLeftLine(seconds: number | null): string {
   if (seconds === null) return sourcingWording.text("searchProgress.usuallyAMinuteOrTwo");
   if (seconds < 15) return sourcingWording.text("searchProgress.almostDone");
-  if (seconds < 60) return sourcingWording.text("searchProgress.aboutRoundSLeft", { round: Math.round(seconds / 10) * 10 });
+  if (seconds < 60) return sourcingWording.text("searchProgress.aboutSecondsLeft", { round: Math.round(seconds / 10) * 10 });
   const minutes = Math.round(seconds / 60);
-  return sourcingWording.text("searchProgress.aboutMinutesMinLeft", { minutes });
+  return sourcingWording.text("searchProgress.aboutMinutesLeft", { minutes });
 }
 
 /** What the AI is doing while it drafts the search from the brief, one line at a time. */

@@ -408,7 +408,7 @@ export function PeopleFilterSidebar({
             <input
               value={filter.keyword ?? ""}
               onChange={(event) => onChange({ ...filter, keyword: event.target.value || null })}
-              placeholder={strategyWording.text("peopleFilterSidebar.eGIpo")}
+              placeholder={strategyWording.text("peopleFilterSidebar.keywordPlaceholder")}
               aria-label={strategyWording.text("peopleFilterSidebar.keyword")}
               maxLength={500}
               className="h-8 w-full rounded-md border border-u-border-strong bg-u-raised px-[10px] text-note text-u-text outline-none placeholder:text-u-text3"

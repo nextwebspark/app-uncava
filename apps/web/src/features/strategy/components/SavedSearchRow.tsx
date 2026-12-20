@@ -100,8 +100,13 @@ export function SavedSearchRow({
             on the first line whether or not they are visible, and a badge on top of them left the
             name — the only thing identifying the row — truncated to about a dozen characters. */}
         <span className="mt-[1px] block truncate font-sans text-[11px] text-u-text3">
-          {isActive && <span className="font-semibold text-u-accent">{strategyWording.text("savedSearchRow.activePrefix")}</span>}
-          {provenance} · {formatInstantDate(search.updatedAt)}
+          {isActive
+            ? strategyWording.rich(
+              "savedSearchRow.provenanceLine",
+              { provenance, date: formatInstantDate(search.updatedAt) ?? "" },
+              { active: (chunks) => <span className="font-semibold text-u-accent">{chunks}</span> },
+            )
+            : strategyWording.text("savedSearchRow.provenanceLineIdle", { provenance, date: formatInstantDate(search.updatedAt) ?? "" })}
         </span>
       </button>
 

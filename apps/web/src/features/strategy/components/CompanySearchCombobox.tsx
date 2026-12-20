@@ -62,7 +62,7 @@ export function CompanySearchCombobox({
         aria-activedescendant={showList ? `${listId}-${list.active}` : undefined}
         value={draft}
         placeholder={strategyWording.text("companySearchCombobox.searchCompanies")}
-        aria-label={strategyWording.text("common.searchCompanies2")}
+        aria-label={strategyWording.text("common.searchCompaniesLabel")}
         onChange={(event) => {
           setDraft(event.target.value);
           list.setActive(0);

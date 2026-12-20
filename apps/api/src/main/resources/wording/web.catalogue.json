@@ -19591,7 +19591,7 @@
       "page": "Contact lookup",
       "area": "Shared",
       "kind": "control",
-      "text": "Find {channel}"
+      "text": "Find {channel, select, email {email} other {phone}}"
     },
     {
       "key": "contactLookup.common.findMore",
@@ -19601,11 +19601,11 @@
       "text": "Find more"
     },
     {
-      "key": "contactLookup.contactDetailsDialog.addNoun",
+      "key": "contactLookup.contactDetailsDialog.addChannel",
       "page": "Contact lookup",
       "area": "Contact details dialog",
       "kind": "control",
-      "text": "Add {noun}"
+      "text": "Add {channel, select, email {email} other {phone}}"
     },
     {
       "key": "contactLookup.contactDetailsDialog.aLookupFoundNoneType",
@@ -19634,13 +19634,6 @@
       "area": "Contact details dialog",
       "kind": "control",
       "text": "Email"
-    },
-    {
-      "key": "contactLookup.contactDetailsDialog.email2",
-      "page": "Contact lookup",
-      "area": "Contact details dialog",
-      "kind": "control",
-      "text": "email"
     },
     {
       "key": "contactLookup.contactDetailsDialog.finding",
@@ -19674,7 +19667,7 @@
       "key": "contactLookup.contactDetailsDialog.marksTheOneUsedFirst",
       "page": "Contact lookup",
       "area": "Contact details dialog",
-      "kind": "control",
+      "kind": "help",
       "text": "marks the one used first. Shared on every position this person is in."
     },
     {
@@ -19706,13 +19699,6 @@
       "text": "Phone"
     },
     {
-      "key": "contactLookup.contactDetailsDialog.phone2",
-      "page": "Contact lookup",
-      "area": "Contact details dialog",
-      "kind": "control",
-      "text": "phone"
-    },
-    {
       "key": "contactLookup.contactDetailsDialog.remove",
       "page": "Contact lookup",
       "area": "Contact details dialog",
@@ -19720,11 +19706,18 @@
       "text": "Remove"
     },
     {
-      "key": "contactLookup.contactDetailsDialog.removeNounIndex",
+      "key": "contactLookup.contactDetailsDialog.removeChannel",
       "page": "Contact lookup",
       "area": "Contact details dialog",
       "kind": "control",
-      "text": "Remove {noun} {index}"
+      "text": "Remove {channel, select, email {email} other {phone}} {index}"
+    },
+    {
+      "key": "contactLookup.contactDetailsDialog.rowLabel",
+      "page": "Contact lookup",
+      "area": "Contact details dialog",
+      "kind": "control",
+      "text": "{heading} {index}"
     },
     {
       "key": "contactLookup.contactDetailsDialog.save",
@@ -19937,11 +19930,11 @@
       "text": "{code} added from {firstName}'s location ({locationCountry})"
     },
     {
-      "key": "contactLookup.phoneActions.addedFromTheSavedNumberIs",
+      "key": "contactLookup.phoneActions.addedFromTitle",
       "page": "Contact lookup",
       "area": "Phone actions",
-      "kind": "control",
-      "text": "{addedFrom}. The saved number is unchanged."
+      "kind": "description",
+      "text": "{source, select, location {{code} added from {firstName}'s location ({country})} other {{code} added from your firm's country}}. The saved number is unchanged."
     },
     {
       "key": "contactLookup.phoneActions.addedFromYourFirmsCountry",
@@ -19951,11 +19944,11 @@
       "text": "{code} added from your firm's country"
     },
     {
-      "key": "contactLookup.phoneActions.callInternationalAddedFrom",
+      "key": "contactLookup.phoneActions.callAddedFrom",
       "page": "Contact lookup",
       "area": "Phone actions",
       "kind": "control",
-      "text": "Call {international} · {addedFrom}"
+      "text": "Call {international} · {source, select, location {{code} added from {firstName}'s location ({country})} other {{code} added from your firm's country}}"
     },
     {
       "key": "contactLookup.phoneActions.callNumber",
@@ -20010,7 +20003,7 @@
       "key": "contactLookup.phoneActions.youCanReadThisNumber",
       "page": "Contact lookup",
       "area": "Phone actions",
-      "kind": "control",
+      "kind": "help",
       "text": "You can read this number but not reach out on this position"
     },
     {
@@ -45385,7 +45378,7 @@
       "key": "sourcing.companyResults.foundLine",
       "page": "Sourcing",
       "area": "Company results",
-      "kind": "control",
+      "kind": "description",
       "text": "{found} found · {fits} fit{onPosition, plural, =0 {} other { · # on this position}}"
     },
     {
@@ -45420,7 +45413,7 @@
       "key": "sourcing.companyResults.nextInLine",
       "page": "Sourcing",
       "area": "Company results",
-      "kind": "control",
+      "kind": "description",
       "text": "Next in line"
     },
     {
@@ -45441,7 +45434,7 @@
       "key": "sourcing.companyResults.noLinkedInPageAddIt",
       "page": "Sourcing",
       "area": "Company results",
-      "kind": "empty-state",
+      "kind": "description",
       "text": "No LinkedIn page — add it with Edit company to search here"
     },
     {
@@ -45455,7 +45448,7 @@
       "key": "sourcing.companyResults.notSearchedYet",
       "page": "Sourcing",
       "area": "Company results",
-      "kind": "control",
+      "kind": "description",
       "text": "Not searched yet"
     },
     {
@@ -45578,11 +45571,11 @@
       "text": "Adding…"
     },
     {
-      "key": "sourcing.findExecutivesPanel.addPickedCountToInUniverse",
+      "key": "sourcing.findExecutivesPanel.addToInUniverse",
       "page": "Sourcing",
       "area": "Find executives panel",
-      "kind": "dialog",
-      "text": "Add {pickedCount} to In universe"
+      "kind": "control",
+      "text": "{count, plural, =0 {Add to In universe} other {Add # to In universe}}"
     },
     {
       "key": "sourcing.findExecutivesPanel.all",
@@ -45746,7 +45739,7 @@
       "text": "Add a country"
     },
     {
-      "key": "sourcing.searchBar.addACountry2",
+      "key": "sourcing.searchBar.addACountryLabel",
       "page": "Sourcing",
       "area": "Search bar",
       "kind": "control",
@@ -45760,18 +45753,18 @@
       "text": "Add a title word"
     },
     {
-      "key": "sourcing.searchBar.addATitleWord2",
+      "key": "sourcing.searchBar.addATitleWordLabel",
       "page": "Sourcing",
       "area": "Search bar",
       "kind": "control",
       "text": "Add a title word…"
     },
     {
-      "key": "sourcing.searchBar.addAWordToLabel",
+      "key": "sourcing.searchBar.addAWordToLeaveOut",
       "page": "Sourcing",
       "area": "Search bar",
       "kind": "control",
-      "text": "Add a word to {label}"
+      "text": "Add a word to leave out"
     },
     {
       "key": "sourcing.searchBar.all",
@@ -45830,7 +45823,7 @@
       "text": "Companies to search"
     },
     {
-      "key": "sourcing.searchBar.companyNameMatchMatchToBuyTo",
+      "key": "sourcing.searchBar.companyMatchAndToBuy",
       "page": "Sourcing",
       "area": "Search bar",
       "kind": "control",
@@ -45921,6 +45914,13 @@
       "text": "Levels to search"
     },
     {
+      "key": "sourcing.searchBar.matchAndToBuy",
+      "page": "Sourcing",
+      "area": "Search bar",
+      "kind": "description",
+      "text": "≈ {sum} match · {sum2} to buy · {sum3} already on file"
+    },
+    {
       "key": "sourcing.searchBar.maxWordsAtMost",
       "page": "Sourcing",
       "area": "Search bar",
@@ -45935,11 +45935,11 @@
       "text": "{head} +{more}"
     },
     {
-      "key": "sourcing.searchBar.noLinkedInPageAddIt",
+      "key": "sourcing.searchBar.noLinkedInPage",
       "page": "Sourcing",
       "area": "Search bar",
       "kind": "control",
-      "text": "— no LinkedIn page; add it with Edit company"
+      "text": "{company} <signal>— no LinkedIn page; add it with Edit company</signal>"
     },
     {
       "key": "sourcing.searchBar.none",
@@ -45998,10 +45998,10 @@
       "text": "Profiles bought per company"
     },
     {
-      "key": "sourcing.searchBar.profilesBoughtPerCompany2",
+      "key": "sourcing.searchBar.profilesBoughtPerCompanyHeading",
       "page": "Sourcing",
       "area": "Search bar",
-      "kind": "description",
+      "kind": "control",
       "text": "Profiles bought per company"
     },
     {
@@ -46029,7 +46029,7 @@
       "key": "sourcing.searchBar.suggestedForThisRole",
       "page": "Sourcing",
       "area": "Search bar",
-      "kind": "description",
+      "kind": "control",
       "text": "Suggested for this role"
     },
     {
@@ -46038,13 +46038,6 @@
       "area": "Search bar",
       "kind": "description",
       "text": "Suggested from the brief"
-    },
-    {
-      "key": "sourcing.searchBar.sumMatchSum2ToBuy",
-      "page": "Sourcing",
-      "area": "Search bar",
-      "kind": "control",
-      "text": "≈ {sum} match · {sum2} to buy · {sum3} already on file"
     },
     {
       "key": "sourcing.searchBar.theBriefHasChangedSince",
@@ -46082,10 +46075,10 @@
       "text": "Where people may live"
     },
     {
-      "key": "sourcing.searchBar.wherePeopleMayLive2",
+      "key": "sourcing.searchBar.wherePeopleMayLiveHeading",
       "page": "Sourcing",
       "area": "Search bar",
-      "kind": "description",
+      "kind": "control",
       "text": "Where people may live"
     },
     {
@@ -46134,7 +46127,7 @@
       "key": "sourcing.searchLevels.managerLeadPrincipal",
       "page": "Sourcing",
       "area": "Search levels",
-      "kind": "control",
+      "kind": "description",
       "text": "Manager, Lead, Principal"
     },
     {
@@ -46155,7 +46148,7 @@
       "key": "sourcing.searchLevels.specialistOfficerSupervisor",
       "page": "Sourcing",
       "area": "Search levels",
-      "kind": "control",
+      "kind": "description",
       "text": "Specialist, Officer, Supervisor"
     },
     {
@@ -46180,31 +46173,31 @@
       "text": "VP · Head · Director"
     },
     {
-      "key": "sourcing.searchProgress.aboutMinutesMinLeft",
+      "key": "sourcing.searchProgress.aboutMinutesLeft",
       "page": "Sourcing",
       "area": "Search progress",
-      "kind": "control",
+      "kind": "description",
       "text": "About {minutes} min left"
     },
     {
-      "key": "sourcing.searchProgress.aboutRoundSLeft",
+      "key": "sourcing.searchProgress.aboutSecondsLeft",
       "page": "Sourcing",
       "area": "Search progress",
-      "kind": "control",
+      "kind": "description",
       "text": "About {round} s left"
     },
     {
       "key": "sourcing.searchProgress.addingLocalWords",
       "page": "Sourcing",
       "area": "Search progress",
-      "kind": "control",
+      "kind": "description",
       "text": "Adding the local words for each title…"
     },
     {
       "key": "sourcing.searchProgress.almostDone",
       "page": "Sourcing",
       "area": "Search progress",
-      "kind": "control",
+      "kind": "description",
       "text": "Almost done"
     },
     {
@@ -46225,7 +46218,7 @@
       "key": "sourcing.searchProgress.choosingLevels",
       "page": "Sourcing",
       "area": "Search progress",
-      "kind": "control",
+      "kind": "description",
       "text": "Choosing the levels and title words…"
     },
     {
@@ -46239,14 +46232,14 @@
       "key": "sourcing.searchProgress.pickingLeaveOutWords",
       "page": "Sourcing",
       "area": "Search progress",
-      "kind": "control",
+      "kind": "description",
       "text": "Picking words to leave out…"
     },
     {
       "key": "sourcing.searchProgress.rankingWhoFits",
       "page": "Sourcing",
       "area": "Search progress",
-      "kind": "control",
+      "kind": "description",
       "text": "Ranking who fits…"
     },
     {
@@ -46267,7 +46260,7 @@
       "key": "sourcing.searchProgress.readingTheBrief",
       "page": "Sourcing",
       "area": "Search progress",
-      "kind": "control",
+      "kind": "description",
       "text": "Reading the brief…"
     },
     {
@@ -46281,7 +46274,7 @@
       "key": "sourcing.searchStatus.companiesAlreadyBeingSearchedFinish",
       "page": "Sourcing",
       "area": "Search status",
-      "kind": "control",
+      "kind": "help",
       "text": "Companies already being searched finish; the rest are left"
     },
     {
@@ -46299,46 +46292,25 @@
       "text": "Counting is free · Search buys at most {perCompany} profiles a company"
     },
     {
-      "key": "sourcing.searchStatus.countingWhoMatchesAtEach",
+      "key": "sourcing.searchStatus.countingLine",
       "page": "Sourcing",
       "area": "Search status",
       "kind": "description",
-      "text": "Counting who matches at each company"
-    },
-    {
-      "key": "sourcing.searchStatus.fitSoFar",
-      "page": "Sourcing",
-      "area": "Search status",
-      "kind": "control",
-      "text": "· {people, plural, one {# executive} other {# executives}} fit so far{considered, plural, =0 {} other { · # looked at}}"
+      "text": "<strong>Counting who matches at each company</strong><dim> · free, nothing is bought{showElapsed, select, yes { · {elapsed}s} other {}}{slow, select, yes { · still working} other {}}</dim>"
     },
     {
       "key": "sourcing.searchStatus.found",
       "page": "Sourcing",
       "area": "Search status",
-      "kind": "control",
+      "kind": "description",
       "text": "{fits} fit the role{more, plural, =0 {} other { · # more found}}"
     },
     {
-      "key": "sourcing.searchStatus.freeNothingBought",
-      "page": "Sourcing",
-      "area": "Search status",
-      "kind": "control",
-      "text": " · free, nothing is bought"
-    },
-    {
-      "key": "sourcing.searchStatus.searchingCompaniesDoneOfCompaniesTotalDone",
+      "key": "sourcing.searchStatus.searchingLine",
       "page": "Sourcing",
       "area": "Search status",
       "kind": "description",
-      "text": "Searching · {companiesDone} of {companiesTotal} done"
-    },
-    {
-      "key": "sourcing.searchStatus.stillWorking",
-      "page": "Sourcing",
-      "area": "Search status",
-      "kind": "control",
-      "text": " · still working"
+      "text": "<strong>Searching · {done} of {total} done</strong><mono> · {people, plural, one {# executive} other {# executives}} fit so far{considered, plural, =0 {} other { · # looked at}}</mono><dim> · {timeLeft}</dim>"
     },
     {
       "key": "sourcing.searchStatus.stop",
@@ -46362,17 +46334,10 @@
       "text": "Try again"
     },
     {
-      "key": "sourcing.sourcingSummary.countCount",
-      "page": "Sourcing",
-      "area": "Sourcing summary",
-      "kind": "description",
-      "text": "{count, plural, one {# {one}} other {# {many}}}"
-    },
-    {
       "key": "sourcing.suggestionReasons.belowTheLevelsSearched",
       "page": "Sourcing",
       "area": "Suggestion reasons",
-      "kind": "description",
+      "kind": "control",
       "text": "Below the levels searched"
     },
     {
@@ -46386,21 +46351,21 @@
       "key": "sourcing.suggestionReasons.doesntFitTheRole",
       "page": "Sourcing",
       "area": "Suggestion reasons",
-      "kind": "description",
+      "kind": "control",
       "text": "Doesn't fit the role"
     },
     {
       "key": "sourcing.suggestionReasons.foundByTwoSources",
       "page": "Sourcing",
       "area": "Suggestion reasons",
-      "kind": "description",
+      "kind": "control",
       "text": "Found by two sources"
     },
     {
       "key": "sourcing.suggestionReasons.headOrDirectorLevel",
       "page": "Sourcing",
       "area": "Suggestion reasons",
-      "kind": "description",
+      "kind": "control",
       "text": "Head or Director level"
     },
     {
@@ -46442,28 +46407,28 @@
       "key": "sourcing.suggestionReasons.newInRoleValueMo",
       "page": "Sourcing",
       "area": "Suggestion reasons",
-      "kind": "description",
+      "kind": "control",
       "text": "New in role · {value} mo"
     },
     {
       "key": "sourcing.suggestionReasons.noneOfTheTitleWords",
       "page": "Sourcing",
       "area": "Suggestion reasons",
-      "kind": "description",
+      "kind": "control",
       "text": "None of the title words"
     },
     {
       "key": "sourcing.suggestionReasons.notTheCompanysTopRole",
       "page": "Sourcing",
       "area": "Suggestion reasons",
-      "kind": "description",
+      "kind": "control",
       "text": "Not the company's top role"
     },
     {
       "key": "sourcing.suggestionReasons.svpEvpLevel",
       "page": "Sourcing",
       "area": "Suggestion reasons",
-      "kind": "description",
+      "kind": "control",
       "text": "SVP / EVP level"
     },
     {
@@ -46558,39 +46523,11 @@
       "text": "Uncava lost track of this search"
     },
     {
-      "key": "sourcing.useSuggestions.addedPeopleToInUniverse",
+      "key": "sourcing.useSuggestions.addedToast",
       "page": "Sourcing",
-      "area": "Suggestions",
-      "kind": "description",
-      "text": "Added {people, plural, one {# executive} other {# executives}} to In universe"
-    },
-    {
-      "key": "sourcing.useSuggestions.alreadyOnPositionAlreadyOnThisPosition",
-      "page": "Sourcing",
-      "area": "Suggestions",
-      "kind": "description",
-      "text": "{alreadyOnPosition} already on this position"
-    },
-    {
-      "key": "sourcing.useSuggestions.expiredExpiredSearchAgain",
-      "page": "Sourcing",
-      "area": "Suggestions",
-      "kind": "description",
-      "text": "{expired} expired — search again"
-    },
-    {
-      "key": "sourcing.useSuggestions.nobodyWasAdded",
-      "page": "Sourcing",
-      "area": "Suggestions",
-      "kind": "control",
-      "text": "Nobody was added"
-    },
-    {
-      "key": "sourcing.useSuggestions.withheldOnTheSuppressionList",
-      "page": "Sourcing",
-      "area": "Suggestions",
-      "kind": "description",
-      "text": "{withheld} on the suppression list or restricted"
+      "area": "Use suggestions",
+      "kind": "toast",
+      "text": "{added, plural, =0 {Nobody was added} one {Added # executive to In universe} other {Added # executives to In universe}}{already, plural, =0 {} other { · # already on this position}}{expired, plural, =0 {} other { · # expired — search again}}{withheld, plural, =0 {} other { · # on the suppression list or restricted}}"
     },
     {
       "key": "startPage.startPage.aPosition",
@@ -46845,7 +46782,7 @@
       "text": "In mandate"
     },
     {
-      "key": "strategy.common.searchCompanies2",
+      "key": "strategy.common.searchCompaniesLabel",
       "page": "Strategy",
       "area": "Shared",
       "kind": "control",
@@ -46857,13 +46794,6 @@
       "area": "Shared",
       "kind": "control",
       "text": "Select everyone on this list"
-    },
-    {
-      "key": "strategy.common.skippedAlreadyInThisMandateToast",
-      "page": "Strategy",
-      "area": "Shared",
-      "kind": "toast",
-      "text": ", {skipped} already in this mandate"
     },
     {
       "key": "strategy.companyColumns.address",
@@ -47188,13 +47118,6 @@
       "text": "Based on your selection"
     },
     {
-      "key": "strategy.industryFilter.industries",
-      "page": "Strategy",
-      "area": "Industry filter",
-      "kind": "control",
-      "text": "industries"
-    },
-    {
       "key": "strategy.industryFilter.noIndustryMatchesThat",
       "page": "Strategy",
       "area": "Industry filter",
@@ -47223,13 +47146,6 @@
       "text": "Include keywords"
     },
     {
-      "key": "strategy.keywordFilter.keywords",
-      "page": "Strategy",
-      "area": "Keyword filter",
-      "kind": "control",
-      "text": "keywords"
-    },
-    {
       "key": "strategy.keywordFilter.noKeywordMatchesThat",
       "page": "Strategy",
       "area": "Keyword filter",
@@ -47244,25 +47160,11 @@
       "text": "Type at least two letters to search the universe's keywords."
     },
     {
-      "key": "strategy.locationFilter.milesMiles",
-      "page": "Strategy",
-      "area": "Location filter",
-      "kind": "control",
-      "text": "{miles} miles"
-    },
-    {
       "key": "strategy.locationFilter.noPlacesMatch",
       "page": "Strategy",
       "area": "Location filter",
-      "kind": "control",
+      "kind": "empty-state",
       "text": "No places match"
-    },
-    {
-      "key": "strategy.locationFilter.places",
-      "page": "Strategy",
-      "area": "Location filter",
-      "kind": "control",
-      "text": "places"
     },
     {
       "key": "strategy.locationFilter.radiusInMiles",
@@ -47291,6 +47193,13 @@
       "area": "Location filter",
       "kind": "control",
       "text": "Within"
+    },
+    {
+      "key": "strategy.locationFilter.withinMiles",
+      "page": "Strategy",
+      "area": "Location filter",
+      "kind": "control",
+      "text": "{miles} miles"
     },
     {
       "key": "strategy.marketCompanyDrawer.address",
@@ -47520,7 +47429,7 @@
       "key": "strategy.peopleFilterSidebar.contactOutsEstimateOfHowMany",
       "page": "Strategy",
       "area": "People filter sidebar",
-      "kind": "control",
+      "kind": "help",
       "text": "ContactOut's estimate of how many of them it holds each contact for"
     },
     {
@@ -47536,13 +47445,6 @@
       "area": "People filter sidebar",
       "kind": "control",
       "text": "Current employers to leave out…"
-    },
-    {
-      "key": "strategy.peopleFilterSidebar.eGIpo",
-      "page": "Strategy",
-      "area": "People filter sidebar",
-      "kind": "control",
-      "text": "e.g. IPO"
     },
     {
       "key": "strategy.peopleFilterSidebar.either",
@@ -47702,8 +47604,15 @@
       "key": "strategy.peopleFilterSidebar.keywordAnywhereOnTheProfile",
       "page": "Strategy",
       "area": "People filter sidebar",
-      "kind": "description",
+      "kind": "control",
       "text": "Keyword anywhere on the profile"
+    },
+    {
+      "key": "strategy.peopleFilterSidebar.keywordPlaceholder",
+      "page": "Strategy",
+      "area": "People filter sidebar",
+      "kind": "control",
+      "text": "e.g. IPO"
     },
     {
       "key": "strategy.peopleFilterSidebar.languages",
@@ -47891,7 +47800,7 @@
       "key": "strategy.peopleFilterSidebar.totalYearsOfExperience",
       "page": "Strategy",
       "area": "People filter sidebar",
-      "kind": "description",
+      "kind": "control",
       "text": "Total years of experience"
     },
     {
@@ -47912,15 +47821,8 @@
       "key": "strategy.peopleFilterSidebar.yearsInCurrentRole",
       "page": "Strategy",
       "area": "People filter sidebar",
-      "kind": "description",
+      "kind": "control",
       "text": "Years in current role"
-    },
-    {
-      "key": "strategy.peopleStrategyEditor.addedAddedToast",
-      "page": "Strategy",
-      "area": "People strategy editor",
-      "kind": "toast",
-      "text": "{added, plural, one {# person} other {# people}} added to {label}"
     },
     {
       "key": "strategy.peopleStrategyEditor.cards",
@@ -47928,13 +47830,6 @@
       "area": "People strategy editor",
       "kind": "control",
       "text": "Cards"
-    },
-    {
-      "key": "strategy.peopleStrategyEditor.elsewhereAtACompanyAlreadyToast",
-      "page": "Strategy",
-      "area": "People strategy editor",
-      "kind": "toast",
-      "text": ", {elsewhere} at a company already at another stage"
     },
     {
       "key": "strategy.peopleStrategyEditor.load25More",
@@ -47963,6 +47858,13 @@
       "area": "People strategy editor",
       "kind": "control",
       "text": "people"
+    },
+    {
+      "key": "strategy.peopleStrategyEditor.peopleAddedToast",
+      "page": "Strategy",
+      "area": "People strategy editor",
+      "kind": "toast",
+      "text": "{added, plural, one {# person} other {# people}} added to {label}{elsewhere, plural, =0 {} other {, # at a company already at another stage}}{skipped, plural, =0 {} other {, # already in this mandate}}{unavailable, plural, =0 {} other {, # need a fresh search}}"
     },
     {
       "key": "strategy.peopleStrategyEditor.person",
@@ -48007,7 +47909,7 @@
       "text": "Search people by name"
     },
     {
-      "key": "strategy.peopleStrategyEditor.searchPeopleByName2",
+      "key": "strategy.peopleStrategyEditor.searchPeopleByNameLabel",
       "page": "Strategy",
       "area": "People strategy editor",
       "kind": "control",
@@ -48040,13 +47942,6 @@
       "area": "People strategy editor",
       "kind": "error",
       "text": "This mandate’s search could not be loaded."
-    },
-    {
-      "key": "strategy.peopleStrategyEditor.unavailableNeedAFreshSearchToast",
-      "page": "Strategy",
-      "area": "People strategy editor",
-      "kind": "toast",
-      "text": ", {unavailable} need a fresh search"
     },
     {
       "key": "strategy.peopleStrategyEditor.updatedToast",
@@ -48091,7 +47986,7 @@
       "text": "View profile"
     },
     {
-      "key": "strategy.personCard.yearsYrsExperience",
+      "key": "strategy.personCard.yearsExperience",
       "page": "Strategy",
       "area": "Person card",
       "kind": "control",
@@ -48175,18 +48070,18 @@
       "text": "Title"
     },
     {
-      "key": "strategy.personHighlights.certificationsCertifications",
+      "key": "strategy.personHighlights.certificationCount",
       "page": "Strategy",
       "area": "Person highlights",
-      "kind": "description",
+      "kind": "control",
       "text": "{certifications, plural, one {# certification} other {# certifications}}"
     },
     {
-      "key": "strategy.personLinks.aKindsEmailOnFile",
+      "key": "strategy.personLinks.emailOnFile",
       "page": "Strategy",
       "area": "Person links",
       "kind": "control",
-      "text": "A {kinds} email on file at ContactOut"
+      "text": "{kinds, select, both {A work and personal email on file at ContactOut} work {A work email on file at ContactOut} personal {A personal email on file at ContactOut} other {An email on file at ContactOut}}"
     },
     {
       "key": "strategy.personLinks.phoneOnFileAtContactOut",
@@ -48194,6 +48089,13 @@
       "area": "Person links",
       "kind": "control",
       "text": "Phone on file at ContactOut"
+    },
+    {
+      "key": "strategy.personPreviewDrawer.addToFind",
+      "page": "Strategy",
+      "area": "Person preview drawer",
+      "kind": "description",
+      "text": "Add them to the mandate to find it."
     },
     {
       "key": "strategy.personPreviewDrawer.alreadyMappedInThisMandate",
@@ -48215,13 +48117,6 @@
       "area": "Person preview drawer",
       "kind": "control",
       "text": "a phone number"
-    },
-    {
-      "key": "strategy.personPreviewDrawer.availabilityAddThemToThe",
-      "page": "Strategy",
-      "area": "Person preview drawer",
-      "kind": "description",
-      "text": "{availability} Add them to the mandate to find it."
     },
     {
       "key": "strategy.personPreviewDrawer.aWorkEmail",
@@ -48250,13 +48145,6 @@
       "area": "Person preview drawer",
       "kind": "control",
       "text": "Contact"
-    },
-    {
-      "key": "strategy.personPreviewDrawer.contactOutHasListedForThis",
-      "page": "Strategy",
-      "area": "Person preview drawer",
-      "kind": "control",
-      "text": "ContactOut has {listed} for this person."
     },
     {
       "key": "strategy.personPreviewDrawer.countryFact",
@@ -48315,6 +48203,13 @@
       "text": "Languages"
     },
     {
+      "key": "strategy.personPreviewDrawer.listedContacts",
+      "page": "Strategy",
+      "area": "Person preview drawer",
+      "kind": "description",
+      "text": "ContactOut has {list} for this person."
+    },
+    {
       "key": "strategy.personPreviewDrawer.loadingContacts",
       "page": "Strategy",
       "area": "Person preview drawer",
@@ -48336,7 +48231,7 @@
       "text": "Person"
     },
     {
-      "key": "strategy.personPreviewDrawer.profileUpdatedUpdatedAt",
+      "key": "strategy.personPreviewDrawer.profileUpdated",
       "page": "Strategy",
       "area": "Person preview drawer",
       "kind": "control",
@@ -48462,13 +48357,6 @@
       "text": "to"
     },
     {
-      "key": "strategy.savedSearchRow.activePrefix",
-      "page": "Strategy",
-      "area": "Saved search row",
-      "kind": "control",
-      "text": "Active · "
-    },
-    {
       "key": "strategy.savedSearchRow.alreadyTheFilterOnScreen",
       "page": "Strategy",
       "area": "Saved search row",
@@ -48495,6 +48383,20 @@
       "area": "Saved search row",
       "kind": "control",
       "text": "Only me"
+    },
+    {
+      "key": "strategy.savedSearchRow.provenanceLine",
+      "page": "Strategy",
+      "area": "Saved search row",
+      "kind": "control",
+      "text": "<active>Active · </active>{provenance} · {date}"
+    },
+    {
+      "key": "strategy.savedSearchRow.provenanceLineIdle",
+      "page": "Strategy",
+      "area": "Saved search row",
+      "kind": "control",
+      "text": "{provenance} · {date}"
     },
     {
       "key": "strategy.savedSearchRow.renameName",
@@ -48532,13 +48434,6 @@
       "text": "Update {name} to the current filter"
     },
     {
-      "key": "strategy.saveSearchMenu.mine",
-      "page": "Strategy",
-      "area": "Save search menu",
-      "kind": "control",
-      "text": "Mine"
-    },
-    {
       "key": "strategy.saveSearchMenu.nameThisSearch",
       "page": "Strategy",
       "area": "Save search menu",
@@ -48546,7 +48441,7 @@
       "text": "Name this search…"
     },
     {
-      "key": "strategy.saveSearchMenu.nameThisSearch2",
+      "key": "strategy.saveSearchMenu.nameThisSearchLabel",
       "page": "Strategy",
       "area": "Save search menu",
       "kind": "control",
@@ -48581,11 +48476,11 @@
       "text": "Save Search"
     },
     {
-      "key": "strategy.saveSearchMenu.shared",
+      "key": "strategy.saveSearchMenu.tab",
       "page": "Strategy",
       "area": "Save search menu",
       "kind": "control",
-      "text": "Shared"
+      "text": "{tab, select, mine {Mine} other {Shared}} ({count})"
     },
     {
       "key": "strategy.saveSearchMenu.theTeam",
@@ -48637,13 +48532,6 @@
       "text": "Search for"
     },
     {
-      "key": "strategy.strategyPage.addedAddedToast",
-      "page": "Strategy",
-      "area": "Strategy page",
-      "kind": "toast",
-      "text": "{added, plural, one {# company} other {# companies}} moved to {label}"
-    },
-    {
       "key": "strategy.strategyPage.addedToToast",
       "page": "Strategy",
       "area": "Strategy page",
@@ -48656,6 +48544,13 @@
       "area": "Strategy page",
       "kind": "control",
       "text": "companies"
+    },
+    {
+      "key": "strategy.strategyPage.companiesMovedToast",
+      "page": "Strategy",
+      "area": "Strategy page",
+      "kind": "toast",
+      "text": "{added, plural, one {# company} other {# companies}} moved to {label}{skipped, plural, =0 {} other {, # already in this mandate}}"
     },
     {
       "key": "strategy.strategyPage.company",
@@ -48728,32 +48623,32 @@
       "text": "Search companies..."
     },
     {
-      "key": "strategy.tagCombobox.hideNoun",
+      "key": "strategy.tagCombobox.hide",
       "page": "Strategy",
       "area": "Tag combobox",
       "kind": "control",
-      "text": "Hide {noun}"
+      "text": "Hide {kind, select, industries {industries} keywords {keywords} other {places}}"
     },
     {
-      "key": "strategy.tagCombobox.searchNoun",
+      "key": "strategy.tagCombobox.searchLabel",
       "page": "Strategy",
       "area": "Tag combobox",
       "kind": "control",
-      "text": "Search {noun}…"
+      "text": "Search {kind, select, industries {industries} keywords {keywords} other {places}}"
     },
     {
-      "key": "strategy.tagCombobox.searchNoun2",
+      "key": "strategy.tagCombobox.searchPlaceholder",
       "page": "Strategy",
       "area": "Tag combobox",
       "kind": "control",
-      "text": "Search {noun}"
+      "text": "Search {kind, select, industries {industries} keywords {keywords} other {places}}…"
     },
     {
-      "key": "strategy.tagCombobox.showNoun",
+      "key": "strategy.tagCombobox.show",
       "page": "Strategy",
       "area": "Tag combobox",
       "kind": "control",
-      "text": "Show {noun}"
+      "text": "Show {kind, select, industries {industries} keywords {keywords} other {places}}"
     },
     {
       "key": "talentMap.talentMapFeatures.hoverLabel",

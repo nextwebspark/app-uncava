@@ -67,10 +67,14 @@ function PhaseLine({ phase }: { phase: SearchPhase }) {
     case "counting":
       return (
         <span className="text-u-text2">
-          <span className="font-medium">{sourcingWording.text("searchStatus.countingWhoMatchesAtEach")}</span>
-          <span className="text-u-text3">{sourcingWording.text("searchStatus.freeNothingBought")}</span>
-          {elapsed >= 3 && <span className="font-mono tabular-nums text-u-text3"> · {elapsed}s</span>}
-          {elapsed >= 20 && <span className="text-u-text3">{sourcingWording.text("searchStatus.stillWorking")}</span>}
+          {sourcingWording.rich(
+            "searchStatus.countingLine",
+            { showElapsed: elapsed >= 3 ? "yes" : "no", elapsed, slow: elapsed >= 20 ? "yes" : "no" },
+            {
+              strong: (chunks) => <span className="font-medium">{chunks}</span>,
+              dim: (chunks) => <span className="text-u-text3">{chunks}</span>,
+            },
+          )}
         </span>
       );
     case "searching": {
@@ -79,17 +83,21 @@ function PhaseLine({ phase }: { phase: SearchPhase }) {
       return (
         <>
           <span className="text-u-text2">
-            <span className="font-medium text-u-text">
-              {sourcingWording.text("searchStatus.searchingCompaniesDoneOfCompaniesTotalDone", {
-                companiesDone: run.companiesDone,
-                companiesTotal: run.companiesTotal,
-              })}
-            </span>
-            <span className="font-mono text-u-text3">
-              {" "}
-              {sourcingWording.text("searchStatus.fitSoFar", { people: run.suggested, considered })}
-            </span>
-            <span className="text-u-text3"> · {timeLeftLine(secondsLeftOf(run, phase.parallelism, now))}</span>
+            {sourcingWording.rich(
+              "searchStatus.searchingLine",
+              {
+                done: run.companiesDone,
+                total: run.companiesTotal,
+                people: run.suggested,
+                considered,
+                timeLeft: timeLeftLine(secondsLeftOf(run, phase.parallelism, now)),
+              },
+              {
+                strong: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
+                mono: (chunks) => <span className="font-mono text-u-text3">{chunks}</span>,
+                dim: (chunks) => <span className="text-u-text3">{chunks}</span>,
+              },
+            )}
           </span>
           <button
             type="button"
