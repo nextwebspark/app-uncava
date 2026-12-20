@@ -34,7 +34,7 @@ import {
   zoneCityOf,
 } from "../lib/sendSchedule";
 import {
-  BOOKING_LINK_PLACEHOLDER,
+  bookingLinkPlaceholder,
   renderParts,
   tokenGapsIn,
   type RenderedPart,
@@ -84,7 +84,7 @@ interface StartChoice {
 const SKIP_NOTES: Record<OutreachSkipReason, string> = {
   get NO_EMAIL() { return outreachWording.text("enrolDialog.noEmailFindEmailIn"); },
   get DO_NOT_CONTACT() { return outreachWording.text("enrolDialog.doNotContact"); },
-  get PROCESSING_RESTRICTED() { return outreachWording.text("enrolDialog.processingRestricted"); },
+  get PROCESSING_RESTRICTED() { return outreachWording.text("common.processingRestricted"); },
   get LEFT_THE_RUNNING() { return outreachWording.text("enrolDialog.outOfTheRunningOn"); },
   get ALREADY_IN_SEQUENCE() { return outreachWording.text("enrolDialog.alreadyInASequence"); },
 };
@@ -822,7 +822,7 @@ function StartStep({
   const options: ChoiceCardOption<StartMode>[] = [
     {
       value: "NOW",
-      title: outreachWording.text("enrolDialog.now"),
+      title: outreachWording.text("common.now"),
       body:
         chosen.length > 1
           ? outreachWording.text("enrolDialog.theFirstGoesAtOnce")
@@ -909,7 +909,7 @@ function StartStep({
         <dd>{firstSendLineOf(choice.mode, firstSend, chosen.length, timeZone)}</dd>
         {sequence.steps.length > 1 && (
           <>
-            <dt className="text-u-text3">{outreachWording.text("enrolDialog.followUps")}</dt>
+            <dt className="text-u-text3">{outreachWording.text("common.followUps")}</dt>
             <dd>
               {followUps.length > 0
                 ? outreachWording.text("enrolDialog.mapForAnyoneWhoHasnt", {
@@ -1000,7 +1000,7 @@ function drawn(parts: RenderedPart[], firstName: string, trim?: "start" | "end")
 
 /** Until the sender's first Start makes their real link, the review says where it will go. */
 function withBookingLink(tokens: RecipientTokens, bookingLink: string | null): RecipientTokens {
-  return { ...tokens, bookingLink: tokens.bookingLink ?? bookingLink ?? BOOKING_LINK_PLACEHOLDER };
+  return { ...tokens, bookingLink: tokens.bookingLink ?? bookingLink ?? bookingLinkPlaceholder() };
 }
 
 function openerPlaceholderOf(email: ReviewedEmail): string | undefined {

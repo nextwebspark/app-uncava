@@ -1,15 +1,16 @@
 import type { RecipientTokens } from "../api/sequenceApi";
-import { BOOKING_LINK_PLACEHOLDER, TOKEN_PATTERN, tokenValueOf } from "./sequenceTokens";
+import { bookingLinkPlaceholder, TOKEN_PATTERN, tokenValueOf } from "./sequenceTokens";
+import { outreachWording } from "../wording";
 
 /** What a consultant reads for each variable the composer fills, in the glossary's words. */
 export const VARIABLE_LABELS: Record<string, string> = {
-  firstName: "First name",
-  currentTitle: "Current title",
-  currentCompany: "Current company",
-  positionTitle: "Position title",
-  location: "Location",
-  senderFirstName: "Your first name",
-  bookingLink: "Your booking link",
+  get firstName() { return outreachWording.text("variableChips.firstName"); },
+  get currentTitle() { return outreachWording.text("variableChips.currentTitle"); },
+  get currentCompany() { return outreachWording.text("variableChips.currentCompany"); },
+  get positionTitle() { return outreachWording.text("variableChips.positionTitle"); },
+  get location() { return outreachWording.text("common.location"); },
+  get senderFirstName() { return outreachWording.text("variableChips.yourFirstName"); },
+  get bookingLink() { return outreachWording.text("variableChips.yourBookingLink"); },
 };
 
 export type VariableChipKind = "value" | "fallback" | "blank";
@@ -34,17 +35,17 @@ export function chipOf(
   if (!label) return null;
   if (name === "bookingLink") {
     const link = tokens.bookingLink?.trim() ?? "";
-    return { kind: "value", text: link || BOOKING_LINK_PLACEHOLDER, label, title: `${label}: made for you when it is sent` };
+    return { kind: "value", text: link || bookingLinkPlaceholder(), label, title: outreachWording.text("variableChips.labelMadeForYouWhen", { label }) };
   }
   const value = tokenValueOf(tokens, name);
   if (value === null) return null;
   if (value) {
-    return { kind: "value", text: value, label, title: name === "senderFirstName" ? label : `${label}, from ${forWhom}'s profile` };
+    return { kind: "value", text: value, label, title: name === "senderFirstName" ? label : outreachWording.text("variableChips.labelFromForWhomSProfile", { label, forWhom }) };
   }
   if (fallback) {
-    return { kind: "fallback", text: fallback, label, title: `Nothing on file for ${forWhom}: the fallback stands in for ${label.toLowerCase()}` };
+    return { kind: "fallback", text: fallback, label, title: outreachWording.text("variableChips.nothingOnFileForForWhom", { forWhom, label: label.toLowerCase() }) };
   }
-  return { kind: "blank", text: label, label, title: `Nothing on file for ${forWhom}: ${label.toLowerCase()}` };
+  return { kind: "blank", text: label, label, title: outreachWording.text("variableChips.nothingOnFileForForWhomLabel", { forWhom, label: label.toLowerCase() }) };
 }
 
 export const CHIP_CLASS: Record<VariableChipKind, string> = {

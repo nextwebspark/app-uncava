@@ -1,46 +1,68 @@
 import type { OutreachRun, RunStatus, StopReason } from "../api/runApi";
 import { canSendFrom, type MailboxState } from "./mailboxState";
 import { formatInstantTime, formatWeekdayDate } from "../../../lib/datetime";
+import { outreachWording } from "../wording";
 
 /** A run's chip, worded and coloured as `Outreach.dc.html`'s `STATE` table. */
 export const RUN_STATES: Record<RunStatus, { label: string; className: string }> = {
-  SCHEDULED: { label: "Scheduled", className: "bg-u-raised text-u-text2" },
-  ACTIVE: { label: "In sequence", className: "bg-u-signal-tint text-u-signal" },
-  REPLIED: { label: "Replied", className: "bg-u-direct-tint text-u-direct" },
-  BOUNCED: { label: "Bounced", className: "bg-u-offlimits-tint text-u-offlimits" },
-  STOPPED: { label: "Stopped", className: "bg-u-sunken text-u-text3" },
-  COMPLETED: { label: "Completed", className: "bg-u-raised text-u-text3" },
-  BOOKED: { label: "Booked a call", className: "bg-u-direct-tint text-u-direct" },
+  SCHEDULED: {
+    get label() { return outreachWording.text("common.scheduled"); },
+    className: "bg-u-raised text-u-text2",
+  },
+  ACTIVE: {
+    get label() { return outreachWording.text("runVocabulary.inSequence"); },
+    className: "bg-u-signal-tint text-u-signal",
+  },
+  REPLIED: {
+    get label() { return outreachWording.text("common.replied"); },
+    className: "bg-u-direct-tint text-u-direct",
+  },
+  BOUNCED: {
+    get label() { return outreachWording.text("common.bounced"); },
+    className: "bg-u-offlimits-tint text-u-offlimits",
+  },
+  STOPPED: {
+    get label() { return outreachWording.text("common.stopped"); },
+    className: "bg-u-sunken text-u-text3",
+  },
+  COMPLETED: {
+    get label() { return outreachWording.text("runVocabulary.completed"); },
+    className: "bg-u-raised text-u-text3",
+  },
+  BOOKED: {
+    get label() { return outreachWording.text("runVocabulary.bookedACall"); },
+    className: "bg-u-direct-tint text-u-direct",
+  },
 };
 
 /** Why a run stopped short, as the table's note under the chip and the drawer say it. */
 export const STOP_NOTES: Record<StopReason, string> = {
-  MANUAL: "Stopped by hand",
-  DO_NOT_CONTACT: "Marked do not contact",
-  PROCESSING_RESTRICTED: "Processing restricted",
-  LEFT_THE_RUNNING: "No longer in the running",
-  UNMAPPED: "Removed from the position",
-  ADDRESS_REMOVED: "Address removed",
-  MAILBOX_INACTIVE: "Mailbox disconnected",
-  MAILBOX_MOVED: "Mailbox reconnected",
-  BOOKING_LINK_UNAVAILABLE: "Booking link unavailable",
-  SEND_FAILED: "The mail service refused it",
-  SEND_UNCERTAIN: "A send may not have gone",
-  POSITION_ARCHIVED: "Position archived",
-  WORKSPACE_DELETED: "Workspace deleted",
-  SENDER_WITHOUT_ACCESS: "The sender no longer works this position",
-  OPTED_OUT: "Opted out by email",
+  get MANUAL() { return outreachWording.text("runVocabulary.stoppedByHand"); },
+  get DO_NOT_CONTACT() { return outreachWording.text("common.markedDoNotContact"); },
+  get PROCESSING_RESTRICTED() { return outreachWording.text("common.processingRestricted"); },
+  get LEFT_THE_RUNNING() { return outreachWording.text("runVocabulary.noLongerInTheRunning"); },
+  get UNMAPPED() { return outreachWording.text("runVocabulary.removedFromThePosition"); },
+  get ADDRESS_REMOVED() { return outreachWording.text("runVocabulary.addressRemoved"); },
+  get MAILBOX_INACTIVE() { return outreachWording.text("runVocabulary.mailboxDisconnected"); },
+  get MAILBOX_MOVED() { return outreachWording.text("runVocabulary.mailboxReconnected"); },
+  get BOOKING_LINK_UNAVAILABLE() { return outreachWording.text("runVocabulary.bookingLinkUnavailable"); },
+  get SEND_FAILED() { return outreachWording.text("runVocabulary.theMailServiceRefusedIt"); },
+  get SEND_UNCERTAIN() { return outreachWording.text("runVocabulary.aSendMayNotHave"); },
+  get POSITION_ARCHIVED() { return outreachWording.text("runVocabulary.positionArchived"); },
+  get WORKSPACE_DELETED() { return outreachWording.text("runVocabulary.workspaceDeleted"); },
+  get SENDER_WITHOUT_ACCESS() { return outreachWording.text("runVocabulary.theSenderNoLongerWorks"); },
+  get OPTED_OUT() { return outreachWording.text("runVocabulary.optedOutByEmail"); },
 };
 
 export type RunFilter = "all" | "inFlight" | "replied" | "booked" | "bounced" | "stopped";
 
 export const RUN_FILTERS: { key: RunFilter; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "inFlight", label: "In flight" },
-  { key: "replied", label: "Replied" },
-  { key: "booked", label: "Booked a call" },
-  { key: "bounced", label: "Bounced" },
-  { key: "stopped", label: "Stopped" },
+  { key: "all", get label() { return outreachWording.text("common.all"); } },
+  { key: "inFlight", get label() { return outreachWording.text("common.inFlight"); } },
+  { key: "replied", get label() { return outreachWording.text("common.replied"); } },
+  { key: "booked", get label() { return outreachWording.text("runVocabulary.bookedACall"); } },
+  { key: "bounced", get label() { return outreachWording.text("common.bounced"); } },
+  { key: "stopped", get label() { return outreachWording.text("common.stopped"); } },
 ];
 
 export function isLive(run: Pick<OutreachRun, "status">): boolean {
@@ -75,9 +97,9 @@ export function runNoteOf(run: OutreachRun): string {
     case "REPLIED":
       return run.endedAt ? sendTimeOf(run.endedAt).replace(" · ", " ") : "";
     case "BOOKED":
-      return run.endedAt ? `Booked ${sendTimeOf(run.endedAt).replace(" · ", " ")}` : "";
+      return run.endedAt ? outreachWording.text("runVocabulary.bookedAt", { when: sendTimeOf(run.endedAt).replace(" · ", " ") }) : "";
     case "BOUNCED":
-      return "Address rejected";
+      return outreachWording.text("runVocabulary.addressRejected");
     case "STOPPED":
       return run.stopReason ? STOP_NOTES[run.stopReason] : "";
     case "SCHEDULED":

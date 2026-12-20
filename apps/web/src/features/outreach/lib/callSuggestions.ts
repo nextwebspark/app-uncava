@@ -6,28 +6,44 @@ import type {
   PackageField,
   SuggestedValue,
 } from "../api/notetakerApi";
+import { outreachWording } from "../wording";
 
 /** What each change is called on its row, and where in the record it lands. */
 export const SUGGESTION_FIELD: Record<CallSuggestionKind, { label: string; lands: string }> = {
-  NOTICE_PERIOD: { label: "Notice period", lands: "Compensation" },
-  CURRENT_PACKAGE: { label: "Current package", lands: "Compensation" },
-  LOCATION: { label: "Location", lands: "Identity" },
-  OPEN_TO_RELOCATE: { label: "Open to relocate", lands: "Tags" },
+  NOTICE_PERIOD: {
+    get label() { return outreachWording.text("callSuggestions.noticePeriod"); },
+    get lands() { return outreachWording.text("callSuggestions.compensation"); },
+  },
+  CURRENT_PACKAGE: {
+    get label() { return outreachWording.text("callSuggestions.currentPackage"); },
+    get lands() { return outreachWording.text("callSuggestions.compensation"); },
+  },
+  LOCATION: {
+    get label() { return outreachWording.text("common.location"); },
+    get lands() { return outreachWording.text("callSuggestions.identity"); },
+  },
+  OPEN_TO_RELOCATE: {
+    get label() { return outreachWording.text("callSuggestions.openToRelocate"); },
+    get lands() { return outreachWording.text("callSuggestions.tags"); },
+  },
   MOTIVATION: {
-    label: "Motivation",
-    lands: "Assessment · added below what's written",
+    get label() { return outreachWording.text("callSuggestions.motivation"); },
+    get lands() { return outreachWording.text("callSuggestions.assessmentAddedBelowWhatsWritten"); },
   },
   EXPECTED_PACKAGE: {
-    label: "Expected package",
-    lands: "Assessment · added below what's written",
+    get label() { return outreachWording.text("callSuggestions.expectedPackage"); },
+    get lands() { return outreachWording.text("callSuggestions.assessmentAddedBelowWhatsWritten"); },
   },
-  TASK: { label: "Task for you", lands: "Next action · due tomorrow" },
+  TASK: {
+    get label() { return outreachWording.text("callSuggestions.taskForYou"); },
+    get lands() { return outreachWording.text("callSuggestions.nextActionDueTomorrow"); },
+  },
 };
 
 export const PACKAGE_LINES: { field: PackageField; label: string }[] = [
-  { field: "baseSalary", label: "Base" },
-  { field: "bonus", label: "Bonus" },
-  { field: "allowances", label: "Allowances" },
+  { field: "baseSalary", get label() { return outreachWording.text("callSuggestions.base"); } },
+  { field: "bonus", get label() { return outreachWording.text("callSuggestions.bonus"); } },
+  { field: "allowances", get label() { return outreachWording.text("callSuggestions.allowances"); } },
 ];
 
 /** One line for a value, or null where nothing is held — the row then says "Not recorded". */

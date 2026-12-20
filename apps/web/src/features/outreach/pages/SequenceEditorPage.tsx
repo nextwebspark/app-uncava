@@ -25,10 +25,10 @@ import {
   zoneCityOf,
 } from "../lib/sendSchedule";
 import {
-  BOOKING_LINK_PLACEHOLDER,
+  bookingLinkPlaceholder,
   firstNameOf,
   renderParts,
-  SIGNATURE_NOT_IN_WORDS,
+  signatureNotInWords,
   stepHoldsSignature,
   tokenOptions,
 } from "../lib/sequenceTokens";
@@ -447,7 +447,7 @@ function SequenceEditor({
                     </span>
                   </span>
                   <Button variant="secondary" size="xs" onClick={() => setChoosingTemplate(null)}>
-                    {outreachWording.text("sequenceEditorPage.cancel")}
+                    {outreachWording.text("common.cancel")}
                   </Button>
                   <Button size="xs" onClick={() => copyTemplate(index, choosingTemplate.template)}>
                     {outreachWording.text("sequenceEditorPage.replace")}
@@ -530,7 +530,7 @@ function SequenceEditor({
               />
               {stepHoldsSignature(step, index) && (
                 <p role="alert" className="mt-1.5 font-mono text-meta text-u-offlimits">
-                  {SIGNATURE_NOT_IN_WORDS}
+                  {signatureNotInWords()}
                 </p>
               )}
             </div>
@@ -589,7 +589,7 @@ function SequenceEditor({
         footer={
           <>
             <Button variant="secondary" className="px-3.5 py-2 text-[13px]" onClick={() => setIsConfirmingDelete(false)}>
-              {outreachWording.text("sequenceEditorPage.cancel")}
+              {outreachWording.text("common.cancel")}
             </Button>
             <Button className="px-3.5 py-2 text-[13px] font-semibold" loading={remove.isPending} onClick={() => remove.mutate()}>
               {outreachWording.text("sequenceEditorPage.delete")}
@@ -763,7 +763,7 @@ function SequencePreview({
   const person = candidates.find((candidate) => candidate.id === previewId) ?? candidates[0] ?? null;
   const step = steps[Math.min(selectedStep, steps.length - 1)];
   const tokens = tokensOf(person, positionTitle, user?.fullName ?? null,
-    mailbox.data?.connection?.bookingLink ?? BOOKING_LINK_PLACEHOLDER);
+    mailbox.data?.connection?.bookingLink ?? bookingLinkPlaceholder());
   const firstSubject = steps[0]?.subject ?? "";
   const subjectParts = renderParts(firstSubject, tokens, null);
   const sender = mailbox.data?.connection?.address;
@@ -815,7 +815,7 @@ function SequencePreview({
         <div className="grid grid-cols-[56px_1fr] gap-x-2.5 gap-y-1 border-b border-u-border pb-3 font-mono text-[12.5px] text-u-text2">
           <span className="text-u-text3">{outreachWording.text("sequenceEditorPage.from")}</span>
           <span className="truncate">
-            {user?.fullName ?? outreachWording.text("sequenceEditorPage.you")}
+            {user?.fullName ?? outreachWording.text("common.you")}
             {sender ? ` <${sender}>` : ""}
           </span>
           <span className="text-u-text3">{outreachWording.text("sequenceEditorPage.to")}</span>

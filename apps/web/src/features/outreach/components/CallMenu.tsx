@@ -213,7 +213,7 @@ function CallState({ recording, changesWords }: { recording: NotetakerRecording;
     case "FAILED":
       return (
         <MenuHead icon={<Icon d={ICONS.warning} size={13} className="text-u-signal" />}>
-          {recording.recordingStartedAt !== null || recording.retryable ? outreachWording.text("callMenu.noNotes") : outreachWording.text("callMenu.notRecorded")}
+          {recording.recordingStartedAt !== null || recording.retryable ? outreachWording.text("callMenu.noNotes") : outreachWording.text("common.notRecorded")}
           <Dim parts={[failureWordsOf(recording.failureReason)]} />
         </MenuHead>
       );

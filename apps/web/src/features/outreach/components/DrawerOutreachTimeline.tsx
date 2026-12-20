@@ -35,7 +35,7 @@ import { formatLongMonthYear } from "../../../lib/datetime";
 import { outreachWording } from "../wording";
 
 const KINDS: readonly { kind: TimelineKind; label: string; icon: string | null }[] = [
-  { kind: "email", get label() { return outreachWording.text("drawerOutreachTimeline.email"); }, icon: ICONS.mail },
+  { kind: "email", get label() { return outreachWording.text("common.email"); }, icon: ICONS.mail },
   {
     kind: "calls",
     get label() { return outreachWording.text("drawerOutreachTimeline.calls"); },
@@ -445,10 +445,10 @@ function noteIdsOfLine(line: Line): string[] {
 
 /** A logged note's heading where it was given no title of its own. */
 const NOTE_HEADINGS: Record<PersonNote["kind"], string> = {
-  get general() { return outreachWording.text("drawerOutreachTimeline.note"); },
+  get general() { return outreachWording.text("common.note"); },
   get call() { return outreachWording.text("drawerOutreachTimeline.call"); },
   get meeting() { return outreachWording.text("drawerOutreachTimeline.meeting"); },
-  get email() { return outreachWording.text("drawerOutreachTimeline.email"); },
+  get email() { return outreachWording.text("common.email"); },
   linkedin: "LinkedIn",
   whatsapp: "WhatsApp",
 };

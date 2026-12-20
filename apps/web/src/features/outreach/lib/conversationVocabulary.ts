@@ -30,10 +30,22 @@ export const TONE_DOT: Record<ConversationTone, string> = {
 
 /** What a To do row is waiting on, in the order the To do filter lists them. */
 export const QUEUE_GROUPS: readonly { group: ConversationGroup; label: string; tone: ConversationTone }[] = [
-  { group: "NEEDS_REPLY", label: "Needs reply", tone: "green" },
-  { group: "FOLLOW_UP", label: "Follow-ups", tone: "signal" },
-  { group: "PREPARATION", label: "Before first email", tone: "neutral" },
-  { group: "ATTENTION", label: "Delivery problems", tone: "red" },
+  {
+    group: "NEEDS_REPLY",
+    get label() { return outreachWording.text("conversationVocabulary.needsReply"); },
+    tone: "green",
+  },
+  { group: "FOLLOW_UP", get label() { return outreachWording.text("common.followUps"); }, tone: "signal" },
+  {
+    group: "PREPARATION",
+    get label() { return outreachWording.text("conversationVocabulary.beforeFirstEmail"); },
+    tone: "neutral",
+  },
+  {
+    group: "ATTENTION",
+    get label() { return outreachWording.text("conversationVocabulary.deliveryProblems"); },
+    tone: "red",
+  },
 ];
 
 export function toneOfGroup(group: ConversationGroup | null): ConversationTone {
@@ -87,10 +99,10 @@ export function dueChipOf(isoInstant: string | null, now: Date = new Date()): { 
   const due = new Date(isoInstant);
   if (due.getTime() < now.getTime()) {
     const days = Math.max(1, Math.floor((now.getTime() - due.getTime()) / 86_400_000));
-    return { text: `OVERDUE · ${days} ${days === 1 ? "DAY" : "DAYS"}`, isLate: true };
+    return { text: outreachWording.text("conversationVocabulary.overdueDaysDays", { days }), isLate: true };
   }
   const day = sameDay(due, now) ? "TODAY" : shortDateOf(due);
-  return { text: `DUE ${day} · ${clockOf(due)}`, isLate: false };
+  return { text: outreachWording.text("conversationVocabulary.dueDayClock", { day, clock: clockOf(due) }), isLate: false };
 }
 
 export interface EventCardFace {
@@ -101,12 +113,12 @@ export interface EventCardFace {
 }
 
 const NOTE_TITLES: Record<PersonNoteKind, string> = {
-  general: "Note",
-  call: "Call note",
-  meeting: "Meeting note",
-  email: "Email note",
-  linkedin: "LinkedIn note",
-  whatsapp: "WhatsApp note",
+  get general() { return outreachWording.text("common.note"); },
+  get call() { return outreachWording.text("conversationVocabulary.callNote"); },
+  get meeting() { return outreachWording.text("conversationVocabulary.meetingNote"); },
+  get email() { return outreachWording.text("conversationVocabulary.emailNote"); },
+  get linkedin() { return outreachWording.text("conversationVocabulary.linkedInNote"); },
+  get whatsapp() { return outreachWording.text("conversationVocabulary.whatsAppNote"); },
 };
 
 /** What a history card says about one event: its tag, its tone, its title and the line beneath, as the mockup draws them. */
@@ -116,28 +128,35 @@ export function eventFaceOf(event: ConversationEvent, firstName: string, project
       const message = event.message;
       const context =
         message.sequenceName && message.stepNumber
-          ? `${message.sequenceName} · Step ${message.stepNumber} of ${message.stepCount ?? message.stepNumber}`
-          : "One-off email";
+          ? outreachWording.text("conversationVocabulary.sequenceNameStepStepNumberOfStepCount", {
+            sequenceName: message.sequenceName,
+            stepNumber: message.stepNumber,
+            stepCount: message.stepCount ?? message.stepNumber,
+          })
+          : outreachWording.text("conversationVocabulary.oneOffEmail");
       if (message.direction === "INBOUND") {
         return message.kind === "BOUNCE"
-          ? { tag: "DELIVERY", tone: "red", title: "Email bounced", context: null }
-          : { tag: "SYNCED EMAIL", tone: "green", title: `${firstName} replied`, context: null };
+          ? { tag: "DELIVERY", tone: "red", title: outreachWording.text("conversationVocabulary.emailBounced"), context: null }
+          : { tag: outreachWording.text("conversationVocabulary.syncedEmail"), tone: "green", title: outreachWording.text("conversationVocabulary.firstNameReplied", { firstName }), context: null };
       }
       if (message.status === "FAILED") {
         const reason = message.failReason ? STOP_NOTES[message.failReason] : null;
-        return { tag: "DELIVERY", tone: "red", title: "Email not sent", context: reason };
+        return { tag: "DELIVERY", tone: "red", title: outreachWording.text("conversationVocabulary.emailNotSent"), context: reason };
       }
       if (message.status === "SCHEDULED") {
-        return { tag: "SCHEDULED", tone: "signal", title: message.subject ?? "Email", context };
+        return { tag: "SCHEDULED", tone: "signal", title: message.subject ?? outreachWording.text("common.email"), context };
       }
-      return { tag: "SENT EMAIL", tone: "accent", title: message.subject ?? "Email", context };
+      return { tag: outreachWording.text("conversationVocabulary.sentEmail"), tone: "accent", title: message.subject ?? outreachWording.text("common.email"), context };
     }
     case "NOTE": {
-      const author = event.note.authorName ?? "a teammate";
+      const author = event.note.authorName ?? outreachWording.text("conversationVocabulary.aTeammate");
       return {
-        tag: "HUMAN NOTE",
+        tag: outreachWording.text("conversationVocabulary.humanNote"),
         tone: "accent",
-        title: `${NOTE_TITLES[event.note.kind]} added by ${author}`,
+        title: outreachWording.text("conversationVocabulary.noteTitlesAddedByAuthor", {
+          noteTitles: NOTE_TITLES[event.note.kind],
+          author,
+        }),
         context: outreachWording.text("conversationVocabulary.privateTeamNoteNotShared"),
       };
     }
@@ -145,7 +164,7 @@ export function eventFaceOf(event: ConversationEvent, firstName: string, project
       return {
         tag: "MEETING",
         tone: "green",
-        title: event.meeting.title ?? "Meeting",
+        title: event.meeting.title ?? outreachWording.text("common.meeting"),
         context: event.meeting.viaLink
           ? outreachWording.text("conversationVocabulary.bookedThroughTheBookingLink")
           : null,
@@ -287,8 +306,10 @@ export function historyRangeOf(events: readonly ConversationEvent[], now: Date =
 }
 
 export interface GlanceFact {
+  id: string;
   count: number;
-  noun: string;
+  /** The fact's text, its count drawn in bold: `<b>3</b> replies`. */
+  key: Parameters<typeof outreachWording.rich>[0];
   tone: ConversationTone;
 }
 
@@ -338,22 +359,26 @@ export function glanceOf(
     if (isPast && !isWaiting && (latest === null || at > latest.time)) latest = { at: event.at, time: at };
   }
   const counted: GlanceFact[] = [
-    { count: sent, noun: "sent", tone: "accent" },
-    { count: replies, noun: replies === 1 ? "reply" : "replies", tone: "green" },
-    { count: bounces, noun: bounces === 1 ? "bounce" : "bounces", tone: "red" },
-    { count: scheduled, noun: "scheduled", tone: "signal" },
-    { count: meetings, noun: meetings === 1 ? "meeting" : "meetings", tone: "green" },
-    { count: calls, noun: calls === 1 ? "call" : "calls", tone: "accent" },
-    { count: linkedin, noun: "LinkedIn", tone: "accent" },
-    { count: whatsapp, noun: "WhatsApp", tone: "accent" },
-    { count: notes, noun: notes === 1 ? "note" : "notes", tone: "neutral" },
+    { id: "sent", count: sent, key: "conversationVocabulary.factSent", tone: "accent" },
+    { id: "replies", count: replies, key: "conversationVocabulary.factReplies", tone: "green" },
+    { id: "bounces", count: bounces, key: "conversationVocabulary.factBounces", tone: "red" },
+    { id: "scheduled", count: scheduled, key: "conversationVocabulary.factScheduled", tone: "signal" },
+    { id: "meetings", count: meetings, key: "conversationVocabulary.factMeetings", tone: "green" },
+    { id: "calls", count: calls, key: "conversationVocabulary.factCalls", tone: "accent" },
+    { id: "linkedin", count: linkedin, key: "conversationVocabulary.factLinkedin", tone: "accent" },
+    { id: "whatsapp", count: whatsapp, key: "conversationVocabulary.factWhatsapp", tone: "accent" },
+    { id: "notes", count: notes, key: "conversationVocabulary.factNotes", tone: "neutral" },
   ];
   const since = latest === null ? null : sinceOf(latest.at, now);
   return {
     facts: counted.filter((fact) => fact.count > 0),
-    lastTouch: since === null ? null : since === "NOW" ? "just now" : `${since} ago`,
+    lastTouch: since === null
+      ? null
+      : since === "NOW"
+        ? outreachWording.text("conversationVocabulary.justNow")
+        : outreachWording.text("conversationVocabulary.sinceAgo", { since }),
     sequence:
-      run && isLive(run) ? `${run.sequenceName ?? "Sequence"} · ${run.sentCount} of ${run.stepCount} sent` : null,
+      run && isLive(run) ? `${run.sequenceName ?? outreachWording.text("common.sequence")} · ${run.sentCount} of ${run.stepCount} sent` : null,
   };
 }
 

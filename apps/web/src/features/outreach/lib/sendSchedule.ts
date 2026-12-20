@@ -8,6 +8,7 @@ import {
 } from "../../../lib/datetime";
 import type { SequenceSchedule, SequenceStep, StartMode, Weekday } from "../api/sequenceApi";
 import { weekdayName } from "../../../lib/language/format";
+import { outreachWording } from "../wording";
 
 /**
  * A sequence's sending schedule as the editor and Start show it: the days and hours in the sender's
@@ -47,8 +48,8 @@ export function clockOf(time: string): string {
 /** "Mon–Fri", "Sun–Thu", or the days listed when they do not run on. */
 export function daysLabelOf(days: readonly Weekday[]): string {
   const ordered = WEEKDAYS.filter((weekday) => days.includes(weekday.day));
-  if (ordered.length === 0) return "No days";
-  if (ordered.length === 7) return "Every day";
+  if (ordered.length === 0) return outreachWording.text("sendSchedule.noDays");
+  if (ordered.length === 7) return outreachWording.text("sendSchedule.everyDay");
   if (ordered.length === 1) return ordered[0].label;
   const indexes = ordered.map((weekday) => WEEKDAYS.indexOf(weekday));
   for (let shift = 0; shift < 7; shift++) {

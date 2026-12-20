@@ -100,7 +100,7 @@ export function PeopleInOutreach({
                 )}
               >
                 <span role="columnheader">{outreachWording.text("peopleInOutreach.person")}</span>
-                <span role="columnheader">{outreachWording.text("peopleInOutreach.sequence")}</span>
+                <span role="columnheader">{outreachWording.text("common.sequence")}</span>
                 <span role="columnheader">{outreachWording.text("peopleInOutreach.steps")}</span>
                 <span role="columnheader">{outreachWording.text("peopleInOutreach.nextSend")}</span>
                 <span role="columnheader">{outreachWording.text("peopleInOutreach.status")}</span>
@@ -145,8 +145,8 @@ function OutreachCounts({ overview }: { overview: OutreachOverview }) {
     { label: outreachWording.text("peopleInOutreach.enrolled"), value: counts.enrolled, sub: outreachWording.text("peopleInOutreach.onThisPosition") },
     { label: outreachWording.text("peopleInOutreach.emailsSent"), value: counts.emailsSent, sub: outreachWording.text("peopleInOutreach.reachedPeopleReached", { reached: counts.reached }) },
     { label: outreachWording.text("peopleInOutreach.repliedOrBooked"), value: answered, sub: outreachWording.text("peopleInOutreach.replyShareOfPeopleReached", { replyShare }), isGood: true },
-    { label: outreachWording.text("peopleInOutreach.inFlight"), value: counts.inFlight, sub: nextSendAt ? outreachWording.text("peopleInOutreach.nextSendSendTime", { sendTime: sendTimeOf(nextSendAt) }) : outreachWording.text("peopleInOutreach.nothingDue") },
-    { label: outreachWording.text("peopleInOutreach.bounced"), value: counts.bounced, sub: outreachWording.text("peopleInOutreach.fixTheAddressAndRe") },
+    { label: outreachWording.text("common.inFlight"), value: counts.inFlight, sub: nextSendAt ? outreachWording.text("peopleInOutreach.nextSendSendTime", { sendTime: sendTimeOf(nextSendAt) }) : outreachWording.text("peopleInOutreach.nothingDue") },
+    { label: outreachWording.text("common.bounced"), value: counts.bounced, sub: outreachWording.text("peopleInOutreach.fixTheAddressAndRe") },
   ];
   return (
     <div aria-label={outreachWording.text("peopleInOutreach.counts")} className="grid gap-2.5 [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))]">

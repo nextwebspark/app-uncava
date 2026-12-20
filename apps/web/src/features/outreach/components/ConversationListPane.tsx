@@ -12,9 +12,9 @@ const SCOPES = [
 ] as const;
 
 const FILTERS: readonly { view: ConversationView; label: string }[] = [
-  { view: "all", get label() { return outreachWording.text("conversationListPane.all"); } },
+  { view: "all", get label() { return outreachWording.text("common.all"); } },
   { view: "needs", get label() { return outreachWording.text("conversationListPane.toDo"); } },
-  { view: "scheduled", get label() { return outreachWording.text("conversationListPane.scheduled"); } },
+  { view: "scheduled", get label() { return outreachWording.text("common.scheduled"); } },
   { view: "sent", get label() { return outreachWording.text("conversationListPane.sent"); } },
 ];
 

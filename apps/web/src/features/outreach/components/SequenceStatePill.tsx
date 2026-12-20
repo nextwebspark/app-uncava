@@ -10,7 +10,7 @@ export function SequenceStatePill({ isLive }: { isLive: boolean }) {
         isLive ? "bg-u-direct-tint text-u-direct" : "bg-u-raised text-u-text3",
       )}
     >
-      {isLive ? outreachWording.text("sequenceStatePill.live") : outreachWording.text("sequenceStatePill.draft")}
+      {isLive ? outreachWording.text("common.live") : outreachWording.text("sequenceStatePill.draft")}
     </span>
   );
 }

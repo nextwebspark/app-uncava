@@ -25,9 +25,21 @@ interface DraftQuestion extends InterviewQuestion {
 }
 
 const SECTIONS: { section: InterviewQuestionSection; title: string; short: string }[] = [
-  { section: "FIT", title: "Fit for the role", short: "Fit" },
-  { section: "GAP", title: "Fill the gaps", short: "Gaps" },
-  { section: "CLARIFY", title: "Clarify", short: "Clarify" },
+  {
+    section: "FIT",
+    get title() { return outreachWording.text("common.fitForTheRole"); },
+    get short() { return outreachWording.text("interviewPlanDialog.fit"); },
+  },
+  {
+    section: "GAP",
+    get title() { return outreachWording.text("common.fillTheGaps"); },
+    get short() { return outreachWording.text("interviewPlanDialog.gaps"); },
+  },
+  {
+    section: "CLARIFY",
+    get title() { return outreachWording.text("interviewPlanDialog.clarify"); },
+    get short() { return outreachWording.text("interviewPlanDialog.clarify"); },
+  },
 ];
 
 /**
@@ -143,15 +155,15 @@ export function InterviewPlanDialog({
       <Modal
         open
         onClose={handleClose}
-        title="Interview plan"
-        subtitle={plan ? `${firstName} · ${plan.title ?? "Call"} · ${meetingDayOf(plan.startsAt)}` : undefined}
+        title={outreachWording.text("interviewPlanDialog.interviewPlan")}
+        subtitle={plan ? `${firstName} · ${plan.title ?? outreachWording.text("common.call")} · ${meetingDayOf(plan.startsAt)}` : undefined}
         closeButton
         className="md:w-[600px]"
         footer={
           failed ? (
             <>
               <Button variant="secondary" size="sm" onClick={onClose}>
-                Close
+                {outreachWording.text("common.close")}
               </Button>
               {codeOf(draftFailure) !== "VALIDATION_FAILED" && (
                 <Button
@@ -162,19 +174,22 @@ export function InterviewPlanDialog({
                     draft.mutate();
                   }}
                 >
-                  Try again
+                  {outreachWording.text("common.tryAgain")}
                 </Button>
               )}
             </>
           ) : isReading ? (
             <Button variant="secondary" size="sm" onClick={onClose}>
-              Cancel
+              {outreachWording.text("common.cancel")}
             </Button>
           ) : (
             <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
               <span className="text-note text-u-text3" aria-live="polite">
-                {ticked} of {questions?.length ?? 0} to ask
-                {isDirty ? " · Unsaved changes" : isSaved ? " · Saved" : ""}
+                {outreachWording.text("interviewPlanDialog.tickedToAsk", {
+                  ticked,
+                  total: questions?.length ?? 0,
+                  state: isDirty ? "dirty" : isSaved ? "saved" : "none",
+                })}
               </span>
               <span className="flex-1" />
               <Button
@@ -183,20 +198,20 @@ export function InterviewPlanDialog({
                 disabled={save.isPending || isDirty}
                 title={
                   isDirty
-                    ? "Save or discard your changes first"
-                    : "Writes fresh questions from the brief and the record; questions you added are kept"
+                    ? outreachWording.text("interviewPlanDialog.saveOrDiscardYourChanges")
+                    : outreachWording.text("interviewPlanDialog.writesFreshQuestionsFromThe")
                 }
                 onClick={() => draft.mutate()}
               >
-                Regenerate
+                {outreachWording.text("interviewPlanDialog.regenerate")}
               </Button>
               <Button variant="secondary" size="sm" disabled={ticked === 0} onClick={handleCopy}>
                 <Icon d={ICONS.copy} size={12} />
-                Copy
+                {outreachWording.text("interviewPlanDialog.copy")}
               </Button>
               {isSaved ? (
                 <Button size="sm" onClick={onClose}>
-                  Done
+                  {outreachWording.text("interviewPlanDialog.done")}
                 </Button>
               ) : (
                 <Button
@@ -205,7 +220,7 @@ export function InterviewPlanDialog({
                   loading={save.isPending}
                   onClick={() => questions && save.mutate(questions)}
                 >
-                  Save questions
+                  {outreachWording.text("interviewPlanDialog.saveQuestions")}
                 </Button>
               )}
             </div>
@@ -235,9 +250,9 @@ export function InterviewPlanDialog({
       </Modal>
       <ConfirmDialog
         open={isConfirmingClose}
-        title="Discard your changes?"
-        confirmLabel="Discard"
-        cancelLabel="Keep editing"
+        title={outreachWording.text("interviewPlanDialog.discardYourChanges")}
+        confirmLabel={outreachWording.text("interviewPlanDialog.discard")}
+        cancelLabel={outreachWording.text("interviewPlanDialog.keepEditing")}
         onConfirm={() => {
           setConfirmingClose(false);
           onClose();
@@ -252,7 +267,7 @@ export function InterviewPlanDialog({
 
 /** Drafting is one model call with no progress of its own; the steps say what it is doing, paced on a clock. */
 function DraftingProgress({ firstName }: { firstName: string }) {
-  const steps = ["Reading the brief", `Checking ${firstName}'s record for gaps`, "Writing the questions"];
+  const steps = [outreachWording.text("interviewPlanDialog.readingTheBrief"), outreachWording.text("interviewPlanDialog.checkingFirstNameSRecordFor", { firstName }), outreachWording.text("interviewPlanDialog.writingTheQuestions")];
   const [current, setCurrent] = useState(0);
   useEffect(() => {
     const timers = [setTimeout(() => setCurrent(1), 2_500), setTimeout(() => setCurrent(2), 6_000)];
@@ -316,7 +331,7 @@ function PlanBody({
     <div className="flex flex-col gap-6 pb-3">
       <div className="flex flex-col gap-2">
         <p className="text-note text-u-text2">{outreachWording.text("interviewPlanDialog.tickWhatYoullAskClick")}</p>
-        <nav aria-label="Parts of the plan" className="flex flex-wrap gap-1.5">
+        <nav aria-label={outreachWording.text("interviewPlanDialog.partsOfThePlan")} className="flex flex-wrap gap-1.5">
           {SECTIONS.map(({ section, short }) => (
             <button
               key={section}
@@ -347,13 +362,16 @@ function PlanBody({
             <div className="flex items-baseline gap-2 border-b border-u-border pb-1.5">
               <h3 className="type-heading">{title}</h3>
               <span className="ms-auto text-note text-u-text3">
-                {under.length === 0 ? "None" : `${asking} of ${under.length} to ask`}
+                {under.length === 0 ? outreachWording.text("common.none") : outreachWording.text("interviewPlanDialog.askingOfUnderCountToAsk", {
+                  asking,
+                  underCount: under.length,
+                })}
               </span>
             </div>
             <p className="pb-1 pt-1.5 text-note text-u-text3">{hints[section]}</p>
             {section === "GAP" && plan.missing.length > 0 && (
               <p className="pb-1 text-note text-u-text2">
-                <span className="text-u-text3">Missing on record:</span>{" "}
+                <span className="text-u-text3">{outreachWording.text("interviewPlanDialog.missingOnRecord")}</span>{" "}
                 {plan.missing.map((gap) => GAP_LABEL[gap]).join(", ")}
               </p>
             )}
@@ -375,7 +393,7 @@ function PlanBody({
               className="mt-1 inline-flex items-center gap-1 self-start rounded-u-control px-1 py-0.5 text-note font-medium text-u-text3 hover:text-u-text"
             >
               <Icon d={ICONS.plus} size={12} />
-              Add a question
+              {outreachWording.text("interviewPlanDialog.addAQuestion")}
             </button>
           </section>
         );
@@ -409,7 +427,9 @@ function FitQuestions({
             <p className="flex items-baseline gap-2 text-note font-medium text-u-text2">
               {competency.name}
               <span className="font-mono text-meta font-normal text-u-text3">{competency.weight}%</span>
-              {competency.evidenced && <span className="font-normal text-u-text3">· already in notes</span>}
+              {competency.evidenced && <span className="font-normal text-u-text3">
+                {outreachWording.text("interviewPlanDialog.alreadyInNotes")}
+              </span>}
             </p>
             {rows(under)}
           </div>
@@ -431,9 +451,9 @@ function QuestionRow({
 }) {
   const [isEditing, setEditing] = useState(question.text === "");
   const details = [
-    question.listenFor && { label: "Listen for", text: question.listenFor },
-    question.gap && { label: "Fills", text: GAP_LABEL[question.gap] },
-    question.why && { label: "Why", text: question.why },
+    question.listenFor && { label: outreachWording.text("interviewPlanDialog.listenFor"), text: question.listenFor },
+    question.gap && { label: outreachWording.text("interviewPlanDialog.fills"), text: GAP_LABEL[question.gap] },
+    question.why && { label: outreachWording.text("interviewPlanDialog.why"), text: question.why },
   ].filter((detail): detail is { label: string; text: string } => Boolean(detail));
   return (
     <div className="group -mx-2 flex items-start gap-2.5 rounded-u-control px-2 py-1.5 hover:bg-u-raised">
@@ -441,7 +461,7 @@ function QuestionRow({
         type="checkbox"
         checked={question.included}
         onChange={(event) => onChange({ ...question, included: event.target.checked })}
-        aria-label="Ask this question"
+        aria-label={outreachWording.text("interviewPlanDialog.askThisQuestion")}
         className="mt-[3px] size-3.5 flex-none accent-u-accent"
       />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -449,11 +469,11 @@ function QuestionRow({
           <textarea
             // A new or reworded question is typed straight away.
             autoFocus
-            aria-label="Question"
+            aria-label={outreachWording.text("interviewPlanDialog.question")}
             value={question.text}
             maxLength={140}
             rows={1}
-            placeholder="Type your question"
+            placeholder={outreachWording.text("interviewPlanDialog.typeYourQuestion")}
             onChange={(event) => onChange({ ...question, text: event.target.value })}
             onBlur={() => question.text.trim() !== "" && setEditing(false)}
             onKeyDown={(event) => {
@@ -467,7 +487,7 @@ function QuestionRow({
         ) : (
           <button
             type="button"
-            title="Click to reword"
+            title={outreachWording.text("interviewPlanDialog.clickToReword")}
             onClick={() => setEditing(true)}
             className={cn(
               "cursor-text text-start text-body",
@@ -485,7 +505,7 @@ function QuestionRow({
       </div>
       <button
         type="button"
-        aria-label="Remove question"
+        aria-label={outreachWording.text("interviewPlanDialog.removeQuestion")}
         onClick={() => onRemove(question)}
         className="grid size-6 flex-none place-items-center rounded-u-control text-u-text3 opacity-0 hover:bg-u-sunken hover:text-u-text focus-visible:opacity-100 group-hover:opacity-100"
       >
