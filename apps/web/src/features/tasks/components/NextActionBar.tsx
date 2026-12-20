@@ -95,7 +95,7 @@ export function NextActionBar({
           onClick={() => onOpen(null)}
           className="flex-none rounded-u-control bg-u-accent-solid px-2.5 py-1 text-note font-semibold text-u-surface hover:bg-u-accent-solid-hover"
         >
-          Set next action
+          {tasksWording.text("common.setNextAction")}
         </button>
       </div>
     );
@@ -109,7 +109,7 @@ export function NextActionBar({
         className="flex items-center gap-1.5 self-start rounded-u-control text-note font-semibold text-u-accent hover:underline"
       >
         <Icon d={ICONS.plus} size={12} />
-        Set next action
+        {tasksWording.text("common.setNextAction")}
       </button>
     );
   }
@@ -129,7 +129,7 @@ export function NextActionBar({
           className="flex flex-none items-center gap-1 rounded-u-control px-2 py-1 text-note font-semibold text-u-accent hover:bg-u-accent-tint"
         >
           <Icon d={ICONS.plus} size={12} />
-          Set next action
+          {tasksWording.text("common.setNextAction")}
         </button>
       </div>
     );
@@ -141,7 +141,7 @@ export function NextActionBar({
   return (
     <div
       role="group"
-      aria-label="Next action"
+      aria-label={tasksWording.text("nextActionBar.nextAction")}
       className={cn(frame, "border-u-border bg-u-surface transition-colors hover:border-u-border-strong hover:bg-u-raised has-[[aria-expanded=true]]:border-u-border-strong has-[[aria-expanded=true]]:bg-u-raised", className)}
     >
       <TaskCheckbox title={first.title} completing={completingFirst} onComplete={() => completion.complete(first)} />
@@ -149,7 +149,7 @@ export function NextActionBar({
         width={POPOVER_WIDTH}
         placement="auto"
         hasPopup="dialog"
-        label={`Next action: ${first.title}. ${open.length} open — show all`}
+        label={tasksWording.text("nextActionBar.triggerLabel", { title: first.title, dated: "no", due: "", openCount: open.length })}
         triggerClassName="flex h-full min-w-0 flex-1 items-center gap-2 rounded-u-control pe-1.5 text-start outline-offset-2"
         trigger={(isOpen) => (
           <span
@@ -169,7 +169,7 @@ export function NextActionBar({
             <DueText dueAt={first.dueAt} className="flex-none font-mono text-meta font-semibold" />
             <span className="ms-auto flex flex-none items-center gap-1.5">
               <span className="hidden sm:contents">
-                <Avatar id={first.assignee.userId} name={first.assignee.fullName ?? "Someone"} src={first.assignee.avatarUrl} size="xs" />
+                <Avatar id={first.assignee.userId} name={first.assignee.fullName ?? tasksWording.text("nextActionBar.someone")} src={first.assignee.avatarUrl} size="xs" />
               </span>
               {more > 0 && (
                 <span className="rounded-full bg-u-raised px-1.5 font-mono text-meta font-semibold text-u-text2">
@@ -239,8 +239,8 @@ export function NextActionSquare({
     return (
       <button
         type="button"
-        aria-label="Set next action"
-        title={`No next action for ${firstName}`}
+        aria-label={tasksWording.text("common.setNextAction")}
+        title={tasksWording.text("nextActionBar.noNextActionForFirstName", { firstName })}
         onClick={() => onOpen(null)}
         className={cn(square, "border-dashed border-u-border-strong text-u-text3 hover:border-u-accent hover:text-u-accent", className)}
       >
@@ -256,7 +256,12 @@ export function NextActionSquare({
       width={POPOVER_WIDTH}
       placement="auto"
       hasPopup="dialog"
-      label={`Next action: ${first.title}${due ? `, ${due.label}` : ""}. ${open.length} open — show all`}
+      label={tasksWording.text("nextActionBar.triggerLabel", {
+        title: first.title,
+        dated: due ? "yes" : "no",
+        due: due?.label ?? "",
+        openCount: open.length,
+      })}
       title={due ? `${first.title} · ${due.label}` : first.title}
       triggerClassName={cn(
         square,
@@ -369,17 +374,21 @@ export function NextActionsPanel({
   };
 
   return (
-    <div role="dialog" aria-label="Next actions" onKeyDown={handleKeyDown}>
+    <div role="dialog" aria-label={tasksWording.text("nextActionBar.nextActions")} onKeyDown={handleKeyDown}>
       <div className="flex items-center gap-2 px-2 pb-2 pt-1">
-        <h3 className="text-body font-semibold text-u-text">Next actions</h3>
-        <span className="font-mono text-meta text-u-text3">{tasks.open.length} open</span>
+        <h3 className="text-body font-semibold text-u-text">{tasksWording.text("nextActionBar.nextActions")}</h3>
+        <span className="font-mono text-meta text-u-text3">
+          {tasksWording.text("nextActionBar.openCount", {
+            openCount: tasks.open.length,
+          })}
+        </span>
         <button
           type="button"
           onClick={() => onOpen(null)}
           className="ms-auto flex items-center gap-1 rounded-u-control px-2 py-1 text-note font-semibold text-u-accent hover:bg-u-accent-tint"
         >
           <Icon d={ICONS.plus} size={12} />
-          Add
+          {tasksWording.text("nextActionBar.add")}
         </button>
       </div>
 
@@ -422,7 +431,7 @@ export function NextActionsPanel({
             className="flex w-full items-center gap-1.5 rounded-u-control px-2 py-1.5 text-start text-note font-medium text-u-text3 hover:text-u-text2"
           >
             <Icon d={ICONS.chevronRight} size={12} className={cn("transition-transform", showDone && "rotate-90")} />
-            Done
+            {tasksWording.text("nextActionBar.done")}
             <span className="font-mono text-meta">{tasks.doneCount}</span>
           </button>
           {showDone && (
@@ -441,7 +450,7 @@ export function NextActionsPanel({
                   onClick={() => setAllDone(true)}
                   className="mx-2 mt-1 self-start text-note font-medium text-u-accent hover:underline"
                 >
-                  Show all {tasks.doneCount}
+                  {tasksWording.text("nextActionBar.showAllDone", { doneCount: tasks.doneCount })}
                 </button>
               )}
               {allDone && everyDone.isPending && (

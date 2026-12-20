@@ -36,7 +36,7 @@ export function StepTemplatePicker({
   return (
     <div
       role="dialog"
-      aria-label="From template"
+      aria-label={emailTemplatesWording.text("stepTemplatePicker.fromTemplate")}
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => event.key === "Escape" && onClose()}
       className="mb-2.5 rounded-u-card border border-u-border bg-u-raised p-2.5"
@@ -46,8 +46,8 @@ export function StepTemplatePicker({
           autoFocus
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search templates"
-          aria-label="Search templates"
+          placeholder={emailTemplatesWording.text("common.searchTemplates")}
+          aria-label={emailTemplatesWording.text("common.searchTemplates")}
           className="w-full rounded-u-control border border-u-border bg-u-surface px-2 py-1.5 text-note text-u-text outline-none focus:border-u-accent sm:w-56"
         />
         <span className="min-w-0 flex-1 text-meta text-u-text3">
@@ -55,7 +55,7 @@ export function StepTemplatePicker({
         </span>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={emailTemplatesWording.text("stepTemplatePicker.close")}
           onClick={onClose}
           className="rounded-u-control p-1 text-u-text3 hover:bg-u-surface hover:text-u-text"
         >
@@ -67,7 +67,7 @@ export function StepTemplatePicker({
           <p className="p-2 text-note text-u-text3">{messageFor(templates.error)}</p>
         ) : !templates.data ? (
           <p className="p-2 text-note text-u-text3" aria-busy="true">
-            Reading your templates…
+            {emailTemplatesWording.text("common.readingYourTemplates")}
           </p>
         ) : shown.length === 0 ? (
           <p className="p-2 text-note text-u-text3">
@@ -75,16 +75,14 @@ export function StepTemplatePicker({
               emailTemplatesWording.text("stepTemplatePicker.noTemplateMatches", { query: query.trim() })
             ) : (
               <>
-                No templates yet.{" "}
-                <Link to="/settings/email-templates" className="text-u-accent hover:underline">
-                  Write one in Settings
-                </Link>
-                , or save a step as one.
+                {emailTemplatesWording.rich("stepTemplatePicker.noTemplatesYetLinkWrite", {}, {
+                  link: (chunks) => <Link to="/settings/email-templates" className="text-u-accent hover:underline">{chunks}</Link>,
+                })}
               </>
             )}
           </p>
         ) : (
-          <ul aria-label="Email templates">
+          <ul aria-label={emailTemplatesWording.text("common.emailTemplates")}>
             {shown.map((template) => {
               const refusal = stepRefusalOf(template);
               return (
@@ -99,7 +97,11 @@ export function StepTemplatePicker({
                       <span className="block truncate text-note font-medium text-u-text">{template.name}</span>
                       <span className={refusal ? "block text-meta text-u-offlimits" : "block truncate text-meta text-u-text3"}>
                         {refusal ??
-                          `${template.mine ? "Yours" : `Shared by ${template.owner.fullName ?? "a colleague"}`} · ${template.plainBody.replace(/\s+/g, " ")}`}
+                          emailTemplatesWording.text("stepTemplatePicker.templateLine", {
+                            owner: template.mine ? "mine" : template.owner.fullName ? "named" : "colleague",
+                            name: template.owner.fullName ?? "",
+                            body: template.plainBody.replace(/\s+/g, " "),
+                          })}
                       </span>
                     </span>
                     {!template.mine && (

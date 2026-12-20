@@ -42,9 +42,9 @@ export function ProjectDashboardRail({
       <DashboardRailSection dashboards={dashboards} activeId={activeId} collapsed={collapsed} onNew={() => setNaming(true)} />
       {naming && (
         <DashboardNameDialog
-          title="New dashboard"
+          title={dashboardsWording.text("common.newDashboard")}
           subtitle={dashboardsWording.text("projectDashboards.onlyYouSeeItUntil")}
-          submitLabel="Create and add charts"
+          submitLabel={dashboardsWording.text("common.createAndAddCharts")}
           pending={create.isPending}
           onClose={() => setNaming(false)}
           onSubmit={(name) =>

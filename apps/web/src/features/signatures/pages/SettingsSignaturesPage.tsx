@@ -32,7 +32,7 @@ export function SettingsSignaturesPage() {
   });
 
   const title =
-    view.kind === "gallery" ? "New signature" : view.kind === "editor" ? (view.signatureId ? "Edit signature" : "New signature") : "Email signature";
+    view.kind === "gallery" ? signaturesWording.text("settingsSignaturesPage.newSignature") : view.kind === "editor" ? (view.signatureId ? signaturesWording.text("settingsSignaturesPage.editSignature") : signaturesWording.text("settingsSignaturesPage.newSignature")) : signaturesWording.text("settingsSignaturesPage.emailSignature");
   const subtitle =
     view.kind === "gallery"
       ? signaturesWording.text("settingsSignaturesPage.pickALayoutUncavaFills")
@@ -50,7 +50,7 @@ export function SettingsSignaturesPage() {
           onClick={() => setView({ kind: "list" })}
           className="mb-2 text-meta font-medium text-u-text3 hover:text-u-text"
         >
-          ← Email signature
+          {signaturesWording.text("settingsSignaturesPage.backToEmailSignature")}
         </button>
       )}
       <PageHeader
@@ -59,7 +59,7 @@ export function SettingsSignaturesPage() {
         action={
           view.kind === "list" && data && data.signatures.length > 0 ? (
             <Button size="sm" disabled={atLimit} onClick={() => setView({ kind: "gallery" })}>
-              New signature
+              {signaturesWording.text("settingsSignaturesPage.newSignature")}
             </Button>
           ) : undefined
         }
@@ -146,10 +146,10 @@ function SignatureList({
     return (
       <EmptyState
         icon={<Icon d={ICONS.pencil} size={22} />}
-        title="No signature yet"
+        title={signaturesWording.text("settingsSignaturesPage.noSignatureYet")}
         body={signaturesWording.text("settingsSignaturesPage.yourEmailsGoWithoutOne")}
       >
-        <Button onClick={onNew}>New signature</Button>
+        <Button onClick={onNew}>{signaturesWording.text("settingsSignaturesPage.newSignature")}</Button>
       </EmptyState>
     );
   }
@@ -164,7 +164,7 @@ function SignatureList({
             className="flex flex-wrap items-start gap-4 rounded-u-card border border-u-border bg-u-raised p-4"
           >
             <SignaturePreviewFrame
-              title={`${signature.name} preview`}
+              title={signaturesWording.text("settingsSignaturesPage.namePreview", { name: signature.name })}
               html={signature.html}
               className="min-w-0 flex-[1_1_300px]"
             />
@@ -173,14 +173,14 @@ function SignatureList({
                 <span className="text-body font-semibold">{signature.name}</span>
                 {signature.isDefault && (
                   <span className="rounded-full bg-u-accent-tint px-2 py-0.5 font-mono text-meta text-u-accent">
-                    Default
+                    {signaturesWording.text("settingsSignaturesPage.default")}
                   </span>
                 )}
               </div>
               <span className="font-mono text-meta text-u-text3">{LAYOUT_DETAILS[signature.layout].label}</span>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <Button variant="secondary" size="xs" onClick={() => onEdit(signature)}>
-                  Edit
+                  {signaturesWording.text("settingsSignaturesPage.edit")}
                 </Button>
                 {!signature.isDefault && (
                   <Button
@@ -190,19 +190,19 @@ function SignatureList({
                     loading={makeDefault.isPending && makeDefault.variables === signature.id}
                     onClick={() => makeDefault.mutate(signature.id)}
                   >
-                    Make default
+                    {signaturesWording.text("settingsSignaturesPage.makeDefault")}
                   </Button>
                 )}
                 <Button variant="secondary" size="xs" disabled={atLimit} onClick={() => duplicate.mutate(signature)}>
-                  Duplicate
+                  {signaturesWording.text("settingsSignaturesPage.duplicate")}
                 </Button>
                 <Button
                   variant="danger"
                   size="xs"
-                  aria-label={`Delete ${signature.name}`}
+                  aria-label={signaturesWording.text("settingsSignaturesPage.deleteName", { name: signature.name })}
                   onClick={() => remove.mutate(signature)}
                 >
-                  Delete
+                  {signaturesWording.text("settingsSignaturesPage.delete")}
                 </Button>
               </div>
             </div>
@@ -223,7 +223,7 @@ function SignatureList({
 function LayoutGallery({ ownName, onPick }: { ownName: string; onPick: (layout: SignatureLayout) => void }) {
   const { user } = useAuth();
   return (
-    <ul aria-label="Layouts" className="grid grid-cols-1 gap-3 md:grid-cols-2">
+    <ul aria-label={signaturesWording.text("settingsSignaturesPage.layouts")} className="grid grid-cols-1 gap-3 md:grid-cols-2">
       {signaturesApi.SIGNATURE_LAYOUTS.map((layout) => (
         <li key={layout}>
           <button

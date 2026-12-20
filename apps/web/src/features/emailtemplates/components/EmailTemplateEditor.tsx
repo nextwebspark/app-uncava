@@ -17,6 +17,7 @@ import { formatNumber } from "../../../lib/language/format";
 const NAME_MAX_LENGTH = 80;
 const SUBJECT_MAX_LENGTH = 200;
 const BODY_MAX_LENGTH = 10_000;
+/** @untranslated A new template's first words, which its author rewrites; L6 writes them in the workspace's language. */
 const NEW_TEMPLATE_BODY = "Hi {{firstName}},\n\n";
 
 type Field = "subject" | "body";
@@ -117,11 +118,11 @@ export function EmailTemplateEditor({
             : emailTemplatesWording.text("emailTemplateEditor.sharedWithTheWorkspaceA")}
         </p>
       )}
-      <Field label="Name" error={serverErrors.name}>
+      <Field label={emailTemplatesWording.text("emailTemplateEditor.name")} error={serverErrors.name}>
         <Input
           value={name}
           maxLength={NAME_MAX_LENGTH}
-          placeholder="Thanks — let's find a time"
+          placeholder={emailTemplatesWording.text("common.thanksLetsFindATime")}
           invalid={Boolean(serverErrors.name)}
           onChange={(event) => setName(event.target.value)}
         />
@@ -129,12 +130,11 @@ export function EmailTemplateEditor({
 
       <TokenInsertBar options={templateTokenOptions(bookingLinkOffered)} onInsert={insertVariable} className="mb-1.5" />
       <p className="mb-4 font-mono text-meta text-u-text3">
-        Each variable fills in for the executive when you write the email. Give one a fallback for anyone with none:{" "}
-        {"{{firstName|there}}"}.
+        {emailTemplatesWording.text("emailTemplateEditor.variablesHelp", { example: "{{firstName|there}}" })}
       </p>
 
       <Field
-        label="Subject"
+        label={emailTemplatesWording.text("emailTemplateEditor.subject")}
         hint={emailTemplatesWording.text("emailTemplateEditor.optionalUsedOnlyByA")}
         error={subjectProblem ?? undefined}
       >
@@ -152,7 +152,9 @@ export function EmailTemplateEditor({
       </Field>
 
       <div onFocusCapture={() => setLastField("body")}>
-        <span className="mb-1.5 block type-micro-label font-mono text-u-text3">Email</span>
+        <span className="mb-1.5 block type-micro-label font-mono text-u-text3">
+          {emailTemplatesWording.text("emailTemplateEditor.email")}
+        </span>
         <NoteEditor
           value={body}
           format="markdown"
@@ -161,10 +163,10 @@ export function EmailTemplateEditor({
             setBody(next);
           }}
           teammates={null}
-          ariaLabel="Email"
+          ariaLabel={emailTemplatesWording.text("emailTemplateEditor.email")}
           variant="field"
           roomy
-          expandTitle={name.trim() || "Email template"}
+          expandTitle={name.trim() || emailTemplatesWording.text("emailTemplateEditor.emailTemplate")}
           editorRef={bodyEditor}
         />
         {bodyProblem && (
@@ -181,9 +183,11 @@ export function EmailTemplateEditor({
       </div>
 
       <div className="mt-4 flex items-start gap-2.5 rounded-u-control border border-u-border bg-u-surface p-3">
-        <Toggle checked={shared} onChange={setShared} label="Share with workspace" />
+        <Toggle checked={shared} onChange={setShared} label={emailTemplatesWording.text("common.shareWithWorkspace")} />
         <span>
-          <span className="block text-body font-medium text-u-text">Share with workspace</span>
+          <span className="block text-body font-medium text-u-text">
+            {emailTemplatesWording.text("common.shareWithWorkspace")}
+          </span>
           <span className="mt-0.5 block text-note text-u-text3">
             {emailTemplatesWording.text("emailTemplateEditor.everyoneOnTheTeamCan")}
           </span>
@@ -194,19 +198,19 @@ export function EmailTemplateEditor({
         {template && (
           <>
             <Button variant="ghost" size="sm" className="text-u-offlimits" onClick={() => onDelete(template)}>
-              Delete
+              {emailTemplatesWording.text("emailTemplateEditor.delete")}
             </Button>
             <Button variant="ghost" size="sm" onClick={() => onDuplicate(template)}>
-              Duplicate
+              {emailTemplatesWording.text("emailTemplateEditor.duplicate")}
             </Button>
           </>
         )}
         <span className="flex-1" />
         <Button variant="secondary" size="sm" onClick={onDone}>
-          Cancel
+          {emailTemplatesWording.text("emailTemplateEditor.cancel")}
         </Button>
         <Button size="sm" disabled={!canSave} loading={save.isPending} onClick={() => save.mutate()}>
-          Save template
+          {emailTemplatesWording.text("common.saveTemplate")}
         </Button>
       </div>
     </div>

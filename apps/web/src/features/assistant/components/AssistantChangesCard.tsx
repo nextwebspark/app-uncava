@@ -70,7 +70,7 @@ export function AssistantChangesCard({
   const blocked = ticked === 0 || waitingForReasons || missingReason || confirming;
   const caption =
     ticked === 0
-      ? "Nothing selected"
+      ? assistantWording.text("common.nothingSelected")
       : waitingForReasons
         ? reasons.isError
           ? assistantWording.text("assistantChangesCard.theReasonsCouldNotBe")
@@ -100,11 +100,13 @@ export function AssistantChangesCard({
 
   return (
     <section
-      aria-label="Proposed changes"
+      aria-label={assistantWording.text("assistantChangesCard.proposedChanges")}
       className="overflow-hidden rounded-u-card border border-u-accent bg-u-surface shadow-[var(--u-e3)]"
     >
       <div className="border-b border-u-border bg-u-inferred-tint px-3 py-2.5">
-        <p className="font-sans text-note font-semibold text-u-text">Proposed changes</p>
+        <p className="font-sans text-note font-semibold text-u-text">
+          {assistantWording.text("assistantChangesCard.proposedChanges")}
+        </p>
         <p className="mt-0.5 font-mono text-meta text-u-text3">
           {assistantWording.text("assistantChangesCard.nothingHasChangedYet")}
         </p>
@@ -135,11 +137,11 @@ export function AssistantChangesCard({
             {offered && offered.length > 0 && choice.ticked && (
               <div className="ms-[25px] mt-2 grid gap-1.5">
                 <Select
-                  aria-label={`Reason for ${change.targetName}`}
+                  aria-label={assistantWording.text("assistantChangesCard.reasonForTargetName", { targetName: change.targetName })}
                   value={choice.reasonId}
                   onChange={(event) => update(index, { reasonId: event.target.value })}
                 >
-                  <option value="">Pick a reason</option>
+                  <option value="">{assistantWording.text("assistantChangesCard.pickAReason")}</option>
                   {offered.map((reason) => (
                     <option key={reason.id} value={reason.id}>
                       {reason.label}
@@ -147,14 +149,14 @@ export function AssistantChangesCard({
                   ))}
                 </Select>
                 <input
-                  aria-label={`Note for ${change.targetName}`}
+                  aria-label={assistantWording.text("assistantChangesCard.noteForTargetName", { targetName: change.targetName })}
                   value={choice.note}
                   maxLength={500}
                   onChange={(event) => update(index, { note: event.target.value })}
                   placeholder={
                     offered.find((reason) => reason.id === choice.reasonId)?.requiresNote
-                      ? "Add a note (this reason asks for one)"
-                      : "Add a note (optional)"
+                      ? assistantWording.text("assistantChangesCard.addANoteThisReason")
+                      : assistantWording.text("assistantChangesCard.addANoteOptional")
                   }
                   className="w-full rounded-u-control border border-u-border-strong bg-u-raised px-2 py-1.5 font-sans text-note text-u-text outline-none focus:border-u-accent"
                 />
@@ -167,7 +169,7 @@ export function AssistantChangesCard({
         <p className="min-w-0 flex-1 font-mono text-meta text-u-text3">{caption}</p>
         <Button size="xs" onClick={handleConfirm} disabled={blocked} loading={confirming}>
           <Icon d={ICONS.check} size={12} />
-          Confirm
+          {assistantWording.text("assistantChangesCard.confirm")}
         </Button>
       </div>
     </section>
@@ -184,9 +186,9 @@ function ChangesMade({ changes, outcome }: { changes: ProposedChange[]; outcome:
   const made = outcome.results.filter((result) => result.applied).length;
   const refused = outcome.results.length - made;
   return (
-    <section aria-label="Changes made" className="overflow-hidden rounded-u-chip border border-u-border bg-u-raised">
+    <section aria-label={assistantWording.text("assistantChangesCard.changesMade")} className="overflow-hidden rounded-u-chip border border-u-border bg-u-raised">
       <p className="border-b border-u-border px-3 py-2 font-sans text-meta font-medium text-u-text2">
-        {made} {made === 1 ? "change" : "changes"} made{refused > 0 ? `, ${refused} could not be made` : ""}
+        {assistantWording.text("assistantChangesCard.changesMadeLine", { made, refused })}
       </p>
       {changes.map((change, index) => {
         const result = outcome.results.find((one) => one.index === index);
@@ -195,12 +197,12 @@ function ChangesMade({ changes, outcome }: { changes: ProposedChange[]; outcome:
             {result?.applied ? (
               <span className="mt-0.5 flex-none text-u-direct">
                 <Icon d={ICONS.check} size={13} />
-                <span className="sr-only">Made</span>
+                <span className="sr-only">{assistantWording.text("assistantChangesCard.made")}</span>
               </span>
             ) : result ? (
               <span className="mt-0.5 flex-none text-u-offlimits">
                 <Icon d={ICONS.close} size={13} />
-                <span className="sr-only">Not made</span>
+                <span className="sr-only">{assistantWording.text("assistantChangesCard.notMade")}</span>
               </span>
             ) : (
               <span className="mt-0.5 size-[13px] flex-none" />
@@ -210,7 +212,9 @@ function ChangesMade({ changes, outcome }: { changes: ProposedChange[]; outcome:
               {result && !result.applied && (
                 <p className="mt-0.5 font-sans text-meta text-u-offlimits">{refusalOf(result.refusedCode)}</p>
               )}
-              {!result && <p className="mt-0.5 font-mono text-meta text-u-text3">Not confirmed</p>}
+              {!result && <p className="mt-0.5 font-mono text-meta text-u-text3">
+                {assistantWording.text("assistantChangesCard.notConfirmed")}
+              </p>}
             </div>
           </div>
         );

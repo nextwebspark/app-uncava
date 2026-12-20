@@ -39,9 +39,9 @@ export default function RichNoteEditor({
   ariaLabel,
   placeholder,
   onSubmit,
-  submitLabel = "Save",
+  submitLabel = notesWording.text("richNoteEditor.save"),
   canSubmit = true,
-  expandTitle = "Note",
+  expandTitle = notesWording.text("richNoteEditor.note"),
   variant = "note",
   roomy = false,
   autoFocus = false,
@@ -333,7 +333,7 @@ export default function RichNoteEditor({
 
   function pickMention(mention: Mention) {
     pickerRef.current?.pick(
-      mention.kind === "team" ? { id: TEAM_MENTION_ID, label: "team" } : { id: mention.userId, label: mention.name },
+      mention.kind === "team" ? { id: TEAM_MENTION_ID, label: notesWording.text("richNoteEditor.team") } : { id: mention.userId, label: mention.name },
     );
     showPicker(null);
   }
@@ -405,7 +405,7 @@ export default function RichNoteEditor({
             accept={PICTURE_TYPES.join(",")}
             multiple
             hidden
-            aria-label="Picture to insert"
+            aria-label={notesWording.text("richNoteEditor.pictureToInsert")}
             onChange={(event) => {
               const files = Array.from(event.target.files ?? []);
               event.target.value = "";
@@ -420,7 +420,7 @@ export default function RichNoteEditor({
             accept={evidence.accept}
             multiple
             hidden
-            aria-label="File to attach"
+            aria-label={notesWording.text("richNoteEditor.fileToAttach")}
             onChange={(event) => {
               const files = Array.from(event.target.files ?? []);
               event.target.value = "";
@@ -431,8 +431,8 @@ export default function RichNoteEditor({
         {uploadingCount > 0 && (
           <p aria-live="polite" className="mt-1 text-meta text-u-text3">
             {evidence
-              ? `Uploading ${uploadingCount === 1 ? "file" : `${uploadingCount} files`}…`
-              : `Uploading ${uploadingCount === 1 ? "picture" : `${uploadingCount} pictures`}…`}
+              ? notesWording.text("richNoteEditor.uploadingFiles", { count: uploadingCount })
+              : notesWording.text("richNoteEditor.uploadingPictures", { count: uploadingCount })}
           </p>
         )}
         {linkOpen && editor && <LinkRow editor={editor} onClose={() => setLinkOpen(false)} />}
@@ -462,7 +462,7 @@ export default function RichNoteEditor({
             isFramed && "mx-4 mb-3",
           )}
         >
-          <span className="text-meta text-u-text3">Notifies</span>
+          <span className="text-meta text-u-text3">{notesWording.text("richNoteEditor.notifies")}</span>
           {mentioned.map((mention) => (
             <MentionChip
               key={mentionKey(mention)}
@@ -618,12 +618,12 @@ function LinkRow({ editor, onClose }: { editor: Editor; onClose: () => void }) {
             editor.commands.focus();
           }
         }}
-        aria-label="Link address"
+        aria-label={notesWording.text("richNoteEditor.linkAddress")}
         placeholder="https://"
         className="min-w-0 flex-1 rounded-u-control border border-u-border bg-u-surface px-2 py-1 text-note text-u-text outline-none focus:border-u-accent"
       />
       <Button type="submit" size="xs" disabled={!valid}>
-        Apply
+        {notesWording.text("richNoteEditor.apply")}
       </Button>
       {current && (
         <Button
@@ -635,7 +635,7 @@ function LinkRow({ editor, onClose }: { editor: Editor; onClose: () => void }) {
             onClose();
           }}
         >
-          Remove link
+          {notesWording.text("richNoteEditor.removeLink")}
         </Button>
       )}
     </form>

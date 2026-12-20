@@ -26,10 +26,9 @@ export function SignatureChooser({
   if (choice.signatures.length === 0) {
     return (
       <span className="text-note text-u-text3">
-        No signature yet ·{" "}
-        <Link to="/settings/signature" className="text-u-accent hover:underline">
-          Add one in Settings
-        </Link>
+        {signaturesWording.rich("signatureChooser.noSignatureYetLinkAdd", {}, {
+          link: (chunks) => <Link to="/settings/signature" className="text-u-accent hover:underline">{chunks}</Link>,
+        })}
       </span>
     );
   }
@@ -43,11 +42,11 @@ export function SignatureChooser({
           onChange={(event) => choice.setIncluded(event.target.checked)}
           className="accent-u-accent"
         />
-        Include signature
+        {signaturesWording.text("signatureChooser.includeSignature")}
       </label>
       {choice.included && choice.signatures.length > 1 && (
         <Select
-          aria-label="Signature"
+          aria-label={signaturesWording.text("signatureChooser.signature")}
           density="compact"
           value={choice.chosen?.id}
           disabled={disabled}
@@ -56,7 +55,7 @@ export function SignatureChooser({
         >
           {choice.signatures.map((signature) => (
             <option key={signature.id} value={signature.id}>
-              {signature.isDefault ? `${signature.name} (default)` : signature.name}
+              {signature.isDefault ? signaturesWording.text("signatureChooser.nameDefault", { name: signature.name }) : signature.name}
             </option>
           ))}
         </Select>
@@ -70,7 +69,7 @@ export function SignatureUnderEmail({ choice }: { choice: SignatureChoice }) {
   if (!choice.included || !choice.chosen) return null;
   return (
     <div className="mt-1.5 border-l-2 border-u-border pl-3 opacity-60">
-      <SignaturePreviewFrame title="Signature" html={choice.chosen.html} className="border-none" />
+      <SignaturePreviewFrame title={signaturesWording.text("signatureChooser.signature")} html={choice.chosen.html} className="border-none" />
     </div>
   );
 }

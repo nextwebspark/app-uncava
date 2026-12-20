@@ -6,6 +6,7 @@ import {
   shiftDay,
   wallClockOf,
 } from "../../../lib/datetime";
+import { tasksWording } from "../wording";
 
 /** A due moment as the modal's two inputs hold it, in the person's own zone: `2026-10-05` and `09:00`. */
 export interface LocalDue {
@@ -19,17 +20,17 @@ export const QUICK_DUES: readonly { key: QuickDueKey; readonly label: string }[]
   {
     key: "today",
     get label() {
-      return `Today ${formatClock("17:00")}`;
+      return tasksWording.text("due.todayClock", { clock: formatClock("17:00") });
     },
   },
   {
     key: "tomorrow",
     get label() {
-      return `Tomorrow ${formatClock("09:00")}`;
+      return tasksWording.text("due.tomorrowClock", { clock: formatClock("09:00") });
     },
   },
-  { key: "in3", label: "In 3 days" },
-  { key: "monday", label: "Next Monday" },
+  { key: "in3", get label() { return tasksWording.text("due.in3Days"); } },
+  { key: "monday", get label() { return tasksWording.text("due.nextMonday"); } },
 ];
 
 const MORNING = "09:00";
@@ -97,8 +98,8 @@ export function quickDueOf(key: QuickDueKey, now: Date = new Date()): LocalDue {
 /** "Same day", "+1 day", "+5 days"; null for a preset that leaves the due to the person. */
 export function presetDueLabel(offsetDays: number | null): string | null {
   if (offsetDays === null) return null;
-  if (offsetDays === 0) return "Same day";
-  return `+${offsetDays} day${offsetDays === 1 ? "" : "s"}`;
+  if (offsetDays === 0) return tasksWording.text("due.sameDay");
+  return tasksWording.text("due.presetOffset", { days: offsetDays });
 }
 
 /** The person's own zone, which every due here is read and written in. */

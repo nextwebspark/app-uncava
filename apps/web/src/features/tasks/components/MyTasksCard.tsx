@@ -27,10 +27,30 @@ import { tasksWording } from "../wording";
 type Counts = MyTasksResponse["counts"];
 
 const TABS: readonly { view: MyTasksView; label: string; count: keyof Counts; empty: string }[] = [
-  { view: "today", label: "Today", count: "today", empty: "Nothing due today." },
-  { view: "overdue", label: "Overdue", count: "overdue", empty: "Nothing overdue." },
-  { view: "upcoming", label: "Upcoming", count: "upcoming", empty: "Nothing coming up." },
-  { view: "assigned_by_me", label: "Assigned by me", count: "assignedByMe", empty: "Nothing assigned by you." },
+  {
+    view: "today",
+    get label() { return tasksWording.text("myTasksCard.today"); },
+    count: "today",
+    get empty() { return tasksWording.text("myTasksCard.nothingDueToday"); },
+  },
+  {
+    view: "overdue",
+    get label() { return tasksWording.text("myTasksCard.overdue"); },
+    count: "overdue",
+    get empty() { return tasksWording.text("myTasksCard.nothingOverdue"); },
+  },
+  {
+    view: "upcoming",
+    get label() { return tasksWording.text("myTasksCard.upcoming"); },
+    count: "upcoming",
+    get empty() { return tasksWording.text("myTasksCard.nothingComingUp"); },
+  },
+  {
+    view: "assigned_by_me",
+    get label() { return tasksWording.text("myTasksCard.assignedByMe"); },
+    count: "assignedByMe",
+    get empty() { return tasksWording.text("myTasksCard.nothingAssignedByYou"); },
+  },
 ];
 
 const VISIBLE = 5;
@@ -208,18 +228,18 @@ export function MyTasksCard({ page = false }: {
   }, [page, hasNextPage, isFetching, fetchNextPage]);
 
   return (
-    <section aria-label="My tasks" className="mb-5 overflow-hidden rounded-u-card border border-u-border-strong bg-u-surface">
+    <section aria-label={tasksWording.text("common.myTasks")} className="mb-5 overflow-hidden rounded-u-card border border-u-border-strong bg-u-surface">
       <div
         className={cn(
           "flex flex-wrap items-center gap-x-4 gap-y-3 py-3 pe-3.5 ps-4",
           !collapsed && "border-b border-u-border",
         )}
       >
-        {!page && <h2 className="text-body font-semibold text-u-text">My tasks</h2>}
+        {!page && <h2 className="text-body font-semibold text-u-text">{tasksWording.text("common.myTasks")}</h2>}
         <div
           ref={keys.ref}
           role="tablist"
-          aria-label="Task views"
+          aria-label={tasksWording.text("myTasksCard.taskViews")}
           onKeyDown={keys.onKeyDown}
           className="flex flex-wrap gap-0.5 rounded-u-control border border-u-border bg-u-raised p-0.5"
         >
@@ -251,7 +271,7 @@ export function MyTasksCard({ page = false }: {
             type="button"
             aria-expanded={!collapsed}
             aria-controls={bodyId}
-            aria-label={collapsed ? "Expand My tasks" : "Collapse My tasks"}
+            aria-label={collapsed ? tasksWording.text("myTasksCard.expandMyTasks") : tasksWording.text("myTasksCard.collapseMyTasks")}
             onClick={() => fold(!collapsed)}
             className="ms-auto grid size-7 place-items-center rounded-u-control text-u-text3 transition hover:bg-u-raised hover:text-u-text"
           >
@@ -281,7 +301,7 @@ export function MyTasksCard({ page = false }: {
             onScroll={expanded ? loadAhead : undefined}
             className={cn("overflow-x-auto", expanded && !page && "max-h-[460px] overflow-y-auto")}
           >
-            <div role="list" aria-label={`${tab.label} tasks`}>
+            <div role="list" aria-label={tasksWording.text("myTasksCard.tabList", { view: tab.view })}>
               {shown.map((task, index) => (
                 <TaskRow
                   key={task.id}
@@ -298,7 +318,7 @@ export function MyTasksCard({ page = false }: {
                             projectId: task.projectId,
                             candidateId: task.candidateId!,
                             personId: task.personId,
-                            executiveName: task.personName ?? "This executive",
+                            executiveName: task.personName ?? tasksWording.text("myTasksCard.thisExecutive"),
                           })
                       : null
                   }
@@ -309,7 +329,7 @@ export function MyTasksCard({ page = false }: {
             {loadingMore && (
               <div className="flex items-center justify-center gap-2 px-4 py-2.5 text-note text-u-text3">
                 {mine.isFetchingNextPage ? (
-                  "Loading more…"
+                  tasksWording.text("myTasksCard.loadingMore")
                 ) : (
                   <>
                     {moreFailed && <span>{messageFor(mine.error)}</span>}
@@ -318,7 +338,7 @@ export function MyTasksCard({ page = false }: {
                       onClick={() => void mine.fetchNextPage()}
                       className="font-medium text-u-accent hover:underline"
                     >
-                      {moreFailed ? "Try again" : "Load more"}
+                      {moreFailed ? tasksWording.text("myTasksCard.tryAgain") : tasksWording.text("myTasksCard.loadMore")}
                     </button>
                   </>
                 )}
@@ -333,7 +353,7 @@ export function MyTasksCard({ page = false }: {
             onClick={() => setExpanded((current) => !current)}
             className="flex w-full items-center justify-center gap-1.5 border-t border-u-border px-4 py-2 text-note font-medium text-u-text2 hover:bg-u-raised hover:text-u-text"
           >
-            {expanded ? "Show fewer" : `Show all ${listed}`}
+            {expanded ? tasksWording.text("myTasksCard.showFewer") : tasksWording.text("myTasksCard.showAllListed", { listed })}
             <Icon d={ICONS.chevronDown} size={13} className={cn(expanded && "rotate-180")} />
           </button>
         )}
@@ -364,8 +384,8 @@ function TaskRow({
 }) {
   const done = task.status === "done";
   const kind = taskKindOf(task.kind);
-  const personName = task.personName ?? "Someone";
-  const assigneeName = task.assignee.fullName ?? "Someone";
+  const personName = task.personName ?? tasksWording.text("myTasksCard.someone");
+  const assigneeName = task.assignee.fullName ?? tasksWording.text("myTasksCard.someone");
   const pipeline = positionPipelinePath(task.projectId);
   // An executive since unmapped from the position is still the workspace's person: open their record there.
   const executiveHref = task.candidateId
@@ -377,7 +397,9 @@ function TaskRow({
       type="button"
       role="checkbox"
       aria-checked={done}
-      aria-label={`${done ? "Reopen" : "Complete"} ${task.title}`}
+      aria-label={done
+        ? tasksWording.text("common.reopenTitle", { title: task.title })
+        : tasksWording.text("myTasksCard.completeTitle", { title: task.title })}
       disabled={busy}
       onClick={onToggle}
       className={cn(
@@ -406,18 +428,18 @@ function TaskRow({
             {task.source === "rule" && <AutoPill />}
           </Link>
           <div className="mt-0.5 truncate text-meta text-u-text3">
-            {personName} · {task.projectTitle ?? "Position"}
+            {personName} · {task.projectTitle ?? tasksWording.text("myTasksCard.position")}
             {withAssignee && ` · ${firstNameOf(assigneeName)}`}
           </div>
           <div className="mt-1.5">
             {done ? (
               <span className="text-note font-medium text-u-direct">
-                Done
+                {tasksWording.text("myTasksCard.done")}
                 {onSetNext && (
                   <>
                     {" · "}
                     <button type="button" onClick={onSetNext} className="font-medium text-u-accent">
-                      Set the next one?
+                      {tasksWording.text("myTasksCard.setTheNextOne")}
                     </button>
                   </>
                 )}
@@ -468,17 +490,17 @@ function TaskRow({
         title={task.projectTitle ?? undefined}
         className={cn("truncate text-note text-u-text3 hover:text-u-text hover:underline", done && "opacity-45")}
       >
-        {task.projectTitle ?? "Position"}
+        {task.projectTitle ?? tasksWording.text("myTasksCard.position")}
       </Link>
       <span className="flex min-w-0 items-center">
         {done ? (
           <span className="whitespace-nowrap text-note font-medium text-u-direct">
-            Done
+            {tasksWording.text("myTasksCard.done")}
             {onSetNext && (
               <>
                 {" · "}
                 <button type="button" onClick={onSetNext} className="font-medium text-u-accent hover:underline">
-                  Set the next one?
+                  {tasksWording.text("myTasksCard.setTheNextOne")}
                 </button>
               </>
             )}
@@ -489,7 +511,7 @@ function TaskRow({
       </span>
       {withAssignee && (
         <span
-          title={`Assigned to ${assigneeName}`}
+          title={tasksWording.text("myTasksCard.assignedToAssigneeName", { assigneeName })}
           className={cn("flex min-w-0 items-center gap-2", done && "opacity-45")}
         >
           <Avatar id={task.assignee.userId} name={assigneeName} src={task.assignee.avatarUrl} size="sm" />

@@ -10,7 +10,7 @@ import { NoteCard, noteAnchorOf } from "../NoteParts";
 import { taskNoteOf, type NoteFocus } from "../PersonSections";
 import { NoteEditor } from "../../../notes/components/NoteEditor";
 import { NextActionModal, type NextActionTarget } from "../../../tasks/components/NextActionModal";
-import { NOTE_MAX_STORED, NOTE_TOO_LONG, withoutMentionTokens } from "../../../tasks/lib/mentions";
+import { NOTE_MAX_STORED, noteTooLong, withoutMentionTokens } from "../../../tasks/lib/mentions";
 import { usePositionTeam } from "../../../tasks/lib/usePositionTeam";
 import { invalidateNoteReadsOf } from "../../lib/invalidateNoteReads";
 import { candidatesWording } from "../../wording";
@@ -103,7 +103,7 @@ export function PersonNotesTab({
             <>
               {tooLong && (
                 <p role="alert" className="mb-2 text-meta text-u-offlimits">
-                  {NOTE_TOO_LONG}
+                  {noteTooLong()}
                 </p>
               )}
               <div className="flex items-center gap-2">

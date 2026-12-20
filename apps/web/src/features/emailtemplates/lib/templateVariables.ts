@@ -18,9 +18,9 @@ export function templateVocabulary(bookingLinkOffered: boolean): string[] {
 export function variableProblemOf(text: string, vocabulary: readonly string[]): string | null {
   for (const use of tokenUsesIn(text)) {
     if (use.name === "signature") return signatureNotInWords();
-    if (use.name === "opener") return "{{opener}} is written for each person in a sequence, so a template cannot use it.";
+    if (use.name === "opener") return emailTemplatesWording.text("templateVariables.openerRefused", { token: "{{opener}}" });
     if (!vocabulary.includes(use.name)) {
-      return `{{${use.name}}} isn't a variable Uncava can fill. Insert one from the Insert bar.`;
+      return emailTemplatesWording.text("templateVariables.unknownVariable", { token: `{{${use.name}}}` });
     }
     if (use.name === "bookingLink" && use.fallback !== null) {
       return emailTemplatesWording.text("templateVariables.aBookingLinkCannotHave");

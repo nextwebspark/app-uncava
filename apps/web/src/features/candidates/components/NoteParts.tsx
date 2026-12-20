@@ -16,7 +16,7 @@ import { ConsentChip } from "./consent/ConsentChip";
 import { CONSENT_PROOF_TAGS } from "../lib/consentChoice";
 import { ClampedNoteText } from "../../notes/components/ClampedNoteText";
 import { NoteReaderModal } from "../../notes/components/NoteReaderModal";
-import { NOTE_MAX_STORED, NOTE_TOO_LONG } from "../../tasks/lib/mentions";
+import { NOTE_MAX_STORED, noteTooLong } from "../../tasks/lib/mentions";
 import type { TeammateOption } from "../../tasks/lib/team";
 import { formatFull, formatInstantTime } from "../../../lib/datetime";
 import { candidatesWording } from "../wording";
@@ -422,7 +422,7 @@ export function NoteCard({
               <>
                 {revisedTooLong && (
                   <p role="alert" className="mb-2 text-meta text-u-offlimits">
-                    {NOTE_TOO_LONG}
+                    {noteTooLong()}
                   </p>
                 )}
                 <div className="flex justify-end gap-2">

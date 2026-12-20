@@ -1,184 +1,139 @@
+import type { ReactNode } from "react";
 import { formatDate, formatInstantDateTime, formatInstantTime } from "../../../lib/format";
-import { noteWordsOf } from "../../tasks/lib/linkedNote";
 import type { NotificationResponse } from "../api/types";
 import { dayKeyOf } from "../../../lib/datetime";
-import { formatList } from "../../../lib/language/format";
-
-export interface SentencePart {
-  text: string;
-  /** A name — who, which task, which executive, which position — drawn bold. */
-  strong?: boolean;
-  /** A trailing aside, drawn in the row's muted colour. */
-  muted?: boolean;
-}
+import { notificationsWording } from "../wording";
 
 export type SubLineTone = "task" | "muted";
 
-/** What a bell row says. A note is named, never quoted: the row is not the note's reader. */
+type NotificationKey = Parameters<typeof notificationsWording.text>[0];
+
+/**
+ * What a bell row says: one text, its names drawn bold through `<b>` and an aside muted through `<muted>`. A note is
+ * named by its kind, never quoted: the row is not the note's reader.
+ */
 export interface NotificationSentence {
-  parts: SentencePart[];
+  key: NotificationKey;
+  values: Record<string, string | number>;
   /** The position it happened on, said after the sentence; null where the sentence names it already. */
   where: string | null;
   sub: { text: string; tone: SubLineTone } | null;
 }
 
 export function sentenceOf(notification: NotificationResponse, now: Date = new Date()): NotificationSentence {
-  const actor = actorNameOf(notification);
-  const person = notification.personName ?? "an executive";
-  const task = notification.taskTitle ?? "a task";
-  const position = notification.projectTitle ?? "a position";
+  const named = (value: string | null) => (value ? "named" : "none");
+  const base = {
+    actor: !notification.actor ? "uncava" : notification.actor.fullName ? "named" : "teammate",
+    actorName: notification.actor?.fullName ?? "",
+    person: named(notification.personName),
+    personName: notification.personName ?? "",
+    task: named(notification.taskTitle),
+    taskTitle: notification.taskTitle ?? "",
+    position: named(notification.projectTitle),
+    positionTitle: notification.projectTitle ?? "",
+    note: notification.note?.kind ?? "none",
+  };
   const where = notification.projectTitle;
-  const strong = (text: string): SentencePart => ({ text, strong: true });
-  const plain = (text: string): SentencePart => ({ text });
-  const onYourTasks = notification.taskId ? taskSubLine(`${task} is on your tasks`) : null;
+  const said = (
+    key: NotificationKey,
+    extra: Record<string, string | number> = {},
+    sub: NotificationSentence["sub"] = null,
+    at: string | null = where,
+  ): NotificationSentence => ({ key, values: { ...base, ...extra }, where: at, sub });
+  const muted = (key: NotificationKey, values: Record<string, string | number> = {}): NotificationSentence["sub"] => ({
+    text: notificationsWording.text(key, values),
+    tone: "muted",
+  });
+  const onYourTasks = notification.taskId ? taskSubLine(notificationsWording.text("notificationSentence.taskIsOnYourTasks", base)) : null;
 
   switch (notification.kind) {
     case "task_assigned": {
       const due = formatInstantDateTime(notification.dueAt);
-      const sub = [notification.note && `From ${noteWordsOf(notification.note.kind)}`, due && `Due ${due}`]
-        .filter(Boolean)
-        .join(" · ");
-      return {
-        parts: [strong(actor), plain(" assigned you "), strong(task), plain(" on "), strong(person)],
-        where,
-        sub: sub ? { text: sub, tone: "muted" } : null,
-      };
+      const from = notification.note != null;
+      return said(
+        "notificationSentence.taskAssigned",
+        {},
+        from || due
+          ? muted("notificationSentence.assignedSub", { note: base.note, both: from && due ? "yes" : "no", dated: due ? "yes" : "no", due: due ?? "" })
+          : null,
+      );
     }
     case "task_due_soon":
-      return {
-        parts: [strong(task), plain(" on "), strong(person), plain(` is due ${dueClauseOf(notification.dueAt, now)}`)],
-        where,
-        sub: null,
-      };
-    case "task_overdue":
-      return {
-        parts: [
-          strong(task),
-          plain(" on "),
-          strong(person),
-          plain(" is overdue"),
-          ...(notification.dueAt ? [{ text: ` · due ${formatInstantDateTime(notification.dueAt)}`, muted: true }] : []),
-        ],
-        where,
-        sub: null,
-      };
+      return said("notificationSentence.taskDueSoon", dueOf(notification.dueAt, now));
+    case "task_overdue": {
+      const due = notification.dueAt ? formatInstantDateTime(notification.dueAt) : null;
+      return said("notificationSentence.taskOverdue", { dated: due ? "yes" : "no", date: due ?? "" });
+    }
     case "mentioned":
-      return {
-        parts: [
-          strong(actor),
-          plain(` mentioned you in ${notification.note ? noteWordsOf(notification.note.kind) : "a note"} on `),
-          strong(person),
-        ],
-        where,
-        sub: null,
-      };
+      return said("notificationSentence.mentioned");
     case "outreach_replied":
       if (notification.count > 1) {
-        const names = namesLine(notification.names, notification.count);
-        return {
-          parts: [
-            strong(`${notification.count} replies`),
-            plain(" on "),
-            strong(position),
-            ...(names ? [plain(` — ${names}`)] : []),
-          ],
-          where: null,
-          sub: onYourTasks,
-        };
+        return said("notificationSentence.repliesOn", { count: notification.count, ...namesOf(notification.names, notification.count) }, onYourTasks, null);
       }
-      return { parts: [strong(person), plain(" replied")], where, sub: onYourTasks };
+      return said("notificationSentence.replied", {}, onYourTasks);
     case "outreach_bounced":
-      return { parts: [plain("An email to "), strong(person), plain(" bounced")], where, sub: onYourTasks };
+      return said("notificationSentence.bounced", {}, onYourTasks);
     case "call_booked": {
       const due = formatInstantDateTime(notification.dueAt);
-      return {
-        parts: [strong(person), plain(" booked a call")],
-        where,
-        sub: notification.taskId ? taskSubLine(due ? `Debrief is on your tasks · ${due}` : "Debrief is on your tasks") : null,
-      };
+      return said(
+        "notificationSentence.callBooked",
+        {},
+        notification.taskId
+          ? taskSubLine(notificationsWording.text("notificationSentence.debriefIsOnYourTasks", { dated: due ? "yes" : "no", due: due ?? "" }))
+          : null,
+      );
     }
     case "added_to_team":
-      return { parts: [strong(actor), plain(" added you to "), strong(position)], where: null, sub: null };
+      return said("notificationSentence.addedToTeam", {}, null, null);
     case "tasks_moved":
-      return {
-        parts: [
-          strong(notification.count === 1 ? "1 task" : `${notification.count} tasks`),
-          plain(" moved to you from "),
-          strong(actor),
-        ],
-        where,
-        sub: null,
-      };
+      return said("notificationSentence.tasksMoved", { count: notification.count });
     case "copy_requested":
-      return {
-        parts: [strong(person), plain(" asked for a copy of their data")],
-        where: null,
-        sub: { text: "From their privacy page · answer within one month", tone: "muted" },
-      };
+      return said("notificationSentence.copyRequested", {}, muted("notificationSentence.fromTheirPrivacyPageAnswer"), null);
     case "deletion_requested":
-      return {
-        parts: [strong(person), plain(" asked for their data to be deleted")],
-        where: null,
-        sub: { text: "From their privacy page · answer within one month", tone: "muted" },
-      };
+      return said("notificationSentence.deletionRequested", {}, muted("notificationSentence.fromTheirPrivacyPageAnswer"), null);
     case "privacy_request_due": {
       const due = notification.dueAt ? formatDate(notification.dueAt.slice(0, 10)) : null;
-      return {
-        parts: [strong(person), plain("'s privacy request is due soon")],
-        where: null,
-        sub: { text: due ? `Answer by ${due} · Settings → Data & retention` : "Settings → Data & retention", tone: "muted" },
-      };
+      return said(
+        "notificationSentence.privacyRequestDue",
+        {},
+        muted("notificationSentence.privacyRequestDueSub", { dated: due ? "yes" : "no", due: due ?? "" }),
+        null,
+      );
     }
     case "person_objected":
-      return {
-        parts: [strong(person), plain(" objected to being contacted")],
-        where: null,
-        sub: { text: "Do not contact set and added to the suppression list", tone: "muted" },
-      };
+      return said("notificationSentence.personObjected", {}, muted("notificationSentence.doNotContactSetAnd"), null);
     case "candidate_opted_out":
-      return {
-        parts: [strong(person), plain(" opted out of emails")],
-        where: null,
-        sub: { text: "Every sequence stopped and do not contact set", tone: "muted" },
-      };
+      return said("notificationSentence.optedOut", {}, muted("notificationSentence.everySequenceStoppedAndDo"), null);
     case "consent_answered":
-      return {
-        parts: [strong(person), plain(" answered your consent request")],
-        where: null,
-        sub: { text: "From their privacy page", tone: "muted" },
-      };
+      return said("notificationSentence.consentAnswered", {}, muted("notificationSentence.fromTheirPrivacyPage"), null);
   }
 }
 
+const plain = (chunks: ReactNode[]) => chunks.join("");
+
 /** The sentence as one line of text, its position included: what a screen reader says for the row. */
 export function sentenceTextOf(sentence: NotificationSentence): string {
-  const body = sentence.parts.map((part) => part.text).join("");
+  const body = notificationsWording.rich(sentence.key, sentence.values, { b: plain, muted: plain }).join("");
   return sentence.where ? `${body} · ${sentence.where}` : body;
 }
 
 /**
- * A grouped row's people, newest first: "Karim Nassar, Rania Odeh and 1 other". Two are named; the rest of
- * `count` is counted, so a person who wrote twice is still one name and the total still adds up.
+ * A grouped row's people, newest first: two are named and the rest of `count` is counted, so a person who wrote
+ * twice is still one name and the total still adds up.
  */
-export function namesLine(names: readonly string[], count: number): string {
+function namesOf(names: readonly string[], count: number): Record<string, string | number> {
   const named = names.slice(0, 2);
-  if (named.length === 0) return "";
-  const others = Math.max(0, count - named.length);
-  return formatList(others === 0 ? named : [...named, `${others} ${others === 1 ? "other" : "others"}`]);
-}
-
-function actorNameOf(notification: NotificationResponse): string {
-  if (!notification.actor) return "Uncava";
-  return notification.actor.fullName ?? "A teammate";
+  return { shown: named.length, first: named[0] ?? "", second: named[1] ?? "", others: Math.max(0, count - named.length) };
 }
 
 function taskSubLine(text: string): NotificationSentence["sub"] {
   return { text, tone: "task" };
 }
 
-/** "at 16:00" on the day itself, otherwise the whole "15 Oct 2026, 09:00". */
-function dueClauseOf(dueAt: string | null, now: Date): string {
-  if (!dueAt) return "soon";
-  const sameDay = dayKeyOf(new Date(dueAt)) === dayKeyOf(now);
-  return sameDay ? `at ${formatInstantTime(dueAt)}` : (formatInstantDateTime(dueAt) ?? "soon");
+/** At a time on the day itself, otherwise the whole "15 Oct 2026, 09:00"; "soon" with no due at all. */
+function dueOf(dueAt: string | null, now: Date): Record<string, string> {
+  if (!dueAt) return { due: "none", time: "", date: "" };
+  if (dayKeyOf(new Date(dueAt)) === dayKeyOf(now)) return { due: "today", time: formatInstantTime(dueAt) ?? "", date: "" };
+  const date = formatInstantDateTime(dueAt);
+  return date ? { due: "date", time: "", date } : { due: "none", time: "", date: "" };
 }

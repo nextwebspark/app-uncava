@@ -6,6 +6,7 @@ import { useEscapeKey } from "../../../lib/useEscapeKey";
 import type { NotificationKind, NotificationResponse } from "../api/types";
 import { sentenceOf, sentenceTextOf } from "../lib/notificationSentence";
 import { snoozeOptionsOf, timeLabelOf, type SnoozeOption } from "../lib/notificationView";
+import { notificationsWording } from "../wording";
 
 const GLYPHS = {
   task: "M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",
@@ -18,21 +19,81 @@ const GLYPHS = {
 
 /** The kind at the avatar's corner (`Notifications.dc.html`'s KINDS). */
 const KIND_BADGES: Record<NotificationKind, { label: string; glyph: string; className: string }> = {
-  task_assigned: { label: "Task", glyph: GLYPHS.task, className: "bg-u-accent-solid" },
-  task_due_soon: { label: "Task due soon", glyph: GLYPHS.clock, className: "bg-u-signal" },
-  task_overdue: { label: "Task overdue", glyph: GLYPHS.clock, className: "bg-u-offlimits" },
-  mentioned: { label: "Mention", glyph: GLYPHS.mention, className: "bg-u-inferred" },
-  outreach_replied: { label: "Reply", glyph: GLYPHS.reply, className: "bg-u-direct" },
-  outreach_bounced: { label: "Bounce", glyph: GLYPHS.bounce, className: "bg-u-offlimits" },
-  call_booked: { label: "Call booked", glyph: ICONS.calendar, className: "bg-u-adjacent" },
-  added_to_team: { label: "Team", glyph: ICONS.team, className: "bg-u-text2" },
-  tasks_moved: { label: "Tasks moved", glyph: GLYPHS.task, className: "bg-u-accent-solid" },
-  copy_requested: { label: "Privacy request", glyph: ICONS.lock, className: "bg-u-signal" },
-  deletion_requested: { label: "Privacy request", glyph: ICONS.lock, className: "bg-u-offlimits" },
-  privacy_request_due: { label: "Privacy request due", glyph: GLYPHS.clock, className: "bg-u-signal" },
-  person_objected: { label: "Objection", glyph: ICONS.ban, className: "bg-u-offlimits" },
-  candidate_opted_out: { label: "Opted out", glyph: ICONS.ban, className: "bg-u-offlimits" },
-  consent_answered: { label: "Consent", glyph: ICONS.shield, className: "bg-u-direct" },
+  task_assigned: {
+    get label() { return notificationsWording.text("notificationRow.task"); },
+    glyph: GLYPHS.task,
+    className: "bg-u-accent-solid",
+  },
+  task_due_soon: {
+    get label() { return notificationsWording.text("notificationRow.taskDueSoon"); },
+    glyph: GLYPHS.clock,
+    className: "bg-u-signal",
+  },
+  task_overdue: {
+    get label() { return notificationsWording.text("notificationRow.taskOverdue"); },
+    glyph: GLYPHS.clock,
+    className: "bg-u-offlimits",
+  },
+  mentioned: {
+    get label() { return notificationsWording.text("notificationRow.mention"); },
+    glyph: GLYPHS.mention,
+    className: "bg-u-inferred",
+  },
+  outreach_replied: {
+    get label() { return notificationsWording.text("notificationRow.reply"); },
+    glyph: GLYPHS.reply,
+    className: "bg-u-direct",
+  },
+  outreach_bounced: {
+    get label() { return notificationsWording.text("notificationRow.bounce"); },
+    glyph: GLYPHS.bounce,
+    className: "bg-u-offlimits",
+  },
+  call_booked: {
+    get label() { return notificationsWording.text("notificationRow.callBooked"); },
+    glyph: ICONS.calendar,
+    className: "bg-u-adjacent",
+  },
+  added_to_team: {
+    get label() { return notificationsWording.text("notificationRow.team"); },
+    glyph: ICONS.team,
+    className: "bg-u-text2",
+  },
+  tasks_moved: {
+    get label() { return notificationsWording.text("notificationRow.tasksMoved"); },
+    glyph: GLYPHS.task,
+    className: "bg-u-accent-solid",
+  },
+  copy_requested: {
+    get label() { return notificationsWording.text("notificationRow.privacyRequest"); },
+    glyph: ICONS.lock,
+    className: "bg-u-signal",
+  },
+  deletion_requested: {
+    get label() { return notificationsWording.text("notificationRow.privacyRequest"); },
+    glyph: ICONS.lock,
+    className: "bg-u-offlimits",
+  },
+  privacy_request_due: {
+    get label() { return notificationsWording.text("notificationRow.privacyRequestDue"); },
+    glyph: GLYPHS.clock,
+    className: "bg-u-signal",
+  },
+  person_objected: {
+    get label() { return notificationsWording.text("notificationRow.objection"); },
+    glyph: ICONS.ban,
+    className: "bg-u-offlimits",
+  },
+  candidate_opted_out: {
+    get label() { return notificationsWording.text("notificationRow.optedOut"); },
+    glyph: ICONS.ban,
+    className: "bg-u-offlimits",
+  },
+  consent_answered: {
+    get label() { return notificationsWording.text("notificationRow.consent"); },
+    glyph: ICONS.shield,
+    className: "bg-u-direct",
+  },
 };
 
 /** One bell row: who, the sentence, where and when; on hover or focus, read, snooze and archive. */
@@ -53,7 +114,7 @@ export function NotificationRow({
 }) {
   const sentence = sentenceOf(row, now);
   const time = timeLabelOf(row.createdAt, now);
-  const spoken = [sentenceTextOf(sentence), sentence.sub?.text, time, row.read ? null : "Unread"]
+  const spoken = [sentenceTextOf(sentence), sentence.sub?.text, time, row.read ? null : notificationsWording.text("notificationRow.unread")]
     .filter(Boolean)
     .join(". ");
   const [snoozeOpen, setSnoozeOpen] = useState(false);
@@ -86,14 +147,10 @@ export function NotificationRow({
         <ActorMark row={row} />
         <span className="min-w-0 flex-1">
           <span className="block text-body text-u-text2">
-            {sentence.parts.map((part, index) => (
-              <span
-                key={index}
-                className={cn(part.strong && "font-semibold text-u-text", part.muted && "text-u-text3")}
-              >
-                {part.text}
-              </span>
-            ))}
+            {notificationsWording.rich(sentence.key, sentence.values, {
+              b: (chunks) => <span className="font-semibold text-u-text">{chunks}</span>,
+              muted: (chunks) => <span className="text-u-text3">{chunks}</span>,
+            })}
             {sentence.where && <span className="text-u-text3"> · {sentence.where}</span>}
           </span>
           {sentence.sub && (
@@ -124,25 +181,27 @@ export function NotificationRow({
         )}
       >
         <RowAction
-          label={row.read ? "Mark unread" : "Mark read"}
+          label={row.read ? notificationsWording.text("notificationRow.markUnread") : notificationsWording.text("notificationRow.markRead")}
           glyph={row.read ? GLYPHS.unread : ICONS.check}
           onClick={() => onSetRead(row, !row.read)}
         />
         <RowAction
-          label="Snooze"
+          label={notificationsWording.text("notificationRow.snooze")}
           glyph={GLYPHS.clock}
           active={snoozeOpen}
           expanded={snoozeOpen}
           onClick={() => setSnoozeOpen((open) => !open)}
         />
-        <RowAction label="Archive" glyph={ICONS.archive} onClick={() => onArchive(row)} />
+        <RowAction label={notificationsWording.text("notificationRow.archive")} glyph={ICONS.archive} onClick={() => onArchive(row)} />
         {snoozeOpen && (
           <div
             role="menu"
-            aria-label="Snooze until"
+            aria-label={notificationsWording.text("notificationRow.snoozeUntil")}
             className="absolute right-7 top-8 z-10 w-[184px] rounded-u-card border border-u-border-strong bg-u-surface p-1 shadow-u-e3"
           >
-            <div className="px-2 pb-1 pt-1.5 font-mono type-micro-label text-u-text3">Snooze until</div>
+            <div className="px-2 pb-1 pt-1.5 font-mono type-micro-label text-u-text3">
+              {notificationsWording.text("notificationRow.snoozeUntil")}
+            </div>
             {snoozeOptionsOf(now).map((option) => (
               <button
                 key={option.key}
@@ -171,7 +230,7 @@ function ActorMark({ row }: { row: NotificationResponse }) {
   return (
     <span className="relative mt-px size-7 flex-none">
       {row.actor ? (
-        <Avatar id={row.actor.userId} name={row.actor.fullName ?? "Teammate"} src={row.actor.avatarUrl} className="size-7" />
+        <Avatar id={row.actor.userId} name={row.actor.fullName ?? notificationsWording.text("notificationRow.teammate")} src={row.actor.avatarUrl} className="size-7" />
       ) : (
         <span title="Uncava" className="grid size-7 place-items-center rounded-full bg-u-raised">
           <AppIcon className="h-4" />

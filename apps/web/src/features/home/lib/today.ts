@@ -1,5 +1,6 @@
 import type { TaskResponse } from "../../tasks/api/types";
 import type { MyMeeting } from "../api/homeApi";
+import { homeWording } from "../wording";
 
 /** One entry of Today: a meeting on the caller's calendar, or a call or meeting task set for today. */
 export interface TodayEvent {
@@ -36,7 +37,7 @@ export function todayEventsOf(
     key: `m:${meeting.id}`,
     startsAt: meeting.startsAt,
     minutes: Math.round((new Date(meeting.endsAt).getTime() - new Date(meeting.startsAt).getTime()) / 60_000),
-    title: meeting.title?.trim() || "Meeting",
+    title: meeting.title?.trim() || homeWording.text("today.meeting"),
     personId: meeting.personId,
     personName: meeting.personName,
     projectId: meeting.projectId,
@@ -83,8 +84,7 @@ export function isOverAt(event: TodayEvent, now: Date): boolean {
 
 /** 30 → "30 min", 60 → "1 h", 90 → "1 h 30 min". */
 export function lengthOf(minutes: number): string {
-  if (minutes < 60) return `${minutes} min`;
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`;
+  return homeWording.text("today.length", { shape: minutes < 60 ? "minutes" : rest === 0 ? "hours" : "both", minutes, hours, rest });
 }

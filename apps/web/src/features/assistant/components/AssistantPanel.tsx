@@ -16,15 +16,21 @@ import { AssistantTurnView, QuestionBubble } from "./AssistantTurnView";
 import { LinesSkeleton } from "../../../components/ui";
 import { assistantWording } from "../wording";
 
-const READING_STEP: LiveStep = { index: 0, label: "Reading your question", detail: null, done: false };
+const READING_STEP: LiveStep = {
+  index: 0,
+  get label() { return assistantWording.text("assistantPanel.readingYourQuestion"); },
+  detail: null,
+  done: false,
+};
 
 /** Once every tool has finished, the model still writes the answer — a gap that would read as a hang. */
 function withWritingStep(steps: LiveStep[]): LiveStep[] {
   if (steps.length === 0) return [READING_STEP];
   if (steps.some((step) => !step.done)) return steps;
-  return [...steps, { index: steps.length, label: "Writing the answer", detail: null, done: false }];
+  return [...steps, { index: steps.length, label: assistantWording.text("assistantPanel.writingTheAnswer"), detail: null, done: false }];
 }
 
+/** @untranslated A problem's detail, which no screen draws: it says its code's own message. */
 const NEVER_ANSWERED = new ApiRequestError({
   code: "ASSISTANT_UNAVAILABLE", detail: "The assistant could not answer", status: 503, correlationId: "none",
 });
@@ -38,7 +44,7 @@ function PreparingCard({ count }: { count: number }) {
     <div className="mt-3 flex items-center gap-2 rounded-[9px] border border-u-border bg-u-raised px-3 py-2.5">
       <Icon d="M21 12a9 9 0 1 1-6.2-8.6" size={11} className="flex-none animate-spin text-u-inferred" />
       <span className="font-sans text-[11.5px] text-u-text2">
-        Preparing {count} suggested {count === 1 ? "company" : "companies"}…
+        {assistantWording.text("assistantPanel.preparingSuggested", { count })}
       </span>
     </div>
   );
@@ -212,7 +218,7 @@ export function AssistantPanel({ contextLabel, projectId }: { contextLabel: stri
   return (
     <aside
       role="complementary"
-      aria-label="Uncava Assistant"
+      aria-label={assistantWording.text("assistantPanel.uncavaAssistant")}
       className="ms-2.5 flex h-full w-[400px] flex-none flex-col overflow-hidden rounded-[10px] border border-u-border-strong bg-u-surface"
     >
       <div className="flex-none border-b border-u-border-strong px-3 py-2.5">
@@ -220,7 +226,9 @@ export function AssistantPanel({ contextLabel, projectId }: { contextLabel: stri
           <span className="grid h-[26px] w-[26px] flex-none place-items-center rounded-[7px] bg-[linear-gradient(135deg,var(--color-u-inferred),var(--color-u-adjacent))] text-white">
             <Icon d={ICONS.sparkle} size={14} />
           </span>
-          <span className="font-sans text-[13px] font-semibold text-u-text">Assistant</span>
+          <span className="font-sans text-[13px] font-semibold text-u-text">
+            {assistantWording.text("assistantPanel.assistant")}
+          </span>
           <button
             type="button"
             onClick={() => setHistoryOpen((current) => !current)}
@@ -230,13 +238,13 @@ export function AssistantPanel({ contextLabel, projectId }: { contextLabel: stri
               historyOpen && "bg-u-raised text-u-text",
             )}
           >
-            History
+            {assistantWording.text("assistantPanel.history")}
           </button>
           <button
             type="button"
             onClick={() => handleOpenThread(null)}
-            title="New chat"
-            aria-label="New chat"
+            title={assistantWording.text("assistantPanel.newChat")}
+            aria-label={assistantWording.text("assistantPanel.newChat")}
             className="grid h-7 w-7 place-items-center rounded-md text-u-text3 transition hover:bg-u-raised hover:text-u-text"
           >
             <Icon d={ICONS.plus} size={15} />
@@ -244,8 +252,8 @@ export function AssistantPanel({ contextLabel, projectId }: { contextLabel: stri
           <button
             type="button"
             onClick={closeAssistant}
-            title="Close"
-            aria-label="Close the assistant"
+            title={assistantWording.text("assistantPanel.close")}
+            aria-label={assistantWording.text("assistantPanel.closeTheAssistant")}
             className="grid h-7 w-7 place-items-center rounded-md text-u-text3 transition hover:bg-u-raised hover:text-u-text"
           >
             <Icon d={ICONS.close} size={15} />
@@ -261,7 +269,7 @@ export function AssistantPanel({ contextLabel, projectId }: { contextLabel: stri
       {historyOpen && (
         <div className="flex-none border-b border-u-border-strong bg-u-raised px-2 py-2">
           <p className="px-1.5 pb-1 font-mono text-[10.5px] uppercase tracking-[0.04em] text-u-text3">
-            Chats in this project
+            {assistantWording.text("assistantPanel.chatsInThisProject")}
           </p>
           {history.isLoading && <LinesSkeleton className="px-1.5 py-1" lines={2} />}
           {history.isError && (
@@ -294,7 +302,9 @@ export function AssistantPanel({ contextLabel, projectId }: { contextLabel: stri
       )}
 
       <div ref={scroller} className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-3 py-4">
-        {thread.isLoading && <p className="my-auto text-center font-mono text-[11px] text-u-text3">Opening the chat…</p>}
+        {thread.isLoading && <p className="my-auto text-center font-mono text-[11px] text-u-text3">
+          {assistantWording.text("assistantPanel.openingTheChat")}
+        </p>}
         {thread.isError && (
           <p role="alert" className="font-sans text-[11.5px] text-u-offlimits">
             {messageFor(thread.error)}
@@ -347,21 +357,21 @@ export function AssistantPanel({ contextLabel, projectId }: { contextLabel: stri
                 handleSend();
               }
             }}
-            placeholder={asking.isPending ? "Answering…" : "Ask for companies…"}
+            placeholder={asking.isPending ? assistantWording.text("assistantPanel.answering") : assistantWording.text("assistantPanel.askForCompanies")}
             rows={2}
-            aria-label="Ask the assistant"
+            aria-label={assistantWording.text("assistantPanel.askTheAssistant")}
             className="w-full resize-none border-none bg-transparent font-sans text-[13px] leading-[1.5] text-u-text outline-none"
           />
           <div className="mt-1 flex items-center gap-2">
             <span className="font-mono text-[10px] text-u-text3">
-              {asking.isPending ? "Answering…" : "Enter to send"}
+              {asking.isPending ? assistantWording.text("assistantPanel.answering") : assistantWording.text("assistantPanel.enterToSend")}
             </span>
             <button
               type="button"
               onClick={handleSend}
               disabled={!draft.trim() || asking.isPending}
-              aria-label="Send"
-              title="Send"
+              aria-label={assistantWording.text("assistantPanel.send")}
+              title={assistantWording.text("assistantPanel.send")}
               className="ms-auto grid h-[26px] w-[26px] place-items-center rounded-md border-none bg-[linear-gradient(135deg,var(--color-u-inferred),var(--color-u-adjacent))] transition disabled:opacity-40"
             >
               <Icon d={ICONS.arrowUp} size={13} className="text-white" />

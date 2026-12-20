@@ -67,11 +67,11 @@ export function SettingsEmailTemplatesPage() {
           onClick={() => setView({ kind: "list" })}
           className="mb-2 text-meta font-medium text-u-text3 hover:text-u-text"
         >
-          ← Email templates
+          {emailTemplatesWording.text("settingsEmailTemplatesPage.emailTemplates")}
         </button>
       )}
       <PageHeader
-        title={view.kind === "editor" ? (editing?.name ?? "New template") : "Email templates"}
+        title={view.kind === "editor" ? (editing?.name ?? emailTemplatesWording.text("settingsEmailTemplatesPage.newTemplate")) : emailTemplatesWording.text("common.emailTemplates")}
         subtitle={
           view.kind === "editor"
             ? emailTemplatesWording.text("settingsEmailTemplatesPage.variablesFillInForEach")
@@ -85,7 +85,7 @@ export function SettingsEmailTemplatesPage() {
               disabled={atLimit}
               onClick={() => setView({ kind: "editor", templateId: null })}
             >
-              New template
+              {emailTemplatesWording.text("settingsEmailTemplatesPage.newTemplate")}
             </Button>
           ) : undefined
         }
@@ -118,8 +118,8 @@ export function SettingsEmailTemplatesPage() {
 
       <ConfirmDialog
         open={deleting !== null}
-        title={deleting ? `Delete ${deleting.name}?` : "Delete template?"}
-        confirmLabel="Delete template"
+        title={deleting ? emailTemplatesWording.text("settingsEmailTemplatesPage.deleteName", { name: deleting.name }) : emailTemplatesWording.text("settingsEmailTemplatesPage.deleteTemplate")}
+        confirmLabel={emailTemplatesWording.text("settingsEmailTemplatesPage.confirmDelete")}
         pending={remove.isPending}
         onConfirm={() => deleting && remove.mutate(deleting)}
         onClose={() => setDeleting(null)}
@@ -163,10 +163,10 @@ function TemplateList({
     return (
       <EmptyState
         icon={<Icon d={ICONS.fileText} size={22} />}
-        title="No email templates yet"
+        title={emailTemplatesWording.text("settingsEmailTemplatesPage.noEmailTemplatesYet")}
         body="Save the emails and replies you send again and again. Variables such as {{firstName}} fill in for each executive, as in a sequence, and a template shared with the workspace works for whoever sends it."
       >
-        <Button onClick={onNew}>New template</Button>
+        <Button onClick={onNew}>{emailTemplatesWording.text("settingsEmailTemplatesPage.newTemplate")}</Button>
       </EmptyState>
     );
   }
@@ -183,28 +183,31 @@ function TemplateList({
     <>
       <div className="mb-3 flex flex-wrap items-center gap-2.5">
         <SegmentedControl
-          label="Which templates"
+          label={emailTemplatesWording.text("settingsEmailTemplatesPage.whichTemplates")}
           value={tab}
           onChange={setTab}
           options={[
-            { value: "all", label: `All ${countOf("all")}` },
-            { value: "mine", label: `Mine ${countOf("mine")}` },
-            { value: "shared", label: `Shared ${countOf("shared")}` },
+            { value: "all", label: emailTemplatesWording.text("settingsEmailTemplatesPage.allCount", { count: countOf("all") }) },
+            { value: "mine", label: emailTemplatesWording.text("settingsEmailTemplatesPage.mineCount", { count: countOf("mine") }) },
+            { value: "shared", label: emailTemplatesWording.text("settingsEmailTemplatesPage.sharedCount", { count: countOf("shared") }) },
           ]}
         />
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search templates"
-          aria-label="Search templates"
+          placeholder={emailTemplatesWording.text("common.searchTemplates")}
+          aria-label={emailTemplatesWording.text("common.searchTemplates")}
           className="min-w-0 flex-[1_1_200px] rounded-u-control border border-u-border bg-u-surface px-2.5 py-1.5 text-body text-u-text outline-none focus:border-u-accent"
         />
         <span className="font-mono text-meta text-u-text3">
-          {ownCount} of your {data.limit}
+          {emailTemplatesWording.text("settingsEmailTemplatesPage.ownCountOfYourLimit", {
+            ownCount,
+            limit: data.limit,
+          })}
         </span>
       </div>
 
-      <ul aria-label="Email templates" className="rounded-u-card border border-u-border bg-u-raised">
+      <ul aria-label={emailTemplatesWording.text("common.emailTemplates")} className="rounded-u-card border border-u-border bg-u-raised">
         {rows.map((template) => (
           <li
             key={template.id}
@@ -229,7 +232,7 @@ function TemplateList({
                 <span className="truncate text-body font-medium text-u-text">{template.name}</span>
                 {template.shared && (
                   <span className="flex-none rounded bg-u-accent-tint px-1.5 py-0.5 font-mono text-eyebrow uppercase text-u-accent">
-                    Shared
+                    {emailTemplatesWording.text("settingsEmailTemplatesPage.shared")}
                   </span>
                 )}
               </span>
@@ -239,12 +242,12 @@ function TemplateList({
             </button>
             <span className="flex min-w-0 flex-[0_0_170px] items-center gap-2">
               <Avatar id={template.owner.userId} name={template.owner.fullName ?? "?"} src={template.owner.avatarUrl} size="sm" />
-              <span className="truncate text-note text-u-text2">{template.mine ? "You" : template.owner.fullName}</span>
+              <span className="truncate text-note text-u-text2">{template.mine ? emailTemplatesWording.text("settingsEmailTemplatesPage.you") : template.owner.fullName}</span>
             </span>
             <span className="flex-[0_0_100px] font-mono text-meta text-u-text3">
               {formatInstantDate(template.updatedAt)}
             </span>
-            <ActionMenu label={`Actions for ${template.name}`} width={220}>
+            <ActionMenu label={emailTemplatesWording.text("settingsEmailTemplatesPage.actionsForName", { name: template.name })} width={220}>
               {(close) => (
                 <>
                   {template.canEdit && (
@@ -255,7 +258,7 @@ function TemplateList({
                         onEdit(template);
                       }}
                     >
-                      Edit
+                      {emailTemplatesWording.text("settingsEmailTemplatesPage.edit")}
                     </MenuItem>
                   )}
                   <MenuItem
@@ -279,7 +282,7 @@ function TemplateList({
                       onDuplicate(template);
                     }}
                   >
-                    Duplicate
+                    {emailTemplatesWording.text("settingsEmailTemplatesPage.duplicate")}
                   </MenuItem>
                   {template.canEdit && (
                     <MenuItem
@@ -290,7 +293,7 @@ function TemplateList({
                         onDelete(template);
                       }}
                     >
-                      Delete
+                      {emailTemplatesWording.text("settingsEmailTemplatesPage.delete")}
                     </MenuItem>
                   )}
                 </>

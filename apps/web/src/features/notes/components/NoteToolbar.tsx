@@ -12,6 +12,7 @@ import {
   type PictureShape,
   type PictureSize,
 } from "../lib/notePicture";
+import { notesWording } from "../wording";
 
 /** Lucide's strokes, drawn by the app's own Icon. */
 const GLYPHS = {
@@ -89,29 +90,29 @@ export function NoteToolbar({
   };
 
   return (
-    <div role="toolbar" aria-label="Formatting" className="flex flex-wrap items-center gap-0.5">
-      <ToolButton label="Bold" shortcut="⌘B" pressed={active?.bold} glyph={GLYPHS.bold} onClick={run((c) => c.toggleBold())} />
-      <ToolButton label="Italic" shortcut="⌘I" pressed={active?.italic} glyph={GLYPHS.italic} onClick={run((c) => c.toggleItalic())} />
-      <ToolButton label="Underline" shortcut="⌘U" pressed={active?.underline} glyph={GLYPHS.underline} onClick={run((c) => c.toggleUnderline())} />
-      <ToolButton label="Strikethrough" pressed={active?.strike} glyph={GLYPHS.strike} onClick={run((c) => c.toggleStrike())} />
+    <div role="toolbar" aria-label={notesWording.text("noteToolbar.formatting")} className="flex flex-wrap items-center gap-0.5">
+      <ToolButton label={notesWording.text("noteToolbar.bold")} shortcut="⌘B" pressed={active?.bold} glyph={GLYPHS.bold} onClick={run((c) => c.toggleBold())} />
+      <ToolButton label={notesWording.text("noteToolbar.italic")} shortcut="⌘I" pressed={active?.italic} glyph={GLYPHS.italic} onClick={run((c) => c.toggleItalic())} />
+      <ToolButton label={notesWording.text("noteToolbar.underline")} shortcut="⌘U" pressed={active?.underline} glyph={GLYPHS.underline} onClick={run((c) => c.toggleUnderline())} />
+      <ToolButton label={notesWording.text("noteToolbar.strikethrough")} pressed={active?.strike} glyph={GLYPHS.strike} onClick={run((c) => c.toggleStrike())} />
       <Divider />
-      <ToolButton label="Heading" pressed={active?.heading} text="H2" onClick={run((c) => c.toggleHeading({ level: 2 }))} />
-      <ToolButton label="Subheading" pressed={active?.subheading} text="H3" onClick={run((c) => c.toggleHeading({ level: 3 }))} />
+      <ToolButton label={notesWording.text("noteToolbar.heading")} pressed={active?.heading} text="H2" onClick={run((c) => c.toggleHeading({ level: 2 }))} />
+      <ToolButton label={notesWording.text("noteToolbar.subheading")} pressed={active?.subheading} text="H3" onClick={run((c) => c.toggleHeading({ level: 3 }))} />
       <Divider />
-      <ToolButton label="Bulleted list" pressed={active?.bulletList} glyph={GLYPHS.bulletList} onClick={run((c) => c.toggleBulletList())} />
-      <ToolButton label="Numbered list" pressed={active?.orderedList} glyph={GLYPHS.orderedList} onClick={run((c) => c.toggleOrderedList())} />
-      <ToolButton label="Checklist" pressed={active?.taskList} glyph={GLYPHS.taskList} onClick={run((c) => c.toggleTaskList())} />
-      <ToolButton label="Quote" pressed={active?.quote} glyph={GLYPHS.quote} onClick={run((c) => c.toggleBlockquote())} />
-      <ToolButton label="Link" shortcut="⌘K" pressed={active?.link} glyph={GLYPHS.link} onClick={onLink} />
-      {onPicture && <ToolButton label="Insert picture" glyph={GLYPHS.picture} onClick={onPicture} />}
-      {onAttachFile && <ToolButton label="Attach file" glyph={GLYPHS.attach} onClick={onAttachFile} />}
+      <ToolButton label={notesWording.text("noteToolbar.bulletedList")} pressed={active?.bulletList} glyph={GLYPHS.bulletList} onClick={run((c) => c.toggleBulletList())} />
+      <ToolButton label={notesWording.text("noteToolbar.numberedList")} pressed={active?.orderedList} glyph={GLYPHS.orderedList} onClick={run((c) => c.toggleOrderedList())} />
+      <ToolButton label={notesWording.text("noteToolbar.checklist")} pressed={active?.taskList} glyph={GLYPHS.taskList} onClick={run((c) => c.toggleTaskList())} />
+      <ToolButton label={notesWording.text("noteToolbar.quote")} pressed={active?.quote} glyph={GLYPHS.quote} onClick={run((c) => c.toggleBlockquote())} />
+      <ToolButton label={notesWording.text("noteToolbar.link")} shortcut="⌘K" pressed={active?.link} glyph={GLYPHS.link} onClick={onLink} />
+      {onPicture && <ToolButton label={notesWording.text("noteToolbar.insertPicture")} glyph={GLYPHS.picture} onClick={onPicture} />}
+      {onAttachFile && <ToolButton label={notesWording.text("noteToolbar.attachFile")} glyph={GLYPHS.attach} onClick={onAttachFile} />}
       {onPicture && active?.pictureSize && (
         <>
           <Divider />
           {PICTURE_SIZES.map((size: PictureSize) => (
             <ToolButton
               key={size}
-              label={`${SIZE_LABELS[size]} picture`}
+              label={notesWording.text("noteToolbar.sizeLabelsPicture", { sizeLabels: SIZE_LABELS[size] })}
               text={SIZE_LABELS[size][0]}
               pressed={active.pictureSize === size}
               onClick={retitlePicture(pictureTitleOf(size, active.pictureShape ?? "square"))}
@@ -121,7 +122,7 @@ export function NoteToolbar({
           {PICTURE_SHAPES.map((shape: PictureShape) => (
             <ToolButton
               key={shape}
-              label={`${SHAPE_LABELS[shape]} picture`}
+              label={notesWording.text("noteToolbar.shapeLabelsPicture", { shapeLabels: SHAPE_LABELS[shape] })}
               glyph={PICTURE_SHAPE_GLYPHS[shape]}
               pressed={active.pictureShape === shape}
               onClick={retitlePicture(pictureTitleOf(active.pictureSize ?? "medium", shape))}
@@ -130,20 +131,28 @@ export function NoteToolbar({
         </>
       )}
       {mentionsOffered && (
-        <ToolButton label="Mention a teammate" shortcut="@" pressed={pickerOpen} text="@" onClick={onMention} />
+        <ToolButton label={notesWording.text("noteToolbar.mentionATeammate")} shortcut="@" pressed={pickerOpen} text="@" onClick={onMention} />
       )}
       <span className="ms-auto" />
       {expanded ? (
-        <ToolButton label="Collapse" glyph={GLYPHS.collapse} onClick={onExpand} />
+        <ToolButton label={notesWording.text("noteToolbar.collapse")} glyph={GLYPHS.collapse} onClick={onExpand} />
       ) : (
-        <ToolButton label="Expand" glyph={GLYPHS.expand} onClick={onExpand} />
+        <ToolButton label={notesWording.text("noteToolbar.expand")} glyph={GLYPHS.expand} onClick={onExpand} />
       )}
     </div>
   );
 }
 
-const SIZE_LABELS: Record<PictureSize, string> = { small: "Small", medium: "Medium", large: "Large" };
-const SHAPE_LABELS: Record<PictureShape, string> = { square: "Square", rounded: "Rounded", circle: "Circle" };
+const SIZE_LABELS: Record<PictureSize, string> = {
+  get small() { return notesWording.text("noteToolbar.small"); },
+  get medium() { return notesWording.text("noteToolbar.medium"); },
+  get large() { return notesWording.text("noteToolbar.large"); },
+};
+const SHAPE_LABELS: Record<PictureShape, string> = {
+  get square() { return notesWording.text("noteToolbar.square"); },
+  get rounded() { return notesWording.text("noteToolbar.rounded"); },
+  get circle() { return notesWording.text("noteToolbar.circle"); },
+};
 
 function ToolButton({
   label,

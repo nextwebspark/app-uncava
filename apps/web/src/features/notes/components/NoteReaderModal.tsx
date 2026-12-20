@@ -3,6 +3,7 @@ import { Modal } from "../../../components/ui/Modal";
 import type { NoteFormat } from "../lib/noteFormat";
 import { NoteText } from "./NoteText";
 import { formatInstantDateTime } from "../../../lib/datetime";
+import { notesWording } from "../wording";
 
 
 /** A long note read whole, at a reading measure, in the middle of the screen; the card it came from stays as it was. */
@@ -40,11 +41,11 @@ export function NoteReaderModal({
         <div className="flex w-full justify-end gap-2">
           {onEdit && (
             <Button type="button" variant="secondary" onClick={onEdit}>
-              Edit
+              {notesWording.text("noteReaderModal.edit")}
             </Button>
           )}
           <Button type="button" onClick={onClose}>
-            Close
+            {notesWording.text("noteReaderModal.close")}
           </Button>
         </div>
       }

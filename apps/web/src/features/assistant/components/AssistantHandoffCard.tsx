@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import type { AssistantHandoff } from "../api/types";
+import { assistantWording } from "../wording";
 
 /**
  * A link under the answer to the screen where the consultant does what the assistant may not. The server builds an
@@ -19,7 +20,9 @@ export function AssistantHandoffCard({ handoff }: { handoff: AssistantHandoff })
         <Icon d={iconOf(handoff.action)} size={14} />
       </span>
       <span className="min-w-0 flex-1 font-sans text-note font-medium text-u-text">{handoff.label}</span>
-      <span className="font-sans text-meta font-medium text-u-accent">Open ↗</span>
+      <span className="font-sans text-meta font-medium text-u-accent">
+        {assistantWording.text("assistantHandoffCard.open")}
+      </span>
     </Link>
   );
 }

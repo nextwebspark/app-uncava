@@ -24,7 +24,8 @@ import { dashboardsWording } from "../wording";
 
 export const CHART_TITLE_LIMIT = 80;
 
-const ALL = "All";
+/** @untranslated The filter that shows every category; drawn as its own text. */
+const ALL = "*";
 
 /** A chart being configured: a new one from the library, or one already on the dashboard (`index`). */
 export interface ChartDraft {
@@ -56,7 +57,7 @@ export function ChartLibraryDrawer({
   initialDraft,
   onCommit,
   onClose,
-  addLabel = "Add to dashboard",
+  addLabel = dashboardsWording.text("chartLibraryDrawer.addToDashboard"),
 }: {
   scope: DashboardScope;
   library: ChartQueryDef[];
@@ -71,7 +72,7 @@ export function ChartLibraryDrawer({
   const [draft, setDraft] = useState<ChartDraft | null>(initialDraft);
   const editingExisting = initialDraft !== null;
   return (
-    <Drawer open onClose={onClose} label="Chart library" wide>
+    <Drawer open onClose={onClose} label={dashboardsWording.text("chartLibraryDrawer.chartLibrary")} wide>
       {draft ? (
         <ShowAs
           scope={scope}
@@ -124,20 +125,20 @@ function Library({
       <div className="border-b border-u-border px-5 pb-3.5 pt-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-subhead font-semibold">Add chart</h2>
+            <h2 className="text-subhead font-semibold">{dashboardsWording.text("common.addChart")}</h2>
             <p className="mt-1 text-note text-u-text3">{countLabel}</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close"
+          <button type="button" onClick={onClose} aria-label={dashboardsWording.text("chartLibraryDrawer.close")}
                   className="grid size-[30px] place-items-center rounded-u-control text-u-text2 hover:bg-u-raised hover:text-u-text">
             <Icon d={ICONS.close} size={16} />
           </button>
         </div>
         <div className="relative mt-3.5">
           <Icon d={ICONS.search} size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-u-text3" />
-          <Input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Search charts"
-                 placeholder="Search charts — e.g. sector, pace, gender" className="pl-9" />
+          <Input value={search} onChange={(event) => setSearch(event.target.value)} aria-label={dashboardsWording.text("chartLibraryDrawer.searchCharts")}
+                 placeholder={dashboardsWording.text("chartLibraryDrawer.searchChartsEGSector")} className="pl-9" />
         </div>
-        <div role="group" aria-label="Categories" className="mt-3 flex gap-1.5 overflow-x-auto">
+        <div role="group" aria-label={dashboardsWording.text("chartLibraryDrawer.categories")} className="mt-3 flex gap-1.5 overflow-x-auto">
           {categories.map((name) => (
             <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}
                     className={cn(
@@ -146,7 +147,7 @@ function Library({
                         ? "border-u-accent-solid bg-u-accent-solid text-white"
                         : "border-u-border-strong text-u-text2 hover:text-u-text",
                     )}>
-              {name}
+              {name === ALL ? dashboardsWording.text("chartLibraryDrawer.all") : name}
             </button>
           ))}
         </div>
@@ -183,7 +184,7 @@ function Library({
       </div>
       <DrawerFooter>
         <Button variant="secondary" type="button" onClick={onClose}>
-          Done
+          {dashboardsWording.text("chartLibraryDrawer.done")}
         </Button>
       </DrawerFooter>
     </>
@@ -218,7 +219,7 @@ function ShowAs({
   return (
     <>
       <div className="flex items-start gap-2.5 border-b border-u-border px-5 pb-3.5 pt-4">
-        <button type="button" onClick={onBack} aria-label="Back"
+        <button type="button" onClick={onBack} aria-label={dashboardsWording.text("chartLibraryDrawer.back")}
                 className="grid size-[30px] flex-none place-items-center rounded-u-control text-u-text2 hover:bg-u-raised hover:text-u-text">
           <Icon d={ICONS.arrowLeft} size={16} />
         </button>
@@ -228,14 +229,18 @@ function ShowAs({
         </div>
       </div>
       <div className="flex-1 overflow-y-auto px-5 py-4">
-        <div className="type-micro-label mb-1.5" id="show-as">Show as</div>
+        <div className="type-micro-label mb-1.5" id="show-as">
+          {dashboardsWording.text("chartLibraryDrawer.showAs")}
+        </div>
         <div role="radiogroup" aria-labelledby="show-as" className="flex flex-wrap gap-1.5">
           {pickerCharts(query.shape).map((type) => {
             const fits = allowed.includes(type);
             const on = chart === type;
             return (
               <button key={type} type="button" role="radio" aria-checked={on} aria-disabled={!fits}
-                      title={fits ? CHART_LABELS[type] : `${CHART_LABELS[type]} doesn't fit this data`}
+                      title={fits ? CHART_LABELS[type] : dashboardsWording.text("chartLibraryDrawer.chartLabelsDoesntFitThisData", {
+                        chartLabels: CHART_LABELS[type],
+                      })}
                       onClick={() => fits && onChange({ ...draft, chart: type })}
                       className={cn(
                         "flex min-w-16 flex-col items-center gap-1 rounded-u-chip border px-2 py-2 text-meta font-medium",
@@ -268,14 +273,14 @@ function ShowAs({
         )}
 
         <div className="mt-4">
-          <Field label="Title">
+          <Field label={dashboardsWording.text("chartLibraryDrawer.title")}>
             <Input value={draft.title} maxLength={CHART_TITLE_LIMIT}
                    placeholder={relabel(defaultTitle(query, draft.options))}
                    onChange={(event) => onChange({ ...draft, title: event.target.value })} />
           </Field>
         </div>
 
-        <div className="type-micro-label mb-1.5 mt-5">Preview</div>
+        <div className="type-micro-label mb-1.5 mt-5">{dashboardsWording.text("chartLibraryDrawer.preview")}</div>
         <div className="rounded-u-card border border-u-border bg-u-surface p-5">
           <h3 className="text-lead font-bold">{title}</h3>
           <p className="mt-0.5 text-note text-u-text3">{relabel(optionSummary(query, draft.options))}</p>
@@ -292,12 +297,12 @@ function ShowAs({
       </div>
       <DrawerFooter className="flex justify-end gap-2">
         <Button variant="secondary" type="button" onClick={onBack}>
-          Back
+          {dashboardsWording.text("chartLibraryDrawer.back")}
         </Button>
         {/* Before the preview answers, a pie still looks allowed; added then, a breakdown past eight slices was saved
             as a pie that could never draw. A refused preview still lets the chart be added. */}
         <Button type="button" disabled={isPending} onClick={() => onCommit({ ...draft, chart })}>
-          {draft.index === null ? addLabel : "Update chart"}
+          {draft.index === null ? addLabel : dashboardsWording.text("chartLibraryDrawer.updateChart")}
         </Button>
       </DrawerFooter>
     </>

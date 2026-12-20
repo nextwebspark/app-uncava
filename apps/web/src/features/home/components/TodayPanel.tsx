@@ -34,11 +34,11 @@ export function TodayPanel({
 
   return (
     <HomeCard
-      title="Today"
+      title={homeWording.text("todayPanel.today")}
       subtitle={<span className="type-micro-label">{formatWeekdayDate(now)}</span>}
       aside={
         !pending && !calendarRefused && !tasksRefused && (
-          <span className="text-note text-u-text3">{events.length === 1 ? "1 event" : `${events.length} events`}</span>
+          <span className="text-note text-u-text3">{homeWording.text("todayPanel.eventsCount", { eventsCount: events.length })}</span>
         )
       }
     >
@@ -64,7 +64,7 @@ export function TodayPanel({
             body={homeWording.text("todayPanel.connectYourMailboxAndTodays")}
             action={
               <Link to="/settings/integrations" className={buttonClassName("secondary", "px-3 py-1.5 text-note")}>
-                Connect mailbox
+                {homeWording.text("common.connectMailbox")}
               </Link>
             }
           />
@@ -81,7 +81,7 @@ export function TodayPanel({
         )
       ) : (
         <div className="flex h-full flex-col gap-4 px-5 pb-5">
-          <ol aria-label="Today's calendar">
+          <ol aria-label={homeWording.text("todayPanel.todaysCalendar")}>
             {events.map((event, index) => (
               <TimelineItem
                 key={event.key}
@@ -140,7 +140,7 @@ function TimelineItem({ event, past, isNext, last }: { event: TodayEvent; past: 
                 rel="noreferrer"
                 className="ml-1 font-medium text-u-accent hover:underline"
               >
-                Join
+                {homeWording.text("todayPanel.join")}
               </a>
             )}
           </div>
@@ -156,7 +156,7 @@ function BeforeNextCall({ event }: { event: TodayEvent }) {
     <div className="mt-auto rounded-u-chip border border-u-border bg-u-raised px-4 py-3">
       <div className="flex items-center gap-2 text-body font-medium">
         <Icon d={ICONS.fileText} size={14} className="text-u-text2" />
-        Before your next call
+        {homeWording.text("todayPanel.beforeYourNextCall")}
       </div>
       <p className="mt-1 text-note text-u-text3">
         {firstName != null
@@ -167,7 +167,7 @@ function BeforeNextCall({ event }: { event: TodayEvent }) {
         to={recordPath(event.projectId ?? "", event.candidateId, event.personId)}
         className="mt-2 inline-flex items-center gap-1 text-note font-medium text-u-accent hover:underline"
       >
-        View executive
+        {homeWording.text("todayPanel.viewExecutive")}
         <Icon d={ICONS.arrowRight} size={12} />
       </Link>
     </div>

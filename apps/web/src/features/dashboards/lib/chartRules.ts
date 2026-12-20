@@ -1,5 +1,7 @@
+import { sentenceStart } from "../../../lib/language/format";
 import { ICONS } from "../../../components/layout/Icon";
 import type { ChartQueryDef, ChartShape, ChartType } from "../api/types";
+import { dashboardsWording } from "../wording";
 
 /** Mirrors the server's ChartRules: which chart types can honestly draw an answer of each shape. */
 const SHAPE_CHARTS: Record<ChartShape, readonly ChartType[]> = {
@@ -27,15 +29,15 @@ export function pickerCharts(shape: ChartShape): ChartType[] {
 }
 
 export const CHART_LABELS: Record<ChartType, string> = {
-  kpi: "Number",
-  bar: "Bar",
-  column: "Column",
-  pie: "Pie",
-  donut: "Donut",
-  line: "Line",
-  area: "Area",
-  stacked: "Stacked bar",
-  table: "Table",
+  get kpi() { return dashboardsWording.text("chartRules.number"); },
+  get bar() { return dashboardsWording.text("chartRules.bar"); },
+  get column() { return dashboardsWording.text("chartRules.column"); },
+  get pie() { return dashboardsWording.text("chartRules.pie"); },
+  get donut() { return dashboardsWording.text("chartRules.donut"); },
+  get line() { return dashboardsWording.text("chartRules.line"); },
+  get area() { return dashboardsWording.text("chartRules.area"); },
+  get stacked() { return dashboardsWording.text("chartRules.stackedBar"); },
+  get table() { return dashboardsWording.text("chartRules.table"); },
 };
 
 export const CHART_ICONS: Record<ChartType, string> = {
@@ -51,11 +53,11 @@ export const CHART_ICONS: Record<ChartType, string> = {
 };
 
 export const SHAPE_LABELS: Record<ChartShape, string> = {
-  KPI: "Single number",
-  CATEGORICAL: "Breakdown",
-  TIME_SERIES: "Over time",
-  MATRIX: "Breakdown by two",
-  RANKED: "Ranked list",
+  get KPI() { return dashboardsWording.text("chartRules.singleNumber"); },
+  get CATEGORICAL() { return dashboardsWording.text("chartRules.breakdown"); },
+  get TIME_SERIES() { return dashboardsWording.text("chartRules.overTime"); },
+  get MATRIX() { return dashboardsWording.text("chartRules.breakdownByTwo"); },
+  get RANKED() { return dashboardsWording.text("chartRules.rankedList"); },
 };
 
 /** "Executives by …" completed with the chosen group, lower-cased: "Executives by level". */
@@ -78,10 +80,10 @@ export function optionSummary(query: ChartQueryDef, options: Record<string, stri
     const value = options[option.key] ?? option.defaultValue;
     const choice = option.choices.find((candidate) => candidate.value === value);
     if (!choice) continue;
-    if (option.key === "group") parts.push(`By ${choice.label.toLowerCase()}`);
+    if (option.key === "group") parts.push(dashboardsWording.text("chartRules.byGroup", { group: choice.label.toLowerCase() }));
     if (option.key === "range") parts.push(choice.label.toLowerCase());
     if (option.key === "top" && value !== "all") parts.push(choice.label.toLowerCase());
   }
   const summary = parts.join(" · ");
-  return summary.charAt(0).toUpperCase() + summary.slice(1);
+  return sentenceStart(summary);
 }

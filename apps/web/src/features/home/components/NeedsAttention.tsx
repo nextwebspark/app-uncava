@@ -72,18 +72,18 @@ export function NeedsAttention({
 
   return (
     <HomeCard
-      title="Needs your attention"
+      title={homeWording.text("needsAttention.needsYourAttention")}
       badge={!pending && !refused && lines.length > 0 ? <CountBadge count={count} /> : undefined}
-      subtitle="Most urgent first"
+      subtitle={homeWording.text("needsAttention.mostUrgentFirst")}
       aside={
         showScope ? (
           <SegmentedControl
-            label="Whose items"
+            label={homeWording.text("needsAttention.whoseItems")}
             value={scope}
             onChange={onScopeChange}
             options={[
-              { value: "mine", label: "Mine" },
-              { value: "team", label: "Team" },
+              { value: "mine", label: homeWording.text("needsAttention.mine") },
+              { value: "team", label: homeWording.text("needsAttention.team") },
             ]}
           />
         ) : undefined
@@ -104,13 +104,17 @@ export function NeedsAttention({
           </span>}
           {(expanded || hidden > 0) && (
             <button type="button" onClick={() => setExpanded(!expanded)} className="font-medium text-u-accent hover:underline">
-              {expanded ? "Show fewer" : `Show ${hidden} more`}
+              {expanded ? homeWording.text("needsAttention.showFewer") : homeWording.text("needsAttention.showMore", { hidden })}
             </button>
           )}
           <span className="ml-auto flex items-center gap-3">
-            {comingUp > 0 && <span className="text-u-text3">{comingUp} coming up</span>}
+            {comingUp > 0 && <span className="text-u-text3">
+              {homeWording.text("needsAttention.comingUpComingUp", {
+                comingUp,
+              })}
+            </span>}
             <Link to="/tasks" className="font-medium text-u-accent hover:underline">
-              All my tasks
+              {homeWording.text("needsAttention.allMyTasks")}
             </Link>
           </span>
         </>
@@ -122,7 +126,7 @@ export function NeedsAttention({
           icon={ICONS.mail}
           action={
             <Link to="/settings/integrations" className="font-medium text-u-accent hover:underline">
-              {mailboxGap === "missing" ? "Connect mailbox" : "Reconnect"}
+              {mailboxGap === "missing" ? homeWording.text("common.connectMailbox") : homeWording.text("needsAttention.reconnect")}
             </Link>
           }
         >
@@ -161,7 +165,7 @@ export function NeedsAttention({
             }
             action={
               <Link to="/tasks" className={buttonClassName("secondary", "px-3 py-1.5 text-note")}>
-                Open My tasks
+                {homeWording.text("needsAttention.openMyTasks")}
               </Link>
             }
           />
@@ -173,7 +177,7 @@ export function NeedsAttention({
           />
         )
       ) : (
-        <ul aria-label="Needs your attention">
+        <ul aria-label={homeWording.text("needsAttention.needsYourAttention")}>
           {shown.map((line, index) => (
             <AttentionRow
               key={line.key}
@@ -257,10 +261,10 @@ function AttentionRow({
 
 function titleOf(line: AttentionLine): string {
   if (line.taskTitle) return line.taskTitle;
-  if (line.reason === "reply") return `${line.personName} replied to your outreach`;
-  if (line.reason === "delivery") return `Outreach to ${line.personName} hit a delivery problem`;
-  if (line.group === "FOLLOW_UP") return `Follow up with ${line.personName}`;
-  return `Get ready to email ${line.personName}`;
+  if (line.reason === "reply") return homeWording.text("needsAttention.personNameRepliedToYourOutreach", { personName: line.personName });
+  if (line.reason === "delivery") return homeWording.text("needsAttention.outreachToPersonNameHitA", { personName: line.personName });
+  if (line.group === "FOLLOW_UP") return homeWording.text("needsAttention.followUpWithPersonName", { personName: line.personName });
+  return homeWording.text("needsAttention.getReadyToEmailPersonName", { personName: line.personName });
 }
 
 function iconOf(line: AttentionLine): string {
@@ -272,20 +276,20 @@ function iconOf(line: AttentionLine): string {
 }
 
 function actionOf(line: AttentionLine): string {
-  if (line.reason === "reply") return "Reply";
-  if (line.reason === "delivery") return "Resolve";
-  if (line.taskKind === "follow_up" || line.group === "FOLLOW_UP") return "Follow up";
-  if (line.taskKind === "call") return "Call";
-  return "Open";
+  if (line.reason === "reply") return homeWording.text("needsAttention.actionReply");
+  if (line.reason === "delivery") return homeWording.text("needsAttention.actionResolve");
+  if (line.taskKind === "follow_up" || line.group === "FOLLOW_UP") return homeWording.text("needsAttention.actionFollowUp");
+  if (line.taskKind === "call") return homeWording.text("needsAttention.actionCall");
+  return homeWording.text("needsAttention.actionOpen");
 }
 
 function chipOf(line: AttentionLine, now: Date): string | null {
-  if (line.reason === "delivery") return "Delivery problem";
+  if (line.reason === "delivery") return homeWording.text("needsAttention.deliveryProblem");
   if (!line.at) return null;
   const at = new Date(line.at);
   if (line.reason === "reply") return formatTimeAgoShort(line.at, now);
   const days = daysBetween(dayKeyOf(at), dayKeyOf(now));
-  if (line.reason === "overdue") return days > 0 ? `${days}d overdue` : "Overdue";
-  if (line.reason === "today") return `Due ${formatInstantTime(at)}`;
-  return days === -1 ? "Due tomorrow" : `Due ${formatShortDate(at)}`;
+  if (line.reason === "overdue") return homeWording.text("needsAttention.overdueChip", { days: Math.max(0, days) });
+  if (line.reason === "today") return homeWording.text("needsAttention.dueChip", { when: "today", time: formatInstantTime(at) ?? "", date: "" });
+  return homeWording.text("needsAttention.dueChip", { when: days === -1 ? "tomorrow" : "date", time: "", date: formatShortDate(at) ?? "" });
 }

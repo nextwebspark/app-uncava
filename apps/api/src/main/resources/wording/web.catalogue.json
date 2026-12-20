@@ -799,6 +799,34 @@
       "text": "My tasks"
     },
     {
+      "key": "assistant.assistantApi.theAnswerIsStillBeing",
+      "page": "Assistant",
+      "area": "Assistant API",
+      "kind": "description",
+      "text": "The answer is still being written"
+    },
+    {
+      "key": "assistant.assistantApi.theAssistantCouldNotAnswer",
+      "page": "Assistant",
+      "area": "Assistant API",
+      "kind": "description",
+      "text": "The assistant could not answer"
+    },
+    {
+      "key": "assistant.assistantChangesCard.addANoteOptional",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Add a note (optional)"
+    },
+    {
+      "key": "assistant.assistantChangesCard.addANoteThisReason",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Add a note (this reason asks for one)"
+    },
+    {
       "key": "assistant.assistantChangesCard.aWayOutNeedsIts",
       "page": "Assistant",
       "area": "Assistant changes card",
@@ -806,11 +834,32 @@
       "text": "A way out needs its reason"
     },
     {
+      "key": "assistant.assistantChangesCard.changesMade",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Changes made"
+    },
+    {
+      "key": "assistant.assistantChangesCard.changesMadeLine",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "description",
+      "text": "{made, plural, one {# change} other {# changes}} made{refused, plural, =0 {} other {, # could not be made}}"
+    },
+    {
       "key": "assistant.assistantChangesCard.companyItsExecutivesStillAt",
       "page": "Assistant",
       "area": "Assistant changes card",
       "kind": "description",
       "text": "Company · its executives still at its old stage move with it"
+    },
+    {
+      "key": "assistant.assistantChangesCard.confirm",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Confirm"
     },
     {
       "key": "assistant.assistantChangesCard.confirmChangeMadeAsYou",
@@ -827,11 +876,53 @@
       "text": "Confirm {ticked} changes, made as you"
     },
     {
+      "key": "assistant.assistantChangesCard.made",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Made"
+    },
+    {
+      "key": "assistant.assistantChangesCard.notConfirmed",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Not confirmed"
+    },
+    {
+      "key": "assistant.assistantChangesCard.noteForTargetName",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Note for {targetName}"
+    },
+    {
       "key": "assistant.assistantChangesCard.nothingHasChangedYet",
       "page": "Assistant",
       "area": "Assistant changes card",
       "kind": "description",
       "text": "Nothing has changed yet"
+    },
+    {
+      "key": "assistant.assistantChangesCard.notMade",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Not made"
+    },
+    {
+      "key": "assistant.assistantChangesCard.pickAReason",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Pick a reason"
+    },
+    {
+      "key": "assistant.assistantChangesCard.proposedChanges",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Proposed changes"
     },
     {
       "key": "assistant.assistantChangesCard.readingTheReasonsAWay",
@@ -841,11 +932,95 @@
       "text": "Reading the reasons a way out takes…"
     },
     {
+      "key": "assistant.assistantChangesCard.reasonForTargetName",
+      "page": "Assistant",
+      "area": "Assistant changes card",
+      "kind": "control",
+      "text": "Reason for {targetName}"
+    },
+    {
       "key": "assistant.assistantChangesCard.theReasonsCouldNotBe",
       "page": "Assistant",
       "area": "Assistant changes card",
       "kind": "error",
       "text": "The reasons could not be read. Try again in a moment."
+    },
+    {
+      "key": "assistant.assistantHandoffCard.open",
+      "page": "Assistant",
+      "area": "Assistant handoff card",
+      "kind": "control",
+      "text": "Open ↗"
+    },
+    {
+      "key": "assistant.assistantPanel.answering",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Answering…"
+    },
+    {
+      "key": "assistant.assistantPanel.askForCompanies",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Ask for companies…"
+    },
+    {
+      "key": "assistant.assistantPanel.askTheAssistant",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Ask the assistant"
+    },
+    {
+      "key": "assistant.assistantPanel.assistant",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Assistant"
+    },
+    {
+      "key": "assistant.assistantPanel.chatsInThisProject",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "description",
+      "text": "Chats in this project"
+    },
+    {
+      "key": "assistant.assistantPanel.close",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "assistant.assistantPanel.closeTheAssistant",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Close the assistant"
+    },
+    {
+      "key": "assistant.assistantPanel.enterToSend",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Enter to send"
+    },
+    {
+      "key": "assistant.assistantPanel.history",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "History"
+    },
+    {
+      "key": "assistant.assistantPanel.newChat",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "New chat"
     },
     {
       "key": "assistant.assistantPanel.noChatsYet",
@@ -855,11 +1030,193 @@
       "text": "No chats yet."
     },
     {
+      "key": "assistant.assistantPanel.openingTheChat",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Opening the chat…"
+    },
+    {
+      "key": "assistant.assistantPanel.preparingSuggested",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "description",
+      "text": "Preparing {count, plural, one {# suggested company} other {# suggested companies}}…"
+    },
+    {
+      "key": "assistant.assistantPanel.readingYourQuestion",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Reading your question"
+    },
+    {
+      "key": "assistant.assistantPanel.send",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Send"
+    },
+    {
+      "key": "assistant.assistantPanel.uncavaAssistant",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Uncava Assistant"
+    },
+    {
+      "key": "assistant.assistantPanel.writingTheAnswer",
+      "page": "Assistant",
+      "area": "Assistant panel",
+      "kind": "control",
+      "text": "Writing the answer"
+    },
+    {
       "key": "assistant.assistantProposalCard.allAlreadyInThisMandate",
       "page": "Assistant",
       "area": "Assistant proposal card",
       "kind": "description",
       "text": "All already in this mandate"
+    },
+    {
+      "key": "assistant.assistantProposalCard.alreadyInThisMandate",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "Already in this mandate"
+    },
+    {
+      "key": "assistant.assistantProposalCard.alreadyInThisMandateAs",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "Already in this mandate as {label}"
+    },
+    {
+      "key": "assistant.assistantProposalCard.companyMeta",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "description",
+      "text": "{located, select, yes {{country} · } other {}}{known, select, yes {{employees, plural, other {{staff} staff}}} other {unknown}}"
+    },
+    {
+      "key": "assistant.assistantProposalCard.companyNameIsAlreadyInThis",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "{companyName} is already in this mandate"
+    },
+    {
+      "key": "assistant.assistantProposalCard.companyNameIsAlreadyLabel",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "{companyName} is already {label}"
+    },
+    {
+      "key": "assistant.assistantProposalCard.compositionLine",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "description",
+      "text": "{count} suggested{held, plural, =0 {} other { · # already in this position}}{researched, plural, =0 {} other { · # from LinkedIn}}"
+    },
+    {
+      "key": "assistant.assistantProposalCard.decline",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "Decline"
+    },
+    {
+      "key": "assistant.assistantProposalCard.fileCompaniesAs",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "File {count, plural, one {# company} other {# companies}} as"
+    },
+    {
+      "key": "assistant.assistantProposalCard.fileTheSelectedCompaniesAs",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "File the selected companies as {label}"
+    },
+    {
+      "key": "assistant.assistantProposalCard.foundOnLinkedInNotYet",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "Found on LinkedIn, not yet in the company universe"
+    },
+    {
+      "key": "assistant.assistantProposalCard.includeCompanyName",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "Include {companyName}"
+    },
+    {
+      "key": "assistant.assistantProposalCard.inMandate",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "In mandate"
+    },
+    {
+      "key": "assistant.assistantProposalCard.inUniverse",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "In universe"
+    },
+    {
+      "key": "assistant.assistantProposalCard.operatesOperates",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "Operates {operates}"
+    },
+    {
+      "key": "assistant.assistantProposalCard.outcomeLine",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "description",
+      "text": "{added, plural, one {# company} other {# companies}} filed to {label}{skipped, plural, =0 {} other {, # already in this mandate}}"
+    },
+    {
+      "key": "assistant.assistantProposalCard.shortlist",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "Shortlist"
+    },
+    {
+      "key": "assistant.assistantProposalCard.universe",
+      "page": "Assistant",
+      "area": "Assistant proposal card",
+      "kind": "control",
+      "text": "Universe"
+    },
+    {
+      "key": "assistant.assistantQuestionCard.anotherAnswerToQuestion",
+      "page": "Assistant",
+      "area": "Assistant question card",
+      "kind": "control",
+      "text": "Another answer to: {question}"
+    },
+    {
+      "key": "assistant.assistantQuestionCard.answeredBelow",
+      "page": "Assistant",
+      "area": "Assistant question card",
+      "kind": "control",
+      "text": "Answered below"
+    },
+    {
+      "key": "assistant.assistantQuestionCard.other",
+      "page": "Assistant",
+      "area": "Assistant question card",
+      "kind": "control",
+      "text": "Other…"
     },
     {
       "key": "assistant.assistantQuestionCard.pickAnAnswerToEach",
@@ -869,11 +1226,32 @@
       "text": "Pick an answer to each"
     },
     {
+      "key": "assistant.assistantQuestionCard.pickAny",
+      "page": "Assistant",
+      "area": "Assistant question card",
+      "kind": "control",
+      "text": "Pick any"
+    },
+    {
       "key": "assistant.assistantQuestionCard.readyToSend",
       "page": "Assistant",
       "area": "Assistant question card",
       "kind": "description",
       "text": "Ready to send"
+    },
+    {
+      "key": "assistant.assistantQuestionCard.sendAnswers",
+      "page": "Assistant",
+      "area": "Assistant question card",
+      "kind": "control",
+      "text": "Send answers"
+    },
+    {
+      "key": "assistant.assistantStarters.adjacentTransferableTalent",
+      "page": "Assistant",
+      "area": "Assistant starters",
+      "kind": "description",
+      "text": "Adjacent · transferable talent"
     },
     {
       "key": "assistant.assistantStarters.assumingRetailToTailorThese",
@@ -888,6 +1266,27 @@
       "area": "Assistant starters",
       "kind": "description",
       "text": "Find companies for this mandate."
+    },
+    {
+      "key": "assistant.assistantStarters.similarSize",
+      "page": "Assistant",
+      "area": "Assistant starters",
+      "kind": "control",
+      "text": "Similar size"
+    },
+    {
+      "key": "assistant.assistantStarters.suggestedFromHiringCompanyPossessiveSector",
+      "page": "Assistant",
+      "area": "Assistant starters",
+      "kind": "control",
+      "text": "Suggested from {hiringCompanyPossessive} sector"
+    },
+    {
+      "key": "assistant.assistantStarters.top10RetailCompanies",
+      "page": "Assistant",
+      "area": "Assistant starters",
+      "kind": "description",
+      "text": "Top 10 Retail companies"
     },
     {
       "key": "assistant.assistantTurnView.changeMadeToast",
@@ -909,6 +1308,13 @@
       "area": "Assistant turn view",
       "kind": "toast",
       "text": "No change could be made"
+    },
+    {
+      "key": "assistant.common.nothingSelected",
+      "page": "Assistant",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Nothing selected"
     },
     {
       "key": "billing.billingRefusalSheets.askAdminSubject",
@@ -20756,6 +21162,13 @@
       "text": "{label} is back."
     },
     {
+      "key": "dashboards.chartCard.chart",
+      "page": "Dashboards",
+      "area": "Chart card",
+      "kind": "control",
+      "text": "Chart"
+    },
+    {
       "key": "dashboards.chartCard.couldntLoadThisChartAskAnAdmin",
       "page": "Dashboards",
       "area": "Chart card",
@@ -20784,11 +21197,67 @@
       "text": "This data no longer fits the {chartLabels} chart type. Use the pencil to pick another way to show it."
     },
     {
+      "key": "dashboards.chartLibraryDrawer.addToDashboard",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Add to dashboard"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.all",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "All"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.back",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Back"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.categories",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Categories"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.chartLabelsDoesntFitThisData",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "{chartLabels} doesn't fit this data"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.chartLibrary",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Chart library"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.close",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
       "key": "dashboards.chartLibraryDrawer.couldntLoadAPreviewThe",
       "page": "Dashboards",
       "area": "Chart library drawer",
       "kind": "error",
       "text": "Couldn't load a preview. The chart can still be added."
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.done",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Done"
     },
     {
       "key": "dashboards.chartLibraryDrawer.noChartMatchesThatSearch",
@@ -20805,6 +21274,195 @@
       "text": "Only the chart types that fit this data can be picked."
     },
     {
+      "key": "dashboards.chartLibraryDrawer.preview",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Preview"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.searchCharts",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Search charts"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.searchChartsEGSector",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Search charts — e.g. sector, pace, gender"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.showAs",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Show as"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.title",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Title"
+    },
+    {
+      "key": "dashboards.chartLibraryDrawer.updateChart",
+      "page": "Dashboards",
+      "area": "Chart library drawer",
+      "kind": "control",
+      "text": "Update chart"
+    },
+    {
+      "key": "dashboards.chartRules.area",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Area"
+    },
+    {
+      "key": "dashboards.chartRules.bar",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Bar"
+    },
+    {
+      "key": "dashboards.chartRules.breakdown",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Breakdown"
+    },
+    {
+      "key": "dashboards.chartRules.breakdownByTwo",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Breakdown by two"
+    },
+    {
+      "key": "dashboards.chartRules.byGroup",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "By {group}"
+    },
+    {
+      "key": "dashboards.chartRules.column",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Column"
+    },
+    {
+      "key": "dashboards.chartRules.donut",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Donut"
+    },
+    {
+      "key": "dashboards.chartRules.line",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Line"
+    },
+    {
+      "key": "dashboards.chartRules.number",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Number"
+    },
+    {
+      "key": "dashboards.chartRules.overTime",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Over time"
+    },
+    {
+      "key": "dashboards.chartRules.pie",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Pie"
+    },
+    {
+      "key": "dashboards.chartRules.rankedList",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Ranked list"
+    },
+    {
+      "key": "dashboards.chartRules.singleNumber",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Single number"
+    },
+    {
+      "key": "dashboards.chartRules.stackedBar",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Stacked bar"
+    },
+    {
+      "key": "dashboards.chartRules.table",
+      "page": "Dashboards",
+      "area": "Chart rules",
+      "kind": "control",
+      "text": "Table"
+    },
+    {
+      "key": "dashboards.common.addChart",
+      "page": "Dashboards",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add chart"
+    },
+    {
+      "key": "dashboards.common.createAndAddCharts",
+      "page": "Dashboards",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Create and add charts"
+    },
+    {
+      "key": "dashboards.common.newDashboard",
+      "page": "Dashboards",
+      "area": "Shared",
+      "kind": "control",
+      "text": "New dashboard"
+    },
+    {
+      "key": "dashboards.common.yourDashboards",
+      "page": "Dashboards",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Your dashboards"
+    },
+    {
+      "key": "dashboards.dashboardChart.count",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "Count"
+    },
+    {
+      "key": "dashboards.dashboardChart.fewerThanThreeColumn",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "Fewer than 3"
+    },
+    {
       "key": "dashboards.dashboardChart.fewerThanThreeRecorded",
       "page": "Dashboards",
       "area": "Dashboard chart",
@@ -20812,11 +21470,53 @@
       "text": "Fewer than 3 recorded"
     },
     {
+      "key": "dashboards.dashboardChart.figure",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "{figure}"
+    },
+    {
+      "key": "dashboards.dashboardChart.figureColumn",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "Figure"
+    },
+    {
+      "key": "dashboards.dashboardChart.figureRecorded",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "{figure} recorded"
+    },
+    {
+      "key": "dashboards.dashboardChart.measureByDimension",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "{measure} by {dimension}"
+    },
+    {
+      "key": "dashboards.dashboardChart.measurePerDimension",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "{measure} per {dimension}"
+    },
+    {
       "key": "dashboards.dashboardChart.nothingToShowYet",
       "page": "Dashboards",
       "area": "Dashboard chart",
       "kind": "empty-state",
       "text": "Nothing to show yet."
+    },
+    {
+      "key": "dashboards.dashboardChart.shareColumn",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "Share"
     },
     {
       "key": "dashboards.dashboardChart.showingTheLargestGroupsOnly",
@@ -20833,6 +21533,34 @@
       "text": "Showing the largest groups; the rest are folded into Other."
     },
     {
+      "key": "dashboards.dashboardChart.totalColumn",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "Total"
+    },
+    {
+      "key": "dashboards.dashboardChart.valueColumn",
+      "page": "Dashboards",
+      "area": "Dashboard chart",
+      "kind": "control",
+      "text": "Value"
+    },
+    {
+      "key": "dashboards.dashboardGrid.chartHandle",
+      "page": "Dashboards",
+      "area": "Dashboard grid",
+      "kind": "control",
+      "text": "{label} — drag to move, arrow keys to move, Shift + arrow keys to resize"
+    },
+    {
+      "key": "dashboards.dashboardGrid.movableChart",
+      "page": "Dashboards",
+      "area": "Dashboard grid",
+      "kind": "control",
+      "text": "movable chart"
+    },
+    {
       "key": "dashboards.dashboardGrid.thereIsntRoomHereTo",
       "page": "Dashboards",
       "area": "Dashboard grid",
@@ -20840,11 +21568,74 @@
       "text": "There isn't room here to move or resize charts. Widen the window to arrange them; you can still add, change and remove charts."
     },
     {
+      "key": "dashboards.dashboardNameDialog.cancel",
+      "page": "Dashboards",
+      "area": "Dashboard name dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "dashboards.dashboardNameDialog.giveTheDashboardAName",
+      "page": "Dashboards",
+      "area": "Dashboard name dialog",
+      "kind": "error",
+      "text": "Give the dashboard a name."
+    },
+    {
+      "key": "dashboards.dashboardNameDialog.keepTheNameToDashboardNameLimit",
+      "page": "Dashboards",
+      "area": "Dashboard name dialog",
+      "kind": "error",
+      "text": "Keep the name to {dashboardNameLimit} characters."
+    },
+    {
+      "key": "dashboards.dashboardNameDialog.name",
+      "page": "Dashboards",
+      "area": "Dashboard name dialog",
+      "kind": "control",
+      "text": "Name"
+    },
+    {
+      "key": "dashboards.dashboardNameDialog.namePlaceholder",
+      "page": "Dashboards",
+      "area": "Dashboard name dialog",
+      "kind": "control",
+      "text": "e.g. Weekly client update"
+    },
+    {
+      "key": "dashboards.dashboardRailSection.sharedByATeammate",
+      "page": "Dashboards",
+      "area": "Dashboard rail section",
+      "kind": "control",
+      "text": "Shared by a teammate"
+    },
+    {
+      "key": "dashboards.dashboardRailSection.sharedWithTheTeam",
+      "page": "Dashboards",
+      "area": "Dashboard rail section",
+      "kind": "control",
+      "text": "Shared with the team"
+    },
+    {
       "key": "dashboards.dashboardView.aDashboardCanHoldUpToast",
       "page": "Dashboards",
       "area": "Dashboard view",
       "kind": "toast",
       "text": "A dashboard can hold up to {maxCharts} charts. Remove one to add another."
+    },
+    {
+      "key": "dashboards.dashboardView.cancel",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "dashboards.dashboardView.chart",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Chart"
     },
     {
       "key": "dashboards.dashboardView.chartUpdatedToast",
@@ -20861,6 +21652,13 @@
       "text": "Dashboard duplicated"
     },
     {
+      "key": "dashboards.dashboardView.dashboardOptions",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Dashboard options"
+    },
+    {
       "key": "dashboards.dashboardView.dashboardRenamedToast",
       "page": "Dashboards",
       "area": "Dashboard view",
@@ -20875,6 +21673,13 @@
       "text": "Dashboard saved"
     },
     {
+      "key": "dashboards.dashboardView.deleteDashboard",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Delete dashboard"
+    },
+    {
       "key": "dashboards.dashboardView.deletedToast",
       "page": "Dashboards",
       "area": "Dashboard view",
@@ -20882,11 +21687,53 @@
       "text": "{name} deleted"
     },
     {
+      "key": "dashboards.dashboardView.deleteName",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Delete “{name}”?"
+    },
+    {
       "key": "dashboards.dashboardView.dragAChartAnywhereTo",
       "page": "Dashboards",
       "area": "Dashboard view",
       "kind": "description",
       "text": "Drag a chart anywhere to move it, and its edge or corner to resize it. The pencil changes its chart type and options. Nothing changes for anyone else until you save."
+    },
+    {
+      "key": "dashboards.dashboardView.duplicate",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Duplicate"
+    },
+    {
+      "key": "dashboards.dashboardView.duplicateToEdit",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Duplicate to edit"
+    },
+    {
+      "key": "dashboards.dashboardView.editChart",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Edit chart"
+    },
+    {
+      "key": "dashboards.dashboardView.editLayout",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Edit layout"
+    },
+    {
+      "key": "dashboards.dashboardView.libraryCountLine",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "{libraryCount, plural, one {# ready-made chart} other {# ready-made charts}} · {itemsCount, plural, other {# on this dashboard}}"
     },
     {
       "key": "dashboards.dashboardView.nothingOnThisDashboardYet",
@@ -20903,6 +21750,13 @@
       "text": "Only this arrangement goes. No data is touched. Anyone it was shared with loses it too."
     },
     {
+      "key": "dashboards.dashboardView.onlyYouCanSeeThis",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "description",
+      "text": "Only you can see this dashboard · {liveNote}"
+    },
+    {
       "key": "dashboards.dashboardView.onlyYouCanSeeThisToast",
       "page": "Dashboards",
       "area": "Dashboard view",
@@ -20915,6 +21769,76 @@
       "area": "Dashboard view",
       "kind": "description",
       "text": "Pick from the library of ready-made charts, choose how each one is drawn, then arrange them your way."
+    },
+    {
+      "key": "dashboards.dashboardView.removeChart",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Remove chart"
+    },
+    {
+      "key": "dashboards.dashboardView.rename",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Rename"
+    },
+    {
+      "key": "dashboards.dashboardView.renameDashboard",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Rename dashboard"
+    },
+    {
+      "key": "dashboards.dashboardView.save",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Save"
+    },
+    {
+      "key": "dashboards.dashboardView.saveLayout",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Save layout"
+    },
+    {
+      "key": "dashboards.dashboardView.sharedByATeammateRead",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "description",
+      "text": "Shared by a teammate — read only · {liveNote}"
+    },
+    {
+      "key": "dashboards.dashboardView.sharedWithSharedWithLiveNote",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Shared with {sharedWith} · {liveNote}"
+    },
+    {
+      "key": "dashboards.dashboardView.sharedWithSharedWithToast",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "toast",
+      "text": "Shared with {sharedWith}"
+    },
+    {
+      "key": "dashboards.dashboardView.shareWithTeam",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Share with team"
+    },
+    {
+      "key": "dashboards.dashboardView.stopSharing",
+      "page": "Dashboards",
+      "area": "Dashboard view",
+      "kind": "control",
+      "text": "Stop sharing"
     },
     {
       "key": "dashboards.projectDashboards.dashboardCreatedToast",
@@ -20945,11 +21869,32 @@
       "text": "Build one from figures across every open position: pipeline by stage, research pace, positions at risk."
     },
     {
+      "key": "dashboards.workspaceDashboardsPage.couldntLoadYourDashboards",
+      "page": "Dashboards",
+      "area": "Workspace dashboards page",
+      "kind": "control",
+      "text": "Couldn't load your dashboards"
+    },
+    {
       "key": "dashboards.workspaceDashboardsPage.dashboardCreatedToast",
       "page": "Dashboards",
       "area": "Workspace dashboards page",
       "kind": "toast",
       "text": "Dashboard created"
+    },
+    {
+      "key": "dashboards.workspaceDashboardsPage.dashboards",
+      "page": "Dashboards",
+      "area": "Workspace dashboards page",
+      "kind": "control",
+      "text": "Dashboards"
+    },
+    {
+      "key": "dashboards.workspaceDashboardsPage.noDashboardsYet",
+      "page": "Dashboards",
+      "area": "Workspace dashboards page",
+      "kind": "control",
+      "text": "No dashboards yet"
     },
     {
       "key": "dashboards.workspaceDashboardsPage.onlyYouSeeItUntil",
@@ -20973,6 +21918,62 @@
       "text": "Docs"
     },
     {
+      "key": "emailTemplates.common.emailTemplates",
+      "page": "Email templates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Email templates"
+    },
+    {
+      "key": "emailTemplates.common.readingYourTemplates",
+      "page": "Email templates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Reading your templates…"
+    },
+    {
+      "key": "emailTemplates.common.saveAsTemplate",
+      "page": "Email templates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Save as template"
+    },
+    {
+      "key": "emailTemplates.common.saveTemplate",
+      "page": "Email templates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Save template"
+    },
+    {
+      "key": "emailTemplates.common.searchTemplates",
+      "page": "Email templates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Search templates"
+    },
+    {
+      "key": "emailTemplates.common.shareWithWorkspace",
+      "page": "Email templates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Share with workspace"
+    },
+    {
+      "key": "emailTemplates.common.thanksLetsFindATime",
+      "page": "Email templates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Thanks — let's find a time"
+    },
+    {
+      "key": "emailTemplates.emailTemplateEditor.cancel",
+      "page": "Email templates",
+      "area": "Email template editor",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
       "key": "emailTemplates.emailTemplateEditor.colleaguesTemplateSharedWithTheWorkspace",
       "page": "Email templates",
       "area": "Email template editor",
@@ -20980,11 +21981,46 @@
       "text": "A colleague's template, shared with the workspace. You can change it as an admin: everyone who uses it next gets your version, and the change is in the audit log."
     },
     {
+      "key": "emailTemplates.emailTemplateEditor.delete",
+      "page": "Email templates",
+      "area": "Email template editor",
+      "kind": "control",
+      "text": "Delete"
+    },
+    {
+      "key": "emailTemplates.emailTemplateEditor.duplicate",
+      "page": "Email templates",
+      "area": "Email template editor",
+      "kind": "control",
+      "text": "Duplicate"
+    },
+    {
+      "key": "emailTemplates.emailTemplateEditor.email",
+      "page": "Email templates",
+      "area": "Email template editor",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "emailTemplates.emailTemplateEditor.emailTemplate",
+      "page": "Email templates",
+      "area": "Email template editor",
+      "kind": "control",
+      "text": "Email template"
+    },
+    {
       "key": "emailTemplates.emailTemplateEditor.everyoneOnTheTeamCan",
       "page": "Email templates",
       "area": "Email template editor",
       "kind": "description",
       "text": "Everyone on the team can use it, filled with their own name and booking link. Only you and admins can change or delete it."
+    },
+    {
+      "key": "emailTemplates.emailTemplateEditor.name",
+      "page": "Email templates",
+      "area": "Email template editor",
+      "kind": "control",
+      "text": "Name"
     },
     {
       "key": "emailTemplates.emailTemplateEditor.optionalUsedOnlyByA",
@@ -21008,6 +22044,13 @@
       "text": "Shared with the workspace. A change reaches everyone who uses it next, and is recorded in the audit log."
     },
     {
+      "key": "emailTemplates.emailTemplateEditor.subject",
+      "page": "Email templates",
+      "area": "Email template editor",
+      "kind": "control",
+      "text": "Subject"
+    },
+    {
       "key": "emailTemplates.emailTemplateEditor.templateSavedToast",
       "page": "Email templates",
       "area": "Email template editor",
@@ -21022,6 +22065,13 @@
       "text": "Too long. Shorten it to {bodyMaxLength} characters."
     },
     {
+      "key": "emailTemplates.emailTemplateEditor.variablesHelp",
+      "page": "Email templates",
+      "area": "Email template editor",
+      "kind": "help",
+      "text": "Each variable fills in for the executive when you write the email. Give one a fallback for anyone with none: {example}."
+    },
+    {
       "key": "emailTemplates.emailTemplateEditor.yourDefaultSignatureIncludeSignature",
       "page": "Email templates",
       "area": "Email template editor",
@@ -21029,11 +22079,32 @@
       "text": "Your default signature. Include signature adds the sender's own when the email goes; a template never holds one."
     },
     {
+      "key": "emailTemplates.saveAsTemplateDialog.cancel",
+      "page": "Email templates",
+      "area": "Save as template dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "emailTemplates.saveAsTemplateDialog.close",
+      "page": "Email templates",
+      "area": "Save as template dialog",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
       "key": "emailTemplates.saveAsTemplateDialog.everyoneOnTheTeamCan",
       "page": "Email templates",
       "area": "Save as template dialog",
       "kind": "dialog",
       "text": "Everyone on the team can use it, filled with their own name and booking link. Only you and admins can change or delete it."
+    },
+    {
+      "key": "emailTemplates.saveAsTemplateDialog.name",
+      "page": "Email templates",
+      "area": "Save as template dialog",
+      "kind": "control",
+      "text": "Name"
     },
     {
       "key": "emailTemplates.saveAsTemplateDialog.savedAsToast",
@@ -21048,6 +22119,20 @@
       "area": "Save as template dialog",
       "kind": "description",
       "text": "The words as written, variables included. Your signature is never part of a template."
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.actionsForName",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Actions for {name}"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.allCount",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "All {count}"
     },
     {
       "key": "emailTemplates.settingsEmailTemplatesPage.colleaguesDuplicateItToMake",
@@ -21071,11 +22156,46 @@
       "text": "A colleague's template: duplicate it to change a copy of your own"
     },
     {
+      "key": "emailTemplates.settingsEmailTemplatesPage.confirmDelete",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Delete template"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.delete",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Delete"
+    },
+    {
       "key": "emailTemplates.settingsEmailTemplatesPage.deletedToast",
       "page": "Email templates",
       "area": "Settings email templates page",
       "kind": "toast",
       "text": "{name} deleted"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.deleteName",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Delete {name}?"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.deleteTemplate",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Delete template?"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.duplicate",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Duplicate"
     },
     {
       "key": "emailTemplates.settingsEmailTemplatesPage.duplicatedAsAPersonalTemplateToast",
@@ -21085,6 +22205,13 @@
       "text": "Duplicated as a personal template"
     },
     {
+      "key": "emailTemplates.settingsEmailTemplatesPage.edit",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Edit"
+    },
+    {
       "key": "emailTemplates.settingsEmailTemplatesPage.emailsAndRepliesYouSend",
       "page": "Email templates",
       "area": "Settings email templates page",
@@ -21092,11 +22219,39 @@
       "text": "Emails and replies you send again and again. Apply one from Templates in the composer, or copy one into a sequence step."
     },
     {
+      "key": "emailTemplates.settingsEmailTemplatesPage.emailTemplates",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "← Email templates"
+    },
+    {
       "key": "emailTemplates.settingsEmailTemplatesPage.itCantBeBroughtBack",
       "page": "Email templates",
       "area": "Settings email templates page",
       "kind": "dialog",
       "text": "It can't be brought back. Emails already sent from it are kept."
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.mineCount",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Mine {count}"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.newTemplate",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "New template"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.noEmailTemplatesYet",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "No email templates yet"
     },
     {
       "key": "emailTemplates.settingsEmailTemplatesPage.noneHereYet",
@@ -21111,6 +22266,13 @@
       "area": "Settings email templates page",
       "kind": "empty-state",
       "text": "No template matches “{query}”."
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.ownCountOfYourLimit",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "{ownCount} of your {limit}"
     },
     {
       "key": "emailTemplates.settingsEmailTemplatesPage.ownersDuplicateItToMake",
@@ -21134,11 +22296,39 @@
       "text": "{fullName}'s template: duplicate it to change a copy of your own"
     },
     {
+      "key": "emailTemplates.settingsEmailTemplatesPage.shared",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Shared"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.sharedCount",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Shared {count}"
+    },
+    {
       "key": "emailTemplates.settingsEmailTemplatesPage.variablesFillInForEach",
       "page": "Email templates",
       "area": "Settings email templates page",
       "kind": "description",
       "text": "Variables fill in for each executive when you write the email, as in a sequence. Apply it from Templates in any email or reply."
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.whichTemplates",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "Which templates"
+    },
+    {
+      "key": "emailTemplates.settingsEmailTemplatesPage.you",
+      "page": "Email templates",
+      "area": "Settings email templates page",
+      "kind": "control",
+      "text": "You"
     },
     {
       "key": "emailTemplates.settingsEmailTemplatesPage.youKeepTemplatesTheMost",
@@ -21162,11 +22352,25 @@
       "text": "It is shared with the workspace: everyone loses it, not only you. Emails already sent from it are kept."
     },
     {
+      "key": "emailTemplates.stepTemplatePicker.close",
+      "page": "Email templates",
+      "area": "Step template picker",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
       "key": "emailTemplates.stepTemplatePicker.followUpsReplyInThe",
       "page": "Email templates",
       "area": "Step template picker",
       "kind": "description",
       "text": "Follow-ups reply in the thread, so a template's subject is left out. A copy: editing the template later changes no step."
+    },
+    {
+      "key": "emailTemplates.stepTemplatePicker.fromTemplate",
+      "page": "Email templates",
+      "area": "Step template picker",
+      "kind": "control",
+      "text": "From template"
     },
     {
       "key": "emailTemplates.stepTemplatePicker.noTemplateMatches",
@@ -21176,11 +22380,25 @@
       "text": "No template matches “{query}”."
     },
     {
+      "key": "emailTemplates.stepTemplatePicker.noTemplatesYetLinkWrite",
+      "page": "Email templates",
+      "area": "Step template picker",
+      "kind": "empty-state",
+      "text": "No templates yet. <link>Write one in Settings</link>, or save a step as one."
+    },
+    {
       "key": "emailTemplates.stepTemplatePicker.sequenceEmailsArePlainText",
       "page": "Email templates",
       "area": "Step template picker",
       "kind": "description",
       "text": "Sequence emails are plain text: bold, lists and links come in as plain words."
+    },
+    {
+      "key": "emailTemplates.stepTemplatePicker.templateLine",
+      "page": "Email templates",
+      "area": "Step template picker",
+      "kind": "control",
+      "text": "{owner, select, mine {Yours} named {Shared by {name}} other {Shared by a colleague}} · {body}"
     },
     {
       "key": "emailTemplates.stepTemplatePicker.theTemplatesSubjectComesInto",
@@ -21204,6 +22422,27 @@
       "text": "This step has no words of its own to save."
     },
     {
+      "key": "emailTemplates.stepTemplates.usesOpener",
+      "page": "Email templates",
+      "area": "Step templates",
+      "kind": "description",
+      "text": "This step uses {token}, the line AI writes for each person when the sequence starts. A template can't fill it: take it out of the step to save the step as a template."
+    },
+    {
+      "key": "emailTemplates.templatePicker.manageTemplates",
+      "page": "Email templates",
+      "area": "Template picker",
+      "kind": "control",
+      "text": "Manage templates"
+    },
+    {
+      "key": "emailTemplates.templatePicker.mine",
+      "page": "Email templates",
+      "area": "Template picker",
+      "kind": "control",
+      "text": "Mine"
+    },
+    {
       "key": "emailTemplates.templatePicker.noTemplateMatches",
       "page": "Email templates",
       "area": "Template picker",
@@ -21218,6 +22457,13 @@
       "text": "No templates yet. Save this email as one."
     },
     {
+      "key": "emailTemplates.templatePicker.ownerLine",
+      "page": "Email templates",
+      "area": "Template picker",
+      "kind": "description",
+      "text": "{owner, select, mine {Yours} named {{name}'s, shared} other {A colleague's, shared}} · applied with its formatting; a reply keeps its own subject"
+    },
+    {
       "key": "emailTemplates.templatePicker.pickATemplateToRead",
       "page": "Email templates",
       "area": "Template picker",
@@ -21225,11 +22471,53 @@
       "text": "Pick a template to read it with this executive's details."
     },
     {
+      "key": "emailTemplates.templatePicker.preview",
+      "page": "Email templates",
+      "area": "Template picker",
+      "kind": "control",
+      "text": "Preview"
+    },
+    {
+      "key": "emailTemplates.templatePicker.recentlyUsed",
+      "page": "Email templates",
+      "area": "Template picker",
+      "kind": "control",
+      "text": "Recently used"
+    },
+    {
+      "key": "emailTemplates.templatePicker.shared",
+      "page": "Email templates",
+      "area": "Template picker",
+      "kind": "control",
+      "text": "Shared"
+    },
+    {
+      "key": "emailTemplates.templatePicker.templates",
+      "page": "Email templates",
+      "area": "Template picker",
+      "kind": "control",
+      "text": "Templates"
+    },
+    {
       "key": "emailTemplates.templateVariables.aBookingLinkCannotHave",
       "page": "Email templates",
       "area": "Template variables",
       "kind": "error",
       "text": "A booking link cannot have a fallback."
+    },
+    {
+      "key": "emailTemplates.templateVariables.openerRefused",
+      "page": "Email templates",
+      "area": "Template variables",
+      "kind": "error",
+      "text": "{token} is written for each person in a sequence, so a template cannot use it."
+    },
+    {
+      "key": "emailTemplates.templateVariables.unknownVariable",
+      "page": "Email templates",
+      "area": "Template variables",
+      "kind": "error",
+      "text": "{token} isn't a variable Uncava can fill. Insert one from the Insert bar."
     },
     {
       "key": "errors.ACCOUNT_HANDOVER_REQUIRED",
@@ -23829,11 +25117,88 @@
       "text": "Your own pipeline, on a board"
     },
     {
+      "key": "home.common.connectMailbox",
+      "page": "Home",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Connect mailbox"
+    },
+    {
+      "key": "home.common.newPosition",
+      "page": "Home",
+      "area": "Shared",
+      "kind": "control",
+      "text": "New position"
+    },
+    {
+      "key": "home.common.yourPositions",
+      "page": "Home",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Your positions"
+    },
+    {
+      "key": "home.greeting.line",
+      "page": "Home",
+      "area": "Greeting",
+      "kind": "description",
+      "text": "{part, select, morning {Good morning} afternoon {Good afternoon} other {Good evening}}{named, select, yes {, {firstName}} other {}}."
+    },
+    {
+      "key": "home.homePage.activePositions",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "{count, plural, =0 {No positions yet} one {# active position} other {# active positions}}"
+    },
+    {
+      "key": "home.homePage.add",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Add"
+    },
+    {
+      "key": "home.homePage.addYourUnitsLower",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Add your {unitsLower}"
+    },
+    {
       "key": "home.homePage.aNewWorkspaceReadyTo",
       "page": "Home",
       "area": "Home page",
       "kind": "description",
       "text": "A new workspace, ready to set up"
+    },
+    {
+      "key": "home.homePage.attentionCount",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "{count, plural, one {# action needs attention} other {# actions need attention}}"
+    },
+    {
+      "key": "home.homePage.companiesCount",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "{count, plural, one {# company} other {# companies}}"
+    },
+    {
+      "key": "home.homePage.connect",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Connect"
+    },
+    {
+      "key": "home.homePage.connectYourMailbox",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Connect your mailbox"
     },
     {
       "key": "home.homePage.couldntLoadHomeTitle",
@@ -23850,11 +25215,46 @@
       "text": "Drop in the brief, and Uncava fills in the position for you to check."
     },
     {
+      "key": "home.homePage.dueShortDate",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Due {shortDate}"
+    },
+    {
       "key": "home.homePage.eachPositionBelongsToOne",
       "page": "Home",
       "area": "Home page",
       "kind": "description",
       "text": "Each position belongs to one {unitLower}."
+    },
+    {
+      "key": "home.homePage.eventsToday",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "{count, plural, one {# event today} other {# events today}}"
+    },
+    {
+      "key": "home.homePage.executivesCount",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "{count, plural, one {# executive} other {# executives}}"
+    },
+    {
+      "key": "home.homePage.invite",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Invite"
+    },
+    {
+      "key": "home.homePage.inviteYourTeam",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Invite your team"
     },
     {
       "key": "home.homePage.leadsAndResearchersEachGet",
@@ -23871,11 +25271,32 @@
       "text": "No positions shared with you yet"
     },
     {
+      "key": "home.homePage.nothingNeedsYourAttention",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "description",
+      "text": "Nothing needs your attention"
+    },
+    {
+      "key": "home.homePage.nothingOnTodaysCalendar",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "description",
+      "text": "Nothing on today's calendar"
+    },
+    {
       "key": "home.homePage.onceAPositionIsOpen",
       "page": "Home",
       "area": "Home page",
       "kind": "description",
       "text": "Once a position is open, this page fills with replies and what needs you each day."
+    },
+    {
+      "key": "home.homePage.openYourFirstPosition",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Open your first position"
     },
     {
       "key": "home.homePage.positionSharedWithYouBy",
@@ -23913,6 +25334,13 @@
       "text": "Replies and follow-ups reach Home once Uncava can see your outreach."
     },
     {
+      "key": "home.homePage.setUpName",
+      "page": "Home",
+      "area": "Home page",
+      "kind": "control",
+      "text": "Set up {name}"
+    },
+    {
       "key": "home.homePage.whenSharesAPositionWith",
       "page": "Home",
       "area": "Home page",
@@ -23934,6 +25362,111 @@
       "text": "You may no longer have access, or the request failed. Reload the page, and ask an admin if it keeps happening."
     },
     {
+      "key": "home.milestone.mapDelivered",
+      "page": "Home",
+      "area": "Milestone",
+      "kind": "control",
+      "text": "Map delivered"
+    },
+    {
+      "key": "home.milestone.overdue",
+      "page": "Home",
+      "area": "Milestone",
+      "kind": "control",
+      "text": "{step, select, universe {Universe mapped overdue} map {Map delivered overdue} shortlist {Shortlist delivered overdue} other {Target start overdue}}"
+    },
+    {
+      "key": "home.milestone.shortlistDelivered",
+      "page": "Home",
+      "area": "Milestone",
+      "kind": "control",
+      "text": "Shortlist delivered"
+    },
+    {
+      "key": "home.milestone.targetStart",
+      "page": "Home",
+      "area": "Milestone",
+      "kind": "control",
+      "text": "Target start"
+    },
+    {
+      "key": "home.milestone.today",
+      "page": "Home",
+      "area": "Milestone",
+      "kind": "control",
+      "text": "Today"
+    },
+    {
+      "key": "home.milestone.tomorrow",
+      "page": "Home",
+      "area": "Milestone",
+      "kind": "control",
+      "text": "Tomorrow"
+    },
+    {
+      "key": "home.milestone.universeMapped",
+      "page": "Home",
+      "area": "Milestone",
+      "kind": "control",
+      "text": "Universe mapped"
+    },
+    {
+      "key": "home.milestone.wasDue",
+      "page": "Home",
+      "area": "Milestone",
+      "kind": "control",
+      "text": "Was due {date}"
+    },
+    {
+      "key": "home.needsAttention.actionCall",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Call"
+    },
+    {
+      "key": "home.needsAttention.actionFollowUp",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Follow up"
+    },
+    {
+      "key": "home.needsAttention.actionOpen",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Open"
+    },
+    {
+      "key": "home.needsAttention.actionReply",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Reply"
+    },
+    {
+      "key": "home.needsAttention.actionResolve",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Resolve"
+    },
+    {
+      "key": "home.needsAttention.allMyTasks",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "All my tasks"
+    },
+    {
+      "key": "home.needsAttention.comingUpComingUp",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "{comingUp} coming up"
+    },
+    {
       "key": "home.needsAttention.connectYourMailboxToSee",
       "page": "Home",
       "area": "Needs attention",
@@ -23948,6 +25481,41 @@
       "text": "Couldn't load what needs you"
     },
     {
+      "key": "home.needsAttention.deliveryProblem",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Delivery problem"
+    },
+    {
+      "key": "home.needsAttention.dueChip",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "{when, select, today {Due {time}} tomorrow {Due tomorrow} other {Due {date}}}"
+    },
+    {
+      "key": "home.needsAttention.followUpWithPersonName",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Follow up with {personName}"
+    },
+    {
+      "key": "home.needsAttention.getReadyToEmailPersonName",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Get ready to email {personName}"
+    },
+    {
+      "key": "home.needsAttention.mine",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Mine"
+    },
+    {
       "key": "home.needsAttention.moreAreOnMyTasks",
       "page": "Home",
       "area": "Needs attention",
@@ -23960,6 +25528,20 @@
       "area": "Needs attention",
       "kind": "description",
       "text": "More wait on each position's Outreach page."
+    },
+    {
+      "key": "home.needsAttention.mostUrgentFirst",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Most urgent first"
+    },
+    {
+      "key": "home.needsAttention.needsYourAttention",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Needs your attention"
     },
     {
       "key": "home.needsAttention.nothingIsDueTodayOneTask",
@@ -23997,6 +25579,41 @@
       "text": "Once you're on a position, replies from executives, follow-ups and your tasks gather here, most urgent first."
     },
     {
+      "key": "home.needsAttention.openMyTasks",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Open My tasks"
+    },
+    {
+      "key": "home.needsAttention.outreachToPersonNameHitA",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Outreach to {personName} hit a delivery problem"
+    },
+    {
+      "key": "home.needsAttention.overdueChip",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "{days, plural, =0 {Overdue} other {#d overdue}}"
+    },
+    {
+      "key": "home.needsAttention.personNameRepliedToYourOutreach",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "{personName} replied to your outreach"
+    },
+    {
+      "key": "home.needsAttention.reconnect",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Reconnect"
+    },
+    {
       "key": "home.needsAttention.reloadThePageYourTasks",
       "page": "Home",
       "area": "Needs attention",
@@ -24016,6 +25633,34 @@
       "area": "Needs attention",
       "kind": "description",
       "text": "Replies, follow-ups and tasks land here as they come in."
+    },
+    {
+      "key": "home.needsAttention.showFewer",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Show fewer"
+    },
+    {
+      "key": "home.needsAttention.showMore",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "{hidden, plural, other {Show # more}}"
+    },
+    {
+      "key": "home.needsAttention.team",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Team"
+    },
+    {
+      "key": "home.needsAttention.whoseItems",
+      "page": "Home",
+      "area": "Needs attention",
+      "kind": "control",
+      "text": "Whose items"
     },
     {
       "key": "home.needsAttention.youreAllCaughtUpTitle",
@@ -24046,11 +25691,88 @@
       "text": "Your mailbox needs reconnecting, so new replies may be missing."
     },
     {
+      "key": "home.needsYou.someone",
+      "page": "Home",
+      "area": "Needs you",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
+      "key": "home.positionsTable.activeCount",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "{positionsCount, plural, other {# active}}"
+    },
+    {
+      "key": "home.positionsTable.atRiskAtRisk",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "{atRisk} at risk"
+    },
+    {
+      "key": "home.positionsTable.due",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "Due"
+    },
+    {
+      "key": "home.positionsTable.health",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "Health"
+    },
+    {
+      "key": "home.positionsTable.nextMilestone",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "Next milestone"
+    },
+    {
+      "key": "home.positionsTable.positions",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "home.positionsTable.positionUnit",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "Position / {unit}"
+    },
+    {
       "key": "home.positionsTable.showingPositionsYouAreOn",
       "page": "Home",
       "area": "Positions table",
       "kind": "description",
       "text": "Showing positions you are on"
+    },
+    {
+      "key": "home.positionsTable.stage",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "Stage"
+    },
+    {
+      "key": "home.positionsTable.viewAllPositions",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "View all positions"
+    },
+    {
+      "key": "home.positionsTable.viewDashboards",
+      "page": "Home",
+      "area": "Positions table",
+      "kind": "control",
+      "text": "View dashboards"
     },
     {
       "key": "home.positionsTable.whenALeadAddsYou",
@@ -24067,11 +25789,32 @@
       "text": "You're not on any position yet"
     },
     {
+      "key": "home.today.length",
+      "page": "Home",
+      "area": "Today",
+      "kind": "control",
+      "text": "{shape, select, minutes {{minutes} min} hours {{hours} h} other {{hours} h {rest} min}}"
+    },
+    {
+      "key": "home.today.meeting",
+      "page": "Home",
+      "area": "Today",
+      "kind": "control",
+      "text": "Meeting"
+    },
+    {
       "key": "home.todayPanel.aClearDayTitle",
       "page": "Home",
       "area": "Today panel",
       "kind": "empty-state",
       "text": "A clear day"
+    },
+    {
+      "key": "home.todayPanel.beforeYourNextCall",
+      "page": "Home",
+      "area": "Today panel",
+      "kind": "description",
+      "text": "Before your next call"
     },
     {
       "key": "home.todayPanel.connectYourMailboxAndTodays",
@@ -24107,6 +25850,20 @@
       "area": "Today panel",
       "kind": "description",
       "text": "Couldn't read your calendar just now. Calls you set on an executive still show here."
+    },
+    {
+      "key": "home.todayPanel.eventsCount",
+      "page": "Home",
+      "area": "Today panel",
+      "kind": "control",
+      "text": "{eventsCount, plural, one {# event} other {# events}}"
+    },
+    {
+      "key": "home.todayPanel.join",
+      "page": "Home",
+      "area": "Today panel",
+      "kind": "control",
+      "text": "Join"
     },
     {
       "key": "home.todayPanel.noCalendarConnectedTitle",
@@ -24158,11 +25915,60 @@
       "text": "That's everything for today."
     },
     {
+      "key": "home.todayPanel.today",
+      "page": "Home",
+      "area": "Today panel",
+      "kind": "control",
+      "text": "Today"
+    },
+    {
+      "key": "home.todayPanel.todaysCalendar",
+      "page": "Home",
+      "area": "Today panel",
+      "kind": "control",
+      "text": "Today's calendar"
+    },
+    {
+      "key": "home.todayPanel.viewExecutive",
+      "page": "Home",
+      "area": "Today panel",
+      "kind": "control",
+      "text": "View executive"
+    },
+    {
+      "key": "notes.clampedNoteText.open",
+      "page": "Notes",
+      "area": "Clamped note text",
+      "kind": "control",
+      "text": "Open"
+    },
+    {
+      "key": "notes.clampedNoteText.showLess",
+      "page": "Notes",
+      "area": "Clamped note text",
+      "kind": "control",
+      "text": "Show less"
+    },
+    {
+      "key": "notes.clampedNoteText.showMore",
+      "page": "Notes",
+      "area": "Clamped note text",
+      "kind": "control",
+      "text": "Show more"
+    },
+    {
       "key": "notes.mentionPickerList.everyoneOnThisPosition",
       "page": "Notes",
       "area": "Mention picker list",
       "kind": "description",
       "text": "Everyone on this position"
+    },
+    {
+      "key": "notes.mentionPickerList.mentionSomeoneOnThisPositions",
+      "page": "Notes",
+      "area": "Mention picker list",
+      "kind": "control",
+      "text": "Mention someone on this position's team"
     },
     {
       "key": "notes.mentionPickerList.noOneOnThisPositions",
@@ -24179,11 +25985,354 @@
       "text": "Only this position's team. They're told who mentioned them, never what the note says."
     },
     {
+      "key": "notes.noteEvidence.downloadName",
+      "page": "Notes",
+      "area": "Note evidence",
+      "kind": "control",
+      "text": "Download {name}"
+    },
+    {
+      "key": "notes.noteEvidence.evidence",
+      "page": "Notes",
+      "area": "Note evidence",
+      "kind": "control",
+      "text": "Evidence"
+    },
+    {
+      "key": "notes.noteEvidence.pictureUnavailable",
+      "page": "Notes",
+      "area": "Note evidence",
+      "kind": "control",
+      "text": "Picture unavailable"
+    },
+    {
+      "key": "notes.noteMarkdown.team",
+      "page": "Notes",
+      "area": "Note markdown",
+      "kind": "control",
+      "text": "team"
+    },
+    {
+      "key": "notes.noteReaderModal.close",
+      "page": "Notes",
+      "area": "Note reader modal",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "notes.noteReaderModal.edit",
+      "page": "Notes",
+      "area": "Note reader modal",
+      "kind": "control",
+      "text": "Edit"
+    },
+    {
+      "key": "notes.noteRichText.done",
+      "page": "Notes",
+      "area": "Note rich text",
+      "kind": "control",
+      "text": "Done"
+    },
+    {
+      "key": "notes.noteRichText.notDone",
+      "page": "Notes",
+      "area": "Note rich text",
+      "kind": "control",
+      "text": "Not done"
+    },
+    {
+      "key": "notes.noteToolbar.attachFile",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Attach file"
+    },
+    {
+      "key": "notes.noteToolbar.bold",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Bold"
+    },
+    {
+      "key": "notes.noteToolbar.bulletedList",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Bulleted list"
+    },
+    {
+      "key": "notes.noteToolbar.checklist",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Checklist"
+    },
+    {
+      "key": "notes.noteToolbar.circle",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Circle"
+    },
+    {
+      "key": "notes.noteToolbar.collapse",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Collapse"
+    },
+    {
+      "key": "notes.noteToolbar.expand",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Expand"
+    },
+    {
+      "key": "notes.noteToolbar.formatting",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Formatting"
+    },
+    {
+      "key": "notes.noteToolbar.heading",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Heading"
+    },
+    {
+      "key": "notes.noteToolbar.insertPicture",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Insert picture"
+    },
+    {
+      "key": "notes.noteToolbar.italic",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Italic"
+    },
+    {
+      "key": "notes.noteToolbar.large",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Large"
+    },
+    {
+      "key": "notes.noteToolbar.link",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Link"
+    },
+    {
+      "key": "notes.noteToolbar.medium",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Medium"
+    },
+    {
+      "key": "notes.noteToolbar.mentionATeammate",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Mention a teammate"
+    },
+    {
+      "key": "notes.noteToolbar.numberedList",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Numbered list"
+    },
+    {
+      "key": "notes.noteToolbar.quote",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Quote"
+    },
+    {
+      "key": "notes.noteToolbar.rounded",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Rounded"
+    },
+    {
+      "key": "notes.noteToolbar.shapeLabelsPicture",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "{shapeLabels} picture"
+    },
+    {
+      "key": "notes.noteToolbar.sizeLabelsPicture",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "{sizeLabels} picture"
+    },
+    {
+      "key": "notes.noteToolbar.small",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Small"
+    },
+    {
+      "key": "notes.noteToolbar.square",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Square"
+    },
+    {
+      "key": "notes.noteToolbar.strikethrough",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Strikethrough"
+    },
+    {
+      "key": "notes.noteToolbar.subheading",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Subheading"
+    },
+    {
+      "key": "notes.noteToolbar.underline",
+      "page": "Notes",
+      "area": "Note toolbar",
+      "kind": "control",
+      "text": "Underline"
+    },
+    {
+      "key": "notes.richNoteEditor.apply",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Apply"
+    },
+    {
       "key": "notes.richNoteEditor.editingInTheLargerView",
       "page": "Notes",
       "area": "Rich note editor",
       "kind": "description",
       "text": "Editing in the larger view…"
+    },
+    {
+      "key": "notes.richNoteEditor.fileToAttach",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "File to attach"
+    },
+    {
+      "key": "notes.richNoteEditor.linkAddress",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Link address"
+    },
+    {
+      "key": "notes.richNoteEditor.note",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
+      "key": "notes.richNoteEditor.notifies",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Notifies"
+    },
+    {
+      "key": "notes.richNoteEditor.pictureToInsert",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Picture to insert"
+    },
+    {
+      "key": "notes.richNoteEditor.removeLink",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Remove link"
+    },
+    {
+      "key": "notes.richNoteEditor.save",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Save"
+    },
+    {
+      "key": "notes.richNoteEditor.team",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "team"
+    },
+    {
+      "key": "notes.richNoteEditor.uploadingFiles",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Uploading {count, plural, one {file} other {# files}}…"
+    },
+    {
+      "key": "notes.richNoteEditor.uploadingPictures",
+      "page": "Notes",
+      "area": "Rich note editor",
+      "kind": "control",
+      "text": "Uploading {count, plural, one {picture} other {# pictures}}…"
+    },
+    {
+      "key": "notifications.notificationBell.label",
+      "page": "Notifications",
+      "area": "Notification bell",
+      "kind": "control",
+      "text": "Notifications, {unreadCount, plural, other {# unread}}"
+    },
+    {
+      "key": "notifications.notificationBell.notifications",
+      "page": "Notifications",
+      "area": "Notification bell",
+      "kind": "control",
+      "text": "Notifications"
+    },
+    {
+      "key": "notifications.notificationPanel.all",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "All"
+    },
+    {
+      "key": "notifications.notificationPanel.loadMore",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "Load more"
+    },
+    {
+      "key": "notifications.notificationPanel.markAllRead",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "Mark all read"
     },
     {
       "key": "notifications.notificationPanel.newTasksMentionsAndReplies",
@@ -24200,6 +26349,34 @@
       "text": "Nothing here yet"
     },
     {
+      "key": "notifications.notificationPanel.notifications",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "Notifications"
+    },
+    {
+      "key": "notifications.notificationPanel.notificationSettings",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "Notification settings"
+    },
+    {
+      "key": "notifications.notificationPanel.seeAllNotifications",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "See all notifications"
+    },
+    {
+      "key": "notifications.notificationPanel.show",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "Show"
+    },
+    {
       "key": "notifications.notificationPanel.tasksMentionsAndRepliesOn",
       "page": "Notifications",
       "area": "Notification panel",
@@ -24207,11 +26384,382 @@
       "text": "Tasks, mentions and replies on your positions show up here."
     },
     {
+      "key": "notifications.notificationPanel.unread",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "Unread"
+    },
+    {
+      "key": "notifications.notificationPanel.unreadTab",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "Unread · {unreadCount}"
+    },
+    {
+      "key": "notifications.notificationPanel.viewAllTasks",
+      "page": "Notifications",
+      "area": "Notification panel",
+      "kind": "control",
+      "text": "View all tasks"
+    },
+    {
       "key": "notifications.notificationPanel.youreAllCaughtUp",
       "page": "Notifications",
       "area": "Notification panel",
       "kind": "empty-state",
       "text": "You're all caught up"
+    },
+    {
+      "key": "notifications.notificationRow.archive",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Archive"
+    },
+    {
+      "key": "notifications.notificationRow.bounce",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Bounce"
+    },
+    {
+      "key": "notifications.notificationRow.callBooked",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Call booked"
+    },
+    {
+      "key": "notifications.notificationRow.consent",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Consent"
+    },
+    {
+      "key": "notifications.notificationRow.markRead",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Mark read"
+    },
+    {
+      "key": "notifications.notificationRow.markUnread",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Mark unread"
+    },
+    {
+      "key": "notifications.notificationRow.mention",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Mention"
+    },
+    {
+      "key": "notifications.notificationRow.objection",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Objection"
+    },
+    {
+      "key": "notifications.notificationRow.optedOut",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Opted out"
+    },
+    {
+      "key": "notifications.notificationRow.privacyRequest",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Privacy request"
+    },
+    {
+      "key": "notifications.notificationRow.privacyRequestDue",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Privacy request due"
+    },
+    {
+      "key": "notifications.notificationRow.reply",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Reply"
+    },
+    {
+      "key": "notifications.notificationRow.snooze",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Snooze"
+    },
+    {
+      "key": "notifications.notificationRow.snoozeUntil",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Snooze until"
+    },
+    {
+      "key": "notifications.notificationRow.task",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Task"
+    },
+    {
+      "key": "notifications.notificationRow.taskDueSoon",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Task due soon"
+    },
+    {
+      "key": "notifications.notificationRow.taskOverdue",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Task overdue"
+    },
+    {
+      "key": "notifications.notificationRow.tasksMoved",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Tasks moved"
+    },
+    {
+      "key": "notifications.notificationRow.team",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Team"
+    },
+    {
+      "key": "notifications.notificationRow.teammate",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Teammate"
+    },
+    {
+      "key": "notifications.notificationRow.unread",
+      "page": "Notifications",
+      "area": "Notification row",
+      "kind": "control",
+      "text": "Unread"
+    },
+    {
+      "key": "notifications.notificationSentence.addedToTeam",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{actor, select, named {{actorName}} teammate {A teammate} other {Uncava}}</b> added you to <b>{position, select, named {{positionTitle}} other {a position}}</b>"
+    },
+    {
+      "key": "notifications.notificationSentence.assignedSub",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "{note, select, none {} other {From {note, select, call {a call note} meeting {a meeting note} email {an email note} linkedin {a LinkedIn note} whatsapp {a WhatsApp note} other {a note}}}}{both, select, yes { · } other {}}{dated, select, yes {Due {due}} other {}}"
+    },
+    {
+      "key": "notifications.notificationSentence.bounced",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "An email to <b>{person, select, named {{personName}} other {an executive}}</b> bounced"
+    },
+    {
+      "key": "notifications.notificationSentence.callBooked",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{person, select, named {{personName}} other {An executive}}</b> booked a call"
+    },
+    {
+      "key": "notifications.notificationSentence.consentAnswered",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{person, select, named {{personName}} other {An executive}}</b> answered your consent request"
+    },
+    {
+      "key": "notifications.notificationSentence.copyRequested",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{person, select, named {{personName}} other {An executive}}</b> asked for a copy of their data"
+    },
+    {
+      "key": "notifications.notificationSentence.debriefIsOnYourTasks",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "Debrief is on your tasks{dated, select, yes { · {due}} other {}}"
+    },
+    {
+      "key": "notifications.notificationSentence.deletionRequested",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{person, select, named {{personName}} other {An executive}}</b> asked for their data to be deleted"
+    },
+    {
+      "key": "notifications.notificationSentence.doNotContactSetAnd",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "Do not contact set and added to the suppression list"
+    },
+    {
+      "key": "notifications.notificationSentence.everySequenceStoppedAndDo",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "Every sequence stopped and do not contact set"
+    },
+    {
+      "key": "notifications.notificationSentence.fromTheirPrivacyPage",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "From their privacy page"
+    },
+    {
+      "key": "notifications.notificationSentence.fromTheirPrivacyPageAnswer",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "From their privacy page · answer within one month"
+    },
+    {
+      "key": "notifications.notificationSentence.mentioned",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{actor, select, named {{actorName}} teammate {A teammate} other {Uncava}}</b> mentioned you in {note, select, call {a call note} meeting {a meeting note} email {an email note} linkedin {a LinkedIn note} whatsapp {a WhatsApp note} other {a note}} on <b>{person, select, named {{personName}} other {an executive}}</b>"
+    },
+    {
+      "key": "notifications.notificationSentence.optedOut",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{person, select, named {{personName}} other {An executive}}</b> opted out of emails"
+    },
+    {
+      "key": "notifications.notificationSentence.personObjected",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{person, select, named {{personName}} other {An executive}}</b> objected to being contacted"
+    },
+    {
+      "key": "notifications.notificationSentence.privacyRequestDue",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{person, select, named {{personName}} other {An executive}}</b>'s privacy request is due soon"
+    },
+    {
+      "key": "notifications.notificationSentence.privacyRequestDueSub",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "{dated, select, yes {Answer by {due} · } other {}}Settings → Data & retention"
+    },
+    {
+      "key": "notifications.notificationSentence.replied",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{person, select, named {{personName}} other {An executive}}</b> replied"
+    },
+    {
+      "key": "notifications.notificationSentence.repliesOn",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{count, plural, one {# reply} other {# replies}}</b> on <b>{position, select, named {{positionTitle}} other {a position}}</b>{shown, plural, =0 {} =1 { — {first}{others, plural, =0 {} one { and # other} other { and # others}}} other { — {first}{others, plural, =0 { and {second}} one {, {second} and # other} other {, {second} and # others}}}}"
+    },
+    {
+      "key": "notifications.notificationSentence.taskAssigned",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{actor, select, named {{actorName}} teammate {A teammate} other {Uncava}}</b> assigned you <b>{task, select, named {{taskTitle}} other {a task}}</b> on <b>{person, select, named {{personName}} other {an executive}}</b>"
+    },
+    {
+      "key": "notifications.notificationSentence.taskDueSoon",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{task, select, named {{taskTitle}} other {A task}}</b> on <b>{person, select, named {{personName}} other {an executive}}</b> is due {due, select, today {at {time}} date {{date}} other {soon}}"
+    },
+    {
+      "key": "notifications.notificationSentence.taskIsOnYourTasks",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "{task, select, named {{taskTitle}} other {A task}} is on your tasks"
+    },
+    {
+      "key": "notifications.notificationSentence.taskOverdue",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{task, select, named {{taskTitle}} other {A task}}</b> on <b>{person, select, named {{personName}} other {an executive}}</b> is overdue{dated, select, yes {<muted> · due {date}</muted>} other {}}"
+    },
+    {
+      "key": "notifications.notificationSentence.tasksMoved",
+      "page": "Notifications",
+      "area": "Notification sentence",
+      "kind": "description",
+      "text": "<b>{count, plural, one {# task} other {# tasks}}</b> moved to you from <b>{actor, select, named {{actorName}} teammate {A teammate} other {Uncava}}</b>"
+    },
+    {
+      "key": "notifications.notificationView.inOneHour",
+      "page": "Notifications",
+      "area": "Notification view",
+      "kind": "control",
+      "text": "In 1 hour"
+    },
+    {
+      "key": "notifications.notificationView.nextWeek",
+      "page": "Notifications",
+      "area": "Notification view",
+      "kind": "control",
+      "text": "Next week"
+    },
+    {
+      "key": "notifications.notificationView.today",
+      "page": "Notifications",
+      "area": "Notification view",
+      "kind": "control",
+      "text": "Today"
+    },
+    {
+      "key": "notifications.notificationView.tomorrow",
+      "page": "Notifications",
+      "area": "Notification view",
+      "kind": "control",
+      "text": "Tomorrow"
+    },
+    {
+      "key": "notifications.notificationView.yesterday",
+      "page": "Notifications",
+      "area": "Notification view",
+      "kind": "control",
+      "text": "Yesterday"
     },
     {
       "key": "notifications.useNotificationActions.archivedToast",
@@ -44563,11 +47111,39 @@
       "text": "Tokyo"
     },
     {
+      "key": "signatures.layoutSketch.kindRegards",
+      "page": "Email signatures",
+      "area": "Layout sketch",
+      "kind": "control",
+      "text": "Kind regards,"
+    },
+    {
       "key": "signatures.layoutSketch.writeItYourOwnWay",
       "page": "Email signatures",
       "area": "Layout sketch",
       "kind": "description",
       "text": "Write it your own way"
+    },
+    {
+      "key": "signatures.layoutSketch.yourTitle",
+      "page": "Email signatures",
+      "area": "Layout sketch",
+      "kind": "control",
+      "text": "Your title"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.backToEmailSignature",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "← Email signature"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.default",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Default"
     },
     {
       "key": "signatures.settingsSignaturesPage.defaultSignatureChangedToast",
@@ -44577,11 +47153,88 @@
       "text": "Default signature changed"
     },
     {
+      "key": "signatures.settingsSignaturesPage.delete",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Delete"
+    },
+    {
       "key": "signatures.settingsSignaturesPage.deletedToast",
       "page": "Email signatures",
       "area": "Settings signatures page",
       "kind": "toast",
       "text": "{name} deleted"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.deleteName",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Delete {name}"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.duplicate",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Duplicate"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.edit",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Edit"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.editSignature",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Edit signature"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.emailSignature",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Email signature"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.layouts",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Layouts"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.makeDefault",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "Make default"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.namePreview",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "{name} preview"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.newSignature",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "New signature"
+    },
+    {
+      "key": "signatures.settingsSignaturesPage.noSignatureYet",
+      "page": "Email signatures",
+      "area": "Settings signatures page",
+      "kind": "control",
+      "text": "No signature yet"
     },
     {
       "key": "signatures.settingsSignaturesPage.pickALayoutUncavaFills",
@@ -44626,11 +47279,179 @@
       "text": "Your emails go without one. Pick a layout and Uncava fills it in from your profile."
     },
     {
+      "key": "signatures.signatureChooser.includeSignature",
+      "page": "Email signatures",
+      "area": "Signature chooser",
+      "kind": "control",
+      "text": "Include signature"
+    },
+    {
+      "key": "signatures.signatureChooser.nameDefault",
+      "page": "Email signatures",
+      "area": "Signature chooser",
+      "kind": "control",
+      "text": "{name} (default)"
+    },
+    {
+      "key": "signatures.signatureChooser.noSignatureYetLinkAdd",
+      "page": "Email signatures",
+      "area": "Signature chooser",
+      "kind": "empty-state",
+      "text": "No signature yet · <link>Add one in Settings</link>"
+    },
+    {
+      "key": "signatures.signatureChooser.signature",
+      "page": "Email signatures",
+      "area": "Signature chooser",
+      "kind": "control",
+      "text": "Signature"
+    },
+    {
       "key": "signatures.signatureChooser.yourSignaturesCouldNotBe",
       "page": "Email signatures",
       "area": "Signature chooser",
       "kind": "error",
       "text": "Your signatures could not be read, so this email goes without one."
+    },
+    {
+      "key": "signatures.signatureDraft.classic",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "control",
+      "text": "Classic"
+    },
+    {
+      "key": "signatures.signatureDraft.copyName",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "control",
+      "text": "{name} (copy)"
+    },
+    {
+      "key": "signatures.signatureDraft.custom",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "control",
+      "text": "Custom"
+    },
+    {
+      "key": "signatures.signatureDraft.logoBanner",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "control",
+      "text": "Logo banner"
+    },
+    {
+      "key": "signatures.signatureDraft.minimal",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "control",
+      "text": "Minimal"
+    },
+    {
+      "key": "signatures.signatureDraft.oneLineGoodForReplies",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "description",
+      "text": "One line, good for replies"
+    },
+    {
+      "key": "signatures.signatureDraft.photoLogo",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "control",
+      "text": "Photo + logo"
+    },
+    {
+      "key": "signatures.signatureDraft.withPhoto",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "control",
+      "text": "With photo"
+    },
+    {
+      "key": "signatures.signatureDraft.writeItYourselfWithBold",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "description",
+      "text": "Write it yourself, with bold, links and lists"
+    },
+    {
+      "key": "signatures.signatureDraft.yourDetailsAsTextNo",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "description",
+      "text": "Your details as text, no pictures"
+    },
+    {
+      "key": "signatures.signatureDraft.yourDetailsOverTheCompany",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "description",
+      "text": "Your details over the company logo"
+    },
+    {
+      "key": "signatures.signatureDraft.yourPhotoBesideYourDetails",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "description",
+      "text": "Your photo beside your details"
+    },
+    {
+      "key": "signatures.signatureDraft.yourPhotoYourDetailsAnd",
+      "page": "Email signatures",
+      "area": "Signature draft",
+      "kind": "description",
+      "text": "Your photo, your details and the company logo"
+    },
+    {
+      "key": "signatures.signatureEditor.add",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "+ Add"
+    },
+    {
+      "key": "signatures.signatureEditor.addBookACallWith",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Add \"Book a call with me\""
+    },
+    {
+      "key": "signatures.signatureEditor.addField",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Add {field, select, name {name} title {title} phone {phone} mobile {mobile} linkedinUrl {LinkedIn} company {name} other {website}}"
+    },
+    {
+      "key": "signatures.signatureEditor.address",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Address"
+    },
+    {
+      "key": "signatures.signatureEditor.anotherOfficeAnAwardA",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Another office, an award, a line about your practice…"
+    },
+    {
+      "key": "signatures.signatureEditor.anythingElse",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Anything else"
+    },
+    {
+      "key": "signatures.signatureEditor.anythingElseOptional",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "description",
+      "text": "Anything else · optional"
     },
     {
       "key": "signatures.signatureEditor.aSecondNumberOptional",
@@ -44647,11 +47468,60 @@
       "text": "A signature holds up to {maxPictures} pictures"
     },
     {
+      "key": "signatures.signatureEditor.bodyProblem",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "error",
+      "text": "{problem, select, tooLong {Keep it to {max} characters} other {{error}}} ({now} now)."
+    },
+    {
+      "key": "signatures.signatureEditor.cancel",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "signatures.signatureEditor.change",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Change"
+    },
+    {
+      "key": "signatures.signatureEditor.changeField",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Change {field, select, name {name} title {title} phone {phone} mobile {mobile} linkedinUrl {LinkedIn} company {name} other {website}}"
+    },
+    {
+      "key": "signatures.signatureEditor.circle",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Circle"
+    },
+    {
       "key": "signatures.signatureEditor.connectYourMailboxOnThe",
       "page": "Email signatures",
       "area": "Signature editor",
       "kind": "help",
       "text": "Connect your mailbox on the Outreach page to get a booking link."
+    },
+    {
+      "key": "signatures.signatureEditor.dark",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Dark"
+    },
+    {
+      "key": "signatures.signatureEditor.disclaimerOptional",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Disclaimer · optional"
     },
     {
       "key": "signatures.signatureEditor.drawnAsGmailAndOutlook",
@@ -44661,11 +47531,81 @@
       "text": "Drawn as Gmail and Outlook show it. Your photo, logo and pictures are hosted by Uncava, so they show in replies and forwards too."
     },
     {
+      "key": "signatures.signatureEditor.editInGeneral",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Edit in General"
+    },
+    {
+      "key": "signatures.signatureEditor.editProfile",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Edit profile"
+    },
+    {
+      "key": "signatures.signatureEditor.email",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "signatures.signatureEditor.emailsGoFromTheMailbox",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Emails go from the mailbox you connected"
+    },
+    {
       "key": "signatures.signatureEditor.keepItToCharacters",
       "page": "Email signatures",
       "area": "Signature editor",
       "kind": "error",
       "text": "Keep it to {customBodyMaxLength} characters"
+    },
+    {
+      "key": "signatures.signatureEditor.layout",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Layout"
+    },
+    {
+      "key": "signatures.signatureEditor.light",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Light"
+    },
+    {
+      "key": "signatures.signatureEditor.mobile",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Mobile"
+    },
+    {
+      "key": "signatures.signatureEditor.name",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Name"
+    },
+    {
+      "key": "signatures.signatureEditor.notInYourSource",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Not in your {origin, select, profile {profile} other {workspace}}"
+    },
+    {
+      "key": "signatures.signatureEditor.officeAddress",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Office address"
     },
     {
       "key": "signatures.signatureEditor.onlyOnThisSignature",
@@ -44682,6 +47622,111 @@
       "text": "Only on this signature · optional"
     },
     {
+      "key": "signatures.signatureEditor.phone",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Phone"
+    },
+    {
+      "key": "signatures.signatureEditor.photoShape",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Photo shape"
+    },
+    {
+      "key": "signatures.signatureEditor.preview",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Preview"
+    },
+    {
+      "key": "signatures.signatureEditor.previewAs",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Preview as"
+    },
+    {
+      "key": "signatures.signatureEditor.profile",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Profile"
+    },
+    {
+      "key": "signatures.signatureEditor.remove",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Remove"
+    },
+    {
+      "key": "signatures.signatureEditor.rounded",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Rounded"
+    },
+    {
+      "key": "signatures.signatureEditor.saveSignature",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Save signature"
+    },
+    {
+      "key": "signatures.signatureEditor.sendTestToMe",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Send test to me"
+    },
+    {
+      "key": "signatures.signatureEditor.showMyPhoto",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Show my photo"
+    },
+    {
+      "key": "signatures.signatureEditor.shownUnderYourDetailsAnother",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "description",
+      "text": "Shown under your details: another number, an office, or pictures like your group's logo or membership badges, each in a size and shape. <button>Edit everything freely</button>"
+    },
+    {
+      "key": "signatures.signatureEditor.showTheCompanyLogo",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Show the company logo"
+    },
+    {
+      "key": "signatures.signatureEditor.signature",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Signature"
+    },
+    {
+      "key": "signatures.signatureEditor.signatureName",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Signature name"
+    },
+    {
+      "key": "signatures.signatureEditor.signaturePreview",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Signature preview"
+    },
+    {
       "key": "signatures.signatureEditor.signatureSavedToast",
       "page": "Email signatures",
       "area": "Signature editor",
@@ -44694,6 +47739,13 @@
       "area": "Signature editor",
       "kind": "help",
       "text": "{company}'s logo, from your workspace"
+    },
+    {
+      "key": "signatures.signatureEditor.square",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Square"
     },
     {
       "key": "signatures.signatureEditor.testSentToToast",
@@ -44710,6 +47762,13 @@
       "text": "That would hold more than {maxPictures} pictures. Remove one from Anything else first."
     },
     {
+      "key": "signatures.signatureEditor.thisEmailAndAnyAttachments",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "This email and any attachments are confidential…"
+    },
+    {
       "key": "signatures.signatureEditor.thisIsYourDefaultMake",
       "page": "Email signatures",
       "area": "Signature editor",
@@ -44722,6 +47781,13 @@
       "area": "Signature editor",
       "kind": "help",
       "text": "Ticked on every new email and reply. You can switch it per email."
+    },
+    {
+      "key": "signatures.signatureEditor.title",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Title"
     },
     {
       "key": "signatures.signatureEditor.turnThisIntoACustom",
@@ -44745,11 +47811,53 @@
       "text": "Upload a photo in Profile to show it here."
     },
     {
+      "key": "signatures.signatureEditor.useAsMyDefault",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Use as my default"
+    },
+    {
+      "key": "signatures.signatureEditor.useSource",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Use {origin, select, profile {profile's} other {workspace's}}"
+    },
+    {
+      "key": "signatures.signatureEditor.website",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Website"
+    },
+    {
+      "key": "signatures.signatureEditor.workspace",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Workspace"
+    },
+    {
       "key": "signatures.signatureEditor.yourBookingLinkSoAn",
       "page": "Email signatures",
       "area": "Signature editor",
       "kind": "help",
       "text": "Your booking link, so an executive can pick a time"
+    },
+    {
+      "key": "signatures.signatureEditor.yourDetails",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Your details"
+    },
+    {
+      "key": "signatures.signatureEditor.yourMailbox",
+      "page": "Email signatures",
+      "area": "Signature editor",
+      "kind": "control",
+      "text": "Your mailbox"
     },
     {
       "key": "signatures.signatureEditor.yourProfilePhotoChangeIt",
@@ -44766,11 +47874,39 @@
       "text": "Your workspace has no logo yet. An admin picks the company in Settings → General."
     },
     {
+      "key": "signatures.signatureMailboxNote.connectProviderLabel",
+      "page": "Email signatures",
+      "area": "Signature mailbox note",
+      "kind": "control",
+      "text": "Connect {providerLabel}"
+    },
+    {
       "key": "signatures.signatureMailboxNote.connectYourMailboxToSend",
       "page": "Email signatures",
       "area": "Signature mailbox note",
       "kind": "description",
       "text": "Connect your mailbox to send with a signature"
+    },
+    {
+      "key": "signatures.signatureMailboxNote.reconnectAddressToSend",
+      "page": "Email signatures",
+      "area": "Signature mailbox note",
+      "kind": "control",
+      "text": "Reconnect {address} to send"
+    },
+    {
+      "key": "signatures.signatureMailboxNote.reconnectHost",
+      "page": "Email signatures",
+      "area": "Signature mailbox note",
+      "kind": "control",
+      "text": "Reconnect {host}"
+    },
+    {
+      "key": "signatures.signatureMailboxNote.sendingFrom",
+      "page": "Email signatures",
+      "area": "Signature mailbox note",
+      "kind": "control",
+      "text": "Sending from <span>{address}</span>"
     },
     {
       "key": "signatures.signatureMailboxNote.stoppedLettingUncavaSendFrom",
@@ -49610,6 +52746,223 @@
       "text": "{unlocated} without a location on the map."
     },
     {
+      "key": "tasks.assigneePicker.chooseSomeone",
+      "page": "Tasks",
+      "area": "Assignee picker",
+      "kind": "control",
+      "text": "Choose someone"
+    },
+    {
+      "key": "tasks.common.myTasks",
+      "page": "Tasks",
+      "area": "Shared",
+      "kind": "control",
+      "text": "My tasks"
+    },
+    {
+      "key": "tasks.common.reopenTitle",
+      "page": "Tasks",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Reopen {title}"
+    },
+    {
+      "key": "tasks.common.setNextAction",
+      "page": "Tasks",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Set next action"
+    },
+    {
+      "key": "tasks.due.in3Days",
+      "page": "Tasks",
+      "area": "Due",
+      "kind": "control",
+      "text": "In 3 days"
+    },
+    {
+      "key": "tasks.due.nextMonday",
+      "page": "Tasks",
+      "area": "Due",
+      "kind": "control",
+      "text": "Next Monday"
+    },
+    {
+      "key": "tasks.due.presetOffset",
+      "page": "Tasks",
+      "area": "Due",
+      "kind": "control",
+      "text": "{days, plural, one {+# day} other {+# days}}"
+    },
+    {
+      "key": "tasks.due.sameDay",
+      "page": "Tasks",
+      "area": "Due",
+      "kind": "control",
+      "text": "Same day"
+    },
+    {
+      "key": "tasks.due.todayClock",
+      "page": "Tasks",
+      "area": "Due",
+      "kind": "control",
+      "text": "Today {clock}"
+    },
+    {
+      "key": "tasks.due.tomorrowClock",
+      "page": "Tasks",
+      "area": "Due",
+      "kind": "control",
+      "text": "Tomorrow {clock}"
+    },
+    {
+      "key": "tasks.linkedNote.fromNote",
+      "page": "Tasks",
+      "area": "Linked note",
+      "kind": "control",
+      "text": "From {note, select, call {a call note} meeting {a meeting note} email {an email note} linkedin {a LinkedIn note} whatsapp {a WhatsApp note} other {a note}}{dated, select, yes { · {date}} other {}}"
+    },
+    {
+      "key": "tasks.linkedNote.linkedToNote",
+      "page": "Tasks",
+      "area": "Linked note",
+      "kind": "control",
+      "text": "Linked to {note, select, call {a call note} meeting {a meeting note} email {an email note} linkedin {a LinkedIn note} whatsapp {a WhatsApp note} other {a note}}{dated, select, yes { · {date}} other {}}"
+    },
+    {
+      "key": "tasks.mentions.noteTooLong",
+      "page": "Tasks",
+      "area": "Mentions",
+      "kind": "error",
+      "text": "Too long to save. Shorten it a little."
+    },
+    {
+      "key": "tasks.myTasksCard.assignedByMe",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Assigned by me"
+    },
+    {
+      "key": "tasks.myTasksCard.assignedToAssigneeName",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Assigned to {assigneeName}"
+    },
+    {
+      "key": "tasks.myTasksCard.collapseMyTasks",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Collapse My tasks"
+    },
+    {
+      "key": "tasks.myTasksCard.completeTitle",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Complete {title}"
+    },
+    {
+      "key": "tasks.myTasksCard.done",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Done"
+    },
+    {
+      "key": "tasks.myTasksCard.expandMyTasks",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Expand My tasks"
+    },
+    {
+      "key": "tasks.myTasksCard.loadingMore",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Loading more…"
+    },
+    {
+      "key": "tasks.myTasksCard.loadMore",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Load more"
+    },
+    {
+      "key": "tasks.myTasksCard.nothingAssignedByYou",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "description",
+      "text": "Nothing assigned by you."
+    },
+    {
+      "key": "tasks.myTasksCard.nothingComingUp",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "description",
+      "text": "Nothing coming up."
+    },
+    {
+      "key": "tasks.myTasksCard.nothingDueToday",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "description",
+      "text": "Nothing due today."
+    },
+    {
+      "key": "tasks.myTasksCard.nothingOverdue",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "description",
+      "text": "Nothing overdue."
+    },
+    {
+      "key": "tasks.myTasksCard.overdue",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Overdue"
+    },
+    {
+      "key": "tasks.myTasksCard.position",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Position"
+    },
+    {
+      "key": "tasks.myTasksCard.setTheNextOne",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Set the next one?"
+    },
+    {
+      "key": "tasks.myTasksCard.showAllListed",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Show all {listed}"
+    },
+    {
+      "key": "tasks.myTasksCard.showFewer",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Show fewer"
+    },
+    {
+      "key": "tasks.myTasksCard.someone",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
       "key": "tasks.myTasksCard.someoneAlreadyDeletedThisTaskToast",
       "page": "Tasks",
       "area": "My tasks card",
@@ -49617,11 +52970,67 @@
       "text": "Someone already deleted this task"
     },
     {
+      "key": "tasks.myTasksCard.tabList",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "{view, select, today {Today tasks} overdue {Overdue tasks} upcoming {Upcoming tasks} other {Assigned by me tasks}}"
+    },
+    {
+      "key": "tasks.myTasksCard.taskViews",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Task views"
+    },
+    {
+      "key": "tasks.myTasksCard.thisExecutive",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "This executive"
+    },
+    {
+      "key": "tasks.myTasksCard.today",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Today"
+    },
+    {
+      "key": "tasks.myTasksCard.tryAgain",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Try again"
+    },
+    {
+      "key": "tasks.myTasksCard.upcoming",
+      "page": "Tasks",
+      "area": "My tasks card",
+      "kind": "control",
+      "text": "Upcoming"
+    },
+    {
       "key": "tasks.myTasksPage.acrossEveryPositionYouWork",
       "page": "Tasks",
       "area": "My tasks page",
       "kind": "description",
       "text": "Across every position you work on"
+    },
+    {
+      "key": "tasks.nextActionBar.add",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
+      "text": "Add"
+    },
+    {
+      "key": "tasks.nextActionBar.done",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
+      "text": "Done"
     },
     {
       "key": "tasks.nextActionBar.doneSetTheNextOne",
@@ -49638,10 +53047,31 @@
       "text": "Done · {title}"
     },
     {
+      "key": "tasks.nextActionBar.nextAction",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
+      "text": "Next action"
+    },
+    {
+      "key": "tasks.nextActionBar.nextActions",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
+      "text": "Next actions"
+    },
+    {
       "key": "tasks.nextActionBar.noNextActionFor",
       "page": "Tasks",
       "area": "Next action bar",
       "kind": "description",
+      "text": "No next action for {firstName}"
+    },
+    {
+      "key": "tasks.nextActionBar.noNextActionForFirstName",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
       "text": "No next action for {firstName}"
     },
     {
@@ -49652,6 +53082,34 @@
       "text": "Nothing open. Every executive in play should have a next action."
     },
     {
+      "key": "tasks.nextActionBar.openCount",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
+      "text": "{openCount, plural, other {# open}}"
+    },
+    {
+      "key": "tasks.nextActionBar.showAllDone",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
+      "text": "{doneCount, plural, other {Show all #}}"
+    },
+    {
+      "key": "tasks.nextActionBar.someone",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
+      "key": "tasks.nextActionBar.triggerLabel",
+      "page": "Tasks",
+      "area": "Next action bar",
+      "kind": "control",
+      "text": "Next action: {title}{dated, select, yes {, {due}} other {}}. {openCount, plural, other {# open}} — show all"
+    },
+    {
       "key": "tasks.nextActionModal.assignedToTheyveBeenNotifiedToast",
       "page": "Tasks",
       "area": "Next action modal",
@@ -49659,11 +53117,116 @@
       "text": "Assigned to {fullName} · they've been notified"
     },
     {
+      "key": "tasks.nextActionModal.assigneeIsTold",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "dialog",
+      "text": "<b>{fullName}</b> is told in the app, and by email if it's still unread after 10 minutes."
+    },
+    {
+      "key": "tasks.nextActionModal.assignTo",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Assign to"
+    },
+    {
+      "key": "tasks.nextActionModal.cancel",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "tasks.nextActionModal.deleteTask",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Delete task"
+    },
+    {
+      "key": "tasks.nextActionModal.detail",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Detail"
+    },
+    {
+      "key": "tasks.nextActionModal.detailLabel",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Detail <span>Optional</span>"
+    },
+    {
+      "key": "tasks.nextActionModal.detailPlaceholder",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "e.g. Ask about notice period"
+    },
+    {
       "key": "tasks.nextActionModal.doneTheTimelineHasAToast",
       "page": "Tasks",
       "area": "Next action modal",
       "kind": "toast",
       "text": "Done · the timeline has a line for it"
+    },
+    {
+      "key": "tasks.nextActionModal.due",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Due"
+    },
+    {
+      "key": "tasks.nextActionModal.dueDate",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Due date"
+    },
+    {
+      "key": "tasks.nextActionModal.dueInstantDateTimeZoneCityLabel",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Due {instantDateTime} · {zoneCityLabel}"
+    },
+    {
+      "key": "tasks.nextActionModal.dueTime",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Due time"
+    },
+    {
+      "key": "tasks.nextActionModal.editNextAction",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Edit next action"
+    },
+    {
+      "key": "tasks.nextActionModal.internalTeamOnlyContactsNever",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "dialog",
+      "text": "Internal team only · {contacts} never see tasks"
+    },
+    {
+      "key": "tasks.nextActionModal.manageInSettings",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Manage in Settings"
+    },
+    {
+      "key": "tasks.nextActionModal.markDone",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Mark done"
     },
     {
       "key": "tasks.nextActionModal.nextActionReopenedToast",
@@ -49694,11 +53257,60 @@
       "text": "No preset matches. Your text is saved as written."
     },
     {
+      "key": "tasks.nextActionModal.notHereAddToTeam",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Not here? Add to team →"
+    },
+    {
       "key": "tasks.nextActionModal.onlyWhoeverSetThisWhoever",
       "page": "Tasks",
       "area": "Next action modal",
       "kind": "dialog",
       "text": "Only whoever set this, whoever it's assigned to, or the lead can change it. Anyone on the team can mark it done."
+    },
+    {
+      "key": "tasks.nextActionModal.pickAPresetOrType",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Pick a preset or type your own…"
+    },
+    {
+      "key": "tasks.nextActionModal.presets",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Presets"
+    },
+    {
+      "key": "tasks.nextActionModal.presetsAreYourWorkspaces",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "dialog",
+      "text": "Presets are your workspace's"
+    },
+    {
+      "key": "tasks.nextActionModal.reopen",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Reopen"
+    },
+    {
+      "key": "tasks.nextActionModal.save",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Save"
+    },
+    {
+      "key": "tasks.nextActionModal.saveNotifyFirstName",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Save & notify {firstName}"
     },
     {
       "key": "tasks.nextActionModal.taskDeletedToast",
@@ -49734,6 +53346,174 @@
       "area": "Next action modal",
       "kind": "dialog",
       "text": "This position's team only"
+    },
+    {
+      "key": "tasks.nextActionModal.type",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Type"
+    },
+    {
+      "key": "tasks.nextActionModal.useTitle",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Use “{title}”"
+    },
+    {
+      "key": "tasks.nextActionModal.whatNeedsDoing",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "What needs doing"
+    },
+    {
+      "key": "tasks.nextActionModal.yourOwn",
+      "page": "Tasks",
+      "area": "Next action modal",
+      "kind": "control",
+      "text": "Your own"
+    },
+    {
+      "key": "tasks.noteBody.removeName",
+      "page": "Tasks",
+      "area": "Note body",
+      "kind": "control",
+      "text": "Remove @{name}"
+    },
+    {
+      "key": "tasks.taskBits.auto",
+      "page": "Tasks",
+      "area": "Task bits",
+      "kind": "control",
+      "text": "Auto"
+    },
+    {
+      "key": "tasks.taskBits.lead",
+      "page": "Tasks",
+      "area": "Task bits",
+      "kind": "control",
+      "text": "Lead"
+    },
+    {
+      "key": "tasks.taskBits.researcher",
+      "page": "Tasks",
+      "area": "Task bits",
+      "kind": "control",
+      "text": "Researcher"
+    },
+    {
+      "key": "tasks.taskKinds.autoTitle",
+      "page": "Tasks",
+      "area": "Task kinds",
+      "kind": "control",
+      "text": "Filed by Uncava from outreach"
+    },
+    {
+      "key": "tasks.taskKinds.call",
+      "page": "Tasks",
+      "area": "Task kinds",
+      "kind": "control",
+      "text": "Call"
+    },
+    {
+      "key": "tasks.taskKinds.email",
+      "page": "Tasks",
+      "area": "Task kinds",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "tasks.taskKinds.followUp",
+      "page": "Tasks",
+      "area": "Task kinds",
+      "kind": "control",
+      "text": "Follow-up"
+    },
+    {
+      "key": "tasks.taskKinds.meeting",
+      "page": "Tasks",
+      "area": "Task kinds",
+      "kind": "control",
+      "text": "Meeting"
+    },
+    {
+      "key": "tasks.taskKinds.toDo",
+      "page": "Tasks",
+      "area": "Task kinds",
+      "kind": "control",
+      "text": "To-do"
+    },
+    {
+      "key": "tasks.taskRow.edit",
+      "page": "Tasks",
+      "area": "Task row",
+      "kind": "control",
+      "text": "Edit"
+    },
+    {
+      "key": "tasks.taskRow.markTitleDone",
+      "page": "Tasks",
+      "area": "Task row",
+      "kind": "control",
+      "text": "Mark {title} done"
+    },
+    {
+      "key": "tasks.taskRow.me",
+      "page": "Tasks",
+      "area": "Task row",
+      "kind": "control",
+      "text": "Me"
+    },
+    {
+      "key": "tasks.taskRow.reopen",
+      "page": "Tasks",
+      "area": "Task row",
+      "kind": "control",
+      "text": "Reopen"
+    },
+    {
+      "key": "tasks.taskRow.someone",
+      "page": "Tasks",
+      "area": "Task row",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
+      "key": "tasks.taskUrgency.overdue",
+      "page": "Tasks",
+      "area": "Task urgency",
+      "kind": "control",
+      "text": "Overdue"
+    },
+    {
+      "key": "tasks.taskUrgency.today",
+      "page": "Tasks",
+      "area": "Task urgency",
+      "kind": "control",
+      "text": "Today"
+    },
+    {
+      "key": "tasks.taskUrgency.upcoming",
+      "page": "Tasks",
+      "area": "Task urgency",
+      "kind": "control",
+      "text": "Upcoming"
+    },
+    {
+      "key": "tasks.team.meFullName",
+      "page": "Tasks",
+      "area": "Team",
+      "kind": "control",
+      "text": "Me · {fullName}"
+    },
+    {
+      "key": "tasks.team.someone",
+      "page": "Tasks",
+      "area": "Team",
+      "kind": "control",
+      "text": "Someone"
     },
     {
       "key": "templates.benefitLines.addBenefit",

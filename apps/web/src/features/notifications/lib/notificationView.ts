@@ -3,6 +3,7 @@ import type { DrawerSection } from "../../candidates/lib/drawerTabs";
 import type { NotificationKind, NotificationResponse } from "../api/types";
 import { dayKeyOf, daysBetween, instantOf, shiftDay, wallClockOf } from "../../../lib/datetime";
 import { positionPipelinePath } from "../../pipeline/lib/pipelinePath";
+import { notificationsWording } from "../wording";
 
 /** The bell's count: hidden at none, and never wider than "9+". */
 export function unreadBadgeOf(unreadCount: number): string | null {
@@ -29,8 +30,8 @@ export function groupByDay(items: readonly NotificationResponse[], now: Date = n
 
 export function dayLabelOf(isoInstant: string, now: Date = new Date()): string {
   const days = daysBefore(isoInstant, now);
-  if (days === 0) return "Today";
-  if (days === 1) return "Yesterday";
+  if (days === 0) return notificationsWording.text("notificationView.today");
+  if (days === 1) return notificationsWording.text("notificationView.yesterday");
   return formatInstantDate(isoInstant) ?? "";
 }
 
@@ -92,9 +93,9 @@ export interface SnoozeOption {
 /** An hour from now, tomorrow at 09:00, or next Monday at 09:00. */
 export function snoozeOptionsOf(now: Date = new Date()): SnoozeOption[] {
   const choices: [SnoozeChoice, string, Date][] = [
-    ["hour", "In 1 hour", new Date(now.getTime() + 3_600_000)],
-    ["tomorrow", "Tomorrow", atNine(now, 1)],
-    ["week", "Next week", atNine(now, (8 - WEEKDAY_INDEX[wallClockOf(now).weekday]) % 7 || 7)],
+    ["hour", notificationsWording.text("notificationView.inOneHour"), new Date(now.getTime() + 3_600_000)],
+    ["tomorrow", notificationsWording.text("notificationView.tomorrow"), atNine(now, 1)],
+    ["week", notificationsWording.text("notificationView.nextWeek"), atNine(now, (8 - WEEKDAY_INDEX[wallClockOf(now).weekday]) % 7 || 7)],
   ];
   return choices.map(([key, label, until]) => ({
     key,

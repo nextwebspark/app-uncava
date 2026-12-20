@@ -35,7 +35,7 @@ export function ChartCard({
 }) {
   const relabel = useRelabel();
   const result = answer?.result ?? undefined;
-  const title = widget.title || (query ? relabel(defaultTitle(query, widget.options)) : "Chart");
+  const title = widget.title || (query ? relabel(defaultTitle(query, widget.options)) : dashboardsWording.text("chartCard.chart"));
   const caption = query ? relabel(optionSummary(query, widget.options)) : "";
   const fits = result?.allowedCharts.includes(widget.chart) ?? true;
 

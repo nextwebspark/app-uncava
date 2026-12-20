@@ -6,6 +6,7 @@ import { MentionChip } from "../../tasks/components/NoteBody";
 import { isSafeHref, mentionOf, noteExtensions, parseNoteMarkdown } from "../lib/noteMarkdown";
 import { NOTE_PROSE } from "../lib/noteProse";
 import { EvidenceFileChip, EvidencePicture } from "./NoteEvidence";
+import { notesWording } from "../wording";
 
 /** Every note is read with the evidence nodes: a consent answer's proof is an ordinary note on the person. */
 const SCHEMA = { evidence: true };
@@ -41,7 +42,7 @@ function renderNote(content: JSONContent) {
                 checked={Boolean(node.attrs.checked)}
                 readOnly
                 disabled
-                aria-label={node.attrs.checked ? "Done" : "Not done"}
+                aria-label={node.attrs.checked ? notesWording.text("noteRichText.done") : notesWording.text("noteRichText.notDone")}
                 className="accent-u-accent"
               />
             </label>

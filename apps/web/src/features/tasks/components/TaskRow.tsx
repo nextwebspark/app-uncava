@@ -8,6 +8,7 @@ import type { TaskResponse } from "../api/types";
 import { fromNoteLabel } from "../lib/linkedNote";
 import { taskKindOf } from "../lib/taskKinds";
 import { AutoPill, DueText } from "./TaskBits";
+import { tasksWording } from "../wording";
 
 /** The round tick a task is completed with — the same mark on the bar, the popover and every list. */
 export function TaskCheckbox({
@@ -26,7 +27,7 @@ export function TaskCheckbox({
       type="button"
       role="checkbox"
       aria-checked={completing}
-      aria-label={`Mark ${title} done`}
+      aria-label={tasksWording.text("taskRow.markTitleDone", { title })}
       disabled={completing}
       onClick={onComplete}
       className={cn(
@@ -60,7 +61,7 @@ export function OpenTaskRow({
   onShowNote?: (noteId: string) => void;
 }) {
   const { user } = useAuth();
-  const assigneeName = task.assignee.fullName ?? "Someone";
+  const assigneeName = task.assignee.fullName ?? tasksWording.text("taskRow.someone");
   const { note } = task;
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== " " || completing) return;
@@ -85,7 +86,7 @@ export function OpenTaskRow({
             </span>
             {task.source === "rule" && <AutoPill />}
             <span className="ms-auto flex-none text-meta font-medium text-u-text3 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
-              Edit
+              {tasksWording.text("taskRow.edit")}
             </span>
           </span>
           {task.detail && <span className="mt-0.5 block truncate text-note text-u-text3">{task.detail}</span>}
@@ -93,7 +94,7 @@ export function OpenTaskRow({
             <DueText dueAt={task.dueAt} className="font-mono text-meta font-semibold" />
             {task.dueAt && <span className="text-meta text-u-text3">·</span>}
             <Avatar id={task.assignee.userId} name={assigneeName} src={task.assignee.avatarUrl} size="xs" />
-            <span className="text-meta text-u-text2">{task.assignee.userId === user?.id ? "Me" : assigneeName}</span>
+            <span className="text-meta text-u-text2">{task.assignee.userId === user?.id ? tasksWording.text("taskRow.me") : assigneeName}</span>
           </span>
         </button>
         {note && onShowNote && (
@@ -134,10 +135,10 @@ export function DoneTaskRow({
           type="button"
           onClick={onReopen}
           disabled={reopening}
-          aria-label={`Reopen ${task.title}`}
+          aria-label={tasksWording.text("common.reopenTitle", { title: task.title })}
           className="flex-none text-meta font-medium text-u-accent opacity-0 transition-opacity hover:underline focus:opacity-100 group-hover:opacity-100 disabled:opacity-50"
         >
-          Reopen
+          {tasksWording.text("taskRow.reopen")}
         </button>
       )}
     </div>

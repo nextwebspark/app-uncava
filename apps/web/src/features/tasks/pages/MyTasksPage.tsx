@@ -6,7 +6,7 @@ import { tasksWording } from "../wording";
 export function MyTasksPage() {
   return (
     <>
-      <PageHeader title="My tasks" subtitle={tasksWording.text("myTasksPage.acrossEveryPositionYouWork")} />
+      <PageHeader title={tasksWording.text("common.myTasks")} subtitle={tasksWording.text("myTasksPage.acrossEveryPositionYouWork")} />
       <MyTasksCard page />
     </>
   );

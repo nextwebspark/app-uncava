@@ -6,6 +6,7 @@ import { cn } from "../../../lib/cn";
 import { messageFor } from "../../../lib/errorCodes";
 import { saveBlob } from "../../../lib/saveBlob";
 import { EVIDENCE_FILE_CLASS, EVIDENCE_PICTURE_CLASS, isEvidencePictureSrc, loadEvidence } from "../lib/noteEvidence";
+import { notesWording } from "../wording";
 
 /** One version of one document never changes, so a picture is read once while it is on screen. */
 const NOTE_EVIDENCE_KEY = (src: string) => ["note-evidence", src] as const;
@@ -38,7 +39,7 @@ export function EvidencePicture({ src, alt }: { src: string; alt: string }) {
   if (content.isError) {
     return (
       <span title={alt || undefined} className={cn(EVIDENCE_FILE_CLASS, "text-u-text3")}>
-        Picture unavailable
+        {notesWording.text("noteEvidence.pictureUnavailable")}
       </span>
     );
   }
@@ -59,7 +60,7 @@ export function EvidenceFileChip({ href, name }: { href: string; name: string })
     if (busy) return;
     setBusy(true);
     try {
-      saveBlob(await loadEvidence(href), name || "Evidence");
+      saveBlob(await loadEvidence(href), name || notesWording.text("noteEvidence.evidence"));
     } catch (error) {
       toast.error(messageFor(error));
     } finally {
@@ -76,7 +77,7 @@ export function EvidenceFileChip({ href, name }: { href: string; name: string })
       role="button"
       tabIndex={0}
       aria-disabled={busy || undefined}
-      title={`Download ${name}`}
+      title={notesWording.text("noteEvidence.downloadName", { name })}
       onClick={() => void download()}
       onKeyDown={handleKeyDown}
       className={cn(EVIDENCE_FILE_CLASS, "cursor-pointer hover:border-u-border-strong hover:text-u-text")}

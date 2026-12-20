@@ -43,7 +43,9 @@ export function SignatureMailboxNote() {
             onClick={() => connector.connect(provider)}
           >
             <MailboxProviderMark provider={provider} size={14} />
-            Connect {providerLabel(provider)}
+            {signaturesWording.text("signatureMailboxNote.connectProviderLabel", {
+              providerLabel: providerLabel(provider),
+            })}
           </Button>
         ))}
       >
@@ -72,11 +74,15 @@ export function SignatureMailboxNote() {
             onClick={() => connector.connect(connection.provider)}
           >
             <MailboxProviderMark provider={connection.provider} size={14} />
-            Reconnect {host}
+            {signaturesWording.text("signatureMailboxNote.reconnectHost", { host })}
           </Button>
         }
       >
-        <span className="block text-body font-medium text-u-text">Reconnect {connection.address} to send</span>
+        <span className="block text-body font-medium text-u-text">
+          {signaturesWording.text("signatureMailboxNote.reconnectAddressToSend", {
+            address: connection.address,
+          })}
+        </span>
         <span className="mt-0.5 block font-mono text-meta text-u-text3">
           {signaturesWording.text("signatureMailboxNote.stoppedLettingUncavaSendFrom", {
             host,
@@ -89,7 +95,9 @@ export function SignatureMailboxNote() {
   return (
     <Note icon={<MailboxProviderMark provider={connection.provider} size={16} />}>
       <span className="block text-body text-u-text">
-        Sending from <span className="font-medium">{connection.address}</span>
+        {signaturesWording.rich("signatureMailboxNote.sendingFrom", { address: connection.address }, {
+          span: (chunks) => <span className="font-medium">{chunks}</span>,
+        })}
       </span>
       <span className="mt-0.5 block font-mono text-meta text-u-text3">
         {signaturesWording.text("signatureMailboxNote.uncavaAddsTheSignatureBelow", {

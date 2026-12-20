@@ -39,8 +39,8 @@ export function TemplatePicker({
 }) {
   return (
     <Popover
-      label="Templates"
-      title="Templates"
+      label={emailTemplatesWording.text("templatePicker.templates")}
+      title={emailTemplatesWording.text("templatePicker.templates")}
       align="left"
       placement="auto"
       width={560}
@@ -50,7 +50,7 @@ export function TemplatePicker({
       trigger={() => (
         <>
           <Icon d={ICONS.fileText} size={13} />
-          Templates
+          {emailTemplatesWording.text("templatePicker.templates")}
         </>
       )}
     >
@@ -101,8 +101,8 @@ function TemplatePickerPanel({
           autoFocus
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search templates"
-          aria-label="Search templates"
+          placeholder={emailTemplatesWording.text("common.searchTemplates")}
+          aria-label={emailTemplatesWording.text("common.searchTemplates")}
           className="w-full rounded-u-control border border-u-border bg-u-surface px-2.5 py-1.5 text-note text-u-text outline-none focus:border-u-accent"
         />
       </div>
@@ -114,7 +114,7 @@ function TemplatePickerPanel({
             <p className="p-2 text-note text-u-text3">{messageFor(templates.error)}</p>
           ) : !templates.data ? (
             <p className="p-2 text-note text-u-text3" aria-busy="true">
-              Reading your templates…
+              {emailTemplatesWording.text("common.readingYourTemplates")}
             </p>
           ) : shown.length === 0 ? (
             <p className="p-2 text-note text-u-text3">
@@ -156,7 +156,7 @@ function TemplatePickerPanel({
             ))
           )}
         </div>
-        <div className="hidden min-h-0 min-w-0 flex-1 overflow-y-auto p-3 md:block" aria-label="Preview">
+        <div className="hidden min-h-0 min-w-0 flex-1 overflow-y-auto p-3 md:block" aria-label={emailTemplatesWording.text("templatePicker.preview")}>
           {highlighted ? (
             <TemplatePreview template={highlighted} tokens={tokens} />
           ) : (
@@ -166,10 +166,10 @@ function TemplatePickerPanel({
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-u-border p-2.5">
         <Button variant="secondary" size="xs" disabled={!canSaveCurrent} onClick={onSaveCurrent}>
-          Save as template
+          {emailTemplatesWording.text("common.saveAsTemplate")}
         </Button>
         <Link to="/settings/email-templates" className="ms-auto text-meta text-u-accent hover:underline">
-          Manage templates
+          {emailTemplatesWording.text("templatePicker.manageTemplates")}
         </Link>
       </div>
     </div>
@@ -189,8 +189,10 @@ function TemplatePreview({ template, tokens }: { template: EmailTemplate; tokens
         {values ? <FilledText text={template.plainBody} values={values} /> : template.plainBody}
       </p>
       <p className="font-mono text-meta text-u-text3">
-        {template.mine ? "Yours" : `${template.owner.fullName ?? "A colleague"}'s, shared`} · applied with its
-        formatting; a reply keeps its own subject
+        {emailTemplatesWording.text("templatePicker.ownerLine", {
+          owner: template.mine ? "mine" : template.owner.fullName ? "named" : "colleague",
+          name: template.owner.fullName ?? "",
+        })}
       </p>
     </div>
   );
@@ -214,8 +216,8 @@ function groupsOf(data: emailTemplatesApi.EmailTemplates | undefined, query: str
   const byId = new Map(data.templates.map((template) => [template.id, template]));
   const recent = data.recentlyUsed.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])).filter(matches);
   return [
-    { label: "Recently used", templates: recent },
-    { label: "Mine", templates: data.templates.filter((template) => template.mine).filter(matches) },
-    { label: "Shared", templates: data.templates.filter((template) => !template.mine).filter(matches) },
+    { label: emailTemplatesWording.text("templatePicker.recentlyUsed"), templates: recent },
+    { label: emailTemplatesWording.text("templatePicker.mine"), templates: data.templates.filter((template) => template.mine).filter(matches) },
+    { label: emailTemplatesWording.text("templatePicker.shared"), templates: data.templates.filter((template) => !template.mine).filter(matches) },
   ].filter((group) => group.templates.length > 0);
 }

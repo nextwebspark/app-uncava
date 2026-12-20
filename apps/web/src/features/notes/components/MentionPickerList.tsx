@@ -75,7 +75,7 @@ export function MentionPickerList({
       // Above the modal (100) the note is often typed in, below the toast (120), as `Popover` sits.
       className="fixed z-[110] flex flex-col rounded-u-chip border border-u-border-strong bg-u-surface p-1 shadow-u-e3"
     >
-      <ul role="listbox" aria-label="Mention someone on this position's team" className="min-h-0 max-h-64 overflow-y-auto">
+      <ul role="listbox" aria-label={notesWording.text("mentionPickerList.mentionSomeoneOnThisPositions")} className="min-h-0 max-h-64 overflow-y-auto">
         {options.map((option, index) => {
           const selected = index === active;
           const rowClass = cn(

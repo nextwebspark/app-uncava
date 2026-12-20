@@ -33,12 +33,12 @@ export function WorkspaceDashboardsPage() {
     staleTime: Infinity,
   });
   const open = (id: string) => setSearchParams({ [DASHBOARD_PARAM]: id });
-  const heading = <h1 className="sr-only">Dashboards</h1>;
+  const heading = <h1 className="sr-only">{dashboardsWording.text("workspaceDashboardsPage.dashboards")}</h1>;
   const dialog = naming && (
     <DashboardNameDialog
-      title="New dashboard"
+      title={dashboardsWording.text("common.newDashboard")}
       subtitle={dashboardsWording.text("workspaceDashboardsPage.onlyYouSeeItUntil")}
-      submitLabel="Create and add charts"
+      submitLabel={dashboardsWording.text("common.createAndAddCharts")}
       pending={create.isPending}
       onClose={() => setNaming(false)}
       onSubmit={(name) =>
@@ -67,7 +67,7 @@ export function WorkspaceDashboardsPage() {
         {heading}
         <EmptyState
           icon={<Icon d={ICONS.lock} size={24} />}
-          title="Couldn't load your dashboards"
+          title={dashboardsWording.text("workspaceDashboardsPage.couldntLoadYourDashboards")}
           body={dashboardsWording.text("workspaceDashboardsPage.youMayNoLongerHave")}
         />
       </div>
@@ -80,12 +80,12 @@ export function WorkspaceDashboardsPage() {
         {heading}
         <EmptyState
           icon={<Icon d={ICONS.dashboard} size={24} />}
-          title="No dashboards yet"
+          title={dashboardsWording.text("workspaceDashboardsPage.noDashboardsYet")}
           body={dashboardsWording.text("workspaceDashboardsPage.buildOneFromFiguresAcross")}
         >
           <Button onClick={() => setNaming(true)}>
             <Icon d={ICONS.plus} size={15} />
-            New dashboard
+            {dashboardsWording.text("common.newDashboard")}
           </Button>
         </EmptyState>
         {dialog}
@@ -123,7 +123,7 @@ function DashboardTabs({
   onNew: () => void;
 }) {
   return (
-    <nav aria-label="Your dashboards" className="flex items-end gap-1 overflow-x-auto">
+    <nav aria-label={dashboardsWording.text("common.yourDashboards")} className="flex items-end gap-1 overflow-x-auto">
       {dashboards.map((dashboard) => {
         const isActive = dashboard.id === activeId;
         return (
@@ -148,8 +148,8 @@ function DashboardTabs({
       })}
       <button
         type="button"
-        aria-label="New dashboard"
-        title="New dashboard"
+        aria-label={dashboardsWording.text("common.newDashboard")}
+        title={dashboardsWording.text("common.newDashboard")}
         onClick={onNew}
         className="mb-1 ml-1 grid size-8 flex-none place-items-center rounded-u-control text-u-text2 hover:bg-u-raised hover:text-u-accent"
       >

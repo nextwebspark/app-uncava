@@ -1,3 +1,4 @@
+import { tasksWording } from "../wording";
 /**
  * A note's @mentions. The body the server keeps carries them as tokens — `@[Full Name](user:<id>)` or
  * `@[team](team)` — and the server, not the name, decides who is told.
@@ -35,7 +36,7 @@ export function mentionToken(mention: Mention): string {
 /** What a note may hold as stored, its formatting and mention tokens included (`PersonNote.MAX_BODY`). */
 export const NOTE_MAX_STORED = 10000;
 
-export const NOTE_TOO_LONG = "Too long to save. Shorten it a little.";
+export const noteTooLong = () => tasksWording.text("mentions.noteTooLong");
 
 /** A body whose mentions are words again — for a note that is about to mention nobody. */
 export function withoutMentionTokens(body: string): string {

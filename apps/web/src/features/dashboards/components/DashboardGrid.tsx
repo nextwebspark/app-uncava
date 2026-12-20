@@ -169,10 +169,7 @@ export function DashboardGrid({
     height: Math.max(rows * rowStep - GRID_GAP_PX, 0),
     ...(canEdit && {
       backgroundColor: "color-mix(in srgb, var(--color-u-accent) 5%, transparent)",
-      backgroundImage: [
-        `linear-gradient(to right, transparent ${columnPx}px, var(--color-u-surface) ${columnPx}px)`,
-        `linear-gradient(to bottom, transparent ${GRID_ROW_PX}px, var(--color-u-surface) ${GRID_ROW_PX}px)`,
-      ].join(", "),
+      backgroundImage: gridLinesOf(columnPx),
       backgroundSize: `${columnStep}px 100%, 100% ${rowStep}px`,
     }),
   };
@@ -195,8 +192,8 @@ export function DashboardGrid({
             <div
               key={item.key}
               role={canEdit ? "group" : undefined}
-              aria-roledescription={canEdit ? "movable chart" : undefined}
-              aria-label={canEdit ? `${item.label} — drag to move, arrow keys to move, Shift + arrow keys to resize` : undefined}
+              aria-roledescription={canEdit ? dashboardsWording.text("dashboardGrid.movableChart") : undefined}
+              aria-label={canEdit ? dashboardsWording.text("dashboardGrid.chartHandle", { label: item.label }) : undefined}
               tabIndex={canEdit ? 0 : undefined}
               onPointerDown={(event) => begin(event, index, "move")}
               onPointerMove={track}
@@ -241,4 +238,12 @@ export function DashboardGrid({
       </div>
     </div>
   );
+}
+
+/** @untranslated CSS: the edit grid's column and row lines. */
+function gridLinesOf(columnPx: number): string {
+  return [
+    `linear-gradient(to right, transparent ${columnPx}px, var(--color-u-surface) ${columnPx}px)`,
+    `linear-gradient(to bottom, transparent ${GRID_ROW_PX}px, var(--color-u-surface) ${GRID_ROW_PX}px)`,
+  ].join(", ");
 }

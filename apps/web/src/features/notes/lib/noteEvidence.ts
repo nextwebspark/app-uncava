@@ -135,6 +135,10 @@ export const NoteEvidencePictureNode = Node.create<EvidencePictureOptions>({
 
 const FILE_TOKEN = new RegExp(`^\\[((?:\\\\.|[^\\\\\\]\\n])+)\\]\\((${CONTENT_PATH})\\)`, "i");
 const SVG = "http://www.w3.org/2000/svg";
+/** @untranslated An SVG element\'s namespaced tag name. */
+const SVG_TAG = `${SVG} svg`;
+/** @untranslated An SVG element\'s namespaced tag name. */
+const PATH_TAG = `${SVG} path`;
 
 /**
  * A file proving a consent answer, drawn as a chip and kept as the Markdown link `[name](…/content)`. A link to
@@ -160,7 +164,7 @@ export const NoteEvidenceFileNode = Node.create({
     "span",
     { "data-evidence-file": "", "data-href": node.attrs.href, class: EVIDENCE_FILE_CLASS },
     [
-      `${SVG} svg`,
+      SVG_TAG,
       {
         viewBox: "0 0 24 24",
         width: "12",
@@ -172,7 +176,7 @@ export const NoteEvidenceFileNode = Node.create({
         "stroke-linejoin": "round",
         "aria-hidden": "true",
       },
-      [`${SVG} path`, { d: ICONS.paperclip }],
+      [PATH_TAG, { d: ICONS.paperclip }],
     ],
     ["span", { class: "truncate" }, String(node.attrs.name ?? "")],
   ],
