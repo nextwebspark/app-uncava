@@ -13,7 +13,7 @@
         "publicapi :: api",
         "strategy :: api",
         "triagecompany :: api",
-        "universe :: api",
+        "companyuniverse :: api",
         "workspace :: api"
 })
 package app.lightmove.api.assistant;

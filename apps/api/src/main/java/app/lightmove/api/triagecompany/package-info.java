@@ -7,7 +7,7 @@
         "customcolumn :: api",
         "project :: api",
         "strategy :: api",
-        "universe :: api"
+        "companyuniverse :: api"
 })
 package app.lightmove.api.triagecompany;
 

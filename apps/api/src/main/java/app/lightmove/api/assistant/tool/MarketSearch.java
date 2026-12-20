@@ -1,11 +1,11 @@
 package app.lightmove.api.assistant.tool;
 
 import app.lightmove.api.core.config.LightMoveProperties;
-import app.lightmove.api.universe.constant.CompanySortField;
+import app.lightmove.api.companyuniverse.constant.CompanySortField;
 import app.lightmove.api.core.constant.SortDirection;
-import app.lightmove.api.universe.model.CompanyScope;
-import app.lightmove.api.universe.service.ApolloCompanyQueryService;
-import app.lightmove.api.universe.service.UniverseFacets;
+import app.lightmove.api.companyuniverse.model.CompanyScope;
+import app.lightmove.api.companyuniverse.service.ApolloCompanyQueryService;
+import app.lightmove.api.companyuniverse.service.UniverseFacets;
 import org.springframework.stereotype.Component;
 
 /** One capped, counted read of the company universe, and the vocabulary it has to be asked in. */

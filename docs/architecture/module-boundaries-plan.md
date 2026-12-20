@@ -47,7 +47,7 @@ The layers, each step's commit and the rules that now fail the build are in [`mo
 
 - **Cycles broken first, enforcement last,** so strict `verify()` ran with no allow-list and no baseline.
   The 8-package cycle came apart through six behaviour-identical changes: shared types moved down into `core`; the
-  Apollo company universe extracted into its own `universe` module; membership moved into `core.security`; project
+  Apollo company universe extracted into its own `companyuniverse` module; membership moved into `core.security`; project
   access checks moved into `project`; ports (`AuthResponseAssembler`, `WorkspaceNames`, `WorkspaceDateTimeDefaults`)
   and one synchronous event (`ProjectCreated`) replaced the upward calls.
 - **Facades** (`ProjectLookup`, `ClientLookup`, `WorkspaceLookup`) replaced the cross-module repository imports.

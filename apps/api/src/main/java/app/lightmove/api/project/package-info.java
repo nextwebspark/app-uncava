@@ -1,5 +1,5 @@
 @ApplicationModule(allowedDependencies = {
-        "universe :: api",
+        "companyuniverse :: api",
         "workspace :: api"
 })
 package app.lightmove.api.project;

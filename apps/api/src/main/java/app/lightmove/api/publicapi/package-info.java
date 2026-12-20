@@ -5,7 +5,7 @@
         "project :: api",
         "task :: api",
         "triagecompany :: api",
-        "universe :: api"
+        "companyuniverse :: api"
 })
 package app.lightmove.api.publicapi;
 

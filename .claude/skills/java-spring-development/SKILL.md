@@ -213,7 +213,7 @@ are load-bearing.**
 `strategy` is the *market* side: finding companies. It owns the mandate's saved filter and the searches
 saved beside it. The universe it searches — the reads over `app_lm_apollo_companies` and the vocabulary a
 search is expressed in (`EmployeeBand`, `RevenueBand`, the sector taxonomy, the market segments, the facet
-counts, the sort allowlist) — is its own module, `universe`, which `workspace` and `project` read too. A band
+counts, the sort allowlist) — is its own module, `companyuniverse`, which `workspace` and `project` read too. A band
 is a way of asking the market a question, not a property of any one mandate, so none of it belongs to a project. `triagecompany` is the *mapping* side and holds one
 thing: the project↔company row and its stage (`IN_UNIVERSE` / `SHORTLISTED` / `DECLINED`), stored as a
 write-time snapshot rather than a foreign key because the Apollo pipeline reloads its table wholesale.
@@ -259,7 +259,7 @@ naming it `triagecompany` does not.
 Feature→feature seams are sanctioned in one direction only, and all of them are a public service
 method plus the records it returns — never another feature's internals:
 
-- `triagecompany`'s `TriageCompanyService` calls `universe`'s `ApolloCompanyQueryService` to resolve
+- `triagecompany`'s `TriageCompanyService` calls `companyuniverse`'s `ApolloCompanyQueryService` to resolve
   a company snapshot at write time, and `StrategyService.scopeOf` to resolve the saved filter behind
   `POST …/triage/from-filter`. Reads that must run the reverse way are the exception below: the Strategy
   search excludes a project's already-triaged companies, so they stop reappearing once filed. That's

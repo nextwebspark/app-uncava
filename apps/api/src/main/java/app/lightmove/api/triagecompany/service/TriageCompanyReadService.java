@@ -28,7 +28,7 @@ import app.lightmove.api.triagecompany.model.TriageCompanyLogo;
 import app.lightmove.api.triagecompany.model.TriageCompanyMatches;
 import app.lightmove.api.triagecompany.repository.SearchMatchedCompany;
 import app.lightmove.api.triagecompany.repository.TriageCompanyRepository;
-import app.lightmove.api.universe.service.ApolloCompanyQueryService;
+import app.lightmove.api.companyuniverse.service.ApolloCompanyQueryService;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;

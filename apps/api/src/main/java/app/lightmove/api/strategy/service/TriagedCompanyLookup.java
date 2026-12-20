@@ -1,6 +1,6 @@
 package app.lightmove.api.strategy.service;
 
-import app.lightmove.api.universe.model.CompanyExclusion;
+import app.lightmove.api.companyuniverse.model.CompanyExclusion;
 import java.util.UUID;
 import org.springframework.modulith.NamedInterface;
 

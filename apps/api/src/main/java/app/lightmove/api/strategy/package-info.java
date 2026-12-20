@@ -7,7 +7,7 @@
  */
 @ApplicationModule(allowedDependencies = {
         "project :: api",
-        "universe :: api"
+        "companyuniverse :: api"
 })
 package app.lightmove.api.strategy;
 
