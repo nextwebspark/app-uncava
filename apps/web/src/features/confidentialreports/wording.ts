@@ -948,7 +948,7 @@ export const confidentialReportsWording = defineWording(
     "common.lastPage": { kind: "control", area: "Shared", text: "Last page" },
     "standardPreview.yourConsultant": { kind: "control", area: "Standard preview", text: "Your consultant" },
     "standardPreview.preparedWithUncava": { kind: "control", area: "Standard preview", text: "Prepared with Uncava" },
-    "standardPreview.caption": { kind: "control", area: "Standard preview", text: "{caption}, drawn small" },
+    "standardPreview.pageDrawnSmall": { kind: "control", area: "Standard preview", text: "{caption}, drawn small" },
     "templateChoiceBlock.keepWhichLayout": {
       kind: "control",
       area: "Template choice block",
@@ -1370,7 +1370,7 @@ export const confidentialReportsWording = defineWording(
       area: "Standard branding page",
       text: "Show Prepared with Uncava on the last page",
     },
-    "standardBrandingPage.showPreparedWithUncavaOnThe": {
+    "standardBrandingPage.showPreparedWithUncavaLabel": {
       kind: "control",
       area: "Standard branding page",
       text: "Show “Prepared with Uncava” on the last page",

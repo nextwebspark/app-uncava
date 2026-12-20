@@ -96,7 +96,7 @@ function Page({ caption, children }: { caption: string; children: ReactNode }) {
   return (
     <figure className="m-0 flex flex-col items-center gap-1.5">
       <div
-        aria-label={confidentialReportsWording.text("standardPreview.caption", { caption })}
+        aria-label={confidentialReportsWording.text("standardPreview.pageDrawnSmall", { caption })}
         role="img"
         className="h-[212px] w-[150px] overflow-hidden rounded-sm shadow-u-e2"
       >

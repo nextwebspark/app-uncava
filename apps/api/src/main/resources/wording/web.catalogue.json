@@ -14813,18 +14813,18 @@
       "text": "Save branding"
     },
     {
+      "key": "confidentialReports.standardBrandingPage.showPreparedWithUncavaLabel",
+      "page": "Confidential reports",
+      "area": "Standard branding page",
+      "kind": "control",
+      "text": "Show “Prepared with Uncava” on the last page"
+    },
+    {
       "key": "confidentialReports.standardBrandingPage.showPreparedWithUncavaOn",
       "page": "Confidential reports",
       "area": "Standard branding page",
       "kind": "control",
       "text": "Show Prepared with Uncava on the last page"
-    },
-    {
-      "key": "confidentialReports.standardBrandingPage.showPreparedWithUncavaOnThe",
-      "page": "Confidential reports",
-      "area": "Standard branding page",
-      "kind": "control",
-      "text": "Show “Prepared with Uncava” on the last page"
     },
     {
       "key": "confidentialReports.standardBrandingPage.standard",
@@ -14918,13 +14918,6 @@
       "text": "Capital markets"
     },
     {
-      "key": "confidentialReports.standardPreview.caption",
-      "page": "Confidential reports",
-      "area": "Standard preview",
-      "kind": "control",
-      "text": "{caption}, drawn small"
-    },
-    {
       "key": "confidentialReports.standardPreview.changeManagement",
       "page": "Confidential reports",
       "area": "Standard preview",
@@ -14937,6 +14930,13 @@
       "area": "Standard preview",
       "kind": "control",
       "text": "Cover"
+    },
+    {
+      "key": "confidentialReports.standardPreview.pageDrawnSmall",
+      "page": "Confidential reports",
+      "area": "Standard preview",
+      "kind": "control",
+      "text": "{caption}, drawn small"
     },
     {
       "key": "confidentialReports.standardPreview.preparedBy",
