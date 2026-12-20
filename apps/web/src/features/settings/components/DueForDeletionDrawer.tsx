@@ -50,8 +50,8 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
     mutationFn: () => dataRetentionApi.keepDue(chosen.map((person) => person.personId)),
     onSuccess: ({ kept }) => {
       settle();
-      toast(settingsWording.text("dueForDeletionDrawer.keptForAnotherMonthsToast", {
-        peopleCount: peopleCount(kept),
+      toast(settingsWording.text("dueForDeletionDrawer.peopleKeptForAnotherMonthsToast", {
+        count: kept,
         savedMonths,
       }));
     },
@@ -120,7 +120,7 @@ export function DueForDeletionDrawer({ savedMonths, onClose }: { savedMonths: nu
             size="sm"
             disabled={chosen.length === 0}
             loading={keep.isPending}
-            title={settingsWording.text("dueForDeletionDrawer.keepForAnotherSavedMonthsMonths", { savedMonths })}
+            title={settingsWording.text("dueForDeletionDrawer.keepForAnotherMonths", { savedMonths })}
             onClick={() => keep.mutate()}
           >
             {settingsWording.text("dueForDeletionDrawer.keep")}

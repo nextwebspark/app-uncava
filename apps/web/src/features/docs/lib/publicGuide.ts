@@ -1,3 +1,4 @@
+/** @untranslated The guides' own heading, which the English markdown they are written in spells. */
 const MAINTAINERS_HEADING = "\n## For Uncava maintainers";
 const DOCUMENTED_ORIGIN = "https://beta.uncava.com";
 

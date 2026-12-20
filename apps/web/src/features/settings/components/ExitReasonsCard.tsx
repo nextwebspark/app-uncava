@@ -101,7 +101,7 @@ export function ExitReasonsCard({ catalog, isAdmin }: { catalog: PipelineCatalog
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-body font-semibold text-u-text">
-          {settingsWording.text("exitReasonsCard.reasonsForLeavingTheProcess2")}
+          {settingsWording.text("exitReasonsCard.reasonsForLeavingTheProcess")}
         </span>
         {!isAdmin && (
           <span className="rounded bg-u-surface px-1.5 py-px font-mono text-meta font-medium text-u-text3">

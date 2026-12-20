@@ -7911,6 +7911,13 @@
       "text": "Close a menu, dialog or panel"
     },
     {
+      "key": "help.helpPanel.cmdEnterCtrlEnter",
+      "page": "Help",
+      "area": "Help panel",
+      "kind": "control",
+      "text": "⌘ Enter / Ctrl Enter"
+    },
+    {
       "key": "help.helpPanel.contactSupport",
       "page": "Help",
       "area": "Help panel",
@@ -11551,6 +11558,20 @@
       "text": "Adds companies from the market to a position, sets their custom columns and moves their stage. Ticks companies:read too."
     },
     {
+      "key": "settings.apiKeys.createdByOn",
+      "page": "Settings",
+      "area": "API keys",
+      "kind": "control",
+      "text": "created {date} by {name}"
+    },
+    {
+      "key": "settings.apiKeys.createdOn",
+      "page": "Settings",
+      "area": "API keys",
+      "kind": "control",
+      "text": "created {date}"
+    },
+    {
       "key": "settings.apiKeys.documentsReadNote",
       "page": "Settings",
       "area": "Api keys",
@@ -11572,11 +11593,25 @@
       "text": "Expired"
     },
     {
-      "key": "settings.apiKeys.expiresInDaysDays",
+      "key": "settings.apiKeys.expiredOn",
       "page": "Settings",
       "area": "API keys",
       "kind": "control",
-      "text": "Expires in {days} {days, plural, one {day} other {days}}"
+      "text": "expired {date}"
+    },
+    {
+      "key": "settings.apiKeys.expiresInDays",
+      "page": "Settings",
+      "area": "API keys",
+      "kind": "control",
+      "text": "Expires in {days, plural, one {# day} other {# days}}"
+    },
+    {
+      "key": "settings.apiKeys.expiresOn",
+      "page": "Settings",
+      "area": "API keys",
+      "kind": "control",
+      "text": "expires {date}"
     },
     {
       "key": "settings.apiKeys.in180Days",
@@ -11607,11 +11642,18 @@
       "text": "In 90 days"
     },
     {
-      "key": "settings.apiKeys.lastUsedTimeAgoValue",
+      "key": "settings.apiKeys.lastUsed",
       "page": "Settings",
       "area": "API keys",
       "kind": "control",
-      "text": "Last used {timeAgo}{value}"
+      "text": "Last used {timeAgo}"
+    },
+    {
+      "key": "settings.apiKeys.lastUsedFrom",
+      "page": "Settings",
+      "area": "API keys",
+      "kind": "control",
+      "text": "Last used {timeAgo} from {ip}"
     },
     {
       "key": "settings.apiKeys.letsAnAiAgentUse",
@@ -11684,6 +11726,20 @@
       "text": "Revoked"
     },
     {
+      "key": "settings.apiKeys.revokedByOn",
+      "page": "Settings",
+      "area": "API keys",
+      "kind": "control",
+      "text": "revoked {date} by {name}"
+    },
+    {
+      "key": "settings.apiKeys.revokedOn",
+      "page": "Settings",
+      "area": "API keys",
+      "kind": "control",
+      "text": "revoked {date}"
+    },
+    {
       "key": "settings.apiKeys.tasksReadNote",
       "page": "Settings",
       "area": "Api keys",
@@ -11747,6 +11803,13 @@
       "text": "Data requests"
     },
     {
+      "key": "settings.auditLogPanel.event",
+      "page": "Settings",
+      "area": "Audit log panel",
+      "kind": "control",
+      "text": "Event"
+    },
+    {
       "key": "settings.auditLogPanel.exportCsv",
       "page": "Settings",
       "area": "Audit log panel",
@@ -11782,6 +11845,13 @@
       "text": "From"
     },
     {
+      "key": "settings.auditLogPanel.ipAddress",
+      "page": "Settings",
+      "area": "Audit log panel",
+      "kind": "control",
+      "text": "IP address"
+    },
+    {
       "key": "settings.auditLogPanel.loadMore",
       "page": "Settings",
       "area": "Audit log panel",
@@ -11794,6 +11864,13 @@
       "area": "Audit log panel",
       "kind": "control",
       "text": "Members & access"
+    },
+    {
+      "key": "settings.auditLogPanel.nameRemoved",
+      "page": "Settings",
+      "area": "Audit log panel",
+      "kind": "control",
+      "text": "{name} (removed)"
     },
     {
       "key": "settings.auditLogPanel.noActivityMatchesTheseFilters",
@@ -11822,6 +11899,13 @@
       "area": "Audit log panel",
       "kind": "control",
       "text": "Person"
+    },
+    {
+      "key": "settings.auditLogPanel.position",
+      "page": "Settings",
+      "area": "Audit log panel",
+      "kind": "control",
+      "text": "Position"
     },
     {
       "key": "settings.auditLogPanel.removed",
@@ -11866,6 +11950,13 @@
       "text": "Succeeded"
     },
     {
+      "key": "settings.auditLogPanel.time",
+      "page": "Settings",
+      "area": "Audit log panel",
+      "kind": "control",
+      "text": "Time"
+    },
+    {
       "key": "settings.auditLogPanel.to",
       "page": "Settings",
       "area": "Audit log panel",
@@ -11873,7 +11964,7 @@
       "text": "to"
     },
     {
-      "key": "settings.auditLogPanel.to2",
+      "key": "settings.auditLogPanel.toDay",
       "page": "Settings",
       "area": "Audit log panel",
       "kind": "control",
@@ -11957,13 +12048,6 @@
       "text": "Add your firm's legal name and privacy contact to send privacy notices."
     },
     {
-      "key": "settings.candidatePrivacyCard.afterWeAskAgain30",
-      "page": "Settings",
-      "area": "Candidate privacy card",
-      "kind": "control",
-      "text": "after. We ask again 30 days before all-roles consent ends."
-    },
-    {
       "key": "settings.candidatePrivacyCard.aLinkToTheNotice",
       "page": "Settings",
       "area": "Candidate privacy card",
@@ -11990,6 +12074,13 @@
       "area": "Candidate privacy card",
       "kind": "control",
       "text": "Consent for all roles lasts"
+    },
+    {
+      "key": "settings.candidatePrivacyCard.consentLastsMonths",
+      "page": "Settings",
+      "area": "Candidate privacy card",
+      "kind": "description",
+      "text": "Consent for all roles lasts {months} months from their last yes; for one role, while it is open and 12 months after. We ask again 30 days before all-roles consent ends."
     },
     {
       "key": "settings.candidatePrivacyCard.consentRegister",
@@ -12251,11 +12342,11 @@
       "text": "Audit log"
     },
     {
-      "key": "settings.common.checkingWithShort",
+      "key": "settings.common.checkingWithProvider",
       "page": "Settings",
       "area": "Shared",
       "kind": "control",
-      "text": "Checking with {short}…"
+      "text": "Checking with {provider}…"
     },
     {
       "key": "settings.common.chooseAnotherStatus",
@@ -12270,6 +12361,13 @@
       "area": "Shared",
       "kind": "control",
       "text": "Code from your app, or a recovery code"
+    },
+    {
+      "key": "settings.common.copyRedirectUri",
+      "page": "Settings",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Copy redirect URI"
     },
     {
       "key": "settings.common.createKey",
@@ -12305,13 +12403,6 @@
       "area": "Shared",
       "kind": "control",
       "text": "Date & time"
-    },
-    {
-      "key": "settings.common.days",
-      "page": "Settings",
-      "area": "Shared",
-      "kind": "control",
-      "text": "{days, plural, one {1 day} other {{days} days}}"
     },
     {
       "key": "settings.common.defaultDue",
@@ -12454,13 +12545,6 @@
       "text": "the workspace"
     },
     {
-      "key": "settings.common.thisWorkspace",
-      "page": "Settings",
-      "area": "Shared",
-      "kind": "control",
-      "text": "this workspace"
-    },
-    {
       "key": "settings.common.timeFormat",
       "page": "Settings",
       "area": "Shared",
@@ -12529,13 +12613,6 @@
       "area": "Copyable value",
       "kind": "control",
       "text": "Copy"
-    },
-    {
-      "key": "settings.copyableValue.copyCharAtWhat",
-      "page": "Settings",
-      "area": "Copyable value",
-      "kind": "control",
-      "text": "Copy {charAt}{what}"
     },
     {
       "key": "settings.copyableValue.couldntCopySelectItAndToast",
@@ -12615,18 +12692,32 @@
       "text": "Personal data"
     },
     {
-      "key": "settings.createApiKeyModal.readOnlyThisKeyNeverReaches",
+      "key": "settings.createApiKeyModal.personalKeyAgentCanDoTheSame",
       "page": "Settings",
       "area": "Create API key modal",
-      "kind": "control",
-      "text": "{readOnly}This key never reaches more than you can do in Uncava today; lose access to a position and so does the key."
+      "kind": "description",
+      "text": "An AI agent holding it can do the same, so keep it out of shared prompts and repositories."
     },
     {
-      "key": "settings.createApiKeyModal.readOnlyThisKeyReachesEvery",
+      "key": "settings.createApiKeyModal.personalKeyChangesAsYou",
+      "page": "Settings",
+      "area": "Create API key modal",
+      "kind": "description",
+      "text": "It changes data as you, and only where an admin allows changes through keys."
+    },
+    {
+      "key": "settings.createApiKeyModal.personalKeyNeverReachesMore",
+      "page": "Settings",
+      "area": "Create API key modal",
+      "kind": "description",
+      "text": "This key never reaches more than you can do in Uncava today; lose access to a position and so does the key."
+    },
+    {
+      "key": "settings.createApiKeyModal.readOnly",
       "page": "Settings",
       "area": "Create API key modal",
       "kind": "control",
-      "text": "{readOnly}This key reaches every position in {workspaceName}, including the ones you are not on."
+      "text": "Read-only."
     },
     {
       "key": "settings.createApiKeyModal.stopsWorkingOnCreateA",
@@ -12646,7 +12737,7 @@
       "key": "settings.createApiKeyModal.whatItCanDo",
       "page": "Settings",
       "area": "Create API key modal",
-      "kind": "dialog",
+      "kind": "control",
       "text": "What it can do"
     },
     {
@@ -12655,6 +12746,27 @@
       "area": "Create API key modal",
       "kind": "help",
       "text": "What will use it, so whoever revokes it later knows what stops."
+    },
+    {
+      "key": "settings.createApiKeyModal.workspaceKeyAgentCanDoTheSame",
+      "page": "Settings",
+      "area": "Create API key modal",
+      "kind": "description",
+      "text": "An AI agent holding it can do the same."
+    },
+    {
+      "key": "settings.createApiKeyModal.workspaceKeyChangesAsItsOwnAccount",
+      "page": "Settings",
+      "area": "Create API key modal",
+      "kind": "description",
+      "text": "Its changes are made as its own account, named after the key, and only where an admin allows changes through keys; opening a position or changing a task needs it to name the member it acts for."
+    },
+    {
+      "key": "settings.createApiKeyModal.workspaceKeyReachesEveryPosition",
+      "page": "Settings",
+      "area": "Create API key modal",
+      "kind": "description",
+      "text": "This key reaches every position in {workspaceName}, including the ones you are not on."
     },
     {
       "key": "settings.createApiKeyModal.yoursReadsOnlyThePositions",
@@ -12671,24 +12783,17 @@
       "text": "Added"
     },
     {
-      "key": "settings.dataRetention.addedOverMonthsPhraseAgoNever",
-      "page": "Settings",
-      "area": "Data retention",
-      "kind": "control",
-      "text": "Added over {monthsPhrase} ago, never contacted, no consent, and on no live position."
-    },
-    {
       "key": "settings.dataRetention.addedToAPosition",
       "page": "Settings",
       "area": "Data retention",
-      "kind": "description",
+      "kind": "control",
       "text": "Added to a position"
     },
     {
       "key": "settings.dataRetention.addedToASequence",
       "page": "Settings",
       "area": "Data retention",
-      "kind": "description",
+      "kind": "control",
       "text": "Added to a sequence"
     },
     {
@@ -12727,6 +12832,13 @@
       "text": "Candidates are now kept for {months} months untouched"
     },
     {
+      "key": "settings.dataRetention.candidatesDeleted",
+      "page": "Settings",
+      "area": "Data retention",
+      "kind": "control",
+      "text": "{erased, plural, one {# candidate deleted permanently} other {# candidates deleted permanently}}"
+    },
+    {
       "key": "settings.dataRetention.consentClocksNote",
       "page": "Settings",
       "area": "Data retention",
@@ -12748,39 +12860,32 @@
       "text": "Contacts edited"
     },
     {
-      "key": "settings.dataRetention.count",
+      "key": "settings.dataRetention.deleteCandidatesTitle",
       "page": "Settings",
       "area": "Data retention",
       "kind": "control",
-      "text": "{count, plural, one {Delete 1 never-contacted candidate permanently?} other {Delete {count} never-contacted candidates permanently?}}"
+      "text": "{count, plural, one {Delete # candidate permanently?} other {Delete # candidates permanently?}}"
     },
     {
-      "key": "settings.dataRetention.countPluralOneDeleteCandidatePermanentlyOtherDeleteCountCandidatesPermanently",
+      "key": "settings.dataRetention.deletedAndLeft",
       "page": "Settings",
       "area": "Data retention",
-      "kind": "control",
-      "text": "{count, plural, one {Delete 1 candidate permanently?} other {Delete {count} candidates permanently?}}"
+      "kind": "toast",
+      "text": "{deleted} · {left}"
     },
     {
-      "key": "settings.dataRetention.countPluralOneEntryOtherCountEntries",
+      "key": "settings.dataRetention.deletedAndLeftKept",
       "page": "Settings",
       "area": "Data retention",
-      "kind": "control",
-      "text": "{count, plural, one {1 entry} other {{count} entries}}"
+      "kind": "toast",
+      "text": "{deleted} · {left} kept"
     },
     {
-      "key": "settings.dataRetention.countPluralOnePersonOtherCountPeople",
+      "key": "settings.dataRetention.deleteNeverContactedTitle",
       "page": "Settings",
       "area": "Data retention",
       "kind": "control",
-      "text": "{count, plural, one {1 person} other {{count} people}}"
-    },
-    {
-      "key": "settings.dataRetention.countPluralOnePositionNoneLiveOtherCountPositionsNoneLive",
-      "page": "Settings",
-      "area": "Data retention",
-      "kind": "control",
-      "text": "{count, plural, one {1 position, none live} other {{count} positions, none live}}"
+      "text": "{count, plural, one {Delete # never-contacted candidate permanently?} other {Delete # never-contacted candidates permanently?}}"
     },
     {
       "key": "settings.dataRetention.documentAdded",
@@ -12818,25 +12923,25 @@
       "text": "Email sent"
     },
     {
-      "key": "settings.dataRetention.erased",
+      "key": "settings.dataRetention.entries",
       "page": "Settings",
       "area": "Data retention",
       "kind": "control",
-      "text": "{erased, plural, one {1 candidate deleted permanently} other {{erased} candidates deleted permanently}}"
+      "text": "{count, plural, one {# entry} other {# entries}}"
     },
     {
-      "key": "settings.dataRetention.erased2",
+      "key": "settings.dataRetention.erased",
       "page": "Settings",
       "area": "Data retention",
       "kind": "control",
       "text": "Erased"
     },
     {
-      "key": "settings.dataRetention.expiresInDaysDays",
+      "key": "settings.dataRetention.expiresInDays",
       "page": "Settings",
       "area": "Data retention",
       "kind": "control",
-      "text": "expires in {days} {days, plural, one {day} other {days}}"
+      "text": "expires in {days, plural, one {# day} other {# days}}"
     },
     {
       "key": "settings.dataRetention.expiresWithinADay",
@@ -12849,7 +12954,7 @@
       "key": "settings.dataRetention.keptByAnAdmin",
       "page": "Settings",
       "area": "Data retention",
-      "kind": "description",
+      "kind": "control",
       "text": "Kept by an admin"
     },
     {
@@ -12860,18 +12965,11 @@
       "text": "LinkedIn"
     },
     {
-      "key": "settings.dataRetention.matchToday",
+      "key": "settings.dataRetention.neverContactedDescription",
       "page": "Settings",
       "area": "Data retention",
       "kind": "description",
-      "text": "{peopleCount} match today."
-    },
-    {
-      "key": "settings.dataRetention.months",
-      "page": "Settings",
-      "area": "Data retention",
-      "kind": "control",
-      "text": "{months, plural, one {1 month} other {{months} months}}"
+      "text": "Added over {months, plural, one {# month} other {# months}} ago, never contacted, no consent, and on no live position."
     },
     {
       "key": "settings.dataRetention.neverDelete",
@@ -12972,11 +13070,53 @@
       "text": "Paste a LinkedIn profile link, such as linkedin.com/in/name"
     },
     {
-      "key": "settings.dataRetention.peopleCountStillBeingEmailedKept",
+      "key": "settings.dataRetention.people",
+      "page": "Settings",
+      "area": "Data retention",
+      "kind": "control",
+      "text": "{count, plural, one {# person} other {# people}}"
+    },
+    {
+      "key": "settings.dataRetention.peopleMatchToday",
       "page": "Settings",
       "area": "Data retention",
       "kind": "description",
-      "text": "{peopleCount} still being emailed, kept"
+      "text": "{count, plural, one {# person match today.} other {# people match today.}}"
+    },
+    {
+      "key": "settings.dataRetention.peopleNoLongerDue",
+      "page": "Settings",
+      "area": "Data retention",
+      "kind": "description",
+      "text": "{count, plural, one {# person no longer due} other {# people no longer due}}"
+    },
+    {
+      "key": "settings.dataRetention.peopleStillBeingEmailed",
+      "page": "Settings",
+      "area": "Data retention",
+      "kind": "description",
+      "text": "{count, plural, one {# person still being emailed} other {# people still being emailed}}"
+    },
+    {
+      "key": "settings.dataRetention.peopleStillBeingEmailedKept",
+      "page": "Settings",
+      "area": "Data retention",
+      "kind": "description",
+      "text": "{count, plural, one {# person still being emailed, kept} other {# people still being emailed, kept}}"
+    },
+    {
+      "key": "settings.dataRetention.peopleStillMatch",
+      "page": "Settings",
+      "area": "Data retention",
+      "kind": "description",
+      "text": "{count, plural, one {# person still match} other {# people still match}}"
+    },
+    {
+      "key": "settings.dataRetention.positionsNoneLive",
+      "page": "Settings",
+      "area": "Data retention",
+      "kind": "control",
+      "text": "{count, plural, one {# position, none live} other {# positions, none live}}"
     },
     {
       "key": "settings.dataRetention.profileEdited",
@@ -12996,7 +13136,7 @@
       "key": "settings.dataRetention.removedFromAPosition",
       "page": "Settings",
       "area": "Data retention",
-      "kind": "description",
+      "kind": "control",
       "text": "Removed from a position"
     },
     {
@@ -13094,7 +13234,7 @@
       "key": "settings.dateTimeOptions.alaskaUnitedStatesUsa",
       "page": "Settings",
       "area": "Date time options",
-      "kind": "description",
+      "kind": "control",
       "text": "Alaska United States USA"
     },
     {
@@ -13171,7 +13311,7 @@
       "key": "settings.dateTimeOptions.hawaiiUnitedStatesUsa",
       "page": "Settings",
       "area": "Date time options",
-      "kind": "description",
+      "kind": "control",
       "text": "Hawaii United States USA"
     },
     {
@@ -13304,7 +13444,7 @@
       "key": "settings.dateTimeOptions.saudiArabiaKsaDammam",
       "page": "Settings",
       "area": "Date time options",
-      "kind": "description",
+      "kind": "control",
       "text": "Saudi Arabia KSA Dammam"
     },
     {
@@ -13346,14 +13486,14 @@
       "key": "settings.dateTimeOptions.unitedArabEmiratesUaeSharjah",
       "page": "Settings",
       "area": "Date time options",
-      "kind": "description",
+      "kind": "control",
       "text": "United Arab Emirates UAE Sharjah"
     },
     {
       "key": "settings.dateTimeOptions.unitedKingdomUkBritainEngland",
       "page": "Settings",
       "area": "Date time options",
-      "kind": "description",
+      "kind": "control",
       "text": "United Kingdom UK Britain England"
     },
     {
@@ -13574,18 +13714,11 @@
       "text": "Keep"
     },
     {
-      "key": "settings.dueForDeletionDrawer.keepForAnotherSavedMonthsMonths",
+      "key": "settings.dueForDeletionDrawer.keepForAnotherMonths",
       "page": "Settings",
       "area": "Due for deletion drawer",
       "kind": "control",
       "text": "Keep for another {savedMonths} months from today"
-    },
-    {
-      "key": "settings.dueForDeletionDrawer.keptForAnotherMonthsToast",
-      "page": "Settings",
-      "area": "Due for deletion drawer",
-      "kind": "toast",
-      "text": "{peopleCount} kept for another {savedMonths} months"
     },
     {
       "key": "settings.dueForDeletionDrawer.nobodyIsDueForDeletion",
@@ -13600,6 +13733,13 @@
       "area": "Due for deletion drawer",
       "kind": "control",
       "text": "No owner"
+    },
+    {
+      "key": "settings.dueForDeletionDrawer.peopleKeptForAnotherMonthsToast",
+      "page": "Settings",
+      "area": "Due for deletion drawer",
+      "kind": "toast",
+      "text": "{count, plural, one {# person kept for another {savedMonths} months} other {# people kept for another {savedMonths} months}}"
     },
     {
       "key": "settings.dueForDeletionDrawer.selected",
@@ -13642,6 +13782,13 @@
       "area": "Due for deletion drawer",
       "kind": "dialog",
       "text": "The audit log records that they were deleted under your retention period, never their names. Copies in Uncava's backups age out within 30 days."
+    },
+    {
+      "key": "settings.enableTwoFactorModal.copySetupKey",
+      "page": "Settings",
+      "area": "Enable two factor modal",
+      "kind": "control",
+      "text": "Copy setup key"
     },
     {
       "key": "settings.enableTwoFactorModal.qrCodeForYourAuthenticator",
@@ -13710,7 +13857,7 @@
       "key": "settings.exitReasonsCard.asksForANote",
       "page": "Settings",
       "area": "Exit reasons card",
-      "kind": "description",
+      "kind": "control",
       "text": "Asks for a note"
     },
     {
@@ -13774,13 +13921,6 @@
       "page": "Settings",
       "area": "Exit reasons card",
       "kind": "control",
-      "text": "Reasons for leaving the process"
-    },
-    {
-      "key": "settings.exitReasonsCard.reasonsForLeavingTheProcess2",
-      "page": "Settings",
-      "area": "Exit reasons card",
-      "kind": "description",
       "text": "Reasons for leaving the process"
     },
     {
@@ -13924,6 +14064,13 @@
       "text": "Admin consent link"
     },
     {
+      "key": "settings.integrationCard.approvedForYourOrganisation",
+      "page": "Settings",
+      "area": "Integration card",
+      "kind": "description",
+      "text": "<span>✓</span> Approved for your organisation on {instantDate}"
+    },
+    {
       "key": "settings.integrationCard.bConnectionsThroughYourAppBEachConnects",
       "page": "Settings",
       "area": "Integration card",
@@ -13943,6 +14090,13 @@
       "area": "Integration card",
       "kind": "control",
       "text": "Close {title}"
+    },
+    {
+      "key": "settings.integrationCard.copyAdminConsentLink",
+      "page": "Settings",
+      "area": "Integration card",
+      "kind": "control",
+      "text": "Copy admin consent link"
     },
     {
       "key": "settings.integrationCard.manage",
@@ -13987,13 +14141,6 @@
       "text": "Secret replaced. {short} accepted it"
     },
     {
-      "key": "settings.integrationCard.spanSpanApprovedForYour",
-      "page": "Settings",
-      "area": "Integration card",
-      "kind": "description",
-      "text": "<span>✓</span> Approved for your organisation on {instantDate}"
-    },
-    {
       "key": "settings.integrationCard.titleApp",
       "page": "Settings",
       "area": "Integration card",
@@ -14015,18 +14162,11 @@
       "text": "Uncava's shared {short} app isn't available yet. Use your own app to connect now."
     },
     {
-      "key": "settings.integrationCard.usesTheSharedAppAccountsAskedToast",
+      "key": "settings.integrationCard.usesTheSharedAppConnectionsAskedToast",
       "page": "Settings",
       "area": "Integration card",
       "kind": "toast",
-      "text": "{title} uses the shared app. {accounts} were asked to connect again"
-    },
-    {
-      "key": "settings.integrationCard.usesTheSharedAppOneAccountAskedToast",
-      "page": "Settings",
-      "area": "Integration card",
-      "kind": "toast",
-      "text": "{title} uses the shared app. {accounts} was asked to connect again"
+      "text": "{title} uses the shared app. {connects, select, zoomAccount {{count, plural, one {# Zoom account was asked to connect again} other {# Zoom accounts were asked to connect again}}} other {{count, plural, one {# mailbox was asked to connect again} other {# mailboxes were asked to connect again}}}}"
     },
     {
       "key": "settings.integrationCard.usesYourOwnAppToast",
@@ -14050,32 +14190,18 @@
       "text": "Your own app"
     },
     {
-      "key": "settings.integrationConnections.accountsAreConnectedThroughYourApp",
-      "page": "Settings",
-      "area": "Integration connections",
-      "kind": "dialog",
-      "text": "{accounts} are connected through your app."
-    },
-    {
-      "key": "settings.integrationConnections.accountsConnectedThroughThisApp",
+      "key": "settings.integrationConnections.connectedThroughThisApp",
       "page": "Settings",
       "area": "Integration connections",
       "kind": "description",
-      "text": "{accounts} connected through this app."
+      "text": "{connects, select, zoomAccount {{count, plural, one {# Zoom account connected through this app.} other {# Zoom accounts connected through this app.}}} other {{count, plural, one {# mailbox connected through this app.} other {# mailboxes connected through this app.}}}}"
     },
     {
-      "key": "settings.integrationConnections.countCount",
-      "page": "Settings",
-      "area": "Integration connections",
-      "kind": "description",
-      "text": "{count} {count, plural, one {{account}} other {{accounts}}}"
-    },
-    {
-      "key": "settings.integrationConnections.oneAccountIsConnectedThroughYourApp",
+      "key": "settings.integrationConnections.connectedThroughYourApp",
       "page": "Settings",
       "area": "Integration connections",
       "kind": "dialog",
-      "text": "{accounts} is connected through your app."
+      "text": "{connects, select, zoomAccount {{count, plural, one {# Zoom account is connected through your app.} other {# Zoom accounts are connected through your app.}}} other {{count, plural, one {# mailbox is connected through your app.} other {# mailboxes are connected through your app.}}}}"
     },
     {
       "key": "settings.integrationProviders.apiPermissions",
@@ -14120,6 +14246,34 @@
       "text": "Client secret value"
     },
     {
+      "key": "settings.integrationProviders.copyAllApiPermissions",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "Copy all API permissions"
+    },
+    {
+      "key": "settings.integrationProviders.copyAllScopes",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "Copy all scopes"
+    },
+    {
+      "key": "settings.integrationProviders.copyApplicationClientId",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "Copy application (client) ID"
+    },
+    {
+      "key": "settings.integrationProviders.copyClientId",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "Copy client ID"
+    },
+    {
       "key": "settings.integrationProviders.developBuildAppGeneralApp",
       "page": "Settings",
       "area": "Integration providers",
@@ -14132,13 +14286,6 @@
       "area": "Integration providers",
       "kind": "description",
       "text": "Each consultant connects their own Zoom account in one click."
-    },
-    {
-      "key": "settings.integrationProviders.entra",
-      "page": "Settings",
-      "area": "Integration providers",
-      "kind": "control",
-      "text": "Entra"
     },
     {
       "key": "settings.integrationProviders.gmailAndGoogleCalendar",
@@ -14169,10 +14316,24 @@
       "text": "Google Workspace"
     },
     {
+      "key": "settings.integrationProviders.grantApiPermissions",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "Grant these API permissions"
+    },
+    {
+      "key": "settings.integrationProviders.grantScopes",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "Grant these scopes"
+    },
+    {
       "key": "settings.integrationProviders.howToTrustUncava",
       "page": "Settings",
       "area": "Integration providers",
-      "kind": "description",
+      "kind": "control",
       "text": "How to trust Uncava"
     },
     {
@@ -14181,6 +14342,20 @@
       "area": "Integration providers",
       "kind": "control",
       "text": "Microsoft 365"
+    },
+    {
+      "key": "settings.integrationProviders.newClientSecret",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "New client secret"
+    },
+    {
+      "key": "settings.integrationProviders.newClientSecretValue",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "New client secret value"
     },
     {
       "key": "settings.integrationProviders.outlookMailAndCalendarTeams",
@@ -14211,7 +14386,7 @@
       "text": "scopes"
     },
     {
-      "key": "settings.integrationProviders.scopes2",
+      "key": "settings.integrationProviders.scopesHeading",
       "page": "Settings",
       "area": "Integration providers",
       "kind": "control",
@@ -14223,6 +14398,20 @@
       "area": "Integration providers",
       "kind": "description",
       "text": "Send this link to your IT department. Approving it once lets every colleague connect in one click."
+    },
+    {
+      "key": "settings.integrationProviders.setupDetailsApiPermissions",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "Setup details: redirect URI and API permissions"
+    },
+    {
+      "key": "settings.integrationProviders.setupDetailsScopes",
+      "page": "Settings",
+      "area": "Integration providers",
+      "kind": "control",
+      "text": "Setup details: redirect URI and scopes"
     },
     {
       "key": "settings.integrationProviders.setupGuide",
@@ -14267,27 +14456,6 @@
       "text": "Your Google Workspace admin marks Uncava as Trusted once (Admin console → Security → API controls), so nobody is stopped by Google's unverified-app screen."
     },
     {
-      "key": "settings.integrationProviders.zoom",
-      "page": "Settings",
-      "area": "Integration providers",
-      "kind": "control",
-      "text": "Zoom"
-    },
-    {
-      "key": "settings.integrationProviders.zoomAccount",
-      "page": "Settings",
-      "area": "Integration providers",
-      "kind": "control",
-      "text": "Zoom account"
-    },
-    {
-      "key": "settings.integrationProviders.zoomAccounts",
-      "page": "Settings",
-      "area": "Integration providers",
-      "kind": "control",
-      "text": "Zoom accounts"
-    },
-    {
       "key": "settings.integrationProviders.zoomLinksInBookA",
       "page": "Settings",
       "area": "Integration providers",
@@ -14295,11 +14463,11 @@
       "text": "Zoom links in Book a meeting."
     },
     {
-      "key": "settings.integrationStatus.expiresInDayCount",
+      "key": "settings.integrationStatus.expiresInDays",
       "page": "Settings",
       "area": "Integration status",
       "kind": "control",
-      "text": "Expires in {dayCount}"
+      "text": "Expires in {days, plural, one {# day} other {# days}}"
     },
     {
       "key": "settings.integrationStatus.expiresToday",
@@ -14351,6 +14519,13 @@
       "text": "Own app · Verified"
     },
     {
+      "key": "settings.integrationStatus.secretEnding",
+      "page": "Settings",
+      "area": "Integration status",
+      "kind": "control",
+      "text": "secret ••••{secretHint}"
+    },
+    {
       "key": "settings.integrationStatus.secretExpired",
       "page": "Settings",
       "area": "Integration status",
@@ -14363,6 +14538,13 @@
       "area": "Integration status",
       "kind": "control",
       "text": "Uncava's shared app"
+    },
+    {
+      "key": "settings.integrationStatus.yourOwnApp",
+      "page": "Settings",
+      "area": "Integration status",
+      "kind": "control",
+      "text": "Your own app"
     },
     {
       "key": "settings.integrationStatus.yourOwnAppNotSaved",
@@ -14512,11 +14694,11 @@
       "text": "Delete never-contacted candidates every day?"
     },
     {
-      "key": "settings.neverContactedCard.everyNightUncavaPermanentlyDeletes",
+      "key": "settings.neverContactedCard.everyNightDeletesAnyoneAddedOver",
       "page": "Settings",
       "area": "Never contacted card",
       "kind": "dialog",
-      "text": "Every night Uncava permanently deletes anyone {neverContactedDescription} Nobody reviews them first, and they cannot be brought back."
+      "text": "Every night Uncava permanently deletes anyone added over {months, plural, one {# month} other {# months}} ago, never contacted, no consent, and on no live position. Nobody reviews them first, and they cannot be brought back."
     },
     {
       "key": "settings.neverContactedCard.everyoneWhoMatchesGoesNow",
@@ -14603,6 +14785,34 @@
       "text": "an unknown address"
     },
     {
+      "key": "settings.oauthGrants.connectedOn",
+      "page": "Settings",
+      "area": "OAuth grants",
+      "kind": "control",
+      "text": "connected {date}"
+    },
+    {
+      "key": "settings.oauthGrants.lastUsed",
+      "page": "Settings",
+      "area": "OAuth grants",
+      "kind": "control",
+      "text": "last used {timeAgo}"
+    },
+    {
+      "key": "settings.oauthGrants.neverUsed",
+      "page": "Settings",
+      "area": "OAuth grants",
+      "kind": "control",
+      "text": "never used"
+    },
+    {
+      "key": "settings.oauthGrants.registeredItself",
+      "page": "Settings",
+      "area": "OAuth grants",
+      "kind": "control",
+      "text": "registered itself · {redirect}"
+    },
+    {
       "key": "settings.ownAppParts.calendarSyncIsOnRecall",
       "page": "Settings",
       "area": "Own app parts",
@@ -14614,14 +14824,14 @@
       "page": "Settings",
       "area": "Own app parts",
       "kind": "error",
-      "text": "{short} refused these keys."
+      "text": "{provider} refused these keys."
     },
     {
       "key": "settings.ownAppParts.refusedTheseKeysBecause",
       "page": "Settings",
       "area": "Own app parts",
       "kind": "error",
-      "text": "{short} refused these keys ({providerError})."
+      "text": "{provider} refused these keys ({providerError})."
     },
     {
       "key": "settings.ownAppSchema.aGoogleClientIdEnds",
@@ -14771,25 +14981,11 @@
       "text": "Copy all"
     },
     {
-      "key": "settings.ownAppSetupForm.copyAllScopesNoun",
-      "page": "Settings",
-      "area": "Own app setup form",
-      "kind": "control",
-      "text": "Copy all {scopesNoun}"
-    },
-    {
       "key": "settings.ownAppSetupForm.endsInAppsGoogleusercontentCom",
       "page": "Settings",
       "area": "Own app setup form",
       "kind": "control",
       "text": "Ends in .apps.googleusercontent.com"
-    },
-    {
-      "key": "settings.ownAppSetupForm.grantTheseScopesNoun",
-      "page": "Settings",
-      "area": "Own app setup form",
-      "kind": "control",
-      "text": "Grant these {scopesNoun}"
     },
     {
       "key": "settings.ownAppSetupForm.howToRegisterYourOwn",
@@ -14862,25 +15058,18 @@
       "text": "Those passwords don't match"
     },
     {
-      "key": "settings.pipelineRetireDialog.automationsCount",
+      "key": "settings.pipelineRetireDialog.automationsStop",
       "page": "Settings",
       "area": "Pipeline retire dialog",
       "kind": "control",
       "text": "{automationsCount, plural, one {An automation stops} other {Automations stop}}"
     },
     {
-      "key": "settings.pipelineRetireDialog.automationsStop",
+      "key": "settings.pipelineRetireDialog.candidates",
       "page": "Settings",
       "area": "Pipeline retire dialog",
       "kind": "control",
-      "text": "{count, plural, one {An automation stops} other {Automations stop}}"
-    },
-    {
-      "key": "settings.pipelineRetireDialog.holders",
-      "page": "Settings",
-      "area": "Pipeline retire dialog",
-      "kind": "control",
-      "text": "{holders, plural, one {1 candidate} other {{holders} candidates}}"
+      "text": "{holders, plural, one {# candidate} other {# candidates}}"
     },
     {
       "key": "settings.pipelineRetireDialog.itWontBeOfferedAgain",
@@ -14908,7 +15097,7 @@
       "page": "Settings",
       "area": "Pipeline retire dialog",
       "kind": "dialog",
-      "text": "{who} {holders, plural, one {is} other {are}} still on {statuses, plural, one {this status} other {these statuses}}. Move them to another status before retiring {statuses, plural, one {it} other {them}}."
+      "text": "{holders, plural, one {# candidate is} other {# candidates are}} still on {statuses, plural, one {this status} other {these statuses}}. Move them to another status before retiring {statuses, plural, one {it} other {them}}."
     },
     {
       "key": "settings.pipelineRowControls.cancel",
@@ -15002,18 +15191,18 @@
       "text": "Reorder {label} stage"
     },
     {
-      "key": "settings.pipelineStageCard.retireLabelAndItsStatusCountLabel",
-      "page": "Settings",
-      "area": "Pipeline stage card",
-      "kind": "control",
-      "text": "Retire {label} and its {statusCountLabel}?"
-    },
-    {
       "key": "settings.pipelineStageCard.retireStage",
       "page": "Settings",
       "area": "Pipeline stage card",
       "kind": "control",
       "text": "Retire stage"
+    },
+    {
+      "key": "settings.pipelineStageCard.retireStageAndItsStatuses",
+      "page": "Settings",
+      "area": "Pipeline stage card",
+      "kind": "control",
+      "text": "Retire {label} and its {count, plural, one {# status} other {# statuses}}?"
     },
     {
       "key": "settings.pipelineStageCard.retireStageAndStatuses",
@@ -15037,18 +15226,32 @@
       "text": "Stage name"
     },
     {
-      "key": "settings.pipelineStageRows.count",
+      "key": "settings.pipelineStageCard.stageRetiredToast",
       "page": "Settings",
-      "area": "Pipeline stage rows",
-      "kind": "control",
-      "text": "{count, plural, one {1 status} other {{count} statuses}}"
+      "area": "Pipeline stage card",
+      "kind": "toast",
+      "text": "{label} retired"
     },
     {
-      "key": "settings.pipelineStageRows.statusesOutOfProcessOutOfProcess",
+      "key": "settings.pipelineStageRows.noStatusesYet",
       "page": "Settings",
       "area": "Pipeline stage rows",
       "kind": "control",
-      "text": "{statuses} · {outOfProcess} out of process"
+      "text": "No statuses yet"
+    },
+    {
+      "key": "settings.pipelineStageRows.statuses",
+      "page": "Settings",
+      "area": "Pipeline stage rows",
+      "kind": "control",
+      "text": "{count, plural, one {# status} other {# statuses}}"
+    },
+    {
+      "key": "settings.pipelineStageRows.statusesSomeOutOfProcess",
+      "page": "Settings",
+      "area": "Pipeline stage rows",
+      "kind": "control",
+      "text": "{count, plural, one {# status} other {# statuses}} · {outOfProcess} out of process"
     },
     {
       "key": "settings.pipelineStagesPage.addStage",
@@ -15149,11 +15352,11 @@
       "text": "Add status"
     },
     {
-      "key": "settings.pipelineStatusList.autoShort",
+      "key": "settings.pipelineStatusList.autoTrigger",
       "page": "Settings",
       "area": "Pipeline status list",
       "kind": "control",
-      "text": "Auto · {short}"
+      "text": "Auto · {trigger}"
     },
     {
       "key": "settings.pipelineStatusList.backInProcessWhoeverHolds",
@@ -15175,6 +15378,13 @@
       "area": "Pipeline status list",
       "kind": "control",
       "text": "Default"
+    },
+    {
+      "key": "settings.pipelineStatusList.defaultStatusChangedToast",
+      "page": "Settings",
+      "area": "Pipeline status list",
+      "kind": "toast",
+      "text": "Default status changed"
     },
     {
       "key": "settings.pipelineStatusList.makeDefault",
@@ -15334,7 +15544,7 @@
       "key": "settings.privacyRequests.aCopyOfTheirData",
       "page": "Settings",
       "area": "Privacy requests",
-      "kind": "description",
+      "kind": "control",
       "text": "A copy of their data"
     },
     {
@@ -15366,11 +15576,11 @@
       "text": "Due {date}"
     },
     {
-      "key": "settings.privacyRequests.dueInDaysPhrase",
+      "key": "settings.privacyRequests.dueInDays",
       "page": "Settings",
       "area": "Privacy requests",
       "kind": "control",
-      "text": "Due in {daysPhrase}"
+      "text": "Due in {days, plural, one {# day} other {# days}}"
     },
     {
       "key": "settings.privacyRequests.dueToday",
@@ -15383,11 +15593,11 @@
       "key": "settings.privacyRequests.fromTheirPrivacyPage",
       "page": "Settings",
       "area": "Privacy requests",
-      "kind": "description",
+      "kind": "control",
       "text": "From their privacy page"
     },
     {
-      "key": "settings.privacyRequests.loggedByLoggedByName",
+      "key": "settings.privacyRequests.loggedBy",
       "page": "Settings",
       "area": "Privacy requests",
       "kind": "control",
@@ -15415,18 +15625,25 @@
       "text": "{openCount} open · the next is due {dueOn}."
     },
     {
-      "key": "settings.privacyRequests.overdueByDaysPhrase",
+      "key": "settings.privacyRequests.overdueByDays",
       "page": "Settings",
       "area": "Privacy requests",
       "kind": "control",
-      "text": "Overdue by {daysPhrase}"
+      "text": "Overdue by {days, plural, one {# day} other {# days}}"
     },
     {
-      "key": "settings.privacyRequests.overdueOverdue",
+      "key": "settings.privacyRequests.overdueCount",
       "page": "Settings",
       "area": "Privacy requests",
       "kind": "control",
       "text": "{overdue} overdue"
+    },
+    {
+      "key": "settings.privacyRequests.receivedOn",
+      "page": "Settings",
+      "area": "Privacy requests",
+      "kind": "control",
+      "text": "received {date}"
     },
     {
       "key": "settings.privacyRequests.somethingElse",
@@ -15506,7 +15723,7 @@
       "text": "Open"
     },
     {
-      "key": "settings.privacyRequestsDrawer.openCountOpen",
+      "key": "settings.privacyRequestsDrawer.openCount",
       "page": "Settings",
       "area": "Privacy requests drawer",
       "kind": "control",
@@ -15532,6 +15749,13 @@
       "area": "Profile form",
       "kind": "control",
       "text": "Automatic"
+    },
+    {
+      "key": "settings.profileForm.automaticKeywords",
+      "page": "Settings",
+      "area": "Profile form",
+      "kind": "control",
+      "text": "automatic device location"
     },
     {
       "key": "settings.profileForm.beta",
@@ -15576,13 +15800,6 @@
       "text": "Managing Partner"
     },
     {
-      "key": "settings.profileForm.mapSetByWorkspaceOwner",
-      "page": "Settings",
-      "area": "Profile form",
-      "kind": "control",
-      "text": "{map} — set by workspace owner"
-    },
-    {
       "key": "settings.profileForm.noTimeZoneMatches",
       "page": "Settings",
       "area": "Profile form",
@@ -15602,6 +15819,13 @@
       "area": "Profile form",
       "kind": "control",
       "text": "Role"
+    },
+    {
+      "key": "settings.profileForm.rolesSetByWorkspaceOwner",
+      "page": "Settings",
+      "area": "Profile form",
+      "kind": "control",
+      "text": "{roles} — set by workspace owner"
     },
     {
       "key": "settings.profileForm.screensAndTheEmailsSent",
@@ -15870,6 +16094,20 @@
       "text": "Download"
     },
     {
+      "key": "settings.recoveryCodesModal.fileNote",
+      "page": "Settings",
+      "area": "Recovery codes modal",
+      "kind": "control",
+      "text": "Each code works once."
+    },
+    {
+      "key": "settings.recoveryCodesModal.fileTitle",
+      "page": "Settings",
+      "area": "Recovery codes modal",
+      "kind": "control",
+      "text": "Uncava recovery codes"
+    },
+    {
       "key": "settings.recoveryCodesModal.ifYouLoseYourPhone",
       "page": "Settings",
       "area": "Recovery codes modal",
@@ -16066,6 +16304,13 @@
       "text": "Copy"
     },
     {
+      "key": "settings.savedOwnApp.daysLeft",
+      "page": "Settings",
+      "area": "Saved own app",
+      "kind": "control",
+      "text": "{days, plural, one {# day left} other {# days left}}"
+    },
+    {
       "key": "settings.savedOwnApp.mailCalendarsAndLinksThrough",
       "page": "Settings",
       "area": "Saved own app",
@@ -16078,13 +16323,6 @@
       "area": "Saved own app",
       "kind": "control",
       "text": "New secret expires"
-    },
-    {
-      "key": "settings.savedOwnApp.newSecretLabel",
-      "page": "Settings",
-      "area": "Saved own app",
-      "kind": "control",
-      "text": "New {secretLabel}"
     },
     {
       "key": "settings.savedOwnApp.refusedTheseKeysTheSecret",
@@ -16122,6 +16360,48 @@
       "text": "Return to the shared app"
     },
     {
+      "key": "settings.savedOwnApp.savedBy",
+      "page": "Settings",
+      "area": "Saved own app",
+      "kind": "control",
+      "text": "saved by {name}"
+    },
+    {
+      "key": "settings.savedOwnApp.savedByFirst",
+      "page": "Settings",
+      "area": "Saved own app",
+      "kind": "control",
+      "text": "Saved by {name}"
+    },
+    {
+      "key": "settings.savedOwnApp.savedOn",
+      "page": "Settings",
+      "area": "Saved own app",
+      "kind": "control",
+      "text": "saved {date}"
+    },
+    {
+      "key": "settings.savedOwnApp.savedOnBy",
+      "page": "Settings",
+      "area": "Saved own app",
+      "kind": "control",
+      "text": "saved {date} by {name}"
+    },
+    {
+      "key": "settings.savedOwnApp.savedOnByFirst",
+      "page": "Settings",
+      "area": "Saved own app",
+      "kind": "control",
+      "text": "Saved {date} by {name}"
+    },
+    {
+      "key": "settings.savedOwnApp.savedOnFirst",
+      "page": "Settings",
+      "area": "Saved own app",
+      "kind": "control",
+      "text": "Saved {date}"
+    },
+    {
       "key": "settings.savedOwnApp.savedSecret",
       "page": "Settings",
       "area": "Saved own app",
@@ -16136,11 +16416,11 @@
       "text": "Saved secret ending {secretHint}"
     },
     {
-      "key": "settings.savedOwnApp.setupDetailsRedirectUriAnd",
+      "key": "settings.savedOwnApp.secretEnds",
       "page": "Settings",
       "area": "Saved own app",
       "kind": "control",
-      "text": "Setup details: redirect URI and {scopesNoun}"
+      "text": "Ends {hint}"
     },
     {
       "key": "settings.savedOwnApp.stillRefusesTheseKeysToast",
@@ -16161,7 +16441,7 @@
       "page": "Settings",
       "area": "Saved own app",
       "kind": "description",
-      "text": "The client secret expires on {date}, in {dayCount}."
+      "text": "The client secret expires on {date}, in {days, plural, one {# day} other {# days}}."
     },
     {
       "key": "settings.savedOwnApp.theClientSecretExpiresToday",
@@ -16234,11 +16514,11 @@
       "text": "Show the secret"
     },
     {
-      "key": "settings.settingsAiAppsPage.addItAsAConnector",
+      "key": "settings.settingsAiAppsPage.addItAsAConnectorHowTo",
       "page": "Settings",
       "area": "Settings AI apps page",
       "kind": "description",
-      "text": "Add it as a connector in your AI app. It sends you to Uncava to sign in and choose what it may read."
+      "text": "Add it as a connector in your AI app. It sends you to Uncava to sign in and choose what it may read. <link>How to connect each app</link>"
     },
     {
       "key": "settings.settingsAiAppsPage.addTheMcpServerUrl",
@@ -16290,18 +16570,18 @@
       "text": "Connected AI apps"
     },
     {
+      "key": "settings.settingsAiAppsPage.copyMcpServerUrl",
+      "page": "Settings",
+      "area": "Settings AI apps page",
+      "kind": "control",
+      "text": "Copy MCP server URL"
+    },
+    {
       "key": "settings.settingsAiAppsPage.disconnectedToast",
       "page": "Settings",
       "area": "Settings AI apps page",
       "kind": "toast",
       "text": "{clientName} disconnected"
-    },
-    {
-      "key": "settings.settingsAiAppsPage.howToConnectEachApp",
-      "page": "Settings",
-      "area": "Settings ai apps page",
-      "kind": "control",
-      "text": "How to connect each app"
     },
     {
       "key": "settings.settingsAiAppsPage.mcpServerUrl",
@@ -16549,11 +16829,18 @@
       "text": "Colour of {label}"
     },
     {
-      "key": "settings.settingsCandidateTagsPage.holders",
+      "key": "settings.settingsCandidateTagsPage.heldBy",
       "page": "Settings",
       "area": "Settings candidate tags page",
       "kind": "control",
-      "text": "{holders, plural, one {1 person} other {{holders} people}}"
+      "text": "{holders, plural, one {# person} other {# people}}"
+    },
+    {
+      "key": "settings.settingsCandidateTagsPage.heldByRetired",
+      "page": "Settings",
+      "area": "Settings candidate tags page",
+      "kind": "control",
+      "text": "{holders, plural, one {# person} other {# people}} · retired"
     },
     {
       "key": "settings.settingsCandidateTagsPage.newTag",
@@ -16717,13 +17004,6 @@
       "text": "Delete {workspaceName}?"
     },
     {
-      "key": "settings.settingsGeneralPage.deletionGraceDays",
-      "page": "Settings",
-      "area": "Settings general page",
-      "kind": "control",
-      "text": "{deletionGraceDays, plural, one {1 day} other {{deletionGraceDays} days}}"
-    },
-    {
       "key": "settings.settingsGeneralPage.everyMemberLosesAccessPending",
       "page": "Settings",
       "area": "Settings general page",
@@ -16756,7 +17036,7 @@
       "page": "Settings",
       "area": "Settings general page",
       "kind": "description",
-      "text": "Members lose access now. Everything is permanently deleted after {grace}, and a deletion certificate is sent to you. <link>Export your data first</link>"
+      "text": "Members lose access now. Everything is permanently deleted after {days, plural, one {# day} other {# days}}, and a deletion certificate is sent to you. <link>Export your data first</link>"
     },
     {
       "key": "settings.settingsGeneralPage.newPositionsExecutivesAndTemplates",
@@ -16785,6 +17065,20 @@
       "area": "Settings general page",
       "kind": "control",
       "text": "{plan} plan · {count, plural, one {# member} other {# members}}"
+    },
+    {
+      "key": "settings.settingsGeneralPage.regionEurope",
+      "page": "Settings",
+      "area": "Settings general page",
+      "kind": "control",
+      "text": "Europe"
+    },
+    {
+      "key": "settings.settingsGeneralPage.regionGlobal",
+      "page": "Settings",
+      "area": "Settings general page",
+      "kind": "control",
+      "text": "Global"
     },
     {
       "key": "settings.settingsGeneralPage.savingFillsThePersonasSectors",
@@ -16927,7 +17221,7 @@
       "text": "Recently approached window"
     },
     {
-      "key": "settings.settingsMeetingsPage.suggestedFromSuggestedFromCountry",
+      "key": "settings.settingsMeetingsPage.suggestedFromCountry",
       "page": "Settings",
       "area": "Settings meetings page",
       "kind": "control",
@@ -17011,13 +17305,6 @@
       "text": "Automatic tasks for the workspace"
     },
     {
-      "key": "settings.settingsNotificationsPage.automaticTasksForTheWorkspace2",
-      "page": "Settings",
-      "area": "Settings notifications page",
-      "kind": "description",
-      "text": "Automatic tasks for the workspace"
-    },
-    {
       "key": "settings.settingsNotificationsPage.bookedCall",
       "page": "Settings",
       "area": "Settings notifications page",
@@ -17084,7 +17371,7 @@
       "key": "settings.settingsNotificationsPage.findAWorkingEmailFor",
       "page": "Settings",
       "area": "Settings notifications page",
-      "kind": "description",
+      "kind": "control",
       "text": "Find a working email for {name}"
     },
     {
@@ -17333,13 +17620,6 @@
       "text": "Most typed, not a preset"
     },
     {
-      "key": "settings.settingsTaskPresetsPage.mostTypedNotAPreset2",
-      "page": "Settings",
-      "area": "Settings task presets page",
-      "kind": "description",
-      "text": "Most typed, not a preset"
-    },
-    {
       "key": "settings.settingsTaskPresetsPage.newPresetEGCheck",
       "page": "Settings",
       "area": "Settings task presets page",
@@ -17438,11 +17718,11 @@
       "text": "Type"
     },
     {
-      "key": "settings.settingsTaskPresetsPage.typedTimesLabel",
+      "key": "settings.settingsTaskPresetsPage.typedTimes",
       "page": "Settings",
       "area": "Settings task presets page",
       "kind": "control",
-      "text": "typed {timesLabel}"
+      "text": "{count, plural, one {typed once} other {typed # times}}"
     },
     {
       "key": "settings.settingsTaskPresetsPage.usage",
@@ -17494,6 +17774,13 @@
       "text": "Open"
     },
     {
+      "key": "settings.settingsWorkspacesPage.thisWorkspace",
+      "page": "Settings",
+      "area": "Settings workspaces page",
+      "kind": "control",
+      "text": "this workspace"
+    },
+    {
       "key": "settings.settingsWorkspacesPage.workspaces",
       "page": "Settings",
       "area": "Settings workspaces page",
@@ -17501,11 +17788,11 @@
       "text": "Workspaces"
     },
     {
-      "key": "settings.settingsWorkspacesPage.workspacesCountWorkspacesCountEachWithIts",
+      "key": "settings.settingsWorkspacesPage.workspacesEachWithItsOwn",
       "page": "Settings",
       "area": "Settings workspaces page",
       "kind": "description",
-      "text": "{workspacesCount} {workspacesCount, plural, one {workspace} other {workspaces}} · each with its own positions, team and settings"
+      "text": "{workspacesCount, plural, one {# workspace} other {# workspaces}} · each with its own positions, team and settings"
     },
     {
       "key": "settings.settingsWorkspacesPage.youWereInvitedAs",
@@ -17781,6 +18068,13 @@
       "text": "No note"
     },
     {
+      "key": "settings.suppressionListDrawer.noteLength",
+      "page": "Settings",
+      "area": "Suppression list drawer",
+      "kind": "control",
+      "text": "Note · {length} / {limit}"
+    },
+    {
       "key": "settings.suppressionListDrawer.objected",
       "page": "Settings",
       "area": "Suppression list drawer",
@@ -17956,18 +18250,11 @@
       "text": "Call"
     },
     {
-      "key": "settings.taskPresetView.count",
+      "key": "settings.taskPresetView.dueOffsetDays",
       "page": "Settings",
       "area": "Task preset view",
       "kind": "control",
-      "text": "{count, plural, one {once} other {{count} times}}"
-    },
-    {
-      "key": "settings.taskPresetView.days",
-      "page": "Settings",
-      "area": "Task preset view",
-      "kind": "control",
-      "text": "{days, plural, one {+1 day} other {+{days} days}}"
+      "text": "{days, plural, one {+# day} other {+# days}}"
     },
     {
       "key": "settings.taskPresetView.email",
@@ -17991,6 +18278,13 @@
       "text": "Meeting"
     },
     {
+      "key": "settings.taskPresetView.neverUsed",
+      "page": "Settings",
+      "area": "Task preset view",
+      "kind": "control",
+      "text": "never used"
+    },
+    {
       "key": "settings.taskPresetView.none",
       "page": "Settings",
       "area": "Task preset view",
@@ -18003,6 +18297,20 @@
       "area": "Task preset view",
       "kind": "control",
       "text": "Not used yet"
+    },
+    {
+      "key": "settings.taskPresetView.retired",
+      "page": "Settings",
+      "area": "Task preset view",
+      "kind": "control",
+      "text": "Retired"
+    },
+    {
+      "key": "settings.taskPresetView.retiredOn",
+      "page": "Settings",
+      "area": "Task preset view",
+      "kind": "control",
+      "text": "Retired {date}"
     },
     {
       "key": "settings.taskPresetView.sameDay",
@@ -18019,11 +18327,18 @@
       "text": "To-do"
     },
     {
-      "key": "settings.taskPresetView.usedTimesLabel",
+      "key": "settings.taskPresetView.usedTimes",
       "page": "Settings",
       "area": "Task preset view",
       "kind": "control",
-      "text": "Used {timesLabel}"
+      "text": "{count, plural, one {Used once} other {Used # times}}"
+    },
+    {
+      "key": "settings.taskPresetView.usedTimesLower",
+      "page": "Settings",
+      "area": "Task preset view",
+      "kind": "control",
+      "text": "{count, plural, one {used once} other {used # times}}"
     },
     {
       "key": "settings.timeZoneMoveNotice.keepZoneCity",
@@ -18313,6 +18628,20 @@
       "text": "Building your export…"
     },
     {
+      "key": "settings.workspaceExportCard.builtAt",
+      "page": "Settings",
+      "area": "Workspace export card",
+      "kind": "control",
+      "text": "built {moment}"
+    },
+    {
+      "key": "settings.workspaceExportCard.builtAtBy",
+      "page": "Settings",
+      "area": "Workspace export card",
+      "kind": "control",
+      "text": "built {moment} by {name}"
+    },
+    {
       "key": "settings.workspaceExportCard.download",
       "page": "Settings",
       "area": "Workspace export card",
@@ -18346,6 +18675,13 @@
       "area": "Workspace export card",
       "kind": "description",
       "text": "One zip of everything in {workspaceName}. We email you when it's ready."
+    },
+    {
+      "key": "settings.workspaceExportCard.oneZipOfEverythingInThisWorkspace",
+      "page": "Settings",
+      "area": "Workspace export card",
+      "kind": "description",
+      "text": "One zip of everything in this workspace. We email you when it's ready."
     },
     {
       "key": "settings.workspaceExportCard.startANewExport",
@@ -18593,11 +18929,25 @@
       "text": "That {label} looks like a typo"
     },
     {
+      "key": "shared.languageOptions.beta",
+      "page": "Across the app",
+      "area": "Language options",
+      "kind": "control",
+      "text": "Beta"
+    },
+    {
       "key": "shared.languageSwitcher.languageLabel",
       "page": "Across the app",
       "area": "Language switcher",
       "kind": "control",
       "text": "Language: {label}"
+    },
+    {
+      "key": "shared.localGridFilters.filterBy",
+      "page": "Across the app",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "Filter by {label}"
     },
     {
       "key": "shared.noticePeriod.dayCount",

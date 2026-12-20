@@ -24,7 +24,12 @@ import { WorkspaceModeCard } from "../components/WorkspaceModeCard";
 import { WorkspacePersonaCard } from "../components/WorkspacePersonaCard";
 import { settingsWording } from "../wording";
 
-const REGION_OPTIONS = ["GCC", "MENA", "Europe", "Global"].map((region) => ({ value: region, label: region }));
+const REGION_OPTIONS = [
+  { value: "GCC", label: "GCC" },
+  { value: "MENA", label: "MENA" },
+  { value: "Europe", get label() { return settingsWording.text("settingsGeneralPage.regionEurope"); } },
+  { value: "Global", get label() { return settingsWording.text("settingsGeneralPage.regionGlobal"); } },
+];
 
 /**
  * Settings → General: identity card, the firm (picked from the universe, as at signup) and defaults,
@@ -174,7 +179,7 @@ export function SettingsGeneralPage() {
               {settingsWording.text("common.deleteWorkspace")}
             </div>
             <div className="mt-1 max-w-[520px] font-mono text-[11.5px] text-u-text3">
-              {settingsWording.rich("settingsGeneralPage.membersLoseAccessNowEverything", { grace: graceOf(workspace) }, {
+              {settingsWording.rich("settingsGeneralPage.membersLoseAccessNowEverything", { days: workspace.deletionGraceDays }, {
                 link: (chunks) => <Link to={DATA_PAGE} className="font-medium text-u-accent hover:underline">{chunks}</Link>,
               })}
             </div>
@@ -288,10 +293,6 @@ function DeleteWorkspaceModal({
 }
 
 const DATA_PAGE = "/settings/data";
-
-function graceOf(workspace: { deletionGraceDays: number }): string {
-  return settingsWording.text("settingsGeneralPage.deletionGraceDays", { deletionGraceDays: workspace.deletionGraceDays });
-}
 
 function companyLocationOf(company: WorkspaceCompany): string {
   return [company.city, company.country].filter(Boolean).join(", ");

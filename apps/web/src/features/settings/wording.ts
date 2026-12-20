@@ -236,10 +236,10 @@ export const settingsWording = defineWording(
       area: "Disconnect AI app modal",
       text: "{ownerName}'s {clientName} loses access at once; its next request is refused. What it already read cannot be taken back. It can ask to connect again, and {ownerName} will see the consent screen.",
     },
-    "dueForDeletionDrawer.keptForAnotherMonthsToast": {
+    "dueForDeletionDrawer.peopleKeptForAnotherMonthsToast": {
       kind: "toast",
       area: "Due for deletion drawer",
-      text: "{peopleCount} kept for another {savedMonths} months",
+      text: "{count, plural, one {# person kept for another {savedMonths} months} other {# people kept for another {savedMonths} months}}",
     },
     "dueForDeletionDrawer.selectPeopleToActOn": {
       kind: "description",
@@ -327,15 +327,10 @@ export const settingsWording = defineWording(
       area: "Integration card",
       text: "Uncava's shared {short} app isn't available yet. Use your own app to connect now.",
     },
-    "integrationCard.usesTheSharedAppOneAccountAskedToast": {
+    "integrationCard.usesTheSharedAppConnectionsAskedToast": {
       kind: "toast",
       area: "Integration card",
-      text: "{title} uses the shared app. {accounts} was asked to connect again",
-    },
-    "integrationCard.usesTheSharedAppAccountsAskedToast": {
-      kind: "toast",
-      area: "Integration card",
-      text: "{title} uses the shared app. {accounts} were asked to connect again",
+      text: "{title} uses the shared app. {connects, select, zoomAccount {{count, plural, one {# Zoom account was asked to connect again} other {# Zoom accounts were asked to connect again}}} other {{count, plural, one {# mailbox was asked to connect again} other {# mailboxes were asked to connect again}}}}",
     },
     "neverContactedCard.dailyDeletionTurnedOnToast": {
       kind: "toast",
@@ -596,7 +591,7 @@ export const settingsWording = defineWording(
     "savedOwnApp.theClientSecretExpiresOn": {
       kind: "description",
       area: "Saved own app",
-      text: "The client secret expires on {date}, in {dayCount}.",
+      text: "The client secret expires on {date}, in {days, plural, one {# day} other {# days}}.",
     },
     "savedOwnApp.mailCalendarsAndLinksThrough": {
       kind: "description",
@@ -901,7 +896,11 @@ export const settingsWording = defineWording(
       text: "Nobody is deleted without your review.",
     },
     "dataRetention.nobodyMatchesToday": { kind: "description", area: "Data retention", text: "Nobody matches today." },
-    "dataRetention.matchToday": { kind: "description", area: "Data retention", text: "{peopleCount} match today." },
+    "dataRetention.peopleMatchToday": {
+      kind: "description",
+      area: "Data retention",
+      text: "{count, plural, one {# person match today.} other {# people match today.}}",
+    },
     "dataRetention.onEveryNightAnyoneWho": {
       kind: "description",
       area: "Data retention",
@@ -1460,20 +1459,15 @@ export const settingsWording = defineWording(
       area: "Settings task presets page",
       text: "Titles your team typed by hand in the last 90 days.",
     },
-    "integrationConnections.accountsConnectedThroughThisApp": {
+    "integrationConnections.connectedThroughThisApp": {
       kind: "description",
       area: "Integration connections",
-      text: "{accounts} connected through this app.",
+      text: "{connects, select, zoomAccount {{count, plural, one {# Zoom account connected through this app.} other {# Zoom accounts connected through this app.}}} other {{count, plural, one {# mailbox connected through this app.} other {# mailboxes connected through this app.}}}}",
     },
-    "integrationConnections.oneAccountIsConnectedThroughYourApp": {
+    "integrationConnections.connectedThroughYourApp": {
       kind: "dialog",
       area: "Integration connections",
-      text: "{accounts} is connected through your app.",
-    },
-    "integrationConnections.accountsAreConnectedThroughYourApp": {
-      kind: "dialog",
-      area: "Integration connections",
-      text: "{accounts} are connected through your app.",
+      text: "{connects, select, zoomAccount {{count, plural, one {# Zoom account is connected through your app.} other {# Zoom accounts are connected through your app.}}} other {{count, plural, one {# mailbox is connected through your app.} other {# mailboxes are connected through your app.}}}}",
     },
     "accountDataCards.downloadMyData": { kind: "control", area: "Account data cards", text: "Download my data" },
     "accountDataCards.download": { kind: "control", area: "Account data cards", text: "Download" },
@@ -1500,7 +1494,7 @@ export const settingsWording = defineWording(
     "common.auditLog": { kind: "control", area: "Shared", text: "Audit log" },
     "auditLogPanel.from": { kind: "control", area: "Audit log panel", text: "From" },
     "auditLogPanel.to": { kind: "control", area: "Audit log panel", text: "to" },
-    "auditLogPanel.to2": { kind: "control", area: "Audit log panel", text: "To" },
+    "auditLogPanel.toDay": { kind: "control", area: "Audit log panel", text: "To" },
     "auditLogPanel.person": { kind: "control", area: "Audit log panel", text: "Person" },
     "auditLogPanel.anyone": { kind: "control", area: "Audit log panel", text: "Anyone" },
     "auditLogPanel.unnamed": { kind: "control", area: "Audit log panel", text: "Unnamed" },
@@ -1526,10 +1520,10 @@ export const settingsWording = defineWording(
       area: "Calendar sync card",
       text: "Nothing is shared with Recall.ai: calendars are read here, and only when a candidate's drawer opens, so a change made in a calendar shows up the next time someone looks.",
     },
-    "candidatePrivacyCard.afterWeAskAgain30": {
-      kind: "control",
+    "candidatePrivacyCard.consentLastsMonths": {
+      kind: "description",
       area: "Candidate privacy card",
-      text: "after. We ask again 30 days before all-roles consent ends.",
+      text: "Consent for all roles lasts {months} months from their last yes; for one role, while it is open and 12 months after. We ask again 30 days before all-roles consent ends.",
     },
     "candidatePrivacyCard.candidatePrivacy": {
       kind: "control",
@@ -1622,7 +1616,6 @@ export const settingsWording = defineWording(
     "changePasswordForm.updatePassword": { kind: "control", area: "Change password form", text: "Update password" },
     "contactLookupCard.contactLookup": { kind: "control", area: "Contact lookup card", text: "Contact lookup" },
     "copyableValue.copy": { kind: "control", area: "Copyable value", text: "Copy" },
-    "copyableValue.copyCharAtWhat": { kind: "control", area: "Copyable value", text: "Copy {charAt}{what}" },
     "createApiKeyModal.yoursReadsOnlyThePositions": {
       kind: "description",
       area: "Create API key modal",
@@ -1644,20 +1637,20 @@ export const settingsWording = defineWording(
     },
     "createApiKeyModal.kind": { kind: "control", area: "Create API key modal", text: "Kind" },
     "createApiKeyModal.kindOfKey": { kind: "control", area: "Create API key modal", text: "Kind of key" },
-    "createApiKeyModal.whatItCanDo": { kind: "dialog", area: "Create API key modal", text: "What it can do" },
+    "createApiKeyModal.whatItCanDo": { kind: "control", area: "Create API key modal", text: "What it can do" },
     "createApiKeyModal.expires": { kind: "control", area: "Create API key modal", text: "Expires" },
     "createApiKeyModal.personalData": { kind: "control", area: "Create API key modal", text: "Personal data" },
     "createApiKeyModal.changesData": { kind: "control", area: "Create API key modal", text: "Changes data" },
     "createApiKeyModal.aiAccess": { kind: "control", area: "Create API key modal", text: "AI access" },
-    "createApiKeyModal.readOnlyThisKeyReachesEvery": {
-      kind: "control",
+    "createApiKeyModal.workspaceKeyReachesEveryPosition": {
+      kind: "description",
       area: "Create API key modal",
-      text: "{readOnly}This key reaches every position in {workspaceName}, including the ones you are not on.",
+      text: "This key reaches every position in {workspaceName}, including the ones you are not on.",
     },
-    "createApiKeyModal.readOnlyThisKeyNeverReaches": {
-      kind: "control",
+    "createApiKeyModal.personalKeyNeverReachesMore": {
+      kind: "description",
       area: "Create API key modal",
-      text: "{readOnly}This key never reaches more than you can do in Uncava today; lose access to a position and so does the key.",
+      text: "This key never reaches more than you can do in Uncava today; lose access to a position and so does the key.",
     },
     "dateTimePreview.preview": { kind: "control", area: "Date time preview", text: "Preview" },
     "deleteAccountModal.deleteYourAccount": {
@@ -1705,7 +1698,7 @@ export const settingsWording = defineWording(
       text: "Select everyone due",
     },
     "dueForDeletionDrawer.keep": { kind: "control", area: "Due for deletion drawer", text: "Keep" },
-    "dueForDeletionDrawer.keepForAnotherSavedMonthsMonths": {
+    "dueForDeletionDrawer.keepForAnotherMonths": {
       kind: "control",
       area: "Due for deletion drawer",
       text: "Keep for another {savedMonths} months from today",
@@ -1748,15 +1741,10 @@ export const settingsWording = defineWording(
       area: "Exit reasons card",
       text: "Reasons for leaving the process",
     },
-    "exitReasonsCard.reasonsForLeavingTheProcess2": {
-      kind: "description",
-      area: "Exit reasons card",
-      text: "Reasons for leaving the process",
-    },
     "exitReasonsCard.admin": { kind: "control", area: "Exit reasons card", text: "Admin" },
     "exitReasonsCard.reasonName": { kind: "control", area: "Exit reasons card", text: "Reason name" },
     "exitReasonsCard.save": { kind: "control", area: "Exit reasons card", text: "Save" },
-    "exitReasonsCard.asksForANote": { kind: "description", area: "Exit reasons card", text: "Asks for a note" },
+    "exitReasonsCard.asksForANote": { kind: "control", area: "Exit reasons card", text: "Asks for a note" },
     "exitReasonsCard.done": { kind: "control", area: "Exit reasons card", text: "Done" },
     "exitReasonsCard.statuses": { kind: "control", area: "Exit reasons card", text: "Statuses" },
     "common.labelOptions": { kind: "control", area: "Shared", text: "{label} options" },
@@ -1829,7 +1817,7 @@ export const settingsWording = defineWording(
       text: "<b>{connectionsThroughYourApp}</b> Each connects again, once, through Uncava's app; until then their sequences wait.",
     },
     "integrationCard.adminConsentLink": { kind: "control", area: "Integration card", text: "Admin consent link" },
-    "integrationCard.spanSpanApprovedForYour": {
+    "integrationCard.approvedForYourOrganisation": {
       kind: "description",
       area: "Integration card",
       text: "<span>✓</span> Approved for your organisation on {instantDate}",
@@ -1877,10 +1865,10 @@ export const settingsWording = defineWording(
       area: "Never contacted card",
       text: "Turn on daily deletion",
     },
-    "neverContactedCard.everyNightUncavaPermanentlyDeletes": {
+    "neverContactedCard.everyNightDeletesAnyoneAddedOver": {
       kind: "dialog",
       area: "Never contacted card",
-      text: "Every night Uncava permanently deletes anyone {neverContactedDescription} Nobody reviews them first, and they cannot be brought back.",
+      text: "Every night Uncava permanently deletes anyone added over {months, plural, one {# month} other {# months}} ago, never contacted, no consent, and on no live position. Nobody reviews them first, and they cannot be brought back.",
     },
     "neverContactedCard.typeBDeletingBTo": {
       kind: "dialog",
@@ -1917,13 +1905,7 @@ export const settingsWording = defineWording(
       text: "Add this redirect URI",
     },
     "common.redirectUri": { kind: "control", area: "Shared", text: "Redirect URI" },
-    "ownAppSetupForm.grantTheseScopesNoun": {
-      kind: "control",
-      area: "Own app setup form",
-      text: "Grant these {scopesNoun}",
-    },
     "ownAppSetupForm.copyAll": { kind: "control", area: "Own app setup form", text: "Copy all" },
-    "ownAppSetupForm.copyAllScopesNoun": { kind: "control", area: "Own app setup form", text: "Copy all {scopesNoun}" },
     "ownAppSetupForm.pasteItsKeys": { kind: "control", area: "Own app setup form", text: "Paste its keys" },
     "ownAppSetupForm.endsInAppsGoogleusercontentCom": {
       kind: "control",
@@ -1933,22 +1915,18 @@ export const settingsWording = defineWording(
     "common.directoryTenantId": { kind: "control", area: "Shared", text: "Directory (tenant) ID" },
     "common.secretExpires": { kind: "control", area: "Shared", text: "Secret expires" },
     "ownAppSetupForm.cancel": { kind: "control", area: "Own app setup form", text: "Cancel" },
-    "common.checkingWithShort": {
-      kind: "control",
-      area: "Shared",
-      text: "Checking with {short}…",
-    },
+    "common.checkingWithProvider": { kind: "control", area: "Shared", text: "Checking with {provider}…" },
     "common.saveAndVerify": { kind: "control", area: "Shared", text: "Save and verify" },
-    "pipelineRetireDialog.automationsCount": {
+    "pipelineRetireDialog.automationsStop": {
       kind: "control",
       area: "Pipeline retire dialog",
       text: "{automationsCount, plural, one {An automation stops} other {Automations stop}}",
     },
     "pipelineRetireDialog.noCandidates": { kind: "control", area: "Pipeline retire dialog", text: "No candidates" },
-    "pipelineRetireDialog.holders": {
+    "pipelineRetireDialog.candidates": {
       kind: "control",
       area: "Pipeline retire dialog",
-      text: "{holders, plural, one {1 candidate} other {{holders} candidates}}",
+      text: "{holders, plural, one {# candidate} other {# candidates}}",
     },
     "pipelineRowControls.save": { kind: "control", area: "Pipeline row controls", text: "Save" },
     "pipelineRowControls.cancel": { kind: "control", area: "Pipeline row controls", text: "Cancel" },
@@ -1980,10 +1958,10 @@ export const settingsWording = defineWording(
     },
     "pipelineStageCard.rename": { kind: "control", area: "Pipeline stage card", text: "Rename" },
     "pipelineStageCard.retireStage": { kind: "control", area: "Pipeline stage card", text: "Retire stage" },
-    "pipelineStageCard.retireLabelAndItsStatusCountLabel": {
+    "pipelineStageCard.retireStageAndItsStatuses": {
       kind: "control",
       area: "Pipeline stage card",
-      text: "Retire {label} and its {statusCountLabel}?",
+      text: "Retire {label} and its {count, plural, one {# status} other {# statuses}}?",
     },
     "pipelineStageCard.retireStageAndStatuses": {
       kind: "control",
@@ -2005,7 +1983,7 @@ export const settingsWording = defineWording(
       area: "Pipeline status list",
       text: "Whoever holds it moves to the board's Out of process band and is not approached again",
     },
-    "pipelineStatusList.autoShort": { kind: "control", area: "Pipeline status list", text: "Auto · {short}" },
+    "pipelineStatusList.autoTrigger": { kind: "control", area: "Pipeline status list", text: "Auto · {trigger}" },
     "pipelineStatusList.whenCandidatesMoveHereAutomatically": {
       kind: "control",
       area: "Pipeline status list",
@@ -2034,11 +2012,7 @@ export const settingsWording = defineWording(
     "common.privacyRequests": { kind: "control", area: "Shared", text: "Privacy requests" },
     "privacyRequestsCard.openRequests": { kind: "control", area: "Privacy requests card", text: "Open requests" },
     "privacyRequestsCard.review": { kind: "control", area: "Privacy requests card", text: "Review" },
-    "privacyRequestsDrawer.openCountOpen": {
-      kind: "control",
-      area: "Privacy requests drawer",
-      text: "{openCount} open",
-    },
+    "privacyRequestsDrawer.openCount": { kind: "control", area: "Privacy requests drawer", text: "{openCount} open" },
     "privacyRequestsDrawer.openPrivacyRequests": {
       kind: "control",
       area: "Privacy requests drawer",
@@ -2071,10 +2045,10 @@ export const settingsWording = defineWording(
     "profileForm.managingPartner": { kind: "control", area: "Profile form", text: "Managing Partner" },
     "profileForm.phone": { kind: "control", area: "Profile form", text: "Phone" },
     "profileForm.role": { kind: "control", area: "Profile form", text: "Role" },
-    "profileForm.mapSetByWorkspaceOwner": {
+    "profileForm.rolesSetByWorkspaceOwner": {
       kind: "control",
       area: "Profile form",
-      text: "{map} — set by workspace owner",
+      text: "{roles} — set by workspace owner",
     },
     "profileForm.language": { kind: "control", area: "Profile form", text: "Language" },
     "common.dateTime": { kind: "control", area: "Shared", text: "Date & time" },
@@ -2126,17 +2100,11 @@ export const settingsWording = defineWording(
     "revokeApiKeyModal.revokeKey": { kind: "control", area: "Revoke API key modal", text: "Revoke key" },
     "savedOwnApp.copy": { kind: "control", area: "Saved own app", text: "Copy" },
     "savedOwnApp.replace": { kind: "control", area: "Saved own app", text: "Replace" },
-    "savedOwnApp.setupDetailsRedirectUriAnd": {
-      kind: "control",
-      area: "Saved own app",
-      text: "Setup details: redirect URI and {scopesNoun}",
-    },
     "savedOwnApp.returnToTheSharedApp": { kind: "control", area: "Saved own app", text: "Return to the shared app" },
     "savedOwnApp.useADifferentApp": { kind: "control", area: "Saved own app", text: "Use a different app" },
     "savedOwnApp.checking": { kind: "control", area: "Saved own app", text: "Checking…" },
     "savedOwnApp.verifyAgain": { kind: "control", area: "Saved own app", text: "Verify again" },
     "savedOwnApp.verifyNow": { kind: "control", area: "Saved own app", text: "Verify now" },
-    "savedOwnApp.newSecretLabel": { kind: "control", area: "Saved own app", text: "New {secretLabel}" },
     "savedOwnApp.newSecretExpires": { kind: "control", area: "Saved own app", text: "New secret expires" },
     "savedOwnApp.cancel": { kind: "control", area: "Saved own app", text: "Cancel" },
     "secretInput.hideTheSecret": { kind: "control", area: "Secret input", text: "Hide the secret" },
@@ -2381,70 +2349,61 @@ export const settingsWording = defineWording(
     "apiKeys.in1Year": { kind: "control", area: "API keys", text: "In 1 year" },
     "apiKeys.revoked": { kind: "control", area: "API keys", text: "Revoked" },
     "apiKeys.expired": { kind: "control", area: "API keys", text: "Expired" },
-    "apiKeys.expiresInDaysDays": {
+    "apiKeys.expiresInDays": {
       kind: "control",
       area: "API keys",
-      text: "Expires in {days} {days, plural, one {day} other {days}}",
+      text: "Expires in {days, plural, one {# day} other {# days}}",
     },
     "apiKeys.active": { kind: "control", area: "API keys", text: "Active" },
     "apiKeys.aFormerMember": { kind: "control", area: "API keys", text: "A former member" },
     "apiKeys.neverUsed": { kind: "control", area: "API keys", text: "Never used" },
-    "apiKeys.lastUsedTimeAgoValue": { kind: "control", area: "API keys", text: "Last used {timeAgo}{value}" },
+    "apiKeys.lastUsed": { kind: "control", area: "API keys", text: "Last used {timeAgo}" },
     "dataRetention.neverDelete": { kind: "control", area: "Data retention", text: "Never delete" },
-    "dataRetention.months": {
-      kind: "control",
-      area: "Data retention",
-      text: "{months, plural, one {1 month} other {{months} months}}",
-    },
-    "dataRetention.addedOverMonthsPhraseAgoNever": {
-      kind: "control",
-      area: "Data retention",
-      text: "Added over {monthsPhrase} ago, never contacted, no consent, and on no live position.",
-    },
-    "dataRetention.count": {
-      kind: "control",
-      area: "Data retention",
-      text: "{count, plural, one {Delete 1 never-contacted candidate permanently?} other {Delete {count} never-contacted candidates permanently?}}",
-    },
-    "dataRetention.erased": {
-      kind: "control",
-      area: "Data retention",
-      text: "{erased, plural, one {1 candidate deleted permanently} other {{erased} candidates deleted permanently}}",
-    },
-    "dataRetention.peopleCountStillBeingEmailedKept": {
+    "dataRetention.neverContactedDescription": {
       kind: "description",
       area: "Data retention",
-      text: "{peopleCount} still being emailed, kept",
+      text: "Added over {months, plural, one {# month} other {# months}} ago, never contacted, no consent, and on no live position.",
+    },
+    "dataRetention.deleteNeverContactedTitle": {
+      kind: "control",
+      area: "Data retention",
+      text: "{count, plural, one {Delete # never-contacted candidate permanently?} other {Delete # never-contacted candidates permanently?}}",
+    },
+    "dataRetention.candidatesDeleted": {
+      kind: "control",
+      area: "Data retention",
+      text: "{erased, plural, one {# candidate deleted permanently} other {# candidates deleted permanently}}",
+    },
+    "dataRetention.peopleStillBeingEmailedKept": {
+      kind: "description",
+      area: "Data retention",
+      text: "{count, plural, one {# person still being emailed, kept} other {# people still being emailed, kept}}",
     },
     "dataRetention.noEntries": { kind: "control", area: "Data retention", text: "No entries" },
-    "dataRetention.countPluralOneEntryOtherCountEntries": {
+    "dataRetention.entries": {
       kind: "control",
       area: "Data retention",
-      text: "{count, plural, one {1 entry} other {{count} entries}}",
+      text: "{count, plural, one {# entry} other {# entries}}",
     },
-    "dataRetention.countPluralOnePositionNoneLiveOtherCountPositionsNoneLive": {
+    "dataRetention.positionsNoneLive": {
       kind: "control",
       area: "Data retention",
-      text: "{count, plural, one {1 position, none live} other {{count} positions, none live}}",
+      text: "{count, plural, one {# position, none live} other {# positions, none live}}",
     },
-    "dataRetention.countPluralOnePersonOtherCountPeople": {
+    "dataRetention.people": {
       kind: "control",
       area: "Data retention",
-      text: "{count, plural, one {1 person} other {{count} people}}",
+      text: "{count, plural, one {# person} other {# people}}",
     },
-    "dataRetention.countPluralOneDeleteCandidatePermanentlyOtherDeleteCountCandidatesPermanently": {
+    "dataRetention.deleteCandidatesTitle": {
       kind: "control",
       area: "Data retention",
-      text: "{count, plural, one {Delete 1 candidate permanently?} other {Delete {count} candidates permanently?}}",
+      text: "{count, plural, one {Delete # candidate permanently?} other {Delete # candidates permanently?}}",
     },
-    "dataRetention.keptByAnAdmin": { kind: "description", area: "Data retention", text: "Kept by an admin" },
+    "dataRetention.keptByAnAdmin": { kind: "control", area: "Data retention", text: "Kept by an admin" },
     "dataRetention.added": { kind: "control", area: "Data retention", text: "Added" },
-    "dataRetention.addedToAPosition": { kind: "description", area: "Data retention", text: "Added to a position" },
-    "dataRetention.removedFromAPosition": {
-      kind: "description",
-      area: "Data retention",
-      text: "Removed from a position",
-    },
+    "dataRetention.addedToAPosition": { kind: "control", area: "Data retention", text: "Added to a position" },
+    "dataRetention.removedFromAPosition": { kind: "control", area: "Data retention", text: "Removed from a position" },
     "dataRetention.statusChanged": { kind: "control", area: "Data retention", text: "Status changed" },
     "dataRetention.stageChanged": { kind: "control", area: "Data retention", text: "Stage changed" },
     "dataRetention.noteAdded": { kind: "control", area: "Data retention", text: "Note added" },
@@ -2453,7 +2412,7 @@ export const settingsWording = defineWording(
     "dataRetention.noteRestored": { kind: "control", area: "Data retention", text: "Note restored" },
     "dataRetention.emailSent": { kind: "control", area: "Data retention", text: "Email sent" },
     "dataRetention.replied": { kind: "control", area: "Data retention", text: "Replied" },
-    "dataRetention.addedToASequence": { kind: "description", area: "Data retention", text: "Added to a sequence" },
+    "dataRetention.addedToASequence": { kind: "control", area: "Data retention", text: "Added to a sequence" },
     "dataRetention.sequenceStopped": { kind: "control", area: "Data retention", text: "Sequence stopped" },
     "dataRetention.callBooked": { kind: "control", area: "Data retention", text: "Call booked" },
     "dataRetention.callMoved": { kind: "control", area: "Data retention", text: "Call moved" },
@@ -2468,23 +2427,23 @@ export const settingsWording = defineWording(
     "dataRetention.recordUpdated": { kind: "control", area: "Data retention", text: "Record updated" },
     "dataRetention.linkedIn": { kind: "control", area: "Data retention", text: "LinkedIn" },
     "dataRetention.email": { kind: "control", area: "Data retention", text: "Email" },
-    "dataRetention.erased2": { kind: "control", area: "Data retention", text: "Erased" },
+    "dataRetention.erased": { kind: "control", area: "Data retention", text: "Erased" },
     "dataRetention.objected": { kind: "control", area: "Data retention", text: "Objected" },
     "dataRetention.expiresWithinADay": { kind: "control", area: "Data retention", text: "expires within a day" },
-    "dataRetention.expiresInDaysDays": {
+    "dataRetention.expiresInDays": {
       kind: "control",
       area: "Data retention",
-      text: "expires in {days} {days, plural, one {day} other {days}}",
+      text: "expires in {days, plural, one {# day} other {# days}}",
     },
     "dateTimeOptions.gmtGreenwich": { kind: "control", area: "Date time options", text: "GMT Greenwich" },
     "dateTimeOptions.unitedArabEmiratesUaeSharjah": {
-      kind: "description",
+      kind: "control",
       area: "Date time options",
       text: "United Arab Emirates UAE Sharjah",
     },
     "dateTimeOptions.oman": { kind: "control", area: "Date time options", text: "Oman" },
     "dateTimeOptions.saudiArabiaKsaDammam": {
-      kind: "description",
+      kind: "control",
       area: "Date time options",
       text: "Saudi Arabia KSA Dammam",
     },
@@ -2502,7 +2461,7 @@ export const settingsWording = defineWording(
     "dateTimeOptions.kenya": { kind: "control", area: "Date time options", text: "Kenya" },
     "dateTimeOptions.southAfrica": { kind: "control", area: "Date time options", text: "South Africa" },
     "dateTimeOptions.unitedKingdomUkBritainEngland": {
-      kind: "description",
+      kind: "control",
       area: "Date time options",
       text: "United Kingdom UK Britain England",
     },
@@ -2522,12 +2481,12 @@ export const settingsWording = defineWording(
     "dateTimeOptions.australia": { kind: "control", area: "Date time options", text: "Australia" },
     "dateTimeOptions.newZealand": { kind: "control", area: "Date time options", text: "New Zealand" },
     "dateTimeOptions.hawaiiUnitedStatesUsa": {
-      kind: "description",
+      kind: "control",
       area: "Date time options",
       text: "Hawaii United States USA",
     },
     "dateTimeOptions.alaskaUnitedStatesUsa": {
-      kind: "description",
+      kind: "control",
       area: "Date time options",
       text: "Alaska United States USA",
     },
@@ -2535,11 +2494,6 @@ export const settingsWording = defineWording(
     "dateTimeOptions.mexico": { kind: "control", area: "Date time options", text: "Mexico" },
     "dateTimeOptions.brazil": { kind: "control", area: "Date time options", text: "Brazil" },
     "dateTimeOptions.noLongerOffered": { kind: "control", area: "Date time options", text: "no longer offered" },
-    "integrationConnections.countCount": {
-      kind: "description",
-      area: "Integration connections",
-      text: "{count} {count, plural, one {{account}} other {{accounts}}}",
-    },
     "integrationProviders.googleWorkspace": {
       kind: "control",
       area: "Integration providers",
@@ -2563,7 +2517,7 @@ export const settingsWording = defineWording(
     "integrationProviders.clientId": { kind: "control", area: "Integration providers", text: "Client ID" },
     "integrationProviders.clientSecret": { kind: "control", area: "Integration providers", text: "Client secret" },
     "integrationProviders.scopes": { kind: "control", area: "Integration providers", text: "scopes" },
-    "integrationProviders.scopes2": { kind: "control", area: "Integration providers", text: "Scopes" },
+    "integrationProviders.scopesHeading": { kind: "control", area: "Integration providers", text: "Scopes" },
     "integrationProviders.googleShowsTheSecretOnce": {
       kind: "description",
       area: "Integration providers",
@@ -2575,7 +2529,7 @@ export const settingsWording = defineWording(
       text: "Your Google Workspace admin marks Uncava as Trusted once (Admin console → Security → API controls), so nobody is stopped by Google's unverified-app screen.",
     },
     "integrationProviders.howToTrustUncava": {
-      kind: "description",
+      kind: "control",
       area: "Integration providers",
       text: "How to trust Uncava",
     },
@@ -2617,8 +2571,6 @@ export const settingsWording = defineWording(
       text: "Send this link to your IT department. Approving it once lets every colleague connect in one click.",
     },
     "integrationProviders.whatItSees": { kind: "control", area: "Integration providers", text: "What IT sees" },
-    "integrationProviders.entra": { kind: "control", area: "Integration providers", text: "Entra" },
-    "integrationProviders.zoom": { kind: "control", area: "Integration providers", text: "Zoom" },
     "integrationProviders.zoomLinksInBookA": {
       kind: "description",
       area: "Integration providers",
@@ -2645,26 +2597,19 @@ export const settingsWording = defineWording(
       text: "Each consultant connects their own Zoom account in one click.",
     },
     "integrationProviders.setupGuide": { kind: "control", area: "Integration providers", text: "Setup guide" },
-    "integrationProviders.zoomAccount": { kind: "control", area: "Integration providers", text: "Zoom account" },
-    "integrationProviders.zoomAccounts": { kind: "control", area: "Integration providers", text: "Zoom accounts" },
     "integrationStatus.notSavedYet": { kind: "control", area: "Integration status", text: "Not saved yet" },
     "integrationStatus.uncavasSharedApp": { kind: "control", area: "Integration status", text: "Uncava's shared app" },
     "integrationStatus.notSetUp": { kind: "control", area: "Integration status", text: "Not set up" },
     "integrationStatus.keysRefused": { kind: "control", area: "Integration status", text: "Keys refused" },
     "integrationStatus.secretExpired": { kind: "control", area: "Integration status", text: "Secret expired" },
     "integrationStatus.expiresToday": { kind: "control", area: "Integration status", text: "Expires today" },
-    "integrationStatus.expiresInDayCount": {
+    "integrationStatus.expiresInDays": {
       kind: "control",
       area: "Integration status",
-      text: "Expires in {dayCount}",
+      text: "Expires in {days, plural, one {# day} other {# days}}",
     },
     "integrationStatus.ownAppVerified": { kind: "control", area: "Integration status", text: "Own app · Verified" },
     "integrationStatus.ownApp": { kind: "control", area: "Integration status", text: "Own app" },
-    "common.days": {
-      kind: "control",
-      area: "Shared",
-      text: "{days, plural, one {1 day} other {{days} days}}",
-    },
     "oauthGrants.anUnknownAddress": { kind: "control", area: "OAuth grants", text: "an unknown address" },
     "common.enterYourCurrentPassword": {
       kind: "error",
@@ -2686,40 +2631,40 @@ export const settingsWording = defineWording(
       area: "Password change schema",
       text: "Choose a password different from your current one",
     },
-    "pipelineStageRows.count": {
+    "pipelineStageRows.statuses": {
       kind: "control",
       area: "Pipeline stage rows",
-      text: "{count, plural, one {1 status} other {{count} statuses}}",
+      text: "{count, plural, one {# status} other {# statuses}}",
     },
-    "pipelineStageRows.statusesOutOfProcessOutOfProcess": {
+    "pipelineStageRows.statusesSomeOutOfProcess": {
       kind: "control",
       area: "Pipeline stage rows",
-      text: "{statuses} · {outOfProcess} out of process",
+      text: "{count, plural, one {# status} other {# statuses}} · {outOfProcess} out of process",
     },
-    "privacyRequests.aCopyOfTheirData": { kind: "description", area: "Privacy requests", text: "A copy of their data" },
+    "privacyRequests.aCopyOfTheirData": { kind: "control", area: "Privacy requests", text: "A copy of their data" },
     "privacyRequests.deleteTheirData": { kind: "control", area: "Privacy requests", text: "Delete their data" },
     "privacyRequests.correctTheirDetails": { kind: "control", area: "Privacy requests", text: "Correct their details" },
     "privacyRequests.somethingElse": { kind: "control", area: "Privacy requests", text: "Something else" },
-    "privacyRequests.overdueByDaysPhrase": {
+    "privacyRequests.overdueByDays": {
       kind: "control",
       area: "Privacy requests",
-      text: "Overdue by {daysPhrase}",
+      text: "Overdue by {days, plural, one {# day} other {# days}}",
     },
     "privacyRequests.dueToday": { kind: "control", area: "Privacy requests", text: "Due today" },
-    "privacyRequests.dueInDaysPhrase": { kind: "control", area: "Privacy requests", text: "Due in {daysPhrase}" },
+    "privacyRequests.dueInDays": {
+      kind: "control",
+      area: "Privacy requests",
+      text: "Due in {days, plural, one {# day} other {# days}}",
+    },
     "privacyRequests.dueDate": { kind: "control", area: "Privacy requests", text: "Due {date}" },
     "privacyRequests.fromTheirPrivacyPage": {
-      kind: "description",
+      kind: "control",
       area: "Privacy requests",
       text: "From their privacy page",
     },
     "privacyRequests.anAdmin": { kind: "control", area: "Privacy requests", text: "an admin" },
-    "privacyRequests.loggedByLoggedByName": {
-      kind: "control",
-      area: "Privacy requests",
-      text: "Logged by {loggedByName}",
-    },
-    "privacyRequests.overdueOverdue": { kind: "control", area: "Privacy requests", text: "{overdue} overdue" },
+    "privacyRequests.loggedBy": { kind: "control", area: "Privacy requests", text: "Logged by {loggedByName}" },
+    "privacyRequests.overdueCount": { kind: "control", area: "Privacy requests", text: "{overdue} overdue" },
     "privacyRequests.soonDueThisWeek": { kind: "control", area: "Privacy requests", text: "{soon} due this week" },
     "taskPresetView.call": { kind: "control", area: "Task preset view", text: "Call" },
     "taskPresetView.email": { kind: "control", area: "Task preset view", text: "Email" },
@@ -2728,17 +2673,16 @@ export const settingsWording = defineWording(
     "taskPresetView.toDo": { kind: "control", area: "Task preset view", text: "To-do" },
     "taskPresetView.none": { kind: "control", area: "Task preset view", text: "None" },
     "taskPresetView.sameDay": { kind: "control", area: "Task preset view", text: "Same day" },
-    "taskPresetView.days": {
+    "taskPresetView.dueOffsetDays": {
       kind: "control",
       area: "Task preset view",
-      text: "{days, plural, one {+1 day} other {+{days} days}}",
+      text: "{days, plural, one {+# day} other {+# days}}",
     },
-    "taskPresetView.count": {
+    "taskPresetView.usedTimes": {
       kind: "control",
       area: "Task preset view",
-      text: "{count, plural, one {once} other {{count} times}}",
+      text: "{count, plural, one {Used once} other {Used # times}}",
     },
-    "taskPresetView.usedTimesLabel": { kind: "control", area: "Task preset view", text: "Used {timesLabel}" },
     "taskPresetView.notUsedYet": { kind: "control", area: "Task preset view", text: "Not used yet" },
     "twoFactorSchema.enterThe6DigitCode": {
       kind: "error",
@@ -2764,10 +2708,10 @@ export const settingsWording = defineWording(
     "common.theWorkspace": { kind: "control", area: "Shared", text: "the workspace" },
     "settingsAiAppsPage.connectedAiApps": { kind: "control", area: "Settings AI apps page", text: "Connected AI apps" },
     "settingsAiAppsPage.mcpServerUrl": { kind: "control", area: "Settings AI apps page", text: "MCP server URL" },
-    "settingsAiAppsPage.addItAsAConnector": {
+    "settingsAiAppsPage.addItAsAConnectorHowTo": {
       kind: "description",
       area: "Settings AI apps page",
-      text: "Add it as a connector in your AI app. It sends you to Uncava to sign in and choose what it may read.",
+      text: "Add it as a connector in your AI app. It sends you to Uncava to sign in and choose what it may read. <link>How to connect each app</link>",
     },
     "settingsAiAppsPage.whichConnections": {
       kind: "control",
@@ -2851,10 +2795,10 @@ export const settingsWording = defineWording(
       area: "Settings candidate tags page",
       text: "Rename {label}",
     },
-    "settingsCandidateTagsPage.holders": {
+    "settingsCandidateTagsPage.heldBy": {
       kind: "control",
       area: "Settings candidate tags page",
-      text: "{holders, plural, one {1 person} other {{holders} people}}",
+      text: "{holders, plural, one {# person} other {# people}}",
     },
     "settingsCandidateTagsPage.cancel": { kind: "control", area: "Settings candidate tags page", text: "Cancel" },
     "settingsCandidateTagsPage.save": { kind: "control", area: "Settings candidate tags page", text: "Save" },
@@ -2876,9 +2820,9 @@ export const settingsWording = defineWording(
       area: "Settings data retention page",
       text: "Data & retention",
     },
-    "common.thisWorkspace": {
+    "settingsWorkspacesPage.thisWorkspace": {
       kind: "control",
-      area: "Shared",
+      area: "Settings workspaces page",
       text: "this workspace",
     },
     "settingsGeneralPage.general": { kind: "control", area: "Settings general page", text: "General" },
@@ -2889,7 +2833,7 @@ export const settingsWording = defineWording(
     "settingsGeneralPage.membersLoseAccessNowEverything": {
       kind: "description",
       area: "Settings general page",
-      text: "Members lose access now. Everything is permanently deleted after {grace}, and a deletion certificate is sent to you. <link>Export your data first</link>",
+      text: "Members lose access now. Everything is permanently deleted after {days, plural, one {# day} other {# days}}, and a deletion certificate is sent to you. <link>Export your data first</link>",
     },
     "settingsGeneralPage.delete": { kind: "control", area: "Settings general page", text: "Delete…" },
     "settingsGeneralPage.deleteWorkspaceName": {
@@ -2911,18 +2855,13 @@ export const settingsWording = defineWording(
     },
     "settingsGeneralPage.workspaceName": { kind: "control", area: "Settings general page", text: "Workspace name" },
     "settingsGeneralPage.cancel": { kind: "control", area: "Settings general page", text: "Cancel" },
-    "settingsGeneralPage.deletionGraceDays": {
-      kind: "control",
-      area: "Settings general page",
-      text: "{deletionGraceDays, plural, one {1 day} other {{deletionGraceDays} days}}",
-    },
     "settingsIntegrationsPage.integrations": {
       kind: "control",
       area: "Settings integrations page",
       text: "Integrations",
     },
     "settingsMeetingsPage.meetingsEmail": { kind: "control", area: "Settings meetings page", text: "Meetings & email" },
-    "settingsMeetingsPage.suggestedFromSuggestedFromCountry": {
+    "settingsMeetingsPage.suggestedFromCountry": {
       kind: "control",
       area: "Settings meetings page",
       text: "Suggested from {suggestedFromCountry}",
@@ -2990,7 +2929,7 @@ export const settingsWording = defineWording(
     },
     "settingsNotificationsPage.bounce": { kind: "control", area: "Settings notifications page", text: "Bounce" },
     "settingsNotificationsPage.findAWorkingEmailFor": {
-      kind: "description",
+      kind: "control",
       area: "Settings notifications page",
       text: "Find a working email for {name}",
     },
@@ -3039,11 +2978,6 @@ export const settingsWording = defineWording(
       area: "Settings notifications page",
       text: "Automatic tasks for the workspace",
     },
-    "settingsNotificationsPage.automaticTasksForTheWorkspace2": {
-      kind: "description",
-      area: "Settings notifications page",
-      text: "Automatic tasks for the workspace",
-    },
     "settingsNotificationsPage.admin": { kind: "control", area: "Settings notifications page", text: "Admin" },
     "settingsNotificationsPage.automaticTaskOnTrigger": {
       kind: "control",
@@ -3085,15 +3019,10 @@ export const settingsWording = defineWording(
       area: "Settings task presets page",
       text: "Most typed, not a preset",
     },
-    "settingsTaskPresetsPage.mostTypedNotAPreset2": {
-      kind: "description",
-      area: "Settings task presets page",
-      text: "Most typed, not a preset",
-    },
-    "settingsTaskPresetsPage.typedTimesLabel": {
+    "settingsTaskPresetsPage.typedTimes": {
       kind: "control",
       area: "Settings task presets page",
-      text: "typed {timesLabel}",
+      text: "{count, plural, one {typed once} other {typed # times}}",
     },
     "settingsTaskPresetsPage.makeAPreset": {
       kind: "control",
@@ -3106,10 +3035,10 @@ export const settingsWording = defineWording(
       text: "Make a preset of {label}",
     },
     "settingsWorkspacesPage.workspaces": { kind: "control", area: "Settings workspaces page", text: "Workspaces" },
-    "settingsWorkspacesPage.workspacesCountWorkspacesCountEachWithIts": {
+    "settingsWorkspacesPage.workspacesEachWithItsOwn": {
       kind: "description",
       area: "Settings workspaces page",
-      text: "{workspacesCount} {workspacesCount, plural, one {workspace} other {workspaces}} · each with its own positions, team and settings",
+      text: "{workspacesCount, plural, one {# workspace} other {# workspaces}} · each with its own positions, team and settings",
     },
     "settingsWorkspacesPage.createWorkspace": {
       kind: "control",
@@ -3250,21 +3179,16 @@ export const settingsWording = defineWording(
       area: "Integration card",
       text: "Your app's client ID and secret are deleted from Uncava, and from the copies Recall.ai holds for your team's calendars. To use your own app again, you'll enter them again.",
     },
-    "ownAppParts.refusedTheseKeys": { kind: "error", area: "Own app parts", text: "{short} refused these keys." },
+    "ownAppParts.refusedTheseKeys": { kind: "error", area: "Own app parts", text: "{provider} refused these keys." },
     "ownAppParts.refusedTheseKeysBecause": {
       kind: "error",
       area: "Own app parts",
-      text: "{short} refused these keys ({providerError}).",
+      text: "{provider} refused these keys ({providerError}).",
     },
     "pipelineRetireDialog.stillOnStatuses": {
       kind: "dialog",
       area: "Pipeline retire dialog",
-      text: "{who} {holders, plural, one {is} other {are}} still on {statuses, plural, one {this status} other {these statuses}}. Move them to another status before retiring {statuses, plural, one {it} other {them}}.",
-    },
-    "pipelineRetireDialog.automationsStop": {
-      kind: "control",
-      area: "Pipeline retire dialog",
-      text: "{count, plural, one {An automation stops} other {Automations stop}}",
+      text: "{holders, plural, one {# candidate is} other {# candidates are}} still on {statuses, plural, one {this status} other {these statuses}}. Move them to another status before retiring {statuses, plural, one {it} other {them}}.",
     },
     "pipelineRetireDialog.nobodyIsMoved": {
       kind: "dialog",
@@ -3298,11 +3222,6 @@ export const settingsWording = defineWording(
       area: "Workspace export card",
       text: "Started at {moment}. You can leave this page.",
     },
-    "settingsAiAppsPage.howToConnectEachApp": {
-      kind: "control",
-      area: "Settings ai apps page",
-      text: "How to connect each app",
-    },
     "settingsAvailabilityPage.emailsADayUpTo": {
       kind: "control",
       area: "Settings availability page",
@@ -3332,6 +3251,166 @@ export const settingsWording = defineWording(
       kind: "control",
       area: "Settings workspaces page",
       text: "You were invited as {role}",
+    },
+    "createApiKeyModal.readOnly": { kind: "control", area: "Create API key modal", text: "Read-only." },
+    "createApiKeyModal.workspaceKeyChangesAsItsOwnAccount": {
+      kind: "description",
+      area: "Create API key modal",
+      text: "Its changes are made as its own account, named after the key, and only where an admin allows changes through keys; opening a position or changing a task needs it to name the member it acts for.",
+    },
+    "createApiKeyModal.workspaceKeyAgentCanDoTheSame": {
+      kind: "description",
+      area: "Create API key modal",
+      text: "An AI agent holding it can do the same.",
+    },
+    "createApiKeyModal.personalKeyChangesAsYou": {
+      kind: "description",
+      area: "Create API key modal",
+      text: "It changes data as you, and only where an admin allows changes through keys.",
+    },
+    "createApiKeyModal.personalKeyAgentCanDoTheSame": {
+      kind: "description",
+      area: "Create API key modal",
+      text: "An AI agent holding it can do the same, so keep it out of shared prompts and repositories.",
+    },
+    "auditLogPanel.time": { kind: "control", area: "Audit log panel", text: "Time" },
+    "auditLogPanel.event": { kind: "control", area: "Audit log panel", text: "Event" },
+    "auditLogPanel.position": { kind: "control", area: "Audit log panel", text: "Position" },
+    "auditLogPanel.ipAddress": { kind: "control", area: "Audit log panel", text: "IP address" },
+    "auditLogPanel.nameRemoved": { kind: "control", area: "Audit log panel", text: "{name} (removed)" },
+    "pipelineStatusList.defaultStatusChangedToast": {
+      kind: "toast",
+      area: "Pipeline status list",
+      text: "Default status changed",
+    },
+    "suppressionListDrawer.noteLength": {
+      kind: "control",
+      area: "Suppression list drawer",
+      text: "Note · {length} / {limit}",
+    },
+    "settingsCandidateTagsPage.heldByRetired": {
+      kind: "control",
+      area: "Settings candidate tags page",
+      text: "{holders, plural, one {# person} other {# people}} · retired",
+    },
+    "pipelineStageRows.noStatusesYet": { kind: "control", area: "Pipeline stage rows", text: "No statuses yet" },
+    "integrationStatus.yourOwnApp": { kind: "control", area: "Integration status", text: "Your own app" },
+    "integrationStatus.secretEnding": { kind: "control", area: "Integration status", text: "secret ••••{secretHint}" },
+    "dataRetention.peopleStillMatch": {
+      kind: "description",
+      area: "Data retention",
+      text: "{count, plural, one {# person still match} other {# people still match}}",
+    },
+    "dataRetention.peopleNoLongerDue": {
+      kind: "description",
+      area: "Data retention",
+      text: "{count, plural, one {# person no longer due} other {# people no longer due}}",
+    },
+    "dataRetention.peopleStillBeingEmailed": {
+      kind: "description",
+      area: "Data retention",
+      text: "{count, plural, one {# person still being emailed} other {# people still being emailed}}",
+    },
+    "dataRetention.deletedAndLeft": { kind: "toast", area: "Data retention", text: "{deleted} · {left}" },
+    "dataRetention.deletedAndLeftKept": { kind: "toast", area: "Data retention", text: "{deleted} · {left} kept" },
+    "apiKeys.createdOn": { kind: "control", area: "API keys", text: "created {date}" },
+    "apiKeys.createdByOn": { kind: "control", area: "API keys", text: "created {date} by {name}" },
+    "apiKeys.revokedOn": { kind: "control", area: "API keys", text: "revoked {date}" },
+    "apiKeys.revokedByOn": { kind: "control", area: "API keys", text: "revoked {date} by {name}" },
+    "apiKeys.expiredOn": { kind: "control", area: "API keys", text: "expired {date}" },
+    "apiKeys.expiresOn": { kind: "control", area: "API keys", text: "expires {date}" },
+    "apiKeys.lastUsedFrom": { kind: "control", area: "API keys", text: "Last used {timeAgo} from {ip}" },
+    "oauthGrants.connectedOn": { kind: "control", area: "OAuth grants", text: "connected {date}" },
+    "oauthGrants.lastUsed": { kind: "control", area: "OAuth grants", text: "last used {timeAgo}" },
+    "oauthGrants.neverUsed": { kind: "control", area: "OAuth grants", text: "never used" },
+    "oauthGrants.registeredItself": { kind: "control", area: "OAuth grants", text: "registered itself · {redirect}" },
+    "privacyRequests.receivedOn": { kind: "control", area: "Privacy requests", text: "received {date}" },
+    "taskPresetView.retired": { kind: "control", area: "Task preset view", text: "Retired" },
+    "taskPresetView.retiredOn": { kind: "control", area: "Task preset view", text: "Retired {date}" },
+    "taskPresetView.usedTimesLower": {
+      kind: "control",
+      area: "Task preset view",
+      text: "{count, plural, one {used once} other {used # times}}",
+    },
+    "taskPresetView.neverUsed": { kind: "control", area: "Task preset view", text: "never used" },
+    "savedOwnApp.daysLeft": {
+      kind: "control",
+      area: "Saved own app",
+      text: "{days, plural, one {# day left} other {# days left}}",
+    },
+    "integrationProviders.grantScopes": { kind: "control", area: "Integration providers", text: "Grant these scopes" },
+    "integrationProviders.grantApiPermissions": {
+      kind: "control",
+      area: "Integration providers",
+      text: "Grant these API permissions",
+    },
+    "integrationProviders.copyAllScopes": { kind: "control", area: "Integration providers", text: "Copy all scopes" },
+    "integrationProviders.copyAllApiPermissions": {
+      kind: "control",
+      area: "Integration providers",
+      text: "Copy all API permissions",
+    },
+    "integrationProviders.setupDetailsScopes": {
+      kind: "control",
+      area: "Integration providers",
+      text: "Setup details: redirect URI and scopes",
+    },
+    "integrationProviders.setupDetailsApiPermissions": {
+      kind: "control",
+      area: "Integration providers",
+      text: "Setup details: redirect URI and API permissions",
+    },
+    "integrationProviders.copyClientId": { kind: "control", area: "Integration providers", text: "Copy client ID" },
+    "integrationProviders.copyApplicationClientId": {
+      kind: "control",
+      area: "Integration providers",
+      text: "Copy application (client) ID",
+    },
+    "integrationProviders.newClientSecret": {
+      kind: "control",
+      area: "Integration providers",
+      text: "New client secret",
+    },
+    "integrationProviders.newClientSecretValue": {
+      kind: "control",
+      area: "Integration providers",
+      text: "New client secret value",
+    },
+    "common.copyRedirectUri": { kind: "control", area: "Shared", text: "Copy redirect URI" },
+    "enableTwoFactorModal.copySetupKey": { kind: "control", area: "Enable two factor modal", text: "Copy setup key" },
+    "integrationCard.copyAdminConsentLink": {
+      kind: "control",
+      area: "Integration card",
+      text: "Copy admin consent link",
+    },
+    "settingsAiAppsPage.copyMcpServerUrl": {
+      kind: "control",
+      area: "Settings AI apps page",
+      text: "Copy MCP server URL",
+    },
+    "workspaceExportCard.oneZipOfEverythingInThisWorkspace": {
+      kind: "description",
+      area: "Workspace export card",
+      text: "One zip of everything in this workspace. We email you when it's ready.",
+    },
+    "profileForm.automaticKeywords": { kind: "control", area: "Profile form", text: "automatic device location" },
+    "recoveryCodesModal.fileTitle": { kind: "control", area: "Recovery codes modal", text: "Uncava recovery codes" },
+    "recoveryCodesModal.fileNote": { kind: "control", area: "Recovery codes modal", text: "Each code works once." },
+    "savedOwnApp.secretEnds": { kind: "control", area: "Saved own app", text: "Ends {hint}" },
+    "savedOwnApp.savedOnBy": { kind: "control", area: "Saved own app", text: "saved {date} by {name}" },
+    "savedOwnApp.savedOn": { kind: "control", area: "Saved own app", text: "saved {date}" },
+    "savedOwnApp.savedBy": { kind: "control", area: "Saved own app", text: "saved by {name}" },
+    "savedOwnApp.savedOnByFirst": { kind: "control", area: "Saved own app", text: "Saved {date} by {name}" },
+    "savedOwnApp.savedOnFirst": { kind: "control", area: "Saved own app", text: "Saved {date}" },
+    "savedOwnApp.savedByFirst": { kind: "control", area: "Saved own app", text: "Saved by {name}" },
+    "settingsGeneralPage.regionEurope": { kind: "control", area: "Settings general page", text: "Europe" },
+    "settingsGeneralPage.regionGlobal": { kind: "control", area: "Settings general page", text: "Global" },
+    "pipelineStageCard.stageRetiredToast": { kind: "toast", area: "Pipeline stage card", text: "{label} retired" },
+    "workspaceExportCard.builtAt": { kind: "control", area: "Workspace export card", text: "built {moment}" },
+    "workspaceExportCard.builtAtBy": {
+      kind: "control",
+      area: "Workspace export card",
+      text: "built {moment} by {name}",
     },
   },
 );

@@ -24,19 +24,13 @@ export function consentClocksNote(): string {
   return settingsWording.text("dataRetention.consentClocksNote");
 }
 
-function monthsPhrase(months: number): string {
-  return settingsWording.text("dataRetention.months", { months });
-}
-
 /** Who the never-contacted rule (#1490) reaches; an admin's Keep holds against it for good. */
 export function neverContactedDescription(months: number): string {
-  return settingsWording.text("dataRetention.addedOverMonthsPhraseAgoNever", { monthsPhrase: monthsPhrase(months) });
+  return settingsWording.text("dataRetention.neverContactedDescription", { months });
 }
 
 export function neverContactedSummary(total: number): string {
-  return total === 0 ? settingsWording.text("dataRetention.nobodyMatchesToday") : settingsWording.text("dataRetention.matchToday", {
-    peopleCount: peopleCount(total),
-  });
+  return total === 0 ? settingsWording.text("dataRetention.nobodyMatchesToday") : settingsWording.text("dataRetention.peopleMatchToday", { count: total });
 }
 
 export function neverContactedAutoNote(autoErase: boolean): string {
@@ -46,7 +40,7 @@ export function neverContactedAutoNote(autoErase: boolean): string {
 }
 
 export function neverContactedDeleteTitle(count: number): string {
-  return settingsWording.text("dataRetention.count", { count });
+  return settingsWording.text("dataRetention.deleteNeverContactedTitle", { count });
 }
 
 /** The number typed back before a bulk delete: digits only, so "1,200" and " 1200 " both read as 1200. */
@@ -57,13 +51,11 @@ export function typedCountMatches(expected: number, typed: string): boolean {
 
 export function neverContactedErasedToast(result: { erased: number; sendInFlight: number; remaining: number }): string {
   const deleted =
-    settingsWording.text("dataRetention.erased", { erased: result.erased });
+    settingsWording.text("dataRetention.candidatesDeleted", { erased: result.erased });
   const left: string[] = [];
-  if (result.sendInFlight > 0) left.push(settingsWording.text("dataRetention.peopleCountStillBeingEmailedKept", {
-    peopleCount: peopleCount(result.sendInFlight),
-  }));
-  if (result.remaining > 0) left.push(`${peopleCount(result.remaining)} still match`);
-  return left.length === 0 ? deleted : `${deleted} · ${left.join(", ")}`;
+  if (result.sendInFlight > 0) left.push(settingsWording.text("dataRetention.peopleStillBeingEmailedKept", { count: result.sendInFlight }));
+  if (result.remaining > 0) left.push(settingsWording.text("dataRetention.peopleStillMatch", { count: result.remaining }));
+  return left.length === 0 ? deleted : settingsWording.text("dataRetention.deletedAndLeft", { deleted, left: left.join(", ") });
 }
 
 export function dueSubtitle(savedMonths: number | null): string {
@@ -85,7 +77,7 @@ export function dueEmptyBody(savedMonths: number | null): string {
 
 export function suppressionSummary(count: number): string {
   if (count === 0) return settingsWording.text("dataRetention.noEntries");
-  return settingsWording.text("dataRetention.countPluralOneEntryOtherCountEntries", { count });
+  return settingsWording.text("dataRetention.entries", { count });
 }
 
 export function savedToast(months: number | null): string {
@@ -96,11 +88,11 @@ export function savedToast(months: number | null): string {
 
 /** The positions a due person was on, none of them live, or they would not be due. */
 export function positionsPhrase(count: number): string {
-  return settingsWording.text("dataRetention.countPluralOnePositionNoneLiveOtherCountPositionsNoneLive", { count });
+  return settingsWording.text("dataRetention.positionsNoneLive", { count });
 }
 
 export function peopleCount(count: number): string {
-  return settingsWording.text("dataRetention.countPluralOnePersonOtherCountPeople", { count });
+  return settingsWording.text("dataRetention.people", { count });
 }
 
 /** "Dina and Karim"; "Dina, Karim and Rami". */
@@ -109,7 +101,7 @@ export function namesSentence(names: readonly string[]): string {
 }
 
 export function deleteTitle(count: number): string {
-  return settingsWording.text("dataRetention.countPluralOneDeleteCandidatePermanentlyOtherDeleteCountCandidatesPermanently", {
+  return settingsWording.text("dataRetention.deleteCandidatesTitle", {
     count,
   });
 }
@@ -117,11 +109,11 @@ export function deleteTitle(count: number): string {
 /** What a delete did, including who it left for the next review and why. */
 export function erasedToast(result: RetentionErased): string {
   const deleted =
-    settingsWording.text("dataRetention.erased", { erased: result.erased });
+    settingsWording.text("dataRetention.candidatesDeleted", { erased: result.erased });
   const left: string[] = [];
-  if (result.noLongerDue > 0) left.push(`${peopleCount(result.noLongerDue)} no longer due`);
-  if (result.sendInFlight > 0) left.push(`${peopleCount(result.sendInFlight)} still being emailed`);
-  return left.length === 0 ? deleted : `${deleted} · ${left.join(", ")} kept`;
+  if (result.noLongerDue > 0) left.push(settingsWording.text("dataRetention.peopleNoLongerDue", { count: result.noLongerDue }));
+  if (result.sendInFlight > 0) left.push(settingsWording.text("dataRetention.peopleStillBeingEmailed", { count: result.sendInFlight }));
+  return left.length === 0 ? deleted : settingsWording.text("dataRetention.deletedAndLeftKept", { deleted, left: left.join(", ") });
 }
 
 /** "14 Aug 2024" in the viewer's zone and date format. */
@@ -170,7 +162,7 @@ export function suppressionKindLabel(kind: SuppressionKind): string {
 export function suppressionReasonLabel(reason: SuppressionReason): string {
   switch (reason) {
     case "erased":
-      return settingsWording.text("dataRetention.erased2");
+      return settingsWording.text("dataRetention.erased");
     case "objected":
       return settingsWording.text("dataRetention.objected");
     case "manual":
@@ -219,5 +211,5 @@ export function expiresInPhrase(isoInstant: string, now: Date = new Date()): str
   const left = new Date(isoInstant).getTime() - now.getTime();
   if (left < 86_400_000) return settingsWording.text("dataRetention.expiresWithinADay");
   const days = Math.ceil(left / 86_400_000);
-  return settingsWording.text("dataRetention.expiresInDaysDays", { days });
+  return settingsWording.text("dataRetention.expiresInDays", { days });
 }

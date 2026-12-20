@@ -94,19 +94,19 @@ export function OwnAppSetupForm({
 
         <SetupStep number={2} title={settingsWording.text("ownAppSetupForm.addThisRedirectUri")}>
           <div className="mt-1.5">
-            <CopyableValue label={settingsWording.text("common.redirectUri")} value={integration.redirectUri} showLabel={false} />
+            <CopyableValue label={settingsWording.text("common.redirectUri")} copyLabel={settingsWording.text("common.copyRedirectUri")} value={integration.redirectUri} showLabel={false} />
           </div>
         </SetupStep>
 
         <SetupStep
           number={3}
-          title={settingsWording.text("ownAppSetupForm.grantTheseScopesNoun", { scopesNoun: copy.scopesNoun })}
+          title={copy.grantScopesTitle}
           action={
             integration.scopes.length > 0 && (
               <CopyButton
                 value={integration.scopes.join(" ")}
                 what={copy.scopesLabel}
-                label={settingsWording.text("ownAppSetupForm.copyAllScopesNoun", { scopesNoun: copy.scopesNoun })}
+                label={copy.copyAllScopesLabel}
                 className="rounded-u-control px-2 py-1 text-note font-medium text-u-accent transition hover:bg-u-accent-tint"
               >
                 {settingsWording.text("ownAppSetupForm.copyAll")}
@@ -187,7 +187,7 @@ export function OwnAppSetupForm({
           {settingsWording.text("ownAppSetupForm.cancel")}
         </Button>
         <Button type="submit" loading={isSubmitting} disabled={!canStoreKeys}>
-          {isSubmitting ? settingsWording.text("common.checkingWithShort", { short: copy.short }) : settingsWording.text("common.saveAndVerify")}
+          {isSubmitting ? settingsWording.text("common.checkingWithProvider", { provider: copy.short }) : settingsWording.text("common.saveAndVerify")}
         </Button>
       </div>
     </form>

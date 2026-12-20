@@ -12,7 +12,7 @@ import * as integrationsApi from "../api/integrationsApi";
 import type { WorkspaceIntegration } from "../api/types";
 import { connectionsLine } from "../lib/integrationConnections";
 import { INTEGRATION_PROVIDERS, type IntegrationProviderCopy } from "../lib/integrationProviders";
-import { dayCount, EXPIRY_WARNING_DAYS, secretDaysLeft } from "../lib/integrationStatus";
+import { EXPIRY_WARNING_DAYS, secretDaysLeft } from "../lib/integrationStatus";
 import { failureOf, type SaveFailure } from "../lib/ownAppSaveFailure";
 import { isoToday, replaceSecretSchema, type ReplaceSecretValues } from "../lib/ownAppSchema";
 import { CopyableValue, CopyButton } from "./CopyableValue";
@@ -61,7 +61,7 @@ export function SavedOwnApp({
             {integration.clientId}
           </dd>
           {integration.clientId && (
-            <CopyButton value={integration.clientId} what={copy.idLabel} className={ROW_BUTTON}>
+            <CopyButton value={integration.clientId} what={copy.idLabel} label={copy.copyIdLabel} className={ROW_BUTTON}>
               {settingsWording.text("savedOwnApp.copy")}
             </CopyButton>
           )}
@@ -116,7 +116,8 @@ export function SavedOwnApp({
           <SavedRow label={settingsWording.text("common.secretExpires")}>
             <dd className="min-w-0 flex-1 font-mono text-note font-medium text-u-text">
               {formatDate(integration.secretExpiresOn)}
-              {daysLeft !== null && daysLeft >= 0 && daysLeft <= EXPIRY_WARNING_DAYS && ` · ${dayCount(daysLeft)} left`}
+              {daysLeft !== null && daysLeft >= 0 && daysLeft <= EXPIRY_WARNING_DAYS &&
+                ` · ${settingsWording.text("savedOwnApp.daysLeft", { days: daysLeft })}`}
             </dd>
           </SavedRow>
         )}
@@ -137,11 +138,11 @@ export function SavedOwnApp({
             size={12}
             className={cn("transition-transform duration-150", setupOpen && "rotate-90")}
           />
-          {settingsWording.text("savedOwnApp.setupDetailsRedirectUriAnd", { scopesNoun: copy.scopesNoun })}
+          {copy.setupDetailsLabel}
         </button>
         <FoldBody id={setupId} open={setupOpen}>
           <div className="flex flex-col gap-2.5 pt-2">
-            <CopyableValue label={settingsWording.text("common.redirectUri")} value={integration.redirectUri} showLabel={false} />
+            <CopyableValue label={settingsWording.text("common.redirectUri")} copyLabel={settingsWording.text("common.copyRedirectUri")} value={integration.redirectUri} showLabel={false} />
             <ScopeCodes scopes={integration.scopes} label={copy.scopesNoun} />
           </div>
         </FoldBody>
@@ -184,17 +185,20 @@ function SavedRow({ label, children }: { label: string; children: ReactNode }) {
 
 /** "Ends Jx4q · saved 12 Sep 2026 by Yara Haddad", leaving out whatever was never recorded. */
 function secretMeta(integration: WorkspaceIntegration): string | null {
-  const savedOn = formatInstantDate(integration.secretSavedAt);
+  const date = formatInstantDate(integration.secretSavedAt);
+  const name = integration.secretSavedBy;
+  const ends = integration.secretHint ? settingsWording.text("savedOwnApp.secretEnds", { hint: integration.secretHint }) : null;
+  const first = ends === null;
   const saved =
-    savedOn || integration.secretSavedBy
-      ? ["saved", savedOn, integration.secretSavedBy ? `by ${integration.secretSavedBy}` : null]
-          .filter((part): part is string => !!part)
-          .join(" ")
-      : null;
-  const line = [integration.secretHint ? `Ends ${integration.secretHint}` : null, saved]
-    .filter((part): part is string => !!part)
-    .join(" · ");
-  return line ? line.charAt(0).toUpperCase() + line.slice(1) : null;
+    date && name
+      ? settingsWording.text(first ? "savedOwnApp.savedOnByFirst" : "savedOwnApp.savedOnBy", { date, name })
+      : date
+        ? settingsWording.text(first ? "savedOwnApp.savedOnFirst" : "savedOwnApp.savedOn", { date })
+        : name
+          ? settingsWording.text(first ? "savedOwnApp.savedByFirst" : "savedOwnApp.savedBy", { name })
+          : null;
+  const line = [ends, saved].filter((part): part is string => !!part).join(" · ");
+  return line || null;
 }
 
 function SecretExpiryNotice({ expiresOn, daysLeft }: { expiresOn: string; daysLeft: number }) {
@@ -214,7 +218,7 @@ function SecretExpiryNotice({ expiresOn, daysLeft }: { expiresOn: string; daysLe
             ? settingsWording.text("savedOwnApp.theClientSecretExpiresToday")
             : settingsWording.text("savedOwnApp.theClientSecretExpiresOn", {
               date: formatDate(expiresOn),
-              dayCount: dayCount(daysLeft),
+              days: daysLeft,
             })}
       </b>{" "}
       {expired
@@ -325,7 +329,7 @@ function ReplaceSecretForm({
     <form onSubmit={handleSubmit(submit)} noValidate className="mt-1.5">
       <div className="grid grid-cols-1 gap-x-3.5 md:grid-cols-2">
         <SecretInput
-          label={settingsWording.text("savedOwnApp.newSecretLabel", { secretLabel: copy.secretLabel.toLowerCase() })}
+          label={copy.newSecretLabel}
           autoFocus
           error={errors.clientSecret?.message}
           hint={copy.onceNote}
@@ -360,7 +364,7 @@ function ReplaceSecretForm({
           {settingsWording.text("savedOwnApp.cancel")}
         </Button>
         <Button type="submit" size="sm" loading={isSubmitting}>
-          {isSubmitting ? settingsWording.text("common.checkingWithShort", { short: copy.short }) : settingsWording.text("common.saveAndVerify")}
+          {isSubmitting ? settingsWording.text("common.checkingWithProvider", { provider: copy.short }) : settingsWording.text("common.saveAndVerify")}
         </Button>
       </div>
     </form>

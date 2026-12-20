@@ -38,7 +38,7 @@ export function SettingsWorkspacesPage() {
     <>
       <PageHeader
         title={settingsWording.text("settingsWorkspacesPage.workspaces")}
-        subtitle={settingsWording.text("settingsWorkspacesPage.workspacesCountWorkspacesCountEachWithIts", {
+        subtitle={settingsWording.text("settingsWorkspacesPage.workspacesEachWithItsOwn", {
           workspacesCount: workspaces.length,
         })}
         action={
@@ -140,7 +140,7 @@ function InvitationRow({ invitation }: { invitation: PendingInvitation }) {
         <div className="truncate text-body font-medium">
           {invitation.workspaceName}
           {here && <span className="ms-2 text-meta font-normal text-u-text3">
-            {settingsWording.text("common.thisWorkspace")}
+            {settingsWording.text("settingsWorkspacesPage.thisWorkspace")}
           </span>}
         </div>
         <div className="mt-0.5 truncate font-mono text-meta text-u-text3">

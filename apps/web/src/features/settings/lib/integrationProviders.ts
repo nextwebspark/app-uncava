@@ -12,6 +12,11 @@ export interface IntegrationProviderCopy {
   idLabel: string;
   secretLabel: string;
   scopesNoun: string;
+  grantScopesTitle: string;
+  copyAllScopesLabel: string;
+  setupDetailsLabel: string;
+  copyIdLabel: string;
+  newSecretLabel: string;
   /** The same, starting a sentence: "Scopes copied". */
   scopesLabel: string;
   onceNote: string;
@@ -19,8 +24,8 @@ export interface IntegrationProviderCopy {
   sharedGuide: string;
   /** Where a refused secret was most likely deleted. */
   secretHome: string;
-  account: string;
-  accounts: string;
+  /** @untranslated What a connection is, as the sentences that count them choose their words by. */
+  connects: "mailbox" | "zoomAccount";
   /** Its calendars sync, so while calendar sync is on Recall its keys are handed to Recall.ai. */
   syncsCalendars: boolean;
 }
@@ -34,14 +39,18 @@ export const INTEGRATION_PROVIDERS: Record<IntegrationProvider, IntegrationProvi
     get registerHint() { return settingsWording.text("integrationProviders.googleAuthPlatformClientsCreate"); },
     get idLabel() { return settingsWording.text("integrationProviders.clientId"); },
     get secretLabel() { return settingsWording.text("integrationProviders.clientSecret"); },
+    get grantScopesTitle() { return settingsWording.text("integrationProviders.grantScopes"); },
+    get copyAllScopesLabel() { return settingsWording.text("integrationProviders.copyAllScopes"); },
+    get setupDetailsLabel() { return settingsWording.text("integrationProviders.setupDetailsScopes"); },
+    get copyIdLabel() { return settingsWording.text("integrationProviders.copyClientId"); },
+    get newSecretLabel() { return settingsWording.text("integrationProviders.newClientSecret"); },
     get scopesNoun() { return settingsWording.text("integrationProviders.scopes"); },
-    get scopesLabel() { return settingsWording.text("integrationProviders.scopes2"); },
+    get scopesLabel() { return settingsWording.text("integrationProviders.scopesHeading"); },
     get onceNote() { return settingsWording.text("integrationProviders.googleShowsTheSecretOnce"); },
     get sharedSetup() { return settingsWording.text("integrationProviders.yourGoogleWorkspaceAdminMarks"); },
     get sharedGuide() { return settingsWording.text("integrationProviders.howToTrustUncava"); },
     secretHome: "Google",
-    account: "mailbox",
-    accounts: "mailboxes",
+    connects: "mailbox",
     syncsCalendars: true,
   },
   MICROSOFT: {
@@ -52,32 +61,40 @@ export const INTEGRATION_PROVIDERS: Record<IntegrationProvider, IntegrationProvi
     get registerHint() { return settingsWording.text("integrationProviders.appRegistrationsNewRegistrationAccounts"); },
     get idLabel() { return settingsWording.text("integrationProviders.applicationClientId"); },
     get secretLabel() { return settingsWording.text("integrationProviders.clientSecretValue"); },
+    get grantScopesTitle() { return settingsWording.text("integrationProviders.grantApiPermissions"); },
+    get copyAllScopesLabel() { return settingsWording.text("integrationProviders.copyAllApiPermissions"); },
+    get setupDetailsLabel() { return settingsWording.text("integrationProviders.setupDetailsApiPermissions"); },
+    get copyIdLabel() { return settingsWording.text("integrationProviders.copyApplicationClientId"); },
+    get newSecretLabel() { return settingsWording.text("integrationProviders.newClientSecretValue"); },
     get scopesNoun() { return settingsWording.text("integrationProviders.apiPermissions"); },
     get scopesLabel() { return settingsWording.text("integrationProviders.apiPermissions"); },
     get onceNote() { return settingsWording.text("integrationProviders.pasteTheValueColumnNot"); },
     get sharedSetup() { return settingsWording.text("integrationProviders.sendThisLinkToYour"); },
     get sharedGuide() { return settingsWording.text("integrationProviders.whatItSees"); },
-    get secretHome() { return settingsWording.text("integrationProviders.entra"); },
-    account: "mailbox",
-    accounts: "mailboxes",
+    secretHome: "Entra",
+    connects: "mailbox",
     syncsCalendars: true,
   },
   ZOOM: {
-    get title() { return settingsWording.text("integrationProviders.zoom"); },
-    get short() { return settingsWording.text("integrationProviders.zoom"); },
+    title: "Zoom",
+    short: "Zoom",
     get covers() { return settingsWording.text("integrationProviders.zoomLinksInBookA"); },
     get console() { return settingsWording.text("integrationProviders.theZoomAppMarketplace"); },
     get registerHint() { return settingsWording.text("integrationProviders.developBuildAppGeneralApp"); },
     get idLabel() { return settingsWording.text("integrationProviders.clientId"); },
     get secretLabel() { return settingsWording.text("integrationProviders.clientSecret"); },
+    get grantScopesTitle() { return settingsWording.text("integrationProviders.grantScopes"); },
+    get copyAllScopesLabel() { return settingsWording.text("integrationProviders.copyAllScopes"); },
+    get setupDetailsLabel() { return settingsWording.text("integrationProviders.setupDetailsScopes"); },
+    get copyIdLabel() { return settingsWording.text("integrationProviders.copyClientId"); },
+    get newSecretLabel() { return settingsWording.text("integrationProviders.newClientSecret"); },
     get scopesNoun() { return settingsWording.text("integrationProviders.scopes"); },
-    get scopesLabel() { return settingsWording.text("integrationProviders.scopes2"); },
+    get scopesLabel() { return settingsWording.text("integrationProviders.scopesHeading"); },
     get onceNote() { return settingsWording.text("integrationProviders.regeneratingItInZoomStops"); },
     get sharedSetup() { return settingsWording.text("integrationProviders.eachConsultantConnectsTheirOwn"); },
     get sharedGuide() { return settingsWording.text("integrationProviders.setupGuide"); },
-    get secretHome() { return settingsWording.text("integrationProviders.zoom"); },
-    get account() { return settingsWording.text("integrationProviders.zoomAccount"); },
-    get accounts() { return settingsWording.text("integrationProviders.zoomAccounts"); },
+    secretHome: "Zoom",
+    connects: "zoomAccount",
     syncsCalendars: false,
   },
 };

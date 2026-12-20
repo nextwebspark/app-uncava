@@ -239,7 +239,7 @@ function AutomaticTasksCard() {
     <section aria-label={settingsWording.text("settingsNotificationsPage.automaticTasksForTheWorkspace")} className="mt-4 rounded-u-card border border-u-border bg-u-raised p-5">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-body font-semibold text-u-text">
-          {settingsWording.text("settingsNotificationsPage.automaticTasksForTheWorkspace2")}
+          {settingsWording.text("settingsNotificationsPage.automaticTasksForTheWorkspace")}
         </span>
         <span className="rounded bg-u-surface px-1.5 py-px font-mono text-meta font-medium text-u-text3">
           {settingsWording.text("settingsNotificationsPage.admin")}

@@ -20,24 +20,20 @@ export function daysBetween(fromIsoDate: string, toIsoDate: string): number {
   return Math.round((Date.parse(`${toIsoDate}T00:00:00Z`) - Date.parse(`${fromIsoDate}T00:00:00Z`)) / DAY_MS);
 }
 
-function daysPhrase(days: number): string {
-  return settingsWording.text("common.days", { days });
-}
-
 export function dueOf(request: Pick<PrivacyRequest, "dueOn">, today: string): { label: string; tone: DueTone } {
   const left = daysBetween(today, request.dueOn);
-  if (left < 0) return { label: settingsWording.text("privacyRequests.overdueByDaysPhrase", { daysPhrase: daysPhrase(-left) }), tone: "overdue" };
+  if (left < 0) return { label: settingsWording.text("privacyRequests.overdueByDays", { days: -left }), tone: "overdue" };
   if (left === 0) return { label: settingsWording.text("privacyRequests.dueToday"), tone: "soon" };
-  if (left <= 7) return { label: settingsWording.text("privacyRequests.dueInDaysPhrase", { daysPhrase: daysPhrase(left) }), tone: "soon" };
+  if (left <= 7) return { label: settingsWording.text("privacyRequests.dueInDays", { days: left }), tone: "soon" };
   return { label: settingsWording.text("privacyRequests.dueDate", { date: formatDate(request.dueOn) }), tone: "later" };
 }
 
 export function howLine(request: PrivacyRequest): string {
   const how =
-    request.source === "privacy_page" ? settingsWording.text("privacyRequests.fromTheirPrivacyPage") : settingsWording.text("privacyRequests.loggedByLoggedByName", {
+    request.source === "privacy_page" ? settingsWording.text("privacyRequests.fromTheirPrivacyPage") : settingsWording.text("privacyRequests.loggedBy", {
       loggedByName: request.loggedByName ?? settingsWording.text("privacyRequests.anAdmin"),
     });
-  return [how, `received ${formatDate(request.receivedOn)}`, request.reference].filter(Boolean).join(" · ");
+  return [how, settingsWording.text("privacyRequests.receivedOn", { date: formatDate(request.receivedOn) }), request.reference].filter(Boolean).join(" · ");
 }
 
 export function openSummary(requests: readonly PrivacyRequest[]): string {
@@ -55,7 +51,7 @@ export function pressingFlag(
 ): { label: string; tone: "overdue" | "soon" } | null {
   const tones = requests.map((request) => dueOf(request, today).tone);
   const overdue = tones.filter((tone) => tone === "overdue").length;
-  if (overdue > 0) return { label: settingsWording.text("privacyRequests.overdueOverdue", { overdue }), tone: "overdue" };
+  if (overdue > 0) return { label: settingsWording.text("privacyRequests.overdueCount", { overdue }), tone: "overdue" };
   const soon = tones.filter((tone) => tone === "soon").length;
   return soon > 0 ? { label: settingsWording.text("privacyRequests.soonDueThisWeek", { soon }), tone: "soon" } : null;
 }

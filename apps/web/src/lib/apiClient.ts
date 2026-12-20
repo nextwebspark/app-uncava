@@ -435,6 +435,11 @@ export async function streamEvents(
  * A gateway timeout or a proxy error is HTML, not a ProblemDetail. Trying to parse it as JSON throws,
  * and the user would see a JSON syntax error where they should see "something went wrong".
  */
+/** @untranslated A problem's detail, never drawn: a screen speaks by the problem's code. */
+const SERVER_FAILED_DETAIL = "Something went wrong on our end. Please try again.";
+/** @untranslated A problem's detail, never drawn: a screen speaks by the problem's code. */
+const REQUEST_FAILED_DETAIL = "That request could not be completed.";
+
 async function problemFrom(response: Response): Promise<ApiError> {
   try {
     const parsed = (await response.json()) as Partial<ApiError>;
@@ -447,10 +452,7 @@ async function problemFrom(response: Response): Promise<ApiError> {
 
   return {
     code: response.status >= 500 ? "INTERNAL_ERROR" : "UNKNOWN_ERROR",
-    detail:
-      response.status >= 500
-        ? "Something went wrong on our end. Please try again."
-        : "That request could not be completed.",
+    detail: response.status >= 500 ? SERVER_FAILED_DETAIL : REQUEST_FAILED_DETAIL,
     status: response.status,
     correlationId: response.headers.get("X-Correlation-Id") ?? "none",
   };

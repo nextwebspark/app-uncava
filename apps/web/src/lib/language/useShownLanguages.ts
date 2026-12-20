@@ -14,6 +14,7 @@ interface LanguagesResponse {
 }
 
 const LANGUAGES_KEY = ["languages"] as const;
+/** @untranslated English, named as itself. */
 const ENGLISH_ONLY: ShownLanguage[] = [{ code: "en", name: "English", status: "OFFERED" }];
 
 /** The languages shown in this deployment, English first; English alone until the list arrives. */

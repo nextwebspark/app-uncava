@@ -18,6 +18,7 @@ import { settingsWording } from "../wording";
 
 /** What the Date & time pickers offer — the same fixed sets on Settings → General and Settings → Profile. */
 
+/** @untranslated A pattern spelled in its own letters, as every language's date-format picker shows it. */
 export const DATE_FORMAT_PATTERNS: Record<DateFormatStyle, string> = {
   DD_MMM_YYYY: "DD MMM YYYY",
   MMM_D_YYYY: "MMM D, YYYY",

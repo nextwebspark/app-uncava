@@ -19,7 +19,7 @@ const BUILDING_POLL_MS = 5_000;
  * workspace holds, built in the background and emailed for when it is ready. Starting one and every download are
  * audited server-side.
  */
-export function WorkspaceExportCard({ workspaceName }: { workspaceName: string }) {
+export function WorkspaceExportCard({ workspaceName }: { workspaceName: string | null }) {
   const queryClient = useQueryClient();
   const toast = useToast();
   const [downloading, setDownloading] = useState(false);
@@ -57,7 +57,11 @@ export function WorkspaceExportCard({ workspaceName }: { workspaceName: string }
   return (
     <SettingsCard
       title={settingsWording.text("workspaceExportCard.exportWorkspaceData")}
-      description={settingsWording.text("workspaceExportCard.oneZipOfEverythingIn", { workspaceName })}
+      description={
+        workspaceName
+          ? settingsWording.text("workspaceExportCard.oneZipOfEverythingIn", { workspaceName })
+          : settingsWording.text("workspaceExportCard.oneZipOfEverythingInThisWorkspace")
+      }
       learnMoreHref={dataRetentionDocsUrl("export-workspace-data")}
       headerAction={
         current?.status !== "READY" && (
@@ -142,7 +146,12 @@ function readyLine(ready: WorkspaceExport): string {
   const parts: string[] = [];
   if (ready.sizeBytes !== null) parts.push(exportSizeLabel(ready.sizeBytes));
   if (ready.completedAt) {
-    parts.push(`built ${momentOf(ready.completedAt)}${ready.requestedByName ? ` by ${ready.requestedByName}` : ""}`);
+    const moment = momentOf(ready.completedAt);
+    parts.push(
+      ready.requestedByName
+        ? settingsWording.text("workspaceExportCard.builtAtBy", { moment, name: ready.requestedByName })
+        : settingsWording.text("workspaceExportCard.builtAt", { moment }),
+    );
   }
   return parts.join(" · ");
 }

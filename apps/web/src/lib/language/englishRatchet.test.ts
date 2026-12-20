@@ -75,6 +75,8 @@ const BRANDS = new Set([
   "WhatsApp",
   "Recall",
   "Recall.ai",
+  "Zoom",
+  "Entra",
 ]);
 
 /** A parameter or prop named for words, whose default is drawn: `cancelLabel = "Cancel"`. */
@@ -156,6 +158,114 @@ function isDrawnLiteral(node: ts.Node): boolean {
   return false;
 }
 
+/**
+ * Calls whose string arguments the code reads, never a reader: errors, logs, storage, matching and building values.
+ * `formatJustNow` takes the English it keeps in English; every other language reads Intl's own words.
+ */
+const NOT_SHOWN_CALLEE =
+  /^(formatJustNow|cn|clsx|console\.\w+|Error|TypeError|RangeError|fetch|JSON\.\w+|localStorage\.\w+|sessionStorage\.\w+|require|URL|RegExp|document\.\w+|window\.\w+|matchMedia|encodeURIComponent|invariant|navigate|setSearchParams|CustomEvent|Event|Blob|\w+\.(querySelector|querySelectorAll|matchMedia|addEventListener|removeEventListener|setAttribute|getAttribute|startsWith|endsWith|includes|split|replace|replaceAll|indexOf|join|test|match|has|get|set|delete|postMessage|append|text|rich|push|open|dispatchEvent|download|createElement|closest))$/;
+/** Attributes holding a value the browser or the code reads. */
+const VALUE_ATTRIBUTES =
+  /^(className|class|href|to|id|key|type|name|role|data-[\w-]+|style|src|d|viewBox|fill|stroke|htmlFor|form|accept|autoComplete|inputMode|pattern|rel|target|method|action|lang|dir|value|defaultValue)$/;
+/** Properties whose lower-case token is a value the code reads, beside VALUE_NAMES. */
+const VALUE_PROPERTIES =
+  /^(className|queryKey|mutationKey|accept|pattern|name|event|channel|reason|source|category|purpose|via|unit|connects)$/;
+/** Properties holding a value whatever its case: `value: "Europe"` is stored, its label beside it is drawn. */
+const STRICT_VALUE_PROPERTIES = /^(value|id|key|code|slug|href|to|path|route|testId|queryKey|mutationKey)$/;
+/** A name for a class list or a CSS selector: `const BADGE_CLASS = "flex items-center"`. */
+const CLASS_OR_SELECTOR_NAME = /(class(es|Name)?|selector|focusable)$/i;
+
+/** Utility classes and CSS selectors read as words: "invisible absolute top-0", "button, a[href], [role='button']". */
+const UTILITY_WORDS = new Set(["flex", "grid", "block", "inline", "hidden", "invisible", "visible", "absolute", "relative", "fixed",
+  "sticky", "static", "transition", "truncate", "border", "rounded", "shadow", "underline", "italic", "uppercase", "lowercase",
+  "capitalize", "grow", "shrink", "contents", "isolate", "container", "group", "peer", "sr-only", "outline", "ring"]);
+function isClassesOrSelector(text: string): boolean {
+  const tokens = text.split(/\s+/).filter(Boolean);
+  if (tokens.every((token) => UTILITY_WORDS.has(token) || /[-:/[\]]/.test(token))) return true;
+  return /^(\[[^\]]+\]|[a-z]+(\[[^\]]+\])?)(,\s*(\[[^\]]+\]|[a-z]+(\[[^\]]+\])?))+$/.test(text);
+}
+
+/** Inside a class list: a className attribute, a cn() call, or a name for classes. */
+function inClassList(node: ts.Node): boolean {
+  for (let up: ts.Node | undefined = node.parent; up && !ts.isSourceFile(up); up = up.parent) {
+    if (ts.isJsxAttribute(up)) return /^(className|class)$/.test(up.name.getText());
+    if (ts.isCallExpression(up) && /^(cn|clsx|cx|twMerge)$/.test(up.expression.getText())) return true;
+    if ((ts.isVariableDeclaration(up) || ts.isPropertyAssignment(up) || ts.isParameter(up)) && CLASS_OR_SELECTOR_NAME.test(up.name.getText())) {
+      return true;
+    }
+    if (ts.isBlock(up) || ts.isFunctionLike(up)) return false;
+  }
+  return false;
+}
+
+/**
+ * Words anywhere else a reader may meet them: a sentence or a capitalised phrase, returned, joined, pushed or passed
+ * on (`\`created ${date}\``, `"No statuses yet"`). A comparison, a case, a key or a value the code reads is not.
+ */
+function isProse(node: ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | ts.TemplateExpression): boolean {
+  const parent = node.parent;
+  const callee = ts.isCallExpression(parent) || ts.isNewExpression(parent) ? parent.expression.getText() : null;
+  const text = (
+    ts.isTemplateExpression(node) ? node.head.text + node.templateSpans.map((span) => ` {x} ${span.literal.text}`).join("") : node.text
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+  const comparison =
+    ts.isBinaryExpression(parent) &&
+    [
+      ts.SyntaxKind.EqualsEqualsEqualsToken,
+      ts.SyntaxKind.ExclamationEqualsEqualsToken,
+      ts.SyntaxKind.EqualsEqualsToken,
+      ts.SyntaxKind.ExclamationEqualsToken,
+      ts.SyntaxKind.InKeyword,
+    ].includes(parent.operatorToken.kind);
+  const valueProperty =
+    ts.isPropertyAssignment(parent) &&
+    (VALUE_NAMES.test(parent.name.getText().replace(/["']/g, "")) || VALUE_PROPERTIES.test(parent.name.getText().replace(/["']/g, ""))) &&
+    /^[a-z][a-z0-9_.:-]*$/.test(text);
+  const headerValue =
+    ts.isPropertyAssignment(parent) && /^["']?(Authorization|Accept|[A-Z][\w]*-[\w-]+)["']?$/.test(parent.name.getText());
+  const errorConstructor =
+    callee === "super" && ts.isClassLike(ts.findAncestor(node, ts.isClassLike) ?? node) &&
+    /\bError\b/.test(ts.findAncestor(node, ts.isClassLike)?.heritageClauses?.map((clause) => clause.getText()).join(" ") ?? "");
+  // One token with a capital inside it is a name the code reads: "ApiRequestError", "ETag", "X-Correlation-Id".
+  const codeName = /^\S+$/.test(text) && (/.[A-Z]/.test(text) || /^[A-Z0-9_-]+$/.test(text));
+  const skipped =
+    codeName ||
+    isClassesOrSelector(text) ||
+    text.startsWith("Bearer ") ||
+    headerValue ||
+    errorConstructor ||
+    inClassList(node) ||
+    (ts.isPropertyAssignment(parent) && STRICT_VALUE_PROPERTIES.test(parent.name.getText().replace(/["']/g, ""))) ||
+    ts.isTaggedTemplateExpression(parent) ||
+    ts.isLiteralTypeNode(parent) ||
+    (ts.isPropertyAssignment(parent) && parent.name === node) ||
+    ts.isComputedPropertyName(parent) ||
+    ts.isElementAccessExpression(parent) ||
+    ts.isJsxAttribute(parent) ||
+    (ts.isJsxExpression(parent) && ts.isJsxAttribute(parent.parent) && VALUE_ATTRIBUTES.test(parent.parent.name.getText())) ||
+    comparison ||
+    ts.isCaseClause(parent) ||
+    // A count's two nouns are counted once, as the choice.
+    (ts.isConditionalExpression(parent) && /(===|!==)\s*1\b/.test(parent.condition.getText())) ||
+    (callee !== null && NOT_SHOWN_CALLEE.test(callee)) ||
+    valueProperty;
+  // A template's words stand apart from its values: `${width}px` and `rename-${id}` are values, `created ${day}` is not.
+  const apart =
+    !ts.isTemplateExpression(node) ||
+    (node.head.text + node.templateSpans.map((span) => `\u0000${span.literal.text}`).join(""))
+      .split(/\s+/)
+      .some((token) => /^[("“'‘]?[A-Za-z][A-Za-z'’-]+[)"”'’]?[.,;:!?…]?$/.test(token));
+  return (
+    !skipped &&
+    apart &&
+    hasWords(text) &&
+    !BRANDS.has(text) &&
+    (/^[A-Z]/.test(text) || /[A-Za-z]{2,}[^{}]* [^{}]*[A-Za-z]{2,}/.test(text.replace(/\{x\}/g, "")) || ts.isTemplateExpression(node))
+  );
+}
+
 function isLiteral(node: ts.Node): node is ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | ts.TemplateExpression {
   return ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node);
 }
@@ -169,6 +279,9 @@ function englishIn(path: string, source: string): number {
     if (ts.isVariableStatement(node) && ts.getJSDocTags(node.declarationList.declarations[0]).some((tag) => tag.tagName.text === "untranslated")) {
       return;
     }
+    if ((ts.isFunctionDeclaration(node) || ts.isPropertySignature(node)) && ts.getJSDocTags(node).some((tag) => tag.tagName.text === "untranslated")) {
+      return;
+    }
     if (ts.isJsxText(node)) {
       const text = node.text.replace(/\s+/g, " ").trim();
       if (text && hasWords(text) && !BRANDS.has(text)) count += 1;
@@ -180,7 +293,10 @@ function englishIn(path: string, source: string): number {
           ? value.expression
           : null;
       const text = literal?.getText().slice(1, -1) ?? "";
-      if (literal && hasWords(text) && !BRANDS.has(text)) count += 1;
+      if (literal && hasWords(text) && !BRANDS.has(text)) {
+        count += 1;
+        return;
+      }
     } else if (ts.isPropertyAssignment(node) && isLiteral(node.initializer)) {
       const name = node.name.getText().replace(/["']/g, "");
       const text = node.initializer.getText().slice(1, -1);
@@ -188,7 +304,10 @@ function englishIn(path: string, source: string): number {
       // `kind: "call"`, `value: "objected"`: a value the code reads. `role: "This role"` is words.
       const value = VALUE_NAMES.test(name) && /^[a-z][a-z0-9_-]*$/.test(text);
       const drawn = !value && (TEXT_PROPERTIES.test(name) || inLabelTable);
-      if (drawn && hasWords(text) && !BRANDS.has(text) && !looksLikeClassList(text)) count += 1;
+      if (drawn && hasWords(text) && !BRANDS.has(text) && !looksLikeClassList(text)) {
+        count += 1;
+        return;
+      }
     } else if (ts.isConditionalExpression(node) && /(===|!==)\s*1\b/.test(node.condition.getText())) {
       // A count's noun chosen in code, literal or not: `n === 1 ? noun : plural`.
       const branches = [node.whenTrue, node.whenFalse];
@@ -196,9 +315,14 @@ function englishIn(path: string, source: string): number {
         isLiteral(branch) || ts.isIdentifier(branch) || ts.isPropertyAccessExpression(branch);
       if (branches.every(wordLike) && !branches.every((branch) => ts.isIdentifier(branch) && /^(true|false|undefined)$/.test(branch.text))) {
         count += 1;
+        return;
       }
     } else if (isLiteral(node) && isDrawnLiteral(node) && hasWords(node.getText().slice(1, -1)) && !BRANDS.has(node.getText().slice(1, -1))) {
       count += 1;
+      return;
+    } else if (isLiteral(node) && isProse(node)) {
+      count += 1;
+      return;
     }
     ts.forEachChild(node, visit);
   };
@@ -258,5 +382,16 @@ describe("English ratchet", () => {
       }`;
     // The two labels, the default, the attribute's plural and the child's plural.
     expect(englishIn("sample.tsx", sample)).toBe(5);
+  });
+
+  it("counts words returned or composed in code, and leaves what the code compares, logs or reads", () => {
+    const sample = `
+      export function metaOf(date: string, kind: string): string {
+        if (kind === "Some Value") throw new Error("Unknown kind of thing");
+        const parts = [\`created \${date}\`, { kind: "call" }.kind];
+        return parts.length ? parts.join(" · ") : "No statuses yet";
+      }`;
+    // The template and the returned sentence.
+    expect(englishIn("sample.ts", sample)).toBe(2);
   });
 });

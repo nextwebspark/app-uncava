@@ -19,12 +19,12 @@ import { settingsWording } from "../wording";
 const KIND_OPTIONS = [
   {
     value: "PERSONAL",
-    title: KIND_LABEL.PERSONAL,
+    get title() { return KIND_LABEL.PERSONAL; },
     get body() { return settingsWording.text("createApiKeyModal.yoursReadsOnlyThePositions"); },
   },
   {
     value: "SERVICE",
-    title: KIND_LABEL.SERVICE,
+    get title() { return KIND_LABEL.SERVICE; },
     get body() { return settingsWording.text("createApiKeyModal.theWorkspacesReadsEveryPosition"); },
   },
 ] as const;
@@ -223,20 +223,16 @@ export function reachLineOf({
   changesData: boolean;
   opensMcp: boolean;
 }): string {
-  const readOnly = changesData ? "" : "Read-only. ";
-  if (workspaceKey) {
-    return (
-      settingsWording.text("createApiKeyModal.readOnlyThisKeyReachesEvery", { readOnly, workspaceName }) +
-      (changesData
-        ? " Its changes are made as its own account, named after the key, and only where an admin allows changes" +
-          " through keys; opening a position or changing a task needs it to name the member it acts for."
-        : "") +
-      (opensMcp ? " An AI agent holding it can do the same." : "")
-    );
-  }
-  return (
-    settingsWording.text("createApiKeyModal.readOnlyThisKeyNeverReaches", { readOnly }) +
-    (changesData ? " It changes data as you, and only where an admin allows changes through keys." : "") +
-    (opensMcp ? " An AI agent holding it can do the same, so keep it out of shared prompts and repositories." : "")
-  );
+  const sentences = workspaceKey
+    ? [
+      settingsWording.text("createApiKeyModal.workspaceKeyReachesEveryPosition", { workspaceName }),
+      changesData ? settingsWording.text("createApiKeyModal.workspaceKeyChangesAsItsOwnAccount") : null,
+      opensMcp ? settingsWording.text("createApiKeyModal.workspaceKeyAgentCanDoTheSame") : null,
+    ]
+    : [
+      settingsWording.text("createApiKeyModal.personalKeyNeverReachesMore"),
+      changesData ? settingsWording.text("createApiKeyModal.personalKeyChangesAsYou") : null,
+      opensMcp ? settingsWording.text("createApiKeyModal.personalKeyAgentCanDoTheSame") : null,
+    ];
+  return [changesData ? null : settingsWording.text("createApiKeyModal.readOnly"), ...sentences].filter(Boolean).join(" ");
 }

@@ -60,7 +60,7 @@ export default function EnableTwoFactorModal({
           />
 
           <div className="w-full">
-            <CopyableValue label={settingsWording.text("enableTwoFactorModal.setupKey")} value={setup.secret} />
+            <CopyableValue label={settingsWording.text("enableTwoFactorModal.setupKey")} copyLabel={settingsWording.text("enableTwoFactorModal.copySetupKey")} value={setup.secret} />
           </div>
         </div>
       ) : setupError ? (

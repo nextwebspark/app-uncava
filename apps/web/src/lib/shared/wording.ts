@@ -73,5 +73,7 @@ export const sharedWording = defineWording(
     "seniority.board": { kind: "control", area: "Seniority", text: "Board" },
     "seniority.cSuite": { kind: "control", area: "Seniority", text: "C-Suite" },
     "languageSwitcher.languageLabel": { kind: "control", area: "Language switcher", text: "Language: {label}" },
+    "languageOptions.beta": { kind: "control", area: "Language options", text: "Beta" },
+    "localGridFilters.filterBy": { kind: "control", area: "Grid filters", text: "Filter by {label}" },
   },
 );

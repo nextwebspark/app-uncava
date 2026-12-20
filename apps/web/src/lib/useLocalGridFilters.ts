@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { DataGridCheckFilter } from "./gridFilters";
 import { compareWords } from "./language/format";
+import { sharedWording } from "./shared/wording";
 
 /** A closed-vocabulary column filter over rows the screen already holds in full. */
 export interface LocalGridFilterSpec<TRow, TValue extends string = string> {
@@ -64,7 +65,7 @@ export function useLocalGridFilters<TRow>(rows: readonly TRow[], specs: readonly
         options,
         selected: ticked,
         onChange: (next) => setSelected((current) => ({ ...current, [spec.id]: next })),
-        "aria-label": `Filter by ${spec.label.toLowerCase()}`,
+        "aria-label": sharedWording.text("localGridFilters.filterBy", { label: spec.label }),
       };
     }
     return offered;

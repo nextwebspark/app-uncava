@@ -9,7 +9,13 @@ import * as auditLogApi from "../api/auditLogApi";
 import type { AuditLogEntry, AuditLogGroup } from "../api/types";
 import { settingsWording } from "../wording";
 
-const COLUMNS = ["Time", "Person", "Event", "Position", "IP address"];
+const columns = () => [
+  settingsWording.text("auditLogPanel.time"),
+  settingsWording.text("auditLogPanel.person"),
+  settingsWording.text("auditLogPanel.event"),
+  settingsWording.text("auditLogPanel.position"),
+  settingsWording.text("auditLogPanel.ipAddress"),
+];
 
 const CATEGORIES: readonly { value: AuditLogGroup; label: string }[] = [
   { value: "signIn", get label() { return settingsWording.text("auditLogPanel.signIn"); } },
@@ -73,14 +79,16 @@ export function AuditLogPanel() {
           value={filters.toDay}
           min={filters.fromDay || undefined}
           onChange={(toDay) => change({ toDay })}
-          ariaLabel={settingsWording.text("auditLogPanel.to2")}
+          ariaLabel={settingsWording.text("auditLogPanel.toDay")}
           className="w-[150px]"
         />
         <PillSelect label={settingsWording.text("auditLogPanel.person")} value={filters.actor} onChange={(actor) => change({ actor })} className="max-w-[240px]">
           <option value="">{settingsWording.text("auditLogPanel.anyone")}</option>
           {(people.data ?? []).map((person) => (
             <option key={person.userId} value={person.userId}>
-              {(person.name ?? settingsWording.text("auditLogPanel.unnamed")) + (person.removed ? " (removed)" : "")}
+              {person.removed
+                ? settingsWording.text("auditLogPanel.nameRemoved", { name: person.name ?? settingsWording.text("auditLogPanel.unnamed") })
+                : (person.name ?? settingsWording.text("auditLogPanel.unnamed"))}
             </option>
           ))}
         </PillSelect>
@@ -121,7 +129,7 @@ export function AuditLogPanel() {
           {messageFor(log.error)}
         </p>
       ) : log.isPending ? (
-        <TableSkeleton columns={COLUMNS} rows={5} />
+        <TableSkeleton columns={columns()} rows={5} />
       ) : entries.length === 0 ? (
         <p className="py-6 text-center text-body text-u-text3">
           {settingsWording.text("auditLogPanel.noActivityMatchesTheseFilters")}
@@ -132,7 +140,7 @@ export function AuditLogPanel() {
             <table className="w-full min-w-[680px] border-collapse">
               <thead>
                 <tr>
-                  {COLUMNS.map((column) => (
+                  {columns().map((column) => (
                     <th key={column} className={TH}>
                       {column}
                     </th>

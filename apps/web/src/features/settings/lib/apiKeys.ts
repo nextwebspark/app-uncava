@@ -110,7 +110,7 @@ export function statusOf(key: ApiKey, now: Date = new Date()): { label: string; 
   const days = Math.ceil((new Date(key.expiresAt).getTime() - now.getTime()) / 86_400_000);
   if (days <= 0) return { label: settingsWording.text("apiKeys.expired"), tone: "expired" };
   if (days <= EXPIRING_SOON_DAYS) {
-    return { label: settingsWording.text("apiKeys.expiresInDaysDays", { days }), tone: "soon" };
+    return { label: settingsWording.text("apiKeys.expiresInDays", { days }), tone: "soon" };
   }
   return { label: settingsWording.text("apiKeys.active"), tone: "active" };
 }
@@ -119,24 +119,32 @@ export function statusOf(key: ApiKey, now: Date = new Date()): { label: string; 
 export function metaLineOf(key: ApiKey, showOwner: boolean): string {
   const parts: string[] = [];
   if (showOwner && key.kind === "PERSONAL") parts.push(key.ownerName ?? settingsWording.text("apiKeys.aFormerMember"));
+  const created = formatInstantDate(key.createdAt);
   parts.push(
-    `created ${formatInstantDate(key.createdAt)}` +
-      (key.kind === "SERVICE" && key.createdByName ? ` by ${key.createdByName}` : ""),
+    key.kind === "SERVICE" && key.createdByName
+      ? settingsWording.text("apiKeys.createdByOn", { date: created, name: key.createdByName })
+      : settingsWording.text("apiKeys.createdOn", { date: created }),
   );
   if (key.status === "REVOKED") {
-    parts.push(`revoked ${formatInstantDate(key.revokedAt)}` + (key.revokedByName ? ` by ${key.revokedByName}` : ""));
+    const revoked = formatInstantDate(key.revokedAt);
+    parts.push(
+      key.revokedByName
+        ? settingsWording.text("apiKeys.revokedByOn", { date: revoked, name: key.revokedByName })
+        : settingsWording.text("apiKeys.revokedOn", { date: revoked }),
+    );
   } else {
-    parts.push(`${key.status === "EXPIRED" ? "expired" : "expires"} ${formatInstantDate(key.expiresAt)}`);
+    const date = formatInstantDate(key.expiresAt);
+    parts.push(key.status === "EXPIRED" ? settingsWording.text("apiKeys.expiredOn", { date }) : settingsWording.text("apiKeys.expiresOn", { date }));
   }
   return parts.join(" · ");
 }
 
 export function usageLineOf(key: ApiKey, now: Date = new Date()): string {
   if (!key.lastUsedAt) return settingsWording.text("apiKeys.neverUsed");
-  return settingsWording.text("apiKeys.lastUsedTimeAgoValue", {
-    timeAgo: formatTimeAgo(key.lastUsedAt, now),
-    value: key.lastUsedIp ? ` from ${key.lastUsedIp}` : "",
-  });
+  const timeAgo = formatTimeAgo(key.lastUsedAt, now);
+  return key.lastUsedIp
+    ? settingsWording.text("apiKeys.lastUsedFrom", { timeAgo, ip: key.lastUsedIp })
+    : settingsWording.text("apiKeys.lastUsed", { timeAgo });
 }
 
 

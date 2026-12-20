@@ -47,10 +47,7 @@ function trackHintOf(ready: boolean, tracking: boolean): string {
 }
 
 function timingLineOf(months: KeepOnFileMonths): string {
-  return (
-    `Consent for all roles lasts ${months} months from their last yes; for one role, while it is open and 12 months ` +
-    settingsWording.text("candidatePrivacyCard.afterWeAskAgain30")
-  );
+  return settingsWording.text("candidatePrivacyCard.consentLastsMonths", { months });
 }
 
 function errorsOf(draft: CandidatePrivacySettingsChange, linkRequired: boolean): Errors {

@@ -86,7 +86,7 @@ function DataRetentionSettings() {
         </>
       )}
       <SubprocessorChangesCard />
-      <WorkspaceExportCard workspaceName={user?.workspace?.name ?? settingsWording.text("common.thisWorkspace")} />
+      <WorkspaceExportCard workspaceName={user?.workspace?.name ?? null} />
     </>
   );
 }

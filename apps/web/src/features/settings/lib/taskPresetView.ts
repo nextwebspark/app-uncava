@@ -40,7 +40,7 @@ export const DUE_OFFSETS: readonly (number | null)[] = [null, 0, 1, 2, 5, 30];
 export function dueOffsetLabel(days: number | null): string {
   if (days === null) return settingsWording.text("taskPresetView.none");
   if (days === 0) return settingsWording.text("taskPresetView.sameDay");
-  return settingsWording.text("taskPresetView.days", { days });
+  return settingsWording.text("taskPresetView.dueOffsetDays", { days });
 }
 
 /** The offsets a select offers, with a preset's own odd one kept rather than silently changed. */
@@ -50,19 +50,18 @@ export function dueOffsetsFor(current: number | null): (number | null)[] {
     : [...DUE_OFFSETS, current].sort((a, b) => (a ?? -1) - (b ?? -1));
 }
 
-export function timesLabel(count: number): string {
-  return settingsWording.text("taskPresetView.count", { count });
-}
-
 export function usageLabel(usage: number): string {
-  return usage > 0 ? settingsWording.text("taskPresetView.usedTimesLabel", { timesLabel: timesLabel(usage) }) : settingsWording.text("taskPresetView.notUsedYet");
+  return usage > 0 ? settingsWording.text("taskPresetView.usedTimes", { count: usage }) : settingsWording.text("taskPresetView.notUsedYet");
 }
 
 /** "Retired 03 Oct 2026 · used 4 times", as the Retired fold says it. */
 export function retiredLabel(preset: TaskPreset): string {
   const since = formatInstantDate(preset.retiredAt);
-  const retired = since ? `Retired ${since}` : "Retired";
-  return `${retired} · ${preset.usage > 0 ? `used ${timesLabel(preset.usage)}` : "never used"}`;
+  const retired = since ? settingsWording.text("taskPresetView.retiredOn", { date: since }) : settingsWording.text("taskPresetView.retired");
+  const used = preset.usage > 0
+    ? settingsWording.text("taskPresetView.usedTimesLower", { count: preset.usage })
+    : settingsWording.text("taskPresetView.neverUsed");
+  return `${retired} · ${used}`;
 }
 
 /** The typed titles worth offering: the ones no preset, live or retired, already spells. */

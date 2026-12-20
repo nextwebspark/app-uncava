@@ -40,7 +40,7 @@ export function integrationStatus(
   if (integration.keysRefusedWith) return { pill: settingsWording.text("integrationStatus.keysRefused"), tone: "failing", summary };
   if (daysLeft !== null && daysLeft < 0) return { pill: settingsWording.text("integrationStatus.secretExpired"), tone: "failing", summary };
   if (daysLeft !== null && daysLeft <= EXPIRY_WARNING_DAYS) {
-    return { pill: daysLeft === 0 ? settingsWording.text("integrationStatus.expiresToday") : settingsWording.text("integrationStatus.expiresInDayCount", { dayCount: dayCount(daysLeft) }), tone: "warning", summary };
+    return { pill: daysLeft === 0 ? settingsWording.text("integrationStatus.expiresToday") : settingsWording.text("integrationStatus.expiresInDays", { days: daysLeft }), tone: "warning", summary };
   }
   return integration.keysCheckedAt
     ? { pill: settingsWording.text("integrationStatus.ownAppVerified"), tone: "ok", summary }
@@ -57,15 +57,11 @@ export function shortClientId(clientId: string): string {
   return clientId.length > 16 ? `${clientId.slice(0, 8)}…${clientId.slice(-4)}` : clientId;
 }
 
-export function dayCount(days: number): string {
-  return settingsWording.text("common.days", { days });
-}
-
 function ownAppSummary(integration: WorkspaceIntegration): string {
   return [
-    "Your own app",
+    settingsWording.text("integrationStatus.yourOwnApp"),
     integration.clientId ? shortClientId(integration.clientId) : null,
-    integration.secretHint ? `secret ••••${integration.secretHint}` : null,
+    integration.secretHint ? settingsWording.text("integrationStatus.secretEnding", { secretHint: integration.secretHint }) : null,
   ]
     .filter((part): part is string => part !== null)
     .join(" · ");

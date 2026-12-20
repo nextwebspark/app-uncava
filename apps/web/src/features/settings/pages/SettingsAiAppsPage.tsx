@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { PageHeader } from "../../../components/layout/PageHeader";
 import { CardsSkeleton, SegmentedControl, useToast } from "../../../components/ui";
@@ -55,10 +55,11 @@ export function SettingsAiAppsPage() {
       />
 
       <div className="mb-4 rounded-[10px] border border-u-border bg-u-raised px-3.5 py-3">
-        <CopyableValue label={settingsWording.text("settingsAiAppsPage.mcpServerUrl")} value={mcpServerUrl()} />
+        <CopyableValue label={settingsWording.text("settingsAiAppsPage.mcpServerUrl")} copyLabel={settingsWording.text("settingsAiAppsPage.copyMcpServerUrl")} value={mcpServerUrl()} />
         <span className="mt-1.5 block font-mono text-[11px]/[1.5] text-u-text3">
-          {settingsWording.text("settingsAiAppsPage.addItAsAConnector")}{" "}
-          <GuideLink>{settingsWording.text("settingsAiAppsPage.howToConnectEachApp")}</GuideLink>
+          {settingsWording.rich("settingsAiAppsPage.addItAsAConnectorHowTo", {}, {
+            link: (chunks) => <GuideLink>{chunks}</GuideLink>,
+          })}
         </span>
       </div>
 
@@ -132,7 +133,7 @@ export function SettingsAiAppsPage() {
 }
 
 /** The guide opens beside Settings, so the URL to copy stays on screen. */
-function GuideLink({ children }: { children: string }) {
+function GuideLink({ children }: { children: ReactNode }) {
   return (
     <a
       href={MCP_GUIDE_PATH}

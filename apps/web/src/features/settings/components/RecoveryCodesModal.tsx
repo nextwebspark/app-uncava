@@ -20,7 +20,10 @@ export function RecoveryCodesModal({ codes, onDone }: { codes: string[]; onDone:
 
   const handleDownload = () =>
     saveBlob(
-      new Blob([`Uncava recovery codes\nEach code works once.\n\n${asText}\n`], { type: "text/plain" }),
+      new Blob(
+        [`${settingsWording.text("recoveryCodesModal.fileTitle")}\n${settingsWording.text("recoveryCodesModal.fileNote")}\n\n${asText}\n`],
+        { type: "text/plain" },
+      ),
       "uncava-recovery-codes.txt",
     );
 

@@ -3,7 +3,7 @@ import { settingsWording } from "../wording";
 
 /** "Microsoft refused these keys (AADSTS7000215). Nothing was saved." */
 export function KeysRefusedAlert({
-  short,
+  short: provider,
   providerError,
   consequence,
 }: {
@@ -15,8 +15,8 @@ export function KeysRefusedAlert({
     <p role="alert" className="rounded-u-chip bg-u-offlimits-tint px-3.5 py-2.5 text-note text-u-text">
       <b className="font-semibold text-u-offlimits">
         {providerError
-          ? settingsWording.text("ownAppParts.refusedTheseKeysBecause", { short, providerError })
-          : settingsWording.text("ownAppParts.refusedTheseKeys", { short })}
+          ? settingsWording.text("ownAppParts.refusedTheseKeysBecause", { provider, providerError })
+          : settingsWording.text("ownAppParts.refusedTheseKeys", { provider })}
       </b>{" "}
       {consequence}
     </p>

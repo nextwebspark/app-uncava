@@ -100,7 +100,7 @@ function StageHeader({
 
   const handleRetire = async () => {
     if (statuses.length === 0) {
-      change({ retired: true }, `${stage.label} retired`);
+      change({ retired: true }, settingsWording.text("pipelineStageCard.stageRetiredToast", { label: stage.label }));
       return;
     }
     setChecking(true);
@@ -213,9 +213,9 @@ function StageHeader({
       )}
       <PipelineRetireDialog
         open={preview !== null}
-        title={settingsWording.text("pipelineStageCard.retireLabelAndItsStatusCountLabel", {
+        title={settingsWording.text("pipelineStageCard.retireStageAndItsStatuses", {
           label: stage.label,
-          statusCountLabel: statusCountLabel(statuses.length),
+          count: statuses.length,
         })}
         confirmLabel={settingsWording.text("pipelineStageCard.retireStageAndStatuses")}
         retiring

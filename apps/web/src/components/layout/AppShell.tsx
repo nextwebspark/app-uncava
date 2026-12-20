@@ -10,6 +10,7 @@ import { MobileMoreSheet } from "./mobile/MobileMoreSheet";
 import { MobileTabBar, type MobileTab } from "./mobile/MobileTabBar";
 import { Sidebar, type SidebarGroup, type SidebarItem } from "./Sidebar";
 import { Topbar } from "./Topbar";
+import { appShellWording } from "./wording";
 
 /**
  * The chrome every signed-in screen shares: the rail from `lg`, and below it the bottom bar whose More opens the
@@ -23,7 +24,7 @@ export function AppShell({
   topbarActions,
   notice,
   contentClassName,
-  assistantContext = "Workspace",
+  assistantContext = appShellWording.text("nav.workspace"),
   assistantProjectId = null,
   mobileTabs,
   mobileTitle,

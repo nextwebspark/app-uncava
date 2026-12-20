@@ -13,7 +13,7 @@ import {
   settingsLandingOf,
   settingsSectionOf,
   visibleSettingsSections,
-  type SettingsGroupLabel,
+  type SettingsGroup,
 } from "./settingsSections";
 import { SettingsBreadcrumb } from "./Topbar";
 import { appShellWording } from "./wording";
@@ -71,11 +71,11 @@ function isWide(pathname: string): boolean {
   return WIDE_PAGES.has(pathname) || pathname.startsWith("/settings/report-templates/");
 }
 
-const GROUP_ORDER: SettingsGroupLabel[] = ["Your account", "Workspace"];
+const GROUP_ORDER: SettingsGroup[] = ["account", "workspace"];
 
-const GROUP_LABELS: Record<SettingsGroupLabel, string> = {
-  get "Your account"() { return appShellWording.text("settingsLayout.yourAccount"); },
-  get Workspace() { return appShellWording.text("nav.workspace"); },
+const GROUP_LABELS: Record<SettingsGroup, string> = {
+  get account() { return appShellWording.text("settingsLayout.yourAccount"); },
+  get workspace() { return appShellWording.text("nav.workspace"); },
 };
 
 /** `/settings` itself: the section this person last had open, or the one their role most likely came for. */

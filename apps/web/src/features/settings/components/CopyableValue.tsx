@@ -6,7 +6,17 @@ import { copyText } from "../../../lib/clipboard";
 import { settingsWording } from "../wording";
 
 /** A value an admin hands to someone else — a redirect URI, an approval link — shown whole, with a Copy beside it. */
-export function CopyableValue({ label, value, showLabel = true }: { label: string; value: string; showLabel?: boolean }) {
+export function CopyableValue({
+  label,
+  copyLabel,
+  value,
+  showLabel = true,
+}: {
+  label: string;
+  copyLabel: string;
+  value: string;
+  showLabel?: boolean;
+}) {
   return (
     <div>
       {showLabel && <div className="mb-1.5 type-micro-label font-mono text-u-text3">{label}</div>}
@@ -17,6 +27,7 @@ export function CopyableValue({ label, value, showLabel = true }: { label: strin
         <CopyButton
           value={value}
           what={label}
+          label={copyLabel}
           className="flex flex-none items-center gap-1.5 rounded-u-control border border-u-border-strong bg-u-surface px-2.5 py-2 text-note text-u-text2 transition hover:text-u-text"
         >
           <Icon d={ICONS.copy} size={13} />
@@ -27,17 +38,17 @@ export function CopyableValue({ label, value, showLabel = true }: { label: strin
   );
 }
 
-/** Copies `value` and says so: "Redirect URI copied". `what` also names the button, unless `label` does. */
+/** Copies `value` and says so: "Redirect URI copied". `label` names the button. */
 export function CopyButton({
   value,
   what,
   label,
   className,
-  children = "Copy",
+  children,
 }: {
   value: string;
   what: string;
-  label?: string;
+  label: string;
   className?: string;
   children?: ReactNode;
 }) {
@@ -53,13 +64,10 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={label ?? settingsWording.text("copyableValue.copyCharAtWhat", {
-        charAt: what.charAt(0).toLowerCase(),
-        what: what.slice(1),
-      })}
+      aria-label={label}
       className={cn("cursor-pointer", className)}
     >
-      {children}
+      {children ?? settingsWording.text("copyableValue.copy")}
     </button>
   );
 }

@@ -17,7 +17,7 @@ import {
   TaskPresetRow,
   type PresetEditorFocus,
 } from "../components/TaskPresetRow";
-import { inPresetOrder, openSuggestions, PRESET_LABEL_MAX, timesLabel } from "../lib/taskPresetView";
+import { inPresetOrder, openSuggestions, PRESET_LABEL_MAX } from "../lib/taskPresetView";
 import { settingsWording } from "../wording";
 
 const PRESET_ORDER_KEY = ["task-presets", "order"] as const;
@@ -255,7 +255,7 @@ export function SettingsTaskPresetsPage() {
               className="mt-5 rounded-u-card border border-dashed border-u-border-strong bg-u-raised px-[18px] py-4"
             >
               <div className="text-body font-semibold text-u-text">
-                {settingsWording.text("settingsTaskPresetsPage.mostTypedNotAPreset2")}
+                {settingsWording.text("settingsTaskPresetsPage.mostTypedNotAPreset")}
               </div>
               <div className="mt-0.5 font-mono text-meta text-u-text3">
                 {settingsWording.text("settingsTaskPresetsPage.titlesYourTeamTypedBy")}
@@ -265,9 +265,7 @@ export function SettingsTaskPresetsPage() {
                   <li key={suggestion.label} className="flex flex-wrap items-center gap-3 py-2">
                     <span className="min-w-0 flex-1 text-body text-u-text">{suggestion.label}</span>
                     <span className="font-mono text-note text-u-text3">
-                      {settingsWording.text("settingsTaskPresetsPage.typedTimesLabel", {
-                        timesLabel: timesLabel(suggestion.count),
-                      })}
+                      {settingsWording.text("settingsTaskPresetsPage.typedTimes", { count: suggestion.count })}
                     </span>
                     <Button
                       variant="secondary"

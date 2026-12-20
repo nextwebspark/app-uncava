@@ -22,7 +22,7 @@ const SHORTCUTS: { keys: string; does: string }[] = [
     get keys() { return helpWording.text("helpPanel.esc"); },
     get does() { return helpWording.text("helpPanel.closeAMenuDialogOr"); },
   },
-  { keys: "⌘ Enter / Ctrl Enter", get does() { return helpWording.text("helpPanel.saveOrSendInMost"); } },
+  { get keys() { return helpWording.text("helpPanel.cmdEnterCtrlEnter"); }, get does() { return helpWording.text("helpPanel.saveOrSendInMost"); } },
   { keys: "↑ ↓", get does() { return helpWording.text("helpPanel.moveThroughTheWorkspaceAnd"); } },
 ];
 

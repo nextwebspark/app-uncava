@@ -141,8 +141,9 @@ function TagRow({ tag, onChanged }: { tag: CandidateTag; onChanged: () => void }
         <TagPill tag={tag} />
       )}
       <span className="font-mono text-[11.5px] text-u-text3">
-        {settingsWording.text("settingsCandidateTagsPage.holders", { holders: tag.holders })}
-        {tag.retired && " · retired"}
+        {tag.retired
+          ? settingsWording.text("settingsCandidateTagsPage.heldByRetired", { holders: tag.holders })
+          : settingsWording.text("settingsCandidateTagsPage.heldBy", { holders: tag.holders })}
       </span>
       <span className="ms-auto flex gap-2">
         {renaming ? (

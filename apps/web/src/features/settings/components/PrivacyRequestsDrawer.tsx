@@ -47,7 +47,7 @@ export function PrivacyRequestsDrawer({ onClose, onLog }: { onClose: () => void;
             </h2>
             {open.length > 0 && (
               <span className="rounded-u-control bg-u-border px-1.5 py-px font-mono text-eyebrow text-u-text2">
-                {settingsWording.text("privacyRequestsDrawer.openCountOpen", { openCount: open.length })}
+                {settingsWording.text("privacyRequestsDrawer.openCount", { openCount: open.length })}
               </span>
             )}
           </div>

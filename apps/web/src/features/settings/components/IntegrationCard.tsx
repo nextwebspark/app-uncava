@@ -16,7 +16,7 @@ import type {
   WorkspaceIntegration,
   WorkspaceIntegrations,
 } from "../api/types";
-import { accountsOf, connectionsThroughYourApp } from "../lib/integrationConnections";
+import { connectionsThroughYourApp } from "../lib/integrationConnections";
 import { INTEGRATION_PROVIDERS, type IntegrationProviderCopy } from "../lib/integrationProviders";
 import { integrationStatus, type IntegrationTone } from "../lib/integrationStatus";
 import type { OwnAppValues, ReplaceSecretValues } from "../lib/ownAppSchema";
@@ -90,15 +90,11 @@ export function IntegrationCard({
       setSettingUp(false);
       toast(
         connections > 0
-          ? connections === 1
-            ? settingsWording.text("integrationCard.usesTheSharedAppOneAccountAskedToast", {
-              title: copy.title,
-              accounts: accountsOf(integration.provider, connections),
-            })
-            : settingsWording.text("integrationCard.usesTheSharedAppAccountsAskedToast", {
-              title: copy.title,
-              accounts: accountsOf(integration.provider, connections),
-            })
+          ? settingsWording.text("integrationCard.usesTheSharedAppConnectionsAskedToast", {
+            title: copy.title,
+            connects: copy.connects,
+            count: connections,
+          })
           : settingsWording.text("integrationCard.titleUsesTheSharedAppToast", { title: copy.title }),
       );
     },
@@ -258,10 +254,10 @@ function SharedAppDetails({ integration, copy }: { integration: WorkspaceIntegra
   }
   return (
     <div className="space-y-2">
-      {integration.adminConsentUrl && <CopyableValue label={settingsWording.text("integrationCard.adminConsentLink")} value={integration.adminConsentUrl} />}
+      {integration.adminConsentUrl && <CopyableValue label={settingsWording.text("integrationCard.adminConsentLink")} copyLabel={settingsWording.text("integrationCard.copyAdminConsentLink")} value={integration.adminConsentUrl} />}
       {integration.adminConsentedAt && (
         <p className="text-note text-u-text2">
-          {settingsWording.rich("integrationCard.spanSpanApprovedForYour", { instantDate: formatInstantDate(integration.adminConsentedAt) }, {
+          {settingsWording.rich("integrationCard.approvedForYourOrganisation", { instantDate: formatInstantDate(integration.adminConsentedAt) }, {
             span: (chunks) => <span className="text-u-direct">{chunks}</span>,
           })}
         </p>

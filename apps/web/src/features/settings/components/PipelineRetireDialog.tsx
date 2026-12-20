@@ -62,7 +62,6 @@ export function PipelineRetireDialog({
           {blocked ? (
             <p role="alert" className="text-body text-u-text2">
               {settingsWording.text("pipelineRetireDialog.stillOnStatuses", {
-                who: holdersLabel(holders),
                 holders,
                 statuses: preview.statuses.length,
               })}
@@ -74,7 +73,7 @@ export function PipelineRetireDialog({
             <div role="note" className="rounded-md border border-u-signal/40 bg-u-signal-tint px-3 py-2.5">
               <p className="flex items-center gap-1.5 text-note font-semibold text-u-text">
                 <Icon d={ICONS.warning} size={13} className="text-u-signal" />
-                {settingsWording.text("pipelineRetireDialog.automationsCount", {
+                {settingsWording.text("pipelineRetireDialog.automationsStop", {
                   automationsCount: preview.automations.length,
                 })}
               </p>
@@ -98,5 +97,5 @@ export function PipelineRetireDialog({
 
 function holdersLabel(holders: number): string {
   if (holders === 0) return settingsWording.text("pipelineRetireDialog.noCandidates");
-  return settingsWording.text("pipelineRetireDialog.holders", { holders });
+  return settingsWording.text("pipelineRetireDialog.candidates", { holders });
 }

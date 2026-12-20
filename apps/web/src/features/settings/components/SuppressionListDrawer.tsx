@@ -238,7 +238,7 @@ function AddSuppressionModal({ onClose }: { onClose: () => void }) {
         </span>
         <ChoiceCardGroup label={settingsWording.text("suppressionListDrawer.reason")} options={REASON_OPTIONS} value={reason} onChange={setReason} />
       </div>
-      <Field label={`Note · ${note.length} / ${NOTE_LIMIT}`}>
+      <Field label={settingsWording.text("suppressionListDrawer.noteLength", { length: note.length, limit: NOTE_LIMIT })}>
         <TextArea
           rows={3}
           value={note}

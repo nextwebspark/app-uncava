@@ -131,9 +131,7 @@ export function NeverContactedCard({ saved }: { saved: CandidateRetention }) {
         onClose={() => setConfirmingAuto(false)}
       >
         <p>
-          {settingsWording.text("neverContactedCard.everyNightUncavaPermanentlyDeletes", {
-            neverContactedDescription: neverContactedDescription(months).toLowerCase(),
-          })}
+          {settingsWording.text("neverContactedCard.everyNightDeletesAnyoneAddedOver", { months })}
         </p>
         <p>{settingsWording.text("neverContactedCard.yourFirmIsResponsibleFor")}</p>
         <p className="font-mono text-meta text-u-text3">

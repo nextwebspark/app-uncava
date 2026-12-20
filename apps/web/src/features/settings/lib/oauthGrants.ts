@@ -6,8 +6,12 @@ import { settingsWording } from "../wording";
 export function grantMetaOf(grant: OAuthGrant, showOwner: boolean, now: Date = new Date()): string {
   const parts: string[] = [];
   if (showOwner) parts.push(grant.ownerName);
-  parts.push(`connected ${formatInstantDate(grant.connectedAt)}`);
-  parts.push(grant.lastUsedAt ? `last used ${formatTimeAgo(grant.lastUsedAt, now)}` : "never used");
+  parts.push(settingsWording.text("oauthGrants.connectedOn", { date: formatInstantDate(grant.connectedAt) }));
+  parts.push(
+    grant.lastUsedAt
+      ? settingsWording.text("oauthGrants.lastUsed", { timeAgo: formatTimeAgo(grant.lastUsedAt, now) })
+      : settingsWording.text("oauthGrants.neverUsed"),
+  );
   return parts.join(" · ");
 }
 
@@ -15,7 +19,7 @@ export function grantMetaOf(grant: OAuthGrant, showOwner: boolean, now: Date = n
 export function grantHostOf(grant: OAuthGrant): string {
   if (grant.clientHost) return grant.clientHost;
   const redirect = grant.redirectHost ?? settingsWording.text("oauthGrants.anUnknownAddress");
-  return grant.clientKind === "DCR" ? `registered itself · ${redirect}` : redirect;
+  return grant.clientKind === "DCR" ? settingsWording.text("oauthGrants.registeredItself", { redirect }) : redirect;
 }
 
 /** The server's MCP endpoint on this deployment's own origin, which an AI app is given as a connector. */

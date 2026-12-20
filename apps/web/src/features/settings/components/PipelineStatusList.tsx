@@ -229,7 +229,7 @@ function StatusRow({
           className="inline-flex items-center gap-1 rounded-sm bg-u-raised px-1.5 py-px font-mono text-eyebrow font-medium text-u-text2"
         >
           <Icon d={ICONS.activity} size={10} />
-          {settingsWording.text("pipelineStatusList.autoShort", { short: triggerCopyOf(automation.trigger).short })}
+          {settingsWording.text("pipelineStatusList.autoTrigger", { trigger: triggerCopyOf(automation.trigger).short })}
         </span>
       ))}
       {isAdmin && (
@@ -257,7 +257,7 @@ function StatusRow({
                     {!isDefault && !status.outOfProcess && (
                       <MenuItem
                         icon={ICONS.star}
-                        onSelect={choose(() => change({ isDefault: true }, "Default status changed"))}
+                        onSelect={choose(() => change({ isDefault: true }, settingsWording.text("pipelineStatusList.defaultStatusChangedToast")))}
                       >
                         {settingsWording.text("pipelineStatusList.makeDefault")}
                       </MenuItem>

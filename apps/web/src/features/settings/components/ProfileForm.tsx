@@ -79,7 +79,7 @@ export function ProfileForm({
         value: "",
         label: settingsWording.text("profileForm.automatic"),
         detail: settingsWording.text("profileForm.timeZoneLabelThisDevice", { timeZoneLabel: timeZoneLabelOf(deviceZone) }),
-        keywords: "automatic device location",
+        keywords: settingsWording.text("profileForm.automaticKeywords"),
       },
       ...timeZoneSelectOptions(defaultValues.timezone || null),
     ],
@@ -187,7 +187,7 @@ export function ProfileForm({
         </Field>
 
         <Field label={settingsWording.text("profileForm.role")}>
-          <ReadOnlyValue>{settingsWording.text("profileForm.mapSetByWorkspaceOwner", { map: roles.map(titleCase).join(", ") })}</ReadOnlyValue>
+          <ReadOnlyValue>{settingsWording.text("profileForm.rolesSetByWorkspaceOwner", { roles: roles.map(titleCase).join(", ") })}</ReadOnlyValue>
         </Field>
 
         <div>

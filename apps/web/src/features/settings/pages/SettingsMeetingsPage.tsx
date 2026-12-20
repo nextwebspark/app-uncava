@@ -102,7 +102,7 @@ function MeetingsForm({ saved, savedApproachDays }: { saved: WorkspaceAvailabili
         </p>
         {saved.suggestedFromCountry && (
           <p className="mt-3 inline-flex rounded-full bg-u-accent-tint px-2.5 py-0.5 font-mono text-meta text-u-text2">
-            {settingsWording.text("settingsMeetingsPage.suggestedFromSuggestedFromCountry", {
+            {settingsWording.text("settingsMeetingsPage.suggestedFromCountry", {
               suggestedFromCountry: saved.suggestedFromCountry,
             })}
           </p>
