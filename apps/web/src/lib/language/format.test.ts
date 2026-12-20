@@ -140,6 +140,7 @@ describe("German", () => {
     expect(namedDate(DAY, "date", true)).toBe("Dez 4, 2026");
     expect(namedDate(DAY, "dayMonth", true)).toBe("Dez 4");
     expect(namedDate(DAY, "weekdayDayMonth", true)).toBe("Fr, Dez 4");
+    expect(namedDate(DAY, "weekdayDayMonth", false)).toBe("Fr., 4. Dez.");
   });
 
   it("sorts names with their umlauts beside the plain letter", () => {
@@ -166,6 +167,8 @@ describe("French", () => {
     expect(monthName(12)).toBe("déc.");
     expect(namedDate(DAY, "date", false)).toBe("04 déc. 2026");
     expect(namedDate(DAY, "weekdayDayMonth", false)).toBe("ven. 4 déc.");
+    expect(namedDate(DAY, "date", true)).toBe("déc. 4, 2026");
+    expect(namedDate(DAY, "weekdayDayMonth", true)).toBe("ven, déc. 4");
   });
 
   it("sorts accented names beside the plain letter", () => {
@@ -184,6 +187,7 @@ describe("a language that writes a short month as digits", () => {
     showTranslations(languageOf("pt")!, {});
     expect(namedDate(DAY, "date", false)).toBe(`04 ${monthName(12)} 2026`);
     expect(namedDate(DAY, "longMonthYear", false)).not.toMatch(/^\d/);
+    expect(namedDate(DAY, "date", true)).toBe(`${monthName(12)} 4, 2026`);
   });
 });
 

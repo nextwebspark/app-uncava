@@ -227,13 +227,13 @@ export function weekdayName(weekday: Weekday): string {
 }
 
 /**
- * A date with its month named. English follows the person's date format: "04 Dec 2026" or, month first,
- * "Dec 4, 2026". Another language puts the parts in its own order: "04. Dez. 2026", "04 déc. 2026".
+ * A date with its month named. Day first, English reads "04 Dec 2026" and another language its own shape: "04. Dez.
+ * 2026", "04 déc. 2026". Month first is the person's own choice, so it keeps that order in any language: "Dec 4, 2026",
+ * "Dez 4, 2026".
  */
 export function namedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: boolean): string {
-  // A month-first format is the person's own choice, so it reads month first in any language: "Dez 4, 2026".
   if (formatsInEnglish() || (monthFirst && MONTH_FIRST_SHAPES.has(shape))) return templatedDate(day, shape, monthFirst);
-  const options = NAMED_DATE_OPTIONS[shape](monthFirst);
+  const options = NAMED_DATE_OPTIONS[shape];
   const parts = dateFormatOf(options).formatToParts(Date.UTC(day.year, day.month - 1, day.day));
   // Some languages write a short month as digits beside a day (Portuguese "04/12/2026"); a named date names it.
   if (!/^\d/.test(parts.find((part) => part.type === "month")?.value ?? "")) {
@@ -247,12 +247,12 @@ export function namedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: b
 
 const MONTH_FIRST_SHAPES: ReadonlySet<NamedDateShape> = new Set(["date", "dayMonth", "weekdayDayMonth"]);
 
-const NAMED_DATE_OPTIONS: Record<NamedDateShape, (monthFirst: boolean) => Intl.DateTimeFormatOptions> = {
-  date: () => ({ day: "2-digit", month: "short", year: "numeric" }),
-  dayMonth: () => ({ day: "numeric", month: "short" }),
-  weekdayDayMonth: () => ({ weekday: "short", day: "numeric", month: "short" }),
-  monthYear: () => ({ month: "short", year: "numeric" }),
-  longMonthYear: () => ({ month: "long", year: "numeric" }),
+const NAMED_DATE_OPTIONS: Record<NamedDateShape, Intl.DateTimeFormatOptions> = {
+  date: { day: "2-digit", month: "short", year: "numeric" },
+  dayMonth: { day: "numeric", month: "short" },
+  weekdayDayMonth: { weekday: "short", day: "numeric", month: "short" },
+  monthYear: { month: "short", year: "numeric" },
+  longMonthYear: { month: "long", year: "numeric" },
 };
 
 function templatedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: boolean): string {
@@ -266,7 +266,8 @@ function templatedDate(day: CalendarDay, shape: NamedDateShape, monthFirst: bool
       return monthFirst ? `${month} ${day.day}` : `${day.day} ${month}`;
     case "weekdayDayMonth": {
       const weekday = weekdayName(weekdayOf(day));
-      return monthFirst ? `${weekday}, ${month} ${day.day}` : `${weekday} ${day.day} ${month}`;
+      // An abbreviation's own full stop and the comma after it would read "ven., déc. 4".
+      return monthFirst ? `${weekday.replace(/\.$/, "")}, ${month} ${day.day}` : `${weekday} ${day.day} ${month}`;
     }
     case "monthYear":
       return `${month} ${day.year}`;

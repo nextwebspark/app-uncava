@@ -53,6 +53,12 @@ describe("every date the app draws, in the person's zone and formats", () => {
     setDateTimePreferences({ timeZone: "Asia/Dubai", dateFormat: "MMM_D_YYYY", timeFormat: "H24" });
     expect(formatDate(MOMENT)).toBe("Dez 4, 2026");
     expect(formatShortDate(MOMENT)).toBe("Dez 4");
+    expect(formatFull(MOMENT)).toBe("Fr, Dez 4, 2026, 14:30 GMT+4");
+
+    setDateTimePreferences({ timeZone: "Asia/Dubai", dateFormat: "MM_DD_YYYY", timeFormat: "H24" });
+    expect(formatDate(MOMENT)).toBe("12/04/2026");
+    expect(formatShortDate(MOMENT)).toBe("Dez 4");
+    expect(formatWeekdayDate(MOMENT)).toBe("Fr, Dez 4");
   });
 
   it("reads the clock in 24 or 12 hours", () => {
