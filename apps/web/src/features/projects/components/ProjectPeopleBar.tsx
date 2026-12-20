@@ -5,6 +5,7 @@ import { cn } from "../../../lib/cn";
 import { useAuth } from "../../auth/AuthProvider";
 import type { Project, TeamMember } from "../api/types";
 import { canManageProjectAccess } from "../lib/access";
+import { positionsWording } from "../wording";
 
 const TEAM_SHOWN = 4;
 const TEAM_SHOWN_ON_TABLET = 3;
@@ -34,7 +35,9 @@ export function ProjectPeopleBar({ project }: { project: Project }) {
     id: member.memberId,
     name: member.fullName,
     src: member.avatarUrl,
-    title: `${member.fullName} · ${isLead(member) ? "Lead" : "Researcher"}`,
+    title: isLead(member)
+      ? positionsWording.text("projectPeopleBar.fullNameLead", { fullName: member.fullName })
+      : positionsWording.text("projectPeopleBar.fullNameResearcher", { fullName: member.fullName }),
   }));
 
   const active = project.representatives.filter((rep) => rep.status === "ACTIVE");
@@ -43,13 +46,13 @@ export function ProjectPeopleBar({ project }: { project: Project }) {
     id: rep.representativeId,
     name: rep.fullName,
     src: rep.avatarUrl,
-    title: `${rep.fullName} · Hiring manager`,
+    title: positionsWording.text("projectPeopleBar.fullNameHiringManager", { fullName: rep.fullName }),
   }));
 
   return (
     <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
-      <Link to={teamHref} aria-label={`Team: ${peopleCount(staff.length)}. Open Team & access`} className={GROUP}>
-        <span className={GROUP_LABEL}>Team</span>
+      <Link to={teamHref} aria-label={positionsWording.text("projectPeopleBar.teamAria", { count: staff.length })} className={GROUP}>
+        <span className={GROUP_LABEL}>{positionsWording.text("projectPeopleBar.team")}</span>
         {staffPeople.length > 0 ? (
           <>
             <AvatarStack people={[...staffPeople, ...clientPeople]} max={EVERYONE_SHOWN_ON_PHONE} className="sm:hidden" />
@@ -57,7 +60,7 @@ export function ProjectPeopleBar({ project }: { project: Project }) {
             <AvatarStack people={staffPeople} max={TEAM_SHOWN} className="hidden lg:flex" />
           </>
         ) : (
-          <span className="font-mono text-meta text-u-text3">None yet</span>
+          <span className="font-mono text-meta text-u-text3">{positionsWording.text("projectPeopleBar.noneYet")}</span>
         )}
       </Link>
 
@@ -65,10 +68,10 @@ export function ProjectPeopleBar({ project }: { project: Project }) {
 
       <Link
         to={teamHref}
-        aria-label={`Hiring managers: ${peopleCount(active.length)}${invited > 0 ? `, ${invited} invited` : ""}. Open Team & access`}
+        aria-label={positionsWording.text("projectPeopleBar.hiringManagersAria", { count: active.length, invited })}
         className={cn(GROUP, "hidden sm:flex")}
       >
-        <span className={GROUP_LABEL}>Clients</span>
+        <span className={GROUP_LABEL}>{positionsWording.text("projectPeopleBar.clients")}</span>
         {invited > 0 && (
           <span
             className={cn(
@@ -77,23 +80,25 @@ export function ProjectPeopleBar({ project }: { project: Project }) {
               clientPeople.length > 0 && "hidden lg:inline",
             )}
           >
-            {invited} invited
+            {positionsWording.text("projectPeopleBar.invitedCount", { invited })}
           </span>
         )}
         {clientPeople.length > 0 && <AvatarStack people={clientPeople} max={CLIENTS_SHOWN} />}
         {clientPeople.length === 0 && invited === 0 && (
-          <span className="whitespace-nowrap font-mono text-meta text-u-text3">No client rep</span>
+          <span className="whitespace-nowrap font-mono text-meta text-u-text3">
+            {positionsWording.text("projectPeopleBar.noClientRep")}
+          </span>
         )}
       </Link>
 
       {canInvite && (
         <Link
           to={teamHref}
-          aria-label="Invite team members or hiring managers"
+          aria-label={positionsWording.text("projectPeopleBar.inviteTeamMembersOrHiring")}
           className="flex items-center gap-1.5 rounded-[6px] border border-u-border-strong bg-u-surface px-2 py-1.5 text-note font-medium text-u-text2 transition hover:border-u-text3 hover:text-u-text sm:px-3"
         >
           <Icon d={ICONS.plus} size={14} />
-          <span className="hidden sm:inline">Invite</span>
+          <span className="hidden sm:inline">{positionsWording.text("projectPeopleBar.invite")}</span>
         </Link>
       )}
     </div>
@@ -104,6 +109,3 @@ function isLead(member: TeamMember): boolean {
   return member.projectRoles.includes("LEAD");
 }
 
-function peopleCount(count: number): string {
-  return count === 1 ? "1 person" : `${count} people`;
-}

@@ -3,6 +3,7 @@ import type { PositionTemplate } from "../api/types";
 import { SENIORITY_LABELS } from "../lib/labels";
 import { suggestionsFor } from "../lib/roleTitleSuggestions";
 import { CheckedInput } from "./CheckedInput";
+import { briefWording } from "../wording";
 
 /**
  * The role title: free text that suggests the seventeen templates, never imposes one. Nothing is highlighted until
@@ -51,7 +52,7 @@ export function RoleTitleCombobox({
         aria-busy={busy}
         autoComplete="off"
         value={value}
-        placeholder="e.g. Chief Financial Officer"
+        placeholder={briefWording.text("common.eGChiefFinancialOfficer")}
         onChange={(event) => {
           onChange(event.target.value);
           list.setActive(-1);
@@ -65,7 +66,7 @@ export function RoleTitleCombobox({
           id="role-title-suggestions"
           role="listbox"
           onMouseLeave={() => list.setActive(-1)}
-          aria-label="Role templates"
+          aria-label={briefWording.text("common.roleTemplates")}
           className="absolute z-10 mt-1 max-h-72 w-full overflow-auto rounded-[10px] border border-u-border-strong bg-u-surface py-1 shadow-u-e3"
         >
           {matches.map((template, index) => (
@@ -84,8 +85,7 @@ export function RoleTitleCombobox({
                 {template.title}
               </span>
               <span className="min-w-0 flex-1 truncate text-right font-mono text-meta text-u-text3">
-                {SENIORITY_LABELS[template.seniority]}
-                {template.shared ? "" : " · yours"}
+                {briefWording.text("common.seniorityLine", { seniority: SENIORITY_LABELS[template.seniority], yours: template.shared ? "no" : "yes" })}
               </span>
             </li>
           ))}

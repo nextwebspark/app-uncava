@@ -6,9 +6,9 @@ import type { FieldSource, ProposalConfidence } from "../api/types";
 import { briefWording } from "../wording";
 
 const CONFIDENCE_LABEL: Record<ProposalConfidence, string> = {
-  high: "High confidence",
-  medium: "Medium confidence",
-  low: "Worth checking",
+  get high() { return briefWording.text("provenanceMarker.highConfidence"); },
+  get medium() { return briefWording.text("provenanceMarker.mediumConfidence"); },
+  get low() { return briefWording.text("provenanceMarker.worthChecking"); },
 };
 
 const PANEL_WIDTH = 260;
@@ -129,7 +129,7 @@ export function ProvenanceMarker({
       <button
         ref={triggerRef}
         type="button"
-        aria-label="Read from the document"
+        aria-label={briefWording.text("provenanceMarker.readFromTheDocumentTitle")}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-describedby={open ? panelId : undefined}
@@ -169,7 +169,7 @@ export function ProvenanceMarker({
             ref={panelRef}
             id={panelId}
             role="group"
-            aria-label="Document provenance"
+            aria-label={briefWording.text("provenanceMarker.documentProvenance")}
             style={panelPositionOf(anchor)}
             onKeyDown={(event) => {
               if (event.key !== "Escape") return;
@@ -209,7 +209,7 @@ export function ProvenanceMarker({
                 onClick={onUndo}
                 className="mt-2 font-semibold text-u-inferred hover:underline"
               >
-                Undo
+                {briefWording.text("provenanceMarker.undo")}
               </button>
             )}
           </div>,

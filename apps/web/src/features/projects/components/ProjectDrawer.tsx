@@ -86,19 +86,19 @@ function ProjectDrawerPanel({ project, onClose }: { project: Project; onClose: (
       <div className="flex-1 overflow-y-auto px-5 py-[18px]">
         <MappingProgress project={project} />
 
-        <SectionLabel className="mt-[18px]">Key metrics</SectionLabel>
+        <SectionLabel className="mt-[18px]">{positionsWording.text("projectDrawer.keyMetrics")}</SectionLabel>
         <div className="grid grid-cols-2 gap-2.5">
-          <MetricTile value={formatNumber(project.companies)} label="Universe companies" />
-          <MetricTile value={formatNumber(project.mappedCandidates)} label="Executives mapped" />
-          <MetricTile value={formatNumber(project.engagedCandidates)} label="Engaged" />
-          <MetricTile value={`${projectProgress(project).weeklyVelocity}/wk`} label="Mapping velocity" />
+          <MetricTile value={formatNumber(project.companies)} label={positionsWording.text("projectDrawer.universeCompanies")} />
+          <MetricTile value={formatNumber(project.mappedCandidates)} label={positionsWording.text("projectDrawer.executivesMapped")} />
+          <MetricTile value={formatNumber(project.engagedCandidates)} label={positionsWording.text("projectDrawer.engaged")} />
+          <MetricTile value={positionsWording.text("projectDrawer.perWeek", { velocity: projectProgress(project).weeklyVelocity })} label={positionsWording.text("projectDrawer.mappingVelocity")} />
         </div>
 
-        <SectionLabel className="mt-[18px]">Stage gates</SectionLabel>
+        <SectionLabel className="mt-[18px]">{positionsWording.text("projectDrawer.stageGates")}</SectionLabel>
         <StageGates stage={project.stage} />
 
         <SectionLabel className="mt-[18px]" action={canManageAccess ? <InviteLink projectId={project.id} /> : null}>
-          Recruiting team
+          {positionsWording.text("projectDrawer.recruitingTeam")}
         </SectionLabel>
         <div className="overflow-hidden rounded-[10px] border border-u-border">
           {staff.length === 0 ? (
@@ -139,7 +139,9 @@ function ProjectDrawerPanel({ project, onClose }: { project: Project; onClose: (
             className="mt-3 inline-flex items-center gap-1.5 text-note font-medium text-u-text2 hover:text-u-text hover:underline"
           >
             <Icon d={ICONS.settings} size={13} />
-            Manage team &amp; {vocabulary.contactLower} access in position settings
+            {positionsWording.text("projectDrawer.manageTeamContactLowerAccessIn", {
+              contactLower: vocabulary.contactLower,
+            })}
           </Link>
         )}
 
@@ -150,17 +152,17 @@ function ProjectDrawerPanel({ project, onClose }: { project: Project; onClose: (
         {isLead &&
           (archived ? (
             <Button variant="secondary" loading={restoring.isPending} onClick={() => restoring.mutate()}>
-              Restore
+              {positionsWording.text("projectDrawer.restore")}
             </Button>
           ) : (
             <Button variant="ghost" className="-ms-3.5" onClick={() => setConfirmingArchive(true)}>
               <Icon d={ICONS.archive} size={14} />
-              Archive
+              {positionsWording.text("projectDrawer.archive")}
             </Button>
           ))}
         <span className="flex-1" />
         <Link to={`/projects/${project.id}`} state={originState} className={buttonClassName("primary")}>
-          Open position
+          {positionsWording.text("projectDrawer.openPosition")}
           <Icon d={ICONS.arrowRight} size={14} />
         </Link>
       </div>
@@ -190,11 +192,11 @@ function MappingProgress({ project }: { project: Project }) {
   return (
     <>
       <SectionLabel action={<span className="font-u-num text-meta font-medium text-u-accent">{coveragePercent}%</span>}>
-        Mapping progress
+        {positionsWording.text("projectDrawer.mappingProgress")}
       </SectionLabel>
       <div
         role="progressbar"
-        aria-label="Universe companies with an executive mapped"
+        aria-label={positionsWording.text("projectDrawer.universeCompaniesWithAnExecutive")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={coveragePercent}
@@ -206,20 +208,26 @@ function MappingProgress({ project }: { project: Project }) {
         />
       </div>
       <div className="mt-2 text-note text-u-text2">
-        <b className="font-u-num font-medium text-u-text">{formatNumber(project.mappedCompanies)}</b> of{" "}
-        <b className="font-u-num font-medium text-u-text">{formatNumber(project.companies)}</b>{" "}
-        {project.companies === 1 ? "company" : "companies"} with an executive mapped
+        {positionsWording.rich(
+          "projectDrawer.coverage",
+          { mapped: formatNumber(project.mappedCompanies), total: formatNumber(project.companies), count: project.companies },
+          { b: (chunks) => <b className="font-u-num font-medium text-u-text">{chunks}</b> },
+        )}
       </div>
       <div className="mt-2 flex items-baseline justify-between gap-3 text-meta text-u-text3">
-        <span>Started: {formatDate(project.startDate ?? project.createdAt.slice(0, 10))}</span>
-        <span>Target: {deadline ? formatDate(deadline) : "not set"}</span>
+        <span>
+          {positionsWording.text("projectDrawer.startedDate", {
+            date: formatDate(project.startDate ?? project.createdAt.slice(0, 10)),
+          })}
+        </span>
+        <span>{positionsWording.text("projectDrawer.target", { set: deadline ? "yes" : "no", date: deadline ? formatDate(deadline) : "" })}</span>
       </div>
       {daysRemaining !== null && project.health !== "DONE" && (
         <div className={cn("mt-1.5 flex items-center gap-1.5 text-meta font-semibold", daysRemainingColor(daysRemaining))}>
           <Icon d={ICONS.calendar} size={12} />
           {daysRemaining >= 0
-            ? `${daysRemaining} ${daysRemaining === 1 ? "day" : "days"} remaining`
-            : `${-daysRemaining} ${daysRemaining === -1 ? "day" : "days"} overdue`}
+            ? positionsWording.text("projectDrawer.daysRemaining", { daysRemaining })
+            : positionsWording.text("projectDrawer.daysOverdue", { days: -daysRemaining })}
         </div>
       )}
       <HealthWarning project={project} coveragePercent={coveragePercent} daysRemaining={daysRemaining} />
@@ -273,11 +281,11 @@ function HealthWarning({
 
 /** The five gates a mandate walks. LOCKED reads as Universe and CLOSED as past them all. */
 const GATES: { stage: ProjectStage; label: string }[] = [
-  { stage: "BRIEF", label: "Brief" },
-  { stage: "UNIVERSE", label: "Universe" },
-  { stage: "MAPPING", label: "Mapping" },
-  { stage: "OUTREACH", label: "Outreach" },
-  { stage: "DELIVERED", label: "Delivered" },
+  { stage: "BRIEF", get label() { return positionsWording.text("projectDrawer.brief"); } },
+  { stage: "UNIVERSE", get label() { return positionsWording.text("projectDrawer.universe"); } },
+  { stage: "MAPPING", get label() { return positionsWording.text("projectDrawer.mapping"); } },
+  { stage: "OUTREACH", get label() { return positionsWording.text("projectDrawer.outreach"); } },
+  { stage: "DELIVERED", get label() { return positionsWording.text("projectDrawer.delivered"); } },
 ];
 
 function currentGateOf(stage: ProjectStage): number {
@@ -289,7 +297,7 @@ function currentGateOf(stage: ProjectStage): number {
 function StageGates({ stage }: { stage: ProjectStage }) {
   const current = currentGateOf(stage);
   return (
-    <ol className="flex items-start" aria-label="Stage gates">
+    <ol className="flex items-start" aria-label={positionsWording.text("projectDrawer.stageGates")}>
       {GATES.map((gate, index) => {
         const done = index < current;
         const now = index === current;
@@ -358,9 +366,9 @@ function RecentActivity({ projectId }: { projectId: string }) {
 
   return (
     <>
-      <SectionLabel className="mt-[18px]">Recent activity</SectionLabel>
+      <SectionLabel className="mt-[18px]">{positionsWording.text("projectDrawer.recentActivity")}</SectionLabel>
       {activity.isPending ? (
-        <div className="text-meta text-u-text3">Loading activity…</div>
+        <div className="text-meta text-u-text3">{positionsWording.text("projectDrawer.loadingActivity")}</div>
       ) : activity.isError ? (
         <div className="text-meta text-u-text3">{positionsWording.text("projectDrawer.activityCouldNotBeLoaded")}</div>
       ) : lines.length === 0 ? (
@@ -371,7 +379,11 @@ function RecentActivity({ projectId }: { projectId: string }) {
             {lines.slice(0, visible).map((line) => (
               <li key={line.key} className="border-l-2 border-u-border-strong pl-2.5">
                 <div className="text-note text-u-text">
-                  <span className="font-semibold">{firstNameOf(line.actorName)}</span> {line.text}
+                  {positionsWording.rich(
+                    line.sentence.key,
+                    { ...line.sentence.values, actor: firstNameOf(line.actorName) },
+                    { b: (chunks) => <span className="font-semibold">{chunks}</span> },
+                  )}
                 </div>
                 <div className="mt-0.5 text-meta text-u-text3">
                   <time dateTime={line.occurredAt}>{formatActivityTime(line.occurredAt)}</time>
@@ -390,7 +402,7 @@ function RecentActivity({ projectId }: { projectId: string }) {
               className="inline-flex items-center gap-1.5 mt-3 text-note font-medium text-u-accent hover:underline disabled:opacity-60"
             >
               {isFetchingNextPage && <Spinner />}
-              See more
+              {positionsWording.text("projectDrawer.seeMore")}
             </button>
           )}
         </>
@@ -409,13 +421,25 @@ function staffLeadsFirst(team: TeamMember[]): TeamMember[] {
 }
 
 const ROLE_CHIP: Record<StaffRole, { label: string; className: string }> = {
-  LEAD: { label: "Lead", className: "border-transparent bg-u-accent-tint text-u-accent" },
-  RESEARCHER: { label: "Researcher", className: "border-u-border-strong bg-u-raised text-u-text2" },
+  LEAD: {
+    get label() { return positionsWording.text("projectDrawer.lead"); },
+    className: "border-transparent bg-u-accent-tint text-u-accent",
+  },
+  RESEARCHER: {
+    get label() { return positionsWording.text("projectDrawer.researcher"); },
+    className: "border-u-border-strong bg-u-raised text-u-text2",
+  },
 };
 
 const REPRESENTATIVE_STATUS: Record<AttachedRepresentative["status"], { label: string; className: string }> = {
-  ACTIVE: { label: "Active", className: "border-transparent bg-u-direct-tint text-u-direct" },
-  INVITED: { label: "Invite sent", className: "border-transparent bg-u-accent-tint text-u-accent" },
+  ACTIVE: {
+    get label() { return positionsWording.text("projectDrawer.active"); },
+    className: "border-transparent bg-u-direct-tint text-u-direct",
+  },
+  INVITED: {
+    get label() { return positionsWording.text("common.inviteSent"); },
+    className: "border-transparent bg-u-accent-tint text-u-accent",
+  },
 };
 
 function Chip({ label, className }: { label: string; className: string }) {
@@ -458,7 +482,7 @@ function InviteLink({ projectId }: { projectId: string }) {
       state={originState}
       className="text-note font-medium normal-case tracking-normal text-u-accent hover:underline"
     >
-      + Invite
+      {positionsWording.text("projectDrawer.invite")}
     </Link>
   );
 }

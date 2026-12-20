@@ -13,7 +13,7 @@ import {
   leadOf,
   OpenProjectLink,
   PROJECT_COLUMN_PINNING,
-  projectColumns,
+  projectColumnsOf,
   projectTableFeatures,
   TeamStack,
   type ProjectSortField,
@@ -52,10 +52,11 @@ export function ProjectsList({
   columnFilters?: Record<string, DataGridColumnFilter>;
 }) {
   const vocabulary = useWorkspaceVocabulary();
-  const grouping = useMemo(() => projectGroupingFor(`No ${vocabulary.unitLower}`), [vocabulary]);
+  const columns = useMemo(projectColumnsOf, []);
+  const grouping = useMemo(() => projectGroupingFor(positionsWording.text("projectsList.noUnit", { unit: vocabulary.unitLower })), [vocabulary]);
   const table = useDataGridTable<typeof projectTableFeatures, Project, ProjectSortField>({
     features: projectTableFeatures,
-    columns: projectColumns,
+    columns,
     data: projects,
     getRowId: (project) => project.id,
     pinning: PROJECT_COLUMN_PINNING,
@@ -72,7 +73,7 @@ export function ProjectsList({
   return (
     <DataGrid
       table={table}
-      label="Positions"
+      label={positionsWording.text("projectsList.positions")}
       fit="content"
       layout={layout}
       onLayoutChange={onLayoutChange}
@@ -113,15 +114,17 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         <div className="flex flex-wrap items-center gap-2">
           {isArchived(project) ? <ArchivedPill /> : <StagePill stage={project.stage} />}
           <span className="font-mono text-[11px] text-u-text3">
-            Lead · {leadOf(project.team)?.fullName ?? "—"}
+            {positionsWording.text("projectsList.leadFullName", { fullName: leadOf(project.team)?.fullName ?? "—" })}
           </span>
         </div>
 
         <div className="flex items-center gap-2.5 border-t border-u-border pt-2.5">
           <TeamStack team={project.team} />
           <span className="ml-auto font-mono text-[11px] text-u-text2">
-            <b className="font-semibold text-u-text">{project.companies}</b> cos ·{" "}
-            <b className="font-semibold text-u-text">{project.candidates}</b> cand
+            {positionsWording.rich("common.companiesCos", { companies: project.companies, candidates: project.candidates }, {
+              b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+              b2: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+            })}
           </span>
           <span className="font-mono text-[11px] text-u-text3">{formatDate(deadlineOf(project))}</span>
         </div>

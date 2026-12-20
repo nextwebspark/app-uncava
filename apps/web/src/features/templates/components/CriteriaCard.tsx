@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Input } from "../../../components/ui";
 import type { Criterion, CriterionMode } from "../../position/api/types";
 import { SectionHeading } from "./fields";
+import { templatesWording } from "../wording";
 
 const MAX_CRITERIA = 30;
 const MAX_CRITERION_LENGTH = 300;
@@ -22,7 +23,7 @@ export function CriteriaCard({
   return (
     <div>
       <SectionHeading
-        title="Screening criteria"
+        title={templatesWording.text("criteriaCard.screeningCriteria")}
         aside="required narrows the field · preferred breaks ties"
       />
       <div className="rounded-[10px] border border-u-border bg-u-raised p-4">
@@ -34,24 +35,24 @@ export function CriteriaCard({
             <input
               value={criterion.text}
               maxLength={MAX_CRITERION_LENGTH}
-              aria-label={`Criterion ${index + 1}`}
+              aria-label={templatesWording.text("criteriaCard.criterionIndex", { index: index + 1 })}
               onChange={(e) => patch(index, { text: e.target.value })}
               className="min-w-0 flex-1 border-b border-transparent bg-transparent py-1 text-[13px] font-medium text-u-text outline-none transition hover:border-u-border-strong focus:border-u-accent"
             />
             {criterion.source === "TEMPLATE" && (
               <span className="flex-none rounded-[5px] border border-u-border-strong px-[7px] py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.04em] text-u-text3">
-                From brief
+                {templatesWording.text("criteriaCard.fromBrief")}
               </span>
             )}
             <span className="flex flex-none overflow-hidden rounded-[7px] border border-u-border-strong">
               <ModeButton
-                label="Required"
+                label={templatesWording.text("criteriaCard.required")}
                 active={criterion.mode === "REQUIRED"}
                 activeClass="bg-u-offlimits-tint text-u-offlimits"
                 onClick={() => patch(index, { mode: "REQUIRED" satisfies CriterionMode })}
               />
               <ModeButton
-                label="Preferred"
+                label={templatesWording.text("criteriaCard.preferred")}
                 active={criterion.mode === "PREFERRED"}
                 activeClass="bg-u-accent-tint text-u-accent"
                 onClick={() => patch(index, { mode: "PREFERRED" satisfies CriterionMode })}
@@ -59,7 +60,7 @@ export function CriteriaCard({
             </span>
             <button
               type="button"
-              aria-label={`Remove criterion ${index + 1}`}
+              aria-label={templatesWording.text("criteriaCard.removeCriterionIndex", { index: index + 1 })}
               onClick={() => onChange(criteria.filter((_, i) => i !== index))}
               className="flex-none p-1 text-u-text3 transition hover:text-u-offlimits"
             >
@@ -73,7 +74,7 @@ export function CriteriaCard({
             <Input
               value={draft}
               maxLength={MAX_CRITERION_LENGTH}
-              placeholder="Add a criterion…"
+              placeholder={templatesWording.text("criteriaCard.addACriterion")}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") add();
@@ -81,7 +82,7 @@ export function CriteriaCard({
               className="bg-u-surface"
             />
             <Button variant="secondary" onClick={add} className="flex-none">
-              Add
+              {templatesWording.text("criteriaCard.add")}
             </Button>
           </div>
         )}

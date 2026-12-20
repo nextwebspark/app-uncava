@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode }
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { BRIEF_LIMITS } from "../lib/briefLimits";
 import { BriefPanel, FieldBlock } from "./BriefFields";
+import { briefWording } from "../wording";
 
 const CLAMPED_LINES = 2;
 
@@ -47,14 +48,16 @@ export function IdealProfileField({
       aside={marker}
       label={
         <>
-          Ideal profile — drafted from the brief <span aria-hidden="true">✦</span>
+          {briefWording.rich("idealProfileField.idealProfileDraftedFromThe", {}, {
+            span: (chunks) => <span aria-hidden="true">{chunks}</span>,
+          })}
         </>
       }
     >
       {editing ? (
         <textarea
           autoFocus
-          aria-label="Ideal profile"
+          aria-label={briefWording.text("idealProfileField.idealProfile")}
           maxLength={BRIEF_LIMITS.narrative}
           value={value ?? ""}
           rows={6}
@@ -70,7 +73,7 @@ export function IdealProfileField({
             onClick={() => setEditing(true)}
             className={text ? "cursor-text text-body leading-narrative text-u-text2" : "cursor-text text-body leading-narrative text-u-text3"}
           >
-            {text || "Describe the ideal profile — the person this mandate is looking for."}
+            {text || briefWording.text("idealProfileField.describeTheIdealProfileThe")}
           </p>
           <div className="mt-2 flex items-center gap-3">
             {(clipped || expanded) && (
@@ -79,7 +82,7 @@ export function IdealProfileField({
                 onClick={() => setExpanded((current) => !current)}
                 className="text-body font-semibold text-u-accent hover:underline"
               >
-                {expanded ? "Show less" : "Show more"}
+                {expanded ? briefWording.text("idealProfileField.showLess") : briefWording.text("idealProfileField.showMore")}
               </button>
             )}
             <button
@@ -88,7 +91,7 @@ export function IdealProfileField({
               className="ms-auto inline-flex items-center gap-1.5 text-note font-medium text-u-text3 hover:text-u-text"
             >
               <Icon d={ICONS.pencil} size={12} />
-              Edit
+              {briefWording.text("idealProfileField.edit")}
             </button>
           </div>
         </BriefPanel>

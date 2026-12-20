@@ -18,7 +18,8 @@ export async function landingAfterJoining(user: User, queryClient: QueryClient):
       ? positions
       : positions.filter((position) => position.team.some((seat) => seat.userId === user.id));
     const open = mine.filter(isActive);
-    return open.length === 1 ? `/projects/${open[0].id}` : "/";
+    if (open.length === 1) return `/projects/${open[0].id}`;
+    return "/";
   } catch {
     return "/";
   }

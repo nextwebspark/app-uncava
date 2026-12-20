@@ -5,6 +5,7 @@ import type { OrgNode } from "../api/types";
 import { BRIEF_LIMITS } from "../lib/briefLimits";
 import { NODE_HEIGHT, NODE_WIDTH } from "../lib/orgChart";
 import { ProvenanceMarker } from "./ProvenanceMarker";
+import { briefWording } from "../wording";
 
 export interface OrgSeatData extends Record<string, unknown> {
   seat: OrgNode;
@@ -55,27 +56,27 @@ export function OrgSeatNode({ data }: NodeProps<Node<OrgSeatData>>) {
       {isMandate ? (
         <>
           <span className="block truncate type-heading text-u-accent">
-            {roleTitle.trim() || "Untitled role"}
+            {roleTitle.trim() || briefWording.text("orgSeatNode.untitledRole")}
           </span>
           <span className="mt-1 inline-block rounded-[4px] bg-u-accent-solid px-1.5 py-0.5 type-tag text-white">
-            This position
+            {briefWording.text("orgSeatNode.thisPosition")}
           </span>
         </>
       ) : (
         <>
           <input
             value={seat.title ?? ""}
-            aria-label="Seat title"
+            aria-label={briefWording.text("orgSeatNode.seatTitle")}
             maxLength={BRIEF_LIMITS.seatTitle}
-            placeholder="Title"
+            placeholder={briefWording.text("orgSeatNode.title")}
             onChange={(event) => data.onPatch(seat.nodeId, { title: event.target.value || null })}
             className="w-full bg-transparent type-heading text-u-text outline-none placeholder:font-normal placeholder:text-u-text3"
           />
           <input
             value={seat.name ?? ""}
-            aria-label="Seat holder name"
+            aria-label={briefWording.text("orgSeatNode.seatHolderName")}
             maxLength={BRIEF_LIMITS.seatName}
-            placeholder="Name"
+            placeholder={briefWording.text("orgSeatNode.name")}
             onChange={(event) => data.onPatch(seat.nodeId, { name: event.target.value || null })}
             className="w-full bg-transparent text-note text-u-text2 outline-none placeholder:text-u-text3/70"
           />
@@ -88,14 +89,14 @@ export function OrgSeatNode({ data }: NodeProps<Node<OrgSeatData>>) {
       <span className="absolute -top-2.5 end-2 flex gap-1 opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100">
         {isRoot && (
           <SeatActionButton
-            label="Add a manager above"
+            label={briefWording.text("orgSeatNode.addAManagerAbove")}
             icon={ICONS.plus}
             onClick={() => data.onAddParent(seat.nodeId)}
           />
         )}
         {canRemove && (
           <SeatActionButton
-            label="Remove this seat"
+            label={briefWording.text("orgSeatNode.removeThisSeat")}
             icon={ICONS.close}
             tone="offlimits"
             onClick={() => data.onRemove(seat.nodeId)}
@@ -108,7 +109,7 @@ export function OrgSeatNode({ data }: NodeProps<Node<OrgSeatData>>) {
           round, with the handle intercepting every press of the add button. */}
       <span className="absolute -bottom-2.5 end-2 opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100">
         <SeatActionButton
-          label={isMandate ? "Add a direct report" : "Add a seat below"}
+          label={isMandate ? briefWording.text("orgSeatNode.addADirectReport") : briefWording.text("orgSeatNode.addASeatBelow")}
           icon={ICONS.plus}
           onClick={() => data.onAddChild(seat.nodeId)}
         />
@@ -116,7 +117,7 @@ export function OrgSeatNode({ data }: NodeProps<Node<OrgSeatData>>) {
 
       {childCount > 0 && (
         <span className="sr-only">
-          {childCount} seat{childCount === 1 ? "" : "s"} report here
+          {briefWording.text("orgSeatNode.seatsReportHere", { count: childCount })}
         </span>
       )}
 

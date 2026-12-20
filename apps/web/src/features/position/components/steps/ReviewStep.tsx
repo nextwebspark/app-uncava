@@ -4,7 +4,7 @@ import { formatDate, formatInstantDate } from "../../../../lib/format";
 import { SENIORITY_LABELS } from "../../../../lib/seniority";
 import type { Position } from "../../api/types";
 import { annualisedBase, formatAmount, packageTotal } from "../../lib/compensation";
-import { BONUS_BASIS_LABELS, labelOf } from "../../lib/labels";
+import { labelOf } from "../../lib/labels";
 import { directReportsOf, labelOfNode, managerOf } from "../../lib/orgChart";
 import { REVIEWABLE_STEPS, placeLineOf, readinessOf, type StepKey } from "../../lib/steps";
 import { BriefPanel } from "../BriefFields";
@@ -34,9 +34,11 @@ export function ReviewStep({
         <div className="flex flex-wrap items-center gap-3 rounded-[10px] bg-u-direct-tint px-4 py-3 text-body text-u-direct">
           <Icon d={ICONS.checkCircle} size={16} className="flex-none" />
           <span className="min-w-0">
-            Position profile published
-            {position.publication.publishedBy ? ` by ${position.publication.publishedBy}` : ""} ·{" "}
-            {formatInstantDate(published)} · the brief stays editable
+            {briefWording.text("reviewStep.published", {
+              by: position.publication.publishedBy ? "yes" : "no",
+              publisher: position.publication.publishedBy ?? "",
+              date: formatInstantDate(published) ?? "",
+            })}
           </span>
           {!readBack && (
             <button
@@ -44,7 +46,7 @@ export function ReviewStep({
               onClick={onWithdraw}
               className="ms-auto text-note font-semibold text-u-text3 hover:text-u-offlimits hover:underline"
             >
-              Withdraw publication
+              {briefWording.text("common.withdrawPublication")}
             </button>
           )}
         </div>
@@ -64,7 +66,7 @@ export function ReviewStep({
       ))}
 
       <BriefPanel className="px-4 py-3.5">
-        <span className="block type-heading text-u-text">Publication readiness</span>
+        <span className="block type-heading text-u-text">{briefWording.text("reviewStep.publicationReadiness")}</span>
         <span className="mt-0.5 block text-note text-u-text3">
           {briefWording.text("reviewStep.whatACompleteBriefStates")}
         </span>
@@ -98,17 +100,17 @@ function fieldsOf(key: StepKey, position: Position): ReviewField[] {
   switch (key) {
     case "brief":
       return [
-        { label: "Role title", value: dash(position.details.roleTitle) },
-        { label: "Department", value: dash(position.details.department) },
-        { label: "Location", value: dash(placeLineOf(position)) },
+        { label: briefWording.text("common.roleTitle"), value: dash(position.details.roleTitle) },
+        { label: briefWording.text("reviewStep.department"), value: dash(position.details.department) },
+        { label: briefWording.text("reviewStep.location"), value: dash(placeLineOf(position)) },
       ];
     case "reporting": {
       const reports = directReportsOf(position.reporting.orgChart).length;
       return [
-        { label: "Reports to", value: dash(labelOfNode(managerOf(position.reporting.orgChart))) },
-        { label: "Direct reports", value: `${reports} direct report${reports === 1 ? "" : "s"}` },
-        { label: "Org level", value: dash(labelOf(SENIORITY_LABELS, position.details.seniority)) },
-        { label: "Effective date", value: formatDate(position.reporting.targetStart) },
+        { label: briefWording.text("reportingStep.reportsTo"), value: dash(labelOfNode(managerOf(position.reporting.orgChart))) },
+        { label: briefWording.text("reviewStep.directReports"), value: briefWording.text("reviewStep.directReportCount", { count: reports }) },
+        { label: briefWording.text("reviewStep.orgLevel"), value: dash(labelOf(SENIORITY_LABELS, position.details.seniority)) },
+        { label: briefWording.text("reviewStep.effectiveDate"), value: formatDate(position.reporting.targetStart) },
       ];
     }
     case "compensation": {
@@ -118,19 +120,19 @@ function fieldsOf(key: StepKey, position: Position): ReviewField[] {
       const range = (min: number | null, max: number | null) =>
         min === null || max === null
           ? "—"
-          : `${formatAmount(compensation.currency, min)} to ${formatAmount(compensation.currency, max)}`;
+          : briefWording.text("reviewStep.range", { min: formatAmount(compensation.currency, min), max: formatAmount(compensation.currency, max) });
       return [
-        { label: "Total package target", value: range(total.min, total.max) },
-        { label: "Base salary", value: total.min === null ? "—" : range(base.min, base.max) },
-        { label: "Annual bonus target", value: bonusOf(position) },
+        { label: briefWording.text("reviewStep.totalPackageTarget"), value: range(total.min, total.max) },
+        { label: briefWording.text("common.baseSalary"), value: total.min === null ? "—" : range(base.min, base.max) },
+        { label: briefWording.text("common.annualBonusTarget"), value: bonusOf(position) },
       ];
     }
     case "assessment": {
       const rules = position.assessment.criteria.length;
       return [
-        { label: "Technical competencies", value: `${position.assessment.technicalShare}% weighting` },
-        { label: "Behavioural competencies", value: `${100 - position.assessment.technicalShare}% weighting` },
-        { label: "Screening criteria", value: `${rules} rule${rules === 1 ? "" : "s"} active` },
+        { label: briefWording.text("common.technicalCompetencies"), value: briefWording.text("reviewStep.weighting", { share: position.assessment.technicalShare }) },
+        { label: briefWording.text("common.behaviouralCompetencies"), value: briefWording.text("reviewStep.weighting", { share: 100 - position.assessment.technicalShare }) },
+        { label: briefWording.text("reviewStep.screeningCriteria"), value: briefWording.text("reviewStep.rulesActive", { count: rules }) },
       ];
     }
     case "review":
@@ -142,6 +144,5 @@ function fieldsOf(key: StepKey, position: Position): ReviewField[] {
 function bonusOf(position: Position): string {
   const { bonusValue, bonusBasis, currency } = position.compensation;
   if (bonusValue === null || bonusBasis === null) return "—";
-  if (bonusBasis === "FIXED_AMOUNT") return `${formatAmount(currency, bonusValue)} fixed`;
-  return `${bonusValue}${bonusBasis === "MONTHS_OF_BASE" ? " " : "% "}${BONUS_BASIS_LABELS[bonusBasis].replace(/^% /, "").toLowerCase()}`;
+  return briefWording.text("reviewStep.bonus", { basis: bonusBasis, amount: formatAmount(currency, bonusValue), value: bonusValue });
 }

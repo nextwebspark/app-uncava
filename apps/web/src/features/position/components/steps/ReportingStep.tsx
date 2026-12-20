@@ -57,15 +57,15 @@ export function ReportingStep({
       <SuggestedSeatsRow chart={reporting.orgChart} usualDirectReports={usualDirectReports} onAdd={onAddSuggestedSeat} />
 
       <p className="border-t border-u-border pt-4 text-body text-u-text2">
-        Reports to <b className="font-semibold text-u-text">{manager ?? "nobody yet"}</b> · Seniority level{" "}
-        <b className="font-semibold text-u-text">{level ?? "unset"}</b> · leads{" "}
-        <b className="font-semibold text-u-text">
-          {reports} direct report{reports === 1 ? "" : "s"}
-        </b>
+        {briefWording.rich(
+          "reportingStep.summary",
+          { named: manager ? "yes" : "no", manager: manager ?? "", levelSet: level ? "yes" : "no", level: level ?? "", reports },
+          { b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b> },
+        )}
       </p>
 
       <FieldBlock
-        label="Team size"
+        label={briefWording.text("reportingStep.teamSize")}
         aside={
           <ProvenanceMarker
             source={reporting.fieldSources.teamSize}
@@ -78,7 +78,7 @@ export function ReportingStep({
       >
         <span className="flex items-baseline gap-2">
           <span className="type-figure text-u-text">{reports}</span>
-          <span className="text-body text-u-text3">direct report{reports === 1 ? "" : "s"}</span>
+          <span className="text-body text-u-text3">{briefWording.text("reportingStep.directReports", { reports })}</span>
         </span>
       </FieldBlock>
     </div>

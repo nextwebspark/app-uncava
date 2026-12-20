@@ -68,7 +68,7 @@ export function CompetencyTable({
   const handleAddRow = () =>
     onChange([
       ...rows,
-      { id: crypto.randomUUID(), name: "New competency", description: null, weight: 0, source: "MANUAL" },
+      { id: crypto.randomUUID(), name: briefWording.text("competencyTable.newCompetency"), description: null, weight: 0, source: "MANUAL" },
     ]);
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -92,9 +92,9 @@ export function CompetencyTable({
           {rows.length > 0 && (
             <div className={cn(ROW_GRID, "border-b border-u-border py-2.5")}>
               <span />
-              <ColumnHead>Competency</ColumnHead>
-              <ColumnHead>Description</ColumnHead>
-              <ColumnHead className="text-end">Weight</ColumnHead>
+              <ColumnHead>{briefWording.text("competencyTable.competency")}</ColumnHead>
+              <ColumnHead>{briefWording.text("competencyTable.description")}</ColumnHead>
+              <ColumnHead className="text-end">{briefWording.text("competencyTable.weight")}</ColumnHead>
               <span />
               <span />
               <span />
@@ -149,7 +149,7 @@ export function CompetencyTable({
 
       {rows.length < MAX_ROWS && (
         <BriefButton variant="link" onClick={handleAddRow} className="mt-2 px-0">
-          + Add competency
+          {briefWording.text("competencyTable.addCompetency")}
         </BriefButton>
       )}
     </section>
@@ -189,7 +189,7 @@ function CompetencyRow({
   const [typed, setTyped] = useState<string | null>(null);
   // Row-qualified, always: "+ Add competency" seeds every new row with the same name, so a bare
   // row.name gives two controls in one panel the same accessible name and nothing to tell them apart.
-  const named = `${row.name.trim() || "Untitled competency"} (row ${index + 1})`;
+  const named = briefWording.text("competencyTable.rowName", { named: row.name.trim() ? "yes" : "no", name: row.name.trim(), row: index + 1 });
 
   const commitWeight = () => {
     if (typed === null) return;
@@ -215,8 +215,8 @@ function CompetencyRow({
         type="button"
         {...attributes}
         {...listeners}
-        aria-label={`Reorder ${named}`}
-        title="Drag to rank, or focus and use the arrow keys"
+        aria-label={briefWording.text("competencyTable.reorderNamed", { named })}
+        title={briefWording.text("competencyTable.dragToRankOrFocus")}
         className="flex-none cursor-grab touch-none rounded p-0.5 text-u-text3 transition hover:text-u-text2 active:cursor-grabbing"
       >
         <Icon d={ICONS.dragHandle} size={13} />
@@ -224,19 +224,19 @@ function CompetencyRow({
 
       <input
         value={row.name}
-        aria-label={`${panelTitle} competency ${index + 1} name`}
+        aria-label={briefWording.text("competencyTable.panelTitleCompetencyIndexName", { panelTitle, index: index + 1 })}
         aria-invalid={!row.name.trim()}
         maxLength={BRIEF_LIMITS.competencyName}
-        placeholder="Name it, or remove the row"
+        placeholder={briefWording.text("competencyTable.nameItOrRemoveThe")}
         onChange={(event) => onPatch({ name: event.target.value })}
         className="min-w-0 bg-transparent text-body font-medium text-u-text outline-none placeholder:font-normal placeholder:text-u-offlimits"
       />
 
       <input
         value={row.description ?? ""}
-        aria-label={`${named} description`}
+        aria-label={briefWording.text("competencyTable.namedDescription", { named })}
         maxLength={BRIEF_LIMITS.competencyDescription}
-        placeholder="What this measures…"
+        placeholder={briefWording.text("competencyTable.whatThisMeasures")}
         onChange={(event) => onPatch({ description: event.target.value || null })}
         className="min-w-0 bg-transparent text-body text-u-text2 outline-none placeholder:text-u-text3/70"
       />
@@ -246,7 +246,7 @@ function CompetencyRow({
           inputMode="numeric"
           value={typed ?? String(row.weight)}
           disabled={locked}
-          aria-label={`${named} weight`}
+          aria-label={briefWording.text("competencyTable.namedWeight", { named })}
           onChange={(event) => setTyped(event.target.value.replace(/[^\d]/g, ""))}
           onBlur={commitWeight}
           onKeyDown={(event) => {
@@ -275,15 +275,15 @@ function CompetencyRow({
       <button
         type="button"
         aria-pressed={locked}
-        aria-label={locked ? `Unlock ${named}` : `Lock ${named}`}
-        title={locked ? "Unlock this weight" : "Hold this weight while the others rebalance"}
+        aria-label={locked ? briefWording.text("competencyTable.unlockNamed", { named }) : briefWording.text("competencyTable.lockNamed", { named })}
+        title={locked ? briefWording.text("competencyTable.unlockThisWeight") : briefWording.text("competencyTable.holdThisWeightWhileThe")}
         onClick={onToggleLock}
         className={cn("flex-none rounded p-0.5 transition", locked ? "text-u-accent" : "text-u-text3/60 hover:text-u-text2")}
       >
         <Icon d={locked ? ICONS.lock : ICONS.unlock} size={13} />
       </button>
 
-      <RemoveDot label={`Remove ${named}`} onClick={onRemove} />
+      <RemoveDot label={briefWording.text("competencyTable.removeNamed", { named })} onClick={onRemove} />
     </div>
   );
 }

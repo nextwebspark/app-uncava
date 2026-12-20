@@ -5,6 +5,7 @@ import { FieldBlock } from "../BriefFields";
 import { CompetencySplit } from "../CompetencySplit";
 import { CompetencyTable } from "../CompetencyTable";
 import { CriteriaList } from "../CriteriaList";
+import { briefWording } from "../../wording";
 
 export type CompetencyPanelKey = "technical" | "behavioural";
 
@@ -44,22 +45,21 @@ export function AssessmentStep({
       <FieldBlock
         label={
           <>
-            Screening criteria
-            <span className="ms-2 normal-case tracking-normal text-u-text3">
-              · Required narrows the field · Preferred breaks ties
-            </span>
+            {briefWording.rich("assessmentStep.screeningCriteriaHeading", {}, {
+              span: (chunks) => <span className="ms-2 normal-case tracking-normal text-u-text3">{chunks}</span>,
+            })}
           </>
         }
       >
         <CriteriaList criteria={criteria} receipt={receipt} onChange={onCriteria} onUndo={onUndoCriterion} />
       </FieldBlock>
 
-      <FieldBlock label="Competency split">
+      <FieldBlock label={briefWording.text("assessmentStep.competencySplit")}>
         <CompetencySplit technicalShare={technicalShare} onChange={onShare} />
       </FieldBlock>
 
       <CompetencyTable
-        title="Technical competencies"
+        title={briefWording.text("common.technicalCompetencies")}
         tone="technical"
         rows={technical}
         locked={locked}
@@ -72,7 +72,7 @@ export function AssessmentStep({
       />
 
       <CompetencyTable
-        title="Behavioural competencies"
+        title={briefWording.text("common.behaviouralCompetencies")}
         tone="behavioural"
         rows={behavioural}
         locked={locked}

@@ -58,27 +58,27 @@ import {
 import { loadReceipts, saveReceipts } from "../lib/receiptStore";
 import { STEP_PARAM, openingStepOf, stepOf, type PositionStep, type StepKey } from "../lib/steps";
 import { briefWording } from "../wording";
-import { formatList } from "../../../lib/language/format";
+import { formatList, sentenceStart } from "../../../lib/language/format";
 
 const GROUND = "flex flex-1 bg-u-bg text-u-text";
 
 const EXTRACTION_SECTIONS: readonly ExtractionSection[] = ["details", "context", "reporting", "assessment"];
 
 const SECTION_NAMES: Record<ExtractionSection, string> = {
-  details: "the role brief",
-  context: "the mandate context",
-  reporting: "the reporting line",
-  assessment: "the assessment",
+  get details() { return briefWording.text("positionPage.sectionTheRoleBrief"); },
+  get context() { return briefWording.text("positionPage.sectionTheMandateContext"); },
+  get reporting() { return briefWording.text("positionPage.sectionTheReportingLine"); },
+  get assessment() { return briefWording.text("positionPage.sectionTheAssessment"); },
 };
 
 type HeldSection = "details" | "compensation" | "criteria" | "competencies";
 
 /** What keeps each section from saving, said where the consultant would look for why. */
 const HELD_BACK_REASONS: Record<HeldSection, string> = {
-  details: "Give the role a title. The Role Brief can't be saved without one.",
-  compensation: "Name every benefit, or remove the empty one. The package can't be saved until then.",
-  criteria: "Fill in or remove the empty criterion. The criteria can't be saved until then.",
-  competencies: "Name every competency, or remove the empty one. The weighting can't be saved until then.",
+  get details() { return briefWording.text("positionPage.giveTheRoleATitle"); },
+  get compensation() { return briefWording.text("positionPage.nameEveryBenefitOrRemove"); },
+  get criteria() { return briefWording.text("positionPage.fillInOrRemoveThe"); },
+  get competencies() { return briefWording.text("positionPage.nameEveryCompetencyOrRemove"); },
 };
 
 /** A save refused here, before anything was sent, because a section is held back. */
@@ -131,7 +131,7 @@ export function PositionPage() {
     return (
       <div className={GROUND}>
         <div className="min-w-0 flex-1 px-4 pb-[100px] pt-[30px] sm:px-10">
-          <h1 className="type-title">Position brief</h1>
+          <h1 className="type-title">{briefWording.text("positionPage.positionBrief")}</h1>
           <p className="mb-6 mt-1.5 max-w-[620px] text-body text-u-text2">
             {briefWording.text("positionPage.theRoleAsTheSearch")}
           </p>
@@ -743,24 +743,21 @@ function PositionBrief({ projectId, position }: { projectId: string; position: P
       if (problem) return;
 
       const done: string[] = [];
-      if (redrafted) done.push(`drafted from the ${redrafted.template.title} template`);
-      if (filled > 0) done.push(`read ${filled} field${filled === 1 ? "" : "s"} from ${fileName}`);
-      if (renamedTo) done.push(`renamed the mandate "${renamedTo}"`);
+      if (redrafted) done.push(briefWording.text("positionPage.draftedFromTemplate", { template: redrafted.template.title }));
+      if (filled > 0) done.push(briefWording.text("positionPage.readFields", { count: filled, file: fileName }));
+      if (renamedTo) done.push(briefWording.text("positionPage.renamedMandate", { name: renamedTo }));
       const summary = done.length > 0 ? sentenceOf(done) : null;
       // The org chart merge can decline a proposed manager or direct report with zero other signal —
       // this is the one place a reading's own success toast can still say so.
       const orgChartSkip = outcome.skipped.find((field) => field.fieldKey === "orgChart");
       if (orgChartSkip) {
-        const reason =
-          orgChartSkip.reason === "full"
-            ? "the org chart is at its seat limit"
-            : "this mandate has no seat yet";
+        const reason = orgChartSkip.reason === "full" ? "full" : "noSeat";
         toast(
           summary
-            ? `${summary} — some reporting lines didn't fit because ${reason}.`
-            : `Reporting lines from ${fileName} didn't fit because ${reason}.`,
+            ? briefWording.text("positionPage.readSummaryWithSkippedLines", { summary, reason })
+            : briefWording.text("positionPage.reportingLinesSkipped", { fileName, reason }),
         );
-      } else toast(summary ?? "Nothing new to read from this document");
+      } else toast(summary ?? briefWording.text("positionPage.nothingNewToReadFromToast"));
     },
     onError: (error) => setReadProblem(messageFor(error)),
   });
@@ -851,7 +848,7 @@ function PositionBrief({ projectId, position }: { projectId: string; position: P
         className="flex-none text-u-inferred"
       >
         <Icon d={ICONS.sparkle} size={13} />
-        Read from document
+        {briefWording.text("positionPage.readFromDocument")}
       </BriefButton>
     ) : undefined;
 
@@ -957,8 +954,11 @@ function PositionBrief({ projectId, position }: { projectId: string; position: P
           )}
           <ConfirmDialog
             open={templateToConfirm !== null}
-            title={`Redraft the brief as ${templateToConfirm?.title ?? "this role"}?`}
-            confirmLabel="Redraft the brief"
+            title={briefWording.text("positionPage.redraftTheBriefAsTitle", {
+              named: templateToConfirm ? "yes" : "no",
+              title: templateToConfirm?.title ?? "",
+            })}
+            confirmLabel={briefWording.text("positionPage.redraftTheBrief")}
             pending={applyTemplate.isPending}
             onConfirm={() => {
               if (templateToConfirm) applyTemplate.mutate(templateToConfirm);
@@ -970,8 +970,8 @@ function PositionBrief({ projectId, position }: { projectId: string; position: P
           </ConfirmDialog>
           <ConfirmDialog
             open={isConfirmingWithdraw}
-            title="Withdraw publication?"
-            confirmLabel="Withdraw publication"
+            title={briefWording.text("positionPage.withdrawPublication")}
+            confirmLabel={briefWording.text("common.withdrawPublication")}
             pending={withdraw.isPending}
             onConfirm={() => withdraw.mutate()}
             onClose={() => setIsConfirmingWithdraw(false)}
@@ -1023,7 +1023,9 @@ function readProblemOf(
   }
   if (rejected.length > 0) {
     const list = sentenceOf(rejected.map((section) => SECTION_NAMES[section]), false);
-    return `Couldn't read ${list} from ${fileName}. ${changedAnything ? "The rest was filled." : "The rest was read, with nothing new in it."}`;
+    return changedAnything
+      ? briefWording.text("positionPage.couldntReadListFromFileName", { list, fileName })
+      : briefWording.text("positionPage.couldntReadListNothingNew", { list, fileName });
   }
   if (changedAnything) return null;
 
@@ -1040,5 +1042,5 @@ function readProblemOf(
 /** "a", "a and b", "a, b and c" — capitalised as a sentence unless it sits mid-line. */
 function sentenceOf(parts: readonly string[], capitalise = true): string {
   const joined = formatList(parts);
-  return capitalise ? joined.charAt(0).toUpperCase() + joined.slice(1) : joined;
+  return capitalise ? sentenceStart(joined) : joined;
 }

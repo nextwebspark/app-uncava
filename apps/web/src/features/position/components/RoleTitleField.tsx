@@ -5,6 +5,7 @@ import { BRIEF_LIMITS } from "../lib/briefLimits";
 import { SENIORITY_LABELS } from "../lib/labels";
 import { suggestionsFor } from "../lib/roleTitleSuggestions";
 import { UnderlineField } from "./BriefFields";
+import { briefWording } from "../wording";
 
 const LIST_ID = "brief-role-title-suggestions";
 
@@ -43,7 +44,7 @@ export function RoleTitleField({
     <div className="relative">
       <UnderlineField
         role="combobox"
-        aria-label="Role title"
+        aria-label={briefWording.text("common.roleTitle")}
         aria-expanded={showList}
         aria-controls={LIST_ID}
         aria-autocomplete="list"
@@ -52,7 +53,7 @@ export function RoleTitleField({
         autoComplete="off"
         maxLength={BRIEF_LIMITS.roleTitle}
         value={value}
-        placeholder="e.g. Chief Financial Officer"
+        placeholder={briefWording.text("common.eGChiefFinancialOfficer")}
         onChange={(event) => {
           onChange(event.target.value);
           list.setActive(-1);
@@ -66,7 +67,7 @@ export function RoleTitleField({
           id={LIST_ID}
           role="listbox"
           onMouseLeave={() => list.setActive(-1)}
-          aria-label="Role templates"
+          aria-label={briefWording.text("common.roleTemplates")}
           className="absolute z-10 mt-1 max-h-72 w-full overflow-auto rounded-[10px] border border-u-border bg-u-bg py-1 shadow-u-e3"
         >
           {matches.map((template, index) => (
@@ -84,8 +85,7 @@ export function RoleTitleField({
             >
               <span className="truncate text-body font-medium text-u-text">{template.title}</span>
               <span className="min-w-0 flex-1 truncate text-right text-meta text-u-text3">
-                {SENIORITY_LABELS[template.seniority]}
-                {template.shared ? "" : " · yours"}
+                {briefWording.text("common.seniorityLine", { seniority: SENIORITY_LABELS[template.seniority], yours: template.shared ? "no" : "yes" })}
               </span>
             </li>
           ))}

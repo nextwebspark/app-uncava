@@ -49,9 +49,12 @@ const EMPLOYMENT_OPTIONS: ChipOption<EmploymentType>[] = OFFERED_EMPLOYMENT_TYPE
 const seniorityOptions = (): ChipOption<SeniorityTier>[] =>
   SENIORITY_TIERS.map((value) => ({ value, label: SENIORITY_LABELS[value] }));
 
-const REASON_OPTIONS: ChipOption<MandateReason>[] = (
-  Object.entries(MANDATE_REASON_LABELS) as [MandateReason, string][]
-).map(([value, label]) => ({ value, label }));
+const REASON_OPTIONS: ChipOption<MandateReason>[] = (Object.keys(MANDATE_REASON_LABELS) as MandateReason[]).map((value) => ({
+  value,
+  get label() {
+    return MANDATE_REASON_LABELS[value];
+  },
+}));
 
 /** The four the brief offers — "None" is the executive's claim, not a period a mandate plans for. */
 const noticeOptions = (): ChipOption<string>[] =>
@@ -65,8 +68,16 @@ const noticeOptions = (): ChipOption<string>[] =>
  * reporting structure's and the target date the project's, so the screen is one page over four writes.
  */
 const CONFIDENTIALITY_OPTIONS: readonly ChoiceCardOption<"standard" | "confidential">[] = [
-  { value: "standard", title: "Standard", body: "Visible to the whole workspace" },
-  { value: "confidential", title: "Confidential", body: "Restricted until shortlist" },
+  {
+    value: "standard",
+    get title() { return briefWording.text("roleBriefStep.standard"); },
+    get body() { return briefWording.text("roleBriefStep.visibleToTheWholeWorkspace"); },
+  },
+  {
+    value: "confidential",
+    get title() { return briefWording.text("roleBriefStep.confidential"); },
+    get body() { return briefWording.text("roleBriefStep.restrictedUntilShortlist"); },
+  },
 ];
 
 export function RoleBriefStep({
@@ -180,7 +191,7 @@ export function RoleBriefStep({
 
 
       <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
-        <FieldBlock label="Role title">
+        <FieldBlock label={briefWording.text("common.roleTitle")}>
           <RoleTitleField
             value={details.roleTitle}
             templates={templates}
@@ -195,12 +206,12 @@ export function RoleBriefStep({
           )}
         </FieldBlock>
 
-        <FieldBlock label="Department" aside={markerFor(details.fieldSources, "department", () => onUndoDetail("department"))}>
+        <FieldBlock label={briefWording.text("roleBriefStep.department")} aside={markerFor(details.fieldSources, "department", () => onUndoDetail("department"))}>
           <UnderlineField
-            aria-label="Department"
+            aria-label={briefWording.text("roleBriefStep.department")}
             maxLength={BRIEF_LIMITS.department}
             value={details.department ?? ""}
-            placeholder="e.g. Group Finance"
+            placeholder={briefWording.text("roleBriefStep.eGGroupFinance")}
             onChange={(event) => onChangeDetails({ department: event.target.value || null })}
           />
         </FieldBlock>
@@ -215,10 +226,10 @@ export function RoleBriefStep({
       />
 
       <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
-        <FieldBlock label="Employment type" aside={markerFor(details.fieldSources, "employmentType", () => onUndoDetail("employmentType"))}>
+        <FieldBlock label={briefWording.text("roleBriefStep.employmentType")} aside={markerFor(details.fieldSources, "employmentType", () => onUndoDetail("employmentType"))}>
           <ChipGroup
             size="sm"
-            label="Employment type"
+            label={briefWording.text("roleBriefStep.employmentType")}
             options={withRecorded(EMPLOYMENT_OPTIONS, details.employmentType, (value) => EMPLOYMENT_TYPE_LABELS[value])}
             value={details.employmentType}
             allowClear
@@ -226,10 +237,10 @@ export function RoleBriefStep({
           />
         </FieldBlock>
 
-        <FieldBlock label="Seniority" aside={markerFor(details.fieldSources, "seniority", () => onUndoDetail("seniority"))}>
+        <FieldBlock label={briefWording.text("roleBriefStep.seniority")} aside={markerFor(details.fieldSources, "seniority", () => onUndoDetail("seniority"))}>
           <ChipGroup
             size="sm"
-            label="Seniority"
+            label={briefWording.text("roleBriefStep.seniority")}
             options={seniorityOptions()}
             value={details.seniority}
             allowClear
@@ -238,19 +249,19 @@ export function RoleBriefStep({
         </FieldBlock>
       </div>
 
-      <FieldBlock label="Reason for hire" aside={markerFor(context.fieldSources, "mandateReason", () => onUndoContext("mandateReason"))}>
+      <FieldBlock label={briefWording.text("roleBriefStep.reasonForHire")} aside={markerFor(context.fieldSources, "mandateReason", () => onUndoContext("mandateReason"))}>
         <ChipGroup
           size="sm"
-          label="Reason for hire"
+          label={briefWording.text("roleBriefStep.reasonForHire")}
           options={REASON_OPTIONS}
           value={context.mandateReason}
           onChange={(mandateReason) => mandateReason && onChangeContext({ mandateReason }, true)}
         />
       </FieldBlock>
 
-      <FieldBlock label="Confidentiality level">
+      <FieldBlock label={briefWording.text("roleBriefStep.confidentialityLevel")}>
         <ChoiceCardGroup
-          label="Confidentiality level"
+          label={briefWording.text("roleBriefStep.confidentialityLevel")}
           options={CONFIDENTIALITY_OPTIONS}
           value={context.confidential ? "confidential" : "standard"}
           onChange={(level) => onChangeContext({ confidential: level === "confidential" }, true)}
@@ -260,8 +271,10 @@ export function RoleBriefStep({
 
       <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
         <FieldBlock
-          label="Target start"
-          aside={savingTargetDate ? <span className="text-meta text-u-text3">Saving…</span> : undefined}
+          label={briefWording.text("roleBriefStep.targetStart")}
+          aside={savingTargetDate ? <span className="text-meta text-u-text3">
+            {briefWording.text("roleBriefStep.saving")}
+          </span> : undefined}
         >
           {/* The mandate's one target date, written to the project itself: the brief reads it back. */}
           <DateInput
@@ -272,7 +285,7 @@ export function RoleBriefStep({
         </FieldBlock>
 
         <FieldBlock
-          label="Notice period to plan for"
+          label={briefWording.text("roleBriefStep.noticePeriodToPlanFor")}
           aside={
             <ProvenanceMarker
               source={reporting.fieldSources.noticeValue}
@@ -283,11 +296,11 @@ export function RoleBriefStep({
             />
           }
         >
-          <ChipGroup size="sm" label="Notice period" options={offeredNotice} value={noticeValue} allowClear onChange={changeNotice} />
+          <ChipGroup size="sm" label={briefWording.text("roleBriefStep.noticePeriod")} options={offeredNotice} value={noticeValue} allowClear onChange={changeNotice} />
         </FieldBlock>
       </div>
 
-      <FieldBlock label="Key responsibilities">
+      <FieldBlock label={briefWording.text("roleBriefStep.keyResponsibilities")}>
         {details.responsibilities.length > 0 && (
           <div className="mb-3 flex flex-wrap gap-2">
             {details.responsibilities.map((responsibility, index) => {
@@ -315,11 +328,13 @@ export function RoleBriefStep({
         )}
         <UnderlineField
           value={responsibility}
-          aria-label="Add a responsibility"
+          aria-label={briefWording.text("roleBriefStep.addAResponsibility")}
           maxLength={BRIEF_LIMITS.responsibility}
           disabled={responsibilitiesFull}
           placeholder={
-            responsibilitiesFull ? `At most ${BRIEF_LIMITS.responsibilities} responsibilities` : "Add a responsibility…"
+            responsibilitiesFull ? briefWording.text("roleBriefStep.atMostResponsibilities", {
+              responsibilities: BRIEF_LIMITS.responsibilities,
+            }) : briefWording.text("roleBriefStep.addAResponsibilityButton")
           }
           onChange={(event) => setResponsibility(event.target.value)}
           onKeyDown={(event) => {

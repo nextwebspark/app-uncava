@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import type { TemplateOverview, TemplateScope } from "../api/types";
-import { toggleLabelOf } from "../lib/filtering";
+import { toggleLabelOf, toggleOf } from "../lib/filtering";
 import { SCOPE_COPY } from "../lib/labels";
+import { templatesWording } from "../wording";
 
 /** A template row's Hide/Show (or Archive/Restore) and Open, shared by the grid and the phone cards. */
 export function TemplateActions({
@@ -22,7 +23,7 @@ export function TemplateActions({
       {toggleLabel && (
         <button
           type="button"
-          aria-label={`${toggleLabel} ${template.title}`}
+          aria-label={templatesWording.text("templateActions.toggleAria", { action: toggleOf(scope, template) ?? "show", title: template.title })}
           disabled={isToggling}
           onClick={() => onToggle(template)}
           className="rounded-md px-2 py-1 text-xs font-medium text-u-text3 transition hover:bg-u-raised hover:text-u-text disabled:opacity-50"
@@ -32,10 +33,10 @@ export function TemplateActions({
       )}
       <Link
         to={`${SCOPE_COPY[scope].path}/${encodeURIComponent(template.code)}`}
-        aria-label={`Open ${template.title}`}
+        aria-label={templatesWording.text("templateActions.openTitle", { title: template.title })}
         className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-u-border-strong px-[11px] py-[5px] text-xs font-semibold text-u-text2 transition hover:border-u-text3 hover:bg-u-surface hover:text-u-text"
       >
-        Open
+        {templatesWording.text("templateActions.open")}
         <Icon d={ICONS.arrowRight} size={13} />
       </Link>
     </span>

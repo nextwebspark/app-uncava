@@ -76,7 +76,7 @@ export function CompetencyPanel({
   const handleAddRow = () =>
     onChange([
       ...rows,
-      { id: crypto.randomUUID(), name: "New competency", description: null, weight: 0, source: "MANUAL" },
+      { id: crypto.randomUUID(), name: templatesWording.text("competencyPanel.newCompetency"), description: null, weight: 0, source: "MANUAL" },
     ]);
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -114,10 +114,10 @@ export function CompetencyPanel({
           )}
         >
           <span />
-          <ColumnLabel>Competency</ColumnLabel>
-          <ColumnLabel>Description</ColumnLabel>
+          <ColumnLabel>{templatesWording.text("competencyPanel.competency")}</ColumnLabel>
+          <ColumnLabel>{templatesWording.text("competencyPanel.description")}</ColumnLabel>
           <span />
-          <ColumnLabel className="text-end">Weight</ColumnLabel>
+          <ColumnLabel className="text-end">{templatesWording.text("competencyPanel.weight")}</ColumnLabel>
         </div>
       )}
 
@@ -157,7 +157,7 @@ export function CompetencyPanel({
 
       {rows.length < MAX_ROWS && (
         <div className="px-4 py-2.5">
-          <AddRowButton onClick={handleAddRow}>+ Add competency</AddRowButton>
+          <AddRowButton onClick={handleAddRow}>{templatesWording.text("competencyPanel.addCompetency")}</AddRowButton>
         </div>
       )}
     </section>
@@ -190,7 +190,7 @@ function CompetencyRow({
   });
   // Row-qualified, always: "+ Add competency" seeds every new row with the same name, so a bare
   // row.name gives two controls in one panel the same accessible name and nothing to tell them apart.
-  const named = `${row.name.trim() || "Untitled competency"} (row ${index + 1})`;
+  const named = templatesWording.text("competencyPanel.rowName", { named: row.name.trim() ? "yes" : "no", name: row.name.trim(), row: index + 1 });
 
   return (
     // The transform has to land on the grid row itself: a box-less wrapper measures zero to the
@@ -208,8 +208,8 @@ function CompetencyRow({
         type="button"
         {...attributes}
         {...listeners}
-        aria-label={`Reorder ${named}`}
-        title="Drag to rank, or focus and use the arrow keys"
+        aria-label={templatesWording.text("competencyPanel.reorderNamed", { named })}
+        title={templatesWording.text("competencyPanel.dragToRankOrFocus")}
         className="flex-none cursor-grab touch-none rounded p-0.5 text-u-text3 transition hover:text-u-text2 active:cursor-grabbing"
       >
         <Icon d={ICONS.dragHandle} size={13} />
@@ -218,7 +218,7 @@ function CompetencyRow({
       <input
         value={row.name}
         maxLength={MAX_NAME_LENGTH}
-        aria-label={`${panelTitle} competency ${index + 1} name`}
+        aria-label={templatesWording.text("competencyPanel.panelTitleCompetencyIndexName", { panelTitle, index: index + 1 })}
         onChange={(e) => onPatch({ name: e.target.value })}
         className="min-w-0 bg-transparent text-[13px] font-semibold text-u-text outline-none"
       />
@@ -226,8 +226,8 @@ function CompetencyRow({
       <input
         value={row.description ?? ""}
         maxLength={MAX_DESCRIPTION_LENGTH}
-        aria-label={`${named} description`}
-        placeholder="What this measures…"
+        aria-label={templatesWording.text("competencyPanel.namedDescription", { named })}
+        placeholder={templatesWording.text("competencyPanel.whatThisMeasures")}
         onChange={(e) => onPatch({ description: e.target.value || null })}
         className={cn(
           STACKS_BELOW_MD,
@@ -243,7 +243,7 @@ function CompetencyRow({
         max={100}
         value={row.weight}
         disabled={locked}
-        aria-label={`${named} slider`}
+        aria-label={templatesWording.text("competencyPanel.namedSlider", { named })}
         onChange={(e) => onSlide(Number(e.target.value))}
         className={cn(STACKS_BELOW_MD, "weight-slider row-start-3 w-full min-w-0 disabled:opacity-50", sliderAccent)}
       />
@@ -255,7 +255,7 @@ function CompetencyRow({
           max={100}
           value={row.weight}
           disabled={locked}
-          aria-label={`${named} weight`}
+          aria-label={templatesWording.text("competencyPanel.namedWeight", { named })}
           onChange={(e) => {
             const weight = Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)));
             onPatch({ weight });
@@ -268,8 +268,8 @@ function CompetencyRow({
       <button
         type="button"
         aria-pressed={locked}
-        aria-label={locked ? `Unlock ${named}` : `Lock ${named}`}
-        title={locked ? "Unlock this weight" : "Hold this weight while the others rebalance"}
+        aria-label={locked ? templatesWording.text("competencyPanel.unlockNamed", { named }) : templatesWording.text("competencyPanel.lockNamed", { named })}
+        title={locked ? templatesWording.text("competencyPanel.unlockThisWeight") : templatesWording.text("competencyPanel.holdThisWeightWhileThe")}
         onClick={onToggleLock}
         className={cn(
           "col-start-4 row-start-1 flex-none justify-self-center rounded p-0.5 transition md:col-auto md:row-auto",
@@ -280,7 +280,7 @@ function CompetencyRow({
       </button>
 
       <RemoveRowButton
-        label={`Remove ${named}`}
+        label={templatesWording.text("competencyPanel.removeNamed", { named })}
         onClick={onRemove}
         className="col-start-5 row-start-1 justify-self-center md:col-auto md:row-auto"
       />

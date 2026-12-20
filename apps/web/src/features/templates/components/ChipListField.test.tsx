@@ -9,6 +9,7 @@ function Keywords({ initial }: { initial: string[] }) {
   return (
     <ChipListField
       label="Match keywords"
+      addLabel="Add to match keywords"
       values={values}
       placeholder="Add a keyword"
       max={20}

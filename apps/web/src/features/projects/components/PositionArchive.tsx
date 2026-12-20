@@ -29,7 +29,7 @@ export function PositionActionsMenu({ project, onArchive }: { project: Project; 
   if (isArchived(project) || !canArchivePosition(project, user?.id)) return null;
   return (
     <Popover
-      label={`More for ${project.positionTitle}`}
+      label={positionsWording.text("positionArchive.moreForPositionTitle", { positionTitle: project.positionTitle })}
       align="right"
       width={220}
       hasPopup="menu"
@@ -37,7 +37,7 @@ export function PositionActionsMenu({ project, onArchive }: { project: Project; 
       trigger={() => <Icon d={ICONS.more} size={16} />}
     >
       {(close) => (
-        <div role="menu" aria-label={`${project.positionTitle} actions`}>
+        <div role="menu" aria-label={positionsWording.text("positionArchive.positionTitleActions", { positionTitle: project.positionTitle })}>
           <button
             type="button"
             role="menuitem"
@@ -48,7 +48,7 @@ export function PositionActionsMenu({ project, onArchive }: { project: Project; 
             }}
           >
             <Icon d={ICONS.archive} size={13} />
-            Archive position…
+            {positionsWording.text("positionArchive.archivePosition")}
           </button>
         </div>
       )}
@@ -92,8 +92,8 @@ export function ArchivePositionDialog({
   return (
     <ConfirmDialog
       open
-      title={`Archive ${project.positionTitle}?`}
-      confirmLabel="Archive position"
+      title={positionsWording.text("positionArchive.archivePositionTitle", { positionTitle: project.positionTitle })}
+      confirmLabel={positionsWording.text("positionArchive.archivePositionButton")}
       pending={archiving.isPending}
       confirmDisabled={preview.isPending || !confirmationNameMatches(project.positionTitle, typed)}
       onConfirm={() => archiving.mutate()}
@@ -104,10 +104,7 @@ export function ArchivePositionDialog({
         <li>{positionsWording.text("positionArchive.itLeavesEveryListOf")}</li>
         {runs > 0 && (
           <li>
-            <b className="font-semibold text-u-text">
-              {runs === 1 ? "1 outreach run stops" : `${runs} outreach runs stop`} now
-            </b>{" "}
-            and will not start again if it is restored.
+            {positionsWording.rich("positionArchive.runsStop", { runs }, { b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b> })}
           </li>
         )}
         {tasks > 0 && (
@@ -120,9 +117,11 @@ export function ArchivePositionDialog({
         <li>{positionsWording.text("positionArchive.nothingIsDeletedOnlyIts")}</li>
       </ul>
       <p className="mt-2">
-        Type <b className="font-semibold text-u-text">{project.positionTitle}</b> to confirm.
+        {positionsWording.rich("positionArchive.typeTitleToConfirm", { positionTitle: project.positionTitle }, {
+          b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+        })}
       </p>
-      <Field label="Position title">
+      <Field label={positionsWording.text("positionArchive.positionTitle")}>
         <Input value={typed} onChange={(event) => setTyped(event.target.value)} autoFocus />
       </Field>
     </ConfirmDialog>
@@ -149,7 +148,6 @@ export function PositionArchivedNotice({ project }: { project: Project }) {
   const restoring = useRestorePosition(project);
   const canRestore = canArchivePosition(project, user?.id);
   const when = formatInstantDate(project.archivedAt);
-  const by = project.archivedByName ? ` by ${project.archivedByName}` : "";
 
   return (
     <div
@@ -158,12 +156,21 @@ export function PositionArchivedNotice({ project }: { project: Project }) {
     >
       <Icon d={ICONS.archive} size={15} className="flex-none text-u-text3" />
       <span className="min-w-0 flex-1">
-        <b className="font-semibold text-u-text">Archived{when ? ` ${when}` : ""}{by}.</b> Hidden from lists, and its
-        outreach is stopped.{canRestore ? "" : " Only its lead can restore it."}
+        {positionsWording.rich(
+          "positionArchive.archivedNotice",
+          {
+            dated: when ? "yes" : "no",
+            date: when ?? "",
+            by: project.archivedByName ? "yes" : "no",
+            name: project.archivedByName ?? "",
+            canRestore: canRestore ? "yes" : "no",
+          },
+          { b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b> },
+        )}
       </span>
       {canRestore && (
         <Button size="xs" variant="secondary" loading={restoring.isPending} onClick={() => restoring.mutate()}>
-          Restore position
+          {positionsWording.text("positionArchive.restorePosition")}
         </Button>
       )}
     </div>

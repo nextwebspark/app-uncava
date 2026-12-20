@@ -1,4 +1,5 @@
 import type { Project, ProjectRole, ProjectStage } from "../api/types";
+import { positionsWording } from "../wording";
 
 /**
  * The Positions list's logic — stage chips and search — extracted pure so the combination
@@ -17,13 +18,13 @@ export const STAGE_ORDER: ProjectStage[] = [
 ];
 
 export const CHIPS = [
-  { key: "active", label: "Active" },
-  { key: "allstages", label: "All stages" },
-  { key: "UNIVERSE", label: "Universe" },
-  { key: "MAPPING", label: "Mapping" },
-  { key: "OUTREACH", label: "Outreach" },
-  { key: "DELIVERED", label: "Delivered" },
-  { key: "archived", label: "Archived" },
+  { key: "active", get label() { return positionsWording.text("filtering.active"); } },
+  { key: "allstages", get label() { return positionsWording.text("filtering.allStages"); } },
+  { key: "UNIVERSE", get label() { return positionsWording.text("filtering.universe"); } },
+  { key: "MAPPING", get label() { return positionsWording.text("filtering.mapping"); } },
+  { key: "OUTREACH", get label() { return positionsWording.text("filtering.outreach"); } },
+  { key: "DELIVERED", get label() { return positionsWording.text("filtering.delivered"); } },
+  { key: "archived", get label() { return positionsWording.text("filtering.archived"); } },
 ] as const;
 
 export type ChipKey = (typeof CHIPS)[number]["key"];

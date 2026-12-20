@@ -1,4 +1,5 @@
 import { STAFF_ROLES, type StaffRole } from "../api/types";
+import { positionsWording } from "../wording";
 
 /**
  * The Roles column of the Team & access table (Project.dc.html): one chip per staff role, the held one
@@ -15,13 +16,13 @@ interface RoleStyle {
 
 export const ROLE_STYLES: Record<StaffRole, RoleStyle> = {
   LEAD: {
-    label: "Lead",
-    description: "owns the mandate, its team and client access",
+    get label() { return positionsWording.text("projectRoleChips.lead"); },
+    get description() { return positionsWording.text("projectRoleChips.ownsTheMandateItsTeam"); },
     on: "text-u-accent bg-u-accent-tint border-u-accent",
   },
   RESEARCHER: {
-    label: "Researcher",
-    description: "sources and verifies candidates",
+    get label() { return positionsWording.text("projectRoleChips.researcher"); },
+    get description() { return positionsWording.text("projectRoleChips.sourcesAndVerifiesCandidates"); },
     on: "text-u-text2 bg-u-raised border-u-border-strong",
   },
 };
@@ -49,7 +50,7 @@ export function ProjectRoleChips({
   onChange: (role: StaffRole) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label={`Project role for ${memberName}`} className="flex flex-wrap gap-1.5">
+    <div role="radiogroup" aria-label={positionsWording.text("projectRoleChips.projectRoleForMemberName", { memberName })} className="flex flex-wrap gap-1.5">
       {STAFF_ROLES.map((candidate) => {
         const held = candidate === role;
         const style = ROLE_STYLES[candidate];
@@ -66,12 +67,12 @@ export function ProjectRoleChips({
             disabled={locked}
             title={
               !canManage
-                ? "Only project leads can change roles"
+                ? positionsWording.text("projectRoleChips.onlyProjectLeadsCanChange")
                 : wouldStrandTheMandate
-                  ? "A mandate must keep a lead — make someone else lead first"
+                  ? positionsWording.text("common.aMandateMustKeepA")
                   : held
-                    ? `${memberName} is already ${style.label.toLowerCase()}`
-                    : `Make ${memberName} ${style.label.toLowerCase()}`
+                    ? positionsWording.text("projectRoleChips.alreadyRole", { memberName, role: candidate })
+                    : positionsWording.text("projectRoleChips.makeRole", { memberName, role: candidate })
             }
             onClick={() => !held && onChange(candidate)}
             className={`${CHIP} ${held ? style.on : OFF} ${

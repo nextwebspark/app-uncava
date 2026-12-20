@@ -2,6 +2,7 @@ import { cn } from "../../../lib/cn";
 import type { Position } from "../api/types";
 import { POSITION_STEPS, completion, doneSteps } from "../lib/steps";
 import { BriefPanel } from "./BriefFields";
+import { briefWording } from "../wording";
 
 /** How far the brief has got: sections done out of five, one segment each. */
 export function ReadinessBar({ position }: { position: Position }) {
@@ -13,12 +14,15 @@ export function ReadinessBar({ position }: { position: Position }) {
     <BriefPanel className="px-4 py-3.5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="type-heading text-u-text">
-          Profile readiness
-          <span className={cn("ms-2.5 font-u-num text-note font-medium", complete ? "text-u-direct" : "text-u-signal")}>
-            {count} of {POSITION_STEPS.length} sections complete
-          </span>
+          {briefWording.rich("readinessBar.profileReadiness", { count, positionStepsCount: POSITION_STEPS.length }, {
+            span: (chunks) => <span className={cn("ms-2.5 font-u-num text-note font-medium", complete ? "text-u-direct" : "text-u-signal")}>{chunks}</span>,
+          })}
         </span>
-        <span className="text-note text-u-text3">{completion(position)}% overall completeness</span>
+        <span className="text-note text-u-text3">
+          {briefWording.text("readinessBar.completionOverallCompleteness", {
+            completion: completion(position),
+          })}
+        </span>
       </div>
       <div className="mt-3 flex gap-1.5" aria-hidden="true">
         {done.map((isDone, index) => (

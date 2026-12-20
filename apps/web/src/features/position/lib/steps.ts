@@ -29,9 +29,9 @@ export interface PositionStep {
 export const POSITION_STEPS: PositionStep[] = [
   {
     key: "brief",
-    name: "Role Brief",
-    heading: "Role Brief",
-    lede: "Define the role and why it exists. Attach the position description to keep it with the mandate.",
+    get name() { return briefWording.text("steps.roleBriefName"); },
+    get heading() { return briefWording.text("steps.roleBrief"); },
+    get lede() { return briefWording.text("steps.defineTheRoleAndWhy"); },
     icon: ICONS.file,
     isDone: (p) => Boolean(p.details.roleTitle.trim() && placeOf(p)),
     attention: (p) => {
@@ -42,9 +42,9 @@ export const POSITION_STEPS: PositionStep[] = [
   },
   {
     key: "reporting",
-    name: "Reporting",
-    heading: "Reporting Structure",
-    lede: "Define who this role reports to and the team it will lead.",
+    get name() { return briefWording.text("steps.reportingName"); },
+    get heading() { return briefWording.text("steps.reportingStructure"); },
+    get lede() { return briefWording.text("steps.defineWhoThisRoleReports"); },
     icon: ICONS.orgChart,
     isDone: (p) =>
       Boolean(labelOfNode(managerOf(p.reporting.orgChart))) && directReportsOf(p.reporting.orgChart).length > 0,
@@ -56,9 +56,9 @@ export const POSITION_STEPS: PositionStep[] = [
   },
   {
     key: "compensation",
-    name: "Compensation",
-    heading: "Compensation Package",
-    lede: "Define base, bonus, long-term incentive and allowances for this role.",
+    get name() { return briefWording.text("steps.compensationName"); },
+    get heading() { return briefWording.text("steps.compensationPackage"); },
+    get lede() { return briefWording.text("steps.defineBaseBonusLongTerm"); },
     icon: ICONS.currency,
     isDone: (p) => hasBand(p) && allowancesQuantified(p),
     attention: (p) => {
@@ -69,9 +69,9 @@ export const POSITION_STEPS: PositionStep[] = [
   },
   {
     key: "assessment",
-    name: "Assessment Criteria",
-    heading: "Assessment Criteria",
-    lede: "Define the screening gates and competency weights used to evaluate candidates.",
+    get name() { return briefWording.text("steps.assessmentCriteriaName"); },
+    get heading() { return briefWording.text("steps.assessmentCriteria"); },
+    get lede() { return briefWording.text("steps.defineTheScreeningGatesAnd"); },
     icon: ICONS.clipboard,
     isDone: (p) => panelTotal(p, "technical") === 100 && panelTotal(p, "behavioural") === 100,
     attention: (p) => {
@@ -84,9 +84,9 @@ export const POSITION_STEPS: PositionStep[] = [
   },
   {
     key: "review",
-    name: "Review & Publish",
-    heading: "Review & publish",
-    lede: "Review every section before publishing the position profile.",
+    get name() { return briefWording.text("steps.reviewPublishName"); },
+    get heading() { return briefWording.text("steps.reviewPublish"); },
+    get lede() { return briefWording.text("steps.reviewEverySectionBeforePublishing"); },
     icon: ICONS.rocket,
     isDone: (p) => Boolean(p.publication.publishedAt),
     attention: () => null,
@@ -138,17 +138,17 @@ export function completion(position: Position): number {
 export function readinessOf(position: Position): { label: string; met: boolean }[] {
   return [
     {
-      label: "Role parameters, mandate context and reporting lines specified",
+      label: briefWording.text("steps.roleParametersMandateContextAnd"),
       met: Boolean(
         position.details.roleTitle.trim() && placeOf(position) && labelOfNode(managerOf(position.reporting.orgChart)),
       ),
     },
     {
-      label: "Compensation package captured with allowances fully quantified",
+      label: briefWording.text("steps.compensationPackageCapturedWithAllowances"),
       met: hasBand(position) && allowancesQuantified(position),
     },
     {
-      label: "Technical and behavioural weighting totals exactly 100%",
+      label: briefWording.text("steps.technicalAndBehaviouralWeightingTotals"),
       met: panelTotal(position, "technical") === 100 && panelTotal(position, "behavioural") === 100,
     },
   ];

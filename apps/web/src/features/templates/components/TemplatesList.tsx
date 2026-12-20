@@ -9,7 +9,7 @@ import type { TemplateOverview, TemplateScope } from "../api/types";
 import { DISCIPLINE_LABELS } from "../lib/labels";
 import {
   TEMPLATE_COLUMN_PINNING,
-  TEMPLATE_COLUMNS,
+  templateColumnsOf,
   templateTableFeatures,
   type TemplateSortField,
 } from "../lib/templateColumns";
@@ -55,7 +55,7 @@ export function TemplatesList({
 }) {
   const table = useDataGridTable<typeof templateTableFeatures, TemplateOverview, TemplateSortField>({
     features: templateTableFeatures,
-    columns: TEMPLATE_COLUMNS[scope],
+    columns: templateColumnsOf(scope),
     data: templates,
     getRowId: (template) => template.code,
     pinning: TEMPLATE_COLUMN_PINNING,
@@ -73,7 +73,7 @@ export function TemplatesList({
   return (
     <DataGrid
       table={table}
-      label="Templates"
+      label={templatesWording.text("templatesList.templates")}
       layout={layout}
       onLayoutChange={onLayoutChange}
       loading={loading}

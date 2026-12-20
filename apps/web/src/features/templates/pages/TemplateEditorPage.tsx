@@ -50,19 +50,35 @@ import { templatesWording } from "../wording";
 type Lifecycle = "archive" | "restore" | "hide" | "show" | "reset" | "delete";
 
 const LIFECYCLE: Record<Lifecycle, { label: string; destructive: boolean; confirm: string | null }> = {
-  archive: { label: "Archive template", destructive: true, confirm: null },
-  restore: { label: "Restore template", destructive: false, confirm: null },
-  hide: { label: "Hide from my firm", destructive: false, confirm: null },
-  show: { label: "Show to my firm", destructive: false, confirm: null },
-  reset: {
-    label: "Reset to library",
+  archive: {
+    get label() { return templatesWording.text("templateEditorPage.archiveTemplate"); },
     destructive: true,
-    confirm: "Your firm's copy is deleted and the Uncava library version takes its place. Mandates already drafted keep what they have.",
+    confirm: null,
+  },
+  restore: {
+    get label() { return templatesWording.text("templateEditorPage.restoreTemplate"); },
+    destructive: false,
+    confirm: null,
+  },
+  hide: {
+    get label() { return templatesWording.text("templateEditorPage.hideFromMyFirm"); },
+    destructive: false,
+    confirm: null,
+  },
+  show: {
+    get label() { return templatesWording.text("templateEditorPage.showToMyFirm"); },
+    destructive: false,
+    confirm: null,
+  },
+  reset: {
+    get label() { return templatesWording.text("templateEditorPage.resetToLibrary"); },
+    destructive: true,
+    get confirm() { return templatesWording.text("templateEditorPage.yourFirmsCopyIsDeleted"); },
   },
   delete: {
-    label: "Delete template",
+    get label() { return templatesWording.text("templateEditorPage.deleteTemplate"); },
     destructive: true,
-    confirm: "The template is deleted for your firm. Mandates already drafted from it keep what they have.",
+    get confirm() { return templatesWording.text("templateEditorPage.theTemplateIsDeletedFor"); },
   },
 };
 
@@ -221,7 +237,9 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
   }
 
   if (!draft || (code !== null && !detail)) {
-    return <p className="font-mono text-xs text-u-text3">Loading template…</p>;
+    return <p className="font-mono text-xs text-u-text3">
+      {templatesWording.text("templateEditorPage.loadingTemplate")}
+    </p>;
   }
 
   const noticePeriod = noticePeriodOfPair(draft.noticeValue, draft.noticeUnit);
@@ -254,13 +272,15 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
       <div className="mb-3.5 mt-2.5 flex flex-wrap items-start gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-[19px] font-semibold leading-tight">{draft.title.trim() || "Untitled template"}</h1>
+            <h1 className="text-[19px] font-semibold leading-tight">{draft.title.trim() || templatesWording.text("templateEditorPage.untitledTemplate")}</h1>
             {detail && <TemplateBadge scope={scope} template={detail} />}
           </div>
           <div className="mt-1 font-mono text-xs text-u-text3">{metaLineOf(scope, detail)}</div>
         </div>
         <div className="ms-auto flex flex-none items-center gap-2.5">
-          {dirty && <span className="font-mono text-[11.5px] font-medium text-u-accent">Unsaved changes</span>}
+          {dirty && <span className="font-mono text-[11.5px] font-medium text-u-accent">
+            {templatesWording.text("templateEditorPage.unsavedChanges")}
+          </span>}
           {saveButton}
         </div>
       </div>
@@ -274,7 +294,7 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
         <span className="min-w-[220px] flex-1">{banner.text}</span>
         {detail?.origin === "CUSTOMISED" && scope === "workspace" && (
           <Button variant="secondary" className="flex-none py-1.5 text-xs" onClick={() => handleLifecycle("reset")}>
-            Reset to library
+            {templatesWording.text("templateEditorPage.resetToLibrary")}
           </Button>
         )}
       </div>
@@ -283,7 +303,7 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
         <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 rounded-lg bg-u-offlimits-tint px-3 py-2.5 font-mono text-[11.5px] text-u-offlimits">
           <span className="flex-1">{messageFor(failure)}</span>
           <Button variant="secondary" className="py-1.5 text-xs" onClick={() => void reloadAfterConflict()}>
-            Reload
+            {templatesWording.text("templateEditorPage.reload")}
           </Button>
         </div>
       ) : (
@@ -291,14 +311,14 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
       )}
 
       <SectionCard
-        title="Identity & matching"
+        title={templatesWording.text("templateEditorPage.identityMatching")}
         aside={templatesWording.text("templateEditorPage.howThePickerListsThis")}
       >
-        <Field label="Title">
+        <Field label={templatesWording.text("templateEditorPage.title")}>
           <Input value={draft.title} maxLength={160} onChange={(e) => update({ title: e.target.value })} className="!bg-u-surface" />
         </Field>
         <div className="grid grid-cols-1 gap-x-4 md:grid-cols-2">
-          <Field label="Discipline">
+          <Field label={templatesWording.text("templateEditorPage.discipline")}>
             <Select
               value={draft.discipline}
               onChange={(e) => update({ discipline: e.target.value as PositionDiscipline })}
@@ -311,7 +331,7 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
               ))}
             </Select>
           </Field>
-          <Field label="Seniority">
+          <Field label={templatesWording.text("templateEditorPage.seniority")}>
             <Select
               value={draft.seniority}
               onChange={(e) => update({ seniority: e.target.value as PositionSeniority })}
@@ -325,13 +345,14 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
             </Select>
           </Field>
         </div>
-        <Field label="Summary — one line under the title in the picker">
+        <Field label={templatesWording.text("templateEditorPage.summaryOneLineUnderThe")}>
           <Input value={draft.summary} maxLength={300} onChange={(e) => update({ summary: e.target.value })} className="!bg-u-surface" />
         </Field>
         <ChipListField
-          label="Match keywords"
+          label={templatesWording.text("common.matchKeywords")}
+          addLabel={templatesWording.text("templateEditorPage.addToMatchKeywords")}
           values={draft.keywords}
-          placeholder="Add a keyword, e.g. group cfo"
+          placeholder={templatesWording.text("templateEditorPage.addAKeywordEG")}
           hint={templatesWording.text("templateEditorPage.aNewMandateWhoseRole")}
           max={20}
           maxLength={80}
@@ -340,18 +361,18 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
         />
       </SectionCard>
 
-      <SectionCard title="Position details" aside={templatesWording.text("templateEditorPage.stepOneOfTheBrief")}>
+      <SectionCard title={templatesWording.text("templateEditorPage.positionDetails")} aside={templatesWording.text("templateEditorPage.stepOneOfTheBrief")}>
         <div className="grid grid-cols-1 gap-x-4 md:grid-cols-2">
-          <Field label="Department">
+          <Field label={templatesWording.text("templateEditorPage.department")}>
             <Input value={draft.department} maxLength={160} onChange={(e) => update({ department: e.target.value })} className="!bg-u-surface" />
           </Field>
-          <Field label="Employment type">
+          <Field label={templatesWording.text("templateEditorPage.employmentType")}>
             <Select
               value={draft.employmentType ?? ""}
               onChange={(e) => update({ employmentType: (e.target.value || null) as EmploymentType | null })}
               className="!bg-u-surface"
             >
-              <option value="">Not set</option>
+              <option value="">{templatesWording.text("templateEditorPage.notSet")}</option>
               {Object.entries(EMPLOYMENT_TYPE_LABELS).map(([value, label]) => (
                 <option key={value} value={value}>
                   {label}
@@ -361,14 +382,15 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
           </Field>
         </div>
         <ChipListField
-          label="Key responsibilities"
+          label={templatesWording.text("templateEditorPage.keyResponsibilities")}
+          addLabel={templatesWording.text("templateEditorPage.addToKeyResponsibilities")}
           values={draft.responsibilities}
-          placeholder="Add a responsibility…"
+          placeholder={templatesWording.text("templateEditorPage.addAResponsibility")}
           max={20}
           maxLength={200}
           onChange={(responsibilities) => update({ responsibilities })}
         />
-        <Field label="Ideal profile">
+        <Field label={templatesWording.text("templateEditorPage.idealProfile")}>
           <TextArea
             rows={5}
             value={draft.narrative}
@@ -380,28 +402,29 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
       </SectionCard>
 
       <SectionCard
-        title="Mandate context"
+        title={templatesWording.text("templateEditorPage.mandateContext")}
         aside={templatesWording.text("templateEditorPage.theStrategicPriorityPaletteStep")}
       >
         <ChipListField
-          label="Strategic priorities"
+          label={templatesWording.text("templateEditorPage.strategicPriorities")}
+          addLabel={templatesWording.text("templateEditorPage.addToStrategicPriorities")}
           values={draft.strategicPriorities}
-          placeholder="Add a priority…"
+          placeholder={templatesWording.text("templateEditorPage.addAPriority")}
           max={20}
           maxLength={120}
           onChange={(strategicPriorities) => update({ strategicPriorities })}
         />
       </SectionCard>
 
-      <SectionCard title="Reporting structure" aside={templatesWording.text("templateEditorPage.seedsStepThreesOrgChart")}>
+      <SectionCard title={templatesWording.text("templateEditorPage.reportingStructure")} aside={templatesWording.text("templateEditorPage.seedsStepThreesOrgChart")}>
         <div className="grid grid-cols-1 gap-x-4 md:grid-cols-2">
-          <Field label="Reports to">
+          <Field label={templatesWording.text("templateEditorPage.reportsTo")}>
             <Input value={draft.reportsTo} maxLength={160} onChange={(e) => update({ reportsTo: e.target.value })} className="!bg-u-surface" />
           </Field>
-          <Field label="Notice period">
+          <Field label={templatesWording.text("templateEditorPage.noticePeriod")}>
             <Select
               value={noticePeriod ?? noticeAsRecorded ?? ""}
-              aria-label="Notice period"
+              aria-label={templatesWording.text("templateEditorPage.noticePeriod")}
               onChange={(e) =>
                 update(
                   e.target.value === noticeAsRecorded
@@ -411,22 +434,27 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
               }
               className="!bg-u-surface"
             >
-              <option value="">Not set</option>
+              <option value="">{templatesWording.text("templateEditorPage.notSet")}</option>
               {NOTICE_PERIODS.map((period) => (
                 <option key={period.value} value={period.value}>
                   {noticePeriodText(period.value)}
                 </option>
               ))}
               {noticeAsRecorded && (
-                <option value={noticeAsRecorded}>{noticeAsRecorded} (as recorded)</option>
+                <option value={noticeAsRecorded}>
+                  {templatesWording.text("templateEditorPage.noticeAsRecorded", {
+                    noticeAsRecorded,
+                  })}
+                </option>
               )}
             </Select>
           </Field>
         </div>
         <ChipListField
-          label="Direct reports"
+          label={templatesWording.text("templateEditorPage.directReports")}
+          addLabel={templatesWording.text("templateEditorPage.addToDirectReports")}
           values={draft.directReports}
-          placeholder="Add a seat, e.g. Head of Treasury"
+          placeholder={templatesWording.text("templateEditorPage.addASeatEG")}
           max={30}
           maxLength={160}
           onChange={(directReports) => update({ directReports })}
@@ -434,11 +462,11 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
       </SectionCard>
 
       <SectionCard
-        title="Compensation shape"
+        title={templatesWording.text("templateEditorPage.compensationShape")}
         aside={templatesWording.text("templateEditorPage.thePackagesShapeNeverIts")}
       >
         <div className="grid grid-cols-1 gap-x-4 md:grid-cols-2">
-          <Field label="Currency">
+          <Field label={templatesWording.text("templateEditorPage.currency")}>
             <CurrencySelect
               value={draft.currency}
               onChange={(code) => update({ currency: code })}
@@ -447,10 +475,10 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
           </Field>
           <div className="mb-4">
             <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-              Base salary quoted
+              {templatesWording.text("templateEditorPage.baseSalaryQuoted")}
             </span>
             <SegmentedControl<BaseSalaryMode>
-              label="Base salary quoted"
+              label={templatesWording.text("templateEditorPage.baseSalaryQuoted")}
               value={draft.baseSalaryMode}
               options={Object.entries(BASE_SALARY_MODE_LABELS).map(([value, label]) => ({
                 value: value as BaseSalaryMode,
@@ -459,7 +487,7 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
               onChange={(baseSalaryMode) => update({ baseSalaryMode })}
             />
           </div>
-          <Field label="Target bonus">
+          <Field label={templatesWording.text("templateEditorPage.targetBonus")}>
             <span className="flex gap-2">
               <Input
                 type="number"
@@ -471,11 +499,11 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
               />
               <Select
                 value={draft.bonusBasis ?? ""}
-                aria-label="Bonus basis"
+                aria-label={templatesWording.text("templateEditorPage.bonusBasis")}
                 onChange={(e) => update({ bonusBasis: (e.target.value || null) as BonusBasis | null })}
                 className="!bg-u-surface"
               >
-                <option value="">Not set</option>
+                <option value="">{templatesWording.text("templateEditorPage.notSet")}</option>
                 {Object.entries(BONUS_BASIS_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
                     {label}
@@ -484,13 +512,13 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
               </Select>
             </span>
           </Field>
-          <Field label="Long-term incentive">
+          <Field label={templatesWording.text("templateEditorPage.longTermIncentive")}>
             <Select
               value={draft.incentiveType ?? ""}
               onChange={(e) => update({ incentiveType: (e.target.value || null) as IncentiveType | null })}
               className="!bg-u-surface"
             >
-              <option value="">None</option>
+              <option value="">{templatesWording.text("templateEditorPage.none")}</option>
               {Object.entries(INCENTIVE_TYPE_LABELS).map(([value, label]) => (
                 <option key={value} value={value}>
                   {label}
@@ -499,7 +527,7 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
             </Select>
           </Field>
         </div>
-        <Field label="Incentive vesting">
+        <Field label={templatesWording.text("templateEditorPage.incentiveVesting")}>
           <Input
             value={draft.incentiveVesting}
             maxLength={200}
@@ -510,10 +538,10 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
         <BenefitLines benefits={draft.benefits} onChange={(benefits) => update({ benefits })} />
       </SectionCard>
 
-      <SectionCard title="Assessment" aside={templatesWording.text("templateEditorPage.whatACandidateIsScored")}>
+      <SectionCard title={templatesWording.text("templateEditorPage.assessment")} aside={templatesWording.text("templateEditorPage.whatACandidateIsScored")}>
         <div className="mb-4 flex flex-col gap-3.5">
           <CompetencyPanel
-            title="Technical competencies"
+            title={templatesWording.text("templateEditorPage.technicalCompetencies")}
             accent="accent"
             rows={draft.technical}
             locked={lockedTechnical}
@@ -522,7 +550,7 @@ function TemplateEditor({ scope, code }: { scope: TemplateScope; code: string | 
             onReorder={(fromId, toId) => update({ technical: moveRow(draft.technical, fromId, toId) })}
           />
           <CompetencyPanel
-            title="Behavioural competencies"
+            title={templatesWording.text("templateEditorPage.behaviouralCompetencies")}
             accent="signal"
             rows={draft.behavioural}
             locked={lockedBehavioural}
@@ -592,8 +620,8 @@ function BackLink({ path, heading, dirty }: { path: string; heading: string; dir
       </Link>
       <ConfirmDialog
         open={isConfirmingDiscard}
-        title="Discard your unsaved changes?"
-        confirmLabel="Discard changes"
+        title={templatesWording.text("templateEditorPage.discardYourUnsavedChanges")}
+        confirmLabel={templatesWording.text("templateEditorPage.discardChanges")}
         onConfirm={() => navigate(path)}
         onClose={() => setIsConfirmingDiscard(false)}
       >
@@ -642,8 +670,8 @@ function isLibraryVersion(scope: TemplateScope, detail: TemplateDetail): boolean
 }
 
 function saveLabelOf(scope: TemplateScope, detail: TemplateDetail | null): string {
-  if (!detail) return "Create template";
-  return isLibraryVersion(scope, detail) ? "Save as my firm's copy" : "Save";
+  if (!detail) return templatesWording.text("templateEditorPage.createTemplate");
+  return isLibraryVersion(scope, detail) ? templatesWording.text("templateEditorPage.saveAsMyFirmsCopy") : templatesWording.text("templateEditorPage.save");
 }
 
 function savedMessage(scope: TemplateScope, detail: TemplateDetail | null): string {
@@ -672,12 +700,17 @@ function lifecycleMessage(action: Lifecycle): string {
 }
 
 function metaLineOf(scope: TemplateScope, detail: TemplateDetail | null): string {
-  if (!detail) return "Not saved yet";
+  if (!detail) return templatesWording.text("templateEditorPage.notSavedYet");
   const date = formatInstantDate(detail.revisedAt) ?? "—";
   if (isLibraryVersion(scope, detail)) {
-    return `${detail.code} · Uncava library · updated ${date}`;
+    return templatesWording.text("templateEditorPage.codeUncavaLibraryUpdatedDate", { code: detail.code, date });
   }
-  return `${detail.code} · last saved${detail.revisedByName ? ` by ${detail.revisedByName}` : ""}, ${date}`;
+  return templatesWording.text("templateEditorPage.lastSaved", {
+    code: detail.code,
+    by: detail.revisedByName ? "yes" : "no",
+    name: detail.revisedByName ?? "",
+    date,
+  });
 }
 
 function bannerOf(
@@ -703,11 +736,9 @@ function bannerOf(
       };
     }
     const copies = detail.customisedByWorkspaces ?? 0;
-    const keeping =
-      copies === 0 ? "" : ` — ${copies} workspace${copies === 1 ? " has its" : "s have their"} own copy and keep${copies === 1 ? "s" : ""} it`;
     return {
       tone: "accent",
-      text: `Uncava library. Saving updates every workspace that hasn't customised this template${keeping}. Mandates already drafted never change.`,
+      text: templatesWording.text("templateEditorPage.uncavaLibrarySavingUpdatesEvery", { copies }),
     };
   }
   switch (detail.origin) {

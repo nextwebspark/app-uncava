@@ -43,7 +43,7 @@ export function DocumentCard({
         ref={input}
         type="file"
         accept={ACCEPT}
-        aria-label="Replacement position description file"
+        aria-label={briefWording.text("documentCard.replacementPositionDescriptionFile")}
         onChange={(event) => {
           const file = event.target.files?.[0];
           if (file) onAttach(file);
@@ -69,7 +69,10 @@ export function DocumentCard({
               {document.fileName}
             </button>
             <span className="mt-0.5 block text-note text-u-text3">
-              {fileSizeOf(document.fileSize)} · added {formatInstantDate(document.uploadedAt)}
+              {briefWording.text("documentCard.fileSizeAddedInstantDate", {
+                fileSize: fileSizeOf(document.fileSize),
+                instantDate: formatInstantDate(document.uploadedAt),
+              })}
             </span>
           </div>
           <div className="ms-auto flex flex-none items-center gap-2">
@@ -81,13 +84,13 @@ export function DocumentCard({
               className="text-u-inferred"
             >
               <Icon d={ICONS.sparkle} size={13} />
-              Extract with AI
+              {briefWording.text("documentCard.extractWithAi")}
             </BriefButton>
             <BriefButton variant="link" onClick={() => input.current?.click()} disabled={uploading} className="text-u-text2">
-              Replace
+              {briefWording.text("documentCard.replace")}
             </BriefButton>
             <BriefButton variant="link" onClick={onRemove} disabled={uploading} className="text-u-text2 hover:text-u-offlimits">
-              Remove
+              {briefWording.text("documentCard.remove")}
             </BriefButton>
           </div>
         </div>
@@ -95,8 +98,8 @@ export function DocumentCard({
         <FileDropzone
           variant="uncava"
           accept={ACCEPT}
-          label="Position description file"
-          title="Attach the position description"
+          label={briefWording.text("documentCard.positionDescriptionFile")}
+          title={briefWording.text("documentCard.attachThePositionDescription")}
           hint={briefWording.text("documentCard.readOnceToFillThe")}
           disabled={uploading}
           onFile={onAttach}
@@ -106,7 +109,7 @@ export function DocumentCard({
       {uploading && (
         <span className="mt-2.5 flex items-center gap-2 text-note text-u-text3">
           <Spinner />
-          Uploading…
+          {briefWording.text("documentCard.uploading")}
         </span>
       )}
     </div>
@@ -118,6 +121,6 @@ const KILOBYTE = 1024;
 function fileSizeOf(bytes: number): string {
   const kilobytes = bytes / KILOBYTE;
   return kilobytes < KILOBYTE
-    ? `${Math.max(1, Math.round(kilobytes))} KB`
-    : `${formatNumber(kilobytes / KILOBYTE, ONE_DECIMAL)} MB`;
+    ? briefWording.text("documentCard.kilobytes", { size: Math.max(1, Math.round(kilobytes)) })
+    : briefWording.text("documentCard.megabytes", { size: formatNumber(kilobytes / KILOBYTE, ONE_DECIMAL) });
 }

@@ -15,6 +15,7 @@ import { TruncatedText } from "../../../components/ui/TruncatedText";
 import { compareNumber, compareText } from "../../../lib/gridSortFns";
 import type { StaffRole, TeamMember } from "../api/types";
 import { ProjectRoleChips } from "../components/ProjectRoleChips";
+import { positionsWording } from "../wording";
 
 /** What the Roles and Manage cells need, supplied per render rather than baked into the column defs. */
 export interface ProjectTeamTableMeta {
@@ -42,12 +43,12 @@ export function staffRoleOf(member: TeamMember): StaffRole {
   return member.projectRoles.includes("LEAD") ? "LEAD" : "RESEARCHER";
 }
 
-const SOLE_LEAD_TITLE = "A mandate must keep a lead — make someone else lead first";
 
-export const projectTeamColumns = helper.columns([
+export const projectTeamColumnsOf = () =>
+  helper.columns([
   helper.accessor("fullName", {
     id: "member",
-    header: "Member",
+    header: positionsWording.text("projectTeamColumns.member"),
     enableHiding: false,
     meta: { share: 30, min: 220 },
     sortFn: (a, b) => compareText(a.original.fullName, b.original.fullName),
@@ -68,7 +69,9 @@ export const projectTeamColumns = helper.columns([
               value={member.fullName}
               className="block font-sans text-[13.5px] font-medium text-u-text"
             />
-            {isSelf && <span className="mt-0.5 block font-mono text-[11px] text-u-text3">You</span>}
+            {isSelf && <span className="mt-0.5 block font-mono text-[11px] text-u-text3">
+              {positionsWording.text("projectTeamColumns.you")}
+            </span>}
           </span>
         </span>
       );
@@ -77,7 +80,7 @@ export const projectTeamColumns = helper.columns([
 
   helper.display({
     id: "roles",
-    header: "Roles on this project",
+    header: positionsWording.text("projectTeamColumns.roles"),
     enableHiding: false,
     meta: { share: 50, min: 240 },
     // Leads first: the row that owns the mandate reads before the rows that work it.
@@ -104,7 +107,7 @@ export const projectTeamColumns = helper.columns([
 
   helper.display({
     id: "manage",
-    header: "Manage",
+    header: positionsWording.text("projectTeamColumns.manage"),
     enableSorting: false,
     enableHiding: false,
     meta: { share: 0, min: 96 },
@@ -129,7 +132,7 @@ export function TeamSeatManageControl({
 }) {
   if (meta.soleLeadMemberId === member.memberId) {
     return (
-      <span title={SOLE_LEAD_TITLE} className="grid size-9 place-items-center text-u-text3 lg:size-6">
+      <span title={positionsWording.text("common.aMandateMustKeepA")} className="grid size-9 place-items-center text-u-text3 lg:size-6">
         <Icon d={ICONS.lock} size={15} />
       </span>
     );
@@ -138,8 +141,8 @@ export function TeamSeatManageControl({
   return (
     <button
       type="button"
-      title="Remove from project"
-      aria-label={`Remove ${member.fullName}`}
+      title={positionsWording.text("projectTeamColumns.removeFromProject")}
+      aria-label={positionsWording.text("common.removeFullName", { fullName: member.fullName })}
       disabled={meta.busyMemberId === member.memberId}
       onClick={() => meta.onRemove(member)}
       className={`${GRID_ICON_BUTTON} hover:bg-u-offlimits-tint hover:text-u-offlimits disabled:opacity-50`}

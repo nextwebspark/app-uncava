@@ -50,7 +50,7 @@ export function AddClientContactModal({
   const attachedIds = new Set(project.representatives.map((rep) => rep.representativeId));
 
   return (
-    <Modal open onClose={onClose} title="Add client contact" className="md:w-[490px]">
+    <Modal open onClose={onClose} title={positionsWording.text("addClientContactModal.addClientContact")} className="md:w-[490px]">
       <p className="-mt-3 mb-4 font-mono text-xs text-u-text3">
         {positionsWording.text("addClientContactModal.inviteSomeoneFromToThis", {
           clientName: project.clientName,
@@ -59,10 +59,10 @@ export function AddClientContactModal({
 
       <div className="mb-4 flex gap-1.5 rounded-[9px] bg-u-raised p-1">
         <TabButton active={mode === "existing"} onClick={() => setMode("existing")}>
-          Existing person
+          {positionsWording.text("addClientContactModal.existingPerson")}
         </TabButton>
         <TabButton active={mode === "new"} onClick={() => setMode("new")}>
-          Invite by email
+          {positionsWording.text("addClientContactModal.inviteByEmail")}
         </TabButton>
       </div>
 
@@ -85,7 +85,7 @@ export function AddClientContactModal({
                     </div>
                     {attachedIds.has(person.id) ? (
                       <span className="px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-u-text3">
-                        Added
+                        {positionsWording.text("addClientContactModal.added")}
                       </span>
                     ) : (
                       <Button
@@ -96,7 +96,7 @@ export function AddClientContactModal({
                         disabled={attach.isPending}
                         onClick={() => attach.mutate(person.id)}
                       >
-                        Add
+                        {positionsWording.text("addClientContactModal.add")}
                       </Button>
                     )}
                   </div>
@@ -108,13 +108,14 @@ export function AddClientContactModal({
             </>
           ) : (
             <p className="px-4 py-[26px] text-center font-mono text-[12.5px] text-u-text3">
-              No people on record for this client yet. Use{" "}
-              <b className="text-u-text2">Invite by email</b> to add the first contact.
+              {positionsWording.rich("addClientContactModal.noPeopleOnRecordFor", {}, {
+                b: (chunks) => <b className="text-u-text2">{chunks}</b>,
+              })}
             </p>
           )}
           <div className="mt-[18px] flex justify-end">
             <Button variant="secondary" onClick={onClose}>
-              Done
+              {positionsWording.text("addClientContactModal.done")}
             </Button>
           </div>
         </>
@@ -179,14 +180,14 @@ function InviteByEmail({
       }}
     >
       {error && <p className="mb-2 font-mono text-[11px] text-u-offlimits">{error}</p>}
-      <Field label="Full name">
+      <Field label={positionsWording.text("addClientContactModal.fullName")}>
         <Input
           value={fullName}
           onChange={(event) => setFullName(event.target.value)}
-          placeholder="e.g. Amir Haddad"
+          placeholder={positionsWording.text("addClientContactModal.eGAmirHaddad")}
         />
       </Field>
-      <Field label="Email address">
+      <Field label={positionsWording.text("addClientContactModal.emailAddress")}>
         <Input
           type="email"
           value={email}
@@ -194,11 +195,11 @@ function InviteByEmail({
           placeholder="name@company.com"
         />
       </Field>
-      <Field label="Title (optional)">
+      <Field label={positionsWording.text("addClientContactModal.titleOptional")}>
         <Input
           value={position}
           onChange={(event) => setPosition(event.target.value)}
-          placeholder="e.g. Chief People Officer"
+          placeholder={positionsWording.text("addClientContactModal.eGChiefPeopleOfficer")}
         />
       </Field>
       <p className="font-mono text-[11px] text-u-text3">
@@ -206,10 +207,10 @@ function InviteByEmail({
       </p>
       <div className="mt-[18px] flex justify-end gap-2">
         <Button type="button" variant="secondary" onClick={onDone}>
-          Cancel
+          {positionsWording.text("addClientContactModal.cancel")}
         </Button>
         <Button type="submit" loading={invite.isPending}>
-          Send invite
+          {positionsWording.text("addClientContactModal.sendInvite")}
         </Button>
       </div>
     </form>

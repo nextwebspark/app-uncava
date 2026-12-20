@@ -2,6 +2,7 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import type { OrgNode } from "../api/types";
 import { suggestedSeats } from "../lib/orgChart";
 import { Eyebrow } from "./BriefFields";
+import { briefWording } from "../wording";
 
 /**
  * The matched template's own usual direct reports the chart does not already carry — offered under the
@@ -25,7 +26,7 @@ export function SuggestedSeatsRow({
   return (
     <div>
       <Eyebrow tone="inferred" className="mb-2">
-        Suggested seats
+        {briefWording.text("suggestedSeatsRow.suggestedSeats")}
       </Eyebrow>
       <div className="flex flex-wrap gap-2">
         {suggestions.map((title) => (

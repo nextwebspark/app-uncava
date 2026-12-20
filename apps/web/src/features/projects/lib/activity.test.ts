@@ -1,3 +1,4 @@
+import { positionsWording } from "../wording";
 import { describe, expect, it } from "vitest";
 import type { ProjectActivityEntry } from "../api/types";
 import { activityLines, formatActivityTime } from "./activity";
@@ -17,7 +18,11 @@ const entry = (
   details,
 });
 
-const texts = (entries: ProjectActivityEntry[]) => activityLines(entries).map((line) => line.text);
+/** The line as English reads it after the actor's name, which the panel draws in bold. */
+const texts = (entries: ProjectActivityEntry[]) =>
+  activityLines(entries).map((line) =>
+    positionsWording.text(line.sentence.key, { ...line.sentence.values, actor: "" }).replace(/^<b><\/b> /, ""),
+  );
 
 describe("activityLines", () => {
   it("merges one person's run of one act and keeps other people apart", () => {
@@ -72,6 +77,9 @@ describe("activityLines", () => {
         entry(1, "SPREADSHEET_IMPORTED", { fileName: "ksa.csv" }),
       ]),
     ).toEqual(["imported gcc.xlsx — 40 companies, 1 executive", "imported ksa.csv"]);
+    expect(texts([entry(1, "SPREADSHEET_IMPORTED", { fileName: "x.xlsx", companiesCreated: "0", candidatesCreated: "12" })])).toEqual([
+      "imported x.xlsx — 0 companies, 12 executives",
+    ]);
   });
 
   it("drops what it has no words for rather than printing a code", () => {

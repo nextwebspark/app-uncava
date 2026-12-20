@@ -2,6 +2,7 @@ import { statusLabelOf } from "../../candidates/lib/pipelineStatus";
 import type { ProjectActivityEntry } from "../api/types";
 import { formatDate } from "../../../lib/datetime";
 import { formatAgo, formatDaysAgo, formatJustNow, sentenceCase } from "../../../lib/language/format";
+import { positionsWording } from "../wording";
 
 /** One line of the side panel's Recent activity: a run of the same act by the same person, merged. */
 export interface ActivityLine {
@@ -9,17 +10,24 @@ export interface ActivityLine {
   actorName: string;
   actorUserId: string | null;
   actorAvatarUrl: string | null;
-  text: string;
+  sentence: ActivitySentence;
   occurredAt: string;
+}
+
+type ActivityKey = Parameters<typeof positionsWording.text>[0];
+
+/** A line's sentence: its text, and what fills it besides the actor. */
+export interface ActivitySentence {
+  key: ActivityKey;
+  values: Record<string, string | number>;
 }
 
 interface Phrase {
   /** Entries sharing a group key and an actor merge into one line. */
   group: string;
   count: number;
-  /** The act for one of them, and for several. */
-  one: string;
-  many: (count: number) => string;
+  key: ActivityKey;
+  values: Record<string, string | number>;
 }
 
 /**
@@ -36,15 +44,16 @@ export function activityLines(entries: ProjectActivityEntry[]): ActivityLine[] {
     if (previous && previous.actorUserId === entry.actorUserId && previous.phrase.group === phrase.group) {
       const merged = { ...previous.phrase, count: previous.phrase.count + phrase.count };
       previous.phrase = merged;
-      previous.text = textOf(merged);
+      previous.sentence = sentenceOf(merged, previous.sentence.values.named === "yes");
       continue;
     }
+    const named = Boolean(entry.actorName?.trim());
     lines.push({
       key: String(entry.id),
-      actorName: entry.actorName?.trim() || "Someone",
+      actorName: entry.actorName?.trim() || positionsWording.text("activity.someone"),
       actorUserId: entry.actorUserId,
       actorAvatarUrl: entry.actorAvatarUrl,
-      text: textOf(phrase),
+      sentence: sentenceOf(phrase, named),
       occurredAt: entry.occurredAt,
       phrase,
     });
@@ -52,14 +61,9 @@ export function activityLines(entries: ProjectActivityEntry[]): ActivityLine[] {
   return lines.map(({ phrase: _phrase, ...line }) => line);
 }
 
-function textOf(phrase: Phrase): string {
-  return phrase.count === 1 ? phrase.one : phrase.many(phrase.count);
+function sentenceOf(phrase: Phrase, named: boolean): ActivitySentence {
+  return { key: phrase.key, values: { ...phrase.values, count: phrase.count, named: named ? "yes" : "no" } };
 }
-
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-
-const companies = (verb: string) => (count: number) => `${verb} ${plural(count, "company", "companies")}`;
-const executives = (verb: string) => (count: number) => `${verb} ${plural(count, "executive", "executives")}`;
 
 /** Triage stages arrive both as wire tokens (`inUniverse`) and as enum names (`IN_UNIVERSE`). */
 function triageStage(status: string | undefined): "universe" | "shortlisted" | "declined" | null {
@@ -69,118 +73,98 @@ function triageStage(status: string | undefined): "universe" | "shortlisted" | "
   return null;
 }
 
-const TRIAGE_VERB = { universe: "added", shortlisted: "shortlisted", declined: "declined" } as const;
-
-const EXPORT_STAGE: Record<string, string> = {
-  inUniverse: "universe",
-  shortlisted: "shortlist",
-  declined: "declined list",
-};
+const EXPORT_STAGES = new Set(["inUniverse", "shortlisted", "declined"]);
 
 function phraseOf(entry: ProjectActivityEntry): Phrase | null {
   const { details } = entry;
-  const fixed = (group: string, one: string, many = one): Phrase => ({ group, count: 1, one, many: () => many });
+  const fixed = (group: string, key: ActivityKey, values: Record<string, string | number> = {}): Phrase => ({ group, count: 1, key, values });
 
   switch (entry.type) {
     case "PROJECT_CREATED":
-      return fixed(entry.type, "created the position");
+      return fixed(entry.type, "activity.createdThePosition");
     case "PROJECT_ARCHIVED":
-      return fixed(entry.type, "archived the position");
+      return fixed(entry.type, "activity.archivedThePosition");
     case "PROJECT_RESTORED":
-      return fixed(entry.type, "restored the position");
+      return fixed(entry.type, "activity.restoredThePosition");
     case "POSITION_UPDATED":
-      return fixed(entry.type, "updated the brief");
+      return fixed(entry.type, "activity.updatedTheBrief");
     case "POSITION_TEMPLATE_APPLIED":
-      return fixed(entry.type, "drafted the brief from a role template");
+      return fixed(entry.type, "activity.draftedTheBrief");
     case "POSITION_PUBLISHED":
-      return fixed(entry.type, "published the brief");
+      return fixed(entry.type, "activity.publishedTheBrief");
     case "POSITION_DOCUMENT_ATTACHED":
-      return fixed(entry.type, "attached the position description");
+      return fixed(entry.type, "activity.attachedTheDescription");
     case "STRATEGY_UPDATED":
-      return fixed(entry.type, "refined the market filter");
+      return fixed(entry.type, "activity.refinedTheFilter");
     case "STRATEGY_SEARCH_SAVED":
-      return { group: entry.type, count: 1, one: "saved a market search", many: (n) => `saved ${n} market searches` };
+      return fixed(entry.type, "activity.savedSearches");
     case "TRIAGE_COMPANY_ADDED":
     case "TRIAGE_COMPANY_CAPTURED":
-      return { group: "COMPANY:universe", count: 1, one: "added a company", many: companies("added") };
+      return { group: "COMPANY:universe", count: 1, key: "activity.companiesStaged", values: { stage: "universe" } };
     case "TRIAGE_BULK_ADDED": {
       const stage = triageStage(details.status) ?? "universe";
       const added = Number(details.added) || 0;
       if (added === 0) return null;
-      const verb = TRIAGE_VERB[stage];
-      return { group: `COMPANY:${stage}`, count: added, one: `${verb} a company`, many: companies(verb) };
+      return { group: `COMPANY:${stage}`, count: added, key: "activity.companiesStaged", values: { stage } };
     }
     case "TRIAGE_COMPANY_MOVED": {
       const stage = triageStage(details.status);
       if (!stage) return null;
-      if (stage === "universe") {
-        return {
-          group: "COMPANY:restored",
-          count: 1,
-          one: "moved a company back to the universe",
-          many: (n) => `moved ${plural(n, "company", "companies")} back to the universe`,
-        };
-      }
-      const verb = TRIAGE_VERB[stage];
-      return { group: `COMPANY:${stage}`, count: 1, one: `${verb} a company`, many: companies(verb) };
+      if (stage === "universe") return { group: "COMPANY:restored", count: 1, key: "activity.companiesRestored", values: {} };
+      return { group: `COMPANY:${stage}`, count: 1, key: "activity.companiesStaged", values: { stage } };
     }
     case "TRIAGE_COMPANY_REMOVED":
       return {
         group: entry.type,
         count: 1,
-        one: details.companyName ? `removed ${details.companyName}` : "removed a company",
-        many: companies("removed"),
+        key: "activity.companiesRemoved",
+        values: { hasName: details.companyName ? "yes" : "no", name: details.companyName ?? "" },
       };
     case "CANDIDATE_ADDED":
-      return { group: entry.type, count: 1, one: "mapped an executive", many: executives("mapped") };
-    case "EXECUTIVE_SOURCING_REQUESTED": {
-      const count = Number(details.companies) || 0;
-      return fixed(entry.type, count > 0
-        ? `ran Find executives at ${plural(count, "company", "companies")}`
-        : "ran Find executives");
-    }
+      return { group: entry.type, count: 1, key: "activity.executivesMapped", values: {} };
+    case "EXECUTIVE_SOURCING_REQUESTED":
+      return fixed(entry.type, "activity.ranFindExecutives", { companies: Number(details.companies) || 0 });
     case "EXECUTIVE_SOURCING_COMPLETED": {
       // A search from before the panel filed its people itself; one since finds them for review.
       const filed = Number(details.filed) || 0;
       const suggested = Number(details.suggested) || 0;
-      if (filed > 0) return fixed(entry.type, `Find executives added ${plural(filed, "executive", "executives")}`);
-      return fixed(entry.type, suggested > 0
-        ? `Find executives found ${plural(suggested, "executive", "executives")} who fit`
-        : "Find executives found no one who fits");
+      if (filed > 0) return fixed(entry.type, "activity.findExecutivesAdded", { filed });
+      return suggested > 0
+        ? fixed(entry.type, "activity.findExecutivesFoundPluralWho", { suggested })
+        : fixed(entry.type, "activity.findExecutivesFoundNoOne");
     }
-    case "EXECUTIVE_SOURCING_ADDED": {
-      const added = Number(details.added) || 0;
-      return fixed(entry.type, `added ${plural(added, "executive", "executives")} Find executives found`);
-    }
+    case "EXECUTIVE_SOURCING_ADDED":
+      return fixed(entry.type, "activity.addedWhatFindExecutivesFound", { added: Number(details.added) || 0 });
     case "CANDIDATE_UPDATED": {
       if (!details.status) return null;
       const label = details.statusLabel || statusLabelOf(details.status);
-      return {
-        group: `${entry.type}:${details.status}`,
-        count: 1,
-        one: `marked an executive ${label}`,
-        many: (n) => `marked ${plural(n, "executive", "executives")} ${label}`,
-      };
+      return { group: `${entry.type}:${details.status}`, count: 1, key: "activity.executivesMarked", values: { label } };
     }
     case "CANDIDATE_REMOVED":
       return {
         group: entry.type,
         count: 1,
-        one: details.fullName ? `removed ${details.fullName}` : "removed an executive",
-        many: executives("removed"),
+        key: "activity.executivesRemoved",
+        values: { hasName: details.fullName ? "yes" : "no", name: details.fullName ?? "" },
       };
     case "SPREADSHEET_IMPORTED": {
-      const imported = [
-        details.companiesCreated && plural(Number(details.companiesCreated), "company", "companies"),
-        details.candidatesCreated && plural(Number(details.candidatesCreated), "executive", "executives"),
-      ].filter(Boolean);
-      const file = details.fileName ? `imported ${details.fileName}` : "imported a spreadsheet";
-      return fixed(`${entry.type}:${entry.id}`, imported.length ? `${file} — ${imported.join(", ")}` : file);
+      // The server sends both counts as strings, "0" included, and a sent zero is still said.
+      const hasCompanies = Boolean(details.companiesCreated);
+      const hasExecutives = Boolean(details.candidatesCreated);
+      const companies = Number(details.companiesCreated) || 0;
+      const executives = Number(details.candidatesCreated) || 0;
+      return fixed(`${entry.type}:${entry.id}`, "activity.importedSpreadsheet", {
+        hasFile: details.fileName ? "yes" : "no",
+        file: details.fileName ?? "",
+        what: hasCompanies && hasExecutives ? "both" : hasCompanies ? "companies" : hasExecutives ? "executives" : "none",
+        companies,
+        executives,
+      });
     }
-    case "COMPANIES_EXPORTED": {
-      const stage = details.stage ? EXPORT_STAGE[details.stage] : undefined;
-      return fixed(`${entry.type}:${details.stage ?? ""}`, stage ? `exported the ${stage}` : "exported companies");
-    }
+    case "COMPANIES_EXPORTED":
+      return fixed(`${entry.type}:${details.stage ?? ""}`, "activity.exportedCompanies", {
+        stage: details.stage && EXPORT_STAGES.has(details.stage) ? details.stage : "none",
+      });
     default:
       return null;
   }

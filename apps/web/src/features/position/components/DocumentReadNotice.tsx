@@ -1,4 +1,5 @@
 import { Icon, ICONS } from "../../../components/layout/Icon";
+import { briefWording } from "../wording";
 
 /** The one line a document reading leaves behind, and only when it went wrong — success is silent. */
 export function DocumentReadNotice({
@@ -25,11 +26,11 @@ export function DocumentReadNotice({
         disabled={retrying}
         className="flex-none font-semibold hover:underline disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {retrying ? "Reading…" : "Read again"}
+        {retrying ? briefWording.text("documentReadNotice.reading") : briefWording.text("documentReadNotice.readAgain")}
       </button>
       <button
         type="button"
-        aria-label="Dismiss"
+        aria-label={briefWording.text("documentReadNotice.dismiss")}
         onClick={onDismiss}
         className="flex-none opacity-70 transition hover:opacity-100"
       >
