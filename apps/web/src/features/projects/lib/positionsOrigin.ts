@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
+import { positionsWording } from "../wording";
 
 /** The list a position was opened from, so its back link returns there — filters and all — and says so. */
 export interface PositionsOrigin {
@@ -73,7 +74,7 @@ function listPathOf(pathname: string): boolean {
 function labelOf(path: string, units: string): string {
   const pathname = path.split(/[?#]/)[0];
   if (pathname === "/clients") return units;
-  return "Positions";
+  return positionsWording.text("positionsOrigin.positions");
 }
 
 function isInApp(path: unknown): path is string {

@@ -27,15 +27,13 @@ import { ProjectsList } from "../components/ProjectsList";
 import {
   PROJECT_COLUMN_VISIBILITY,
   PROJECT_SORT_FIELDS,
-  projectColumns,
+  projectColumnsOf,
   type ProjectSortField,
 } from "../lib/projectColumns";
 import { CHIPS, filterProjects, isArchived, type ChipKey } from "../lib/filtering";
 import { useAddressedSearch } from "../../../lib/useAddressedSearch";
 import { positionsWording } from "../wording";
 
-const PROJECT_LAYOUT_COLUMNS = layoutColumnsOf(projectColumns);
-const HIDEABLE_PROJECT_COLUMNS = hideableColumnsOf(projectColumns);
 
 const CHIP_KEYS: ChipKey[] = CHIPS.map((candidate) => candidate.key);
 
@@ -50,14 +48,14 @@ function projectColumnFilters(projects: readonly Project[]): LocalGridFilter<Pro
   return [
     filterSpec<Project, ProjectHealth>({
       id: "health",
-      label: "Health",
+      label: positionsWording.text("projectsPage.health"),
       valuesOf: (project) => (isArchived(project) ? [] : [project.health]),
       labelOf: healthLabel,
       order: HEALTH_ORDER,
     }),
     filterSpec<Project, string>({
       id: "team",
-      label: "Team",
+      label: positionsWording.text("projectsPage.team"),
       valuesOf: (project) => project.team.map((seat) => seat.memberId),
       labelOf: (memberId) => names.get(memberId) ?? memberId,
     }),
@@ -94,7 +92,10 @@ export function ProjectsPage() {
     WORKSPACE_SCOPE,
     PROJECT_COLUMN_VISIBILITY,
   );
-  const [layout, setLayout] = useGridLayout("projects", PROJECT_LAYOUT_COLUMNS);
+  const projectColumnList = useMemo(projectColumnsOf, []);
+  const projectLayoutColumns = useMemo(() => layoutColumnsOf(projectColumnList), [projectColumnList]);
+  const hideableProjectColumns = useMemo(() => hideableColumnsOf(projectColumnList), [projectColumnList]);
+  const [layout, setLayout] = useGridLayout("projects", projectLayoutColumns);
   const paging = useAddressedGridPaging();
 
   const { data: projects = [], isPending, isError } = useQuery({
@@ -155,7 +156,7 @@ export function ProjectsPage() {
   const newProjectButton = (
     <Button onClick={() => setModalOpen(true)} size="sm">
       <Icon d={ICONS.plus} size={15} />
-      New position
+      {positionsWording.text("common.newPosition")}
     </Button>
   );
 
@@ -165,12 +166,12 @@ export function ProjectsPage() {
     return (
       <>
         <PageHeader
-          title="Positions"
-          subtitle={`workspace ${user?.workspace?.name ?? ""}`}
+          title={positionsWording.text("projectsPage.positions")}
+          subtitle={positionsWording.text("projectsPage.workspaceName", { name: user?.workspace?.name ?? "" })}
           action={newProjectButton}
         />
         <TableSkeleton
-          columns={["Position", "Stage", "Health", "Team", "Target", "Pipeline"]}
+          columns={["position", "stage", "health", "team", "target", "pipeline"].map((key) => positionsWording.text(`projectColumns.${key}` as Parameters<typeof positionsWording.text>[0]))}
         />
       </>
     );
@@ -182,8 +183,8 @@ export function ProjectsPage() {
     return (
       <>
         <PageHeader
-          title="Positions"
-          subtitle={`workspace ${user?.workspace?.name ?? ""}`}
+          title={positionsWording.text("projectsPage.positions")}
+          subtitle={positionsWording.text("projectsPage.workspaceName", { name: user?.workspace?.name ?? "" })}
         />
         <EmptyState
           icon={<Icon d={ICONS.lock} size={24} />}
@@ -196,8 +197,8 @@ export function ProjectsPage() {
 
   const header = (
     <PageHeader
-      title="Positions"
-      subtitle={`workspace ${user?.workspace?.name ?? ""}`}
+      title={positionsWording.text("projectsPage.positions")}
+      subtitle={positionsWording.text("projectsPage.workspaceName", { name: user?.workspace?.name ?? "" })}
       action={clientOnly ? undefined : newProjectButton}
     />
   );
@@ -250,8 +251,11 @@ export function ProjectsPage() {
   return (
     <>
       <PageHeader
-        title="Positions"
-        subtitle={`${chip === "archived" ? `${rows.length} archived` : countLabel(rows.length, unfilteredCount, filtered)} · workspace ${user?.workspace?.name ?? ""}`}
+        title={positionsWording.text("projectsPage.positions")}
+        subtitle={positionsWording.text("projectsPage.valueWorkspaceName", {
+          value: chip === "archived" ? positionsWording.text("projectsPage.archivedCount", { count: rows.length }) : countLabel(rows.length, unfilteredCount, filtered),
+          name: user?.workspace?.name ?? "",
+        })}
         action={clientOnly ? undefined : newProjectButton}
       />
 
@@ -259,14 +263,14 @@ export function ProjectsPage() {
           query={query}
           onQueryChange={setQuery}
           onQueryBlur={flushQuery}
-          placeholder={`Search ${vocabulary.unitLower} or position…`}
+          placeholder={positionsWording.text("projectsPage.searchUnitLowerOrPosition", { unitLower: vocabulary.unitLower })}
           chips={chips}
           activeChip={chip}
           onChipChange={setChip}
           filter={<GridFilterButton filters={columnFilters} resultLabel={countLabel(rows.length, searched.length, true)} />}
           trailing={
             <ColumnPicker
-              columns={HIDEABLE_PROJECT_COLUMNS}
+              columns={hideableProjectColumns}
               visibility={columnVisibility}
               defaults={PROJECT_COLUMN_VISIBILITY}
               onChange={setColumnVisibility}
@@ -343,7 +347,7 @@ function ListEmptyState({
         body={positionsWording.text("projectsPage.nothingFitsThisSearchAnd")}
       >
         <Button variant="secondary" onClick={onClearFilters}>
-          Clear filters
+          {positionsWording.text("projectsPage.clearFilters")}
         </Button>
       </EmptyState>
     );
@@ -359,11 +363,11 @@ function ListEmptyState({
       }
     >
       <Button variant="secondary" onClick={onShowAllStages}>
-        Show all stages
+        {positionsWording.text("projectsPage.showAllStages")}
       </Button>
       {archivedCount > 0 && (
         <Button variant="secondary" onClick={onShowArchived}>
-          Show archived ({archivedCount})
+          {positionsWording.text("projectsPage.showArchivedArchivedCount", { archivedCount })}
         </Button>
       )}
     </EmptyState>
@@ -373,7 +377,8 @@ function ListEmptyState({
 
 /** "3 positions", or under a filter "0 of 3 positions" — so a narrowed list never reads as having none. */
 function countLabel(shown: number, total: number, filtered: boolean): string {
-  const noun = (filtered ? total : shown) === 1 ? "position" : "positions";
-  return filtered ? `${shown} of ${total} ${noun}` : `${shown} ${noun}`;
+  return filtered
+    ? positionsWording.text("projectsPage.positionCountFiltered", { shown, total })
+    : positionsWording.text("projectsPage.positionCount", { shown });
 }
 

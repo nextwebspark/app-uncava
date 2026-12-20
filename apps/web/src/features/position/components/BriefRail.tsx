@@ -3,6 +3,7 @@ import type { SaveStatus } from "../../../lib/useAutosave";
 import type { Position } from "../api/types";
 import { POSITION_STEPS, STEP_PARAM, type StepKey } from "../lib/steps";
 import { BriefButton } from "./BriefFields";
+import { briefWording } from "../wording";
 
 /**
  * The rail beside the brief: the five steps, then the two acts at a viewport-height foot (a strip and a row below `lg`).
@@ -36,7 +37,7 @@ export function BriefRail({
   return (
     <aside className="flex-none border-b border-u-border lg:w-[258px] lg:border-b-0 lg:border-r">
       <div className="flex flex-col gap-3 px-4 py-3.5 lg:sticky lg:top-0 lg:h-[calc(100dvh-62px)] lg:gap-0 lg:overflow-y-auto lg:px-[22px] lg:py-[30px]">
-        <UncavaRailNav label="Brief steps" param={STEP_PARAM} items={stepLinks} activeKey={activeKey} />
+        <UncavaRailNav label={briefWording.text("briefRail.briefSteps")} param={STEP_PARAM} items={stepLinks} activeKey={activeKey} />
 
         <div className="flex flex-wrap items-center gap-2 lg:mt-auto lg:flex-col lg:items-stretch lg:pt-6">
           <SaveStatusLine status={saveStatus} onRetry={onRetrySave} />
@@ -45,7 +46,7 @@ export function BriefRail({
             loading={publishing}
             className="lg:w-full"
           >
-            {readBack ? "Edit position" : published ? "Publish changes" : "Publish profile"}
+            {readBack ? briefWording.text("briefRail.editPosition") : published ? briefWording.text("briefRail.publishChanges") : briefWording.text("briefRail.publishProfile")}
           </BriefButton>
           <BriefButton
             variant="outline"
@@ -53,7 +54,7 @@ export function BriefRail({
             disabled={readBack}
             className="lg:mt-2 lg:w-full"
           >
-            Save draft
+            {briefWording.text("briefRail.saveDraft")}
           </BriefButton>
         </div>
       </div>
@@ -74,12 +75,12 @@ function SaveStatusLine({ status, onRetry }: { status: SaveStatus; onRetry: () =
           onClick={onRetry}
           className="font-medium text-u-offlimits underline-offset-2 hover:underline"
         >
-          Not saved — Retry
+          {briefWording.text("briefRail.notSavedRetry")}
         </button>
       ) : status === "saving" ? (
-        "Saving…"
+        briefWording.text("briefRail.saving")
       ) : status === "saved" ? (
-        "Saved"
+        briefWording.text("briefRail.saved")
       ) : (
         "\u00a0"
       )}

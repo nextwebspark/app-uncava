@@ -2,14 +2,18 @@ import { useState } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
 import type { Benefit, BenefitFrequency } from "../api/types";
-import { BENEFIT_PRESETS } from "../lib/benefits";
+import { benefitPresets } from "../lib/benefits";
 import { BRIEF_LIMITS } from "../lib/briefLimits";
 import { BENEFIT_FREQUENCY_LABELS } from "../lib/labels";
 import { BriefButton, ChipGroup, ColumnHead, FigureInput, RemoveDot, type ChipOption } from "./BriefFields";
+import { briefWording } from "../wording";
 
-const FREQUENCY_OPTIONS: ChipOption<BenefitFrequency>[] = (
-  Object.entries(BENEFIT_FREQUENCY_LABELS) as [BenefitFrequency, string][]
-).map(([value, label]) => ({ value, label }));
+const FREQUENCY_OPTIONS: ChipOption<BenefitFrequency>[] = (Object.keys(BENEFIT_FREQUENCY_LABELS) as BenefitFrequency[]).map((value) => ({
+  value,
+  get label() {
+    return BENEFIT_FREQUENCY_LABELS[value];
+  },
+}));
 
 const BLANK: Benefit = { name: "", amount: null, frequency: "MONTHLY" };
 
@@ -46,9 +50,9 @@ export function BenefitsTable({
     <div className="overflow-x-auto rounded-[11px] bg-u-surface shadow-u-e1">
       <div className="min-w-[600px]">
         <div className={cn(GRID, "border-b border-u-border py-3")}>
-          <ColumnHead>Benefit</ColumnHead>
-          <ColumnHead className="text-center">Amount</ColumnHead>
-          <ColumnHead className="text-center">Frequency</ColumnHead>
+          <ColumnHead>{briefWording.text("benefitsTable.benefit")}</ColumnHead>
+          <ColumnHead className="text-center">{briefWording.text("benefitsTable.amount")}</ColumnHead>
+          <ColumnHead className="text-center">{briefWording.text("benefitsTable.frequency")}</ColumnHead>
           <span />
         </div>
 
@@ -56,31 +60,31 @@ export function BenefitsTable({
           <div key={index} className={cn(GRID, "border-b border-u-border py-2.5")}>
             <input
               value={benefit.name}
-              aria-label={`Benefit ${index + 1} name`}
+              aria-label={briefWording.text("benefitsTable.benefitIndexName", { index: index + 1 })}
               aria-invalid={!benefit.name.trim()}
               maxLength={BRIEF_LIMITS.benefitName}
-              placeholder="Name it, or remove the line"
+              placeholder={briefWording.text("benefitsTable.nameItOrRemoveThe")}
               onChange={(event) => patch(index, { name: event.target.value })}
               className="min-w-0 bg-transparent text-body text-u-text outline-none placeholder:text-u-offlimits"
             />
             <FigureInput
               grouped
               value={benefit.amount}
-              aria-label={`${benefit.name} amount`}
+              aria-label={briefWording.text("benefitsTable.nameAmount", { name: benefit.name })}
               placeholder="–"
               onChange={(amount) => patch(index, { amount })}
               className="border-transparent text-center text-body focus:border-u-accent"
             />
             <ChipGroup
               size="sm"
-              label={`${benefit.name} frequency`}
+              label={briefWording.text("benefitsTable.nameFrequency", { name: benefit.name })}
               options={FREQUENCY_OPTIONS}
               value={benefit.frequency}
               onChange={(frequency) => frequency && patch(index, { frequency })}
               className="flex-nowrap justify-center"
             />
             <RemoveDot
-              label={`Remove ${benefit.name}`}
+              label={briefWording.text("benefitsTable.removeName", { name: benefit.name })}
               onClick={() => onChange(benefits.filter((_, i) => i !== index), true)}
             />
           </div>
@@ -92,10 +96,10 @@ export function BenefitsTable({
             <input
               value={draft.name}
               list="brief-benefit-presets"
-              aria-label="New benefit name"
+              aria-label={briefWording.text("benefitsTable.newBenefitName")}
               maxLength={BRIEF_LIMITS.benefitName}
               disabled={isFull}
-              placeholder={isFull ? `At most ${BRIEF_LIMITS.benefits} benefits` : "Add benefit or allowance…"}
+              placeholder={isFull ? briefWording.text("benefitsTable.atMostBenefitsBenefits", { benefits: BRIEF_LIMITS.benefits }) : briefWording.text("benefitsTable.addBenefitOrAllowance")}
               onChange={(event) => setDraft({ ...draft, name: event.target.value })}
               onKeyDown={(event) => {
                 if (event.key !== "Enter") return;
@@ -108,26 +112,26 @@ export function BenefitsTable({
           <FigureInput
             grouped
             value={draft.amount}
-            aria-label="New benefit amount"
+            aria-label={briefWording.text("benefitsTable.newBenefitAmount")}
             placeholder="–"
             onChange={(amount) => setDraft({ ...draft, amount })}
             className="border-transparent text-center text-body focus:border-u-accent"
           />
           <ChipGroup
             size="sm"
-            label="New benefit frequency"
+            label={briefWording.text("benefitsTable.newBenefitFrequency")}
             options={FREQUENCY_OPTIONS}
             value={draft.frequency}
             onChange={(frequency) => frequency && setDraft({ ...draft, frequency })}
             className="flex-nowrap justify-center"
           />
-          <BriefButton variant="link" onClick={add} aria-label="Add benefit" className="px-0 text-note">
-            Add
+          <BriefButton variant="link" onClick={add} aria-label={briefWording.text("benefitsTable.addBenefit")} className="px-0 text-note">
+            {briefWording.text("benefitsTable.add")}
           </BriefButton>
         </div>
 
         <datalist id="brief-benefit-presets">
-          {BENEFIT_PRESETS.map((preset) => (
+          {benefitPresets().map((preset) => (
             <option key={preset} value={preset} />
           ))}
         </datalist>

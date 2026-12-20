@@ -21,6 +21,7 @@ import {
   removeSeat,
 } from "../lib/orgChart";
 import { OrgSeatNode, type OrgSeatData } from "./OrgSeatNode";
+import { briefWording } from "../wording";
 
 /**
  * The org chart, edited in place. Every seat but the mandate's own can be edited, moved or removed; removing one lifts
@@ -202,7 +203,7 @@ function OrgChart({ chart, roleTitle, onChange }: OrgChartCanvasProps) {
         maxZoom={1.5}
         proOptions={PRO_OPTIONS}
         ariaLabelConfig={ARIA_LABELS}
-        aria-label="Org chart"
+        aria-label={briefWording.text("orgChartCanvas.orgChart")}
         className="[&_.react-flow__attribution]:hidden"
       >
         <Background gap={18} size={1} className="text-u-border-strong" />
@@ -241,7 +242,7 @@ const FIT_VIEW = { padding: 0.2, maxZoom: 1 };
 const PRO_OPTIONS = { hideAttribution: true };
 
 const ARIA_LABELS = {
-  "controls.zoomIn.ariaLabel": "Zoom in",
-  "controls.zoomOut.ariaLabel": "Zoom out",
-  "controls.fitView.ariaLabel": "Fit view",
+  get "controls.zoomIn.ariaLabel"() { return briefWording.text("orgChartCanvas.zoomIn"); },
+  get "controls.zoomOut.ariaLabel"() { return briefWording.text("orgChartCanvas.zoomOut"); },
+  get "controls.fitView.ariaLabel"() { return briefWording.text("orgChartCanvas.fitView"); },
 };

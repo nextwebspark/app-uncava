@@ -467,7 +467,7 @@ const builtInColumns = () =>
           type="button"
           onClick={() => meta.onOpenCompanyNotes(company)}
           aria-label={
-            count > 0 ? companiesWording.text("triageCompanyColumns.executiveCount", { count, companyName: company.companyName }) : companiesWording.text("triageCompanyColumns.addANoteOnCompanyName", { companyName: company.companyName })
+            count > 0 ? companiesWording.text("triageCompanyColumns.notesOnCompany", { count, companyName: company.companyName }) : companiesWording.text("triageCompanyColumns.addANoteOnCompanyName", { companyName: company.companyName })
           }
           className={cn(
             "rounded-u-chip px-2 py-0.5 text-note font-medium",

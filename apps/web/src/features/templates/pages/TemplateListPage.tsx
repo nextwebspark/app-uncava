@@ -25,7 +25,7 @@ import { filterTemplates, reviserOf } from "../lib/filtering";
 import { DISCIPLINE_LABELS, DISCIPLINES, SCOPE_COPY } from "../lib/labels";
 import {
   TEMPLATE_COLUMN_VISIBILITY,
-  TEMPLATE_COLUMNS,
+  templateColumnsOf,
   TEMPLATE_SORT_FIELDS,
   type TemplateSortField,
 } from "../lib/templateColumns";
@@ -34,16 +34,6 @@ import { templatesWording } from "../wording";
 const GRID_NAMESPACES: Record<TemplateScope, string> = {
   library: "template-library",
   workspace: "templates",
-};
-
-const LAYOUT_COLUMNS = {
-  library: layoutColumnsOf(TEMPLATE_COLUMNS.library),
-  workspace: layoutColumnsOf(TEMPLATE_COLUMNS.workspace),
-};
-
-const HIDEABLE_COLUMNS = {
-  library: hideableColumnsOf(TEMPLATE_COLUMNS.library),
-  workspace: hideableColumnsOf(TEMPLATE_COLUMNS.workspace),
 };
 
 const DEFAULT_TEMPLATE_SORT = { field: "discipline", direction: "asc" } as const;
@@ -73,7 +63,9 @@ function TemplateList({ scope }: { scope: TemplateScope }) {
     WORKSPACE_SCOPE,
     TEMPLATE_COLUMN_VISIBILITY,
   );
-  const [layout, setLayout] = useGridLayout(namespace, LAYOUT_COLUMNS[scope]);
+  const layoutColumns = useMemo(() => layoutColumnsOf(templateColumnsOf(scope)), [scope]);
+  const hideableColumns = useMemo(() => hideableColumnsOf(templateColumnsOf(scope)), [scope]);
+  const [layout, setLayout] = useGridLayout(namespace, layoutColumns);
   const paging = useGridPaging();
   const [isFullscreen, toggleFullscreen] = useFullscreen();
   const { path } = SCOPE_COPY[scope];
@@ -139,10 +131,13 @@ function TemplateList({ scope }: { scope: TemplateScope }) {
         filter={
           <GridFilterButton
             filters={columnFilters}
-            resultLabel={`${rows.length} of ${searched.length} ${searched.length === 1 ? "template" : "templates"}`}
+            resultLabel={templatesWording.text("templateListPage.rowsCountOfSearchedCountSearchedCount", {
+              rowsCount: rows.length,
+              searchedCount: searched.length,
+            })}
           />
         }
-        hideableColumns={HIDEABLE_COLUMNS[scope]}
+        hideableColumns={hideableColumns}
         columnVisibility={columnVisibility}
         onColumnVisibilityChange={setColumnVisibility}
         onResetLayout={() => setLayout(EMPTY_GRID_LAYOUT)}
@@ -197,21 +192,21 @@ function templateColumnFilters(scope: TemplateScope): LocalGridFilter<TemplateOv
   return [
     filterSpec<TemplateOverview, TemplateOverview["discipline"]>({
       id: "discipline",
-      label: "Discipline",
+      label: templatesWording.text("templateListPage.discipline"),
       valuesOf: (template) => [template.discipline],
       labelOf: (discipline) => DISCIPLINE_LABELS[discipline],
       order: DISCIPLINES,
     }),
     filterSpec<TemplateOverview, TemplateOverview["seniority"]>({
       id: "seniority",
-      label: "Seniority",
+      label: templatesWording.text("templateListPage.seniority"),
       valuesOf: (template) => [template.seniority],
       labelOf: (seniority) => SENIORITY_LABELS[seniority],
       order: SENIORITY_TIERS,
     }),
     filterSpec<TemplateOverview, string>({
       id: "revisedBy",
-      label: "Revised by",
+      label: templatesWording.text("common.revisedBy"),
       valuesOf: (template) => {
         const reviser = reviserOf(scope, template);
         return reviser ? [reviser] : [];

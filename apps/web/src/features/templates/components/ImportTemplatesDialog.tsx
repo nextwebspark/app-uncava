@@ -12,18 +12,33 @@ import { AI_TEMPLATE_PROMPT } from "../lib/aiPrompt";
 import { templatesWording } from "../wording";
 
 const ACTION_BADGES: Record<TemplateImportAction, { label: string; className: string }> = {
-  CREATE: { label: "Create", className: "bg-u-direct-tint text-u-direct" },
-  UPDATE: { label: "Update", className: "bg-u-accent-tint text-u-accent" },
-  CUSTOMISE: { label: "Customise", className: "bg-u-accent-tint text-u-accent" },
-  UNCHANGED: { label: "Unchanged", className: "bg-u-raised text-u-text3" },
-  INVALID: { label: "Invalid", className: "bg-u-offlimits-tint text-u-offlimits" },
+  CREATE: {
+    get label() { return templatesWording.text("importTemplatesDialog.create"); },
+    className: "bg-u-direct-tint text-u-direct",
+  },
+  UPDATE: {
+    get label() { return templatesWording.text("importTemplatesDialog.update"); },
+    className: "bg-u-accent-tint text-u-accent",
+  },
+  CUSTOMISE: {
+    get label() { return templatesWording.text("importTemplatesDialog.customise"); },
+    className: "bg-u-accent-tint text-u-accent",
+  },
+  UNCHANGED: {
+    get label() { return templatesWording.text("importTemplatesDialog.unchanged"); },
+    className: "bg-u-raised text-u-text3",
+  },
+  INVALID: {
+    get label() { return templatesWording.text("importTemplatesDialog.invalid"); },
+    className: "bg-u-offlimits-tint text-u-offlimits",
+  },
 };
 
 const SUMMARY_ORDER: TemplateImportAction[] = ["CREATE", "UPDATE", "CUSTOMISE", "UNCHANGED", "INVALID"];
 
 const SCOPE_LINES: Record<TemplateScope, string> = {
-  library: "Into the Uncava library — every workspace without its own copy sees the result",
-  workspace: "Into your firm's templates — library templates in the file become your own copies",
+  get library() { return templatesWording.text("importTemplatesDialog.intoTheUncavaLibraryEvery"); },
+  get workspace() { return templatesWording.text("importTemplatesDialog.intoYourFirmsTemplatesLibrary"); },
 };
 
 const LINK = "text-[12.5px] font-medium text-u-accent transition hover:underline disabled:opacity-50";
@@ -108,18 +123,18 @@ export function ImportTemplatesDialog({
     <Modal
       open={open}
       onClose={close}
-      title="Import templates"
+      title={templatesWording.text("importTemplatesDialog.importTemplates")}
       className="md:w-[640px]"
       footer={
         <>
           <Button variant="secondary" onClick={close}>
-            Cancel
+            {templatesWording.text("importTemplatesDialog.cancel")}
           </Button>
           {plan && file && (
             <Button disabled={invalid || toWrite === 0} loading={commit.isPending} onClick={() => commit.mutate(file)}>
               {invalid || toWrite === 0
-                ? "Import"
-                : `Import ${toWrite} template${toWrite === 1 ? "" : "s"}`}
+                ? templatesWording.text("importTemplatesDialog.import")
+                : templatesWording.text("importTemplatesDialog.importToWriteTemplateToWrite", { toWrite })}
             </Button>
           )}
         </>
@@ -132,15 +147,15 @@ export function ImportTemplatesDialog({
         <>
           <FileDropzone
             accept=".json,application/json"
-            label="Choose a template file"
-            title={preview.isPending ? "Reading the file…" : "Drop a .json file here, or choose one"}
+            label={templatesWording.text("importTemplatesDialog.chooseATemplateFile")}
+            title={preview.isPending ? templatesWording.text("importTemplatesDialog.readingTheFile") : templatesWording.text("importTemplatesDialog.dropAJsonFileHere")}
             hint="lightmove.position-templates · up to 100 templates · 1 MB"
             disabled={preview.isPending}
             onFile={handleChoose}
           />
           <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
             <HelpCard
-              title="Start from an export"
+              title={templatesWording.text("importTemplatesDialog.startFromAnExport")}
               body={templatesWording.text("importTemplatesDialog.exportTheCurrentTemplatesEdit")}
             >
               <button
@@ -149,11 +164,11 @@ export function ImportTemplatesDialog({
                 disabled={download.isPending}
                 onClick={() => download.mutate(() => templateApi.exportTemplates(scope))}
               >
-                Export templates
+                {templatesWording.text("importTemplatesDialog.exportTemplates")}
               </button>
             </HelpCard>
             <HelpCard
-              title="Write one with AI"
+              title={templatesWording.text("importTemplatesDialog.writeOneWithAi")}
               body={templatesWording.text("importTemplatesDialog.giveChatgptOrClaudeThe")}
             >
               <button
@@ -162,10 +177,10 @@ export function ImportTemplatesDialog({
                 disabled={download.isPending}
                 onClick={() => download.mutate(() => templateApi.downloadSchema(scope))}
               >
-                Download schema
+                {templatesWording.text("importTemplatesDialog.downloadSchema")}
               </button>
               <button type="button" className={LINK} onClick={handleCopyPrompt}>
-                Copy AI prompt
+                {templatesWording.text("importTemplatesDialog.copyAiPrompt")}
               </button>
             </HelpCard>
           </div>
@@ -176,10 +191,10 @@ export function ImportTemplatesDialog({
             <Icon d={ICONS.file} size={16} className="flex-none text-u-text3" />
             <span className="text-[13px] font-medium">{file?.name}</span>
             <span className="font-mono text-[11.5px] text-u-text3">
-              {plan.rows.length} template{plan.rows.length === 1 ? "" : "s"}
+              {templatesWording.text("importTemplatesDialog.templateCount", { count: plan.rows.length })}
             </span>
             <button type="button" className={cn(LINK, "ms-auto")} onClick={reset}>
-              Choose a different file
+              {templatesWording.text("importTemplatesDialog.chooseADifferentFile")}
             </button>
           </div>
           <div className="overflow-hidden rounded-[10px] border border-u-border">
@@ -247,6 +262,6 @@ function writesIn(result: TemplateImportResult): number {
 function summaryOf(plan: TemplateImportResult): string {
   return SUMMARY_ORDER.map((action) => [action, plan.rows.filter((row) => row.action === action).length] as const)
     .filter(([, count]) => count > 0)
-    .map(([action, count]) => `${count} ${ACTION_BADGES[action].label.toLowerCase()}`)
+    .map(([action, count]) => templatesWording.text("importTemplatesDialog.actionCount", { action, count }))
     .join(" · ");
 }

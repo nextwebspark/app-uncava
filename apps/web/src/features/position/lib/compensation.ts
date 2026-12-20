@@ -1,5 +1,6 @@
 import { formatNumber } from "../../../lib/format";
 import type { BonusBasis, Compensation } from "../api/types";
+import { briefWording } from "../wording";
 
 /**
  * The package maths behind step four: the annual total and how it divides. Every figure carries its unit, and all three
@@ -87,9 +88,9 @@ export function packageTotal(compensation: Compensation): PackageTotal {
 export function packageMix(total: PackageTotal): PackageMixRow[] {
   const ceiling = total.max ?? 0;
   const rows = [
-    { label: "Base", amount: total.base.max },
-    { label: "Bonus", amount: total.bonus.max },
-    { label: "LTIP & allowances", amount: total.incentive + total.allowances },
+    { label: briefWording.text("compensation.base"), amount: total.base.max },
+    { label: briefWording.text("compensation.bonus"), amount: total.bonus.max },
+    { label: briefWording.text("compensation.ltipAllowances"), amount: total.incentive + total.allowances },
   ];
   return rows.map((row) => ({
     ...row,

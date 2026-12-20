@@ -4,10 +4,11 @@ import { BRIEF_LIMITS } from "../lib/briefLimits";
 import type { StepReceipt } from "../lib/documentFill";
 import { BriefButton, ChipGroup, RemoveDot, type ChipOption } from "./BriefFields";
 import { ProvenanceMarker } from "./ProvenanceMarker";
+import { briefWording } from "../wording";
 
 const MODE_OPTIONS: ChipOption<CriterionMode>[] = [
-  { value: "REQUIRED", label: "Required", tone: "offlimits" },
-  { value: "PREFERRED", label: "Preferred" },
+  { value: "REQUIRED", get label() { return briefWording.text("criteriaList.required"); }, tone: "offlimits" },
+  { value: "PREFERRED", get label() { return briefWording.text("criteriaList.preferred"); } },
 ];
 
 /**
@@ -54,16 +55,16 @@ export function CriteriaList({
         <div key={index} className="flex flex-wrap items-center gap-3 border-b border-u-border px-4 py-3">
           <input
             value={criterion.text}
-            aria-label={`Criterion ${index + 1}`}
+            aria-label={briefWording.text("criteriaList.criterionIndex", { index: index + 1 })}
             aria-invalid={!criterion.text.trim()}
             maxLength={BRIEF_LIMITS.criterion}
-            placeholder="Write the criterion, or remove the line"
+            placeholder={briefWording.text("criteriaList.writeTheCriterionOrRemove")}
             onChange={(event) => patch(index, { text: event.target.value })}
             className="min-w-[160px] flex-1 bg-transparent text-body text-u-text outline-none placeholder:text-u-offlimits"
           />
           {criterion.source === "TEMPLATE" && (
             <span className="flex-none rounded-[4px] bg-u-accent-tint px-1.5 py-0.5 type-tag text-u-accent">
-              From brief
+              {briefWording.text("criteriaList.fromBrief")}
             </span>
           )}
           <ProvenanceMarker
@@ -75,14 +76,14 @@ export function CriteriaList({
           />
           <ChipGroup
             size="sm"
-            label={`Criterion ${index + 1} mode`}
+            label={briefWording.text("criteriaList.criterionIndexMode", { index: index + 1 })}
             options={MODE_OPTIONS}
             value={criterion.mode}
             onChange={(mode) => mode && patch(index, { mode })}
             className="flex-nowrap"
           />
           <RemoveDot
-            label={`Remove criterion ${index + 1}`}
+            label={briefWording.text("criteriaList.removeCriterionIndex", { index: index + 1 })}
             onClick={() => onChange(criteria.filter((_, i) => i !== index))}
           />
         </div>
@@ -91,10 +92,10 @@ export function CriteriaList({
       <div className="flex items-center gap-3 px-4 py-3">
         <input
           value={draft}
-          aria-label="Add a criterion"
+          aria-label={briefWording.text("criteriaList.addACriterion")}
           maxLength={BRIEF_LIMITS.criterion}
           disabled={isFull}
-          placeholder={isFull ? `At most ${BRIEF_LIMITS.criteria} criteria` : "+ Add a criterion…"}
+          placeholder={isFull ? briefWording.text("criteriaList.atMostCriteriaCriteria", { criteria: BRIEF_LIMITS.criteria }) : briefWording.text("criteriaList.addACriterion2")}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
             if (event.key !== "Enter") return;
@@ -105,7 +106,7 @@ export function CriteriaList({
         />
         {draft.trim() && (
           <BriefButton variant="link" onClick={add} className="px-0">
-            Add
+            {briefWording.text("criteriaList.add")}
           </BriefButton>
         )}
       </div>

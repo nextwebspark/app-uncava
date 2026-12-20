@@ -42,14 +42,14 @@ type ProjectField = "businessUnit" | "positionTitle" | "startDate" | "deliveryDa
 const PROJECT_TYPE_OPTIONS: readonly ChoiceCardOption<ProjectType>[] = [
   {
     value: "MAPPING",
-    title: "Mapping",
-    body: "Deliver a mapped executive universe",
+    get title() { return positionsWording.text("newProjectModal.mapping"); },
+    get body() { return positionsWording.text("newProjectModal.deliverAMappedExecutiveUniverse"); },
     icon: <Icon d={ICONS.globe} size={18} />,
   },
   {
     value: "SEARCH",
-    title: "Search",
-    body: "Full search through to placement",
+    get title() { return positionsWording.text("newProjectModal.search"); },
+    get body() { return positionsWording.text("newProjectModal.fullSearchThroughToPlacement"); },
     icon: <Icon d={ICONS.briefcase} size={18} />,
   },
 ];
@@ -255,7 +255,7 @@ export function NewProjectModal({
       // is for, and the label keeps a control to name.
       return (
         <Select value={lockedClientId} disabled className="cursor-not-allowed opacity-60">
-          <option value={lockedClientId}>{locked?.name ?? `Selected ${vocabulary.unitLower}`}</option>
+          <option value={lockedClientId}>{locked?.name ?? positionsWording.text("newProjectModal.selectedUnitLower", { unitLower: vocabulary.unitLower })}</option>
         </Select>
       );
     }
@@ -290,15 +290,15 @@ export function NewProjectModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="New position"
+      title={positionsWording.text("common.newPosition")}
       onSubmit={submit}
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {positionsWording.text("newProjectModal.cancel")}
           </Button>
           <Button type="submit" loading={create.isPending}>
-            Create position
+            {positionsWording.text("newProjectModal.createPosition")}
           </Button>
         </>
       }
@@ -314,7 +314,7 @@ export function NewProjectModal({
 
       {/* Picking a template only fills the title: creation seeds the brief from the title on the
           server, through the same keyword match a typed one gets, so no id travels with the form. */}
-      <Field label="Position" error={fieldErrors.positionTitle}>
+      <Field label={positionsWording.text("newProjectModal.position")} error={fieldErrors.positionTitle}>
         <RoleTitleCombobox
           value={positionTitle}
           templates={templates}
@@ -327,10 +327,10 @@ export function NewProjectModal({
 
       <div className="mb-4">
         <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-          Project type
+          {positionsWording.text("newProjectModal.projectType")}
         </span>
         <ChoiceCardGroup
-          label="Project type"
+          label={positionsWording.text("newProjectModal.projectType")}
           options={PROJECT_TYPE_OPTIONS}
           value={projectType}
           onChange={handleProjectTypeChange}
@@ -338,10 +338,10 @@ export function NewProjectModal({
         />
       </div>
 
-      <div className={TIMELINE_HEADING}>Timeline</div>
+      <div className={TIMELINE_HEADING}>{positionsWording.text("newProjectModal.timeline")}</div>
 
       <Field
-        label="Project start date"
+        label={positionsWording.text("newProjectModal.projectStartDate")}
         hint={positionsWording.text("newProjectModal.defaultsToTodayEditIf")}
         error={fieldErrors.startDate}
       >
@@ -350,7 +350,7 @@ export function NewProjectModal({
 
       {!isMapping && (
         <Field
-          label="Mapping target date"
+          label={positionsWording.text("newProjectModal.mappingTargetDate")}
           hint={positionsWording.text("newProjectModal.whenShouldTheUniverseBe")}
           error={fieldErrors.mappingTargetDate}
         >
@@ -364,7 +364,7 @@ export function NewProjectModal({
       )}
 
       <Field
-        label={isMapping ? "Map delivery date" : "Shortlist delivery date"}
+        label={isMapping ? positionsWording.text("newProjectModal.mapDeliveryDate") : positionsWording.text("newProjectModal.shortlistDeliveryDate")}
         hint={
           isMapping
             ? positionsWording.text("newProjectModal.whenDoesTheExpectThe", { unitLower: vocabulary.unitLower })
@@ -378,11 +378,18 @@ export function NewProjectModal({
       </Field>
 
       {showSummary && isMapping && (
-        <Notice title="Target">
+        <Notice title={positionsWording.text("newProjectModal.target")}>
           <div className="text-[13.5px] font-semibold text-u-text">
-            Map delivery: {formatDate(deliveryDate)} · Starting {formatDate(startDate)}
+            {positionsWording.text("newProjectModal.mapDeliveryDateStartingDate2", {
+              date: formatDate(deliveryDate),
+              date2: formatDate(startDate),
+            })}
           </div>
-          <div className="mt-0.5 font-mono text-meta text-u-text2">{windowDays} days from start</div>
+          <div className="mt-0.5 font-mono text-meta text-u-text2">
+            {positionsWording.text("newProjectModal.windowDaysDaysFromStart", {
+              windowDays,
+            })}
+          </div>
         </Notice>
       )}
 

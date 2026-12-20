@@ -3,6 +3,7 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
 import { STEP_PARAM, type PositionStep } from "../lib/steps";
 import { Eyebrow, StatusBadge } from "./BriefFields";
+import { briefWording } from "../wording";
 
 export interface ReviewField {
   label: string;
@@ -37,13 +38,13 @@ export function ReviewCard({
       <div className="flex flex-wrap items-center gap-2">
         <Icon d={step.icon} size={14} className="flex-none text-u-text2" />
         <span className="type-heading text-u-text">{step.name}</span>
-        <StatusBadge tone={done ? "complete" : "attention"}>{done ? "Complete" : "Needs attention"}</StatusBadge>
+        <StatusBadge tone={done ? "complete" : "attention"}>{done ? briefWording.text("reviewCard.complete") : briefWording.text("reviewCard.needsAttention")}</StatusBadge>
         {canEdit && (
           <Link
             to={{ search: `?${STEP_PARAM}=${step.key}` }}
             className="ms-auto inline-flex items-center gap-1.5 text-note font-medium text-u-accent hover:underline"
           >
-            Edit section
+            {briefWording.text("reviewCard.editSection")}
             <Icon d={ICONS.pencil} size={12} />
           </Link>
         )}

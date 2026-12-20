@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import type { OnChangeFn, PaginationState } from "@tanstack/react-table";
 import { Avatar } from "../../../components/ui";
 import { DataGrid } from "../../../components/ui/DataGrid";
@@ -7,7 +8,7 @@ import type { GridSort } from "../../../lib/useGridSort";
 import type { TeamMember } from "../api/types";
 import {
   PROJECT_TEAM_COLUMN_PINNING,
-  projectTeamColumns,
+  projectTeamColumnsOf,
   projectTeamTableFeatures,
   staffRoleOf,
   TeamSeatManageControl,
@@ -41,9 +42,10 @@ export function ProjectTeamTable({
   pagination: PaginationState;
   onPaginationChange: OnChangeFn<PaginationState>;
 }) {
+  const columns = useMemo(projectTeamColumnsOf, []);
   const table = useDataGridTable<typeof projectTeamTableFeatures, TeamMember, ProjectTeamSortField>({
     features: projectTeamTableFeatures,
-    columns: projectTeamColumns,
+    columns,
     data: staff,
     getRowId: (member) => member.memberId,
     pinning: PROJECT_TEAM_COLUMN_PINNING,
@@ -59,7 +61,7 @@ export function ProjectTeamTable({
   return (
     <DataGrid
       table={table}
-      label="Project team"
+      label={positionsWording.text("projectTeamTable.projectTeam")}
       fit="content"
       layout={layout}
       onLayoutChange={onLayoutChange}
@@ -81,7 +83,9 @@ function TeamSeatCard({ member, meta }: { member: TeamMember; meta: ProjectTeamT
         <div className="min-w-0 flex-1">
           <div className="truncate text-[13.5px] font-medium">{member.fullName}</div>
           {member.userId === meta.viewerUserId && (
-            <div className="mt-0.5 font-mono text-[11px] text-u-text3">You</div>
+            <div className="mt-0.5 font-mono text-[11px] text-u-text3">
+              {positionsWording.text("projectTeamTable.you")}
+            </div>
           )}
         </div>
         <TeamSeatManageControl member={member} meta={meta} />

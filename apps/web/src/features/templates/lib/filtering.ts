@@ -1,5 +1,6 @@
 import type { TemplateOrigin, TemplateOverview, TemplateScope } from "../api/types";
 import { DISCIPLINE_LABELS } from "./labels";
+import { templatesWording } from "../wording";
 
 const WORKSPACE_STATUS_ORDER: TemplateOrigin[] = ["OWN", "CUSTOMISED", "LIBRARY", "HIDDEN"];
 
@@ -17,9 +18,9 @@ export function statusRank(scope: TemplateScope, template: TemplateOverview): nu
 
 export function toggleLabelOf(scope: TemplateScope, template: TemplateOverview): string | null {
   if (template.fallback) return null;
-  if (scope === "library") return template.active ? "Archive" : "Restore";
-  if (template.origin === "LIBRARY") return "Hide";
-  if (template.origin === "HIDDEN") return "Show";
+  if (scope === "library") return template.active ? templatesWording.text("filtering.archive") : templatesWording.text("filtering.restore");
+  if (template.origin === "LIBRARY") return templatesWording.text("filtering.hide");
+  if (template.origin === "HIDDEN") return templatesWording.text("filtering.show");
   return null;
 }
 

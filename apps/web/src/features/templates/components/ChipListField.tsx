@@ -9,6 +9,7 @@ const LABEL = "mb-1.5 block font-mono text-[10px] font-semibold uppercase tracki
 /** Short texts as removable chips, with an input that adds one — keywords, responsibilities, seats. */
 export function ChipListField({
   label,
+  addLabel,
   values,
   placeholder,
   hint,
@@ -18,6 +19,8 @@ export function ChipListField({
   onChange,
 }: {
   label: string;
+  /** The input's accessible name: "Add to match keywords". */
+  addLabel: string;
   values: string[];
   placeholder: string;
   hint?: string;
@@ -57,7 +60,7 @@ export function ChipListField({
               >
                 {value}
                 <RemoveRowButton
-                  label={`Remove ${value}`}
+                  label={templatesWording.text("chipListField.removeValue", { value })}
                   onClick={() => onChange(values.filter((_, i) => i !== index))}
                 />
               </span>
@@ -68,7 +71,7 @@ export function ChipListField({
           <div className={cn("flex gap-2", values.length > 0 && "mt-3")}>
             <Input
               value={draft}
-              aria-label={`Add to ${label.toLowerCase()}`}
+              aria-label={addLabel}
               placeholder={placeholder}
               maxLength={maxLength}
               onChange={(event) => {
@@ -83,7 +86,7 @@ export function ChipListField({
               }}
             />
             <AddRowButton onClick={add} className="flex-none">
-              + Add
+              {templatesWording.text("chipListField.add")}
             </AddRowButton>
           </div>
         )}

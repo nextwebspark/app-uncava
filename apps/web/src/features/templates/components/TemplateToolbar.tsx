@@ -5,12 +5,11 @@ import { ColumnPicker, type HideableColumn } from "../../../components/ui/Column
 import { Popover } from "../../../components/ui/Popover";
 import type { TemplateScope } from "../api/types";
 import { TEMPLATE_COLUMN_VISIBILITY } from "../lib/templateColumns";
+import { templatesWording } from "../wording";
 
 const SCOPE_NOTES: Record<TemplateScope, string> = {
-  library:
-    "Changes here reach every workspace that hasn't customised the template. Workspaces with their own copy keep it and are told the library moved on. Mandates already drafted never change.",
-  workspace:
-    "Your firm starts from the Uncava library. Edit any template to make it your own — library updates stop reaching your copy until you reset it. Mandates already drafted never change.",
+  get library() { return templatesWording.text("templateToolbar.changesHereReachEveryWorkspace"); },
+  get workspace() { return templatesWording.text("templateToolbar.yourFirmStartsFromThe"); },
 };
 
 const TOOLBAR_BUTTON =
@@ -53,8 +52,8 @@ export function TemplateToolbar({
         <input
           value={query}
           onChange={(event) => onQuery(event.target.value)}
-          placeholder="Search templates..."
-          aria-label="Search templates"
+          placeholder={templatesWording.text("templateToolbar.searchTemplates")}
+          aria-label={templatesWording.text("templateToolbar.searchTemplates2")}
           className="w-full bg-transparent font-sans text-[13px] text-u-text outline-none placeholder:text-u-text3"
         />
       </label>
@@ -65,7 +64,7 @@ export function TemplateToolbar({
         <Popover
           align="right"
           width={320}
-          label="About this list"
+          label={templatesWording.text("templateToolbar.aboutThisList")}
           triggerClassName="grid size-9 place-items-center rounded-[6px] text-u-text3 transition hover:bg-u-surface hover:text-u-text"
           trigger={() => <Icon d={ICONS.info} size={15} />}
         >
@@ -85,15 +84,15 @@ export function TemplateToolbar({
 
         <button type="button" onClick={onImport} className={TOOLBAR_BUTTON}>
           <Icon d={ICONS.importInto} size={14} className="flex-none" />
-          Import
+          {templatesWording.text("templateToolbar.import")}
         </button>
         <button type="button" onClick={onExport} disabled={exporting} className={TOOLBAR_BUTTON}>
           <Icon d={ICONS.exportOut} size={14} className="flex-none" />
-          Export
+          {templatesWording.text("templateToolbar.export")}
         </button>
         <button type="button" onClick={onNew} className={TOOLBAR_BUTTON}>
           <Icon d={ICONS.plus} size={14} className="flex-none" />
-          New template
+          {templatesWording.text("templateToolbar.newTemplate")}
         </button>
       </div>
     </div>

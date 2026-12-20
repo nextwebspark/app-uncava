@@ -2,6 +2,7 @@ import { useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, 
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
 import { formatNumber } from "../../../lib/language/format";
+import { briefWording } from "../wording";
 
 /**
  * The brief's field kit, in the UNCAVA palette (`u-*` tokens only). The screen draws a field as a
@@ -164,7 +165,7 @@ export function withRecorded<T extends string>(
   labelOf: (value: T) => string,
 ): ChipOption<T>[] {
   if (value === null || options.some((option) => option.value === value)) return [...options];
-  return [...options, { value, label: `${labelOf(value)} (as recorded)` }];
+  return [...options, { value, label: briefWording.text("briefFields.labelAsRecorded", { label: labelOf(value) }) }];
 }
 
 /** The grey dot that removes one item of a list. */
@@ -206,7 +207,7 @@ export function TokenChip({
     <span className="inline-flex items-center gap-2 rounded-[6px] bg-u-raised py-1.5 pe-2 ps-3 text-note font-medium text-u-text">
       {label}
       {marker}
-      <RemoveDot label={`Remove ${label}`} onClick={onRemove} />
+      <RemoveDot label={briefWording.text("briefFields.removeLabel", { label })} onClick={onRemove} />
     </span>
   );
 }

@@ -39,7 +39,6 @@ const LABEL = "font-mono text-[10px] font-semibold uppercase tracking-[0.12em] t
 
 const LINK = "rounded-[4px] text-u-accent underline transition hover:brightness-110 disabled:opacity-50";
 
-
 /**
  * Failures the sample file is an answer to. Everything else — a refused seat, a name already taken —
  * is about this mandate rather than the shape of the file, and offering a download there is noise.

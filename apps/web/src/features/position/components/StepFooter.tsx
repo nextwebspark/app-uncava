@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { POSITION_STEPS, STEP_PARAM, stepIndexOf, type StepKey } from "../lib/steps";
 import { BriefButton, OUTLINE_LINK_CLASS } from "./BriefFields";
+import { briefWording } from "../wording";
 
 /**
  * The step before and after at the foot of every step; once published, the last offers the market instead. It only
@@ -25,7 +26,7 @@ export function StepFooter({
       {previous ? (
         <Link to={{ search: `?${STEP_PARAM}=${previous.key}` }} className={OUTLINE_LINK_CLASS}>
           <Icon d={ICONS.arrowLeft} size={14} className="flex-none" />
-          Back to {previous.name}
+          {briefWording.text("stepFooter.backToName", { name: previous.name })}
         </Link>
       ) : (
         <span />
@@ -33,11 +34,13 @@ export function StepFooter({
 
       {next ? (
         <Link to={{ search: `?${STEP_PARAM}=${next.key}` }} className={OUTLINE_LINK_CLASS}>
-          Next: {next.name}
+          {briefWording.text("stepFooter.next", { step: next.name })}
           <Icon d={ICONS.arrowRight} size={14} className="flex-none" />
         </Link>
       ) : (
-        published && <BriefButton onClick={onGoToStrategy}>Move to Strategy</BriefButton>
+        published && <BriefButton onClick={onGoToStrategy}>
+          {briefWording.text("stepFooter.moveToStrategy")}
+        </BriefButton>
       )}
     </div>
   );

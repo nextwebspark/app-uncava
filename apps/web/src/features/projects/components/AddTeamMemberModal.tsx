@@ -53,7 +53,7 @@ export function AddTeamMemberModal({ project, onClose }: { project: Project; onC
   const addable = directory.filter((person) => !staffed.has(person.memberId));
 
   return (
-    <Modal open onClose={onClose} title="Add team member" className="md:w-[480px]">
+    <Modal open onClose={onClose} title={positionsWording.text("common.addTeamMember")} className="md:w-[480px]">
       <p className="-mt-3 mb-4 font-mono text-xs text-u-text3">
         {positionsWording.text("addTeamMemberModal.pickFromTheFirmDirectory")}
       </p>
@@ -71,11 +71,11 @@ export function AddTeamMemberModal({ project, onClose }: { project: Project; onC
                 <div className="min-w-0 flex-1">
                   <div className="text-[13px] font-medium">{person.fullName}</div>
                   <div className="truncate font-mono text-[11px] text-u-text3">
-                    Joins as {ROLE_STYLES[role].label}
+                    {positionsWording.text("addTeamMemberModal.joinsAsLabel", { label: ROLE_STYLES[role].label })}
                   </div>
                 </div>
                 <Select
-                  aria-label={`Role for ${person.fullName}`}
+                  aria-label={positionsWording.text("addTeamMemberModal.roleForFullName", { fullName: person.fullName })}
                   value={role}
                   onChange={(event) =>
                     setRoleFor((current) => ({
@@ -99,7 +99,7 @@ export function AddTeamMemberModal({ project, onClose }: { project: Project; onC
                   disabled={add.isPending}
                   onClick={() => add.mutate(person.memberId)}
                 >
-                  Add
+                  {positionsWording.text("addTeamMemberModal.add")}
                 </Button>
               </div>
             );
@@ -113,7 +113,7 @@ export function AddTeamMemberModal({ project, onClose }: { project: Project; onC
 
       <div className="mt-[18px] flex justify-end">
         <Button variant="secondary" onClick={onClose}>
-          Done
+          {positionsWording.text("addTeamMemberModal.done")}
         </Button>
       </div>
     </Modal>

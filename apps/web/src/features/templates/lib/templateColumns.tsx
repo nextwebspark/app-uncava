@@ -19,6 +19,7 @@ import { TemplateActions } from "../components/TemplateActions";
 import { LibraryUpdatedPill, TemplateBadge } from "../components/TemplateBadge";
 import { reviserOf, statusRank } from "./filtering";
 import { DISCIPLINE_LABELS, DISCIPLINES } from "./labels";
+import { templatesWording } from "../wording";
 
 interface TemplateTableMeta {
   isToggling: boolean;
@@ -39,7 +40,7 @@ function columnsFor(scope: TemplateScope) {
   return helper.columns([
     helper.accessor("title", {
       id: "title",
-      header: "Template",
+      header: templatesWording.text("templateColumns.template"),
       enableHiding: false,
       meta: { share: 24, min: 220 },
       sortFn: (a, b) => compareText(a.original.title, b.original.title),
@@ -56,7 +57,7 @@ function columnsFor(scope: TemplateScope) {
 
     helper.accessor("discipline", {
       id: "discipline",
-      header: "Discipline",
+      header: templatesWording.text("templateColumns.discipline"),
       meta: { share: 0, min: 120 },
       sortFn: (a, b) =>
         compareNumber(DISCIPLINES.indexOf(a.original.discipline), DISCIPLINES.indexOf(b.original.discipline)),
@@ -65,7 +66,7 @@ function columnsFor(scope: TemplateScope) {
 
     helper.accessor("seniority", {
       id: "seniority",
-      header: "Seniority",
+      header: templatesWording.text("templateColumns.seniority"),
       meta: { share: 0, min: 112 },
       // Tiers are a ladder, not an alphabet: Board sits above C-suite.
       sortFn: (a, b) =>
@@ -75,7 +76,7 @@ function columnsFor(scope: TemplateScope) {
 
     helper.display({
       id: "status",
-      header: "Status",
+      header: templatesWording.text("templateColumns.status"),
       // "Customised" beside "Library updated" is the widest pairing.
       meta: { share: 0, min: 216 },
       sortFn: (a, b) => compareNumber(statusRank(scope, a.original), statusRank(scope, b.original)),
@@ -89,7 +90,7 @@ function columnsFor(scope: TemplateScope) {
 
     helper.accessor("summary", {
       id: "summary",
-      header: "Summary",
+      header: templatesWording.text("templateColumns.summary"),
       enableSorting: false,
       meta: { share: 30, min: 220 },
       cell: (info) => <DataGridCell value={info.getValue()} muted />,
@@ -97,7 +98,7 @@ function columnsFor(scope: TemplateScope) {
 
     helper.accessor("keywords", {
       id: "keywords",
-      header: "Match keywords",
+      header: templatesWording.text("common.matchKeywords"),
       meta: { share: 18, min: 180 },
       sortFn: (a, b) => compareNumber(a.original.keywords.length, b.original.keywords.length),
       cell: (info) => <DataGridCell value={joined(info.getValue())} muted />,
@@ -107,7 +108,7 @@ function columnsFor(scope: TemplateScope) {
       ? [
           helper.accessor("customisedByWorkspaces", {
             id: "copies",
-            header: "Firm copies",
+            header: templatesWording.text("templateColumns.firmCopies"),
             meta: { share: 0, min: 112 },
             sortFn: (a, b) =>
               compareNumber(a.original.customisedByWorkspaces, b.original.customisedByWorkspaces),
@@ -118,7 +119,7 @@ function columnsFor(scope: TemplateScope) {
 
     helper.accessor("revisedAt", {
       id: "revised",
-      header: "Last revised",
+      header: templatesWording.text("templateColumns.lastRevised"),
       meta: { share: 0, min: 120 },
       sortFn: (a, b) => compareDate(a.original.revisedAt, b.original.revisedAt),
       cell: (info) => <DataGridCell value={formatInstantDate(info.getValue())} muted />,
@@ -126,7 +127,7 @@ function columnsFor(scope: TemplateScope) {
 
     helper.accessor("revisedByName", {
       id: "revisedBy",
-      header: "Revised by",
+      header: templatesWording.text("common.revisedBy"),
       meta: { share: 0, min: 150 },
       sortFn: (a, b) => compareText(reviserOf(scope, a.original), reviserOf(scope, b.original)),
       cell: (info) => <DataGridCell value={reviserOf(scope, info.row.original)} muted />,
@@ -150,10 +151,12 @@ function columnsFor(scope: TemplateScope) {
   ]);
 }
 
-export const TEMPLATE_COLUMNS = {
-  library: columnsFor("library"),
-  workspace: columnsFor("workspace"),
-};
+const builtColumns: Partial<Record<TemplateScope, ReturnType<typeof columnsFor>>> = {};
+
+/** Built on first use, once the reader's language has loaded, and kept so a grid sees one column list. */
+export function templateColumnsOf(scope: TemplateScope) {
+  return (builtColumns[scope] ??= columnsFor(scope));
+}
 
 const WORKSPACE_TEMPLATE_SORT_FIELDS = [
   "title",

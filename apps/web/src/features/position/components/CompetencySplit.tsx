@@ -1,5 +1,6 @@
 import { cn } from "../../../lib/cn";
 import { BriefPanel, FigureInput } from "./BriefFields";
+import { briefWording } from "../wording";
 
 /**
  * How the assessment divides between the two panels. One number is stored — the technical share —
@@ -17,10 +18,10 @@ export function CompetencySplit({
   return (
     <div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ShareCard tone="accent" label="Technical" share={technicalShare} onChange={onChange} />
+        <ShareCard tone="accent" label={briefWording.text("competencySplit.technical")} share={technicalShare} onChange={onChange} />
         <ShareCard
           tone="signal"
-          label="Behavioural"
+          label={briefWording.text("competencySplit.behavioural")}
           share={behaviouralShare}
           onChange={(share) => onChange(100 - share)}
         />
@@ -54,7 +55,7 @@ function ShareCard({
         <FigureInput
           max={100}
           value={share}
-          aria-label={`${label} share`}
+          aria-label={briefWording.text("competencySplit.labelShare", { label })}
           onChange={(value) => onChange(value ?? 0)}
           className="w-[4.5ch] border-transparent focus:border-u-accent"
         />

@@ -3,6 +3,7 @@ import type { BenefitFrequency } from "../../position/api/types";
 import { AddRowButton, InlineInput, RemoveRowButton } from "./fields";
 import { BENEFIT_FREQUENCY_LABELS } from "../../position/lib/labels";
 import type { DraftBenefit } from "../lib/templateDraft";
+import { templatesWording } from "../wording";
 
 const MAX_BENEFITS = 20;
 
@@ -20,21 +21,21 @@ export function BenefitLines({
   return (
     <div>
       <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-        Benefits &amp; allowances — lines only, the amount is each mandate&apos;s
+        {templatesWording.text("benefitLines.benefitsAllowancesLinesOnlyThe")}
       </span>
       <div className="rounded-[10px] border border-u-border bg-u-surface px-3.5 pb-3 pt-1">
         {benefits.map((benefit, index) => (
           <div key={benefit.id} className="flex items-center gap-2.5 border-b border-u-border py-2">
             <InlineInput
               value={benefit.name}
-              aria-label={`Benefit ${index + 1} name`}
+              aria-label={templatesWording.text("benefitLines.benefitIndexName", { index: index + 1 })}
               maxLength={120}
               onChange={(event) => patch(benefit.id, { name: event.target.value })}
               className="min-w-0 flex-1 font-sans"
             />
             <Select
               value={benefit.frequency}
-              aria-label={`Benefit ${index + 1} frequency`}
+              aria-label={templatesWording.text("benefitLines.benefitIndexFrequency", { index: index + 1 })}
               onChange={(event) => patch(benefit.id, { frequency: event.target.value as BenefitFrequency })}
               className="w-[120px] flex-none !bg-u-raised !py-1.5"
             >
@@ -45,7 +46,7 @@ export function BenefitLines({
               ))}
             </Select>
             <RemoveRowButton
-              label={`Remove benefit ${index + 1}`}
+              label={templatesWording.text("benefitLines.removeBenefitIndex", { index: index + 1 })}
               onClick={() => onChange(benefits.filter((row) => row.id !== benefit.id))}
             />
           </div>
@@ -53,11 +54,11 @@ export function BenefitLines({
         {benefits.length < MAX_BENEFITS && (
           <AddRowButton
             onClick={() =>
-              onChange([...benefits, { id: crypto.randomUUID(), name: "New allowance", frequency: "MONTHLY" }])
+              onChange([...benefits, { id: crypto.randomUUID(), name: templatesWording.text("benefitLines.newAllowance"), frequency: "MONTHLY" }])
             }
             className="mt-2.5 w-full"
           >
-            + Add benefit
+            {templatesWording.text("benefitLines.addBenefit")}
           </AddRowButton>
         )}
       </div>

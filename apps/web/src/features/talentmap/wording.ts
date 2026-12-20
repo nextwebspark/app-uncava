@@ -110,7 +110,7 @@ export const talentMapWording = defineWording(
     },
     "talentMapFeatures.hoverLabel": {
       kind: "control",
-      area: "Talent map features",
+      area: "Talent map globe",
       text: "{company} · {count, plural, one {# exec} other {# execs}}",
     },
   },

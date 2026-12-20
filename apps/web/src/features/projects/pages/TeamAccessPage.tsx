@@ -23,13 +23,12 @@ import { ProjectRoleLegend } from "../components/ProjectRoleChips";
 import { ProjectTeamTable } from "../components/ProjectTeamTable";
 import {
   PROJECT_TEAM_SORT_FIELDS,
-  projectTeamColumns,
+  projectTeamColumnsOf,
   type ProjectTeamSortField,
   type ProjectTeamTableMeta,
 } from "../lib/projectTeamColumns";
 import { positionsWording } from "../wording";
 
-const PROJECT_TEAM_LAYOUT_COLUMNS = layoutColumnsOf(projectTeamColumns);
 
 const DEFAULT_PROJECT_TEAM_SORT = { field: "roles", direction: "asc" } as const;
 
@@ -55,7 +54,8 @@ export function TeamAccessPage() {
     PROJECT_TEAM_SORT_FIELDS,
     DEFAULT_PROJECT_TEAM_SORT,
   );
-  const [layout, setLayout] = useGridLayout("projectTeam", PROJECT_TEAM_LAYOUT_COLUMNS);
+  const projectTeamLayoutColumns = useMemo(() => layoutColumnsOf(projectTeamColumnsOf()), []);
+  const [layout, setLayout] = useGridLayout("projectTeam", projectTeamLayoutColumns);
   const paging = useGridPaging();
   const { reset: resetPage, clampTo } = paging;
   useEffect(() => {
@@ -159,7 +159,7 @@ export function TeamAccessPage() {
     <>
       <div className="animate-fade-up">
         <PageHeader
-          title="Team & access"
+          title={positionsWording.text("teamAccessPage.teamAccess")}
           subtitle={staff.length === 1
             ? positionsWording.text("teamAccessPage.whoWorksThisMandateOneMember", { count: staff.length })
             : positionsWording.text("teamAccessPage.whoWorksThisMandateMembers", { count: staff.length })}
@@ -171,7 +171,7 @@ export function TeamAccessPage() {
                 className="inline-flex items-center gap-[7px] rounded-lg border border-u-accent-solid bg-u-accent-solid px-[13px] py-[7px] text-[13px] font-semibold text-white hover:brightness-105"
               >
                 <Icon d={ICONS.plus} size={14} />
-                Add team member
+                {positionsWording.text("common.addTeamMember")}
               </button>
             )
           }
@@ -228,7 +228,7 @@ export function TeamAccessPage() {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-u-accent-solid bg-u-accent-solid px-3 py-1.5 text-[12.5px] font-semibold text-white hover:brightness-105"
               >
                 <Icon d={ICONS.plus} size={14} />
-                Add contact
+                {positionsWording.text("teamAccessPage.addContact")}
               </button>
             )}
           </div>
@@ -258,10 +258,15 @@ export function TeamAccessPage() {
         open={pendingRemoval !== null}
         title={
           pendingRemoval?.userId === user?.id
-            ? `Remove yourself from ${project.positionTitle}?`
-            : `Remove ${pendingRemoval?.fullName} from ${project.positionTitle}?`
+            ? positionsWording.text("teamAccessPage.removeYourselfFromPositionTitle", {
+              positionTitle: project.positionTitle,
+            })
+            : positionsWording.text("teamAccessPage.removeFullNameFromPositionTitle", {
+              fullName: pendingRemoval?.fullName,
+              positionTitle: project.positionTitle,
+            })
         }
-        confirmLabel="Remove"
+        confirmLabel={positionsWording.text("teamAccessPage.remove")}
         pending={remove.isPending}
         onConfirm={() => pendingRemoval && remove.mutate(pendingRemoval)}
         onClose={() => setPendingRemoval(null)}
@@ -278,8 +283,11 @@ export function TeamAccessPage() {
       </ConfirmDialog>
       <ConfirmDialog
         open={pendingDetach !== null}
-        title={`Remove ${pendingDetach?.fullName} from ${project.positionTitle}?`}
-        confirmLabel="Remove"
+        title={positionsWording.text("teamAccessPage.removeFullNameFromPositionTitle", {
+          fullName: pendingDetach?.fullName,
+          positionTitle: project.positionTitle,
+        })}
+        confirmLabel={positionsWording.text("teamAccessPage.remove")}
         pending={detach.isPending}
         onConfirm={() => pendingDetach && detach.mutate(pendingDetach.representativeId)}
         onClose={() => setPendingDetach(null)}
@@ -317,8 +325,14 @@ function PermissionBanner({ canManage }: { canManage: boolean }) {
 }
 
 const CONTACT_BADGE: Record<AttachedRepresentative["status"], { label: string; className: string }> = {
-  ACTIVE: { label: "Active", className: "text-u-direct bg-u-direct-tint" },
-  INVITED: { label: "Invite sent", className: "text-u-accent bg-u-accent-tint" },
+  ACTIVE: {
+    get label() { return positionsWording.text("teamAccessPage.active"); },
+    className: "text-u-direct bg-u-direct-tint",
+  },
+  INVITED: {
+    get label() { return positionsWording.text("common.inviteSent"); },
+    className: "text-u-accent bg-u-accent-tint",
+  },
 };
 
 function ContactRow({
@@ -350,8 +364,8 @@ function ContactRow({
       {canRemove && (
         <button
           type="button"
-          title="Remove contact"
-          aria-label={`Remove ${contact.fullName}`}
+          title={positionsWording.text("teamAccessPage.removeContact")}
+          aria-label={positionsWording.text("common.removeFullName", { fullName: contact.fullName })}
           disabled={removing}
           onClick={onRemove}
           className="rounded-md p-2.5 text-u-text3 hover:bg-u-offlimits-tint hover:text-u-offlimits disabled:opacity-50 lg:p-1.5"

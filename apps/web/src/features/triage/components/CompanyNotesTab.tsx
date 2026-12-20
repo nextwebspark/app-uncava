@@ -18,8 +18,8 @@ const PLACEHOLDERS: Record<CompanyNoteKind, string> = {
   get call() { return companiesWording.text("companyNotesTab.whoYouSpokeToThere"); },
   get meeting() { return companiesWording.text("companyNotesTab.whereYouMetWhatCame"); },
   get email() { return companiesWording.text("companyNotesTab.whatWasSentOrReceived"); },
-  get linkedin() { return companiesWording.text("companyNotesTab.whatWasExchangedWithThe"); },
-  get whatsapp() { return companiesWording.text("companyNotesTab.whatWasExchangedWithTheCompany"); },
+  get linkedin() { return companiesWording.text("companyNotesTab.whatWasExchangedOnLinkedIn"); },
+  get whatsapp() { return companiesWording.text("companyNotesTab.whatWasExchangedOnWhatsApp"); },
 };
 
 /**
