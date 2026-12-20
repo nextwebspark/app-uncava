@@ -114,25 +114,27 @@ export function SignupVerifyStepPage() {
           </svg>
         </div>
 
-        <h1 className="text-[19px] font-semibold leading-tight">Confirm your email</h1>
+        <h1 className="text-[19px] font-semibold leading-tight">
+          {signInWording.text("signupVerifyStepPage.confirmYourEmail")}
+        </h1>
         <p className="mb-6 mt-1 font-mono text-xs text-u-text3">
           {signInWording.text("signupVerifyStepPage.stepTwoCheckYourInbox")}
         </p>
 
         <p className="mb-2 text-sm text-u-text2">
-          We sent a link to <span className="font-medium text-u-text">{user?.email}</span>. Open it and
-          you will be signed in and brought straight to the next step — here, or in whichever browser
-          opens the link.
+          {signInWording.rich("signupVerifyStepPage.weSentALinkTo", { email: user?.email ?? "" }, {
+            span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
+          })}
         </p>
         <p className="mb-6 text-note text-u-text3">
-          Wrong address?{" "}
+          {signInWording.text("signupVerifyStepPage.wrongAddress")}{" "}
           <button
             type="button"
             onClick={handleChangeEmail}
             disabled={leaving}
             className="font-medium text-u-accent hover:underline disabled:opacity-60"
           >
-            {leaving ? "Signing out…" : "Change email"}
+            {leaving ? signInWording.text("signupVerifyStepPage.signingOut") : signInWording.text("signupVerifyStepPage.changeEmail")}
           </button>
         </p>
 
@@ -160,15 +162,15 @@ export function SignupVerifyStepPage() {
 
         <div className="flex flex-col gap-2">
           <Button onClick={handleCheck} disabled={checking}>
-            {checking ? "Checking…" : "I've confirmed it"}
+            {checking ? signInWording.text("signupVerifyStepPage.checking") : signInWording.text("signupVerifyStepPage.iveConfirmedIt")}
           </Button>
 
           <Button variant="ghost" onClick={handleResend} disabled={resending || cooldown > 0}>
-            {resending ? "Sending…" : cooldown > 0 ? `Resend again in ${cooldown}s` : "Resend the link"}
+            {resending ? signInWording.text("signupVerifyStepPage.sending") : cooldown > 0 ? signInWording.text("signupVerifyStepPage.resendAgainInCooldownS", { cooldown }) : signInWording.text("signupVerifyStepPage.resendTheLink")}
           </Button>
 
           <Button variant="ghost" onClick={signOut}>
-            Sign out
+            {signInWording.text("common.signOut")}
           </Button>
         </div>
       </Card>

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { AppIcon, LinesSkeleton } from "../../../components/ui";
+import { docsWording } from "../wording";
 
 const McpGuide = lazy(() => import("../components/McpGuide"));
 
@@ -16,7 +17,9 @@ export function McpGuidePage() {
               Uncava
             </span>
           </Link>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-u-text3">Docs</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-u-text3">
+            {docsWording.text("mcpGuidePage.docs")}
+          </span>
         </div>
       </header>
       <main className="mx-auto max-w-[820px] px-4 py-10">

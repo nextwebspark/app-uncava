@@ -11,15 +11,19 @@ import { GuideMarkdown } from "../../docs/components/GuideMarkdown";
 import { articlesForPage, HELP_ARTICLES, searchArticles, type HelpArticle } from "../lib/articles";
 import type { HelpSection } from "../lib/helpSection";
 import { markWhatsNewSeen, WHATS_NEW } from "../lib/whatsNew";
+import { helpWording } from "../wording";
 
 /** How many further articles show before "Show more" opens the rest, so the panel scans at a glance. */
 const ARTICLES_SHOWN = 4;
 
 const SHORTCUTS: { keys: string; does: string }[] = [
   { keys: "?", does: "Open Help" },
-  { keys: "Esc", does: "Close a menu, dialog or panel" },
-  { keys: "⌘ Enter / Ctrl Enter", does: "Save or send, in most forms" },
-  { keys: "↑ ↓", does: "Move through the workspace and account menus" },
+  {
+    get keys() { return helpWording.text("helpPanel.esc"); },
+    get does() { return helpWording.text("helpPanel.closeAMenuDialogOr"); },
+  },
+  { keys: "⌘ Enter / Ctrl Enter", get does() { return helpWording.text("helpPanel.saveOrSendInMost"); } },
+  { keys: "↑ ↓", get does() { return helpWording.text("helpPanel.moveThroughTheWorkspaceAnd"); } },
 ];
 
 /** Help for the page you're on, the articles, what's new, shortcuts and a way to reach us — in one panel. */
@@ -81,7 +85,7 @@ export default function HelpPanel({
   };
 
   return (
-    <Drawer open onClose={onClose} label="Help">
+    <Drawer open onClose={onClose} label={helpWording.text("common.help")}>
       <PanelCloseButton onClose={onClose} />
       <div className="border-b border-u-border px-5 pb-4 pt-5">
         {article ? (
@@ -92,7 +96,7 @@ export default function HelpPanel({
               className="mb-1 inline-flex items-center gap-1 rounded text-note text-u-accent hover:underline"
             >
               <Icon d={ICONS.arrowLeft} size={13} />
-              Help
+              {helpWording.text("common.help")}
             </button>
             <h2 ref={articleTitleRef} tabIndex={-1} className="pr-8 text-subhead font-semibold outline-none">
               {article.title}
@@ -100,15 +104,15 @@ export default function HelpPanel({
           </>
         ) : (
           <>
-            <h2 className="text-subhead font-semibold">Help</h2>
+            <h2 className="text-subhead font-semibold">{helpWording.text("common.help")}</h2>
             <div className="mt-3">
               <Input
                 ref={searchRef}
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search help"
-                aria-label="Search help"
+                placeholder={helpWording.text("helpPanel.searchHelp")}
+                aria-label={helpWording.text("helpPanel.searchHelp")}
               />
             </div>
           </>
@@ -121,10 +125,12 @@ export default function HelpPanel({
             <GuideMarkdown markdown={article.body ?? ""} onNavigate={onClose} />
           </div>
         ) : query.trim() ? (
-          <Section title={results.length ? "Results" : "Nothing found"}>
+          <Section title={results.length ? helpWording.text("helpPanel.results") : helpWording.text("helpPanel.nothingFound")}>
             {results.length === 0 ? (
               <p className="text-note text-u-text3">
-                Try other words, or <SupportLink className="text-u-accent hover:underline">ask Uncava support</SupportLink>.
+                {helpWording.rich("helpPanel.tryOtherWordsOrLink", {}, {
+                  link: (chunks) => <SupportLink className="text-u-accent hover:underline">{chunks}</SupportLink>,
+                })}
               </p>
             ) : (
               <ArticleList articles={results} onOpen={openArticle} />
@@ -133,11 +139,11 @@ export default function HelpPanel({
         ) : (
           <>
             {forThisPage.length > 0 && (
-              <Section title="Help for this page">
+              <Section title={helpWording.text("helpPanel.helpForThisPage")}>
                 <ArticleList articles={forThisPage} onOpen={openArticle} />
               </Section>
             )}
-            <Section title={forThisPage.length > 0 ? "More articles" : "Articles"}>
+            <Section title={forThisPage.length > 0 ? helpWording.text("helpPanel.moreArticles") : helpWording.text("helpPanel.articles")}>
               <ArticleList articles={allArticles ? others : others.slice(0, ARTICLES_SHOWN)} onOpen={openArticle} />
               {!allArticles && others.length > ARTICLES_SHOWN && (
                 <button
@@ -145,12 +151,12 @@ export default function HelpPanel({
                   onClick={showAllArticles}
                   className="mt-1 rounded text-note font-medium text-u-accent hover:underline"
                 >
-                  Show {others.length - ARTICLES_SHOWN} more
+                  {helpWording.text("helpPanel.showOthersCountMore", { othersCount: others.length - ARTICLES_SHOWN })}
                 </button>
               )}
             </Section>
             <WhatsNew onSeen={onNewsSeen} seenOnArrival={initialSection === "whatsNew"} />
-            <Section title="Keyboard shortcuts">
+            <Section title={helpWording.text("helpPanel.keyboardShortcuts")}>
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
                 {SHORTCUTS.map((shortcut) => (
                   <div key={shortcut.keys} className="contents">
@@ -171,14 +177,14 @@ export default function HelpPanel({
       <div className="flex items-center justify-between gap-3 border-t border-u-border px-5 py-3">
         <SupportLink className="inline-flex items-center gap-1.5 text-note font-medium text-u-accent hover:underline">
           <Icon d={ICONS.mail} size={14} />
-          Contact support
+          {helpWording.text("helpPanel.contactSupport")}
         </SupportLink>
         <button
           type="button"
           onClick={showWhatsNew}
           className="rounded font-mono text-meta text-u-text3 underline decoration-dotted underline-offset-2 hover:text-u-text2"
         >
-          Version {APP_VERSION}
+          {helpWording.text("helpPanel.versionAppVersion", { appVersion: APP_VERSION ?? "" })}
         </button>
       </div>
     </Drawer>
@@ -209,7 +215,7 @@ function WhatsNew({ onSeen, seenOnArrival }: { onSeen: () => void; seenOnArrival
   }, [onSeen, seenOnArrival]);
 
   return (
-    <Section title="What's new" id="help-whats-new" sectionRef={ref}>
+    <Section title={helpWording.text("helpPanel.whatsNew")} id="help-whats-new" sectionRef={ref}>
       <div className="space-y-5">
         {WHATS_NEW.map((release) => (
           <div key={release.version} data-whats-new-release={release.version}>
@@ -283,7 +289,10 @@ function ArticleRow({ article, external = false }: { article: HelpArticle; exter
           {external && (
             <>
               <Icon d={ICONS.externalLink} size={12} className="flex-none text-u-text3" />
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only">
+                {" "}
+                {helpWording.text("helpPanel.opensInANewTab")}
+              </span>
             </>
           )}
         </span>

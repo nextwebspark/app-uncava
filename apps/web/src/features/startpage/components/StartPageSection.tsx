@@ -117,11 +117,12 @@ export function StartPageSection() {
       className="mt-4 scroll-mt-4 rounded-u-card border border-u-border bg-u-raised p-5"
     >
       <h2 id="start-page-title" className="text-body font-semibold">
-        Start page
+        {startPageWording.text("startPageSection.startPage")}
       </h2>
       <p className="mb-4 mt-0.5 max-w-[560px] font-mono text-meta text-u-text3">
-        Where Uncava opens in {user?.workspace?.name ?? "this workspace"} when you sign in or open it without a link. A
-        link you follow still opens where it points.
+        {startPageWording.text("startPageSection.whereUncavaOpensInName", {
+          name: user?.workspace?.name ?? "this workspace",
+        })}
       </p>
 
       {startPage && !startPage.available && (
@@ -132,7 +133,7 @@ export function StartPageSection() {
 
       <div
         role="radiogroup"
-        aria-label="Start page"
+        aria-label={startPageWording.text("startPageSection.startPage")}
         ref={radio.ref}
         onKeyDown={radio.onKeyDown}
         className="flex flex-col gap-1.5 rounded-u-chip border border-u-border bg-u-surface p-1.5"
@@ -167,9 +168,9 @@ export function StartPageSection() {
 
               {on && option.kind === "DASHBOARD" && (
                 <div className="px-3 pb-1 ps-9">
-                  <Field label="Dashboard" error={errors.dashboard}>
+                  <Field label={startPageWording.text("common.dashboard")} error={errors.dashboard}>
                     <Select
-                      aria-label="Dashboard"
+                      aria-label={startPageWording.text("common.dashboard")}
                       value={choice.dashboardId}
                       invalid={Boolean(errors.dashboard)}
                       onChange={(event) => {
@@ -177,7 +178,7 @@ export function StartPageSection() {
                         setErrors({});
                       }}
                     >
-                      <option value="">{dashboards.isError ? "Your dashboards could not be loaded" : "Choose a dashboard"}</option>
+                      <option value="">{dashboards.isError ? startPageWording.text("startPageSection.yourDashboardsCouldNotBe") : startPageWording.text("startPageSection.chooseADashboard")}</option>
                       {(dashboards.data ?? []).map((dashboard) => (
                         <option key={dashboard.id} value={dashboard.id}>
                           {dashboard.name}
@@ -190,9 +191,9 @@ export function StartPageSection() {
 
               {on && option.kind === "POSITION" && (
                 <div className="grid gap-x-2.5 px-3 pb-1 ps-9 md:grid-cols-2">
-                  <Field label="Position" error={errors.project}>
+                  <Field label={startPageWording.text("startPageSection.position")} error={errors.project}>
                     <Select
-                      aria-label="Position"
+                      aria-label={startPageWording.text("startPageSection.position")}
                       value={choice.projectId}
                       invalid={Boolean(errors.project)}
                       onChange={(event) => {
@@ -200,7 +201,7 @@ export function StartPageSection() {
                         setErrors({});
                       }}
                     >
-                      <option value="">{positions.isError ? "Your positions could not be loaded" : "Choose a position"}</option>
+                      <option value="">{positions.isError ? startPageWording.text("startPageSection.yourPositionsCouldNotBe") : startPageWording.text("startPageSection.chooseAPosition")}</option>
                       {openPositions.map((project) => (
                         <option key={project.id} value={project.id}>
                           {project.positionTitle}
@@ -208,9 +209,9 @@ export function StartPageSection() {
                       ))}
                     </Select>
                   </Field>
-                  <Field label="Open on">
+                  <Field label={startPageWording.text("startPageSection.openOn")}>
                     <Select
-                      aria-label="Open the position on"
+                      aria-label={startPageWording.text("startPageSection.openThePositionOn")}
                       value={choice.section}
                       onChange={(event) =>
                         setChoice((current) => ({ ...current, section: event.target.value as PositionSection }))
@@ -232,7 +233,7 @@ export function StartPageSection() {
 
       <div className="mt-4 flex justify-end">
         <Button onClick={() => void handleSave()} disabled={unchanged} loading={saving}>
-          Save start page
+          {startPageWording.text("startPageSection.saveStartPage")}
         </Button>
       </div>
     </section>

@@ -5,35 +5,40 @@ import { formatList } from "../../../lib/language/format";
 
 /** What each scope reads, in the API's order; the last two are personal data and say so. */
 export const CONSENT_SCOPES: readonly { scope: ApiKeyScope; label: string; note: string; personalData: boolean }[] = [
-  { scope: "projects:read", label: "Positions", note: "Title, stage, type, dates and counts.", personalData: false },
+  {
+    scope: "projects:read",
+    get label() { return connectAppWording.text("consentRequest.positions"); },
+    get note() { return connectAppWording.text("consentRequest.titleStageTypeDatesAnd"); },
+    personalData: false,
+  },
   {
     scope: "companies:read",
-    label: "Companies",
-    note: "Each position's companies: in universe, shortlisted and declined.",
+    get label() { return connectAppWording.text("consentRequest.companies"); },
+    get note() { return connectAppWording.text("consentRequest.eachPositionsCompaniesInUniverse"); },
     personalData: false,
   },
   {
     scope: "candidates:read",
-    label: "Executives",
-    note: "Each position's executives: profile, company and status.",
+    get label() { return connectAppWording.text("consentRequest.executives"); },
+    get note() { return connectAppWording.text("consentRequest.eachPositionsExecutivesProfileCompany"); },
     personalData: false,
   },
   {
     scope: "candidates.contacts:read",
-    label: "Contact details",
-    note: "Their emails and phone numbers.",
+    get label() { return connectAppWording.text("consentRequest.contactDetails"); },
+    get note() { return connectAppWording.text("consentRequest.theirEmailsAndPhoneNumbers"); },
     personalData: true,
   },
   {
     scope: "candidates.compensation:read",
-    label: "Compensation",
-    note: "Their salary, bonus, allowances and incentives.",
+    get label() { return connectAppWording.text("consentRequest.compensation"); },
+    get note() { return connectAppWording.text("consentRequest.theirSalaryBonusAllowancesAnd"); },
     personalData: true,
   },
   {
     scope: "candidates.demographics:read",
-    label: "Gender, nationality and local-national status",
-    note: "Gender, nationality and local-national status your team recorded.",
+    get label() { return connectAppWording.text("consentRequest.genderNationalityAndLocalNational"); },
+    get note() { return connectAppWording.text("consentRequest.genderNationalityAndLocalNationalStatus"); },
     personalData: true,
   },
 ];
@@ -94,14 +99,14 @@ export function consentOutcomeOf(
 /** "positions, companies and executives". */
 export function grantedSummary(scopes: readonly ApiKeyScope[]): string {
   const labels = CONSENT_SCOPES.filter(({ scope }) => scopes.includes(scope)).map(({ label }) => label.toLowerCase());
-  if (labels.length === 0) return "nothing";
+  if (labels.length === 0) return connectAppWording.text("consentRequest.nothing");
   return formatList(labels);
 }
 
 /** The one line under the app's name that says how Uncava knows it. */
 export function clientSubtitle(context: ConsentContext): string {
   if (context.clientHost) return context.clientHost;
-  if (context.clientKind === "DCR") return "Registered itself";
+  if (context.clientKind === "DCR") return connectAppWording.text("consentRequest.registeredItself");
   return hostOf(context.clientUri) ?? context.redirectHost;
 }
 

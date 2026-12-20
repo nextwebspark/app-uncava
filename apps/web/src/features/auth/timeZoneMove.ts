@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { signInWording } from "./wording";
 
 /** The zone an Automatic clock moved from and to, held until its person keeps or undoes it. */
 export interface TimeZoneMove {
@@ -44,7 +45,7 @@ function subscribe(listener: () => void): () => void {
 
 function read(): TimeZoneMove | null {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
+    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? signInWording.text("timeZoneMove.null"));
     if (parsed && typeof parsed === "object" && "from" in parsed && "to" in parsed) {
       const { from, to } = parsed as Record<string, unknown>;
       if (typeof from === "string" && typeof to === "string") return { from, to };

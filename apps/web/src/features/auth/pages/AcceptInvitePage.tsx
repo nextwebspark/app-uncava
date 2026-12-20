@@ -36,7 +36,7 @@ export function AcceptInvitePage() {
   if (loading) {
     return (
       <Centered>
-        <span role="status" aria-label="Loading" className="text-u-text3">
+        <span role="status" aria-label={signInWording.text("common.loading")} className="text-u-text3">
           <Spinner />
         </span>
       </Centered>
@@ -52,7 +52,7 @@ export function AcceptInvitePage() {
     return <ServerDerivedArrival />;
   }
 
-  return <Dead title="No invitation" detail={signInWording.text("acceptInvitePage.thisLinkIsMissingIts")} />;
+  return <Dead title={signInWording.text("acceptInvitePage.noInvitation")} detail={signInWording.text("acceptInvitePage.thisLinkIsMissingIts")} />;
 }
 
 // ── Arrival with a token, from the emailed link ──────────────────────────────
@@ -71,19 +71,19 @@ function TokenArrival({ token }: { token: string }) {
   });
 
   if (isLoading) {
-    return <Centered>Checking your invitation…</Centered>;
+    return <Centered>{signInWording.text("acceptInvitePage.checkingYourInvitation")}</Centered>;
   }
 
   if (previewError) {
     const code = previewError instanceof ApiRequestError ? previewError.code : null;
     return code === "INVITATION_EXPIRED" ? (
       <Dead
-        title="This invitation has expired"
+        title={signInWording.text("acceptInvitePage.thisInvitationHasExpired")}
         detail={signInWording.text("acceptInvitePage.askAnAdminToSend")}
       />
     ) : (
       <Dead
-        title="This invitation is no longer valid"
+        title={signInWording.text("acceptInvitePage.thisInvitationIsNoLonger")}
         detail={signInWording.text("acceptInvitePage.itMayHaveAlreadyBeen")}
       />
     );
@@ -161,7 +161,7 @@ function AcceptSignupForm({ token, invitation }: { token: string; invitation: In
     <Shell workspaceName={invitation.workspaceName} subtitle={invitedAs(invitation)} error={formError}>
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="text-left">
         <Field
-          label="Work email"
+          label={signInWording.text("common.workEmail")}
           hint={expiresOn
             ? signInWording.text("acceptInvitePage.theAddressYourInvitationWas", { expiresOn })
             : signInWording.text("acceptInvitePage.theAddressYourInvitationWasSent")}
@@ -169,35 +169,35 @@ function AcceptSignupForm({ token, invitation }: { token: string; invitation: In
           <Input type="email" value={invitation.email} readOnly className="cursor-not-allowed text-u-text3" />
         </Field>
 
-        <Field label="Full name" error={errors.fullName?.message}>
+        <Field label={signInWording.text("common.fullName")} error={errors.fullName?.message}>
           <Input
             autoComplete="name"
             autoFocus
-            placeholder="Yara Haddad"
+            placeholder={signInWording.text("common.yaraHaddad")}
             invalid={!!errors.fullName}
             {...register("fullName")}
           />
         </Field>
 
         <Field
-          label="Password"
+          label={signInWording.text("common.password")}
           error={errors.password?.message}
           hint={signInWording.text("acceptInvitePage.useAtLeastEightCharacters")}
         >
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder="8+ characters"
+            placeholder={signInWording.text("common.8Characters")}
             invalid={!!errors.password}
             {...register("password")}
           />
         </Field>
 
-        <Field label="Confirm password" error={errors.confirmPassword?.message}>
+        <Field label={signInWording.text("common.confirmPassword")} error={errors.confirmPassword?.message}>
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder="Re-enter your password"
+            placeholder={signInWording.text("common.reEnterYourPassword")}
             invalid={!!errors.confirmPassword}
             {...register("confirmPassword")}
           />
@@ -205,27 +205,19 @@ function AcceptSignupForm({ token, invitation }: { token: string; invitation: In
 
         {alreadyRegistered ? (
           <Notice>
-            {invitation.email} already has an account.{" "}
-            {/* Back to this page without the token: signed in, /me lists the invitation, and the token never rides
-                sessionStorage through an OAuth round trip. Without it a member of another workspace landed there. */}
-            <Link
-              to="/login"
-              state={{ email: invitation.email, from: ACCEPT_INVITE_PATH }}
-              className="font-medium text-u-accent hover:underline"
-            >
-              Log in to accept →
-            </Link>
-            <span className="mt-1.5 block">
-              Never set a password, or forgotten it?{" "}
-              <Link
-                to="/forgot-password"
-                state={{ email: invitation.email }}
-                className="font-medium text-u-accent hover:underline"
-              >
-                Reset it
-              </Link>
-              , then accept.
-            </span>
+            {signInWording.rich("acceptInvitePage.emailAlreadyHasAnAccount", { email: invitation.email ?? "" }, {
+              link: (chunks) => <Link
+                  to="/login"
+                  state={{ email: invitation.email, from: ACCEPT_INVITE_PATH }}
+                  className="font-medium text-u-accent hover:underline"
+              >{chunks}</Link>,
+              link2: (chunks) => <Link
+                  to="/forgot-password"
+                  state={{ email: invitation.email }}
+                  className="font-medium text-u-accent hover:underline"
+              >{chunks}</Link>,
+              span: (chunks) => <span className="mt-1.5 block">{chunks}</span>,
+            })}
           </Notice>
         ) : (
           <>
@@ -242,7 +234,7 @@ function AcceptSignupForm({ token, invitation }: { token: string; invitation: In
               )}
             />
             <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-              Accept &amp; join
+              {signInWording.text("acceptInvitePage.acceptJoin")}
             </Button>
           </>
         )}
@@ -289,7 +281,7 @@ function ServerDerivedArrival() {
   // way — this path never created it, so the invite token never vouched for it.
   if (!user!.emailVerified) {
     return (
-      <Shell workspaceName={invitation.workspaceName} subtitle="one step left" error={null}>
+      <Shell workspaceName={invitation.workspaceName} subtitle={signInWording.text("acceptInvitePage.oneStepLeft")} error={null}>
         <Notice>{signInWording.text("acceptInvitePage.confirmFirstOpenTheLink", { email: user!.email })}</Notice>
       </Shell>
     );
@@ -307,7 +299,11 @@ function ServerDerivedArrival() {
             <div key={candidate.id} className="flex items-center gap-3 rounded-lg border border-u-border p-3">
               <div className="min-w-0 flex-1">
                 <div className="truncate text-body font-medium">{candidate.workspaceName}</div>
-                <div className="font-mono text-meta text-u-text3">as {titleCase(candidate.role)}</div>
+                <div className="font-mono text-meta text-u-text3">
+                  {signInWording.text("acceptInvitePage.asTitleCase", {
+                    titleCase: titleCase(candidate.role),
+                  })}
+                </div>
               </div>
               <Button
                 size="xs"
@@ -315,7 +311,7 @@ function ServerDerivedArrival() {
                 disabled={accepting !== null && accepting !== candidate.id}
                 onClick={() => void accept(candidate.id)}
               >
-                Accept
+                {signInWording.text("acceptInvitePage.accept")}
               </Button>
             </div>
           ))}
@@ -327,13 +323,16 @@ function ServerDerivedArrival() {
   return (
     <Shell
       workspaceName={invitation.workspaceName}
-      subtitle={`${invitation.inviterName ? `${invitation.inviterName} invited you` : "You were invited"} as ${titleCase(invitation.role)}`}
+      subtitle={signInWording.text("acceptInvitePage.valueAsTitleCase", {
+        value: invitation.inviterName ? `${invitation.inviterName} invited you` : "You were invited",
+        titleCase: titleCase(invitation.role),
+      })}
       error={error}
     >
       <Notice>{signInWording.text("acceptInvitePage.youllBeInAsSoon")}</Notice>
 
       <Button className="w-full" loading={accepting !== null} onClick={() => void accept(invitation.id)}>
-        Accept invitation
+        {signInWording.text("acceptInvitePage.acceptInvitation")}
       </Button>
     </Shell>
   );
@@ -370,7 +369,7 @@ function SignedInBody({
         </Notice>
 
         <Button variant="secondary" className="w-full" onClick={() => void signOut()}>
-          Sign out and switch account
+          {signInWording.text("acceptInvitePage.signOutAndSwitchAccount")}
         </Button>
       </>
     );
@@ -403,7 +402,7 @@ function SignedInBody({
       <Notice>{signInWording.text("acceptInvitePage.youllBeInAsSoon")}</Notice>
 
       <Button className="w-full" loading={accepting} onClick={() => void accept()}>
-        Accept invitation
+        {signInWording.text("acceptInvitePage.acceptInvitation")}
       </Button>
     </>
   );
@@ -433,7 +432,7 @@ function ConfirmAddressFirst({ email }: { email: string }) {
       <FormError message={error} />
       <Notice>{signInWording.text("acceptInvitePage.confirmFirstOpenTheLinkWe", { email })}</Notice>
       <Button variant="secondary" className="w-full" loading={sending} disabled={sent} onClick={() => void resend()}>
-        {sent ? "Confirmation link sent" : "Send the confirmation link again"}
+        {sent ? signInWording.text("acceptInvitePage.confirmationLinkSent") : signInWording.text("acceptInvitePage.sendTheConfirmationLinkAgain")}
       </Button>
     </>
   );
@@ -463,7 +462,11 @@ function Shell({
       <Logo />
 
       <Card className="w-[440px] max-w-[94vw] text-center [animation-delay:60ms]">
-        <h1 className="text-[19px] font-semibold leading-tight">Join {workspaceName}</h1>
+        <h1 className="text-[19px] font-semibold leading-tight">
+          {signInWording.text("acceptInvitePage.joinWorkspaceName", {
+            workspaceName: workspaceName ?? "",
+          })}
+        </h1>
         <p className="mb-6 mt-1 font-mono text-xs text-u-text3">{subtitle}</p>
 
         <FormError message={error} />
@@ -484,7 +487,7 @@ function Dead({ title, detail }: { title: string; detail: string }) {
         <p className="mb-6 mt-2 text-[13px] leading-relaxed text-u-text2">{detail}</p>
 
         <Link to="/login" className="text-[12.5px] font-medium text-u-accent hover:underline">
-          Back to sign in
+          {signInWording.text("common.backToSignIn")}
         </Link>
       </Card>
     </div>

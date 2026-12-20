@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AuthLogo, Spinner } from "../../../components/ui";
+import { connectAppWording } from "../wording";
 
 /** The consent screen's card under the Uncava lockup, on every state. */
 export function ConsentFrame({ children }: { children: ReactNode }) {
@@ -19,7 +20,7 @@ export function ConsentFrame({ children }: { children: ReactNode }) {
 
 export function ConsentLoading() {
   return (
-    <div role="status" aria-label="Loading" className="flex items-center justify-center py-6 text-u-text3">
+    <div role="status" aria-label={connectAppWording.text("consentFrame.loading")} className="flex items-center justify-center py-6 text-u-text3">
       <Spinner />
     </div>
   );

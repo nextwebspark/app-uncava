@@ -61,7 +61,19 @@ const TEXT_ATTRIBUTES = new Set([
   "actionLabel",
 ]);
 /** Names that read the same in every language, counted nowhere. */
-const BRANDS = new Set(["Uncava", "LinkedIn", "Apollo", "ContactOut", "Google", "Microsoft", "Outlook", "Gmail", "Chrome", "WhatsApp"]);
+const BRANDS = new Set([
+  "Uncava",
+  "UNCAVA Capture",
+  "LinkedIn",
+  "Apollo",
+  "ContactOut",
+  "Google",
+  "Microsoft",
+  "Outlook",
+  "Gmail",
+  "Chrome",
+  "WhatsApp",
+]);
 
 /** A parameter or prop named for words, whose default is drawn: `cancelLabel = "Cancel"`. */
 const TEXT_NAME = /^(label|title|placeholder|heading|eyebrow|message|hint|noun|plural|singular|caption|tooltip|description|aria-label|ariaLabel|emptyText|noMatch)$|(Label|Title|Text|Placeholder|Heading|Message|Hint)$/;
@@ -70,8 +82,9 @@ const DISPLAY_CALLEE = /^(announce|setAnnouncement|setMessage|setStatusText|setN
 const TEXT_PROPERTIES =
   /^(label|title|description|hint|placeholder|heading|eyebrow|subtitle|caption|tooltip|detail|sub|help|text|message|noun|verb|empty|cta)$|(Label|Title|Text|Hint|Description|Heading|Placeholder)$/;
 
-/** Words a reader reads, in a place they are drawn: not a CONSTANT, a class list or a dotted, slashed or snake key. */
+/** Words a reader reads, in a place they are drawn: not a brand, a CONSTANT, a class list or a dotted or snake key. */
 function hasWords(text: string): boolean {
+  if (BRANDS.has(text.trim())) return false;
   const tokens = text.split(/\s+/).filter(Boolean);
   const wordy = tokens.filter((token) => /^[("“'‘]?[A-Za-z][A-Za-z'’-]*[)"”'’]?[.,;:!?…]?$/.test(token)).length;
   return (
@@ -144,7 +157,7 @@ function englishIn(path: string, source: string): number {
     }
     if (ts.isJsxText(node)) {
       const text = node.text.replace(/\s+/g, " ").trim();
-      if (text && hasWords(text) && !BRANDS.has(text)) count += 1;
+      if (text && hasWords(text)) count += 1;
     } else if (ts.isJsxAttribute(node) && TEXT_ATTRIBUTES.has(node.name.getText()) && node.initializer) {
       const value = node.initializer;
       const literal = ts.isStringLiteral(value)

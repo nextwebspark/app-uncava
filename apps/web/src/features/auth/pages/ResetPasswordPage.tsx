@@ -84,25 +84,27 @@ export function ResetPasswordPage() {
             </div>
 
             <h1 className="text-[19px] font-semibold">
-              {token ? "This link has expired or was already used" : "This link is incomplete"}
+              {token ? signInWording.text("resetPasswordPage.thisLinkHasExpiredOr") : signInWording.text("resetPasswordPage.thisLinkIsIncomplete")}
             </h1>
             <p className="mb-6 mt-2 font-mono text-xs text-u-text3">
               {signInWording.text("resetPasswordPage.resetLinksWorkOnceAnd")}
             </p>
 
             <Button className="w-full" onClick={() => navigate("/forgot-password")}>
-              Request a new link
+              {signInWording.text("resetPasswordPage.requestANewLink")}
             </Button>
 
             <p className="mt-4 text-[12.5px]">
               <Link to="/login" className="text-u-accent hover:underline">
-                Back to sign in
+                {signInWording.text("common.backToSignIn")}
               </Link>
             </p>
           </div>
         ) : (
           <>
-            <h1 className="text-[19px] font-semibold leading-tight">Choose a new password</h1>
+            <h1 className="text-[19px] font-semibold leading-tight">
+              {signInWording.text("resetPasswordPage.chooseANewPassword")}
+            </h1>
             <p className="mb-6 mt-1 font-mono text-xs text-u-text3">
               {signInWording.text("resetPasswordPage.youllBeSignedInAs")}
             </p>
@@ -110,22 +112,22 @@ export function ResetPasswordPage() {
             <FormError message={formError} />
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
-              <Field label="New password" error={errors.password?.message}>
+              <Field label={signInWording.text("resetPasswordPage.newPassword")} error={errors.password?.message}>
                 <Input
                   type="password"
                   autoComplete="new-password"
                   autoFocus
-                  placeholder="8+ characters"
+                  placeholder={signInWording.text("common.8Characters")}
                   invalid={!!errors.password}
                   {...register("password")}
                 />
               </Field>
 
-              <Field label="Confirm password" error={errors.confirmPassword?.message}>
+              <Field label={signInWording.text("common.confirmPassword")} error={errors.confirmPassword?.message}>
                 <Input
                   type="password"
                   autoComplete="new-password"
-                  placeholder="Re-enter your password"
+                  placeholder={signInWording.text("common.reEnterYourPassword")}
                   invalid={!!errors.confirmPassword}
                   {...register("confirmPassword")}
                 />
@@ -136,7 +138,7 @@ export function ResetPasswordPage() {
               </p>
 
               <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-                Set password and sign in
+                {signInWording.text("resetPasswordPage.setPasswordAndSignIn")}
               </Button>
             </form>
           </>

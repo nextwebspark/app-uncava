@@ -64,7 +64,7 @@ export function TwoFactorChallengePage() {
       <AuthLogo />
 
       <Card className="w-[400px] max-w-[94vw] [animation-delay:60ms]">
-        <h1 className="type-title">Two-factor authentication</h1>
+        <h1 className="type-title">{signInWording.text("twoFactorChallengePage.twoFactorAuthentication")}</h1>
         <p className="mb-6 mt-1 font-mono text-note text-u-text3">
           {usingRecoveryCode
             ? signInWording.text("twoFactorChallengePage.enterOneOfTheRecovery")
@@ -75,19 +75,19 @@ export function TwoFactorChallengePage() {
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           {usingRecoveryCode ? (
-            <Field key="recovery" label="Recovery code" error={errors.code?.message}>
+            <Field key="recovery" label={signInWording.text("twoFactorChallengePage.recoveryCode")} error={errors.code?.message}>
               <Input
                 autoComplete="off"
                 autoCapitalize="characters"
                 spellCheck={false}
                 autoFocus
-                placeholder="ABCD-EFGH-IJKL-MNOP"
+                placeholder={signInWording.text("twoFactorChallengePage.abcdEfghIjklMnop")}
                 invalid={!!errors.code}
                 {...register("code")}
               />
             </Field>
           ) : (
-            <Field key="authenticator" label="Code" error={errors.code?.message}>
+            <Field key="authenticator" label={signInWording.text("twoFactorChallengePage.code")} error={errors.code?.message}>
               <Input
                 inputMode="numeric"
                 autoComplete="one-time-code"
@@ -101,7 +101,7 @@ export function TwoFactorChallengePage() {
           )}
 
           <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-            Verify
+            {signInWording.text("common.verify")}
           </Button>
         </form>
 
@@ -110,13 +110,13 @@ export function TwoFactorChallengePage() {
           onClick={handleSwitchKind}
           className="mt-4 w-full text-center text-note font-medium text-u-accent hover:underline"
         >
-          {usingRecoveryCode ? "Use your authenticator app instead" : "Use a recovery code instead"}
+          {usingRecoveryCode ? signInWording.text("twoFactorChallengePage.useYourAuthenticatorAppInstead") : signInWording.text("twoFactorChallengePage.useARecoveryCodeInstead")}
         </button>
       </Card>
 
       <p className="animate-fade-up text-note text-u-text2 [animation-delay:120ms]">
         <Link to="/login" state={returnTo ? { from: returnTo } : undefined} className="text-u-accent hover:underline">
-          Back to sign in
+          {signInWording.text("common.backToSignIn")}
         </Link>
       </p>
     </div>

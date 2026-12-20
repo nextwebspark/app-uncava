@@ -47,15 +47,14 @@ export function ForgotPasswordPage() {
   return (
     <AuthShell
       languageSwitcher={!sentTo}
-      title={sentTo ? undefined : "Reset your password"}
+      title={sentTo ? undefined : signInWording.text("forgotPasswordPage.resetYourPassword")}
       subtitle={sentTo ? undefined : signInWording.text("forgotPasswordPage.wellEmailYouALink")}
       accountPrompt={
         sentTo ? undefined : (
           <>
-            Remembered it?{" "}
-            <Link to="/login" className={AUTH_LINK_CLASS}>
-              Back to sign in
-            </Link>
+            {signInWording.rich("forgotPasswordPage.rememberedItLinkBackTo", {}, {
+              link: (chunks) => <Link to="/login" className={AUTH_LINK_CLASS}>{chunks}</Link>,
+            })}
           </>
         )
       }
@@ -76,20 +75,21 @@ export function ForgotPasswordPage() {
             </svg>
           </div>
 
-          <h1 className="text-title font-semibold">Check your inbox</h1>
+          <h1 className="text-title font-semibold">{signInWording.text("forgotPasswordPage.checkYourInbox")}</h1>
 
           <p className="mb-6 mt-2 text-sm text-u-text2">
-            If an account exists for <span className="font-medium text-u-text">{sentTo}</span>, a
-            reset link is on its way. It expires in 30 minutes.
+            {signInWording.rich("forgotPasswordPage.ifAnAccountExistsFor", { sentTo: sentTo ?? "" }, {
+              span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
+            })}
           </p>
 
           <Link to="/login" className="text-note text-u-accent hover:underline">
-            Back to sign in
+            {signInWording.text("common.backToSignIn")}
           </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <Field label="Work email" error={errors.email?.message}>
+          <Field label={signInWording.text("common.workEmail")} error={errors.email?.message}>
             <Input
               type="email"
               autoComplete="email"
@@ -101,7 +101,7 @@ export function ForgotPasswordPage() {
           </Field>
 
           <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-            Send reset link
+            {signInWording.text("forgotPasswordPage.sendResetLink")}
           </Button>
           <SubmitError message={formError} />
         </form>

@@ -1,3 +1,4 @@
+import { helpWording } from "../wording";
 export interface WhatsNewHighlight {
   title: string;
   body: string;
@@ -16,20 +17,20 @@ export const WHATS_NEW: readonly WhatsNewRelease[] = [
     date: "2026-10-14",
     highlights: [
       {
-        title: "Tasks, @mentions and notifications",
-        body: "A next action is now a task with an owner and a due date, listed in My tasks. @mention a colleague in a note, and the bell tells you when a task is yours, falls due, or an executive replies.",
+        get title() { return helpWording.text("whatsNew.tasksMentionsAndNotifications"); },
+        get body() { return helpWording.text("whatsNew.aNextActionIsNow"); },
       },
       {
-        title: "A smoother Pipeline board",
-        body: "A card lands exactly where you drop it, cards reorder within a column, and the chosen stage is clearly marked.",
+        get title() { return helpWording.text("whatsNew.aSmootherPipelineBoard"); },
+        get body() { return helpWording.text("whatsNew.aCardLandsExactlyWhere"); },
       },
       {
-        title: "Better briefs from a position description",
-        body: "Reading a description gives competency weights that add up to 100, and keeps a mandate reason only where the document states one.",
+        get title() { return helpWording.text("whatsNew.betterBriefsFromAPosition"); },
+        get body() { return helpWording.text("whatsNew.readingADescriptionGivesCompetency"); },
       },
       {
-        title: "Clearer form errors",
-        body: "When something can't be saved, the message now names the field to fix.",
+        get title() { return helpWording.text("whatsNew.clearerFormErrors"); },
+        get body() { return helpWording.text("whatsNew.whenSomethingCantBeSaved"); },
       },
     ],
   },
@@ -38,12 +39,12 @@ export const WHATS_NEW: readonly WhatsNewRelease[] = [
     date: "2026-10-13",
     highlights: [
       {
-        title: "Tidier pipeline stages",
-        body: "Settings → Pipeline stages folds each stage into one row that opens onto its statuses; drag stages and statuses by the handle to reorder them.",
+        get title() { return helpWording.text("whatsNew.tidierPipelineStages"); },
+        get body() { return helpWording.text("whatsNew.settingsPipelineStagesFoldsEach"); },
       },
       {
-        title: "A faster Strategy assistant",
-        body: "The assistant answers noticeably quicker and no longer gives up on a long question.",
+        get title() { return helpWording.text("whatsNew.aFasterStrategyAssistant"); },
+        get body() { return helpWording.text("whatsNew.theAssistantAnswersNoticeablyQuicker"); },
       },
     ],
   },
@@ -52,16 +53,16 @@ export const WHATS_NEW: readonly WhatsNewRelease[] = [
     date: "2026-10-13",
     highlights: [
       {
-        title: "Your own pipeline, on a board",
-        body: "Set the stages and statuses your workspace uses, and work a position's executives on its new Pipeline page.",
+        get title() { return helpWording.text("whatsNew.yourOwnPipelineOnA"); },
+        get body() { return helpWording.text("whatsNew.setTheStagesAndStatuses"); },
       },
       {
-        title: "Rank companies against the brief",
-        body: "Ask the Strategy assistant to rank and tier the companies in your universe by how well they fit the role.",
+        get title() { return helpWording.text("whatsNew.rankCompaniesAgainstTheBrief"); },
+        get body() { return helpWording.text("whatsNew.askTheStrategyAssistantTo"); },
       },
       {
-        title: "Help, right where you are",
-        body: "Press ? anywhere for articles about the page you're on, keyboard shortcuts and a way to reach us.",
+        get title() { return helpWording.text("whatsNew.helpRightWhereYouAre"); },
+        get body() { return helpWording.text("whatsNew.pressAnywhereForArticlesAbout"); },
       },
     ],
   },

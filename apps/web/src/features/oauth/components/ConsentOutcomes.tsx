@@ -13,19 +13,28 @@ export function OutcomeView({ outcome, clientName }: { outcome: ConsentOutcome; 
               <path d="M20 6 9 17l-5-5" />
             </svg>
           </span>
-          <h1 className="mt-4 text-lg font-semibold text-u-text">{clientName} is connected</h1>
+          <h1 className="mt-4 text-lg font-semibold text-u-text">
+            {connectAppWording.text("consentOutcomes.clientNameIsConnected", {
+              clientName: clientName ?? "",
+            })}
+          </h1>
           <p className="mt-2 text-sm leading-relaxed text-u-text2">
-            It can now read {grantedSummary(outcome.scopes)} in {outcome.workspaceName}. You can close this window.
+            {connectAppWording.text("consentOutcomes.itCanNowReadGrantedSummary", {
+              grantedSummary: grantedSummary(outcome.scopes),
+              workspaceName: outcome.workspaceName ?? "",
+            })}
           </p>
           <p className="mt-3.5 text-xs text-u-text3">
-            It appears in Settings → Connected AI apps, where you can disconnect it at any time.
+            {connectAppWording.text("consentOutcomes.itAppearsInSettingsConnected")}
           </p>
         </div>
       );
     case "denied":
       return (
         <div className="text-center">
-          <h1 className="text-lg font-semibold text-u-text">Not connected</h1>
+          <h1 className="text-lg font-semibold text-u-text">
+            {connectAppWording.text("consentOutcomes.notConnected")}
+          </h1>
           <p className="mt-2 text-sm leading-relaxed text-u-text2">
             {connectAppWording.text("consentOutcomes.wasToldNoAndCan", {
               clientName,
@@ -36,7 +45,9 @@ export function OutcomeView({ outcome, clientName }: { outcome: ConsentOutcome; 
     case "notConnected":
       return (
         <div className="text-center">
-          <h1 className="text-lg font-semibold text-u-text">Not connected</h1>
+          <h1 className="text-lg font-semibold text-u-text">
+            {connectAppWording.text("consentOutcomes.notConnected")}
+          </h1>
           <p className="mt-2 text-sm leading-relaxed text-u-text2">
             {connectAppWording.text("consentOutcomes.uncavaCouldntConnectAndIt", {
               clientName,
@@ -52,7 +63,9 @@ export function OutcomeView({ outcome, clientName }: { outcome: ConsentOutcome; 
 export function RefusedOutcome({ clientName, workspaceName }: { clientName: string; workspaceName: string }) {
   return (
     <div className="text-center">
-      <h1 className="text-lg font-semibold text-u-text">AI apps are for your firm's staff</h1>
+      <h1 className="text-lg font-semibold text-u-text">
+        {connectAppWording.text("consentOutcomes.aiAppsAreForYour")}
+      </h1>
       <p className="mt-2 text-sm leading-relaxed text-u-text2">
         {connectAppWording.text("consentOutcomes.youreSignedInAsA", {
           workspaceName,
@@ -68,11 +81,13 @@ export function RefusedOutcome({ clientName, workspaceName }: { clientName: stri
 export function VerifyEmailFirst() {
   return (
     <div className="text-center">
-      <h1 className="text-lg font-semibold text-u-text">Verify your email first</h1>
+      <h1 className="text-lg font-semibold text-u-text">
+        {connectAppWording.text("consentOutcomes.verifyYourEmailFirst")}
+      </h1>
       <p className="mt-2 text-sm leading-relaxed text-u-text2">
         {connectAppWording.text("consentOutcomes.anAiAppCanConnect")}
       </p>
-      <OutcomeLink to="/signup/verify-email" label="Resend the link" />
+      <OutcomeLink to="/signup/verify-email" label={connectAppWording.text("consentOutcomes.resendTheLink")} />
     </div>
   );
 }
@@ -80,7 +95,9 @@ export function VerifyEmailFirst() {
 export function ErrorOutcome({ code }: { code: string }) {
   return (
     <div className="text-center">
-      <h1 className="text-lg font-semibold text-u-text">This connection can't go ahead</h1>
+      <h1 className="text-lg font-semibold text-u-text">
+        {connectAppWording.text("consentOutcomes.thisConnectionCantGoAhead")}
+      </h1>
       <p role="alert" className="mt-2 text-sm leading-relaxed text-u-offlimits">
         {refusalMessage(code)}
       </p>
@@ -89,7 +106,7 @@ export function ErrorOutcome({ code }: { code: string }) {
   );
 }
 
-function OutcomeLink({ to = "/", label = "Back to Uncava" }: { to?: string; label?: string }) {
+function OutcomeLink({ to = "/", label = connectAppWording.text("consentOutcomes.backToUncava") }: { to?: string; label?: string }) {
   return (
     <Link
       to={to}

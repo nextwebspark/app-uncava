@@ -89,13 +89,16 @@ function ConnectStatus({
   if (state === "paired") {
     return (
       <>
-        <h1 className="mt-6 text-lg font-semibold text-u-text">Uncava Capture is connected</h1>
+        <h1 className="mt-6 text-lg font-semibold text-u-text">
+          {extensionWording.text("extensionConnectPage.uncavaCaptureIsConnected")}
+        </h1>
         <p className="mt-2 text-sm leading-relaxed text-u-text2">
           {extensionWording.text("extensionConnectPage.youCanCloseThisTab")}
         </p>
         <p className="mt-4 text-xs text-u-text3">
-          It appears in Settings → Active sessions as <span className="font-medium">Uncava Capture</span>,
-          and you can end it there at any time without signing out of this browser.
+          {extensionWording.rich("extensionConnectPage.itAppearsInSettingsActive", {}, {
+            span: (chunks) => <span className="font-medium">{chunks}</span>,
+          })}
         </p>
       </>
     );
@@ -104,16 +107,18 @@ function ConnectStatus({
   if (state === "notInstalled") {
     return (
       <>
-        <h1 className="mt-6 text-lg font-semibold text-u-text">Extension not detected</h1>
+        <h1 className="mt-6 text-lg font-semibold text-u-text">
+          {extensionWording.text("extensionConnectPage.extensionNotDetected")}
+        </h1>
         <p className="mt-2 text-sm leading-relaxed text-u-text2">
           {extensionWording.text("extensionConnectPage.couldNotReachTheExtension")}
         </p>
         <div className="mt-5 flex justify-center gap-2">
           <a href={CAPTURE_STORE_URL} target="_blank" rel="noopener noreferrer" className={buttonClassName()}>
-            Add to Chrome
+            {extensionWording.text("common.addToChrome")}
           </a>
           <Button variant="secondary" onClick={onConnect}>
-            Try again
+            {extensionWording.text("extensionConnectPage.tryAgain")}
           </Button>
         </div>
       </>
@@ -123,12 +128,14 @@ function ConnectStatus({
   if (state === "failed") {
     return (
       <>
-        <h1 className="mt-6 text-lg font-semibold text-u-text">Could not connect the extension</h1>
+        <h1 className="mt-6 text-lg font-semibold text-u-text">
+          {extensionWording.text("extensionConnectPage.couldNotConnectTheExtension")}
+        </h1>
         <p role="alert" className="mt-2 text-sm leading-relaxed text-u-offlimits">
           {errorMessage}
         </p>
         <Button className="mt-5" onClick={onConnect}>
-          Try again
+          {extensionWording.text("extensionConnectPage.tryAgain")}
         </Button>
       </>
     );
@@ -136,7 +143,9 @@ function ConnectStatus({
 
   return (
     <>
-      <h1 className="mt-6 text-lg font-semibold text-u-text">Connecting Uncava Capture…</h1>
+      <h1 className="mt-6 text-lg font-semibold text-u-text">
+        {extensionWording.text("extensionConnectPage.connectingUncavaCapture")}
+      </h1>
       <p className="mt-2 text-sm leading-relaxed text-u-text2">
         {extensionWording.text("extensionConnectPage.handingTheSessionToThe")}
       </p>

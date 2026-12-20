@@ -1,12 +1,13 @@
 import { type ComponentProps, useState } from "react";
 import { Input } from "../../../components/ui";
 import { cn } from "../../../lib/cn";
+import { signInWording } from "../wording";
 
 /** A password field with the eye that shows what was typed. */
 export function PasswordInput({ className, ...rest }: Omit<ComponentProps<typeof Input>, "type">) {
   const [shown, setShown] = useState(false);
   // Never "password": a label search for the field would find this button too.
-  const label = shown ? "Hide what you typed" : "Show what you typed";
+  const label = shown ? signInWording.text("passwordInput.hideWhatYouTyped") : signInWording.text("passwordInput.showWhatYouTyped");
 
   return (
     <span className="relative block">

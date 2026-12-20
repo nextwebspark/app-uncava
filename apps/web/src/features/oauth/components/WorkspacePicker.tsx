@@ -32,7 +32,7 @@ export function WorkspacePicker({
     <>
       <div
         role="radiogroup"
-        aria-label="Workspace"
+        aria-label={connectAppWording.text("common.workspace")}
         ref={radioKeys.ref}
         onKeyDown={radioKeys.onKeyDown}
         className="rounded-lg border border-u-border bg-u-raised"
