@@ -7,7 +7,7 @@ import { candidatesWording } from "../wording";
  * size and ink the brief's {@link ProvenanceMarker} wears, so AI-filled reads alike on every screen.
  */
 export function AiInferredBadge({
-  label = "AI-suggested",
+  label = candidatesWording.text("aiInferredBadge.aiSuggested"),
   title = candidatesWording.text("aiInferredBadge.aiSuggestedSavingTheBackground"),
 }: {
   label?: string;

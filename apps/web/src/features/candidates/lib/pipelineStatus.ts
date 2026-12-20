@@ -1,11 +1,22 @@
 import type { PipelineCatalog, PipelineStage, PipelineStatus } from "../../workspace/api/types";
 import { TAG_COLOURS } from "./tagStyle";
+import { candidatesWording } from "../wording";
 
 /** A pipeline swatch as a pill and a dot draw it: the tag palette, plus the two the fixed statuses wore. */
 export const PIPELINE_COLOURS: { value: string; label: string; className: string; swatch: string }[] = [
   ...TAG_COLOURS,
-  { value: "signal", label: "Amber", className: "text-u-signal bg-u-signal-tint", swatch: "bg-u-signal" },
-  { value: "red", label: "Red", className: "text-u-offlimits bg-u-offlimits-tint", swatch: "bg-u-offlimits" },
+  {
+    value: "signal",
+    get label() { return candidatesWording.text("pipelineStatus.amber"); },
+    className: "text-u-signal bg-u-signal-tint",
+    swatch: "bg-u-signal",
+  },
+  {
+    value: "red",
+    get label() { return candidatesWording.text("pipelineStatus.red"); },
+    className: "text-u-offlimits bg-u-offlimits-tint",
+    swatch: "bg-u-offlimits",
+  },
 ];
 
 const COLOUR_BY_VALUE = new Map(PIPELINE_COLOURS.map((colour) => [colour.value, colour]));
@@ -24,6 +35,8 @@ export function pipelineSwatchClass(colour: string | null | undefined): string {
  * The seven statuses every workspace has, under the stages they were seeded in. Drawn while the catalog
  * is still loading or could not be read, and for a line written before the catalog existed: every workspace
  * holds the seven keys, though it may since have retired any of them.
+ *
+ * @untranslated The seeded statuses' own names, as a workspace holds its statuses: workspace data is never translated.
  */
 export const LEGACY_CATALOG: PipelineCatalog = {
   stages: [
@@ -93,7 +106,7 @@ export function offeredStatusLabel(
   stage: Pick<PipelineStage, "statuses">,
   status: Pick<PipelineStatus, "label" | "outOfProcess">,
 ): string {
-  return tagsOutOfProcess(stage, status) ? `${status.label} · Out of process` : status.label;
+  return tagsOutOfProcess(stage, status) ? candidatesWording.text("pipelineStatus.labelOutOfProcess", { label: status.label }) : status.label;
 }
 
 export function liveStages(catalog: PipelineCatalog): PipelineStage[] {

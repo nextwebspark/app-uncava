@@ -47,12 +47,13 @@ import {
   CANDIDATE_GENDERS,
   CANDIDATE_MOBILITIES,
   CANDIDATE_SENIORITIES,
-  LOCAL_NATIONAL_UNSET,
+  localNationalUnsetLabel,
   LOCAL_NATIONALS,
 } from "../lib/candidateVocabulary";
 import { AiInferredBadge } from "./AiInferredBadge";
 import { StatusPicker } from "./StatusPicker";
 import { candidatesWording } from "../wording";
+import { seniorityText } from "../../../lib/seniority";
 
 /**
  * The profile's fields, one group per section, shared by the form that adds an executive and the
@@ -85,45 +86,45 @@ export function IdentityFields<TTransformed>({
 }) {
   return (
     <>
-      <Field label="Full name" error={errors.fullName?.message}>
+      <Field label={candidatesWording.text("candidateFieldGroups.fullName")} error={errors.fullName?.message}>
         <Input
           {...register("fullName")}
           autoFocus={autoFocus}
-          placeholder="Yasmin El-Sayed"
+          placeholder={candidatesWording.text("candidateFieldGroups.yasminElSayed")}
           invalid={Boolean(errors.fullName)}
         />
       </Field>
       <div className="grid gap-x-4 sm:grid-cols-2">
-        <Field label="Title" error={errors.title?.message}>
-          <Input {...register("title")} placeholder="VP Finance" />
+        <Field label={candidatesWording.text("candidateFieldGroups.title")} error={errors.title?.message}>
+          <Input {...register("title")} placeholder={candidatesWording.text("candidateFieldGroups.vpFinance")} />
         </Field>
         <Field
-          label="Seniority"
+          label={candidatesWording.text("candidateFieldGroups.seniority")}
           error={errors.seniority?.message}
           action={backgroundBadge(aiInferred, "seniority")}
         >
           <Select {...register("seniority")}>
-            <option value="">Not established</option>
+            <option value="">{candidatesWording.text("candidateFieldGroups.notEstablished")}</option>
             {CANDIDATE_SENIORITIES.map((level) => (
               <option key={level} value={level}>
-                {level}
+                {seniorityText(level)}
               </option>
             ))}
           </Select>
         </Field>
-        <Field label="Employer" error={errors.employerName?.message}>
+        <Field label={candidatesWording.text("candidateFieldGroups.employer")} error={errors.employerName?.message}>
           <Input
             {...register("employerName")}
             readOnly={employerLocked}
-            placeholder="Al Rawabi Dairy"
+            placeholder={candidatesWording.text("candidateFieldGroups.alRawabiDairy")}
             className={employerLocked ? "text-u-text3" : undefined}
           />
         </Field>
         {statusField}
-        <Field label="City" error={errors.locationCity?.message}>
-          <Input {...register("locationCity")} placeholder="Dubai" />
+        <Field label={candidatesWording.text("candidateFieldGroups.city")} error={errors.locationCity?.message}>
+          <Input {...register("locationCity")} placeholder={candidatesWording.text("candidateFieldGroups.dubai")} />
         </Field>
-        <Field label="Country" error={errors.locationCountry?.message}>
+        <Field label={candidatesWording.text("candidateFieldGroups.country")} error={errors.locationCountry?.message}>
           <Controller
             name="locationCountry"
             control={control}
@@ -132,7 +133,7 @@ export function IdentityFields<TTransformed>({
                 listId="candidate-country"
                 value={field.value}
                 invalid={Boolean(errors.locationCountry)}
-                placeholder="United Arab Emirates"
+                placeholder={candidatesWording.text("candidateFieldGroups.unitedArabEmirates")}
                 onChange={field.onChange}
               />
             )}
@@ -148,12 +149,12 @@ export function StatusField<TTransformed>({
   errors,
 }: Pick<FieldGroupProps, "errors"> & { control: Control<CandidateForm, unknown, TTransformed> }) {
   return (
-    <Field label="Status" error={errors.status?.message}>
+    <Field label={candidatesWording.text("candidateFieldGroups.status")} error={errors.status?.message}>
       <Controller
         control={control}
         name="status"
         render={({ field }) => (
-          <StatusPicker aria-label="Status" value={field.value} onChange={field.onChange} className="h-[42px] w-full" />
+          <StatusPicker aria-label={candidatesWording.text("candidateFieldGroups.status")} value={field.value} onChange={field.onChange} className="h-[42px] w-full" />
         )}
       />
     </Field>
@@ -162,12 +163,12 @@ export function StatusField<TTransformed>({
 
 export function SummaryFields({ register, errors, autoFocus }: FieldGroupProps & { autoFocus?: boolean }) {
   return (
-    <Field label="Profile summary" error={errors.summary?.message}>
+    <Field label={candidatesWording.text("candidateFieldGroups.profileSummary")} error={errors.summary?.message}>
       <TextArea
         {...register("summary")}
         autoFocus={autoFocus}
         rows={5}
-        placeholder="A decade in regional FMCG finance leadership…"
+        placeholder={candidatesWording.text("candidateFieldGroups.aDecadeInRegionalFmcg")}
       />
     </Field>
   );
@@ -187,38 +188,40 @@ export function CareerFields<TTransformed extends FieldValues>({
     <div className="mb-4">
       <div className="mb-1.5 flex items-baseline justify-between">
         <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-          Career history
+          {candidatesWording.text("candidateFieldGroups.careerHistory")}
         </span>
-        <span className="font-mono text-[11px] text-u-text3">Most recent first</span>
+        <span className="font-mono text-[11px] text-u-text3">
+          {candidatesWording.text("candidateFieldGroups.mostRecentFirst")}
+        </span>
       </div>
       {career.fields.map((row, index) => (
         <div key={row.id} className="mb-2">
           <div className="flex items-start gap-2">
             <Input
               {...register(`career.${index}.company`)}
-              placeholder="Company"
-              aria-label={`Career ${index + 1} company`}
+              placeholder={candidatesWording.text("candidateFieldGroups.company")}
+              aria-label={candidatesWording.text("candidateFieldGroups.careerIndexCompany", { index: index + 1 })}
               invalid={Boolean(errors.career?.[index]?.company)}
               className="flex-1"
             />
             <Input
               {...register(`career.${index}.title`)}
-              placeholder="Title"
-              aria-label={`Career ${index + 1} title`}
+              placeholder={candidatesWording.text("candidateFieldGroups.title")}
+              aria-label={candidatesWording.text("candidateFieldGroups.careerIndexTitle", { index: index + 1 })}
               invalid={Boolean(errors.career?.[index]?.title)}
               className="flex-1"
             />
             <Input
               {...register(`career.${index}.period`)}
               placeholder="2021–Present"
-              aria-label={`Career ${index + 1} period`}
+              aria-label={candidatesWording.text("candidateFieldGroups.careerIndexPeriod", { index: index + 1 })}
               invalid={Boolean(errors.career?.[index]?.period)}
               className="w-[110px] flex-none"
             />
             <button
               type="button"
               onClick={() => career.remove(index)}
-              aria-label={`Remove career row ${index + 1}`}
+              aria-label={candidatesWording.text("candidateFieldGroups.removeCareerRowIndex", { index: index + 1 })}
               className="mt-2 flex-none rounded-md p-1.5 text-u-text3 transition hover:bg-u-raised hover:text-u-offlimits"
             >
               <Icon d={ICONS.trash} size={14} />
@@ -238,7 +241,7 @@ export function CareerFields<TTransformed extends FieldValues>({
         className="inline-flex items-center gap-1.5 rounded-[6px] border border-dashed border-u-border-strong px-3 py-2 font-sans text-[13px] text-u-text2 transition hover:border-u-text3 hover:text-u-text"
       >
         <Icon d={ICONS.plus} size={14} />
-        Add a post
+        {candidatesWording.text("candidateFieldGroups.addAPost")}
       </button>
       {errors.career?.message && (
         <span role="alert" className="mt-1.5 block font-mono text-[11px] text-u-offlimits">
@@ -255,13 +258,13 @@ function careerRowMessage(errors: FieldErrors<CandidateForm>, index: number): st
 }
 
 const CADENCES: readonly SegmentedOption<BaseCadence>[] = [
-  { value: "annual", label: "Annual" },
-  { value: "monthly", label: "Monthly" },
+  { value: "annual", get label() { return candidatesWording.text("candidateFieldGroups.annual"); } },
+  { value: "monthly", get label() { return candidatesWording.text("candidateFieldGroups.monthly"); } },
 ];
 
 const BONUS_BASES: readonly SegmentedOption<BonusBasis>[] = [
-  { value: "percent", label: "% of Base" },
-  { value: "fixed", label: "Fixed" },
+  { value: "percent", get label() { return candidatesWording.text("candidateFieldGroups.ofBase"); } },
+  { value: "fixed", get label() { return candidatesWording.text("candidateFieldGroups.fixed"); } },
 ];
 
 const MAX_ALLOWANCE_LINES = 12;
@@ -360,7 +363,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
       <div className="mb-3.5 flex items-center gap-2.5">
         {followsBrief ? (
           <div
-            aria-label="Currency"
+            aria-label={candidatesWording.text("candidateFieldGroups.currency")}
             className="min-w-0 flex-1 truncate rounded-[6px] border border-u-border bg-u-raised px-3 py-[9px] text-[13px] text-u-text"
           >
             <span className="font-mono font-semibold">{currency}</span>
@@ -388,7 +391,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
         )}
         {followsBrief && (
           <span className="flex-none rounded-[5px] bg-u-direct-tint px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.05em] text-u-direct">
-            From brief
+            {candidatesWording.text("candidateFieldGroups.fromBrief")}
           </span>
         )}
         {briefCurrency && (
@@ -397,7 +400,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
             onClick={() => setCurrencyMode(followsBrief ? "override" : "brief")}
             className="flex-none font-sans text-[12.5px] font-semibold text-u-accent hover:underline"
           >
-            {followsBrief ? "Override" : "Reset to brief"}
+            {followsBrief ? candidatesWording.text("candidateFieldGroups.override") : candidatesWording.text("candidateFieldGroups.resetToBrief")}
           </button>
         )}
       </div>
@@ -406,7 +409,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
         <div>
           <AmountField
             name="baseSalary"
-            label="Base"
+            label={candidatesWording.text("candidateFieldGroups.base")}
             placeholder="1,800,000"
             currency={currency}
             register={register}
@@ -414,7 +417,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
             error={errors.baseSalary?.message}
           />
           <SegmentedControl
-            label="Base salary is"
+            label={candidatesWording.text("candidateFieldGroups.baseSalaryIs")}
             options={CADENCES}
             value={baseCadence}
             onChange={(next) => setValue("baseCadence", next, { shouldDirty: true })}
@@ -427,7 +430,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
           {bonusBasis === "fixed" ? (
             <AmountField
               name="bonus"
-              label="Bonus"
+              label={candidatesWording.text("candidateFieldGroups.bonus")}
               placeholder="150,000"
               currency={currency}
               register={register}
@@ -435,10 +438,10 @@ export function CompensationFields<TTransformed extends FieldValues>({
               error={errors.bonus?.message}
             />
           ) : (
-            <CompensationField label="Bonus" error={errors.bonus?.message}>
+            <CompensationField label={candidatesWording.text("candidateFieldGroups.bonus")} error={errors.bonus?.message}>
               <Input
                 {...bonusPercentField}
-                aria-label="Bonus"
+                aria-label={candidatesWording.text("candidateFieldGroups.bonus")}
                 inputMode="decimal"
                 placeholder="30%"
                 invalid={Boolean(errors.bonus)}
@@ -452,7 +455,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
             </CompensationField>
           )}
           <SegmentedControl
-            label="Bonus is"
+            label={candidatesWording.text("candidateFieldGroups.bonusIs")}
             options={BONUS_BASES}
             value={bonusBasis}
             onChange={handleBonusBasis}
@@ -461,7 +464,9 @@ export function CompensationFields<TTransformed extends FieldValues>({
           />
           {bonusBasis === "percent" && bonusAmount !== null && (
             <p className="mt-2 font-mono text-[11.5px] text-u-text3">
-              Calculated: {`${currency} ${formatNumber(bonusAmount)}`.trim()}
+              {candidatesWording.text("candidateFieldGroups.calculatedValue", {
+                value: `${currency} ${formatNumber(bonusAmount)}`.trim(),
+              })}
             </p>
           )}
           {/* A share of no base comes to nothing the server can store, so say so before Save drops it. */}
@@ -474,7 +479,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
 
         <div>
           <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-            Allowances
+            {candidatesWording.text("candidateFieldGroups.allowances")}
           </span>
           {allowances.fields.length > 0 && (
             <ul className="overflow-hidden rounded-[6px] border border-u-border">
@@ -497,7 +502,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
               onClick={() => allowances.append({ label: "", amount: "" })}
               className="mt-2 font-sans text-[12.5px] font-semibold text-u-accent hover:underline"
             >
-              + Add
+              {candidatesWording.text("candidateFieldGroups.add")}
             </button>
           )}
         </div>
@@ -512,7 +517,7 @@ export function CompensationFields<TTransformed extends FieldValues>({
             setValue={setValue}
             error={errors.longTermIncentive?.message}
           />
-          <div role="group" aria-label="LTIP paid in" className="mt-2 flex flex-wrap gap-1.5">
+          <div role="group" aria-label={candidatesWording.text("candidateFieldGroups.ltipPaidIn")} className="mt-2 flex flex-wrap gap-1.5">
             {LONG_TERM_INCENTIVE_TYPES.map((type) => {
               const pressed = incentiveTypes.includes(type.value);
               return (
@@ -541,27 +546,33 @@ export function CompensationFields<TTransformed extends FieldValues>({
       </div>
 
       <div className="mt-4 sm:w-1/2 sm:pe-2">
-        <CompensationField label="Notice period" error={errors.noticePeriod?.message}>
+        <CompensationField label={candidatesWording.text("common.noticePeriod")} error={errors.noticePeriod?.message}>
           <Select
             {...register("noticePeriod")}
             invalid={Boolean(errors.noticePeriod)}
             className="border-u-border py-[9px]"
           >
-            <option value="">Not established</option>
+            <option value="">{candidatesWording.text("candidateFieldGroups.notEstablished")}</option>
             {NOTICE_PERIODS.map((period) => (
               <option key={period.value} value={period.value}>
                 {noticePeriodText(period.value)}
               </option>
             ))}
             {offVocabularyNotice && (
-              <option value={offVocabularyNotice}>{offVocabularyNotice} (as recorded)</option>
+              <option value={offVocabularyNotice}>
+                {candidatesWording.text("candidateFieldGroups.offVocabularyNoticeAsRecorded", {
+                  offVocabularyNotice,
+                })}
+              </option>
             )}
           </Select>
         </CompensationField>
       </div>
 
       <div className="mt-4 flex items-center justify-between rounded-[6px] border border-u-accent bg-u-accent-tint px-3.5 py-3">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-u-text2">Total package</span>
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-u-text2">
+          {candidatesWording.text("candidateFieldGroups.totalPackage")}
+        </span>
         <span
           data-testid="package-total"
           className={cn("font-mono text-[17px] font-bold", total > 0 ? "text-u-text" : "text-u-text3")}
@@ -592,7 +603,7 @@ export function MoveExpectationsFields({
     <div className="mt-[18px] grid gap-4 border-t border-u-border pt-4 sm:grid-cols-2">
       <AmountField
         name="expectedBaseSalary"
-        label="Expected base"
+        label={candidatesWording.text("candidateFieldGroups.expectedBase")}
         placeholder="0"
         currency={currency}
         register={register}
@@ -601,7 +612,7 @@ export function MoveExpectationsFields({
       />
       <AmountField
         name="expectedTotalPackage"
-        label="Expected total package"
+        label={candidatesWording.text("candidateFieldGroups.expectedTotalPackage")}
         placeholder="0"
         currency={currency}
         register={register}
@@ -609,28 +620,28 @@ export function MoveExpectationsFields({
         error={errors.expectedTotalPackage?.message}
       />
       <div className="sm:col-span-2">
-        <CompensationField label="Expectations, in their words" error={errors.expectedPackageNote?.message}>
+        <CompensationField label={candidatesWording.text("candidateFieldGroups.expectationsInTheirWords")} error={errors.expectedPackageNote?.message}>
           <Input
             {...register("expectedPackageNote")}
             maxLength={EXPECTATION_NOTE_LENGTH}
-            placeholder="e.g. wants the LTIP to carry over"
+            placeholder={candidatesWording.text("candidateFieldGroups.eGWantsTheLtip")}
             invalid={Boolean(errors.expectedPackageNote)}
             className="border-u-border py-[9px]"
           />
         </CompensationField>
       </div>
-      <CompensationField label="Available from" error={errors.availableFrom?.message}>
+      <CompensationField label={candidatesWording.text("common.availableFrom")} error={errors.availableFrom?.message}>
         <Input
           {...register("availableFrom")}
           maxLength={AVAILABLE_FROM_LENGTH}
-          placeholder="e.g. Jan 2027, or Immediately"
+          placeholder={candidatesWording.text("candidateFieldGroups.eGJan2027Or")}
           invalid={Boolean(errors.availableFrom)}
           className="border-u-border py-[9px]"
         />
       </CompensationField>
-      <CompensationField label="Mobility" error={errors.mobility?.message}>
+      <CompensationField label={candidatesWording.text("candidateFieldGroups.mobility")} error={errors.mobility?.message}>
         <Select {...register("mobility")} invalid={Boolean(errors.mobility)} className="border-u-border py-[9px]">
-          <option value="">Not established</option>
+          <option value="">{candidatesWording.text("candidateFieldGroups.notEstablished")}</option>
           {CANDIDATE_MOBILITIES.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -639,11 +650,11 @@ export function MoveExpectationsFields({
         </Select>
       </CompensationField>
       <div className="sm:col-span-2">
-        <CompensationField label="Where, or what would make a move work" error={errors.mobilityNote?.message}>
+        <CompensationField label={candidatesWording.text("candidateFieldGroups.whereOrWhatWouldMake")} error={errors.mobilityNote?.message}>
           <Input
             {...register("mobilityNote")}
             maxLength={EXPECTATION_NOTE_LENGTH}
-            placeholder="e.g. GCC only; family stays in Abu Dhabi"
+            placeholder={candidatesWording.text("candidateFieldGroups.eGGccOnlyFamily")}
             invalid={Boolean(errors.mobilityNote)}
             className="border-u-border py-[9px]"
           />
@@ -691,13 +702,13 @@ function AllowanceLineRow({
       <div className="flex items-center gap-2">
         <input
           {...register(`allowanceLines.${index}.label`)}
-          aria-label={`Allowance ${index + 1} name`}
-          placeholder="Allowance"
+          aria-label={candidatesWording.text("candidateFieldGroups.allowanceIndexName", { index: index + 1 })}
+          placeholder={candidatesWording.text("candidateFieldGroups.allowance")}
           className="min-w-0 flex-1 bg-transparent font-mono text-[12.5px] text-u-text2 outline-none placeholder:text-u-text3"
         />
         <input
           {...amount}
-          aria-label={`Allowance ${index + 1} amount`}
+          aria-label={candidatesWording.text("candidateFieldGroups.allowanceIndexAmount", { index: index + 1 })}
           aria-invalid={Boolean(error)}
           inputMode="numeric"
           placeholder="0"
@@ -803,12 +814,12 @@ export function BackgroundFields({
     <>
       <div className="grid gap-x-4 sm:grid-cols-2">
         <Field
-          label="Local national"
+          label={candidatesWording.text("common.localNational")}
           hint={candidatesWording.text("candidateFieldGroups.countedInTheDiversityReport")}
           error={errors.localNational?.message}
         >
           <Select {...register("localNational")}>
-            <option value="">{LOCAL_NATIONAL_UNSET}</option>
+            <option value="">{localNationalUnsetLabel()}</option>
             {LOCAL_NATIONALS.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -817,12 +828,12 @@ export function BackgroundFields({
           </Select>
         </Field>
         <Field
-          label="Nationality"
+          label={candidatesWording.text("candidateFieldGroups.nationality")}
           hint={candidatesWording.text("candidateFieldGroups.citizenshipNotWhereTheyLive")}
           error={errors.nationality?.message}
         >
           <Select {...register("nationality")}>
-            <option value="">Not recorded</option>
+            <option value="">{candidatesWording.text("common.notRecorded")}</option>
             {countries.map((country) => (
               <option key={country.code} value={country.code}>
                 {country.name}
@@ -833,12 +844,12 @@ export function BackgroundFields({
       </div>
       <div className="grid gap-x-4 sm:grid-cols-2">
         <Field
-          label="Gender"
+          label={candidatesWording.text("candidateFieldGroups.gender")}
           hint={candidatesWording.text("candidateFieldGroups.recordedByYourTeamOnly")}
           error={errors.gender?.message}
         >
           <Select {...register("gender")}>
-            <option value="">Not recorded</option>
+            <option value="">{candidatesWording.text("common.notRecorded")}</option>
             {CANDIDATE_GENDERS.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -847,7 +858,7 @@ export function BackgroundFields({
           </Select>
         </Field>
         <Field
-          label="Years of experience"
+          label={candidatesWording.text("candidateFieldGroups.yearsOfExperience")}
           error={errors.yearsExperience?.message}
           action={backgroundBadge(aiInferred, "yearsExperience")}
         >
@@ -855,11 +866,11 @@ export function BackgroundFields({
         </Field>
       </div>
       <Field
-        label="Languages"
+        label={candidatesWording.text("candidateFieldGroups.languages")}
         hint={candidatesWording.text("candidateFieldGroups.commaSeparated")}
         error={errors.languages?.message}
       >
-        <Input {...register("languages")} placeholder="English, Arabic" />
+        <Input {...register("languages")} placeholder={candidatesWording.text("candidateFieldGroups.englishArabic")} />
       </Field>
     </>
   );
@@ -905,7 +916,7 @@ export function ContactEntriesFields({
   const lines = useFieldArray({ control, name });
   const primary = useStandingPrimary(name);
   const errors = formState.errors[name];
-  const noun = channel === "email" ? "email" : "phone";
+  const noun = channel;
   return (
     <div>
       <ul className="space-y-2">
@@ -923,18 +934,18 @@ export function ContactEntriesFields({
                 {...register(`${name}.${index}.value`)}
                 inputMode={channel === "email" ? "email" : "tel"}
                 placeholder={channel === "email" ? "name@company.com" : "+971 50 000 0000"}
-                aria-label={`${capitalised(noun)} ${index + 1}`}
+                aria-label={candidatesWording.text("candidateFieldGroups.contactLine", { channel: noun, index: index + 1 })}
                 invalid={Boolean(errors?.[index]?.value)}
                 className="min-w-[160px] flex-1"
               />
               <Select
                 {...register(`${name}.${index}.kind`)}
-                aria-label={`${capitalised(noun)} ${index + 1} kind`}
+                aria-label={candidatesWording.text("candidateFieldGroups.contactLineKind", { channel: noun, index: index + 1 })}
                 className="w-[112px] flex-none"
               >
                 <option value="">—</option>
-                <option value="work">Work</option>
-                <option value="personal">Personal</option>
+                <option value="work">{candidatesWording.text("candidateFieldGroups.work")}</option>
+                <option value="personal">{candidatesWording.text("candidateFieldGroups.personal")}</option>
               </Select>
               <Controller
                 control={control}
@@ -944,7 +955,7 @@ export function ContactEntriesFields({
                     type="button"
                     role="switch"
                     aria-checked={field.value}
-                    aria-label={`${capitalised(noun)} ${index + 1} verified`}
+                    aria-label={candidatesWording.text("candidateFieldGroups.contactLineVerified", { channel: noun, index: index + 1 })}
                     onClick={() => field.onChange(!field.value)}
                     className={cn(
                       "flex-none rounded-[5px] border px-[7px] py-[3px] font-mono text-[9.5px] font-bold uppercase tracking-[0.06em] transition",
@@ -953,14 +964,14 @@ export function ContactEntriesFields({
                         : "border-u-border-strong text-u-text3 hover:border-u-text3 hover:text-u-text2",
                     )}
                   >
-                    Verified
+                    {candidatesWording.text("candidateFieldGroups.verified")}
                   </button>
                 )}
               />
               <button
                 type="button"
                 onClick={() => lines.remove(index)}
-                aria-label={`Remove ${noun} ${index + 1}`}
+                aria-label={candidatesWording.text("candidateFieldGroups.removeContactLine", { channel: noun, index: index + 1 })}
                 className="flex-none rounded-md p-1.5 text-u-text3 transition hover:bg-u-raised hover:text-u-offlimits"
               >
                 <Icon d={ICONS.trash} size={14} />
@@ -981,7 +992,7 @@ export function ContactEntriesFields({
         className="mt-2 inline-flex items-center gap-1.5 rounded-[6px] border border-dashed border-u-border-strong px-3 py-1.5 font-sans text-[12.5px] text-u-text2 transition hover:border-u-text3 hover:text-u-text disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Icon d={ICONS.plus} size={13} />
-        Add {noun}
+        {candidatesWording.text("candidateFieldGroups.addContactLine", { channel: noun })}
       </button>
       {errors?.message && (
         <span role="alert" className="mt-1.5 block font-mono text-[11px] text-u-offlimits">
@@ -991,8 +1002,6 @@ export function ContactEntriesFields({
     </div>
   );
 }
-
-const capitalised = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
 /**
  * Which line of a channel wears the star: the one chosen, else the first, standing in as the server's order
@@ -1028,7 +1037,7 @@ export function PrimaryStar({
   const star = <Icon d={ICONS.star} size={14} filled={primary} />;
   if (!onMakePrimary || primary) {
     return primary ? (
-      <span role="img" aria-label={`Primary ${noun}`} title={`Primary ${noun}`} className="flex flex-none p-1 text-u-accent">
+      <span role="img" aria-label={candidatesWording.text("candidateFieldGroups.primaryContact", { channel: noun })} title={candidatesWording.text("candidateFieldGroups.primaryContact", { channel: noun })} className="flex flex-none p-1 text-u-accent">
         {star}
       </span>
     ) : (
@@ -1040,8 +1049,8 @@ export function PrimaryStar({
       type="button"
       onClick={onMakePrimary}
       disabled={disabled}
-      aria-label={`Make primary ${noun}`}
-      title={`Make primary ${noun}`}
+      aria-label={candidatesWording.text("candidateFieldGroups.makePrimaryContact", { channel: noun })}
+      title={candidatesWording.text("candidateFieldGroups.makePrimaryContact", { channel: noun })}
       className="flex flex-none rounded-md p-1 text-u-text3 transition hover:bg-u-raised hover:text-u-accent disabled:opacity-50"
     >
       {star}
@@ -1052,11 +1061,11 @@ export function PrimaryStar({
 export function NoteFields({ register, errors }: FieldGroupProps) {
   return (
     <Field
-      label="Note"
+      label={candidatesWording.text("candidateFieldGroups.note")}
       hint={candidatesWording.text("candidateFieldGroups.yourOwnRemarkOnThis")}
       error={errors.note?.message}
     >
-      <TextArea {...register("note")} rows={3} placeholder="Met at a conference last year…" />
+      <TextArea {...register("note")} rows={3} placeholder={candidatesWording.text("candidateFieldGroups.metAtAConferenceLast")} />
     </Field>
   );
 }

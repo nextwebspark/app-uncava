@@ -28,7 +28,7 @@ export function NoteKindPicker({
   value,
   onChange,
   kinds,
-  label = "Kind of note",
+  label = candidatesWording.text("noteParts.kindOfNote"),
 }: {
   value: PersonNoteKind;
   onChange: (kind: PersonNoteKind) => void;
@@ -41,7 +41,8 @@ export function NoteKindPicker({
 }
 
 const KIND_OPTIONS = NOTE_KINDS.map((option) => ({
-  ...option,
+  value: option.value,
+  get label() { return option.label; },
   mark: <NoteKindMark kind={option.value} size={12} />,
 }));
 
@@ -57,10 +58,10 @@ export function NoteScopePicker({
 }) {
   return (
     <NoteChoiceChips
-      label="Who reads this note"
+      label={candidatesWording.text("noteParts.whoReadsThisNote")}
       options={[
-        { value: "position", label: "This position", title: positionTitle ?? undefined },
-        { value: "everywhere", label: "All positions" },
+        { value: "position", label: candidatesWording.text("noteParts.thisPosition"), title: positionTitle ?? undefined },
+        { value: "everywhere", label: candidatesWording.text("noteParts.allPositions") },
       ]}
       value={value}
       onChange={onChange}
@@ -257,7 +258,7 @@ export function NoteCard({
     setOutcome(note.outcome ?? null);
     setEditing(true);
   };
-  const authorName = note.authorName ?? "Someone";
+  const authorName = note.authorName ?? candidatesWording.text("noteParts.someone");
   const editable = note.editable && !note.lockedAsConsentProof;
   const saveRevision = () => {
     if (!actions || !canSave) return;
@@ -274,18 +275,22 @@ export function NoteCard({
   const outcomeOnly = lead && !editing && note.outcome && !note.body.trim() ? { lead, outcome: note.outcome } : null;
   const noteActions: NoteAction[] = actions
     ? [
-        { label: note.pinned ? "Unpin" : "Pin", icon: ICONS.pin, active: note.pinned, run: actions.onPin },
-        ...(editable && !editing ? [{ label: "Edit", icon: ICONS.pencil, run: startEditing }] : []),
-        ...(editable ? [{ label: "Delete", icon: ICONS.trash, danger: true, run: () => setConfirmingRemove(true) }] : []),
+        { label: note.pinned ? candidatesWording.text("noteParts.unpin") : candidatesWording.text("noteParts.pin"), icon: ICONS.pin, active: note.pinned, run: actions.onPin },
+        ...(editable && !editing ? [{ label: candidatesWording.text("noteParts.edit"), icon: ICONS.pencil, run: startEditing }] : []),
+        ...(editable ? [{ label: candidatesWording.text("noteParts.delete"), icon: ICONS.trash, danger: true, run: () => setConfirmingRemove(true) }] : []),
       ]
     : [];
   const scopeText =
-    note.projectTitle && namesPosition ? `About ${note.projectTitle}` : note.projectId === null ? "All positions" : null;
+    note.projectTitle && namesPosition ? candidatesWording.text("noteParts.aboutProjectTitle", { projectTitle: note.projectTitle }) : note.projectId === null ? candidatesWording.text("noteParts.allPositions") : null;
   const footerMeta = (scopeText || note.editedAt) && (
     <>
       {scopeText && <span>{scopeText}</span>}
       {note.editedAt && (
-        <span title={formatFull(note.editedAt) ?? undefined}>Edited by {note.editedByName ?? "someone"}</span>
+        <span title={formatFull(note.editedAt) ?? undefined}>
+          {note.editedByName
+            ? candidatesWording.text("noteParts.editedBy", { name: note.editedByName })
+            : candidatesWording.text("noteParts.editedBySomeone")}
+        </span>
       )}
     </>
   );
@@ -299,7 +304,7 @@ export function NoteCard({
   const pinnedMark = note.pinned && (
     <span className="flex items-center gap-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-u-accent">
       <Icon d={ICONS.pin} size={10} />
-      Pinned
+      {candidatesWording.text("noteParts.pinned")}
     </span>
   );
   // A log is dated by when it happened; the hover says when it was written, where that differs.
@@ -309,7 +314,10 @@ export function NoteCard({
       title={
         happenedAtOf(note) === note.createdAt
           ? (formatFull(note.createdAt) ?? undefined)
-          : `Happened ${formatFull(happenedAtOf(note)) ?? "—"} · logged ${formatFull(note.createdAt) ?? "—"}`
+          : candidatesWording.text("noteParts.happenedAndLogged", {
+            happened: formatFull(happenedAtOf(note)) ?? "—",
+            logged: formatFull(note.createdAt) ?? "—",
+          })
       }
       className="ms-auto flex-none font-mono text-[11px] text-u-text3"
     >
@@ -402,10 +410,10 @@ export function NoteCard({
             format={note.format}
             onChange={setDraft}
             teammates={teammates}
-            ariaLabel="Edit note"
+            ariaLabel={candidatesWording.text("common.editNote")}
             onSubmit={saveRevision}
             canSubmit={canSave}
-            expandTitle="Edit note"
+            expandTitle={candidatesWording.text("common.editNote")}
             autoFocus
             header={
               editsOutcome ? <NoteOutcomePicker kind={note.kind} value={outcome} onChange={setOutcome} /> : undefined
@@ -419,7 +427,7 @@ export function NoteCard({
                 )}
                 <div className="flex justify-end gap-2">
                   <Button type="button" variant="secondary" className="px-3 py-1 text-[12px]" onClick={() => setEditing(false)}>
-                    Cancel
+                    {candidatesWording.text("noteParts.cancel")}
                   </Button>
                   <Button
                     type="button"
@@ -428,7 +436,7 @@ export function NoteCard({
                     loading={actions.busy}
                     onClick={saveRevision}
                   >
-                    Save
+                    {candidatesWording.text("noteParts.save")}
                   </Button>
                 </div>
               </>
@@ -474,13 +482,13 @@ export function NoteCard({
       <NoteReaderModal
         open={reading}
         onClose={() => setReading(false)}
-        title={note.kind === "general" ? "Note" : `${noteKindLabel(note.kind)} note`}
+        title={note.kind === "general" ? candidatesWording.text("noteParts.note") : candidatesWording.text("noteParts.kindNote", { kind: note.kind })}
         details={[
           authorName,
           note.projectTitle && namesPosition
-            ? `About ${note.projectTitle}`
+            ? candidatesWording.text("noteParts.aboutProjectTitle", { projectTitle: note.projectTitle })
             : note.projectId === null
-              ? "All positions"
+              ? candidatesWording.text("noteParts.allPositions")
               : null,
         ]}
         writtenAt={note.createdAt}
@@ -498,8 +506,8 @@ export function NoteCard({
       {actions && (
         <ConfirmDialog
           open={confirmingRemove}
-          title="Delete this note?"
-          confirmLabel="Delete note"
+          title={candidatesWording.text("noteParts.deleteThisNote")}
+          confirmLabel={candidatesWording.text("noteParts.deleteNote")}
           onConfirm={() => {
             setConfirmingRemove(false);
             actions.onRemove();
@@ -526,7 +534,7 @@ interface NoteAction {
 
 function NoteActionMenu({ items, busy }: { items: readonly NoteAction[]; busy: boolean }) {
   return (
-    <ActionMenu label="Note options" width={180}>
+    <ActionMenu label={candidatesWording.text("noteParts.noteOptions")} width={180}>
       {(close) =>
         items.map((item) => (
           <MenuItem
@@ -580,15 +588,15 @@ function NoteActionButton({
   );
 }
 
-const CONSENT_PROOF_LOCKED = "Proof of consent, kept while the answer stands";
+const consentProofLocked = () => candidatesWording.text("noteParts.proofOfConsentKept");
 
 /** In place of Edit and Delete on a note proving a consent answer: the server refuses both while the answer stands. */
 function ConsentProofLock() {
   return (
     <span
       role="img"
-      aria-label={CONSENT_PROOF_LOCKED}
-      title={CONSENT_PROOF_LOCKED}
+      aria-label={consentProofLocked()}
+      title={consentProofLocked()}
       className="grid size-9 place-items-center text-u-text3 lg:size-7"
     >
       <Icon d={ICONS.lock} size={14} />

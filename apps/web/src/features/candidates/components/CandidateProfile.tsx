@@ -59,7 +59,7 @@ import type {
 } from "../api/types";
 import { backgroundChoicesOf, replayOf, type ProfileFormSection } from "../lib/candidateForm";
 import type { ActivityExecutive } from "../lib/activityPresentation";
-import { candidateGenderLabel, LOCAL_NATIONAL_UNSET, localNationalLabel } from "../lib/candidateVocabulary";
+import { candidateGenderLabel, localNationalUnsetLabel, localNationalLabel } from "../lib/candidateVocabulary";
 import { useCountries } from "../../../lib/countries";
 import { isOutOfProcess, statusStyle } from "../lib/pipelineStatus";
 import { usePipelineCatalog } from "../../workspace/lib/usePipelineCatalog";
@@ -125,6 +125,7 @@ import { AiActionButton } from "./AiActionButton";
 import { AiInferredBadge } from "./AiInferredBadge";
 import { focusNoteComposer } from "../../notes/lib/focusNoteComposer";
 import { candidatesWording } from "../wording";
+import { seniorityText } from "../../../lib/seniority";
 
 /** What a pencil opens: one of the form's sections, or the mandate's own columns. */
 type EditableSection = Exclude<ProfileFormSection, "note"> | "columns";
@@ -255,7 +256,9 @@ export function CandidateProfile({
   const liveRun = candidateOutreach.data?.run;
   const sequenceHeldBy =
     liveRun && (liveRun.status === "ACTIVE" || liveRun.status === "SCHEDULED")
-      ? `Already in ${liveRun.sequenceName ?? "a sequence"}`
+      ? liveRun.sequenceName
+        ? candidatesWording.text("candidateProfile.alreadyInSequence", { sequence: liveRun.sequenceName })
+        : candidatesWording.text("candidateProfile.alreadyInASequence")
       : null;
   // The Copilot tab is offered while a call's live copilot runs, and kept while it is open after the copilot stops, so
   // nobody is moved off what they were reading; it is never opened for them.
@@ -434,18 +437,18 @@ export function CandidateProfile({
     ) : undefined;
 
   const missingFacts: { label: string; section: EditableSection }[] = [];
-  if (canWrite && !candidate.summary) missingFacts.push({ label: "Summary", section: "summary" });
-  if (canWrite && candidate.career.length === 0) missingFacts.push({ label: "Experience", section: "experience" });
-  if (canWrite && candidate.languages.length === 0) missingFacts.push({ label: "Languages", section: "background" });
+  if (canWrite && !candidate.summary) missingFacts.push({ label: candidatesWording.text("candidateProfile.summary"), section: "summary" });
+  if (canWrite && candidate.career.length === 0) missingFacts.push({ label: candidatesWording.text("candidateProfile.experience"), section: "experience" });
+  if (canWrite && candidate.languages.length === 0) missingFacts.push({ label: candidatesWording.text("candidateProfile.languages"), section: "background" });
 
   // The Background form seeds its values once, so one opened while the AI writes would save over the answer — and
   // before the background read lands it would seed Not recorded over what is held.
-  const backgroundPencil = pencil("background", "background", suggestion.isSuggesting || !background.data);
+  const backgroundPencil = pencil("background", candidatesWording.text("candidateProfile.editBackground"), suggestion.isSuggesting || !background.data);
   const backgroundActions =
     suggestion.isOffered && editing !== "background" ? (
       <span className="flex items-center gap-2">
         <AiActionButton
-          label="Suggest with AI"
+          label={candidatesWording.text("candidateProfile.suggestWithAi")}
           isBusy={suggestion.isSuggesting}
           disabled={editing !== null}
           onClick={suggestion.suggest}
@@ -505,7 +508,7 @@ export function CandidateProfile({
         <StatusPicker
           value={candidate.status}
           currentLabel={candidate.statusLabel}
-          aria-label="Status"
+          aria-label={candidatesWording.text("candidateProfile.status")}
           size="sm"
           disabled={changeStatus.isPending}
           onChange={(status) =>
@@ -572,7 +575,7 @@ export function CandidateProfile({
         }
         fullName={candidate.fullName}
         linkedinUrl={candidate.linkedinUrl}
-        nameAction={pencil("identity", "details")}
+        nameAction={pencil("identity", candidatesWording.text("candidateProfile.editDetails"))}
         title={candidate.title}
         processLine={statusControls("min-w-[140px] max-w-[60%]", true)}
         processLineClassName={takenByRail}
@@ -580,7 +583,7 @@ export function CandidateProfile({
         onEditContacts={canWrite ? () => setContactWindow("details") : undefined}
         onShowContacts={() => setContactWindow("read")}
         onWriteEmail={emailWritable ? () => setContactWindow("email") : undefined}
-        emailNote={doNotContact ? "Do not contact" : undefined}
+        emailNote={doNotContact ? candidatesWording.text("common.doNotContact") : undefined}
         phoneActions={
           canWrite && primaryPhone ? (
             <>
@@ -628,7 +631,7 @@ export function CandidateProfile({
         <EnrolDialog
           projectId={projectId}
           scope={{ candidateIds: [candidate.id] }}
-          source={`From ${candidate.fullName}'s profile`}
+          source={candidatesWording.text("candidateProfile.fromNamesProfile", { name: candidate.fullName })}
           onClose={() => setEnrolling(false)}
         />
       )}
@@ -663,7 +666,7 @@ export function CandidateProfile({
       <div {...panelProps("profile")}>
         {editing === "identity" ? (
           <section className="border-b border-u-border py-4">
-            <SectionHeading>Details</SectionHeading>
+            <SectionHeading>{candidatesWording.text("candidateProfile.details")}</SectionHeading>
             <SectionEditor
               section="identity"
               candidate={candidate}
@@ -691,7 +694,7 @@ export function CandidateProfile({
           </section>
         ) : (
           missingFacts.length > 0 && (
-            <div role="group" aria-label="Add to the profile" className="flex flex-wrap gap-1.5 pt-3">
+            <div role="group" aria-label={candidatesWording.text("candidateProfile.addToTheProfile")} className="flex flex-wrap gap-1.5 pt-3">
               {missingFacts.map((fact) => (
                 <button
                   key={fact.label}
@@ -717,9 +720,9 @@ export function CandidateProfile({
             {(candidate.summary || editing === "summary") && (
               <CollapsibleSection
                 {...foldProps("summary")}
-                title="Summary"
+                title={candidatesWording.text("candidateProfile.summary")}
                 summary={firstLine(candidate.summary)}
-                action={pencil("summary", "summary")}
+                action={pencil("summary", candidatesWording.text("candidateProfile.editSummary"))}
               >
                 {editing === "summary" ? (
                   <SectionEditor
@@ -746,10 +749,10 @@ export function CandidateProfile({
             {(candidate.career.length > 0 || editing === "experience") && (
               <CollapsibleSection
                 {...foldProps("experience")}
-                title="Experience"
+                title={candidatesWording.text("candidateProfile.experience")}
                 count={candidate.career.length > 0 ? candidate.career.length : undefined}
                 summary={careerSummary(candidate.career)}
-                action={pencil("experience", "experience")}
+                action={pencil("experience", candidatesWording.text("candidateProfile.editExperience"))}
               >
                 {editing === "experience" ? (
                   <SectionEditor
@@ -779,7 +782,7 @@ export function CandidateProfile({
                 id="education"
                 open={sections.isOpen("education")}
                 onToggle={() => sections.toggle("education")}
-                title="Education"
+                title={candidatesWording.text("candidateProfile.education")}
                 count={candidate.education.length}
                 summary={candidate.education[0].school ?? candidate.education[0].degree}
               >
@@ -792,11 +795,11 @@ export function CandidateProfile({
           <div className="min-w-0">
             <CollapsibleSection
               {...foldProps("background")}
-              title="Background"
+              title={candidatesWording.text("candidateProfile.background")}
               summary={joinFacts([
                 canWrite ? nationalityName(background.data?.nationality ?? null) : null,
-                candidate.yearsExperience ? `${candidate.yearsExperience} yrs` : null,
-                candidate.languages.length > 0 ? countOf(candidate.languages.length, "language") : null,
+                candidate.yearsExperience ? candidatesWording.text("candidateProfile.yearsShort", { years: candidate.yearsExperience }) : null,
+                candidate.languages.length > 0 ? candidatesWording.text("candidateProfile.languageCount", { count: candidate.languages.length }) : null,
               ])}
               action={backgroundActions}
             >
@@ -830,32 +833,32 @@ export function CandidateProfile({
                 <>
                   <DetailGrid wide>
                     <DetailTile
-                      label="Seniority"
-                      value={candidate.seniority}
+                      label={candidatesWording.text("candidateProfile.seniority")}
+                      value={candidate.seniority ? seniorityText(candidate.seniority) : null}
                       badge={candidate.aiInferredFields.includes("seniority") ? <AiInferredBadge /> : undefined}
                     />
                     {canWrite && !background.isError && (
                       <>
                         <DetailTile
-                          label="Local national"
+                          label={candidatesWording.text("common.localNational")}
                           value={localNationalLabel(background.data?.localNational ?? null)}
-                          emptyLabel={LOCAL_NATIONAL_UNSET}
+                          emptyLabel={localNationalUnsetLabel()}
                         />
                         <DetailTile
-                          label="Nationality"
+                          label={candidatesWording.text("candidateProfile.nationality")}
                           value={nationalityName(background.data?.nationality ?? null)}
-                          emptyLabel="Not recorded"
+                          emptyLabel={candidatesWording.text("common.notRecorded")}
                         />
                         <DetailTile
-                          label="Gender"
+                          label={candidatesWording.text("candidateProfile.gender")}
                           value={candidateGenderLabel(background.data?.gender ?? null)}
-                          emptyLabel="Not recorded"
+                          emptyLabel={candidatesWording.text("common.notRecorded")}
                         />
                       </>
                     )}
                     <DetailTile
-                      label="Experience"
-                      value={candidate.yearsExperience ? `${candidate.yearsExperience} years` : null}
+                      label={candidatesWording.text("candidateProfile.experience")}
+                      value={candidate.yearsExperience ? candidatesWording.text("candidateProfile.yearsLong", { years: candidate.yearsExperience }) : null}
                       badge={
                         candidate.aiInferredFields.includes("yearsExperience") ? <AiInferredBadge /> : undefined
                       }
@@ -876,12 +879,12 @@ export function CandidateProfile({
                         onClick={() => void background.refetch()}
                         className="font-medium text-u-accent hover:underline"
                       >
-                        Try again
+                        {candidatesWording.text("candidateProfile.tryAgain")}
                       </button>
                     </div>
                   )}
-                  {candidate.languages.length > 0 && <PillRow label="Languages" values={candidate.languages} />}
-                  {candidate.skills.length > 0 && <PillRow label="Skills" values={candidate.skills} />}
+                  {candidate.languages.length > 0 && <PillRow label={candidatesWording.text("candidateProfile.languages")} values={candidate.languages} />}
+                  {candidate.skills.length > 0 && <PillRow label={candidatesWording.text("candidateProfile.skills")} values={candidate.skills} />}
                   {canWrite && <BackgroundStaffNote className="mt-3" />}
                 </>
               )}
@@ -890,9 +893,9 @@ export function CandidateProfile({
             {canWrite && (
               <CollapsibleSection
                 {...foldProps("compensation")}
-                title="Compensation"
+                title={candidatesWording.text("candidateProfile.compensation")}
                 summary={compensationFoldSummary(compensation)}
-                action={pencil("compensation", "compensation")}
+                action={pencil("compensation", candidatesWording.text("candidateProfile.editCompensation"))}
               >
                 {editing === "compensation" ? (
                   <SectionEditor
@@ -934,12 +937,12 @@ export function CandidateProfile({
             {visibleColumns.length > 0 && (
               <CollapsibleSection
                 {...foldProps("columns")}
-                title="Your columns"
+                title={candidatesWording.text("candidateProfile.yourColumns")}
                 count={visibleColumns.length}
                 summary={joinFacts(
                   visibleColumns.map((column) => customValueOf(column, candidate.customFields)),
                 )}
-                action={pencil("columns", "your columns")}
+                action={pencil("columns", candidatesWording.text("candidateProfile.editYourColumns"))}
               >
                 {editing === "columns" ? (
                   <ColumnsEditor
@@ -966,8 +969,9 @@ export function CandidateProfile({
         </div>
 
         <p className={cn("py-4 font-mono text-[11px] text-u-text3", takenByRail)}>
-          Added {formatInstantDate(candidate.addedAt)}
-          {candidate.enrichedAt && ` · Researched ${formatInstantDate(candidate.enrichedAt)}`}
+          {candidatesWording.text("candidateProfile.addedOn", { date: formatInstantDate(candidate.addedAt) })}
+          {candidate.enrichedAt &&
+            ` · ${candidatesWording.text("candidateProfile.researchedOn", { date: formatInstantDate(candidate.enrichedAt) })}`}
           {capturedFrom && (
             <>
               {" · "}
@@ -977,7 +981,9 @@ export function CandidateProfile({
                 rel="noreferrer noopener"
                 className="hover:text-u-text hover:underline"
               >
-                Captured from {new URL(capturedFrom).hostname}
+                {candidatesWording.text("candidateProfile.capturedFromHostname", {
+                  hostname: new URL(capturedFrom).hostname,
+                })}
               </a>
             </>
           )}
@@ -1007,7 +1013,7 @@ export function CandidateProfile({
                       bookCall && (
                         <Button variant="secondary" size="xs" onClick={bookCall}>
                           <Icon d={ICONS.calendar} size={13} />
-                          Book a meeting
+                          {candidatesWording.text("common.bookAMeeting")}
                         </Button>
                       )
                     }
@@ -1038,12 +1044,12 @@ export function CandidateProfile({
                 />
               )}
             />
-            <section aria-label="Contact" className={cn("border-t border-u-border py-4", takenByRail)}>
+            <section aria-label={candidatesWording.text("candidateProfile.contact")} className={cn("border-t border-u-border py-4", takenByRail)}>
               <div className="mb-1 flex items-center gap-2">
-                <h3 className="type-micro-label text-u-text3">Contact</h3>
+                <h3 className="type-micro-label text-u-text3">{candidatesWording.text("candidateProfile.contact")}</h3>
                 <button
                   type="button"
-                  aria-label="Edit contact details"
+                  aria-label={candidatesWording.text("common.editContactDetails")}
                   onClick={() => setContactWindow("details")}
                   className="ms-auto grid size-7 place-items-center rounded-u-control border border-u-border-strong text-u-text2 hover:text-u-text"
                 >
@@ -1107,7 +1113,7 @@ export function CandidateProfile({
                 report={{
                   candidateId: candidate.id,
                   candidateName: candidate.fullName,
-                  positionTitle: outlet?.project.positionTitle ?? "this position",
+                  positionTitle: outlet?.project.positionTitle ?? candidatesWording.text("common.thisPosition"),
                   compensation: candidate.compensation,
                   onOpenDocuments: () => chooseTab("documents"),
                 }}
@@ -1165,7 +1171,7 @@ export function CandidateProfile({
         )}
         {!canWrite && (
           <Button type="button" variant="secondary" className="ms-auto" onClick={onClose}>
-            Close
+            {candidatesWording.text("candidateProfile.close")}
           </Button>
         )}
       </DrawerFooter>
@@ -1239,7 +1245,9 @@ function ScorecardFooterActions({ scorecard }: { scorecard: ScorecardEditor }) {
       <span className="ms-auto flex min-w-0 items-center gap-1.5 text-note text-u-text2">
         <Icon d={ICONS.check} size={13} className="flex-none text-u-direct" />
         <span className="truncate">
-          <span className="font-semibold text-u-direct">Reviewed</span> · {saved.reviewedByName ?? "Someone"} ·{" "}
+          <span className="font-semibold text-u-direct">
+            {candidatesWording.text("candidateProfile.reviewed")}
+          </span> · {saved.reviewedByName ?? candidatesWording.text("candidateProfile.someone")} ·{" "}
           {formatInstantDate(saved.reviewedAt)}
         </span>
       </span>
@@ -1251,7 +1259,7 @@ function ScorecardFooterActions({ scorecard }: { scorecard: ScorecardEditor }) {
       {scorecard.isDirty && (
         <>
           <Button type="button" variant="ghost" className="ms-auto" disabled={scorecard.isBusy} onClick={scorecard.discard}>
-            Discard
+            {candidatesWording.text("candidateProfile.discard")}
           </Button>
           <Button
             type="button"
@@ -1260,24 +1268,24 @@ function ScorecardFooterActions({ scorecard }: { scorecard: ScorecardEditor }) {
             loading={scorecard.isSaving && !scorecard.savingReviewed}
             onClick={() => scorecard.save(false)}
           >
-            Save draft
+            {candidatesWording.text("candidateProfile.saveDraft")}
           </Button>
         </>
       )}
       {pending > 0 ? (
         <Button type="button" className={primaryPlace} disabled={scorecard.isBusy} onClick={scorecard.openReview}>
           <Icon d={ICONS.sparkle} size={13} />
-          Review {pending} AI {pending === 1 ? "draft" : "drafts"}
+          {candidatesWording.text("candidateProfile.reviewAiDrafts", { pending })}
         </Button>
       ) : (
         <Button type="button" className={primaryPlace} disabled={scorecard.isBusy} onClick={() => setConfirming(true)}>
-          Submit assessment
+          {candidatesWording.text("candidateProfile.submitAssessment")}
         </Button>
       )}
       <ConfirmDialog
         open={isConfirming}
-        title="Submit assessment"
-        confirmLabel="Submit assessment"
+        title={candidatesWording.text("candidateProfile.submitAssessment")}
+        confirmLabel={candidatesWording.text("candidateProfile.submitAssessment")}
         tone="primary"
         pending={scorecard.savingReviewed}
         onConfirm={() => scorecard.save(true, () => setConfirming(false))}
@@ -1297,7 +1305,7 @@ function SubmitSummary({ tally }: { tally: LiveTally | null }) {
     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-u-control bg-u-raised px-3 py-2.5">
       <span>
         <span className="text-lead font-semibold text-u-text">{tally.overall}</span>
-        <span className="text-note text-u-text3"> / 100 overall</span>
+        <span className="text-note text-u-text3">{` ${candidatesWording.text("candidateProfile.outOf100Overall")}`}</span>
       </span>
       {tally.panels
         .filter((panel) => panel.criteria.length > 0)
@@ -1307,8 +1315,13 @@ function SubmitSummary({ tally }: { tally: LiveTally | null }) {
           </span>
         ))}
       <span className="w-full text-meta text-u-text3">
-        {tally.scoredCount} of {tally.criteriaCount} criteria scored
-        {unscored > 0 && ` — ${unscored === 1 ? "the unscored one earns" : "an unscored one earns"} nothing`}
+        {unscored > 0
+          ? candidatesWording.text("candidateProfile.criteriaScoredUnscoredEarnNothing", {
+            scored: tally.scoredCount,
+            criteria: tally.criteriaCount,
+            unscored,
+          })
+          : candidatesWording.text("candidateProfile.criteriaScored", { scored: tally.scoredCount, criteria: tally.criteriaCount })}
       </span>
     </div>
   );
@@ -1333,28 +1346,28 @@ function MoreActionsMenu({
     act();
   };
   return (
-    <ActionMenu label="More actions" triggerClassName="size-10 rounded-u-card border-u-border bg-u-surface text-u-text2">
+    <ActionMenu label={candidatesWording.text("common.moreActions")} triggerClassName="size-10 rounded-u-card border-u-border bg-u-surface text-u-text2">
       {(close) => (
         <>
           <MenuItem icon={ICONS.noteBubble} onSelect={closingThen(close, onAddNote)}>
-            Add note
+            {candidatesWording.text("common.addNote")}
           </MenuItem>
           <MenuItem icon={ICONS.checklist} onSelect={closingThen(close, onSetNextAction)}>
-            Set next action
+            {candidatesWording.text("common.setNextAction")}
           </MenuItem>
           <MenuItem icon={ICONS.phoneCall} onSelect={closingThen(close, onBookCall)}>
-            Book a meeting
+            {candidatesWording.text("common.bookAMeeting")}
           </MenuItem>
           {onAddToPosition && (
             <MenuItem icon={ICONS.position} onSelect={closingThen(close, onAddToPosition)}>
-              Add to position
+              {candidatesWording.text("common.addToPosition")}
             </MenuItem>
           )}
           {onRemove && (
             <>
               <MenuSeparator />
               <MenuItem icon={ICONS.trash} tone="danger" onSelect={closingThen(close, onRemove)}>
-                Remove from mandate
+                {candidatesWording.text("common.removeFromMandate")}
               </MenuItem>
             </>
           )}
@@ -1419,7 +1432,11 @@ function SectionHeading({ children }: { children: ReactNode }) {
 function customValueOf(column: CustomColumn, values: CustomFieldValues): string | null {
   const value = values[column.fieldKey];
   if (!value) return null;
-  if (column.dataType === "boolean") return value === "true" ? "Yes" : value === "false" ? "No" : value;
+  if (column.dataType === "boolean") return value === "true"
+      ? candidatesWording.text("candidateProfile.yes")
+      : value === "false"
+        ? candidatesWording.text("candidateProfile.no")
+        : value;
   return value;
 }
 
@@ -1434,10 +1451,6 @@ function firstLine(text: string | null, max = 100): string | null {
 function joinFacts(facts: readonly (string | null | undefined)[]): string | null {
   const present = facts.filter((fact): fact is string => Boolean(fact));
   return present.length > 0 ? present.join(" · ") : null;
-}
-
-function countOf(count: number, noun: string): string {
-  return `${count} ${count === 1 ? noun : `${noun}s`}`;
 }
 
 type OutreachPart = Exclude<DrawerSection, "contact">;

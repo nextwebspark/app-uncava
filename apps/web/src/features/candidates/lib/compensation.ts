@@ -7,6 +7,7 @@ import type {
 } from "../api/types";
 import { candidateMobilityLabel } from "./candidateVocabulary";
 import { plainFigure } from "../../../lib/language/format";
+import { candidatesWording } from "../wording";
 
 /** One element of a package: a stored figure and its share of the total, for the composition bar. */
 export interface PackagePart {
@@ -17,9 +18,9 @@ export interface PackagePart {
 }
 
 const ELEMENTS: { key: PackagePart["key"]; label: string }[] = [
-  { key: "baseSalary", label: "Base" },
-  { key: "bonus", label: "Bonus" },
-  { key: "allowances", label: "Allowances" },
+  { key: "baseSalary", get label() { return candidatesWording.text("compensation.base"); } },
+  { key: "bonus", get label() { return candidatesWording.text("compensation.bonus"); } },
+  { key: "allowances", get label() { return candidatesWording.text("compensation.allowances"); } },
   { key: "longTermIncentive", label: "LTIP" },
 ];
 
@@ -73,8 +74,12 @@ export function expectedPackageOf(
   const total = formatAmount(currency, expectations.expectedTotalPackage);
   const base = expectations.expectedBaseSalary;
   return joinedFacts([
-    total === null ? null : `${total} total`,
-    base === null ? null : total === null ? `${formatAmount(currency, base)} base` : `base ${formatNumber(base)}`,
+    total === null ? null : candidatesWording.text("compensation.totalAmount", { amount: total }),
+    base === null
+      ? null
+      : total === null
+        ? candidatesWording.text("compensation.baseAmount", { amount: formatAmount(currency, base) })
+        : candidatesWording.text("compensation.baseFigure", { figure: formatNumber(base) }),
     expectations.expectedPackageNote,
   ]);
 }
@@ -94,10 +99,10 @@ export function joinedFacts(facts: readonly (string | null | undefined)[]): stri
 }
 
 export const LONG_TERM_INCENTIVE_TYPES: readonly { value: LongTermIncentiveType; label: string }[] = [
-  { value: "options", label: "Options" },
-  { value: "rsus", label: "RSUs" },
-  { value: "cash", label: "Cash" },
-  { value: "none", label: "None" },
+  { value: "options", get label() { return candidatesWording.text("compensation.options"); } },
+  { value: "rsus", get label() { return candidatesWording.text("compensation.rSUs"); } },
+  { value: "cash", get label() { return candidatesWording.text("compensation.cash"); } },
+  { value: "none", get label() { return candidatesWording.text("compensation.none"); } },
 ];
 
 /** "Options, RSUs" — the instruments an LTIP is paid in, in the editor's order, or null when none is recorded. */

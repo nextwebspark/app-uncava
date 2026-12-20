@@ -1618,11 +1618,88 @@
       "text": "At {companyName}"
     },
     {
+      "key": "candidates.addCandidateForm.background",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Background"
+    },
+    {
+      "key": "candidates.addCandidateForm.cancel",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "candidates.addCandidateForm.compensation",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Compensation"
+    },
+    {
+      "key": "candidates.addCandidateForm.contact",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Contact"
+    },
+    {
+      "key": "candidates.addCandidateForm.email",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "candidates.addCandidateForm.experience",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Experience"
+    },
+    {
+      "key": "candidates.addCandidateForm.identity",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Identity"
+    },
+    {
+      "key": "candidates.addCandidateForm.markCompanyNameAsResearchedNobody",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Mark {companyName} as researched — nobody suitable found"
+    },
+    {
+      "key": "candidates.addCandidateForm.noExecutiveFound",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "No executive found"
+    },
+    {
+      "key": "candidates.addCandidateForm.note",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
       "key": "candidates.addCandidateForm.pasteTheirLinkedinProfileTo",
       "page": "Candidates",
       "area": "Add candidate form",
       "kind": "description",
       "text": "Paste their LinkedIn profile to fill this in — their employer joins this position's universe."
+    },
+    {
+      "key": "candidates.addCandidateForm.phone",
+      "page": "Candidates",
+      "area": "Add candidate form",
+      "kind": "control",
+      "text": "Phone"
     },
     {
       "key": "candidates.addCandidateForm.wasAddedButTheirBackgroundToast",
@@ -1644,6 +1721,13 @@
       "area": "Add to position dialog",
       "kind": "dialog",
       "text": "You are not on any position you can add people to."
+    },
+    {
+      "key": "candidates.aiInferredBadge.aiSuggested",
+      "page": "Candidates",
+      "area": "AI inferred badge",
+      "kind": "control",
+      "text": "AI-suggested"
     },
     {
       "key": "candidates.aiInferredBadge.aiSuggestedSavingTheBackground",
@@ -1905,11 +1989,144 @@
       "text": "{fullName} removed from this mandate"
     },
     {
+      "key": "candidates.candidateFieldGroups.add",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "+ Add"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.addAPost",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Add a post"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.addContactLine",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "{channel, select, email {Add email} other {Add phone}}"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.aDecadeInRegionalFmcg",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "A decade in regional FMCG finance leadership…"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.allowance",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Allowance"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.allowanceIndexAmount",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Allowance {index} amount"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.allowanceIndexName",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Allowance {index} name"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.allowances",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Allowances"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.alRawabiDairy",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Al Rawabi Dairy"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.annual",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Annual"
+    },
+    {
       "key": "candidates.candidateFieldGroups.backgroundStaysWithYourTeam",
       "page": "Candidates",
       "area": "Candidate field groups",
       "kind": "description",
       "text": "Background stays with your team — client contacts never see it on a profile."
+    },
+    {
+      "key": "candidates.candidateFieldGroups.base",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Base"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.baseSalaryIs",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Base salary is"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.bonus",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Bonus"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.bonusIs",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Bonus is"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.calculatedValue",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Calculated: {value}"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.careerHistory",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Career history"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.careerIndexCompany",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Career {index} company"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.careerIndexPeriod",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Career {index} period"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.careerIndexTitle",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Career {index} title"
     },
     {
       "key": "candidates.candidateFieldGroups.citizenshipNotWhereTheyLive",
@@ -1919,11 +2136,46 @@
       "text": "Citizenship, not where they live."
     },
     {
+      "key": "candidates.candidateFieldGroups.city",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "City"
+    },
+    {
       "key": "candidates.candidateFieldGroups.commaSeparated",
       "page": "Candidates",
       "area": "Candidate field groups",
       "kind": "help",
       "text": "Comma separated."
+    },
+    {
+      "key": "candidates.candidateFieldGroups.company",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.contactLine",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "{channel, select, email {Email {index}} other {Phone {index}}}"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.contactLineKind",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "{channel, select, email {Email {index} kind} other {Phone {index} kind}}"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.contactLineVerified",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "{channel, select, email {Email {index} verified} other {Phone {index} verified}}"
     },
     {
       "key": "candidates.candidateFieldGroups.countedInTheDiversityReport",
@@ -1933,11 +2185,228 @@
       "text": "Counted in the Diversity report. Recorded by your team, never guessed."
     },
     {
+      "key": "candidates.candidateFieldGroups.country",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Country"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.currency",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Currency"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.dubai",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Dubai"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.eGGccOnlyFamily",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "e.g. GCC only; family stays in Abu Dhabi"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.eGJan2027Or",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "e.g. Jan 2027, or Immediately"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.eGWantsTheLtip",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "e.g. wants the LTIP to carry over"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.employer",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Employer"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.englishArabic",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "English, Arabic"
+    },
+    {
       "key": "candidates.candidateFieldGroups.enterABaseToWork",
       "page": "Candidates",
       "area": "Candidate field groups",
       "kind": "error",
       "text": "Enter a base to work this out"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.expectationsInTheirWords",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Expectations, in their words"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.expectedBase",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Expected base"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.expectedTotalPackage",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Expected total package"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.fixed",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Fixed"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.fromBrief",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "From brief"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.fullName",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Full name"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.gender",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Gender"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.languages",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Languages"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.ltipPaidIn",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "LTIP paid in"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.makePrimaryContact",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "{channel, select, email {Make primary email} other {Make primary phone}}"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.metAtAConferenceLast",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Met at a conference last year…"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.mobility",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Mobility"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.monthly",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Monthly"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.mostRecentFirst",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Most recent first"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.nationality",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Nationality"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.note",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.notEstablished",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Not established"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.ofBase",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "% of Base"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.offVocabularyNoticeAsRecorded",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "{offVocabularyNotice} (as recorded)"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.override",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Override"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.personal",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Personal"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.primaryContact",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "{channel, select, email {Primary email} other {Primary phone}}"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.profileSummary",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Profile summary"
     },
     {
       "key": "candidates.candidateFieldGroups.recordedByYourTeamOnly",
@@ -1947,11 +2416,137 @@
       "text": "Recorded by your team only. Shown to clients only as report totals."
     },
     {
+      "key": "candidates.candidateFieldGroups.removeCareerRowIndex",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Remove career row {index}"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.removeContactLine",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "{channel, select, email {Remove email {index}} other {Remove phone {index}}}"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.resetToBrief",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Reset to brief"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.seniority",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Seniority"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.status",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Status"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.title",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Title"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.totalPackage",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Total package"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.unitedArabEmirates",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "United Arab Emirates"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.verified",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Verified"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.vpFinance",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "VP Finance"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.whereOrWhatWouldMake",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Where, or what would make a move work"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.work",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Work"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.yasminElSayed",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Yasmin El-Sayed"
+    },
+    {
+      "key": "candidates.candidateFieldGroups.yearsOfExperience",
+      "page": "Candidates",
+      "area": "Candidate field groups",
+      "kind": "control",
+      "text": "Years of experience"
+    },
+    {
       "key": "candidates.candidateFieldGroups.yourOwnRemarkOnThis",
       "page": "Candidates",
       "area": "Candidate field groups",
       "kind": "help",
       "text": "Your own remark on this person, for this mandate."
+    },
+    {
+      "key": "candidates.candidateForm.allowance",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Allowance"
+    },
+    {
+      "key": "candidates.candidateForm.allowances",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Allowances"
+    },
+    {
+      "key": "candidates.candidateForm.aNameIsRequired",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "error",
+      "text": "A name is required"
+    },
+    {
+      "key": "candidates.candidateForm.aPackageLists12Allowances",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "error",
+      "text": "A package lists 12 allowances at most"
     },
     {
       "key": "candidates.candidateForm.aShareOfBaseNeeds",
@@ -1961,6 +2556,20 @@
       "text": "A share of base needs a base — enter one or switch to Fixed"
     },
     {
+      "key": "candidates.candidateForm.baseSalary",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Base salary"
+    },
+    {
+      "key": "candidates.candidateForm.bonus",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Bonus"
+    },
+    {
       "key": "candidates.candidateForm.bonusMustBeAWhole",
       "page": "Candidates",
       "area": "Candidate form",
@@ -1968,11 +2577,67 @@
       "text": "Bonus must be a whole number"
     },
     {
+      "key": "candidates.candidateForm.careerHistoryHoldsAtMost",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "error",
+      "text": "A career history holds {count} posts at most"
+    },
+    {
+      "key": "candidates.candidateForm.chooseACountryFromThe",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "error",
+      "text": "Choose a country from the list"
+    },
+    {
+      "key": "candidates.candidateForm.education",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Education"
+    },
+    {
+      "key": "candidates.candidateForm.expectedBase",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Expected base"
+    },
+    {
+      "key": "candidates.candidateForm.expectedTotalPackage",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Expected total package"
+    },
+    {
+      "key": "candidates.candidateForm.housing",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Housing"
+    },
+    {
       "key": "candidates.candidateForm.keepItToCharacters",
       "page": "Candidates",
       "area": "Candidate form",
       "kind": "error",
       "text": "Keep it to {longest} characters"
+    },
+    {
+      "key": "candidates.candidateForm.linkedinUrl",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "LinkedIn URL"
+    },
+    {
+      "key": "candidates.candidateForm.longTermIncentive",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Long-term incentive"
     },
     {
       "key": "candidates.candidateForm.tenEmailAddressesIsThe",
@@ -2010,11 +2675,123 @@
       "text": "This phone is already listed"
     },
     {
+      "key": "candidates.candidateForm.transport",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Transport"
+    },
+    {
+      "key": "candidates.candidateForm.yearsOfExperience",
+      "page": "Candidates",
+      "area": "Candidate form",
+      "kind": "control",
+      "text": "Years of experience"
+    },
+    {
+      "key": "candidates.candidatePrivacy.consent",
+      "page": "Candidates",
+      "area": "Candidate privacy",
+      "kind": "control",
+      "text": "Consent"
+    },
+    {
+      "key": "candidates.candidatePrivacy.contract",
+      "page": "Candidates",
+      "area": "Candidate privacy",
+      "kind": "control",
+      "text": "Contract"
+    },
+    {
+      "key": "candidates.candidatePrivacy.legitimateInterest",
+      "page": "Candidates",
+      "area": "Candidate privacy",
+      "kind": "control",
+      "text": "Legitimate interest"
+    },
+    {
+      "key": "candidates.candidatePrivacy.onTheSuppressionList",
+      "page": "Candidates",
+      "area": "Candidate privacy",
+      "kind": "control",
+      "text": "On the suppression list"
+    },
+    {
+      "key": "candidates.candidatePrivacy.processingRestricted",
+      "page": "Candidates",
+      "area": "Candidate privacy",
+      "kind": "control",
+      "text": "Processing restricted"
+    },
+    {
+      "key": "candidates.candidatePrivacy.sentOneInTheLast",
+      "page": "Candidates",
+      "area": "Candidate privacy",
+      "kind": "control",
+      "text": "Sent one in the last 14 days"
+    },
+    {
+      "key": "candidates.candidatePrivacy.todaysNoticesAreUsedUp",
+      "page": "Candidates",
+      "area": "Candidate privacy",
+      "kind": "control",
+      "text": "Today's notices are used up"
+    },
+    {
+      "key": "candidates.candidateProfile.addedOn",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Added {date}"
+    },
+    {
+      "key": "candidates.candidateProfile.addToTheProfile",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Add to the profile"
+    },
+    {
+      "key": "candidates.candidateProfile.alreadyInASequence",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Already in a sequence"
+    },
+    {
+      "key": "candidates.candidateProfile.alreadyInSequence",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Already in {sequence}"
+    },
+    {
+      "key": "candidates.candidateProfile.background",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Background"
+    },
+    {
       "key": "candidates.candidateProfile.backgroundSavedToast",
       "page": "Candidates",
       "area": "Candidate profile",
       "kind": "toast",
       "text": "Background saved"
+    },
+    {
+      "key": "candidates.candidateProfile.capturedFromHostname",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Captured from {hostname}"
+    },
+    {
+      "key": "candidates.candidateProfile.close",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Close"
     },
     {
       "key": "candidates.candidateProfile.columnsSavedToast",
@@ -2024,11 +2801,25 @@
       "text": "Columns saved"
     },
     {
+      "key": "candidates.candidateProfile.compensation",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Compensation"
+    },
+    {
       "key": "candidates.candidateProfile.compensationUpdatedToast",
       "page": "Candidates",
       "area": "Candidate profile",
       "kind": "toast",
       "text": "Compensation updated"
+    },
+    {
+      "key": "candidates.candidateProfile.contact",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Contact"
     },
     {
       "key": "candidates.candidateProfile.couldntLoadTheBackground",
@@ -2038,11 +2829,39 @@
       "text": "Couldn't load the background."
     },
     {
+      "key": "candidates.candidateProfile.criteriaScored",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "description",
+      "text": "{scored} of {criteria} criteria scored"
+    },
+    {
+      "key": "candidates.candidateProfile.criteriaScoredUnscoredEarnNothing",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "description",
+      "text": "{scored} of {criteria} criteria scored — {unscored, plural, one {the unscored one earns nothing} other {an unscored one earns nothing}}"
+    },
+    {
+      "key": "candidates.candidateProfile.details",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Details"
+    },
+    {
       "key": "candidates.candidateProfile.detailsSavedToast",
       "page": "Candidates",
       "area": "Candidate profile",
       "kind": "toast",
       "text": "Details saved"
+    },
+    {
+      "key": "candidates.candidateProfile.discard",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Discard"
     },
     {
       "key": "candidates.candidateProfile.doNotContactIsSet",
@@ -2052,11 +2871,109 @@
       "text": "Do not contact is set"
     },
     {
+      "key": "candidates.candidateProfile.editBackground",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Edit background"
+    },
+    {
+      "key": "candidates.candidateProfile.editCompensation",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Edit compensation"
+    },
+    {
+      "key": "candidates.candidateProfile.editDetails",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Edit details"
+    },
+    {
+      "key": "candidates.candidateProfile.editExperience",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Edit experience"
+    },
+    {
+      "key": "candidates.candidateProfile.editSummary",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Edit summary"
+    },
+    {
+      "key": "candidates.candidateProfile.editYourColumns",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Edit your columns"
+    },
+    {
+      "key": "candidates.candidateProfile.education",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Education"
+    },
+    {
+      "key": "candidates.candidateProfile.experience",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Experience"
+    },
+    {
       "key": "candidates.candidateProfile.experienceSavedToast",
       "page": "Candidates",
       "area": "Candidate profile",
       "kind": "toast",
       "text": "Experience saved"
+    },
+    {
+      "key": "candidates.candidateProfile.fromNamesProfile",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "From {name}'s profile"
+    },
+    {
+      "key": "candidates.candidateProfile.gender",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Gender"
+    },
+    {
+      "key": "candidates.candidateProfile.languageCount",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "{count, plural, one {# language} other {# languages}}"
+    },
+    {
+      "key": "candidates.candidateProfile.languages",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Languages"
+    },
+    {
+      "key": "candidates.candidateProfile.nationality",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Nationality"
+    },
+    {
+      "key": "candidates.candidateProfile.no",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "No"
     },
     {
       "key": "candidates.candidateProfile.noEmailAddressYet",
@@ -2080,11 +2997,95 @@
       "text": "Number saved with its country code"
     },
     {
+      "key": "candidates.candidateProfile.outOf100Overall",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "/ 100 overall"
+    },
+    {
+      "key": "candidates.candidateProfile.researchedOn",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Researched {date}"
+    },
+    {
+      "key": "candidates.candidateProfile.reviewAiDrafts",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "{pending, plural, one {Review # AI draft} other {Review # AI drafts}}"
+    },
+    {
+      "key": "candidates.candidateProfile.reviewed",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Reviewed"
+    },
+    {
+      "key": "candidates.candidateProfile.saveDraft",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Save draft"
+    },
+    {
       "key": "candidates.candidateProfile.saveOrCancelYourEdit",
       "page": "Candidates",
       "area": "Candidate profile",
       "kind": "description",
       "text": "Save or cancel your edit first"
+    },
+    {
+      "key": "candidates.candidateProfile.seniority",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Seniority"
+    },
+    {
+      "key": "candidates.candidateProfile.skills",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Skills"
+    },
+    {
+      "key": "candidates.candidateProfile.someone",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
+      "key": "candidates.candidateProfile.status",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Status"
+    },
+    {
+      "key": "candidates.candidateProfile.submitAssessment",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Submit assessment"
+    },
+    {
+      "key": "candidates.candidateProfile.suggestWithAi",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Suggest with AI"
+    },
+    {
+      "key": "candidates.candidateProfile.summary",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Summary"
     },
     {
       "key": "candidates.candidateProfile.summarySavedToast",
@@ -2094,11 +3095,60 @@
       "text": "Summary saved"
     },
     {
+      "key": "candidates.candidateProfile.tryAgain",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Try again"
+    },
+    {
+      "key": "candidates.candidateProfile.yearsLong",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "{years, plural, one {# year} other {# years}}"
+    },
+    {
+      "key": "candidates.candidateProfile.yearsShort",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "{years, plural, one {# yr} other {# yrs}}"
+    },
+    {
+      "key": "candidates.candidateProfile.yes",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Yes"
+    },
+    {
+      "key": "candidates.candidateProfile.yourColumns",
+      "page": "Candidates",
+      "area": "Candidate profile",
+      "kind": "control",
+      "text": "Your columns"
+    },
+    {
       "key": "candidates.candidateProfile.yourTeamSeesItAs",
       "page": "Candidates",
       "area": "Candidate profile",
       "kind": "dialog",
       "text": "Your team sees it as reviewed. Any later change makes it a draft again, to submit once more."
+    },
+    {
+      "key": "candidates.candidatesPage.activity",
+      "page": "Candidates",
+      "area": "Candidates page",
+      "kind": "control",
+      "text": "Activity"
+    },
+    {
+      "key": "candidates.candidatesPage.candidatesView",
+      "page": "Candidates",
+      "area": "Candidates page",
+      "kind": "control",
+      "text": "Candidates view"
     },
     {
       "key": "candidates.candidatesPage.exportedAsACsvRecordedToast",
@@ -2122,11 +3172,788 @@
       "text": "Exported {count} person as a CSV — recorded in the audit trail"
     },
     {
+      "key": "candidates.candidatesPage.people",
+      "page": "Candidates",
+      "area": "Candidates page",
+      "kind": "control",
+      "text": "People"
+    },
+    {
+      "key": "candidates.candidateVocabulary.female",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Female"
+    },
+    {
+      "key": "candidates.candidateVocabulary.import",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Import"
+    },
+    {
+      "key": "candidates.candidateVocabulary.ksaNational",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "KSA national"
+    },
+    {
+      "key": "candidates.candidateVocabulary.male",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Male"
+    },
+    {
+      "key": "candidates.candidateVocabulary.manual",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Manual"
+    },
+    {
+      "key": "candidates.candidateVocabulary.notALocalNational",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Not a local national"
+    },
+    {
+      "key": "candidates.candidateVocabulary.notConfirmed",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Not confirmed"
+    },
+    {
+      "key": "candidates.candidateVocabulary.notOpenToRelocating",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Not open to relocating"
+    },
+    {
+      "key": "candidates.candidateVocabulary.openInternationally",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Open internationally"
+    },
+    {
+      "key": "candidates.candidateVocabulary.openWithinTheCountry",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Open within the country"
+    },
+    {
+      "key": "candidates.candidateVocabulary.openWithinTheRegion",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Open within the region"
+    },
+    {
+      "key": "candidates.candidateVocabulary.other",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Other"
+    },
+    {
+      "key": "candidates.candidateVocabulary.otherGccNational",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Other GCC national"
+    },
+    {
+      "key": "candidates.candidateVocabulary.peopleSearch",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "People search"
+    },
+    {
+      "key": "candidates.candidateVocabulary.plugin",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Plugin"
+    },
+    {
+      "key": "candidates.candidateVocabulary.sourced",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "Sourced"
+    },
+    {
+      "key": "candidates.candidateVocabulary.uaeNational",
+      "page": "Candidates",
+      "area": "Candidate vocabulary",
+      "kind": "control",
+      "text": "UAE national"
+    },
+    {
+      "key": "candidates.careerTimeline.current",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "Current"
+    },
+    {
+      "key": "candidates.careerTimeline.employerNotRecorded",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "Employer not recorded"
+    },
+    {
+      "key": "candidates.careerTimeline.months",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{months, plural, one {# mo} other {# mos}}"
+    },
+    {
       "key": "candidates.careerTimeline.noHistoryCapturedYet",
       "page": "Candidates",
       "area": "Career timeline",
       "kind": "empty-state",
       "text": "No history captured yet."
+    },
+    {
+      "key": "candidates.careerTimeline.onlyOnePartPosts",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{where} · {count, plural, one {# post} other {# posts}}"
+    },
+    {
+      "key": "candidates.careerTimeline.posts",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{count, plural, one {# post} other {# posts}}"
+    },
+    {
+      "key": "candidates.careerTimeline.showAllPosts",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{count, plural, one {Show all # post} other {Show all # posts}}"
+    },
+    {
+      "key": "candidates.careerTimeline.showFewer",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "Show fewer"
+    },
+    {
+      "key": "candidates.careerTimeline.titleAtCompanyPosts",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{title} at {company} · {count, plural, one {# post} other {# posts}}"
+    },
+    {
+      "key": "candidates.careerTimeline.years",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{years, plural, one {# yr} other {# yrs}}"
+    },
+    {
+      "key": "candidates.common.addExecutive",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add executive"
+    },
+    {
+      "key": "candidates.common.addNote",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add note"
+    },
+    {
+      "key": "candidates.common.addToPosition",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add to position"
+    },
+    {
+      "key": "candidates.common.aFormerMember",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "A former member"
+    },
+    {
+      "key": "candidates.common.aPosition",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "A position"
+    },
+    {
+      "key": "candidates.common.availableFrom",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Available from"
+    },
+    {
+      "key": "candidates.common.bookAMeeting",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Book a meeting"
+    },
+    {
+      "key": "candidates.common.doNotContact",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Do not contact"
+    },
+    {
+      "key": "candidates.common.editContactDetails",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Edit contact details"
+    },
+    {
+      "key": "candidates.common.editNote",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Edit note"
+    },
+    {
+      "key": "candidates.common.lastActivity",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Last activity"
+    },
+    {
+      "key": "candidates.common.linkedInProfile",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "LinkedIn profile"
+    },
+    {
+      "key": "candidates.common.localNational",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Local national"
+    },
+    {
+      "key": "candidates.common.moreActions",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "More actions"
+    },
+    {
+      "key": "candidates.common.noEmailOnFile",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "No email on file"
+    },
+    {
+      "key": "candidates.common.notGiven",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Not given"
+    },
+    {
+      "key": "candidates.common.noticePeriod",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Notice period"
+    },
+    {
+      "key": "candidates.common.notRecorded",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Not recorded"
+    },
+    {
+      "key": "candidates.common.removeFromMandate",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Remove from mandate"
+    },
+    {
+      "key": "candidates.common.setNextAction",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Set next action"
+    },
+    {
+      "key": "candidates.common.thisPosition",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "this position"
+    },
+    {
+      "key": "candidates.common.untitledPosition",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Untitled position"
+    },
+    {
+      "key": "candidates.common.whyNameLeft",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Why {name} left"
+    },
+    {
+      "key": "candidates.common.writeEmail",
+      "page": "Candidates",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Write email"
+    },
+    {
+      "key": "candidates.compensation.allowances",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "Allowances"
+    },
+    {
+      "key": "candidates.compensation.base",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "Base"
+    },
+    {
+      "key": "candidates.compensation.baseAmount",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "{amount} base"
+    },
+    {
+      "key": "candidates.compensation.baseFigure",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "base {figure}"
+    },
+    {
+      "key": "candidates.compensation.bonus",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "Bonus"
+    },
+    {
+      "key": "candidates.compensation.cash",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "Cash"
+    },
+    {
+      "key": "candidates.compensation.none",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "None"
+    },
+    {
+      "key": "candidates.compensation.options",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "Options"
+    },
+    {
+      "key": "candidates.compensation.rSUs",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "RSUs"
+    },
+    {
+      "key": "candidates.compensation.totalAmount",
+      "page": "Candidates",
+      "area": "Compensation",
+      "kind": "control",
+      "text": "{amount} total"
+    },
+    {
+      "key": "candidates.compensationSummary.allowance",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "Allowance"
+    },
+    {
+      "key": "candidates.compensationSummary.allowanceBreakdown",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "Allowance breakdown"
+    },
+    {
+      "key": "candidates.compensationSummary.allowances",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "Allowances"
+    },
+    {
+      "key": "candidates.compensationSummary.asTyped",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "· as typed"
+    },
+    {
+      "key": "candidates.compensationSummary.base",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "Base"
+    },
+    {
+      "key": "candidates.compensationSummary.bonus",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "Bonus"
+    },
+    {
+      "key": "candidates.compensationSummary.expectedPackage",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "Expected package"
+    },
+    {
+      "key": "candidates.compensationSummary.mobility",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "Mobility"
+    },
+    {
+      "key": "candidates.compensationSummary.total",
+      "page": "Candidates",
+      "area": "Compensation summary",
+      "kind": "control",
+      "text": "Total"
+    },
+    {
+      "key": "candidates.consentChoice.allRoles",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "All roles"
+    },
+    {
+      "key": "candidates.consentChoice.answeredOnTheConsentPage",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Answered on the consent page · {day}"
+    },
+    {
+      "key": "candidates.consentChoice.askedByEmailDot",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Asked by email · {day}"
+    },
+    {
+      "key": "candidates.consentChoice.askedByEmailLapses",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "description",
+      "text": "Asked by email {askedDay} · lapses {lapsesDay} if unanswered"
+    },
+    {
+      "key": "candidates.consentChoice.askedByEmailOn",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Asked by email {day}"
+    },
+    {
+      "key": "candidates.consentChoice.askedWaiting",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Asked, waiting"
+    },
+    {
+      "key": "candidates.consentChoice.byEmail",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "By email"
+    },
+    {
+      "key": "candidates.consentChoice.consentAllRoles",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Consent · all roles"
+    },
+    {
+      "key": "candidates.consentChoice.consentNamedRoles",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Consent · named roles"
+    },
+    {
+      "key": "candidates.consentChoice.consentNamedRolesOnly",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "{label} only: {roles}"
+    },
+    {
+      "key": "candidates.consentChoice.consentRoles",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "{count, plural, one {Consent · # role} other {Consent · # roles}}"
+    },
+    {
+      "key": "candidates.consentChoice.consentThisRoleOnly",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Consent · this role only"
+    },
+    {
+      "key": "candidates.consentChoice.copyNeedsFirmDetails",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "description",
+      "text": "Add your firm's legal name, privacy contact and notice link in Settings → Data & retention to email a copy"
+    },
+    {
+      "key": "candidates.consentChoice.declined",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Declined"
+    },
+    {
+      "key": "candidates.consentChoice.endedOn",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Ended {day}"
+    },
+    {
+      "key": "candidates.consentChoice.endsDay",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Ends {day}"
+    },
+    {
+      "key": "candidates.consentChoice.endsInMonth",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Ends {month}"
+    },
+    {
+      "key": "candidates.consentChoice.endsReminderSent",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "description",
+      "text": "Ends {day} · reminder sent {sentDay}"
+    },
+    {
+      "key": "candidates.consentChoice.files",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "{count, plural, one {# file} other {# files}}"
+    },
+    {
+      "key": "candidates.consentChoice.inAMeeting",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "In a meeting"
+    },
+    {
+      "key": "candidates.consentChoice.inAMessage",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "In a message"
+    },
+    {
+      "key": "candidates.consentChoice.inANote",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "In a note"
+    },
+    {
+      "key": "candidates.consentChoice.namedRolesOnly",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Named roles only"
+    },
+    {
+      "key": "candidates.consentChoice.neverEndsHiddenFromEvery",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "description",
+      "text": "Never ends · hidden from every client"
+    },
+    {
+      "key": "candidates.consentChoice.noConsent",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "No consent"
+    },
+    {
+      "key": "candidates.consentChoice.noConsentAsked",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "No consent · asked"
+    },
+    {
+      "key": "candidates.consentChoice.noConsentAskedOn",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "No consent · asked {day}"
+    },
+    {
+      "key": "candidates.consentChoice.noConsentYet",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "No consent yet"
+    },
+    {
+      "key": "candidates.consentChoice.notAskedYet",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Not asked yet"
+    },
+    {
+      "key": "candidates.consentChoice.onACall",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "On a call"
+    },
+    {
+      "key": "candidates.consentChoice.onTheConsentPage",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "On the consent page"
+    },
+    {
+      "key": "candidates.consentChoice.otherRoles",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "{count, plural, one {# other role} other {# other roles}}"
+    },
+    {
+      "key": "candidates.consentChoice.proofNote",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "note"
+    },
+    {
+      "key": "candidates.consentChoice.recorded",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Recorded"
+    },
+    {
+      "key": "candidates.consentChoice.thisRole",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "This role"
+    },
+    {
+      "key": "candidates.consentChoice.whileEachSearchIsOpen",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "description",
+      "text": "While each search is open, and 12 months after"
+    },
+    {
+      "key": "candidates.consentChoice.whileTheSearchIsOpen",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "description",
+      "text": "While the search is open, and 12 months after"
+    },
+    {
+      "key": "candidates.consentChoice.yesAllRoles",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Yes · all roles"
+    },
+    {
+      "key": "candidates.consentChoice.yesForAllRolesEnded",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "description",
+      "text": "Their yes for all roles ended {day}, with no answer to the reminder"
+    },
+    {
+      "key": "candidates.consentChoice.yesOnlySomeRoles",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Yes · only some roles"
+    },
+    {
+      "key": "candidates.consentChoice.yesThisRoleOnly",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "Yes · this role only"
     },
     {
       "key": "candidates.consentPopup.addAtMostPicturesAndToast",
@@ -2276,6 +4103,27 @@
       "text": "You don't work on any of the roles they said yes to"
     },
     {
+      "key": "candidates.consentPreview.alreadyAgreedToAllRoles",
+      "page": "Candidates",
+      "area": "Consent preview",
+      "kind": "control",
+      "text": "Already agreed to all roles"
+    },
+    {
+      "key": "candidates.consentPreview.askedOrDeclinedInThe",
+      "page": "Candidates",
+      "area": "Consent preview",
+      "kind": "control",
+      "text": "Asked or declined in the last 14 days"
+    },
+    {
+      "key": "candidates.consentPreview.overTodaysLimit",
+      "page": "Candidates",
+      "area": "Consent preview",
+      "kind": "control",
+      "text": "Over today's limit"
+    },
+    {
       "key": "candidates.consentProof.loadingTheProof",
       "page": "Candidates",
       "area": "Consent proof",
@@ -2353,6 +4201,76 @@
       "text": "Served by Uncava itself, never through a shareable link. Opening and downloading are both recorded."
     },
     {
+      "key": "candidates.documents.assessment",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "Assessment"
+    },
+    {
+      "key": "candidates.documents.certificate",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "Certificate"
+    },
+    {
+      "key": "candidates.documents.confidentialReport",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "Confidential report"
+    },
+    {
+      "key": "candidates.documents.consentEvidence",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "Consent evidence"
+    },
+    {
+      "key": "candidates.documents.coverLetter",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "Cover letter"
+    },
+    {
+      "key": "candidates.documents.cv",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "CV"
+    },
+    {
+      "key": "candidates.documents.kilobytes",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "{size} KB"
+    },
+    {
+      "key": "candidates.documents.megabytes",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "{size} MB"
+    },
+    {
+      "key": "candidates.documents.other",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "Other"
+    },
+    {
+      "key": "candidates.documents.reference",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "Reference"
+    },
+    {
       "key": "candidates.documentsPanel.aFileAlreadyOnThis",
       "page": "Candidates",
       "area": "Documents panel",
@@ -2407,6 +4325,69 @@
       "area": "Documents panel",
       "kind": "description",
       "text": "You choose each file’s category before anything is uploaded"
+    },
+    {
+      "key": "candidates.drawerTabBar.executiveSections",
+      "page": "Candidates",
+      "area": "Drawer tab bar",
+      "kind": "control",
+      "text": "Executive sections"
+    },
+    {
+      "key": "candidates.drawerTabs.activity",
+      "page": "Candidates",
+      "area": "Drawer tabs",
+      "kind": "control",
+      "text": "Activity"
+    },
+    {
+      "key": "candidates.drawerTabs.assessment",
+      "page": "Candidates",
+      "area": "Drawer tabs",
+      "kind": "control",
+      "text": "Assessment"
+    },
+    {
+      "key": "candidates.drawerTabs.copilot",
+      "page": "Candidates",
+      "area": "Drawer tabs",
+      "kind": "control",
+      "text": "Copilot"
+    },
+    {
+      "key": "candidates.drawerTabs.documents",
+      "page": "Candidates",
+      "area": "Drawer tabs",
+      "kind": "control",
+      "text": "Documents"
+    },
+    {
+      "key": "candidates.drawerTabs.notes",
+      "page": "Candidates",
+      "area": "Drawer tabs",
+      "kind": "control",
+      "text": "Notes"
+    },
+    {
+      "key": "candidates.drawerTabs.outreach",
+      "page": "Candidates",
+      "area": "Drawer tabs",
+      "kind": "control",
+      "text": "Outreach"
+    },
+    {
+      "key": "candidates.drawerTabs.positions",
+      "page": "Candidates",
+      "area": "Drawer tabs",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "candidates.drawerTabs.profile",
+      "page": "Candidates",
+      "area": "Drawer tabs",
+      "kind": "control",
+      "text": "Profile"
     },
     {
       "key": "candidates.erasePersonDialog.couldntCopyDownloadItInsteadToast",
@@ -2465,6 +4446,48 @@
       "text": "{label} asks for no reason."
     },
     {
+      "key": "candidates.exitReasonDialog.cancel",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "candidates.exitReasonDialog.changeWhyNameLeft",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Change why {name} left"
+    },
+    {
+      "key": "candidates.exitReasonDialog.chooseAReason",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Choose a reason"
+    },
+    {
+      "key": "candidates.exitReasonDialog.chooseAWayOut",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Choose a way out"
+    },
+    {
+      "key": "candidates.exitReasonDialog.chooseAWayOutFirst",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Choose a way out first"
+    },
+    {
+      "key": "candidates.exitReasonDialog.done",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Done"
+    },
+    {
       "key": "candidates.exitReasonDialog.eachWayOutOffersIts",
       "page": "Candidates",
       "area": "Exit reason dialog",
@@ -2486,11 +4509,39 @@
       "text": "Moving them out of process."
     },
     {
+      "key": "candidates.exitReasonDialog.noneAskedFor",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "None asked for"
+    },
+    {
+      "key": "candidates.exitReasonDialog.note",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
       "key": "candidates.exitReasonDialog.outOfProcessTheirStatusStays",
       "page": "Candidates",
       "area": "Exit reason dialog",
       "kind": "dialog",
       "text": "Out of process. Their status stays; only the reason changes."
+    },
+    {
+      "key": "candidates.exitReasonDialog.reason",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Reason"
+    },
+    {
+      "key": "candidates.exitReasonDialog.sayWhyInALine",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Say why, in a line or two"
     },
     {
       "key": "candidates.exitReasonDialog.seenByYourTeamOnly",
@@ -2514,11 +4565,130 @@
       "text": "The reasons your team offers for {label}."
     },
     {
+      "key": "candidates.exitReasonDialog.wayOut",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Way out"
+    },
+    {
+      "key": "candidates.exitReasonDialog.whyDidNameLeave",
+      "page": "Candidates",
+      "area": "Exit reason dialog",
+      "kind": "control",
+      "text": "Why did {name} leave?"
+    },
+    {
+      "key": "candidates.exitReasonLine.why",
+      "page": "Candidates",
+      "area": "Exit reason line",
+      "kind": "control",
+      "text": "Why"
+    },
+    {
+      "key": "candidates.exitReasonPill.noReasonsOffered",
+      "page": "Candidates",
+      "area": "Exit reason pill",
+      "kind": "control",
+      "text": "No reasons offered"
+    },
+    {
+      "key": "candidates.exitReasonPill.reason",
+      "page": "Candidates",
+      "area": "Exit reason pill",
+      "kind": "control",
+      "text": "Reason"
+    },
+    {
+      "key": "candidates.exitReasonPill.whyNameLeftLabel",
+      "page": "Candidates",
+      "area": "Exit reason pill",
+      "kind": "control",
+      "text": "Why {name} left: {label}"
+    },
+    {
+      "key": "candidates.lastCall.lastCallWhen",
+      "page": "Candidates",
+      "area": "Last call",
+      "kind": "control",
+      "text": "Last call {when}"
+    },
+    {
       "key": "candidates.lastCall.theNewestCallAnyoneOn",
       "page": "Candidates",
       "area": "Last call",
       "kind": "description",
       "text": "The newest call anyone on the team logged with this person, on any position"
+    },
+    {
+      "key": "candidates.logDetailsFields.addATitleEG",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Add a title, e.g. {titleExamples}"
+    },
+    {
+      "key": "candidates.logDetailsFields.coffeeAtDifc",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Coffee at DIFC"
+    },
+    {
+      "key": "candidates.logDetailsFields.dateItHappened",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Date it happened"
+    },
+    {
+      "key": "candidates.logDetailsFields.fifteenMinutesAgo",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "15 minutes ago"
+    },
+    {
+      "key": "candidates.logDetailsFields.firstCall",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "First call"
+    },
+    {
+      "key": "candidates.logDetailsFields.inMailReply",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "InMail reply"
+    },
+    {
+      "key": "candidates.logDetailsFields.justNow",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Just now"
+    },
+    {
+      "key": "candidates.logDetailsFields.oneHourAgo",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "1 hour ago"
+    },
+    {
+      "key": "candidates.logDetailsFields.outsideUncava",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Outside Uncava"
+    },
+    {
+      "key": "candidates.logDetailsFields.pickATime",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Pick a time"
     },
     {
       "key": "candidates.logDetailsFields.setTheDateAndTime",
@@ -2533,6 +4703,76 @@
       "area": "Log details fields",
       "kind": "description",
       "text": "This time hasn’t happened yet."
+    },
+    {
+      "key": "candidates.logDetailsFields.timeItHappened",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Time it happened"
+    },
+    {
+      "key": "candidates.logDetailsFields.titleOptional",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Title (optional)"
+    },
+    {
+      "key": "candidates.logDetailsFields.today",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Today"
+    },
+    {
+      "key": "candidates.logDetailsFields.untitled",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Untitled"
+    },
+    {
+      "key": "candidates.logDetailsFields.voiceNote",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Voice note"
+    },
+    {
+      "key": "candidates.logDetailsFields.whenItHappenedLabel",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "When it happened: {label}"
+    },
+    {
+      "key": "candidates.logDetailsFields.whichMeeting",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Which meeting"
+    },
+    {
+      "key": "candidates.logDetailsFields.whichMeetingLabel",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Which meeting: {label}"
+    },
+    {
+      "key": "candidates.logDetailsFields.yesterday",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Yesterday"
+    },
+    {
+      "key": "candidates.logDetailsFields.yesterdaySameTime",
+      "page": "Candidates",
+      "area": "Log details fields",
+      "kind": "control",
+      "text": "Yesterday, same time"
     },
     {
       "key": "candidates.markNotifiedDialog.markedAsNotifiedToast",
@@ -2556,11 +4796,130 @@
       "text": "Use this when you told them yourself that your firm holds their details, for example on a call or in your own email."
     },
     {
+      "key": "candidates.noteKinds.call",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "Call"
+    },
+    {
+      "key": "candidates.noteKinds.email",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "candidates.noteKinds.meeting",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "Meeting"
+    },
+    {
+      "key": "candidates.noteKinds.note",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
+      "key": "candidates.noteKinds.whatWasSaidOnLinkedIn",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "What was said on LinkedIn: the message, the request, the reply…"
+    },
+    {
+      "key": "candidates.noteKinds.whatWasSaidOnThe",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "What was said on the call, and what happens next…"
+    },
+    {
+      "key": "candidates.noteKinds.whatWasSaidOnWhatsApp",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "What was said on WhatsApp: the message, the voice note, the reply…"
+    },
+    {
+      "key": "candidates.noteKinds.whatWasSentOrReceived",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "What was sent or received, and the reply…"
+    },
+    {
+      "key": "candidates.noteKinds.whatYourTeamShouldKnow",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "What your team should know about this person…"
+    },
+    {
+      "key": "candidates.noteKinds.whereYouMetWhatCame",
+      "page": "Candidates",
+      "area": "Note kinds",
+      "kind": "control",
+      "text": "Where you met, what came out of it…"
+    },
+    {
       "key": "candidates.noteOutcomes.callLoggedToast",
       "page": "Candidates",
       "area": "Note outcomes",
       "kind": "toast",
       "text": "Call logged"
+    },
+    {
+      "key": "candidates.noteOutcomes.connected",
+      "page": "Candidates",
+      "area": "Note outcomes",
+      "kind": "control",
+      "text": "Connected"
+    },
+    {
+      "key": "candidates.noteOutcomes.howDidTheCallGo",
+      "page": "Candidates",
+      "area": "Note outcomes",
+      "kind": "control",
+      "text": "How did the call go?"
+    },
+    {
+      "key": "candidates.noteOutcomes.leftVoicemail",
+      "page": "Candidates",
+      "area": "Note outcomes",
+      "kind": "control",
+      "text": "Left voicemail"
+    },
+    {
+      "key": "candidates.noteOutcomes.noAnswer",
+      "page": "Candidates",
+      "area": "Note outcomes",
+      "kind": "control",
+      "text": "No answer"
+    },
+    {
+      "key": "candidates.noteOutcomes.sentAMessage",
+      "page": "Candidates",
+      "area": "Note outcomes",
+      "kind": "control",
+      "text": "Sent a message"
+    },
+    {
+      "key": "candidates.noteOutcomes.theyReplied",
+      "page": "Candidates",
+      "area": "Note outcomes",
+      "kind": "control",
+      "text": "They replied"
+    },
+    {
+      "key": "candidates.noteOutcomes.whatHappened",
+      "page": "Candidates",
+      "area": "Note outcomes",
+      "kind": "control",
+      "text": "What happened?"
     },
     {
       "key": "candidates.noteOutcomes.whatsappLoggedToast",
@@ -2570,11 +4929,172 @@
       "text": "WhatsApp logged"
     },
     {
+      "key": "candidates.noteOutcomes.wrongNumber",
+      "page": "Candidates",
+      "area": "Note outcomes",
+      "kind": "control",
+      "text": "Wrong number"
+    },
+    {
+      "key": "candidates.noteParts.aboutProjectTitle",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "About {projectTitle}"
+    },
+    {
+      "key": "candidates.noteParts.allPositions",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "All positions"
+    },
+    {
+      "key": "candidates.noteParts.cancel",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "candidates.noteParts.delete",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Delete"
+    },
+    {
+      "key": "candidates.noteParts.deleteNote",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Delete note"
+    },
+    {
+      "key": "candidates.noteParts.deleteThisNote",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Delete this note?"
+    },
+    {
+      "key": "candidates.noteParts.edit",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Edit"
+    },
+    {
+      "key": "candidates.noteParts.editedBy",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Edited by {name}"
+    },
+    {
+      "key": "candidates.noteParts.editedBySomeone",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Edited by someone"
+    },
+    {
+      "key": "candidates.noteParts.happenedAndLogged",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Happened {happened} · logged {logged}"
+    },
+    {
       "key": "candidates.noteParts.itIsRemovedForEveryone",
       "page": "Candidates",
       "area": "Note parts",
       "kind": "dialog",
       "text": "It is removed for everyone on the team. You can undo it straight after."
+    },
+    {
+      "key": "candidates.noteParts.kindNote",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "{kind, select, call {Call note} meeting {Meeting note} email {Email note} linkedin {LinkedIn note} whatsapp {WhatsApp note} other {Note}}"
+    },
+    {
+      "key": "candidates.noteParts.kindOfNote",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Kind of note"
+    },
+    {
+      "key": "candidates.noteParts.note",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
+      "key": "candidates.noteParts.noteOptions",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Note options"
+    },
+    {
+      "key": "candidates.noteParts.pin",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Pin"
+    },
+    {
+      "key": "candidates.noteParts.pinned",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Pinned"
+    },
+    {
+      "key": "candidates.noteParts.proofOfConsentKept",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Proof of consent, kept while the answer stands"
+    },
+    {
+      "key": "candidates.noteParts.save",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Save"
+    },
+    {
+      "key": "candidates.noteParts.someone",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
+      "key": "candidates.noteParts.thisPosition",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "This position"
+    },
+    {
+      "key": "candidates.noteParts.unpin",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Unpin"
+    },
+    {
+      "key": "candidates.noteParts.whoReadsThisNote",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Who reads this note"
     },
     {
       "key": "candidates.peopleView.everyoneYourTeamMapsOn",
@@ -2696,6 +5216,20 @@
       "text": "Note saved — your team sees it on every position"
     },
     {
+      "key": "candidates.personPositions.addedByOnSource",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Added by {name} · {date} · {source}"
+    },
+    {
+      "key": "candidates.personPositions.addedBySomeoneOnSource",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Added by someone · {date} · {source}"
+    },
+    {
       "key": "candidates.personPositions.markedOnThePositionToast",
       "page": "Candidates",
       "area": "Person positions",
@@ -2710,11 +5244,46 @@
       "text": "Marked {label} on {positionTitle}"
     },
     {
+      "key": "candidates.personPositions.nextActionOnPosition",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Next action on {positionTitle}: {title}. {openCount} open — show all"
+    },
+    {
+      "key": "candidates.personPositions.nextActionOnThisPosition",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Next action on this position: {title}. {openCount} open — show all"
+    },
+    {
       "key": "candidates.personPositions.noNextActionHere",
       "page": "Candidates",
       "area": "Person positions",
       "kind": "empty-state",
       "text": "No next action here"
+    },
+    {
+      "key": "candidates.personPositions.someoneOnItsOwn",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
+      "key": "candidates.personPositions.statusOnPositionTitle",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Status on {positionTitle}"
+    },
+    {
+      "key": "candidates.personPositions.statusOnThisPosition",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Status on this position"
     },
     {
       "key": "candidates.personProfileTab.noSummaryWrittenYet",
@@ -2724,11 +5293,39 @@
       "text": "No summary written yet."
     },
     {
+      "key": "candidates.personSections.bProcessingRestrictedBReason",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "description",
+      "text": "<b>Processing restricted.</b> {reason} No AI, lookups or outreach until it is lifted on the Candidates page."
+    },
+    {
+      "key": "candidates.personSections.doNotContact",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "description",
+      "text": "Do not contact."
+    },
+    {
+      "key": "candidates.personSections.newNote",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "control",
+      "text": "New note"
+    },
+    {
       "key": "candidates.personSections.noNotesYetANote",
       "page": "Candidates",
       "area": "Person sections",
       "kind": "empty-state",
       "text": "No notes yet. A note saved here stays with this position; choose All positions to share it with every position this person is in. Calls, LinkedIn and WhatsApp messages and meeting notes are in Outreach."
+    },
+    {
+      "key": "candidates.personSections.notes",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "control",
+      "text": "Notes"
     },
     {
       "key": "candidates.personSections.noteSavedToast",
@@ -2745,11 +5342,599 @@
       "text": "Note saved — your team sees it on every position"
     },
     {
+      "key": "candidates.personSections.optionalWhatWasSaidAnd",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "control",
+      "text": "Optional — what was said, and what happens next…"
+    },
+    {
+      "key": "candidates.personSections.saveNote",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "control",
+      "text": "Save note"
+    },
+    {
+      "key": "candidates.personSections.saveSetNextAction",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "control",
+      "text": "Save & set next action"
+    },
+    {
+      "key": "candidates.personSections.whatWasSaidPlaceholder",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "control",
+      "text": "What was said, and what happens next…"
+    },
+    {
+      "key": "candidates.personSections.whatYouAreLogging",
+      "page": "Candidates",
+      "area": "Person sections",
+      "kind": "control",
+      "text": "What you are logging"
+    },
+    {
+      "key": "candidates.personTagsSection.allTags",
+      "page": "Candidates",
+      "area": "Person tags section",
+      "kind": "control",
+      "text": "All tags"
+    },
+    {
+      "key": "candidates.personTagsSection.showAllTags",
+      "page": "Candidates",
+      "area": "Person tags section",
+      "kind": "control",
+      "text": "{count, plural, one {Show all # tag} other {Show all # tags}}"
+    },
+    {
+      "key": "candidates.personTagsSection.tags",
+      "page": "Candidates",
+      "area": "Person tags section",
+      "kind": "control",
+      "text": "Tags"
+    },
+    {
+      "key": "candidates.pipelineStatus.amber",
+      "page": "Candidates",
+      "area": "Pipeline status",
+      "kind": "control",
+      "text": "Amber"
+    },
+    {
+      "key": "candidates.pipelineStatus.labelOutOfProcess",
+      "page": "Candidates",
+      "area": "Pipeline status",
+      "kind": "control",
+      "text": "{label} · Out of process"
+    },
+    {
+      "key": "candidates.pipelineStatus.red",
+      "page": "Candidates",
+      "area": "Pipeline status",
+      "kind": "control",
+      "text": "Red"
+    },
+    {
+      "key": "candidates.poolColumns.added",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Added"
+    },
+    {
+      "key": "candidates.poolColumns.anEmailOnFile",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "An email on file"
+    },
+    {
+      "key": "candidates.poolColumns.aPhoneOnFile",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "A phone on file"
+    },
+    {
+      "key": "candidates.poolColumns.company",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "candidates.poolColumns.consent",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Consent"
+    },
+    {
+      "key": "candidates.poolColumns.contact",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Contact"
+    },
+    {
+      "key": "candidates.poolColumns.experience",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Experience"
+    },
+    {
+      "key": "candidates.poolColumns.links",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Links"
+    },
+    {
+      "key": "candidates.poolColumns.location",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Location"
+    },
+    {
+      "key": "candidates.poolColumns.owner",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Owner"
+    },
+    {
+      "key": "candidates.poolColumns.ownerFullName",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Owner · {fullName}"
+    },
+    {
+      "key": "candidates.poolColumns.person",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Person"
+    },
+    {
+      "key": "candidates.poolColumns.positions",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "candidates.poolColumns.roles",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "{careerRoles, plural, one {# role} other {# roles}}"
+    },
+    {
+      "key": "candidates.poolColumns.seniority",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Seniority"
+    },
+    {
+      "key": "candidates.poolColumns.source",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Source"
+    },
+    {
+      "key": "candidates.poolColumns.status",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Status"
+    },
+    {
+      "key": "candidates.poolColumns.tags",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Tags"
+    },
+    {
+      "key": "candidates.poolColumns.title",
+      "page": "Candidates",
+      "area": "Pool columns",
+      "kind": "control",
+      "text": "Title"
+    },
+    {
+      "key": "candidates.poolFilters.added",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Added"
+    },
+    {
+      "key": "candidates.poolFilters.allLabel",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "All {label}"
+    },
+    {
+      "key": "candidates.poolFilters.company",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Company"
+    },
+    {
+      "key": "candidates.poolFilters.consent",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Consent"
+    },
+    {
+      "key": "candidates.poolFilters.contact",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Contact"
+    },
+    {
+      "key": "candidates.poolFilters.country",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Country"
+    },
+    {
+      "key": "candidates.poolFilters.emailOnFile",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Email on file"
+    },
+    {
+      "key": "candidates.poolFilters.experience",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Experience"
+    },
+    {
+      "key": "candidates.poolFilters.fifteenToTwentyYears",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "15–20 yrs"
+    },
+    {
+      "key": "candidates.poolFilters.filterByLabel",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Filter by {label}"
+    },
+    {
+      "key": "candidates.poolFilters.filterByStatus",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Filter by status"
+    },
+    {
+      "key": "candidates.poolFilters.filterByWhoToShow",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Filter by who to show"
+    },
+    {
+      "key": "candidates.poolFilters.fiveToTenYears",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "5–10 yrs"
+    },
+    {
+      "key": "candidates.poolFilters.hasALinkedInProfile",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Has a LinkedIn profile"
+    },
+    {
+      "key": "candidates.poolFilters.inAnActivePosition",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "In an active position"
+    },
+    {
+      "key": "candidates.poolFilters.labelRetired",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "{label} (retired)"
+    },
+    {
+      "key": "candidates.poolFilters.neitherOnFile",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Neither on file"
+    },
+    {
+      "key": "candidates.poolFilters.no",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "No"
+    },
+    {
+      "key": "candidates.poolFilters.nobody",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Nobody"
+    },
+    {
+      "key": "candidates.poolFilters.noLinkedInProfile",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "No LinkedIn profile"
+    },
+    {
+      "key": "candidates.poolFilters.nothingRecorded",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Nothing recorded"
+    },
+    {
+      "key": "candidates.poolFilters.notInAPosition",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Not in a position"
+    },
+    {
+      "key": "candidates.poolFilters.notNotified",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Not notified"
+    },
+    {
+      "key": "candidates.poolFilters.onAnOlderNotice",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "On an older notice"
+    },
+    {
+      "key": "candidates.poolFilters.over3MonthsAgo",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Over 3 months ago"
+    },
+    {
+      "key": "candidates.poolFilters.overTwentyYears",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "20+ yrs"
+    },
+    {
+      "key": "candidates.poolFilters.ownedByMe",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Owned by me"
+    },
+    {
+      "key": "candidates.poolFilters.owner",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Owner"
+    },
+    {
+      "key": "candidates.poolFilters.past3Months",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Past 3 months"
+    },
+    {
+      "key": "candidates.poolFilters.pastMonth",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Past month"
+    },
+    {
+      "key": "candidates.poolFilters.pastWeek",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Past week"
+    },
+    {
+      "key": "candidates.poolFilters.person",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Person"
+    },
+    {
+      "key": "candidates.poolFilters.phoneOnFile",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Phone on file"
+    },
+    {
+      "key": "candidates.poolFilters.positions",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "candidates.poolFilters.seniority",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Seniority"
+    },
+    {
+      "key": "candidates.poolFilters.show",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Show"
+    },
+    {
+      "key": "candidates.poolFilters.source",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Source"
+    },
+    {
+      "key": "candidates.poolFilters.status",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Status"
+    },
+    {
+      "key": "candidates.poolFilters.tags",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Tags"
+    },
+    {
+      "key": "candidates.poolFilters.tenToFifteenYears",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "10–15 yrs"
+    },
+    {
+      "key": "candidates.poolFilters.title",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Title"
+    },
+    {
+      "key": "candidates.poolFilters.under5Yrs",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Under 5 yrs"
+    },
+    {
+      "key": "candidates.poolFilters.yes",
+      "page": "Candidates",
+      "area": "Pool filters",
+      "kind": "control",
+      "text": "Yes"
+    },
+    {
+      "key": "candidates.possibleDuplicateDialog.addedOn",
+      "page": "Candidates",
+      "area": "Possible duplicate dialog",
+      "kind": "control",
+      "text": "added {date}"
+    },
+    {
+      "key": "candidates.possibleDuplicateDialog.addedOnBy",
+      "page": "Candidates",
+      "area": "Possible duplicate dialog",
+      "kind": "control",
+      "text": "added {date} by {name}"
+    },
+    {
       "key": "candidates.possibleDuplicateDialog.aMatchingLinkedinUrlOr",
       "page": "Candidates",
       "area": "Possible duplicate dialog",
       "kind": "dialog",
       "text": "A matching LinkedIn URL or email is never asked about — that person is simply added here."
+    },
+    {
+      "key": "candidates.possibleDuplicateDialog.existingPerson",
+      "page": "Candidates",
+      "area": "Possible duplicate dialog",
+      "kind": "control",
+      "text": "Existing person"
+    },
+    {
+      "key": "candidates.possibleDuplicateDialog.isThisSomeoneAlreadyIn",
+      "page": "Candidates",
+      "area": "Possible duplicate dialog",
+      "kind": "control",
+      "text": "Is this someone already in your candidates?"
+    },
+    {
+      "key": "candidates.possibleDuplicateDialog.noAddADifferentPerson",
+      "page": "Candidates",
+      "area": "Possible duplicate dialog",
+      "kind": "control",
+      "text": "No — add a different person"
+    },
+    {
+      "key": "candidates.possibleDuplicateDialog.ownerName",
+      "page": "Candidates",
+      "area": "Possible duplicate dialog",
+      "kind": "control",
+      "text": "Owner {name}"
+    },
+    {
+      "key": "candidates.possibleDuplicateDialog.yesAddFullNameHere",
+      "page": "Candidates",
+      "area": "Possible duplicate dialog",
+      "kind": "control",
+      "text": "Yes — add {fullName} here"
+    },
+    {
+      "key": "candidates.possibleDuplicateDialog.youreAddingAtEmployer",
+      "page": "Candidates",
+      "area": "Possible duplicate dialog",
+      "kind": "dialog",
+      "text": "You're adding <b>{fullName}</b> at <b>{employerName}</b>. Your team already has {count, plural, one {someone} other {# people}} with that name at that employer."
+    },
+    {
+      "key": "candidates.profileFolds.availableFrom",
+      "page": "Candidates",
+      "area": "Profile folds",
+      "kind": "control",
+      "text": "Available from {when}"
+    },
+    {
+      "key": "candidates.profileFolds.expected",
+      "page": "Candidates",
+      "area": "Profile folds",
+      "kind": "control",
+      "text": "Expected: {package}"
+    },
+    {
+      "key": "candidates.profileFolds.noticePeriod",
+      "page": "Candidates",
+      "area": "Profile folds",
+      "kind": "control",
+      "text": "Notice: {period}"
     },
     {
       "key": "candidates.profileLookupStep.detailsFilledInBelowCheck",
@@ -2780,6 +5965,20 @@
       "text": "{fullName} is already on this position."
     },
     {
+      "key": "candidates.profileLookupStep.lookUp",
+      "page": "Candidates",
+      "area": "Profile lookup step",
+      "kind": "control",
+      "text": "Look up"
+    },
+    {
+      "key": "candidates.profileLookupStep.openProfile",
+      "page": "Candidates",
+      "area": "Profile lookup step",
+      "kind": "control",
+      "text": "Open profile"
+    },
+    {
       "key": "candidates.profileLookupStep.pasteTheirProfileAndUncava",
       "page": "Candidates",
       "area": "Profile lookup step",
@@ -2794,11 +5993,53 @@
       "text": "Profile lookup isn't switched on for this workspace — fill in their details below."
     },
     {
+      "key": "candidates.profileLookupStep.readingTheirLinkedInProfile",
+      "page": "Candidates",
+      "area": "Profile lookup step",
+      "kind": "description",
+      "text": "Reading their LinkedIn profile…"
+    },
+    {
+      "key": "candidates.profileLookupStep.thisProfile",
+      "page": "Candidates",
+      "area": "Profile lookup step",
+      "kind": "control",
+      "text": "This profile"
+    },
+    {
       "key": "candidates.profileLookupStep.weCouldntReadThatProfile",
       "page": "Candidates",
       "area": "Profile lookup step",
       "kind": "description",
       "text": "We couldn't read that profile — check the link, or fill in their details below."
+    },
+    {
+      "key": "candidates.profileParts.addEmail",
+      "page": "Candidates",
+      "area": "Profile parts",
+      "kind": "control",
+      "text": "Add email"
+    },
+    {
+      "key": "candidates.profileParts.addPhone",
+      "page": "Candidates",
+      "area": "Profile parts",
+      "kind": "control",
+      "text": "Add phone"
+    },
+    {
+      "key": "candidates.profileParts.hiddenMore",
+      "page": "Candidates",
+      "area": "Profile parts",
+      "kind": "control",
+      "text": "+{hidden} more"
+    },
+    {
+      "key": "candidates.profileParts.moreContacts",
+      "page": "Candidates",
+      "area": "Profile parts",
+      "kind": "control",
+      "text": "{count, plural, one {# more contact} other {# more contacts}}"
     },
     {
       "key": "candidates.profileParts.noEmployerOrLocationRecorded",
@@ -2808,6 +6049,83 @@
       "text": "No employer or location recorded"
     },
     {
+      "key": "candidates.profileParts.seeLess",
+      "page": "Candidates",
+      "area": "Profile parts",
+      "kind": "control",
+      "text": "See less"
+    },
+    {
+      "key": "candidates.profileParts.seeMore",
+      "page": "Candidates",
+      "area": "Profile parts",
+      "kind": "control",
+      "text": "See more"
+    },
+    {
+      "key": "candidates.profileParts.valuesCountMore",
+      "page": "Candidates",
+      "area": "Profile parts",
+      "kind": "control",
+      "text": "+{valuesCount} more"
+    },
+    {
+      "key": "candidates.profileParts.writeEmailTo",
+      "page": "Candidates",
+      "area": "Profile parts",
+      "kind": "control",
+      "text": "Write email to {email}"
+    },
+    {
+      "key": "candidates.profileSectionForm.cancel",
+      "page": "Candidates",
+      "area": "Profile section form",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "candidates.profileSectionForm.escCancelsCtrlSaves",
+      "page": "Candidates",
+      "area": "Profile section form",
+      "kind": "control",
+      "text": "Esc cancels · ⌘/Ctrl ↵ saves"
+    },
+    {
+      "key": "candidates.profileSectionForm.save",
+      "page": "Candidates",
+      "area": "Profile section form",
+      "kind": "control",
+      "text": "Save"
+    },
+    {
+      "key": "candidates.recentApproach.anotherPosition",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "another position"
+    },
+    {
+      "key": "candidates.recentApproach.approached",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You approached} former {A former member approached} other {{who} approached}}"
+    },
+    {
+      "key": "candidates.recentApproach.called",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You called ({outcome, select, connected {connected} voicemail {left voicemail} no_answer {no answer} wrong_number {wrong number} sent {sent a message} other {they replied}})} former {A former member called ({outcome, select, connected {connected} voicemail {left voicemail} no_answer {no answer} wrong_number {wrong number} sent {sent a message} other {they replied}})} other {{who} called ({outcome, select, connected {connected} voicemail {left voicemail} no_answer {no answer} wrong_number {wrong number} sent {sent a message} other {they replied}})}}"
+    },
+    {
+      "key": "candidates.recentApproach.emailed",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You emailed} former {A former member emailed} other {{who} emailed}}"
+    },
+    {
       "key": "candidates.recentApproach.inProcessOnAnotherPosition",
       "page": "Candidates",
       "area": "Recent approach",
@@ -2815,11 +6133,368 @@
       "text": "In process on another position · {stageLabel}"
     },
     {
+      "key": "candidates.recentApproach.inProcessOnAnotherPositionAddedBy",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "In process on another position · {statusLabel} · added by {name}"
+    },
+    {
+      "key": "candidates.recentApproach.inProcessOnAnotherPositionStatus",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "In process on another position · {statusLabel}"
+    },
+    {
+      "key": "candidates.recentApproach.inProcessOnTitleAddedBy",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "In process on {title} · {statusLabel} · added by {name}"
+    },
+    {
+      "key": "candidates.recentApproach.inProcessOnTitleStatusLabel",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "In process on {title} · {statusLabel}"
+    },
+    {
+      "key": "candidates.recentApproach.inSequence",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {In your sequence} former {In a former member's sequence} other {In {who}'s sequence}}"
+    },
+    {
+      "key": "candidates.recentApproach.lastApproached",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "Last approached: {approach}"
+    },
+    {
+      "key": "candidates.recentApproach.loggedACall",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You logged a call} former {A former member logged a call} other {{who} logged a call}}"
+    },
+    {
+      "key": "candidates.recentApproach.loggedALinkedInMessage",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You logged a LinkedIn message} former {A former member logged a LinkedIn message} other {{who} logged a LinkedIn message}}"
+    },
+    {
+      "key": "candidates.recentApproach.loggedAMeeting",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You logged a meeting} former {A former member logged a meeting} other {{who} logged a meeting}}"
+    },
+    {
+      "key": "candidates.recentApproach.loggedAnEmail",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You logged an email} former {A former member logged an email} other {{who} logged an email}}"
+    },
+    {
+      "key": "candidates.recentApproach.loggedAWhatsAppMessage",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You logged a WhatsApp message} former {A former member logged a WhatsApp message} other {{who} logged a WhatsApp message}}"
+    },
+    {
       "key": "candidates.recentApproach.outOfProcessOnAnother",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "description",
       "text": "Out of process on another position"
+    },
+    {
+      "key": "candidates.recentApproach.placedOnAnotherPosition",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "Placed on another position"
+    },
+    {
+      "key": "candidates.recentApproach.placedOnTitle",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "Placed on {title}"
+    },
+    {
+      "key": "candidates.recentApproach.repliedOnWhatsApp",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {Replied to you on WhatsApp} former {Replied to a former member on WhatsApp} other {Replied to {who} on WhatsApp}}"
+    },
+    {
+      "key": "candidates.recentApproach.repliedTo",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {Replied to you} former {Replied to a former member} other {Replied to {who}}}"
+    },
+    {
+      "key": "candidates.recentApproach.scheduled",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "scheduled"
+    },
+    {
+      "key": "candidates.recentApproach.sentAWhatsAppMessage",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {You sent a WhatsApp message} former {A former member sent a WhatsApp message} other {{who} sent a WhatsApp message}}"
+    },
+    {
+      "key": "candidates.recentApproach.statusLabelOnTitle",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{statusLabel} on {title}"
+    },
+    {
+      "key": "candidates.recentApproach.statusOnAnotherPosition",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{statusLabel} on another position"
+    },
+    {
+      "key": "candidates.recentApproachConfirm.fullNameWasRecentlyApproached",
+      "page": "Candidates",
+      "area": "Recent approach confirm",
+      "kind": "control",
+      "text": "{fullName} was recently approached"
+    },
+    {
+      "key": "candidates.recentApproachConfirm.iHaveReadThisAnd",
+      "page": "Candidates",
+      "area": "Recent approach confirm",
+      "kind": "control",
+      "text": "I have read this and want to go ahead with {fullName}"
+    },
+    {
+      "key": "candidates.recentApproachNote.approachedBefore",
+      "page": "Candidates",
+      "area": "Recent approach note",
+      "kind": "control",
+      "text": "Approached before"
+    },
+    {
+      "key": "candidates.recentApproachNote.more",
+      "page": "Candidates",
+      "area": "Recent approach note",
+      "kind": "control",
+      "text": "+{count} more"
+    },
+    {
+      "key": "candidates.recentApproachNote.recentlyApproached",
+      "page": "Candidates",
+      "area": "Recent approach note",
+      "kind": "control",
+      "text": "Recently approached"
+    },
+    {
+      "key": "candidates.recordActionRow.actions",
+      "page": "Candidates",
+      "area": "Record action row",
+      "kind": "control",
+      "text": "Actions"
+    },
+    {
+      "key": "candidates.recordActionRow.addToSequence",
+      "page": "Candidates",
+      "area": "Record action row",
+      "kind": "control",
+      "text": "Add to sequence"
+    },
+    {
+      "key": "candidates.recordActionRow.log",
+      "page": "Candidates",
+      "area": "Record action row",
+      "kind": "control",
+      "text": "Log"
+    },
+    {
+      "key": "candidates.recordActionRow.logCall",
+      "page": "Candidates",
+      "area": "Record action row",
+      "kind": "control",
+      "text": "Log call"
+    },
+    {
+      "key": "candidates.recordActionRow.logLinkedIn",
+      "page": "Candidates",
+      "area": "Record action row",
+      "kind": "control",
+      "text": "Log LinkedIn"
+    },
+    {
+      "key": "candidates.recordActionRow.logMeeting",
+      "page": "Candidates",
+      "area": "Record action row",
+      "kind": "control",
+      "text": "Log meeting"
+    },
+    {
+      "key": "candidates.recordActionRow.logWhatsApp",
+      "page": "Candidates",
+      "area": "Record action row",
+      "kind": "control",
+      "text": "Log WhatsApp"
+    },
+    {
+      "key": "candidates.recordActionRow.sequence",
+      "page": "Candidates",
+      "area": "Record action row",
+      "kind": "control",
+      "text": "Sequence"
+    },
+    {
+      "key": "candidates.recordCornerControls.close",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "candidates.recordCornerControls.exitFullPage",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "Exit full page"
+    },
+    {
+      "key": "candidates.recordCornerControls.indexOfTotal",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "{index} of {total}"
+    },
+    {
+      "key": "candidates.recordCornerControls.nextExecutive",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "Next executive"
+    },
+    {
+      "key": "candidates.recordCornerControls.nextExecutiveJ",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "Next executive (J)"
+    },
+    {
+      "key": "candidates.recordCornerControls.openFullPage",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "Open full page"
+    },
+    {
+      "key": "candidates.recordCornerControls.previousExecutive",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "Previous executive"
+    },
+    {
+      "key": "candidates.recordCornerControls.previousExecutiveK",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "Previous executive (K)"
+    },
+    {
+      "key": "candidates.recordCornerControls.toggleLabelEsc",
+      "page": "Candidates",
+      "area": "Record corner controls",
+      "kind": "control",
+      "text": "{toggleLabel} (Esc)"
+    },
+    {
+      "key": "candidates.recordDetailsRail.addedOnBy",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Added {date} by {name}"
+    },
+    {
+      "key": "candidates.recordDetailsRail.alsoOn",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Also on"
+    },
+    {
+      "key": "candidates.recordDetailsRail.contact",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Contact"
+    },
+    {
+      "key": "candidates.recordDetailsRail.details",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Details"
+    },
+    {
+      "key": "candidates.recordDetailsRail.nextAction",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Next action"
+    },
+    {
+      "key": "candidates.recordDetailsRail.process",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Process"
+    },
+    {
+      "key": "candidates.recordDetailsRail.record",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Record"
+    },
+    {
+      "key": "candidates.recordDetailsRail.sinceDate",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "since {date}"
+    },
+    {
+      "key": "candidates.recordDetailsRail.status",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Status"
+    },
+    {
+      "key": "candidates.recordDetailsRail.tags",
+      "page": "Candidates",
+      "area": "Record details rail",
+      "kind": "control",
+      "text": "Tags"
     },
     {
       "key": "candidates.recordObjectionDialog.markedDoNotContactTheirToast",
@@ -2843,6 +6518,20 @@
       "text": "Use this when they've asked us to stop — in a reply, on a call or in person. It works like the stop link in our emails: every sequence and scheduled email to them stops now, they join the suppression list so no one can add them again, and your workspace admins are told."
     },
     {
+      "key": "candidates.removeCandidateDialog.alsoRemoveCompanyNameNoOne",
+      "page": "Candidates",
+      "area": "Remove candidate dialog",
+      "kind": "control",
+      "text": "Also remove {companyName} — no one else is at it"
+    },
+    {
+      "key": "candidates.removeCandidateDialog.cancel",
+      "page": "Candidates",
+      "area": "Remove candidate dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
       "key": "candidates.removeCandidateDialog.ifTheyAreSimplyNot",
       "page": "Candidates",
       "area": "Remove candidate dialog",
@@ -2850,11 +6539,95 @@
       "text": "If they are simply not right for this brief, set their status to {outOfScopeLabel} instead. The map keeps the work, and the next mandate sees they were already found."
     },
     {
+      "key": "candidates.removeCandidateDialog.removeFullName",
+      "page": "Candidates",
+      "area": "Remove candidate dialog",
+      "kind": "control",
+      "text": "Remove {fullName}?"
+    },
+    {
       "key": "candidates.removeCandidateDialog.thisRemovesThisMandatesResearch",
       "page": "Candidates",
       "area": "Remove candidate dialog",
       "kind": "dialog",
       "text": "This removes this mandate's research on {fullName} — their status, note and compensation go with it."
+    },
+    {
+      "key": "candidates.researchedProfileSections.certifications",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Certifications"
+    },
+    {
+      "key": "candidates.researchedProfileSections.connections",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Connections"
+    },
+    {
+      "key": "candidates.researchedProfileSections.followers",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Followers"
+    },
+    {
+      "key": "candidates.researchedProfileSections.industry",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Industry"
+    },
+    {
+      "key": "candidates.researchedProfileSections.jobFunction",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Job function"
+    },
+    {
+      "key": "candidates.researchedProfileSections.profile",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Profile"
+    },
+    {
+      "key": "candidates.researchedProfileSections.projects",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Projects"
+    },
+    {
+      "key": "candidates.researchedProfileSections.publications",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Publications"
+    },
+    {
+      "key": "candidates.researchedProfileSections.seniority",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Seniority"
+    },
+    {
+      "key": "candidates.researchedProfileSections.volunteering",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Volunteering"
+    },
+    {
+      "key": "candidates.researchedProfileSections.workStatus",
+      "page": "Candidates",
+      "area": "Researched profile sections",
+      "kind": "control",
+      "text": "Work status"
     },
     {
       "key": "candidates.restrictProcessingDialog.processingRestrictedAndAddedToToast",
@@ -3025,6 +6798,34 @@
       "text": "The owner keeps the relationship across searches. It changes nobody's access."
     },
     {
+      "key": "candidates.statusPicker.noStatusMatches",
+      "page": "Candidates",
+      "area": "Status picker",
+      "kind": "control",
+      "text": "No status matches"
+    },
+    {
+      "key": "candidates.statusPicker.outOfProcess",
+      "page": "Candidates",
+      "area": "Status picker",
+      "kind": "control",
+      "text": "Out of process"
+    },
+    {
+      "key": "candidates.statusPicker.searchStatuses",
+      "page": "Candidates",
+      "area": "Status picker",
+      "kind": "control",
+      "text": "Search statuses"
+    },
+    {
+      "key": "candidates.statusPicker.searchStatusesForLabel",
+      "page": "Candidates",
+      "area": "Status picker",
+      "kind": "control",
+      "text": "Search statuses for {label}"
+    },
+    {
       "key": "candidates.subjectAccessExportDialog.exportedEverythingHeldOnRecordedToast",
       "page": "Candidates",
       "area": "Subject access export dialog",
@@ -3067,6 +6868,111 @@
       "text": "Created the tag \"{label}\" for your team"
     },
     {
+      "key": "candidates.tagStyle.accent",
+      "page": "Candidates",
+      "area": "Tag style",
+      "kind": "control",
+      "text": "Accent"
+    },
+    {
+      "key": "candidates.tagStyle.blue",
+      "page": "Candidates",
+      "area": "Tag style",
+      "kind": "control",
+      "text": "Blue"
+    },
+    {
+      "key": "candidates.tagStyle.green",
+      "page": "Candidates",
+      "area": "Tag style",
+      "kind": "control",
+      "text": "Green"
+    },
+    {
+      "key": "candidates.tagStyle.neutral",
+      "page": "Candidates",
+      "area": "Tag style",
+      "kind": "control",
+      "text": "Neutral"
+    },
+    {
+      "key": "candidates.tagStyle.purple",
+      "page": "Candidates",
+      "area": "Tag style",
+      "kind": "control",
+      "text": "Purple"
+    },
+    {
+      "key": "candidates.tagStyle.violet",
+      "page": "Candidates",
+      "area": "Tag style",
+      "kind": "control",
+      "text": "Violet"
+    },
+    {
+      "key": "candidates.timelineGroups.contacts",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Contacts"
+    },
+    {
+      "key": "candidates.timelineGroups.documents",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Documents"
+    },
+    {
+      "key": "candidates.timelineGroups.everything",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Everything"
+    },
+    {
+      "key": "candidates.timelineGroups.notes",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Notes"
+    },
+    {
+      "key": "candidates.timelineGroups.positionsStatus",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Positions & status"
+    },
+    {
+      "key": "candidates.timelineGroups.profileAi",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Profile & AI"
+    },
+    {
+      "key": "candidates.timelineGroups.tagsOwner",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Tags & owner"
+    },
+    {
+      "key": "candidates.timelineGroups.today",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Today"
+    },
+    {
+      "key": "candidates.timelineGroups.yesterday",
+      "page": "Candidates",
+      "area": "Timeline groups",
+      "kind": "control",
+      "text": "Yesterday"
+    },
+    {
       "key": "candidates.useBackgroundSuggestion.theAiHasReadTheToast",
       "page": "Candidates",
       "area": "Background suggestion",
@@ -3093,6 +6999,27 @@
       "area": "Exit reason change",
       "kind": "toast",
       "text": "Reason saved: {label}"
+    },
+    {
+      "key": "candidates.useExitReasonChange.setByName",
+      "page": "Candidates",
+      "area": "Exit reason",
+      "kind": "control",
+      "text": "Set by {name}"
+    },
+    {
+      "key": "candidates.useExitReasonChange.setByOn",
+      "page": "Candidates",
+      "area": "Exit reason",
+      "kind": "control",
+      "text": "Set by {name} on {date}"
+    },
+    {
+      "key": "candidates.useExitReasonChange.setOn",
+      "page": "Candidates",
+      "area": "Exit reason",
+      "kind": "control",
+      "text": "Set on {date}"
     },
     {
       "key": "candidates.useNoteCardActions.noteDeletedToast",
@@ -18961,7 +22888,7 @@
       "page": "Across the app",
       "area": "Form fields",
       "kind": "error",
-      "text": "That {label} looks like a typo"
+      "text": "{label} looks like a typo"
     },
     {
       "key": "shared.languageOptions.beta",

@@ -23,7 +23,7 @@ function HeaderProfileLink({ linkedinUrl }: { linkedinUrl: string | null }) {
       href={profileUrl}
       target="_blank"
       rel="noreferrer noopener"
-      aria-label="LinkedIn profile"
+      aria-label={candidatesWording.text("common.linkedInProfile")}
       className="flex flex-none items-center opacity-80 transition hover:opacity-100"
     >
       <NetworkMark network="linkedin" size={16} />
@@ -160,8 +160,8 @@ function HeaderContacts({
             <button
               type="button"
               onClick={onWriteEmail}
-              aria-label={`Write email to ${email}`}
-              title="Write email"
+              aria-label={candidatesWording.text("profileParts.writeEmailTo", { email })}
+              title={candidatesWording.text("common.writeEmail")}
               className="min-w-0 truncate transition hover:text-u-accent hover:underline"
             >
               {email}
@@ -173,21 +173,21 @@ function HeaderContacts({
           )}
         </HeaderContactValue>
       ) : (
-        onEditContacts && <AddContactLink label="Add email" onClick={onEditContacts} />
+        onEditContacts && <AddContactLink label={candidatesWording.text("profileParts.addEmail")} onClick={onEditContacts} />
       )}
       {phone ? (
         <HeaderContactValue icon={ICONS.phone}>
           {phoneActions ?? <span className="min-w-0 truncate">{phone}</span>}
         </HeaderContactValue>
       ) : (
-        onEditContacts && <AddContactLink label="Add phone" onClick={onEditContacts} />
+        onEditContacts && <AddContactLink label={candidatesWording.text("profileParts.addPhone")} onClick={onEditContacts} />
       )}
       {more > 0 &&
         (onMore ? (
           <button
             type="button"
             onClick={onMore}
-            aria-label={`${more} more ${more === 1 ? "contact" : "contacts"}`}
+            aria-label={candidatesWording.text("profileParts.moreContacts", { count: more })}
             className="text-u-text3 transition hover:text-u-text hover:underline"
           >
             +{more}
@@ -195,7 +195,7 @@ function HeaderContacts({
         ) : (
           <span className="text-u-text3">+{more}</span>
         ))}
-      {onEditContacts && (email || phone) && <SectionEditButton label="contact details" onClick={onEditContacts} />}
+      {onEditContacts && (email || phone) && <SectionEditButton label={candidatesWording.text("common.editContactDetails")} onClick={onEditContacts} />}
     </div>
   );
 }
@@ -309,11 +309,11 @@ export function PillRow({ label, values, empty }: { label: string; values: reado
               onClick={() => setIsExpanded((current) => !current)}
               className={cn(MORE_PILL, "transition hover:bg-u-accent-tint")}
             >
-              {isExpanded ? "See less" : `+${hidden} more`}
+              {isExpanded ? candidatesWording.text("profileParts.seeLess") : candidatesWording.text("profileParts.hiddenMore", { hidden })}
             </button>
           )}
           <span ref={chip} aria-hidden className={cn(MORE_PILL, LEFT_OUT_PILL)}>
-            +{values.length} more
+            {candidatesWording.text("profileParts.valuesCountMore", { valuesCount: values.length })}
           </span>
         </div>
       )}
@@ -402,7 +402,7 @@ export function ClampedText({ text, className }: { text: string; className?: str
           onClick={() => setIsExpanded((current) => !current)}
           className="mt-1 text-note font-medium text-u-accent hover:underline"
         >
-          {isExpanded ? "See less" : "See more"}
+          {isExpanded ? candidatesWording.text("profileParts.seeLess") : candidatesWording.text("profileParts.seeMore")}
         </button>
       )}
     </div>

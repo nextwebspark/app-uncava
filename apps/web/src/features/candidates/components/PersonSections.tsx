@@ -70,7 +70,7 @@ export function DoNotContactStrip({ personId }: { personId: string }) {
       role="note"
       className="mt-3 rounded-[8px] border border-u-offlimits/30 bg-u-offlimits-tint px-3 py-2 text-[12.5px] text-u-text2"
     >
-      <b className="font-semibold text-u-offlimits">Do not contact.</b>
+      <b className="font-semibold text-u-offlimits">{candidatesWording.text("personSections.doNotContact")}</b>
       {doNotContact.reason ? ` ${doNotContact.reason}` : ""}
     </p>
   );
@@ -89,8 +89,9 @@ export function ProcessingRestrictedStrip({ personId }: { personId: string }) {
   if (!restriction) return null;
   return (
     <p role="note" className="mt-3 rounded-u-card border border-u-signal/35 bg-u-signal-tint px-3 py-2 text-note text-u-text2">
-      <b className="font-semibold text-u-signal">Processing restricted.</b> {restriction.reason} No AI, lookups or
-      outreach until it is lifted on the Candidates page.
+      {candidatesWording.rich("personSections.bProcessingRestrictedBReason", { reason: restriction.reason }, {
+        b: (chunks) => <b className="font-semibold text-u-signal">{chunks}</b>,
+      })}
     </p>
   );
 }
@@ -135,7 +136,7 @@ export function NotesSection({
   }, [focus, loaded, allNotes, onShowContactNote]);
 
   return (
-    <section aria-label="Notes" className="py-4">
+    <section aria-label={candidatesWording.text("personSections.notes")} className="py-4">
       <div className="flex flex-col gap-3">
         <PositionNoteComposer projectId={projectId} candidateId={candidateId} onSetNextAction={onSetNextAction} />
 
@@ -177,7 +178,7 @@ export function PositionNoteComposer({
   presetMeetingId = null,
   presetOutcome = null,
   presetOccurredAt = null,
-  title = "New note",
+  title = candidatesWording.text("personSections.newNote"),
   presentation = "inline",
   onExpandChange,
   onDraftChange,
@@ -282,16 +283,16 @@ export function PositionNoteComposer({
         format="markdown"
         onChange={setDraft}
         teammates={forEveryPosition ? null : team.teammates}
-        ariaLabel="New note"
+        ariaLabel={candidatesWording.text("personSections.newNote")}
         placeholder={
           chosenOutcome
-            ? "Optional — what was said, and what happens next…"
+            ? candidatesWording.text("personSections.optionalWhatWasSaidAnd")
             : kindChoices && kindChoices.length > 1
-              ? "What was said, and what happens next…"
+              ? candidatesWording.text("personSections.whatWasSaidPlaceholder")
               : notePlaceholderOf(kind)
         }
         onSubmit={save}
-        submitLabel="Save note"
+        submitLabel={candidatesWording.text("personSections.saveNote")}
         canSubmit={canSave}
         expandTitle={title}
         roomy={isDialog}
@@ -302,7 +303,7 @@ export function PositionNoteComposer({
           logs ? (
             <>
               {kindChoices.length > 1 && (
-                <NoteKindPicker value={kind} onChange={changeKind} kinds={kindChoices} label="What you are logging" />
+                <NoteKindPicker value={kind} onChange={changeKind} kinds={kindChoices} label={candidatesWording.text("personSections.whatYouAreLogging")} />
               )}
               <LogDetailsFields kind={kind} pastMeetings={pastMeetings} value={details} onChange={setDetails} />
               {outcomes && (
@@ -333,7 +334,7 @@ export function PositionNoteComposer({
                   loading={saving.isPending && saving.variables}
                   onClick={() => saving.mutate(true)}
                 >
-                  Save & set next action
+                  {candidatesWording.text("personSections.saveSetNextAction")}
                 </Button>
               )}
               <Button
@@ -343,7 +344,7 @@ export function PositionNoteComposer({
                 loading={saving.isPending && !saving.variables}
                 onClick={() => saving.mutate(false)}
               >
-                Save note
+                {candidatesWording.text("personSections.saveNote")}
               </Button>
             </div>
           </>

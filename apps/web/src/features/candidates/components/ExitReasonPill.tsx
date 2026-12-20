@@ -4,6 +4,7 @@ import { Popover } from "../../../components/ui/Popover";
 import { cn } from "../../../lib/cn";
 import type { CandidateExitReason } from "../api/types";
 import { useExitReasonChange } from "../lib/useExitReasonChange";
+import { candidatesWording } from "../wording";
 
 /** The status picker's trigger, so the two read as one pair. */
 const REASON_PILL =
@@ -34,7 +35,10 @@ export function ExitReasonPill({
   return (
     <span className={cn("flex min-w-0 items-center gap-1.5", className)} title={reason.hover}>
       <Popover
-        label={`Why ${name} left: ${given?.label ?? "Not given"}`}
+        label={candidatesWording.text("exitReasonPill.whyNameLeftLabel", {
+          name,
+          label: given?.label ?? candidatesWording.text("common.notGiven"),
+        })}
         hasPopup="listbox"
         placement="auto"
         width={280}
@@ -42,9 +46,11 @@ export function ExitReasonPill({
         triggerClassName={REASON_PILL}
         trigger={(open) => (
           <>
-            <span className="flex-none font-normal text-u-text3">Reason</span>
+            <span className="flex-none font-normal text-u-text3">
+              {candidatesWording.text("exitReasonPill.reason")}
+            </span>
             <span className={cn("truncate", given ? "text-u-text" : "italic text-u-text3")}>
-              {given?.label ?? "Not given"}
+              {given?.label ?? candidatesWording.text("common.notGiven")}
             </span>
             <Icon
               d={ICONS.chevronDown}
@@ -56,10 +62,10 @@ export function ExitReasonPill({
       >
         {(close) => (
           <PickList
-            label={`Why ${name} left`}
+            label={candidatesWording.text("common.whyNameLeft", { name })}
             options={reason.offered}
             value={given?.reasonId ?? null}
-            emptyText="No reasons offered"
+            emptyText={candidatesWording.text("exitReasonPill.noReasonsOffered")}
             onPick={(reasonId) => {
               close();
               const held = reasonId === given?.reasonId;
@@ -75,7 +81,7 @@ export function ExitReasonPill({
           onClick={reason.editNote}
           className="flex-none rounded px-1 font-mono text-meta text-u-accent hover:bg-u-surface"
         >
-          Edit note
+          {candidatesWording.text("common.editNote")}
         </button>
       )}
       {reason.dialog}

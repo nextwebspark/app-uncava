@@ -1,14 +1,39 @@
 import { ICONS } from "../../../components/layout/Icon";
 import type { PersonNoteKind } from "../api/types";
+import { candidatesWording } from "../wording";
 
 /** The kinds a note is filed as, in the composer's order, each with the prompt it opens on. */
 export const NOTE_KINDS: { value: PersonNoteKind; label: string; placeholder: string }[] = [
-  { value: "general", label: "Note", placeholder: "What your team should know about this person…" },
-  { value: "call", label: "Call", placeholder: "What was said on the call, and what happens next…" },
-  { value: "meeting", label: "Meeting", placeholder: "Where you met, what came out of it…" },
-  { value: "email", label: "Email", placeholder: "What was sent or received, and the reply…" },
-  { value: "linkedin", label: "LinkedIn", placeholder: "What was said on LinkedIn: the message, the request, the reply…" },
-  { value: "whatsapp", label: "WhatsApp", placeholder: "What was said on WhatsApp: the message, the voice note, the reply…" },
+  {
+    value: "general",
+    get label() { return candidatesWording.text("noteKinds.note"); },
+    get placeholder() { return candidatesWording.text("noteKinds.whatYourTeamShouldKnow"); },
+  },
+  {
+    value: "call",
+    get label() { return candidatesWording.text("noteKinds.call"); },
+    get placeholder() { return candidatesWording.text("noteKinds.whatWasSaidOnThe"); },
+  },
+  {
+    value: "meeting",
+    get label() { return candidatesWording.text("noteKinds.meeting"); },
+    get placeholder() { return candidatesWording.text("noteKinds.whereYouMetWhatCame"); },
+  },
+  {
+    value: "email",
+    get label() { return candidatesWording.text("noteKinds.email"); },
+    get placeholder() { return candidatesWording.text("noteKinds.whatWasSentOrReceived"); },
+  },
+  {
+    value: "linkedin",
+    label: "LinkedIn",
+    get placeholder() { return candidatesWording.text("noteKinds.whatWasSaidOnLinkedIn"); },
+  },
+  {
+    value: "whatsapp",
+    label: "WhatsApp",
+    get placeholder() { return candidatesWording.text("noteKinds.whatWasSaidOnWhatsApp"); },
+  },
 ];
 
 /** The stroke glyph of each kind but LinkedIn and WhatsApp, whose marks are the networks' own (`NoteKindMark`). */
@@ -41,7 +66,7 @@ export function notePlaceholderOf(kind: PersonNoteKind): string {
 }
 
 export function noteKindLabel(kind: PersonNoteKind): string {
-  return NOTE_KINDS.find((option) => option.value === kind)?.label ?? "Note";
+  return NOTE_KINDS.find((option) => option.value === kind)?.label ?? candidatesWording.text("noteKinds.note");
 }
 
 /** A kind drawn by a network's own mark, which is never set in a disc or tinted (`NetworkMark`'s rules). */

@@ -1,4 +1,5 @@
 import type { CandidateCareerEntry } from "../api/types";
+import { candidatesWording } from "../wording";
 
 /**
  * Best-effort readings of a free-text career history; every function answers null rather than guessing, and the raw
@@ -80,8 +81,8 @@ export function tenureOf(parsed: ParsedPeriod | null, now: Date = new Date()): s
 
 function join(years: number, months: number): string | null {
   const parts = [
-    years > 0 ? `${years} ${years === 1 ? "yr" : "yrs"}` : null,
-    months > 0 ? `${months} ${months === 1 ? "mo" : "mos"}` : null,
+    years > 0 ? candidatesWording.text("careerTimeline.years", { years }) : null,
+    months > 0 ? candidatesWording.text("careerTimeline.months", { months }) : null,
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(" ") : null;
 }
@@ -117,7 +118,12 @@ function sameCompany(a: string | null, b: string): boolean {
 export function careerSummary(career: readonly CandidateCareerEntry[]): string | null {
   if (career.length === 0) return null;
   const headline = career.find((post) => isCurrent(post.period)) ?? career[0];
-  const where = [headline.title, headline.company].filter(Boolean).join(" at ");
-  const count = `${career.length} ${career.length === 1 ? "post" : "posts"}`;
-  return where ? `${where} · ${count}` : count;
+  const count = career.length;
+  if (headline.title && headline.company) {
+    return candidatesWording.text("careerTimeline.titleAtCompanyPosts", { title: headline.title, company: headline.company, count });
+  }
+  const where = headline.title || headline.company;
+  return where
+    ? candidatesWording.text("careerTimeline.onlyOnePartPosts", { where, count })
+    : candidatesWording.text("careerTimeline.posts", { count });
 }

@@ -47,25 +47,27 @@ export function PossibleDuplicateDialog({
     <Modal
       open
       onClose={onClose}
-      title="Is this someone already in your candidates?"
+      title={candidatesWording.text("possibleDuplicateDialog.isThisSomeoneAlreadyIn")}
       className="md:w-[520px]"
       footer={
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="secondary" onClick={onAddAsNew} disabled={isSaving}>
-            No — add a different person
+            {candidatesWording.text("possibleDuplicateDialog.noAddADifferentPerson")}
           </Button>
           <Button onClick={() => onUseExisting(chosenId)} loading={isSaving}>
-            Yes — add {chosen?.fullName ?? fullName} here
+            {candidatesWording.text("possibleDuplicateDialog.yesAddFullNameHere", {
+              fullName: chosen?.fullName ?? fullName,
+            })}
           </Button>
         </div>
       }
     >
       <p className="mb-3.5 text-[13px] text-u-text2">
-        You&apos;re adding <b className="text-u-text">{fullName}</b> at <b className="text-u-text">{employerName}</b>.
-        Your team already has {personIds.length === 1 ? "someone" : `${personIds.length} people`} with that name at
-        that employer.
+        {candidatesWording.rich("possibleDuplicateDialog.youreAddingAtEmployer", { fullName, employerName, count: personIds.length }, {
+          b: (chunks) => <b className="text-u-text">{chunks}</b>,
+        })}
       </p>
-      <div role={personIds.length > 1 ? "radiogroup" : undefined} aria-label="Existing person" className="flex flex-col gap-2">
+      <div role={personIds.length > 1 ? "radiogroup" : undefined} aria-label={candidatesWording.text("possibleDuplicateDialog.existingPerson")} className="flex flex-col gap-2">
         {people.map((query, index) =>
           query.data ? (
             <ExistingPersonCard
@@ -106,8 +108,10 @@ function ExistingPersonCard({
   const owner = person.ownerUserId ? membersByUserId.get(person.ownerUserId)?.fullName : null;
   const place = [person.title, person.companyName, person.locationCity].filter(Boolean).join(" · ");
   const provenance = [
-    owner ? `Owner ${owner}` : null,
-    `added ${formatInstantDate(person.addedAt)}${person.addedByName ? ` by ${person.addedByName}` : ""}`,
+    owner ? candidatesWording.text("possibleDuplicateDialog.ownerName", { name: owner }) : null,
+    person.addedByName
+      ? candidatesWording.text("possibleDuplicateDialog.addedOnBy", { date: formatInstantDate(person.addedAt), name: person.addedByName })
+      : candidatesWording.text("possibleDuplicateDialog.addedOn", { date: formatInstantDate(person.addedAt) }),
     CANDIDATE_SOURCE_STYLES[person.source]?.label,
   ]
     .filter(Boolean)
@@ -142,7 +146,7 @@ function ExistingPersonCard({
                 key={position.candidateId}
                 className="inline-flex items-center gap-1.5 rounded-[5px] border border-u-border bg-u-surface px-[7px] py-0.5 text-[11.5px] font-medium text-u-text2"
               >
-                {position.positionTitle ?? "A position"} · {statusStyle(position.status, position).label}
+                {position.positionTitle ?? candidatesWording.text("common.aPosition")} · {statusStyle(position.status, position).label}
               </span>
             ))}
             {person.tagIds.map((tagId) => {

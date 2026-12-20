@@ -1,4 +1,6 @@
 import type { CandidateCompensation } from "../api/types";
+import { noticePeriodText } from "../../../lib/noticePeriod";
+import { candidatesWording } from "../wording";
 import { expectedPackageOf, formatAmount, joinedFacts, mobilityOf } from "./compensation";
 
 /**
@@ -9,14 +11,14 @@ export function compensationFoldSummary(compensation: CandidateCompensation): st
   const currency = compensation.currency ?? "";
   const asked = joinedFacts([
     formatAmount(currency, compensation.baseSalary),
-    compensation.noticePeriod ? `Notice: ${compensation.noticePeriod.toLowerCase()}` : null,
+    compensation.noticePeriod ? candidatesWording.text("profileFolds.noticePeriod", { period: noticePeriodText(compensation.noticePeriod) }) : null,
   ]);
   const expectations = compensation.expectations;
   if (asked !== null || !expectations) return asked;
   const expected = expectedPackageOf(currency, expectations);
   return joinedFacts([
-    expected === null ? null : `Expected: ${expected}`,
-    expectations.availableFrom === null ? null : `Available from ${expectations.availableFrom}`,
+    expected === null ? null : candidatesWording.text("profileFolds.expected", { package: expected }),
+    expectations.availableFrom === null ? null : candidatesWording.text("profileFolds.availableFrom", { when: expectations.availableFrom }),
     mobilityOf(expectations),
   ]);
 }

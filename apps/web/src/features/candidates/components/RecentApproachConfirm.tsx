@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import type { RecentApproach } from "../api/types";
 import { approachLines } from "../lib/recentApproach";
+import { candidatesWording } from "../wording";
 
 /**
  * Going ahead with someone a teammate recently approached, or who is in process on another position: the lines,
@@ -33,7 +34,7 @@ export function RecentApproachConfirm({
   return (
     <ConfirmDialog
       open={open}
-      title={`${fullName} was recently approached`}
+      title={candidatesWording.text("recentApproachConfirm.fullNameWasRecentlyApproached", { fullName })}
       confirmLabel={confirmLabel}
       tone="primary"
       confirmDisabled={!isUnderstood || !canConfirm}
@@ -65,7 +66,7 @@ export function RecentApproachConfirm({
           className="mt-0.5 accent-u-accent-solid"
         />
         <span className="text-body text-u-text">
-          I have read this and want to go ahead with {fullName}
+          {candidatesWording.text("recentApproachConfirm.iHaveReadThisAnd", { fullName })}
         </span>
       </label>
     </ConfirmDialog>

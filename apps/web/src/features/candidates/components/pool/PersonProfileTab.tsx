@@ -6,7 +6,7 @@ import { useCountries } from "../../../../lib/countries";
 import {
   CANDIDATE_SOURCE_STYLES,
   candidateGenderLabel,
-  LOCAL_NATIONAL_UNSET,
+  localNationalUnsetLabel,
   localNationalLabel,
 } from "../../lib/candidateVocabulary";
 import { compensationFoldSummary } from "../../lib/profileFolds";
@@ -74,7 +74,7 @@ export function PersonProfileTab({
             <DetailTile
               label="Local national"
               value={localNationalLabel(person.localNational)}
-              emptyLabel={LOCAL_NATIONAL_UNSET}
+              emptyLabel={localNationalUnsetLabel()}
             />
             <DetailTile label="Nationality" value={nationality} emptyLabel="Not recorded" />
             <DetailTile label="Gender" value={candidateGenderLabel(person.gender)} emptyLabel="Not recorded" />

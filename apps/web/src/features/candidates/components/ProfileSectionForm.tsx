@@ -15,6 +15,7 @@ import {
   type ProfileFormSection,
   type SectionValues,
 } from "../lib/candidateForm";
+import { candidatesWording } from "../wording";
 
 /**
  * The pencil on a section's heading. Dim until the section is hovered or the button focused, so a
@@ -33,8 +34,8 @@ export function SectionEditButton({
   return (
     <button
       type="button"
-      aria-label={`Edit ${label}`}
-      title={`Edit ${label}`}
+      aria-label={label}
+      title={label}
       disabled={disabled}
       onClick={onClick}
       className={cn(
@@ -59,7 +60,7 @@ export function ProfileSectionForm({
   onCancel,
   saving,
   error,
-  saveLabel = "Save",
+  saveLabel = candidatesWording.text("profileSectionForm.save"),
   footer = "ruled",
   children,
 }: {
@@ -104,7 +105,9 @@ export function ProfileSectionForm({
         )}
       >
         {footer === "ruled" && (
-          <span className="me-auto font-mono text-[10.5px] text-u-text3">Esc cancels · ⌘/Ctrl ↵ saves</span>
+          <span className="me-auto font-mono text-[10.5px] text-u-text3">
+            {candidatesWording.text("profileSectionForm.escCancelsCtrlSaves")}
+          </span>
         )}
         <Button
           type="button"
@@ -113,7 +116,7 @@ export function ProfileSectionForm({
           disabled={saving}
           className={cn("text-[12.5px]", footer === "ruled" ? "px-3 py-1.5" : "px-4 py-2 font-semibold")}
         >
-          Cancel
+          {candidatesWording.text("profileSectionForm.cancel")}
         </Button>
         <Button
           type="submit"

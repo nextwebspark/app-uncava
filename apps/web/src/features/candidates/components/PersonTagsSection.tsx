@@ -11,6 +11,7 @@ import type { CandidateTag, PersonRecord } from "../api/types";
 import { usePersonRecordUpdate } from "../lib/usePersonRecordUpdate";
 import { TagPicker } from "./pool/TagPicker";
 import { TagPill } from "./pool/TagPill";
+import { candidatesWording } from "../wording";
 
 const MORE_CHIP = "rounded-full bg-u-raised px-1.5 font-mono text-meta font-semibold text-u-text2";
 
@@ -45,7 +46,7 @@ export function PersonTagsSection({ person, className }: { person: PersonRecord;
   const hidden = Math.max(0, held.length - fitting);
 
   return (
-    <section aria-label="Tags" className={cn("flex items-center gap-1.5", className)}>
+    <section aria-label={candidatesWording.text("personTagsSection.tags")} className={cn("flex items-center gap-1.5", className)}>
       <Icon d={ICONS.tag} size={12} className="me-0.5 flex-none text-u-text3" />
       <div ref={slot} className="relative flex min-w-0 flex-1 items-center gap-1.5">
         {held.map((tag, index) => {
@@ -67,14 +68,16 @@ export function PersonTagsSection({ person, className }: { person: PersonRecord;
           <Popover
             width={280}
             hasPopup="dialog"
-            label={`Show all ${held.length} tags`}
+            label={candidatesWording.text("personTagsSection.showAllTags", { count: held.length })}
             triggerClassName={cn(MORE_CHIP, "flex-none hover:text-u-text")}
             trigger={() => `+${hidden}`}
           >
             {() => (
-              <div role="dialog" aria-label="All tags" className="p-2">
+              <div role="dialog" aria-label={candidatesWording.text("personTagsSection.allTags")} className="p-2">
                 <div className="flex items-center gap-2 px-1 pb-2">
-                  <h3 className="text-body font-semibold text-u-text">Tags</h3>
+                  <h3 className="text-body font-semibold text-u-text">
+                    {candidatesWording.text("personTagsSection.tags")}
+                  </h3>
                   <span className="font-mono text-meta text-u-text3">{held.length}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 px-1 pb-1">

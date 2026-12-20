@@ -83,7 +83,7 @@ export function ProfileLookupStep({
   return (
     <section className="mb-2 border-b border-u-border pb-4">
       <Field
-        label="LinkedIn profile"
+        label={candidatesWording.text("common.linkedInProfile")}
         error={error}
         hint={lookup.isIdle ? candidatesWording.text("profileLookupStep.pasteTheirProfileAndUncava") : undefined}
       >
@@ -114,7 +114,7 @@ export function ProfileLookupStep({
             onClick={() => ask(typed, true)}
           >
             <Icon d={ICONS.search} size={14} />
-            Look up
+            {candidatesWording.text("profileLookupStep.lookUp")}
           </Button>
         </div>
       </Field>
@@ -123,7 +123,7 @@ export function ProfileLookupStep({
         {lookup.isPending && (
           <div className="flex items-center gap-2.5 rounded-lg border border-u-border bg-u-raised px-3.5 py-3 text-body text-u-text2">
             <Spinner />
-            Reading their LinkedIn profile…
+            {candidatesWording.text("profileLookupStep.readingTheirLinkedInProfile")}
           </div>
         )}
         {lookup.isError && <LookupMessage>{messageFor(lookup.error)}</LookupMessage>}
@@ -150,7 +150,7 @@ function LookupAnswer({
       <LookupMessage
         action={
           <Button type="button" variant="secondary" size="xs" onClick={() => onOpenExisting(candidate)}>
-            Open profile
+            {candidatesWording.text("profileLookupStep.openProfile")}
           </Button>
         }
       >
@@ -168,7 +168,7 @@ function LookupAnswer({
 }
 
 function FoundProfile({ profile, employerLocked }: { profile: LookedUpProfile; employerLocked: boolean }) {
-  const name = profile.fullName ?? "This profile";
+  const name = profile.fullName ?? candidatesWording.text("profileLookupStep.thisProfile");
   const place = [profile.locationCity, profile.locationCountry].filter(Boolean).join(", ");
   const filesEmployer = !employerLocked && profile.employerName !== null;
   return (

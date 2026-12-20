@@ -127,6 +127,14 @@ function optionsOf(offered: ExitReason[], given: CandidateExitReason | null): Ex
 }
 
 function hoverOf(given: CandidateExitReason): string {
-  const by = [given.setByName, given.setAt ? formatInstantDate(given.setAt) : null].filter(Boolean).join(" on ");
-  return [given.note, by ? `Set by ${by}` : null].filter(Boolean).join("\n");
+  const date = given.setAt ? formatInstantDate(given.setAt) : null;
+  const by =
+    given.setByName && date
+      ? candidatesWording.text("useExitReasonChange.setByOn", { name: given.setByName, date })
+      : given.setByName
+        ? candidatesWording.text("useExitReasonChange.setByName", { name: given.setByName })
+        : date
+          ? candidatesWording.text("useExitReasonChange.setOn", { date })
+          : null;
+  return [given.note, by].filter(Boolean).join("\n");
 }

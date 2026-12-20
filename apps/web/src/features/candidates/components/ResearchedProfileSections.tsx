@@ -4,6 +4,7 @@ import type { PersonResearchDetails } from "../api/types";
 import type { ProfileSection } from "../lib/useProfileSections";
 import { ProfileItemList, type ProfileListItem } from "./ProfileParts";
 import { formatOptionalNumber } from "../../../lib/format";
+import { candidatesWording } from "../wording";
 
 export interface ProfileFold {
   id: ProfileSection;
@@ -26,7 +27,7 @@ export function ResearchedProfileSections({
       {profileFacts.length > 0 && (
         <CollapsibleSection
           {...fold("profile")}
-          title="Profile"
+          title={candidatesWording.text("researchedProfileSections.profile")}
           summary={profileFacts
             .map(([, value]) => value)
             .slice(0, 3)
@@ -35,22 +36,22 @@ export function ResearchedProfileSections({
           <FactGrid facts={profileFacts} />
         </CollapsibleSection>
       )}
-      <ResearchedItemsSection fold={fold("certifications")} title="Certifications" items={details.certifications} />
-      <ResearchedItemsSection fold={fold("publications")} title="Publications" items={details.publications} />
-      <ResearchedItemsSection fold={fold("projects")} title="Projects" items={details.projects} />
-      <ResearchedItemsSection fold={fold("volunteering")} title="Volunteering" items={details.volunteering} />
+      <ResearchedItemsSection fold={fold("certifications")} title={candidatesWording.text("researchedProfileSections.certifications")} items={details.certifications} />
+      <ResearchedItemsSection fold={fold("publications")} title={candidatesWording.text("researchedProfileSections.publications")} items={details.publications} />
+      <ResearchedItemsSection fold={fold("projects")} title={candidatesWording.text("researchedProfileSections.projects")} items={details.projects} />
+      <ResearchedItemsSection fold={fold("volunteering")} title={candidatesWording.text("researchedProfileSections.volunteering")} items={details.volunteering} />
     </>
   );
 }
 
 export function researchedProfileFacts(details: PersonResearchDetails): [string, string][] {
   return presentFacts([
-    ["Industry", details.industry],
-    ["Job function", details.jobFunction],
-    ["Seniority", details.seniority],
-    ["Work status", details.workStatus],
-    ["Followers", formatOptionalNumber(details.followers)],
-    ["Connections", formatOptionalNumber(details.connections)],
+    [candidatesWording.text("researchedProfileSections.industry"), details.industry],
+    [candidatesWording.text("researchedProfileSections.jobFunction"), details.jobFunction],
+    [candidatesWording.text("researchedProfileSections.seniority"), details.seniority],
+    [candidatesWording.text("researchedProfileSections.workStatus"), details.workStatus],
+    [candidatesWording.text("researchedProfileSections.followers"), formatOptionalNumber(details.followers)],
+    [candidatesWording.text("researchedProfileSections.connections"), formatOptionalNumber(details.connections)],
   ]);
 }
 

@@ -174,7 +174,7 @@ export function AddCandidateForm({
     <>
       <div className="relative flex-none border-b border-u-border px-5 py-4">
         <PanelCloseButton onClose={onClose} />
-        <h2 className="font-sans text-base font-semibold">Add executive</h2>
+        <h2 className="font-sans text-base font-semibold">{candidatesWording.text("common.addExecutive")}</h2>
         <p className="mt-1 pe-8 font-mono text-[11.5px] text-u-text3">
           {company
             ? candidatesWording.text("addCandidateForm.atCompany", { companyName: company.companyName })
@@ -227,7 +227,7 @@ export function AddCandidateForm({
             onFound={setLookedUpUrl}
           />
 
-          <Section title="Identity">
+          <Section title={candidatesWording.text("addCandidateForm.identity")}>
             <IdentityFields
               register={register}
               errors={formState.errors}
@@ -237,34 +237,34 @@ export function AddCandidateForm({
             />
           </Section>
 
-          <Section title="Contact">
+          <Section title={candidatesWording.text("addCandidateForm.contact")}>
             <div className="mb-4 space-y-4">
               <div>
                 <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-                  Email
+                  {candidatesWording.text("addCandidateForm.email")}
                 </span>
                 <ContactEntriesFields channel="email" />
               </div>
               <div>
                 <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-                  Phone
+                  {candidatesWording.text("addCandidateForm.phone")}
                 </span>
                 <ContactEntriesFields channel="phone" />
               </div>
             </div>
           </Section>
 
-          <Section title="Background">
+          <Section title={candidatesWording.text("addCandidateForm.background")}>
             <BackgroundStaffNote className="-mt-1 mb-3" />
             <BackgroundFields register={register} errors={formState.errors} />
             <SummaryFields register={register} errors={formState.errors} />
           </Section>
 
-          <Section title="Experience">
+          <Section title={candidatesWording.text("addCandidateForm.experience")}>
             <CareerFields control={form.control} register={register} errors={formState.errors} />
           </Section>
 
-          <Section title="Compensation">
+          <Section title={candidatesWording.text("addCandidateForm.compensation")}>
             <CompensationFields
               register={register}
               errors={formState.errors}
@@ -275,7 +275,7 @@ export function AddCandidateForm({
             />
           </Section>
 
-          <Section title="Note">
+          <Section title={candidatesWording.text("addCandidateForm.note")}>
             <NoteFields register={register} errors={formState.errors} />
           </Section>
 
@@ -292,19 +292,21 @@ export function AddCandidateForm({
               type="button"
               variant="secondary"
               className="me-auto"
-              title={`Mark ${company.companyName} as researched — nobody suitable found`}
+              title={candidatesWording.text("addCandidateForm.markCompanyNameAsResearchedNobody", {
+                companyName: company.companyName,
+              })}
               onClick={onMarkNoExecutiveFound}
               disabled={save.isPending}
             >
               <Icon d={ICONS.userX} size={14} />
-              No executive found
+              {candidatesWording.text("addCandidateForm.noExecutiveFound")}
             </Button>
           )}
           <Button type="button" variant="secondary" onClick={onClose} disabled={save.isPending}>
-            Cancel
+            {candidatesWording.text("addCandidateForm.cancel")}
           </Button>
           <Button type="submit" variant="primary" loading={save.isPending || isAskingWhy}>
-            Add executive
+            {candidatesWording.text("common.addExecutive")}
           </Button>
         </div>
       </form>

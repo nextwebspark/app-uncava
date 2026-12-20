@@ -16,6 +16,8 @@ import type {
   PoolRecencyBand,
   PoolView,
 } from "../api/types";
+import { candidatesWording } from "../wording";
+import { seniorityText } from "../../../lib/seniority";
 
 /** The Candidates page with nothing narrowed: everyone, newest activity first. */
 export const NO_POOL_FILTERS: PoolFilters = {
@@ -53,47 +55,53 @@ const STAGE_PREFIX = "stage:";
 type Option<T extends string = string> = { value: T; label: string; indent?: boolean };
 
 const PRESENCE: Option<PoolPresence>[] = [
-  { value: "yes", label: "Yes" },
-  { value: "no", label: "No" },
+  { value: "yes", get label() { return candidatesWording.text("poolFilters.yes"); } },
+  { value: "no", get label() { return candidatesWording.text("poolFilters.no"); } },
 ];
 
-const CONSENT: Option<PoolConsentFilter>[] = CONSENT_FILTER_OPTIONS.map((option) => ({ ...option }));
+const CONSENT: Option<PoolConsentFilter>[] = CONSENT_FILTER_OPTIONS.map((option) => ({
+  value: option.value,
+  get label() { return option.label; },
+}));
 
 const LINKEDIN: Option<PoolPresence>[] = [
-  { value: "yes", label: "Has a LinkedIn profile" },
-  { value: "no", label: "No LinkedIn profile" },
+  { value: "yes", get label() { return candidatesWording.text("poolFilters.hasALinkedInProfile"); } },
+  { value: "no", get label() { return candidatesWording.text("poolFilters.noLinkedInProfile"); } },
 ];
 
 const CONTACTS: Option<PoolContactFilter>[] = [
-  { value: "email", label: "Email on file" },
-  { value: "phone", label: "Phone on file" },
-  { value: "none", label: "Neither on file" },
+  { value: "email", get label() { return candidatesWording.text("poolFilters.emailOnFile"); } },
+  { value: "phone", get label() { return candidatesWording.text("poolFilters.phoneOnFile"); } },
+  { value: "none", get label() { return candidatesWording.text("poolFilters.neitherOnFile"); } },
 ];
 
 const EXPERIENCE: Option<PoolExperienceBand>[] = [
-  { value: "lt5", label: "Under 5 yrs" },
-  { value: "5to10", label: "5–10 yrs" },
-  { value: "10to15", label: "10–15 yrs" },
-  { value: "15to20", label: "15–20 yrs" },
-  { value: "20plus", label: "20+ yrs" },
-  { value: "unknown", label: "Not recorded" },
+  { value: "lt5", get label() { return candidatesWording.text("poolFilters.under5Yrs"); } },
+  { value: "5to10", get label() { return candidatesWording.text("poolFilters.fiveToTenYears"); } },
+  { value: "10to15", get label() { return candidatesWording.text("poolFilters.tenToFifteenYears"); } },
+  { value: "15to20", get label() { return candidatesWording.text("poolFilters.fifteenToTwentyYears"); } },
+  { value: "20plus", get label() { return candidatesWording.text("poolFilters.overTwentyYears"); } },
+  { value: "unknown", get label() { return candidatesWording.text("common.notRecorded"); } },
 ];
 
 const ADDED: Option<PoolRecencyBand>[] = [
-  { value: "week", label: "Past week" },
-  { value: "month", label: "Past month" },
-  { value: "quarter", label: "Past 3 months" },
-  { value: "older", label: "Over 3 months ago" },
+  { value: "week", get label() { return candidatesWording.text("poolFilters.pastWeek"); } },
+  { value: "month", get label() { return candidatesWording.text("poolFilters.pastMonth"); } },
+  { value: "quarter", get label() { return candidatesWording.text("poolFilters.past3Months"); } },
+  { value: "older", get label() { return candidatesWording.text("poolFilters.over3MonthsAgo"); } },
 ];
 
-const ACTIVITY: Option<PoolRecencyBand>[] = [...ADDED, { value: "never", label: "Nothing recorded" }];
+const ACTIVITY: Option<PoolRecencyBand>[] = [...ADDED, {
+  value: "never",
+  get label() { return candidatesWording.text("poolFilters.nothingRecorded"); },
+}];
 
 const VIEWS: Option<Exclude<PoolView, "all">>[] = [
-  { value: "mine", label: "Owned by me" },
-  { value: "active", label: "In an active position" },
-  { value: "unplaced", label: "Not in a position" },
-  { value: "not_notified", label: "Not notified" },
-  { value: "notice_outdated", label: "On an older notice" },
+  { value: "mine", get label() { return candidatesWording.text("poolFilters.ownedByMe"); } },
+  { value: "active", get label() { return candidatesWording.text("poolFilters.inAnActivePosition"); } },
+  { value: "unplaced", get label() { return candidatesWording.text("poolFilters.notInAPosition"); } },
+  { value: "not_notified", get label() { return candidatesWording.text("poolFilters.notNotified"); } },
+  { value: "notice_outdated", get label() { return candidatesWording.text("poolFilters.onAnOlderNotice"); } },
 ];
 
 /** Held over a month and never told the firm holds their data (#923); only where the people controls are offered. */
@@ -128,7 +136,7 @@ export function poolColumnFilters(
     label,
     value: text[key],
     onChange: (value) => onTextChange((current) => ({ ...current, [key]: value })),
-    "aria-label": `Filter by ${label.toLowerCase()}`,
+    "aria-label": candidatesWording.text("poolFilters.filterByLabel", { label }),
   });
   function ticked<K extends keyof PoolFilters>(
     key: K,
@@ -141,56 +149,56 @@ export function poolColumnFilters(
       options,
       selected: filters[key] as string[],
       onChange: (selected) => onChange((current) => ({ ...current, [key]: selected })),
-      "aria-label": `Filter by ${label.toLowerCase()}`,
+      "aria-label": candidatesWording.text("poolFilters.filterByLabel", { label }),
     };
   }
 
   return {
-    name: typed("name", "Person"),
+    name: typed("name", candidatesWording.text("poolFilters.person")),
     links: ticked("linkedin", "LinkedIn", LINKEDIN),
-    title: typed("title", "Title"),
-    company: typed("company", "Company"),
+    title: typed("title", candidatesWording.text("poolFilters.title")),
+    company: typed("company", candidatesWording.text("poolFilters.company")),
     location: ticked(
       "countries",
-      "Country",
+      candidatesWording.text("poolFilters.country"),
       withSelected(
         sources.countries.map((country) => ({ value: country, label: country })),
         filters.countries,
       ),
     ),
-    experience: ticked("experience", "Experience", EXPERIENCE),
-    seniority: ticked("seniorities", "Seniority", [
-      ...CANDIDATE_SENIORITIES.map((tier) => ({ value: tier, label: tier })),
-      { value: NO_SENIORITY, label: "Not recorded" },
+    experience: ticked("experience", candidatesWording.text("poolFilters.experience"), EXPERIENCE),
+    seniority: ticked("seniorities", candidatesWording.text("poolFilters.seniority"), [
+      ...CANDIDATE_SENIORITIES.map((tier) => ({ value: tier, label: seniorityText(tier) })),
+      { value: NO_SENIORITY, label: candidatesWording.text("common.notRecorded") },
     ]),
-    contact: ticked("contacts", "Contact", CONTACTS),
+    contact: ticked("contacts", candidatesWording.text("poolFilters.contact"), CONTACTS),
     positions: ticked(
       "positions",
-      "Positions",
+      candidatesWording.text("poolFilters.positions"),
       sources.positions.map((position) => ({ value: position.id, label: position.positionTitle })),
     ),
     status: statusFilter(filters, onChange, sources.catalog),
     tags: ticked(
       "tagIds",
-      "Tags",
-      sources.tags.map((tag) => ({ value: tag.id, label: tag.retired ? `${tag.label} (retired)` : tag.label })),
+      candidatesWording.text("poolFilters.tags"),
+      sources.tags.map((tag) => ({ value: tag.id, label: tag.retired ? candidatesWording.text("poolFilters.labelRetired", { label: tag.label }) : tag.label })),
     ),
-    owner: ticked("owners", "Owner", [
-      { value: NOBODY, label: "Nobody" },
+    owner: ticked("owners", candidatesWording.text("poolFilters.owner"), [
+      { value: NOBODY, label: candidatesWording.text("poolFilters.nobody") },
       ...sources.staff.map((member) => ({ value: member.userId, label: member.fullName })),
     ]),
     source: ticked(
       "sources",
-      "Source",
+      candidatesWording.text("poolFilters.source"),
       (Object.keys(CANDIDATE_SOURCE_STYLES) as CandidateSource[]).map((source) => ({
         value: source,
         label: CANDIDATE_SOURCE_STYLES[source].label,
       })),
     ),
-    added: ticked("added", "Added", ADDED),
-    doNotContact: ticked("doNotContact", "Do not contact", PRESENCE),
-    ...(sources.showsConsent ? { consent: ticked("consent", "Consent", CONSENT) } : {}),
-    activity: ticked("activity", "Last activity", ACTIVITY),
+    added: ticked("added", candidatesWording.text("poolFilters.added"), ADDED),
+    doNotContact: ticked("doNotContact", candidatesWording.text("common.doNotContact"), PRESENCE),
+    ...(sources.showsConsent ? { consent: ticked("consent", candidatesWording.text("poolFilters.consent"), CONSENT) } : {}),
+    activity: ticked("activity", candidatesWording.text("common.lastActivity"), ACTIVITY),
     view: viewFilter(filters, onChange, sources),
   };
 }
@@ -213,11 +221,11 @@ function viewFilter(
 ): DataGridColumnFilter {
   return {
     kind: "check",
-    label: "Show",
+    label: candidatesWording.text("poolFilters.show"),
     options: VIEWS.filter((option) => sources.showsPrivacyViews || !PRIVACY_VIEWS.includes(option.value)),
     selected: filters.view === "all" ? [] : [filters.view],
     onChange: (selected) => onChange((current) => ({ ...current, view: pickedView(selected, current.view) })),
-    "aria-label": "Filter by who to show",
+    "aria-label": candidatesWording.text("poolFilters.filterByWhoToShow"),
   };
 }
 
@@ -232,14 +240,14 @@ function statusFilter(
 ): DataGridColumnFilter {
   const options: Option[] = [];
   for (const stage of liveStages(catalog)) {
-    options.push({ value: STAGE_PREFIX + stage.key, label: `All ${stage.label}` });
+    options.push({ value: STAGE_PREFIX + stage.key, label: candidatesWording.text("poolFilters.allLabel", { label: stage.label }) });
     for (const status of liveStatuses(stage)) {
       options.push({ value: status.key, label: offeredStatusLabel(stage, status), indent: true });
     }
   }
   return {
     kind: "check",
-    label: "Status",
+    label: candidatesWording.text("poolFilters.status"),
     options,
     selected: [...filters.pipelineStages.map((key) => STAGE_PREFIX + key), ...filters.statuses],
     onChange: (selected) =>
@@ -248,7 +256,7 @@ function statusFilter(
         pipelineStages: selected.filter((value) => value.startsWith(STAGE_PREFIX)).map((value) => value.slice(STAGE_PREFIX.length)),
         statuses: selected.filter((value) => !value.startsWith(STAGE_PREFIX)),
       })),
-    "aria-label": "Filter by status",
+    "aria-label": candidatesWording.text("poolFilters.filterByStatus"),
   };
 }
 

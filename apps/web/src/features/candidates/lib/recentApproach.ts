@@ -1,6 +1,5 @@
 import { formatTimeAgo } from "../../../lib/format";
 import type { ApproachKind, ApproachPosition, ApproachTouch, RecentApproach } from "../api/types";
-import { outcomeLabel } from "./noteOutcomes";
 import { candidatesWording } from "../wording";
 
 /** One thing a screen says, and the position it opens when the reader may open it. */
@@ -9,38 +8,41 @@ export interface ApproachLine {
   href: string | null;
 }
 
-const LOGGED: Partial<Record<ApproachKind, string>> = {
-  CALL_LOGGED: "logged a call",
-  LINKEDIN_LOGGED: "logged a LinkedIn message",
-  WHATSAPP_LOGGED: "logged a WhatsApp message",
-  MEETING_LOGGED: "logged a meeting",
-  EMAIL_LOGGED: "logged an email",
+type ByWho = { by: "you" | "former" | "other"; who: string };
+
+const LOGGED: Partial<Record<ApproachKind, (values: ByWho) => string>> = {
+  CALL_LOGGED: (values) => candidatesWording.text("recentApproach.loggedACall", values),
+  LINKEDIN_LOGGED: (values) => candidatesWording.text("recentApproach.loggedALinkedInMessage", values),
+  WHATSAPP_LOGGED: (values) => candidatesWording.text("recentApproach.loggedAWhatsAppMessage", values),
+  MEETING_LOGGED: (values) => candidatesWording.text("recentApproach.loggedAMeeting", values),
+  EMAIL_LOGGED: (values) => candidatesWording.text("recentApproach.loggedAnEmail", values),
 };
 
 function whenOf(at: string, now: Date): string {
-  return new Date(at).getTime() > now.getTime() ? "scheduled" : formatTimeAgo(at, now);
+  return new Date(at).getTime() > now.getTime() ? candidatesWording.text("recentApproach.scheduled") : formatTimeAgo(at, now);
 }
 
 /** A logged call or WhatsApp message says how it went: "called (left voicemail)", not "logged a call". */
-function loggedOf(touch: ApproachTouch): string {
-  if (touch.kind === "CALL_LOGGED" && touch.outcome) return `called (${outcomeLabel(touch.outcome).toLowerCase()})`;
-  if (touch.kind === "WHATSAPP_LOGGED" && touch.outcome === "sent") return "sent a WhatsApp message";
-  return LOGGED[touch.kind] ?? "approached";
-}
-
 function whatOf(touch: ApproachTouch): string {
-  const who = touch.byYou ? "You" : (touch.byName ?? "A former member");
+  const values: ByWho = { by: touch.byYou ? "you" : touch.byName ? "other" : "former", who: touch.byName ?? "" };
   switch (touch.kind) {
     case "REPLIED":
-      return touch.byYou ? "Replied to you" : `Replied to ${who}`;
+      return candidatesWording.text("recentApproach.repliedTo", values);
     case "WHATSAPP_REPLIED":
-      return touch.byYou ? "Replied to you on WhatsApp" : `Replied to ${who} on WhatsApp`;
+      return candidatesWording.text("recentApproach.repliedOnWhatsApp", values);
     case "IN_SEQUENCE":
-      return touch.byYou ? "In your sequence" : `In ${who}'s sequence`;
+      return candidatesWording.text("recentApproach.inSequence", values);
     case "EMAILED":
-      return `${who} emailed`;
+      return candidatesWording.text("recentApproach.emailed", values);
     default:
-      return `${who} ${loggedOf(touch)}`;
+      // A logged call says how it went: "called (left voicemail)", not "logged a call".
+      if (touch.kind === "CALL_LOGGED" && touch.outcome) {
+        return candidatesWording.text("recentApproach.called", { ...values, outcome: touch.outcome });
+      }
+      if (touch.kind === "WHATSAPP_LOGGED" && touch.outcome === "sent") {
+        return candidatesWording.text("recentApproach.sentAWhatsAppMessage", values);
+      }
+      return LOGGED[touch.kind]?.(values) ?? candidatesWording.text("recentApproach.approached", values);
   }
 }
 
@@ -50,7 +52,11 @@ function hrefOf(projectId: string | null): string | null {
 
 /** "Sara Al-Mansour emailed · 12 days ago · Head of Credit Risk": who, how, when, where. Never the words. */
 export function touchLine(touch: ApproachTouch, now: Date = new Date()): ApproachLine {
-  const where = touch.samePosition ? "this position" : touch.positionHidden ? "another position" : touch.positionTitle;
+  const where = touch.samePosition
+    ? candidatesWording.text("common.thisPosition")
+    : touch.positionHidden
+      ? candidatesWording.text("recentApproach.anotherPosition")
+      : touch.positionTitle;
   return {
     text: [whatOf(touch), whenOf(touch.at, now), where].filter(Boolean).join(" · "),
     href: touch.samePosition ? null : hrefOf(touch.projectId),
@@ -65,12 +71,34 @@ export function positionLine(position: ApproachPosition): ApproachLine {
       : candidatesWording.text("recentApproach.outOfProcessOnAnother");
     return { text, href: null };
   }
-  const title = position.positionTitle ?? "another position";
+  const title = position.positionTitle;
   const href = hrefOf(position.projectId);
-  if (position.placed) return { text: `Placed on ${title}`, href };
-  if (!position.inProcess) return { text: `${position.statusLabel} on ${title}`, href };
-  const by = position.addedByName ? ` · added by ${position.addedByName}` : "";
-  return { text: `In process on ${title} · ${position.statusLabel}${by}`, href };
+  const { statusLabel } = position;
+  if (position.placed) {
+    return {
+      text: title
+        ? candidatesWording.text("recentApproach.placedOnTitle", { title })
+        : candidatesWording.text("recentApproach.placedOnAnotherPosition"),
+      href,
+    };
+  }
+  if (!position.inProcess) {
+    return {
+      text: title
+        ? candidatesWording.text("recentApproach.statusLabelOnTitle", { statusLabel, title })
+        : candidatesWording.text("recentApproach.statusOnAnotherPosition", { statusLabel }),
+      href,
+    };
+  }
+  const name = position.addedByName;
+  const text = title
+    ? name
+      ? candidatesWording.text("recentApproach.inProcessOnTitleAddedBy", { title, statusLabel, name })
+      : candidatesWording.text("recentApproach.inProcessOnTitleStatusLabel", { title, statusLabel })
+    : name
+      ? candidatesWording.text("recentApproach.inProcessOnAnotherPositionAddedBy", { statusLabel, name })
+      : candidatesWording.text("recentApproach.inProcessOnAnotherPositionStatus", { statusLabel });
+  return { text, href };
 }
 
 /** Every line a screen says, loudest first: a reply, the window's touches, in process elsewhere, then the quiet ones. */
@@ -82,7 +110,7 @@ export function approachLines(approach: RecentApproach, now: Date = new Date()):
   return [
     ...recent,
     ...inProcess,
-    ...older.map((line) => ({ ...line, text: `Last approached: ${line.text}` })),
+    ...older.map((line) => ({ ...line, text: candidatesWording.text("recentApproach.lastApproached", { approach: line.text }) })),
     ...outOfProcess,
   ];
 }
