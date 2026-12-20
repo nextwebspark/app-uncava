@@ -41,6 +41,7 @@ class AssistantAskStreamTest {
         when(properties.assistant()).thenReturn(new AssistantSettings("gemini-2.5-flash", 0.2, 512, 12, 25, 250, 8,
                 10, 5, Duration.ofSeconds(25), 15, Duration.ofSeconds(150), 4, Duration.ofSeconds(12), false,
                 switchedOn));
-        return new AssistantAskStream(assistant, mock(AssistantThreads.class), budget, fairUse, properties);
+        return new AssistantAskStream(assistant, mock(AssistantThreads.class), budget, fairUse,
+                new AssistantSwitch(properties), properties);
     }
 }

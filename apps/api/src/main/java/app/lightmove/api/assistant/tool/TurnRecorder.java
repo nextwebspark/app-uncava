@@ -56,6 +56,7 @@ public class TurnRecorder implements UniverseToolListener {
     private ModelSpend spend = ModelSpend.NONE;
     private RoundTimings roundTimings = RoundTimings.NONE;
     private ContextTokens contextTokens = ContextTokens.NONE;
+    private boolean contextReported;
     private AnswerOutcome outcome = AnswerOutcome.FAILED;
     private long toolStepMsTotal;
     private List<AssistantQuestion> questions = List.of();
@@ -221,9 +222,13 @@ public class TurnRecorder implements UniverseToolListener {
         roundTimings = roundTimings.plus(roundMs, attemptsReAsked);
     }
 
-    /** One round's prompt, and the part of it the provider read from its cache: null where it did not say. */
+    /**
+     * One answered round's prompt, and the part of it the provider read from its cache: null where it did not say.
+     * Called once per answered round, the first included, so the first round's silence stays a null.
+     */
     public synchronized void contextSent(Integer promptTokens, Long cachedTokens) {
-        contextTokens = contextTokens.plus(promptTokens, cachedTokens);
+        contextTokens = contextTokens.plus(!contextReported, promptTokens, cachedTokens);
+        contextReported = true;
     }
 
     public synchronized ContextTokens contextTokens() {

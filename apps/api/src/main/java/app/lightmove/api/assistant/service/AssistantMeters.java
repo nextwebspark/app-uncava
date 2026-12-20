@@ -17,9 +17,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 /**
- * Each ask's time, rounds and tokens, tagged by the playbooks it loaded and how it ended. The tags are bounded: a
- * playbook is one the assistant ships ({@link SkillStepListener} records no other), an outcome one of five. Never
- * throws: a meter must not cost an answer.
+ * Each ask's time, rounds and tokens, tagged by the playbook it loaded and how it ended. The tags stay few: a
+ * playbook is one the assistant ships ({@link SkillStepListener} records no other), {@code multi} when an ask loaded
+ * several (the audit event names them), {@code none} when it loaded none; an outcome is one of five. Never throws: a
+ * meter must not cost an answer.
  */
 @Slf4j
 @Component
@@ -95,6 +96,11 @@ public class AssistantMeters {
     }
 
     static String playbookOf(List<String> skillsUsed) {
-        return skillsUsed.isEmpty() ? "none" : String.join("+", skillsUsed.stream().sorted().distinct().toList());
+        List<String> loaded = skillsUsed.stream().distinct().toList();
+        return switch (loaded.size()) {
+            case 0 -> "none";
+            case 1 -> loaded.getFirst();
+            default -> "multi";
+        };
     }
 }

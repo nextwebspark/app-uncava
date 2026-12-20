@@ -1,5 +1,6 @@
 package app.lightmove.api.assistant.service;
 
+import app.lightmove.api.assistant.constant.AnswerOutcome;
 import app.lightmove.api.assistant.constant.AnswerRating;
 import app.lightmove.api.assistant.dto.AssistantThreadResponse;
 import app.lightmove.api.assistant.dto.AssistantThreadSummary;
@@ -160,42 +161,49 @@ public class AssistantService {
             throw failed;
         }
 
-        AssistantTurnResponse saved = transactions.execute(status -> {
-            AssistantThread thread = existing != null ? existing
-                    : threads.save(AssistantThread.of(workspaceId, userId, projectId,
-                            titleOf(question)));
-            AssistantTurn answered = AssistantTurn.answered(thread, question, answer,
-                    recorder.steps(), recorder.askedQuestions() ? null : recorder.proposal(),
-                    recorder.questions(), recorder.askedQuestions() ? List.of() : recorder.proposedChanges(),
-                    recorder.askedQuestions() ? List.of() : recorder.handoffs(), recorder.spend());
-            answered.measured(recorder.roundTimings(), recorder.contextTokens());
-            AssistantTurn turn = turns.saveAndFlush(answered);
-            threads.touch(thread.getId(), Instant.now());
-            return AssistantTurnResponse.of(turn);
-        });
-        long answerMs = millisSince(startedAt);
-        log.info("Assistant answered in {}ms with {} tool steps", answerMs, recorder.steps().size());
-        audit.event(ProjectEventType.ASSISTANT_ASKED)
-                .actor(userId).workspace(workspaceId).target(AuditService.PROJECT_TARGET, projectId)
-                .detail("threadId", saved.threadId().toString())
-                .detail("turnId", saved.id().toString())
-                .detail("vendorSearches", String.valueOf(recorder.vendorSearches()))
-                .detail("answerMs", String.valueOf(answerMs))
-                .detail("toolSteps", String.valueOf(recorder.steps().size()))
-                .detail("rounds", String.valueOf(recorder.roundTimings().rounds()))
-                .detail("modelMs", String.valueOf(recorder.roundTimings().modelMs()))
-                .detail("slowestRoundMs", String.valueOf(recorder.roundTimings().slowestRoundMs()))
-                .detail("roundsReAsked", String.valueOf(recorder.roundTimings().reAsked()))
-                .detail("toolStepMsTotal", String.valueOf(recorder.toolStepMsTotal()))
-                .detail("skills", String.join(",", recorder.skillsUsed()))
-                .detail("questionsAsked", String.valueOf(recorder.questions().size()))
-                .detail("companiesOnCard", String.valueOf(
-                        recorder.proposal() == null ? 0 : recorder.proposal().companies().size()))
-                .detail("outcome", recorder.outcome().name())
-                .record();
-        usage.record(MeteredUse.of(workspaceId, userId, projectId, UsageKind.ASSISTANT_ASK, 1));
-        meters.record(recorder, answerMs);
-        return saved;
+        try {
+            AssistantTurnResponse saved = transactions.execute(status -> {
+                AssistantThread thread = existing != null ? existing
+                        : threads.save(AssistantThread.of(workspaceId, userId, projectId,
+                                titleOf(question)));
+                AssistantTurn answered = AssistantTurn.answered(thread, question, answer,
+                        recorder.steps(), recorder.askedQuestions() ? null : recorder.proposal(),
+                        recorder.questions(), recorder.askedQuestions() ? List.of() : recorder.proposedChanges(),
+                        recorder.askedQuestions() ? List.of() : recorder.handoffs(), recorder.spend());
+                answered.measured(recorder.roundTimings(), recorder.contextTokens());
+                AssistantTurn turn = turns.saveAndFlush(answered);
+                threads.touch(thread.getId(), Instant.now());
+                return AssistantTurnResponse.of(turn);
+            });
+            long answerMs = millisSince(startedAt);
+            log.info("Assistant answered in {}ms with {} tool steps", answerMs, recorder.steps().size());
+            audit.event(ProjectEventType.ASSISTANT_ASKED)
+                    .actor(userId).workspace(workspaceId).target(AuditService.PROJECT_TARGET, projectId)
+                    .detail("threadId", saved.threadId().toString())
+                    .detail("turnId", saved.id().toString())
+                    .detail("vendorSearches", String.valueOf(recorder.vendorSearches()))
+                    .detail("answerMs", String.valueOf(answerMs))
+                    .detail("toolSteps", String.valueOf(recorder.steps().size()))
+                    .detail("rounds", String.valueOf(recorder.roundTimings().rounds()))
+                    .detail("modelMs", String.valueOf(recorder.roundTimings().modelMs()))
+                    .detail("slowestRoundMs", String.valueOf(recorder.roundTimings().slowestRoundMs()))
+                    .detail("roundsReAsked", String.valueOf(recorder.roundTimings().reAsked()))
+                    .detail("toolStepMsTotal", String.valueOf(recorder.toolStepMsTotal()))
+                    .detail("skills", String.join(",", recorder.skillsUsed()))
+                    .detail("questionsAsked", String.valueOf(recorder.questions().size()))
+                    .detail("companiesOnCard", String.valueOf(
+                            recorder.proposal() == null ? 0 : recorder.proposal().companies().size()))
+                    .detail("outcome", recorder.outcome().name())
+                    .record();
+            usage.record(MeteredUse.of(workspaceId, userId, projectId, UsageKind.ASSISTANT_ASK, 1));
+            meters.record(recorder, millisSince(startedAt));
+            return saved;
+        } catch (RuntimeException failed) {
+            // The model's tokens are spent whatever failed after it; the person saw a failure, so it is metered as one.
+            recorder.endedAs(AnswerOutcome.FAILED);
+            meters.record(recorder, millisSince(startedAt));
+            throw failed;
+        }
     }
 
     private static long millisSince(long startedAt) {

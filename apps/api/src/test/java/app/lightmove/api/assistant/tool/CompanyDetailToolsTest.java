@@ -111,7 +111,7 @@ class CompanyDetailToolsTest {
         TriageCompanyResponse seddiqi = filed("a1", "Ahmed Seddiqi & Sons", "luxury goods & jewelry");
         TriageCompanyResponse typed = filed(null, "Hand-typed Boutique", "retail");
         when(triaged.listAllOfStage(eq(context.workspaceId()), eq(context.projectId()),
-                eq(TriageCompanyStatus.SHORTLISTED), any(), eq(CompanyDetailToolkit.MAX_MANDATE_COMPANIES),
+                eq(TriageCompanyStatus.SHORTLISTED), any(), eq(100),
                 eq(ProjectAudience.STAFF)))
                 .thenReturn(new TriageCompaniesResponse(List.of(seddiqi, typed), 140, 0, 100, null));
         when(market.byAccountIds(List.of("a1"))).thenReturn(List.of(

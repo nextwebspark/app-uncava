@@ -263,16 +263,17 @@ fences (a kill switch, the thread read) are cheap.
   `peak_context_tokens` (the largest round), `cached_tokens` (`GoogleGenAiUsage` reports
   `cachedContentTokenCount`), `rounds`. `ttft_ms` (time to the first answer text) waits for Phase 1, the first thing
   that can write it.
-- **Micrometer**: the `assistant.answers` timer tagged by `playbook` and `outcome` (answered / asked / stopped /
-  failed / deadline); rounds, context and tokens by `playbook`. They feed the dashboards
+- **Micrometer**: the `assistant.answers` timer tagged by `playbook` (the one loaded, `multi` or `none`) and
+  `outcome` (answered / asked / stopped / failed / deadline); rounds, context and tokens by `playbook`. They feed the dashboards
   `production-observability.md` plans (#455).
 - **Kill switch.** The deployment's `lightmove.assistant.enabled` (`ASSISTANT_ENABLED`, on by default), as
   `CANDIDATE_AI_ENRICH_ON_CAPTURE` is the enrichment's. Not a platform-console variable: the console holds whole
   numbers and says no rollout flag goes on it (`docs/platform-console.md`); changing the env is a new revision, not a
   build. Each environment sets it with its GitHub variable `ASSISTANT_ENABLED`, which `deploy.yml` passes on; an edit
   to the running service holds only until the next deploy. Off: `ask` answers a new `ASSISTANT_DISABLED` (409, so a
-  deliberate switch never counts toward the 5xx alert) before anything is spent, and Strategy's response says
-  `assistantOffered: false`, so AI Research is hidden and the panel is not docked. The **workspace switch** is
+  deliberate switch never counts toward the 5xx alert) before anything is spent, filing a card and confirming changes
+  answer the same, and Strategy's response says `assistantOffered: false` (as it does to a client seat whatever the
+  switch), so AI Research is hidden and the panel is not docked. The **workspace switch** is
   #1088's (an "Assistant chat" row in `app_lm_workspace_data_policy`, `FEATURE_DISABLED_BY_WORKSPACE`), built there
   rather than ahead of it.
 - **Close the thread-read hole.** `GET /assistant/threads/{id}` re-checks `WORK_EXECUTE` on the thread's position, and

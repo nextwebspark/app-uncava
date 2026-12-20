@@ -104,7 +104,8 @@ public class ProposalTools {
         TurnRecorder recorder = context.recorder();
         Map<String, CapturedCompanyDetails> researched = recorder.proposablePages();
         Map<String, String> operated = recorder.operatedBrands();
-        List<ProposedCompany> companies = proposals.proposableCompanies(context.universe(), keys, researched, operated)
+        List<ProposedCompany> companies = proposals
+                .proposableCompanies(context.universe(), keys, () -> researched, operated)
                 .stream().map(ProposalTools::onCard).toList();
         Map<String, CapturedCompanyDetails> carried = new LinkedHashMap<>();
         companies.stream()

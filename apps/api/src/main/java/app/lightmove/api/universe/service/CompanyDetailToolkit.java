@@ -9,7 +9,6 @@ import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.dto.TriageCompaniesResponse;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
 import app.lightmove.api.triagecompany.model.CapturedCompanyDetails;
-import app.lightmove.api.triagecompany.model.MandateStages;
 import app.lightmove.api.triagecompany.model.TriageCompanyFilters;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
 import app.lightmove.api.universe.model.CompanyDetail;
@@ -25,23 +24,22 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
-import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
- * What the model judges companies on when it ranks or tiers them: the companies of an earlier answer by
- * their keys, or a stage of the mandate. Reads only what is held — the company database, the vendor
- * cache, the mandate's own rows — so no read here is ever billed.
+ * What companies are judged on when they are ranked or tiered: companies named by their keys, or a stage of the
+ * mandate. Reads only what is held — the company database, the vendor cache, the pages the caller already
+ * researched, the mandate's own rows — so no read here is ever billed.
  */
 @Service
 @RequiredArgsConstructor
 public class CompanyDetailToolkit {
 
     static final int MAX_KEYS = 50;
-    public static final int MAX_MANDATE_COMPANIES = 100;
+    static final int MAX_MANDATE_COMPANIES = 100;
 
     private static final Pattern NOT_A_LETTER = Pattern.compile("[^A-Za-z]");
 
@@ -50,7 +48,7 @@ public class CompanyDetailToolkit {
     private final TriageCompanyReadService triaged;
 
     public CompanyDetails readCompanyDetails(UniverseToolContext context, List<String> keys,
-                                             Supplier<Map<String, CapturedCompanyDetails>> proposablePages,
+                                             ResearchedPages researchedPages,
                                              UniverseToolListener listener) {
         List<String> asked = keys == null ? List.of() : keys.stream()
                 .filter(Objects::nonNull)
@@ -67,7 +65,7 @@ public class CompanyDetailToolkit {
                 .filter(key -> !rows.containsKey(key))
                 .collect(Collectors.toMap(Function.identity(), CompanyDetailToolkit::slugOf, (first, second) -> first));
         Map<String, VendorCompanyRecord> pages = research.heldRecordsOf(slugs.values());
-        Map<String, CapturedCompanyDetails> kept = proposablePages.get();
+        Map<String, CapturedCompanyDetails> kept = researchedPages.bySlug();
         List<CompanyDetail> companies = new ArrayList<>();
         List<String> notFound = new ArrayList<>();
         for (String key : asked) {
@@ -125,13 +123,8 @@ public class CompanyDetailToolkit {
     }
 
     private List<CompanyDetail> withStages(UniverseToolContext context, List<CompanyDetail> companies) {
-        MandateStages stages = triaged.stagesOf(context.workspaceId(), context.projectId(),
-                companies.stream().map(CompanyDetail::apolloAccountId).filter(Objects::nonNull).toList(),
-                companies.stream().map(CompanyDetail::companyName).toList());
-        return companies.stream()
-                .map(company -> company.inMandateAs(
-                        stages.stageTokenOf(company.apolloAccountId(), company.companyName())))
-                .toList();
+        return MandateView.staged(triaged, context, companies, CompanyDetail::apolloAccountId,
+                CompanyDetail::companyName, CompanyDetail::inMandateAs);
     }
 
     private static String slugOf(String key) {

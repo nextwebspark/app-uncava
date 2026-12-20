@@ -5,14 +5,12 @@ import app.lightmove.api.strategy.model.CompanyRow;
 import app.lightmove.api.strategy.service.ApolloCompanyQueryService;
 import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.model.CapturedCompanyDetails;
-import app.lightmove.api.triagecompany.model.MandateStages;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
 import app.lightmove.api.universe.model.ProposableCompany;
 import app.lightmove.api.universe.model.UniverseToolContext;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.springframework.stereotype.Service;
@@ -36,14 +34,14 @@ public class CompanyProposalToolkit {
 
     /**
      * Names and figures come from the universe row or a researched page, so a proposal never shows a company the
-     * model made up: a slug counts only as a key of {@code researchedPages}. A company the mandate already holds
+     * caller made up: a slug counts only as a key of {@code researchedPages}. A company the mandate already holds
      * stays, with its stage, after the new ones; off-limits and unknown ids are left out.
      */
     public List<ProposableCompany> proposableCompanies(UniverseToolContext context, List<String> keys,
-                                                       Map<String, CapturedCompanyDetails> researchedPages,
+                                                       ResearchedPages researched,
                                                        Map<String, String> operatedBrands) {
-        Set<String> offLimits = Set.copyOf(
-                strategies.scopeOf(context.workspaceId(), context.projectId()).offLimitsAccountIds());
+        Set<String> offLimits = MandateView.offLimits(strategies, context);
+        Map<String, CapturedCompanyDetails> researchedPages = researched.bySlug();
 
         List<String> accountIds = keys.stream().filter(key -> !researchedPages.containsKey(key)).toList();
         Stream<ProposableCompany> fromUniverse = accountIds.isEmpty() ? Stream.empty()
@@ -55,12 +53,8 @@ public class CompanyProposalToolkit {
                 .map(slug -> fromLinkedIn(slug, researchedPages.get(slug), operatedBrands.get(slug)));
 
         List<ProposableCompany> found = Stream.concat(fromUniverse, fromLinkedIn).toList();
-        MandateStages stages = triaged.stagesOf(context.workspaceId(), context.projectId(),
-                found.stream().map(ProposableCompany::apolloAccountId).filter(Objects::nonNull).toList(),
-                found.stream().map(ProposableCompany::companyName).toList());
-        return found.stream()
-                .map(company -> company.inMandateAs(
-                        stages.stageTokenOf(company.apolloAccountId(), company.companyName())))
+        return MandateView.staged(triaged, context, found, ProposableCompany::apolloAccountId,
+                        ProposableCompany::companyName, ProposableCompany::inMandateAs).stream()
                 .sorted(Comparator.comparing(ProposableCompany::alreadyInMandate)
                         .thenComparing(ProposableCompany::employees,
                                 Comparator.nullsLast(Comparator.reverseOrder())))

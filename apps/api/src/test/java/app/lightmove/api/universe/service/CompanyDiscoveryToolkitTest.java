@@ -147,10 +147,13 @@ class CompanyDiscoveryToolkitTest {
     }
 
     @Test
-    @DisplayName("companies by activity are counted against the row limit, and a company the mandate holds is said so")
+    @DisplayName("companies by activity are counted against the row limit, leave out the client's off-limits, "
+            + "and a company the mandate holds is said so")
     void searchesByActivity() {
+        when(strategies.scopeOf(any(), any())).thenReturn(new CompanyScope(List.of(), List.of(), List.of(), List.of(),
+                List.of(), List.of(), null, null, List.of("barred"), CompanyExclusion.NONE, null));
         when(discovery.byActivity(eq(List.of("watch", "distributor")), eq(List.of("Qatar")), anyList(), any(), any(),
-                eq(25), any(), eq(15))).thenReturn(new CompanyDiscovery.Discovered(List.of(
+                eq(25), eq(Set.of("barred")), eq(15))).thenReturn(new CompanyDiscovery.Discovered(List.of(
                 new CompanyDiscovery.Found(row("ajmal", "Ajmal Watches", 80), null, List.of("watch"))),
                 List.of(), false, 0));
         when(triaged.stagesOf(any(), any(), any(), any())).thenReturn(new MandateStages(
@@ -161,7 +164,7 @@ class CompanyDiscoveryToolkitTest {
 
         assertThat(found.companies()).extracting(DiscoveredCompany::mandateStage).containsExactly("inUniverse");
         assertThat(found.shortOf()).isEqualTo(24);
-        verify(discovery).byActivity(any(), any(), any(), any(), any(), eq(25), any(), eq(15));
+        verify(discovery).byActivity(any(), any(), any(), any(), any(), eq(25), eq(Set.of("barred")), eq(15));
         assertThat(listener.steps()).singleElement().satisfies(step -> {
             assertThat(step.label()).isEqualTo("Searching for watch distributor companies in Qatar");
             assertThat(step.detail()).isEqualTo("1 found · 1 already in the mandate · 24 short");

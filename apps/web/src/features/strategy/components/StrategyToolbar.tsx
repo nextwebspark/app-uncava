@@ -121,20 +121,20 @@ export function StrategyToolbar({
             here it would set the open flag and show nothing at all. One of the toolbar's own bordered controls, the
             AI told by the sparkle's violet alone; pressed while the panel is open, and a second press closes it. */}
         {onAiResearch && (
-        <button
-          type="button"
-          onClick={onAiResearch}
-          aria-pressed={aiResearchOpen}
-          title="AI Research"
-          className={cn(
-            TOOLBAR_OUTLINE,
-            "hidden lg:inline-flex",
-            "aria-pressed:border-u-inferred/50 aria-pressed:bg-u-inferred-tint aria-pressed:text-u-inferred",
-          )}
-        >
-          <Icon d={ICONS.sparkle} size={15} className="flex-none text-u-inferred" />
-          <ToolbarLabel>AI Research</ToolbarLabel>
-        </button>
+          <button
+            type="button"
+            onClick={onAiResearch}
+            aria-pressed={aiResearchOpen}
+            title="AI Research"
+            className={cn(
+              TOOLBAR_OUTLINE,
+              "hidden lg:inline-flex",
+              "aria-pressed:border-u-inferred/50 aria-pressed:bg-u-inferred-tint aria-pressed:text-u-inferred",
+            )}
+          >
+            <Icon d={ICONS.sparkle} size={15} className="flex-none text-u-inferred" />
+            <ToolbarLabel>AI Research</ToolbarLabel>
+          </button>
         )}
 
         <ColumnPicker

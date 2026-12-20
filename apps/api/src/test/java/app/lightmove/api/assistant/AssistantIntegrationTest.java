@@ -227,6 +227,19 @@ class AssistantIntegrationTest extends FlowTestSupport {
     }
 
     @Test
+    @DisplayName("a client seat is offered no AI Research: the server answers for the caller, not only the switch")
+    void offersAClientSeatNothing() throws Exception {
+        Firm firm = firm("Assistant Client Seat Firm");
+        String rep = seatedClientOn(firm.admin, firm.projectId, "rep@assistant-client.example");
+
+        mvc.perform(get("/api/v1/projects/" + firm.projectId + "/strategy").header("Authorization", "Bearer " + rep))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.assistantOffered").value(false));
+        mvc.perform(ask(rep, firm.projectId, null, "Top retailers"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     @DisplayName("a member with no seat on the project cannot ask or list its chats")
     void refusesAnUnseatedMember() throws Exception {
         Firm firm = firm("Assistant Unseated Firm");
@@ -761,6 +774,35 @@ class AssistantIntegrationTest extends FlowTestSupport {
     }
 
     private record Firm(String admin, String projectId, String saraEmail) {}
+
+    /** A pure client representative of the project's client record, seated on it. @return their bearer token */
+    private String seatedClientOn(String admin, String projectId, String repEmail) throws Exception {
+        String clientId = db.queryForObject("SELECT client_id::text FROM app_lm_project WHERE id = ?::uuid",
+                String.class, projectId);
+        String representativeId = body(mvc.perform(post("/api/v1/clients/" + clientId + "/representatives")
+                        .header("Authorization", "Bearer " + admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"fullName":"Ext Rep","position":"Chair","email":"%s"}
+                                """.formatted(repEmail)))
+                .andExpect(status().isCreated())
+                .andReturn()).get("id").asText();
+        String rep = body(mvc.perform(post("/api/v1/onboarding/accept-invitation-signup")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"token":"%s","fullName":"Ext Rep","password":"%s","termsAccepted":true}
+                                """.formatted(email.latestTokenFor(repEmail), PASSWORD)))
+                .andExpect(status().isCreated())
+                .andReturn()).get("accessToken").asText();
+        mvc.perform(post("/api/v1/projects/" + projectId + "/representatives")
+                        .header("Authorization", "Bearer " + admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"representativeId":"%s"}
+                                """.formatted(representativeId)))
+                .andExpect(status().isOk());
+        return rep;
+    }
 
     private Firm firm(String firmName) throws Exception {
         String alok = "alok@" + domain;

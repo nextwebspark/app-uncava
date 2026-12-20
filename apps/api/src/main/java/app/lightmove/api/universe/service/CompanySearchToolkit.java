@@ -12,8 +12,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
-/** The two tools that read the company universe. */
+/** Reads the company universe: companies matching a filter, and how its countries and industries are spelled. */
 @Service
 @RequiredArgsConstructor
 public class CompanySearchToolkit {
@@ -32,9 +33,8 @@ public class CompanySearchToolkit {
         CompanyMatches found = market.matching(MarketQuery.scopeOf(askedCountries, askedIndustries, keyword,
                 companyName, minEmployees, maxEmployees));
         CompanyMatches matches = found
-                .withMandateStages(triaged.stagesOf(context.workspaceId(), context.projectId(),
-                        found.companies().stream().map(MarketCompanySummary::apolloAccountId).toList(),
-                        found.companies().stream().map(MarketCompanySummary::companyName).toList()))
+                .withMandateStages(MandateView.stagesOf(triaged, context, found.companies(),
+                        MarketCompanySummary::apolloAccountId, MarketCompanySummary::companyName))
                 .withAdjacentIndustries(adjacentTo(askedIndustries))
                 .withUnrecognisedSpellings(MarketQuery.unrecognised(askedCountries, askedIndustries));
         listener.found(matches.companies().stream().map(MarketCompanySummary::apolloAccountId).toList());
@@ -68,11 +68,11 @@ public class CompanySearchToolkit {
         if (!industries.isEmpty()) {
             label.append(String.join(" or ", industries)).append(' ');
         }
-        if (hasText(keyword)) {
+        if (StringUtils.hasText(keyword)) {
             label.append('"').append(keyword.strip()).append("\" ");
         }
         label.append("companies");
-        if (hasText(companyName)) {
+        if (StringUtils.hasText(companyName)) {
             label.append(" named ").append(companyName.strip());
         }
         if (!countries.isEmpty()) {
@@ -105,9 +105,5 @@ public class CompanySearchToolkit {
             return String.format(Locale.ROOT, "at least %,d staff", min);
         }
         return max == null ? null : String.format(Locale.ROOT, "up to %,d staff", max);
-    }
-
-    private static boolean hasText(String value) {
-        return value != null && !value.isBlank();
     }
 }

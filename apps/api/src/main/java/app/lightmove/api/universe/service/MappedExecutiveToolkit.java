@@ -21,6 +21,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 /**
  * Reads the executives this mandate has mapped. Read-only: nothing here files, changes or contacts
@@ -50,18 +51,19 @@ public class MappedExecutiveToolkit {
                                                  String executiveName, String status, Integer page,
                                                  UniverseToolListener listener) {
         int step = listener.startStep(describeList(companyName, executiveName));
-        String asked = blankToNull(status) == null ? null
+        String executive = StringUtils.hasText(executiveName) ? executiveName : null;
+        String asked = !StringUtils.hasText(status) ? null
                 : pipeline.catalogOf(context.workspaceId()).byKey(status.strip()).map(found -> found.getStatusKey())
                         .orElse(null);
         int pageAsked = page == null || page < 0 ? 0 : page;
 
-        TriageCompanyMatches named = blankToNull(companyName) == null ? null
+        TriageCompanyMatches named = !StringUtils.hasText(companyName) ? null
                 : triaged.named(context.workspaceId(), context.projectId(), companyName.strip(),
                         MAX_MATCHED_COMPANIES);
         List<UUID> companyIds = named == null ? null
                 : named.companies().stream().map(TriageCompanyResponse::id).toList();
         CandidatesResponse found = candidates.list(context.workspaceId(), context.projectId(),
-                new CandidateListCriteria(companyIds, null, blankToNull(executiveName), null, null,
+                new CandidateListCriteria(companyIds, null, executive, null, null,
                         asked, null, null, null, pageAsked, maxRows), context.audience());
         List<MappedExecutiveSummary> executives = found.candidates().stream()
                 .map(MappedExecutiveSummary::of)
@@ -102,15 +104,11 @@ public class MappedExecutiveToolkit {
     }
 
     private static String describeList(String companyName, String executiveName) {
-        if (blankToNull(executiveName) != null) {
+        if (StringUtils.hasText(executiveName)) {
             return "Looking for " + executiveName.strip();
         }
-        return blankToNull(companyName) == null ? "Listing mapped executives"
+        return !StringUtils.hasText(companyName) ? "Listing mapped executives"
                 : "Listing executives at " + companyName.strip();
-    }
-
-    private static String blankToNull(String value) {
-        return value == null || value.isBlank() ? null : value;
     }
 
     private static UUID uuidOrNull(String value) {

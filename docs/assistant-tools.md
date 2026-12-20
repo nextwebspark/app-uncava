@@ -216,18 +216,25 @@ behind the same switch, since the same card draws the links:
   environment by the GitHub variable of that name that `deploy.yml` passes on. Off, `ask` answers `ASSISTANT_DISABLED`
   (409: a deliberate state, never a 5xx that pages) before the budget, fair use or the model are touched, and
   `GET …/strategy` answers `assistantOffered: false`, so Strategy hides AI Research and `ProjectLayout` docks no panel,
-  in either mode; a client seat, whom every assistant route refuses, is offered neither. Starters, history, a chat's
-  read, accept and confirm keep working, so nothing already said is lost. The workspace's own switch is #1088's.
+  in either mode. `assistantOffered` is the caller's: a client seat, whom every assistant route refuses, reads false
+  whatever the switch says. Filing a card (`accept`) and confirming changes answer `ASSISTANT_DISABLED` too, before the
+  turn is read, so an assistant switched off for what it proposed cannot have its proposals carried out meanwhile;
+  they stay on their turns for when it is back. Starters, history, a chat's read and a rating keep working, so nothing
+  already said is lost. The switch is read at start: turning it off is a new revision (`ASSISTANT_ENABLED` on the
+  service, then the GitHub variable so the next deploy keeps it), not an instant toggle. The workspace's own switch is
+  #1088's.
 - **What each answer took** is kept on its turn: `rounds`, `context_tokens` (the first round's prompt: what the chat
-  costs before a tool runs), `peak_context_tokens` (the largest round's) and `cached_tokens` (the prompt tokens the
-  provider read from its cache, summed; null when it said nothing of its cache, never 0). The audit event adds
+  costs before a tool runs; null when that round reported none), `peak_context_tokens` (the largest round's) and
+  `cached_tokens` (the prompt tokens the provider read from its cache, summed; null when it said nothing of its cache,
+  never 0). A response with no usage reads as unreported, never as a prompt of 0 tokens. The audit event adds
   `outcome`: `ANSWERED`, `ASKED` (questions instead of an answer), `STOPPED` (a round failed after a card was made)
-  or `DEADLINE` (it ran out of time, a retry the deadline refused included). An ask that threw saves and audits
+  or `DEADLINE` (it ran out of time: no round starts past the deadline, and a round that fails past it, retried or
+  not, failed for want of time). An ask that threw saves and audits
   nothing, so `failed` is a meter outcome only.
 - **Meters** (`AssistantMeters`, never throwing): the `assistant.answers` timer tagged `playbook` and `outcome`,
   `assistant.rounds`, `assistant.context.tokens` (`measure` first or peak) and the `assistant.tokens` counter (`kind`
-  input, output or cached), each tagged by the playbooks loaded (`none`, or their names sorted and joined by `+`). An
-  answer that throws is metered too. Until the deployed metrics are scraped (`docs/production-observability.md`), the
+  input, output or cached), each tagged by the playbook loaded (`none`, its name, or `multi` for several, whose names the audit
+  event keeps). An answer that throws is metered too, a save that fails after the model answered as `failed`. Until the deployed metrics are scraped (`docs/production-observability.md`), the
   turn's columns are the data.
 - **Feedback.** `POST /api/v1/assistant/turns/{turnId}/feedback {rating: HELPFUL|UNHELPFUL, reason?}` (≤ 500
   characters, blank kept as none) saves the asker's thumb on the turn and answers the turn. Rating again replaces it.

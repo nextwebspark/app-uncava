@@ -162,6 +162,36 @@ class AssistantRoundsTest {
     }
 
     @Test
+    @DisplayName("a refusal that lands past the deadline failed for want of time too, though it is never retried")
+    void readsAFailurePastTheDeadlineAsPastTheDeadline() {
+        when(chain.copy(any())).thenReturn(rest);
+        when(rest.nextCall(request)).thenAnswer(call -> {
+            Thread.sleep(1_500);
+            throw new IllegalArgumentException("bad request");
+        });
+        AssistantRounds rounds = roundsWith(Duration.ofSeconds(1));
+
+        assertThatThrownBy(() -> rounds.adviseCall(request, chain))
+                .isInstanceOfSatisfying(AssistantRoundFailed.class,
+                        failed -> assertThat(failed.isPastDeadline()).isTrue())
+                .hasRootCauseInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("a response without usage reads as unreported, never a prompt of zero tokens")
+    void readsMissingUsageAsUnreported() {
+        AssistantRounds rounds = roundsWith(Duration.ofMinutes(2));
+        when(chain.copy(rounds)).thenReturn(rest);
+        when(rest.nextCall(request)).thenReturn(answering("searching", 0, 0), answering("done", 12_000, 40));
+
+        rounds.adviseCall(request, chain);
+        rounds.adviseCall(request, chain);
+
+        assertThat(recorder.contextTokens().first()).isNull();
+        assertThat(recorder.contextTokens().peak()).isEqualTo(12_000);
+    }
+
+    @Test
     @DisplayName("an answer's tokens are the sum of its rounds")
     void countsEachRoundsTokens() {
         AssistantRounds rounds = roundsWith(Duration.ofMinutes(2));

@@ -48,9 +48,11 @@ public class AssistantChangeService {
     private final CompanyCapabilities companies;
     private final ClientIpResolver clientIps;
     private final TransactionTemplate transactions;
+    private final AssistantSwitch assistantSwitch;
 
     public ChangesOutcome confirm(UUID turnId, UUID userId, UUID workspaceId, ConfirmChangesRequest request,
                                   HttpServletRequest httpRequest) {
+        assistantSwitch.requireOn();
         Map<Integer, ConfirmedChange> asked = new LinkedHashMap<>();
         request.changes().forEach(change -> asked.putIfAbsent(change.index(), change));
         Claimed claimed = transactions.execute(status -> claim(turnId, userId, workspaceId, asked.keySet()));

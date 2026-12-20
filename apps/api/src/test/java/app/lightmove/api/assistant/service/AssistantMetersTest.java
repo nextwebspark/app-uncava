@@ -55,9 +55,22 @@ class AssistantMetersTest {
     }
 
     @Test
-    @DisplayName("several playbooks make one tag, the same whatever order they were loaded in")
-    void namesSeveralPlaybooksInOneOrder() {
+    @DisplayName("an ask that loaded several playbooks is tagged multi, so the tag never multiplies by combination")
+    void tagsSeveralPlaybooksAsMulti() {
         assertThat(AssistantMeters.playbookOf(List.of("rank-companies", "find-companies", "rank-companies")))
-                .isEqualTo("find-companies+rank-companies");
+                .isEqualTo("multi");
+        assertThat(AssistantMeters.playbookOf(List.of("rank-companies", "rank-companies"))).isEqualTo("rank-companies");
+    }
+
+    @Test
+    @DisplayName("the first round's prompt is the chat alone: a first round that reported none stays null")
+    void keepsTheFirstRoundsSilence() {
+        TurnRecorder recorder = new TurnRecorder(step -> { });
+        recorder.contextSent(null, null);
+        recorder.contextSent(12_000, 1_000L);
+
+        assertThat(recorder.contextTokens().first()).isNull();
+        assertThat(recorder.contextTokens().peak()).isEqualTo(12_000);
+        assertThat(recorder.contextTokens().cached()).isEqualTo(1_000);
     }
 }

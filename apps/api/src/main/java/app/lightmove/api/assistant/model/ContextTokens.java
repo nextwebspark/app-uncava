@@ -2,14 +2,15 @@ package app.lightmove.api.assistant.model;
 
 /**
  * How much context one answer's rounds sent: the first round's prompt (the chat before any tool ran), the largest
- * round's, and the prompt tokens the provider served from its cache, summed. Null where no round reported one.
+ * round's, and the prompt tokens the provider served from its cache, summed. Each null where no round reported it,
+ * {@code first} also where the first round reported none: a later round's prompt holds tool results, not the chat.
  */
 public record ContextTokens(Integer first, Integer peak, Integer cached) {
 
     public static final ContextTokens NONE = new ContextTokens(null, null, null);
 
-    public ContextTokens plus(Integer promptTokens, Long cachedTokens) {
-        return new ContextTokens(first == null ? promptTokens : first, larger(peak, promptTokens),
+    public ContextTokens plus(boolean firstRound, Integer promptTokens, Long cachedTokens) {
+        return new ContextTokens(firstRound ? promptTokens : first, larger(peak, promptTokens),
                 summed(cached, cachedTokens));
     }
 

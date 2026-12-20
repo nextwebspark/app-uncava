@@ -27,9 +27,9 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
 /**
- * The model's side of checking companies it knows of by name — local ones and the global companies
- * operating in the country. {@link NamedCompanyResolver} does the checking; this records it as a step
- * and keeps what was found for the card.
+ * Checks companies the caller knows of by name — local ones and the global companies operating in the country.
+ * {@link NamedCompanyResolver} does the checking; this reports it as a step, tells the listener what was found so
+ * it can be proposed, and marks what the mandate already holds.
  */
 @Service
 public class NamedCompanyToolkit {
@@ -53,12 +53,10 @@ public class NamedCompanyToolkit {
         int step = listener.startStep("Checking " + asked.size() + " "
                 + (asked.size() == 1 ? "company" : "companies") + " from knowledge");
 
-        Set<String> offLimits = Set.copyOf(
-                strategies.scopeOf(context.workspaceId(), context.projectId()).offLimitsAccountIds());
-        NamedCompanyResolver.Resolution resolution = resolver.resolve(asked, country, offLimits);
-        MandateStages stages = triaged.stagesOf(context.workspaceId(), context.projectId(),
-                resolution.names().stream().map(one -> one.finding().apolloAccountId()).toList(),
-                resolution.names().stream().map(one -> one.finding().companyName()).toList());
+        NamedCompanyResolver.Resolution resolution = resolver.resolve(asked, country,
+                MandateView.offLimits(strategies, context));
+        MandateStages stages = MandateView.stagesOf(triaged, context, resolution.names(),
+                one -> one.finding().apolloAccountId(), one -> one.finding().companyName());
         List<NamedCompanyFinding> findings = new ArrayList<>();
         for (NamedCompanyResolver.ResolvedName one : resolution.names()) {
             NamedCompanyFinding finding = one.finding().status() == UNIVERSE || one.finding().status() == RESEARCHED

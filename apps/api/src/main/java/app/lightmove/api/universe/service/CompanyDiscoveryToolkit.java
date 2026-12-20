@@ -5,7 +5,6 @@ import app.lightmove.api.core.config.LightMoveProperties;
 import app.lightmove.api.strategy.model.CompanyRow;
 import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.model.CapturedCompanyDetails;
-import app.lightmove.api.triagecompany.model.MandateStages;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
 import app.lightmove.api.universe.model.CompaniesByActivity;
 import app.lightmove.api.universe.model.CompanyCandidates;
@@ -15,14 +14,13 @@ import app.lightmove.api.universe.model.SimilarCompanies;
 import app.lightmove.api.universe.model.UniverseToolContext;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 
 /**
- * The model's side of finding companies by who they are like or what they do — {@link CompanyDiscovery}
- * does the finding; this records each step and keeps what was found for the suggested companies.
+ * Finding companies by who they are like or what they do — {@link CompanyDiscovery} does the finding; this reports
+ * each step, tells the listener what was found so it can be proposed, and marks what the mandate already holds.
  */
 @Service
 public class CompanyDiscoveryToolkit {
@@ -126,22 +124,13 @@ public class CompanyDiscoveryToolkit {
                     details.industry(), details.companyCountry(), details.companyCity(), details.numEmployees(),
                     one.sharedNiche(), null));
         }
-        MandateStages stages = triaged.stagesOf(context.workspaceId(), context.projectId(),
-                companies.stream().map(DiscoveredCompany::apolloAccountId).filter(Objects::nonNull).toList(),
-                companies.stream().map(DiscoveredCompany::companyName).toList());
-        return companies.stream()
-                .map(company -> company.inMandateAs(
-                        stages.stageTokenOf(company.apolloAccountId(), company.companyName())))
-                .toList();
+        return MandateView.staged(triaged, context, companies, DiscoveredCompany::apolloAccountId,
+                DiscoveredCompany::companyName, DiscoveredCompany::inMandateAs);
     }
 
     private List<CompanyProfile> withStages(UniverseToolContext context, List<CompanyProfile> profiles) {
-        MandateStages stages = triaged.stagesOf(context.workspaceId(), context.projectId(),
-                profiles.stream().map(CompanyProfile::apolloAccountId).filter(Objects::nonNull).toList(),
-                profiles.stream().map(CompanyProfile::companyName).toList());
-        return profiles.stream()
-                .map(profile -> profile.inMandateAs(stages.stageTokenOf(profile.apolloAccountId(), profile.companyName())))
-                .toList();
+        return MandateView.staged(triaged, context, profiles, CompanyProfile::apolloAccountId,
+                CompanyProfile::companyName, CompanyProfile::inMandateAs);
     }
 
     private CompanyProfile profileOf(CompanyDiscovery.Found company) {
@@ -160,7 +149,7 @@ public class CompanyDiscoveryToolkit {
     }
 
     private Set<String> offLimits(UniverseToolContext context) {
-        return Set.copyOf(strategies.scopeOf(context.workspaceId(), context.projectId()).offLimitsAccountIds());
+        return MandateView.offLimits(strategies, context);
     }
 
     private int targetOf(Integer count) {
