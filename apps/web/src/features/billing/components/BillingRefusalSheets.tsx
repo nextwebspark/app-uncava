@@ -145,16 +145,16 @@ function DialogFromSheet({ dialog, onClose }: { dialog: NextDialog; onClose: () 
   );
 }
 
-/**
- * An admin's way to more credits — the packs, or the plans on a trial — or a member's way to ask an admin for them;
- * with no admin to ask, Uncava, so the sheet never offers only "Not now".
- */
 /** @untranslated The subjects of an email to Uncava's billing team, who read English. */
 const REFUSAL_SUBJECTS = {
   credits: "Contact credits are used up",
   trial: "Our Uncava trial has ended",
 } as const;
 
+/**
+ * An admin's way to more credits — the packs, or the plans on a trial — or a member's way to ask an admin for them;
+ * with no admin to ask, Uncava, so the sheet never offers only "Not now".
+ */
 function MoreCreditsAction({
   isAdmin,
   billing,
@@ -184,7 +184,7 @@ function MoreCreditsAction({
     }
     return (
       <PrimaryLink href={askAdminHref(admin.email, billingWording.text("billingRefusalSheets.askAdminSubject", { about }))} onClick={onClose}>
-        {billingWording.text("billingRefusalSheets.askSplitToAskFor", { name: admin.fullName.split(" ")[0], ask: billing && trialOf(billing) ? "plan" : "more" })}
+        {billingWording.text("billingRefusalSheets.askAdminTo", { name: admin.fullName.split(" ")[0], ask: billing && trialOf(billing) ? "plan" : "more" })}
       </PrimaryLink>
     );
   }

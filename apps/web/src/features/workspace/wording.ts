@@ -122,14 +122,14 @@ export const workspaceWording = defineWording(
       area: "Invitation delivery",
       text: "The invitation to {count} people is saved, but the email didn't go out. Resend it from Team.",
     },
-    "firmNameField.eGMeridianSearchPartners": {
+    "firmNameField.firmNamePlaceholder": {
       kind: "control",
       area: "Firm name field",
       text: "e.g. Meridian Search Partners",
     },
     "firmNameField.matchedTo": { kind: "control", area: "Firm name field", text: "Matched to" },
     "firmNameField.notUs": { kind: "control", area: "Firm name field", text: "Not us" },
-    "firmNameField.useThisSpanCompanyNameSpan": {
+    "firmNameField.useCompanyName": {
       kind: "control",
       area: "Firm name field",
       text: "Use this<span>: {companyName}</span>",
@@ -169,7 +169,7 @@ export const workspaceWording = defineWording(
     },
     "memberManagement.removeFullNameTitle": { kind: "control", area: "Member management", text: "Remove {fullName}?" },
     "common.tryAgain": { kind: "control", area: "Shared", text: "Try again" },
-    "memberManagement.outstandingInvitationsInvitationsCount": {
+    "memberManagement.outstandingInvitations": {
       kind: "control",
       area: "Member management",
       text: "Outstanding invitations · {invitationsCount}",
@@ -195,7 +195,7 @@ export const workspaceWording = defineWording(
       area: "Organisation form",
       text: "Your organization's name",
     },
-    "organisationForm.iAcceptTheLinkData": {
+    "organisationForm.acceptDataProcessingAgreement": {
       kind: "description",
       area: "Organisation form",
       text: "I accept the <link>Data Processing Agreement<span> (opens in a new tab)</span></link> on behalf of this organization.",
@@ -224,9 +224,9 @@ export const workspaceWording = defineWording(
       area: "Workspace mode choice",
       text: "Who do you hire for?",
     },
-    "memberColumns.count": {
+    "common.activePositionsCount": {
       kind: "control",
-      area: "Member columns",
+      area: "Shared",
       text: "{count, plural, one {# active position} other {# active positions}}",
     },
     "memberColumns.you": { kind: "control", area: "Member columns", text: "(you)" },
@@ -257,16 +257,16 @@ export const workspaceWording = defineWording(
       text: "You hire for your own company's business units.",
     },
     "teamPage.team": { kind: "control", area: "Team page", text: "Team" },
-    "teamPage.membersCountMembersCount": {
+    "teamPage.subtitleLine": {
       kind: "description",
       area: "Team page",
-      text: "{membersCount, plural, one {# member} other {# members}} · {teamSubtitle}",
+      text: "{count, plural, one {# member} other {# members}} · each position has its own lead",
     },
     "teamPage.invite": { kind: "control", area: "Team page", text: "Invite" },
-    "teamPage.rowsCountOfMembersCountMembers": {
+    "teamPage.rowsOfMembers": {
       kind: "control",
       area: "Team page",
-      text: "{rowsCount} of {membersCount} members",
+      text: "{rows} of {members, plural, one {# member} other {# members}}",
     },
     "vocabulary.companyUnit": { kind: "control", area: "Vocabulary", text: "Business unit" },
     "vocabulary.companyUnits": { kind: "control", area: "Vocabulary", text: "Business units" },
@@ -337,24 +337,17 @@ export const workspaceWording = defineWording(
     "memberManagement.invitationLine": {
       kind: "control",
       area: "Member management",
-      text: "{role} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}<warn>{problem, select, failed { · email didn't send, resend it} expired { · link expired, resend to renew} other {}}</warn>",
+      text: "{role, select, ADMIN {Admin} MEMBER {Member} other {Client}} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}{problem, select, failed {<warn> · email didn't send, resend it</warn>} expired {<warn> · link expired, resend to renew</warn>} other {}}",
     },
     "memberManagement.resend": { kind: "control", area: "Member management", text: "Resend" },
     "membersList.memberLine": {
       kind: "control",
       area: "Members list",
-      text: "{self, select, yes {(you) · } other {}}{line}",
-    },
-    "membersList.rolesAndEmail": { kind: "control", area: "Members list", text: "{roles} · {email}" },
-    "membersList.activePositions": {
-      kind: "control",
-      area: "Members list",
-      text: "{count, plural, one {# active position} other {# active positions}}",
+      text: "{self, select, yes {(you) · } other {}}{manage, select, yes {{email}} other {{roles} · {email}}}",
     },
     "personaFields.regionLevant": { kind: "control", area: "Persona fields", text: "Levant" },
     "personaFields.regionEurope": { kind: "control", area: "Persona fields", text: "Europe" },
     "personaFields.regionGlobal": { kind: "control", area: "Persona fields", text: "Global" },
-    "teamPage.subtitle": { kind: "control", area: "Team page", text: "each position has its own lead" },
     "teamPage.workspaceRole": { kind: "control", area: "Team page", text: "Workspace role" },
     "memberColumns.member": { kind: "control", area: "Member columns", text: "Member" },
     "memberColumns.email": { kind: "control", area: "Member columns", text: "Email" },

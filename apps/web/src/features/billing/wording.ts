@@ -151,7 +151,7 @@ export const billingWording = defineWording(
       text: "Your trial has ended",
     },
     "common.contactUncava": { kind: "control", area: "Shared", text: "Contact Uncava" },
-    "billingRefusalSheets.askSplitToAskFor": {
+    "billingRefusalSheets.askAdminTo": {
       kind: "control",
       area: "Billing refusal sheets",
       text: "Ask {name} to {ask, select, plan {choose a plan} other {add more}}",
@@ -188,10 +188,10 @@ export const billingWording = defineWording(
       area: "Plans dialog",
       text: "A named contact at Uncava",
     },
-    "plansDialog.contactCreditsPerSeatContactCreditsPerSeat": {
+    "plansDialog.creditsPerSeat": {
       kind: "description",
       area: "Plans dialog",
-      text: "{contactCreditsPerSeat} contact credits per seat a month",
+      text: "{count, plural, one {{credits} contact credit per seat a month} other {{credits} contact credits per seat a month}}",
     },
     "plansDialog.creditsSharedByTheWhole": {
       kind: "description",
@@ -209,24 +209,23 @@ export const billingWording = defineWording(
       area: "Plans dialog",
       text: "Not sold online in this billing period",
     },
-    "seatChargeConfirm.spanEmailSpanJoinsAs": {
+    "seatChargeConfirm.joinsAs": {
       kind: "description",
       area: "Seat charge confirm",
-      text: "<span>{email}</span> joins as {roleLabel}. When they accept, your card is charged for one {planName} seat:",
-    },
-    "billingView.days": {
-      kind: "control",
-      area: "Billing view",
-      text: "{days, plural, one {# day left} other {# days left}}",
+      text: "<span>{email}</span> joins as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}. When they accept, your card is charged for one {planName} seat:",
     },
     "billingView.trialEnded": { kind: "control", area: "Billing view", text: "Trial ended" },
     "billingView.ended": { kind: "control", area: "Billing view", text: "Ended" },
-    "billingView.trialDaysLeftLabel": { kind: "control", area: "Billing view", text: "Trial · {daysLeftLabel}" },
-    "billingView.outOfContactCredits": { kind: "control", area: "Billing view", text: "Out of contact credits" },
-    "billingView.leftContactCreditsLeft": {
+    "billingView.trialDaysLeftLabel": {
       kind: "control",
       area: "Billing view",
-      text: "{left} contact credits left",
+      text: "Trial · {days, plural, one {# day left} other {# days left}}",
+    },
+    "billingView.outOfContactCredits": { kind: "control", area: "Billing view", text: "Out of contact credits" },
+    "billingView.creditsLeftLabel": {
+      kind: "control",
+      area: "Billing view",
+      text: "{count, plural, one {{left} contact credit left} other {{left} contact credits left}}",
     },
     "common.chooseAPlan": { kind: "control", area: "Shared", text: "Choose a plan" },
     "billingView.changePlan": { kind: "control", area: "Billing view", text: "Change plan" },
@@ -236,22 +235,18 @@ export const billingWording = defineWording(
     "billingView.switchToYearly": { kind: "control", area: "Billing view", text: "Switch to yearly" },
     "billingView.switchToMonthly": { kind: "control", area: "Billing view", text: "Switch to monthly" },
     "billingView.chooseName": { kind: "control", area: "Billing view", text: "Choose {name}" },
-    "billingView.amex": { kind: "control", area: "Billing view", text: "Amex" },
-    "billingView.cartesBancaires": { kind: "control", area: "Billing view", text: "Cartes Bancaires" },
-    "billingView.dinersClub": { kind: "control", area: "Billing view", text: "Diners Club" },
-    "billingView.unionPay": { kind: "control", area: "Billing view", text: "UnionPay" },
     "billingView.weCouldntTakeThisMonths": {
       kind: "control",
       area: "Billing view",
       text: "We couldn't take this month's payment",
     },
     "billingView.theCardWillBeTried": {
-      kind: "description",
+      kind: "banner",
       area: "Billing view",
       text: "The card will be tried again. Everything keeps working until then.",
     },
     "billingView.theCardWillBeTriedAgain": {
-      kind: "description",
+      kind: "banner",
       area: "Billing view",
       text: "The card will be tried again. Everything keeps working until then. An admin can update the card.",
     },
@@ -275,16 +270,15 @@ export const billingWording = defineWording(
       area: "Billing view",
       text: "{usedPercent}% of this month's contact credits used",
     },
-    "billingView.leftLeftUntilTheyReset": {
-      kind: "description",
+    "billingView.creditsLeftUntilReset": {
+      kind: "banner",
       area: "Billing view",
-      text: "{left} left until they reset on {resets}.",
+      text: "{count, plural, other {{left} left until they reset on {resets}.}}",
     },
-    "billingView.pro": { kind: "control", area: "Billing view", text: "Pro" },
     "billingView.nameTrialDaysLeftLabel": {
       kind: "control",
       area: "Billing view",
-      text: "{name} trial · {daysLeftLabel}",
+      text: "{named, select, yes {{name}} other {Pro}} trial · {days, plural, one {# day left} other {# days left}}",
     },
     "billingView.paidByInvoice": { kind: "control", area: "Billing view", text: "Paid by invoice" },
     "billingView.uncavaInvoicesThisWorkspaceEach": {
@@ -292,7 +286,7 @@ export const billingWording = defineWording(
       area: "Billing view",
       text: "Uncava invoices this workspace each month. Write to {contactEmail} to change the plan or add credits.",
     },
-    "billingView.creditsPrice": {
+    "billingView.creditsCount": {
       kind: "control",
       area: "Billing view",
       text: "{count, plural, one {{credits} credit} other {{credits} credits}}",
@@ -319,15 +313,15 @@ export const billingWording = defineWording(
       area: "Settings billing page",
       text: "Renews {billingDate}",
     },
-    "settingsBillingPage.monthlyContactCreditsForThe": {
+    "settingsBillingPage.trialCredits": {
       kind: "description",
       area: "Settings billing page",
-      text: "{monthly} contact credits for the trial",
+      text: "{count, plural, one {{monthly} contact credit for the trial} other {{monthly} contact credits for the trial}}",
     },
-    "settingsBillingPage.monthlyContactCreditsAMonth": {
+    "settingsBillingPage.monthlyCredits": {
       kind: "description",
       area: "Settings billing page",
-      text: "{monthly} contact credits a month",
+      text: "{count, plural, one {{monthly} contact credit a month} other {{monthly} contact credits a month}}",
     },
     "settingsBillingPage.plan": { kind: "control", area: "Settings billing page", text: "Plan" },
     "settingsBillingPage.trial": { kind: "control", area: "Settings billing page", text: "Trial" },
@@ -338,10 +332,10 @@ export const billingWording = defineWording(
       area: "Settings billing page",
       text: "Contact credits left",
     },
-    "settingsBillingPage.includesBoughtBoughtCredits": {
-      kind: "control",
+    "settingsBillingPage.includesBoughtCredits": {
+      kind: "description",
       area: "Settings billing page",
-      text: "Includes {bought} bought credits",
+      text: "{count, plural, one {Includes {bought} bought credit} other {Includes {bought} bought credits}}",
     },
     "settingsBillingPage.usedThisMonth": { kind: "control", area: "Settings billing page", text: "Used this month" },
     "settingsBillingPage.member": { kind: "control", area: "Settings billing page", text: "Member" },
@@ -350,7 +344,7 @@ export const billingWording = defineWording(
     "settingsBillingPage.credits": { kind: "control", area: "Settings billing page", text: "Credits" },
     "settingsBillingPage.formerMember": { kind: "control", area: "Settings billing page", text: "Former member" },
     "settingsBillingPage.noPlanYet": { kind: "control", area: "Settings billing page", text: "No plan yet" },
-    "settingsBillingPage.cardBrandLabelLast4": {
+    "settingsBillingPage.cardLine": {
       kind: "control",
       area: "Settings billing page",
       text: "{cardBrandLabel} •••• {last4}",
@@ -373,17 +367,17 @@ export const billingWording = defineWording(
       text: "Payment and invoices",
     },
     "billingView.trialEndedBody": {
-      kind: "description",
+      kind: "banner",
       area: "Billing view",
       text: "Everything your team mapped is still here. Finding contacts, search and AI start again once {admin, select, yes {you choose a plan.} other {an admin chooses a plan.}}",
     },
     "billingView.creditsOutBody": {
-      kind: "description",
+      kind: "banner",
       area: "Billing view",
       text: "Finding emails and phones is paused until {admin, select, yes {you add more} other {an admin adds more}} or the credits reset on {resets}. Everything else keeps working.",
     },
     "billingView.trialEndsBody": {
-      kind: "description",
+      kind: "banner",
       area: "Billing view",
       text: "Your trial ends on {date}. {admin, select, yes {Choose a plan any time to keep finding contacts, searching and using AI after that.} other {An admin can choose a plan to keep everything working after that.}}",
     },
@@ -412,8 +406,8 @@ export const billingWording = defineWording(
       area: "Settings billing page",
       text: "{seats, plural, one {# staff seat} other {# staff seats}} · {price, select, agreed {Agreed price} other {{amount} per seat}}{interval, select, ANNUAL { · billed yearly} MONTHLY { · billed monthly} other {}}",
     },
-    "common.clientContactsFree": { kind: "control", area: "Shared", text: "Client contacts free" },
-    "plansDialog.payByInvoice": { kind: "control", area: "Plans dialog", text: "Pay by invoice" },
+    "common.clientContactsFree": { kind: "description", area: "Shared", text: "Client contacts free" },
+    "plansDialog.payByInvoice": { kind: "description", area: "Plans dialog", text: "Pay by invoice" },
     "settingsBillingPage.creditsLeft": {
       kind: "control",
       area: "Settings billing page",
@@ -431,7 +425,7 @@ export const billingWording = defineWording(
       text: "Adds {amount} a month{yearly, select, yes {, billed yearly} other {}}, before VAT — a new staff seat.",
     },
     "seatChargeConfirm.monthly": {
-      kind: "control",
+      kind: "dialog",
       area: "Seat charge confirm",
       text: "{amount} a month{yearly, select, yes {, billed yearly ({year})} other {}}, before VAT",
     },
@@ -440,5 +434,6 @@ export const billingWording = defineWording(
       area: "Billing refusal sheets",
       text: "{about, select, trial {Our Uncava trial has ended} other {Contact credits are used up}}",
     },
+    "billingView.trialDaysShort": { kind: "control", area: "Billing view", text: "{days}d" },
   },
 );

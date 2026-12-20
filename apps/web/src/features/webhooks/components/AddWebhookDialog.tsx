@@ -18,7 +18,7 @@ export function AddWebhookDialog({
   onAdd,
   onClose,
 }: {
-  workspaceName: string;
+  workspaceName: string | null;
   adding: boolean;
   error: unknown;
   onAdd: (endpoint: NewWebhookEndpoint) => void;
@@ -107,7 +107,8 @@ export function AddWebhookDialog({
 
         <p className="rounded-lg border border-u-border bg-u-raised px-3 py-2.5 font-mono text-meta text-u-text3">
           {webhooksWording.text("addWebhookDialog.itHearsAboutEveryPosition", {
-            workspaceName,
+            named: workspaceName ? "yes" : "no",
+            workspaceName: workspaceName ?? "",
           })}
         </p>
         {error != null && !serverUrlError && (

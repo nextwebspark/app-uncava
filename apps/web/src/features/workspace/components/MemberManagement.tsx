@@ -203,7 +203,7 @@ export function PendingInvitations({ canManage }: { canManage: boolean }) {
         id="pending-invitations"
         className="type-micro-label mb-2 font-mono text-u-text3"
       >
-        {workspaceWording.text("memberManagement.outstandingInvitationsInvitationsCount", {
+        {workspaceWording.text("memberManagement.outstandingInvitations", {
           invitationsCount: invitations.length,
         })}
       </h2>
@@ -266,7 +266,7 @@ function InvitationRow({ invitation }: { invitation: Invitation }) {
           {workspaceWording.rich(
             "memberManagement.invitationLine",
             {
-              role: workspaceRoleLabel(invitation.role),
+              role: invitation.role,
               sent: sentAgo(invitation.createdAt),
               resent: invitation.invitedByName ? "yes" : "no",
               by: invitation.invitedByName ?? "",

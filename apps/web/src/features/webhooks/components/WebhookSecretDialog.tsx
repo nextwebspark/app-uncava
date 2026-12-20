@@ -46,7 +46,7 @@ export function WebhookSecretDialog({ url, secret, onDone }: { url: string; secr
       <div className="mt-3 flex gap-2.5 rounded-lg border border-u-signal bg-u-signal-tint px-3 py-2.5 text-note text-u-text2">
         <Icon d={ICONS.warning} size={16} className="mt-px flex-none text-u-signal" />
         <span>
-          {webhooksWording.rich("webhookSecretDialog.bYouWontSeeThis", {}, {
+          {webhooksWording.rich("webhookSecretDialog.secretShownOnce", {}, {
             b: (chunks) => <b className="text-u-text">{chunks}</b>,
           })}
         </span>

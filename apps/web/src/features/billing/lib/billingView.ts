@@ -22,9 +22,6 @@ export function trialOf(billing: Billing, now: number = Date.now()): Trial | nul
   return { endsAt: billing.trialEndsAt, daysLeft: Math.max(0, Math.ceil(left / DAY_MS)), ended: left <= 0 };
 }
 
-export function daysLeftLabel(days: number): string {
-  return billingWording.text("billingView.days", { days });
-}
 
 /**
  * The topbar chip. On a trial the days left always lead — the deadline is the fact that matters most then — coloured
@@ -42,8 +39,8 @@ export function creditChipOf(billing: Billing): CreditChip | null {
     return {
       kind: "trial",
       tone: trial.daysLeft <= 3 ? "warn" : "trial",
-      label: billingWording.text("billingView.trialDaysLeftLabel", { daysLeftLabel: daysLeftLabel(trial.daysLeft) }),
-      shortLabel: `${trial.daysLeft}d`,
+      label: billingWording.text("billingView.trialDaysLeftLabel", { days: trial.daysLeft }),
+      shortLabel: billingWording.text("billingView.trialDaysShort", { days: trial.daysLeft }),
       credits,
     };
   }
@@ -64,7 +61,7 @@ function creditsLineOf(credits: Billing["credits"]): CreditsLine | null {
     case "OUT":
       return { tone: "out", label: billingWording.text("billingView.outOfContactCredits") };
     default:
-      return { tone: "warn", label: billingWording.text("billingView.leftContactCreditsLeft", { left: formatNumber(credits.left) }) };
+      return { tone: "warn", label: billingWording.text("billingView.creditsLeftLabel", { left: formatNumber(credits.left), count: credits.left }) };
   }
 }
 
@@ -162,13 +159,14 @@ export function seatCostOf(billing: Billing): number | null {
   return billing.plan && billing.status !== "CANCELLED" ? billing.seatPriceFils : null;
 }
 
+/** @untranslated Card brands' own names. */
 const CARD_BRANDS: Record<string, string> = {
-  get american_express() { return billingWording.text("billingView.amex"); },
-  get cartes_bancaires() { return billingWording.text("billingView.cartesBancaires"); },
-  get diners_club() { return billingWording.text("billingView.dinersClub"); },
+  american_express: "Amex",
+  cartes_bancaires: "Cartes Bancaires",
+  diners_club: "Diners Club",
   eftpos_australia: "eftpos",
   jcb: "JCB",
-  get union_pay() { return billingWording.text("billingView.unionPay"); },
+  union_pay: "UnionPay",
 };
 
 /** Stripe's display brand → what the card says: "visa" → "Visa", "american_express" → "Amex". */
@@ -286,7 +284,7 @@ export function billingBannerOf(billing: Billing, isAdmin: boolean): BillingBann
     return {
       tone: "warn",
       title: billingWording.text("billingView.usedPercentOfThisMonthsContact", { usedPercent: credits.usedPercent }),
-      body: billingWording.text("billingView.leftLeftUntilTheyReset", { left: formatNumber(credits.left), resets }),
+      body: billingWording.text("billingView.creditsLeftUntilReset", { left: formatNumber(credits.left), count: credits.left, resets }),
       action: buyOptionOf(billing, isAdmin),
     };
   }
@@ -294,8 +292,9 @@ export function billingBannerOf(billing: Billing, isAdmin: boolean): BillingBann
     return {
       tone: trial.daysLeft <= 3 ? "warn" : "info",
       title: billingWording.text("billingView.nameTrialDaysLeftLabel", {
-        name: billing.plan?.name ?? billingWording.text("billingView.pro"),
-        daysLeftLabel: daysLeftLabel(trial.daysLeft),
+        named: billing.plan?.name ? "yes" : "no",
+        name: billing.plan?.name ?? "",
+        days: trial.daysLeft,
       }),
       body: billingWording.text("billingView.trialEndsBody", { date: formatResetDate(trial.endsAt), admin: isAdmin ? "yes" : "no" }),
       action: buyOptionOf(billing, isAdmin),
@@ -336,8 +335,7 @@ export function mailtoBilling(billing: Billing, subject: string): string {
   return `mailto:${billing.contactEmail}?subject=${encodeURIComponent(subject)}`;
 }
 
-/** What each fair-use kind is called where it is pressed. */
-/** @untranslated The subject of an email to Uncava's billing team, who read English. */
+/** What each fair-use kind is called, in the subject of an email to Uncava's billing team. @untranslated They read English. */
 export const FAIR_USE_FEATURES: Record<FairUseKind, string> = {
   PEOPLE_SEARCH_PAGE: "People Search",
   SOURCING_RUN: "Find executives",
@@ -390,5 +388,5 @@ export function shownPricesOf(billing: Billing | undefined): Billing["prices"] |
 }
 
 export function creditsLabel(credits: number): string {
-  return billingWording.text("billingView.creditsPrice", { credits: formatNumber(credits), count: credits });
+  return billingWording.text("billingView.creditsCount", { credits: formatNumber(credits), count: credits });
 }

@@ -69,7 +69,7 @@ export function AgencyClientView({
         <ClientPersonaSection
           client={client}
           hint={unitsWording.text("agencyClientView.whatThisClientDoesUncavas")}
-          summaryPlaceholder={unitsWording.text("agencyClientView.eGSaudiArabiasLargest")}
+          summaryPlaceholder={unitsWording.text("agencyClientView.descriptionPlaceholder")}
         />
         <section className="border-b border-u-border py-4">
           <Representatives client={client} />
@@ -137,7 +137,7 @@ function ClientDetailsSection({ client, editsCompanyFacts }: { client: ClientDet
             <Input
               value={draft.sector}
               onChange={(event) => update({ sector: event.target.value })}
-              placeholder={unitsWording.text("agencyClientView.eGHospitalsHealthCare")}
+              placeholder={unitsWording.text("agencyClientView.industryPlaceholder")}
             />
           </DrawerField>
           <DrawerField label={unitsWording.text("agencyClientView.country")}>
@@ -164,7 +164,7 @@ function ClientDetailsSection({ client, editsCompanyFacts }: { client: ClientDet
             onChange={(notes) => update({ notes })}
             teammates={null}
             ariaLabel={unitsWording.text("agencyClientView.notes")}
-            placeholder={unitsWording.text("agencyClientView.eGRetainedForThe")}
+            placeholder={unitsWording.text("agencyClientView.notesPlaceholder")}
             expandTitle={unitsWording.text("agencyClientView.clientNotes")}
             variant="field"
           />

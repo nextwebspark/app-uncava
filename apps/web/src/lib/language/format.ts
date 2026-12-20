@@ -181,7 +181,7 @@ export function ordinalCategory(n: number, formatLocale: string): Intl.LDMLPlura
   return cached(`ordinal|${formatLocale}`, () => new Intl.PluralRules(formatLocale, { type: "ordinal" })).select(n);
 }
 
-/** "AED 499" in English, as Uncava has always written it; "499 AED" and "499 AED" where the reader's language puts the code after. */
+/** "AED 499" in English, as Uncava has always written it; other languages put the code where their locale does ("499 AED"). */
 export function formatCurrencyAmount(currency: string, amount: number, shape: NumberShape = {}): string {
   if (formatsInEnglish()) return `${currency} ${formatNumber(amount, shape)}`;
   const locale = localeOf();

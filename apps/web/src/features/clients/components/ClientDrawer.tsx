@@ -182,7 +182,7 @@ function ClientRecordView({
               onChange={setNotes}
               teammates={null}
               ariaLabel={unitsWording.text("clientDrawer.notes")}
-              placeholder={unitsWording.text("clientDrawer.eGHiringFreezeLifted")}
+              placeholder={unitsWording.text("clientDrawer.notesPlaceholder")}
               expandTitle={unitsWording.text("clientDrawer.unitNotes", { unit: vocabulary.unit })}
               variant="field"
             />
@@ -212,7 +212,7 @@ function ClientRecordView({
           <ClientPersonaSection
             client={client}
             hint={unitsWording.text("clientDrawer.whatThisBusinessUnitDoes")}
-            summaryPlaceholder={unitsWording.text("clientDrawer.eGTheGroupsHealthcare")}
+            summaryPlaceholder={unitsWording.text("clientDrawer.descriptionPlaceholder")}
           />
         </div>
 
@@ -255,7 +255,7 @@ function MandateView({
         </div>
         <div className="mt-1 text-[17px] font-semibold">{mandate.positionTitle}</div>
         <div className="mt-0.5 font-mono text-[11px] text-u-text3">
-          {unitsWording.text("common.leadLeadName", {
+          {unitsWording.text("common.leadNamed", {
             leadName: mandate.leadName ?? "—",
           })}
         </div>

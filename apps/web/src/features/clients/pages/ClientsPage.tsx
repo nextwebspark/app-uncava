@@ -106,7 +106,7 @@ export function ClientsPage() {
           subtitle={unitsWording.text("clientsPage.unitsLowerSharedAcrossReqs", { unitsLower: vocabulary.unitsLower })}
           action={newClientButton}
         />
-        <TableSkeleton columns={[vocabulary.unit, vocabulary.contacts, unitsWording.text("clientsPage.openPositions"), unitsWording.text("clientsPage.viewers")]} />
+        <TableSkeleton columns={[vocabulary.unit, vocabulary.contacts, unitsWording.text("common.openPositions"), unitsWording.text("common.viewers")]} />
       </>
     );
   }
@@ -131,7 +131,7 @@ export function ClientsPage() {
     <>
       <PageHeader
         title={vocabulary.units}
-        subtitle={unitsWording.text("clientsPage.liveCountLiveCountSharedAcrossReqs", {
+        subtitle={unitsWording.text("clientsPage.unitsSharedAcrossReqs", {
           liveCount: live.length,
           unitLower: vocabulary.unitLower,
           unitsLower: vocabulary.unitsLower,

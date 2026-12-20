@@ -244,11 +244,13 @@ function PlanCard({ billing, isAdmin, onPlans }: { billing: Billing; isAdmin: bo
     billingWording.text("common.searchAndAiIncluded"),
     ...(credits.monthly > 0
       ? [trial
-        ? billingWording.text("settingsBillingPage.monthlyContactCreditsForThe", {
+        ? billingWording.text("settingsBillingPage.trialCredits", {
           monthly: formatNumber(credits.monthly),
+          count: credits.monthly,
         })
-        : billingWording.text("settingsBillingPage.monthlyContactCreditsAMonth", {
+        : billingWording.text("settingsBillingPage.monthlyCredits", {
           monthly: formatNumber(credits.monthly),
+          count: credits.monthly,
         })]
       : []),
     billingWording.text("common.clientContactsFree"),
@@ -382,8 +384,9 @@ function CreditMeter({
               })}
         </span>
         {credits.bought > 0 && <span>
-          {billingWording.text("settingsBillingPage.includesBoughtBoughtCredits", {
+          {billingWording.text("settingsBillingPage.includesBoughtCredits", {
             bought: formatNumber(credits.bought),
+            count: credits.bought,
           })}
         </span>}
         {credits.given > 0 && <span>
@@ -491,7 +494,7 @@ function PaymentRow({ billing, isAdmin }: { billing: Billing; isAdmin: boolean }
   const { title, sub } =
     kind === "CARD"
       ? {
-          title: card?.brand && card.last4 ? billingWording.text("settingsBillingPage.cardBrandLabelLast4", {
+          title: card?.brand && card.last4 ? billingWording.text("settingsBillingPage.cardLine", {
             cardBrandLabel: cardBrandLabel(card.brand),
             last4: card.last4,
           }) : billingWording.text("settingsBillingPage.paidByCard"),

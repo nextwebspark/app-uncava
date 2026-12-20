@@ -81,8 +81,9 @@ function PlanCard({
   const lines = offer.custom
     ? [billingWording.text("plansDialog.contactCreditsSizedToYour"), billingWording.text("common.searchAndAiIncluded"), billingWording.text("plansDialog.payByInvoice"), billingWording.text("plansDialog.aNamedContactAtUncava"), billingWording.text("common.clientContactsFree")]
     : [
-        billingWording.text("plansDialog.contactCreditsPerSeatContactCreditsPerSeat", {
-          contactCreditsPerSeat: formatNumber(offer.contactCreditsPerSeat ?? 0),
+        billingWording.text("plansDialog.creditsPerSeat", {
+          credits: formatNumber(offer.contactCreditsPerSeat ?? 0),
+          count: offer.contactCreditsPerSeat ?? 0,
         }),
         billingWording.text("common.searchAndAiIncluded"),
         billingWording.text("plansDialog.creditsSharedByTheWhole"),

@@ -79,7 +79,7 @@ export function FirmNameField({
             if (match) onMatch(null);
           }}
           invalid={!!error}
-          placeholder={workspaceWording.text("firmNameField.eGMeridianSearchPartners")}
+          placeholder={workspaceWording.text("firmNameField.firmNamePlaceholder")}
           autoComplete="organization"
           autoFocus={autoFocus}
         />
@@ -132,7 +132,7 @@ export function FirmNameField({
                   )}
                 </span>
                 <button type="button" onClick={() => handleUse(company)} className={`${TEXT_BUTTON} font-medium`}>
-                  {workspaceWording.rich("firmNameField.useThisSpanCompanyNameSpan", { companyName: company.companyName }, {
+                  {workspaceWording.rich("firmNameField.useCompanyName", { companyName: company.companyName }, {
                     span: (chunks) => <span className="sr-only">{chunks}</span>,
                   })}
                 </button>

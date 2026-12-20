@@ -95,7 +95,7 @@ export const memberColumnsOf = lazily(() =>
       ),
     cell: (info) => {
       const count = info.table.options.meta?.activeCount(info.row.original.memberId) ?? 0;
-      return <DataGridCell value={workspaceWording.text("memberColumns.count", { count })} muted />;
+      return <DataGridCell value={workspaceWording.text("common.activePositionsCount", { count })} muted />;
     },
   }),
 

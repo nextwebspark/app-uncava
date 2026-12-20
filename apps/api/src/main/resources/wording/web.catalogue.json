@@ -918,7 +918,7 @@
       "text": "{about, select, trial {Our Uncava trial has ended} other {Contact credits are used up}}"
     },
     {
-      "key": "billing.billingRefusalSheets.askSplitToAskFor",
+      "key": "billing.billingRefusalSheets.askAdminTo",
       "page": "Billing",
       "area": "Billing refusal sheets",
       "kind": "control",
@@ -967,20 +967,6 @@
       "text": "You've reached this month's fair use"
     },
     {
-      "key": "billing.billingView.amex",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "control",
-      "text": "Amex"
-    },
-    {
-      "key": "billing.billingView.cartesBancaires",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "control",
-      "text": "Cartes Bancaires"
-    },
-    {
       "key": "billing.billingView.changePlan",
       "page": "Billing",
       "area": "Billing view",
@@ -1002,18 +988,32 @@
       "text": "Choose {name}"
     },
     {
-      "key": "billing.billingView.creditsOutBody",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "description",
-      "text": "Finding emails and phones is paused until {admin, select, yes {you add more} other {an admin adds more}} or the credits reset on {resets}. Everything else keeps working."
-    },
-    {
-      "key": "billing.billingView.creditsPrice",
+      "key": "billing.billingView.creditsCount",
       "page": "Billing",
       "area": "Billing view",
       "kind": "control",
       "text": "{count, plural, one {{credits} credit} other {{credits} credits}}"
+    },
+    {
+      "key": "billing.billingView.creditsLeftLabel",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "{count, plural, one {{left} contact credit left} other {{left} contact credits left}}"
+    },
+    {
+      "key": "billing.billingView.creditsLeftUntilReset",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "banner",
+      "text": "{count, plural, other {{left} left until they reset on {resets}.}}"
+    },
+    {
+      "key": "billing.billingView.creditsOutBody",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "banner",
+      "text": "Finding emails and phones is paused until {admin, select, yes {you add more} other {an admin adds more}} or the credits reset on {resets}. Everything else keeps working."
     },
     {
       "key": "billing.billingView.currentPlan",
@@ -1023,20 +1023,6 @@
       "text": "Current plan"
     },
     {
-      "key": "billing.billingView.days",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "control",
-      "text": "{days, plural, one {# day left} other {# days left}}"
-    },
-    {
-      "key": "billing.billingView.dinersClub",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "control",
-      "text": "Diners Club"
-    },
-    {
       "key": "billing.billingView.ended",
       "page": "Billing",
       "area": "Billing view",
@@ -1044,25 +1030,11 @@
       "text": "Ended"
     },
     {
-      "key": "billing.billingView.leftContactCreditsLeft",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "control",
-      "text": "{left} contact credits left"
-    },
-    {
-      "key": "billing.billingView.leftLeftUntilTheyReset",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "description",
-      "text": "{left} left until they reset on {resets}."
-    },
-    {
       "key": "billing.billingView.nameTrialDaysLeftLabel",
       "page": "Billing",
       "area": "Billing view",
       "kind": "control",
-      "text": "{name} trial · {daysLeftLabel}"
+      "text": "{named, select, yes {{name}} other {Pro}} trial · {days, plural, one {# day left} other {# days left}}"
     },
     {
       "key": "billing.billingView.outOfContactCredits",
@@ -1077,13 +1049,6 @@
       "area": "Billing view",
       "kind": "control",
       "text": "Paid by invoice"
-    },
-    {
-      "key": "billing.billingView.pro",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "control",
-      "text": "Pro"
     },
     {
       "key": "billing.billingView.switchToMonthly",
@@ -1110,14 +1075,14 @@
       "key": "billing.billingView.theCardWillBeTried",
       "page": "Billing",
       "area": "Billing view",
-      "kind": "description",
+      "kind": "banner",
       "text": "The card will be tried again. Everything keeps working until then."
     },
     {
       "key": "billing.billingView.theCardWillBeTriedAgain",
       "page": "Billing",
       "area": "Billing view",
-      "kind": "description",
+      "kind": "banner",
       "text": "The card will be tried again. Everything keeps working until then. An admin can update the card."
     },
     {
@@ -1132,7 +1097,14 @@
       "page": "Billing",
       "area": "Billing view",
       "kind": "control",
-      "text": "Trial · {daysLeftLabel}"
+      "text": "Trial · {days, plural, one {# day left} other {# days left}}"
+    },
+    {
+      "key": "billing.billingView.trialDaysShort",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "{days}d"
     },
     {
       "key": "billing.billingView.trialEnded",
@@ -1145,14 +1117,14 @@
       "key": "billing.billingView.trialEndedBody",
       "page": "Billing",
       "area": "Billing view",
-      "kind": "description",
+      "kind": "banner",
       "text": "Everything your team mapped is still here. Finding contacts, search and AI start again once {admin, select, yes {you choose a plan.} other {an admin chooses a plan.}}"
     },
     {
       "key": "billing.billingView.trialEndsBody",
       "page": "Billing",
       "area": "Billing view",
-      "kind": "description",
+      "kind": "banner",
       "text": "Your trial ends on {date}. {admin, select, yes {Choose a plan any time to keep finding contacts, searching and using AI after that.} other {An admin can choose a plan to keep everything working after that.}}"
     },
     {
@@ -1161,13 +1133,6 @@
       "area": "Billing view",
       "kind": "description",
       "text": "Uncava invoices this workspace each month. Write to {contactEmail} to change the plan or add credits."
-    },
-    {
-      "key": "billing.billingView.unionPay",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "control",
-      "text": "UnionPay"
     },
     {
       "key": "billing.billingView.usedPercentOfThisMonthsContact",
@@ -1250,7 +1215,7 @@
       "key": "billing.common.clientContactsFree",
       "page": "Billing",
       "area": "Shared",
-      "kind": "control",
+      "kind": "description",
       "text": "Client contacts free"
     },
     {
@@ -1317,18 +1282,18 @@
       "text": "Billing period"
     },
     {
-      "key": "billing.plansDialog.contactCreditsPerSeatContactCreditsPerSeat",
-      "page": "Billing",
-      "area": "Plans dialog",
-      "kind": "description",
-      "text": "{contactCreditsPerSeat} contact credits per seat a month"
-    },
-    {
       "key": "billing.plansDialog.contactCreditsSizedToYour",
       "page": "Billing",
       "area": "Plans dialog",
       "kind": "description",
       "text": "Contact credits sized to your team"
+    },
+    {
+      "key": "billing.plansDialog.creditsPerSeat",
+      "page": "Billing",
+      "area": "Plans dialog",
+      "kind": "description",
+      "text": "{count, plural, one {{credits} contact credit per seat a month} other {{credits} contact credits per seat a month}}"
     },
     {
       "key": "billing.plansDialog.creditsSharedByTheWhole",
@@ -1376,7 +1341,7 @@
       "key": "billing.plansDialog.payByInvoice",
       "page": "Billing",
       "area": "Plans dialog",
-      "kind": "control",
+      "kind": "description",
       "text": "Pay by invoice"
     },
     {
@@ -1415,18 +1380,18 @@
       "text": "About {aed} at once for the rest of this period, to {resetDate}"
     },
     {
-      "key": "billing.seatChargeConfirm.monthly",
-      "page": "Billing",
-      "area": "Seat charge confirm",
-      "kind": "control",
-      "text": "{amount} a month{yearly, select, yes {, billed yearly ({year})} other {}}, before VAT"
-    },
-    {
-      "key": "billing.seatChargeConfirm.spanEmailSpanJoinsAs",
+      "key": "billing.seatChargeConfirm.joinsAs",
       "page": "Billing",
       "area": "Seat charge confirm",
       "kind": "description",
-      "text": "<span>{email}</span> joins as {roleLabel}. When they accept, your card is charged for one {planName} seat:"
+      "text": "<span>{email}</span> joins as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}. When they accept, your card is charged for one {planName} seat:"
+    },
+    {
+      "key": "billing.seatChargeConfirm.monthly",
+      "page": "Billing",
+      "area": "Seat charge confirm",
+      "kind": "dialog",
+      "text": "{amount} a month{yearly, select, yes {, billed yearly ({year})} other {}}, before VAT"
     },
     {
       "key": "billing.seatChargeConfirm.thisSeatTakesYourBillMonthly",
@@ -1492,7 +1457,7 @@
       "text": "Billing"
     },
     {
-      "key": "billing.settingsBillingPage.cardBrandLabelLast4",
+      "key": "billing.settingsBillingPage.cardLine",
       "page": "Billing",
       "area": "Settings billing page",
       "kind": "control",
@@ -1569,11 +1534,11 @@
       "text": "Former member"
     },
     {
-      "key": "billing.settingsBillingPage.includesBoughtBoughtCredits",
+      "key": "billing.settingsBillingPage.includesBoughtCredits",
       "page": "Billing",
       "area": "Settings billing page",
-      "kind": "control",
-      "text": "Includes {bought} bought credits"
+      "kind": "description",
+      "text": "{count, plural, one {Includes {bought} bought credit} other {Includes {bought} bought credits}}"
     },
     {
       "key": "billing.settingsBillingPage.includesCreditsFromUncava",
@@ -1618,18 +1583,11 @@
       "text": "{name}{self, select, yes { (you)} other {}}"
     },
     {
-      "key": "billing.settingsBillingPage.monthlyContactCreditsAMonth",
+      "key": "billing.settingsBillingPage.monthlyCredits",
       "page": "Billing",
       "area": "Settings billing page",
       "kind": "description",
-      "text": "{monthly} contact credits a month"
-    },
-    {
-      "key": "billing.settingsBillingPage.monthlyContactCreditsForThe",
-      "page": "Billing",
-      "area": "Settings billing page",
-      "kind": "description",
-      "text": "{monthly} contact credits for the trial"
+      "text": "{count, plural, one {{monthly} contact credit a month} other {{monthly} contact credits a month}}"
     },
     {
       "key": "billing.settingsBillingPage.noCardYet",
@@ -1770,6 +1728,13 @@
       "area": "Settings billing page",
       "kind": "control",
       "text": "Trial"
+    },
+    {
+      "key": "billing.settingsBillingPage.trialCredits",
+      "page": "Billing",
+      "area": "Settings billing page",
+      "kind": "description",
+      "text": "{count, plural, one {{monthly} contact credit for the trial} other {{monthly} contact credits for the trial}}"
     },
     {
       "key": "billing.settingsBillingPage.trialCreditsLapsedWhenThe",
@@ -52004,6 +51969,13 @@
       "text": "Country"
     },
     {
+      "key": "units.agencyClientView.descriptionPlaceholder",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "e.g. Saudi Arabia's largest private hospital operator, expanding into outpatient care"
+    },
+    {
       "key": "units.agencyClientView.details",
       "page": "Business units",
       "area": "Agency client view",
@@ -52018,25 +51990,11 @@
       "text": "Discard"
     },
     {
-      "key": "units.agencyClientView.eGHospitalsHealthCare",
+      "key": "units.agencyClientView.industryPlaceholder",
       "page": "Business units",
       "area": "Agency client view",
       "kind": "control",
       "text": "e.g. Hospitals & Health Care"
-    },
-    {
-      "key": "units.agencyClientView.eGRetainedForThe",
-      "page": "Business units",
-      "area": "Agency client view",
-      "kind": "control",
-      "text": "e.g. retained for the C-suite, prefers GCC nationals for board roles"
-    },
-    {
-      "key": "units.agencyClientView.eGSaudiArabiasLargest",
-      "page": "Business units",
-      "area": "Agency client view",
-      "kind": "control",
-      "text": "e.g. Saudi Arabia's largest private hospital operator, expanding into outpatient care"
     },
     {
       "key": "units.agencyClientView.notes",
@@ -52044,6 +52002,13 @@
       "area": "Agency client view",
       "kind": "control",
       "text": "Notes"
+    },
+    {
+      "key": "units.agencyClientView.notesPlaceholder",
+      "page": "Business units",
+      "area": "Agency client view",
+      "kind": "control",
+      "text": "e.g. retained for the C-suite, prefers GCC nationals for board roles"
     },
     {
       "key": "units.agencyClientView.sector",
@@ -52067,7 +52032,7 @@
       "text": "What this client does — Uncava's assistant tailors research for its positions to it."
     },
     {
-      "key": "units.businessUnitCombobox.createSpanValueSpan",
+      "key": "units.businessUnitCombobox.createOption",
       "page": "Business units",
       "area": "Business unit combobox",
       "kind": "control",
@@ -52179,7 +52144,7 @@
       "text": "Restore {unitLower}"
     },
     {
-      "key": "units.clientArchive.typeBNameBTo",
+      "key": "units.clientArchive.typeNameToConfirm",
       "page": "Business units",
       "area": "Client archive",
       "kind": "dialog",
@@ -52200,17 +52165,10 @@
       "text": "{active, plural, =0 {} other {# active}}{both, select, yes { · } other {}}{invited, plural, =0 {} other {# invited}}"
     },
     {
-      "key": "units.clientColumns.viewers",
-      "page": "Business units",
-      "area": "Client columns",
-      "kind": "control",
-      "text": "Viewers"
-    },
-    {
-      "key": "units.clientCombobox.addSpanTrimmedSpanAs",
+      "key": "units.clientCombobox.addAsNewUnit",
       "page": "Business units",
       "area": "Client combobox",
-      "kind": "description",
+      "kind": "control",
       "text": "Add <span>“{trimmed}”</span> as a new {unitLower}"
     },
     {
@@ -52224,7 +52182,7 @@
       "key": "units.clientCombobox.fromTheCompanyDatabase",
       "page": "Business units",
       "area": "Client combobox",
-      "kind": "description",
+      "kind": "control",
       "text": "From the company database"
     },
     {
@@ -52263,6 +52221,13 @@
       "text": "Close"
     },
     {
+      "key": "units.clientDrawer.descriptionPlaceholder",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "e.g. The group's healthcare division, running 12 hospitals across the UAE and Oman"
+    },
+    {
       "key": "units.clientDrawer.details",
       "page": "Business units",
       "area": "Client drawer",
@@ -52275,20 +52240,6 @@
       "area": "Client drawer",
       "kind": "control",
       "text": "Discard"
-    },
-    {
-      "key": "units.clientDrawer.eGHiringFreezeLifted",
-      "page": "Business units",
-      "area": "Client drawer",
-      "kind": "control",
-      "text": "e.g. hiring freeze lifted Q1, prioritise senior backfills"
-    },
-    {
-      "key": "units.clientDrawer.eGTheGroupsHealthcare",
-      "page": "Business units",
-      "area": "Client drawer",
-      "kind": "control",
-      "text": "e.g. The group's healthcare division, running 12 hospitals across the UAE and Oman"
     },
     {
       "key": "units.clientDrawer.filled",
@@ -52310,6 +52261,13 @@
       "area": "Client drawer",
       "kind": "control",
       "text": "Notes"
+    },
+    {
+      "key": "units.clientDrawer.notesPlaceholder",
+      "page": "Business units",
+      "area": "Client drawer",
+      "kind": "control",
+      "text": "e.g. hiring freeze lifted Q1, prioritise senior backfills"
     },
     {
       "key": "units.clientDrawer.open",
@@ -52392,7 +52350,7 @@
       "key": "units.clientNotes.tooLong",
       "page": "Business units",
       "area": "Client notes",
-      "kind": "description",
+      "kind": "error",
       "text": "Those notes are too long. Shorten them a little."
     },
     {
@@ -52436,20 +52394,6 @@
       "area": "Client record parts",
       "kind": "control",
       "text": "Cancel this invitation?"
-    },
-    {
-      "key": "units.clientRecordParts.eGEngineeringDirector",
-      "page": "Business units",
-      "area": "Client record parts",
-      "kind": "control",
-      "text": "e.g. Engineering Director"
-    },
-    {
-      "key": "units.clientRecordParts.eGFarahNasser",
-      "page": "Business units",
-      "area": "Client record parts",
-      "kind": "control",
-      "text": "e.g. Farah Nasser"
     },
     {
       "key": "units.clientRecordParts.emailFailed",
@@ -52513,6 +52457,13 @@
       "area": "Client record parts",
       "kind": "control",
       "text": "link expired, resend to renew"
+    },
+    {
+      "key": "units.clientRecordParts.namePlaceholder",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "e.g. Farah Nasser"
     },
     {
       "key": "units.clientRecordParts.nameTitleAndWorkEmail",
@@ -52592,6 +52543,13 @@
       "text": "Title"
     },
     {
+      "key": "units.clientRecordParts.titlePlaceholder",
+      "page": "Business units",
+      "area": "Client record parts",
+      "kind": "control",
+      "text": "e.g. Engineering Director"
+    },
+    {
       "key": "units.clientRecordParts.unitPersona",
       "page": "Business units",
       "area": "Client record parts",
@@ -52627,20 +52585,6 @@
       "text": "Couldn't load the {unitsLower}"
     },
     {
-      "key": "units.clientsPage.liveCountLiveCountSharedAcrossReqs",
-      "page": "Business units",
-      "area": "Clients page",
-      "kind": "description",
-      "text": "{liveCount, plural, one {# {unitLower}} other {# {unitsLower}}} · shared across reqs"
-    },
-    {
-      "key": "units.clientsPage.openPositions",
-      "page": "Business units",
-      "area": "Clients page",
-      "kind": "control",
-      "text": "Open positions"
-    },
-    {
       "key": "units.clientsPage.searchUnitsLower",
       "page": "Business units",
       "area": "Clients page",
@@ -52651,15 +52595,15 @@
       "key": "units.clientsPage.unitsLowerSharedAcrossReqs",
       "page": "Business units",
       "area": "Clients page",
-      "kind": "control",
+      "kind": "description",
       "text": "{unitsLower} shared across reqs"
     },
     {
-      "key": "units.clientsPage.viewers",
+      "key": "units.clientsPage.unitsSharedAcrossReqs",
       "page": "Business units",
       "area": "Clients page",
-      "kind": "control",
-      "text": "Viewers"
+      "kind": "description",
+      "text": "{liveCount, plural, one {# {unitLower}} other {# {unitsLower}}} · shared across reqs"
     },
     {
       "key": "units.clientsPage.youMayNoLongerHave",
@@ -52676,7 +52620,7 @@
       "text": "Full name"
     },
     {
-      "key": "units.common.leadLeadName",
+      "key": "units.common.leadNamed",
       "page": "Business units",
       "area": "Shared",
       "kind": "control",
@@ -52702,6 +52646,13 @@
       "area": "Shared",
       "kind": "control",
       "text": "Save changes"
+    },
+    {
+      "key": "units.common.viewers",
+      "page": "Business units",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Viewers"
     },
     {
       "key": "units.common.workEmail",
@@ -52914,20 +52865,6 @@
       "text": "Create {unitLower}"
     },
     {
-      "key": "units.newClientModal.eGGroupChro",
-      "page": "Business units",
-      "area": "New client modal",
-      "kind": "control",
-      "text": "e.g. Group CHRO"
-    },
-    {
-      "key": "units.newClientModal.eGKhalidAlOtaibi",
-      "page": "Business units",
-      "area": "New client modal",
-      "kind": "control",
-      "text": "e.g. Khalid Al-Otaibi"
-    },
-    {
       "key": "units.newClientModal.enterAValidWorkEmail",
       "page": "Business units",
       "area": "New client modal",
@@ -52956,6 +52893,13 @@
       "text": "{name} is an archived {unitLower} — restore it from the Archived list"
     },
     {
+      "key": "units.newClientModal.namePlaceholder",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "control",
+      "text": "e.g. Khalid Al-Otaibi"
+    },
+    {
       "key": "units.newClientModal.nameTheUnitItIsAdded",
       "page": "Business units",
       "area": "New client modal",
@@ -52970,7 +52914,7 @@
       "text": "Position"
     },
     {
-      "key": "units.newClientModal.primaryContactLowerSpanOptionalGets",
+      "key": "units.newClientModal.primaryContactLabel",
       "page": "Business units",
       "area": "New client modal",
       "kind": "dialog",
@@ -52991,11 +52935,18 @@
       "text": "That name is too long — keep it to {limit} characters or fewer"
     },
     {
-      "key": "units.openPositions.countOpenCount",
+      "key": "units.newClientModal.titlePlaceholder",
+      "page": "Business units",
+      "area": "New client modal",
+      "kind": "control",
+      "text": "e.g. Group CHRO"
+    },
+    {
+      "key": "units.openPositions.openPositionsCount",
       "page": "Business units",
       "area": "Open positions",
       "kind": "control",
-      "text": "{count} open {count, plural, one {position} other {positions}}"
+      "text": "{count, plural, one {# open position} other {# open positions}}"
     },
     {
       "key": "webhooks.addWebhookDialog.address",
@@ -53037,13 +52988,13 @@
       "page": "Webhooks",
       "area": "Add webhook dialog",
       "kind": "dialog",
-      "text": "It hears about every position in {workspaceName}, including the ones you are not on. Uncava retries a failed delivery for a day, then gives up on it."
+      "text": "It hears about every position in {named, select, yes {{workspaceName}} other {the workspace}}, including the ones you are not on. Uncava retries a failed delivery for a day, then gives up on it."
     },
     {
       "key": "webhooks.addWebhookDialog.whatItHearsAbout",
       "page": "Webhooks",
       "area": "Add webhook dialog",
-      "kind": "dialog",
+      "kind": "control",
       "text": "What it hears about"
     },
     {
@@ -53152,13 +53103,6 @@
       "text": "Test event sent. It appears under Deliveries within a minute."
     },
     {
-      "key": "webhooks.settingsWebhooksPage.theWorkspace",
-      "page": "Webhooks",
-      "area": "Settings webhooks page",
-      "kind": "control",
-      "text": "the workspace"
-    },
-    {
       "key": "webhooks.settingsWebhooksPage.turnOn",
       "page": "Webhooks",
       "area": "Settings webhooks page",
@@ -53236,13 +53180,6 @@
       "text": "{url} · the last 30 days"
     },
     {
-      "key": "webhooks.webhooks.accepted",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Accepted"
-    },
-    {
       "key": "webhooks.webhooks.aCompanyMovedToAnother",
       "page": "Webhooks",
       "area": "Webhooks",
@@ -53285,95 +53222,39 @@
       "text": "A position was opened."
     },
     {
-      "key": "webhooks.webhooks.badGateway",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Bad Gateway"
-    },
-    {
-      "key": "webhooks.webhooks.badRequest",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Bad Request"
-    },
-    {
-      "key": "webhooks.webhooks.couldNotConnect",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "could not connect"
-    },
-    {
-      "key": "webhooks.webhooks.created",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Created"
-    },
-    {
       "key": "webhooks.webhooks.deliveredAgo",
       "page": "Webhooks",
       "area": "Webhooks",
       "kind": "control",
-      "text": "Delivered {when}"
+      "text": "Delivered {when}{answer, select, none {} other { · {answer, select, status {{code} {phrase}} code {HTTP {code}} TIMEOUT {timed out after 10 seconds} UNREACHABLE {could not connect} PRIVATE_ADDRESS {not an address on the public internet} other {{error}}}}}"
+    },
+    {
+      "key": "webhooks.webhooks.deliveryLine",
+      "page": "Webhooks",
+      "area": "Webhooks",
+      "kind": "control",
+      "text": "{when}{tries, plural, =0 {} =1 {} other { · # tries}}{state, select, waiting { · waiting to send} retrying {{answer, select, none { · retrying} other { · retrying · last answer {answer, select, status {{code} {phrase}} code {HTTP {code}} TIMEOUT {timed out after 10 seconds} UNREACHABLE {could not connect} PRIVATE_ADDRESS {not an address on the public internet} other {{error}}}}}} other {{answer, select, none {} other { · {answer, select, status {{code} {phrase}} code {HTTP {code}} TIMEOUT {timed out after 10 seconds} UNREACHABLE {could not connect} PRIVATE_ADDRESS {not an address on the public internet} other {{error}}}}}}}"
     },
     {
       "key": "webhooks.webhooks.failedAgo",
       "page": "Webhooks",
       "area": "Webhooks",
       "kind": "control",
-      "text": "Failed {when}"
-    },
-    {
-      "key": "webhooks.webhooks.forbidden",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Forbidden"
-    },
-    {
-      "key": "webhooks.webhooks.gatewayTimeout",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Gateway Timeout"
-    },
-    {
-      "key": "webhooks.webhooks.httpStatus",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "HTTP {code}"
-    },
-    {
-      "key": "webhooks.webhooks.internalServerError",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Internal Server Error"
+      "text": "Failed {when}{answer, select, none {} other { · {answer, select, status {{code} {phrase}} code {HTTP {code}} TIMEOUT {timed out after 10 seconds} UNREACHABLE {could not connect} PRIVATE_ADDRESS {not an address on the public internet} other {{error}}}}}"
     },
     {
       "key": "webhooks.webhooks.lastFailed",
       "page": "Webhooks",
       "area": "Webhooks",
       "kind": "control",
-      "text": "{count, plural, one {Last delivery failed} other {Last # deliveries failed}}"
+      "text": "{count, plural, =1 {Last delivery failed} other {Last # deliveries failed}}{answer, select, none {} other { · {answer, select, status {{code} {phrase}} code {HTTP {code}} TIMEOUT {timed out after 10 seconds} UNREACHABLE {could not connect} PRIVATE_ADDRESS {not an address on the public internet} other {{error}}}}}"
     },
     {
-      "key": "webhooks.webhooks.noContent",
+      "key": "webhooks.webhooks.lastLineInFlight",
       "page": "Webhooks",
       "area": "Webhooks",
       "kind": "control",
-      "text": "No Content"
-    },
-    {
-      "key": "webhooks.webhooks.notFound",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Not Found"
+      "text": "{answer, select, none {Sending} other {Retrying · last answer {answer, select, status {{code} {phrase}} code {HTTP {code}} TIMEOUT {timed out after 10 seconds} UNREACHABLE {could not connect} PRIVATE_ADDRESS {not an address on the public internet} other {{error}}}}}"
     },
     {
       "key": "webhooks.webhooks.nothingSentYet",
@@ -53381,97 +53262,6 @@
       "area": "Webhooks",
       "kind": "control",
       "text": "Nothing sent yet"
-    },
-    {
-      "key": "webhooks.webhooks.notPublic",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "not an address on the public internet"
-    },
-    {
-      "key": "webhooks.webhooks.requestTimeout",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Request Timeout"
-    },
-    {
-      "key": "webhooks.webhooks.retrying",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "retrying"
-    },
-    {
-      "key": "webhooks.webhooks.retryingLastAnswerAnswer",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Retrying · last answer {answer}"
-    },
-    {
-      "key": "webhooks.webhooks.retryingWithAnswer",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "retrying · last answer {answer}"
-    },
-    {
-      "key": "webhooks.webhooks.sending",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Sending"
-    },
-    {
-      "key": "webhooks.webhooks.serviceUnavailable",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Service Unavailable"
-    },
-    {
-      "key": "webhooks.webhooks.timedOut",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "timed out after 10 seconds"
-    },
-    {
-      "key": "webhooks.webhooks.tooManyRequests",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Too Many Requests"
-    },
-    {
-      "key": "webhooks.webhooks.tries",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "{count} tries"
-    },
-    {
-      "key": "webhooks.webhooks.unauthorized",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "Unauthorized"
-    },
-    {
-      "key": "webhooks.webhooks.waitingToSend",
-      "page": "Webhooks",
-      "area": "Webhooks",
-      "kind": "control",
-      "text": "waiting to send"
-    },
-    {
-      "key": "webhooks.webhookSecretDialog.bYouWontSeeThis",
-      "page": "Webhooks",
-      "area": "Webhook secret dialog",
-      "kind": "dialog",
-      "text": "<b>You won't see this secret again.</b> If it is lost, delete the endpoint and add it again."
     },
     {
       "key": "webhooks.webhookSecretDialog.copy",
@@ -53509,6 +53299,13 @@
       "text": "Secret copied"
     },
     {
+      "key": "webhooks.webhookSecretDialog.secretShownOnce",
+      "page": "Webhooks",
+      "area": "Webhook secret dialog",
+      "kind": "dialog",
+      "text": "<b>You won't see this secret again.</b> If it is lost, delete the endpoint and add it again."
+    },
+    {
       "key": "webhooks.webhookSecretDialog.signingSecret",
       "page": "Webhooks",
       "area": "Webhook secret dialog",
@@ -53523,6 +53320,13 @@
       "text": "Uncava signs every message to {url} with this secret. Paste it where the endpoint checks signatures."
     },
     {
+      "key": "workspace.common.activePositionsCount",
+      "page": "Workspace",
+      "area": "Shared",
+      "kind": "control",
+      "text": "{count, plural, one {# active position} other {# active positions}}"
+    },
+    {
       "key": "workspace.common.tryAgain",
       "page": "Workspace",
       "area": "Shared",
@@ -53530,7 +53334,7 @@
       "text": "Try again"
     },
     {
-      "key": "workspace.firmNameField.eGMeridianSearchPartners",
+      "key": "workspace.firmNameField.firmNamePlaceholder",
       "page": "Workspace",
       "area": "Firm name field",
       "kind": "control",
@@ -53572,7 +53376,7 @@
       "text": "{count} possible matches below, optional"
     },
     {
-      "key": "workspace.firmNameField.useThisSpanCompanyNameSpan",
+      "key": "workspace.firmNameField.useCompanyName",
       "page": "Workspace",
       "area": "Firm name field",
       "kind": "control",
@@ -53684,13 +53488,6 @@
       "text": "Active positions"
     },
     {
-      "key": "workspace.memberColumns.count",
-      "page": "Workspace",
-      "area": "Member columns",
-      "kind": "control",
-      "text": "{count, plural, one {# active position} other {# active positions}}"
-    },
-    {
       "key": "workspace.memberColumns.email",
       "page": "Workspace",
       "area": "Member columns",
@@ -53737,7 +53534,7 @@
       "page": "Workspace",
       "area": "Member management",
       "kind": "control",
-      "text": "{role} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}<warn>{problem, select, failed { · email didn't send, resend it} expired { · link expired, resend to renew} other {}}</warn>"
+      "text": "{role, select, ADMIN {Admin} MEMBER {Member} other {Client}} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}{problem, select, failed {<warn> · email didn't send, resend it</warn>} expired {<warn> · link expired, resend to renew</warn>} other {}}"
     },
     {
       "key": "workspace.memberManagement.invitationReSentToToast",
@@ -53810,7 +53607,7 @@
       "text": "1 invitation is waiting to be accepted. An admin manages them."
     },
     {
-      "key": "workspace.memberManagement.outstandingInvitationsInvitationsCount",
+      "key": "workspace.memberManagement.outstandingInvitations",
       "page": "Workspace",
       "area": "Member management",
       "kind": "control",
@@ -53922,18 +53719,11 @@
       "text": "You're the only admin. Make someone else an admin first, so the workspace keeps one."
     },
     {
-      "key": "workspace.membersList.activePositions",
-      "page": "Workspace",
-      "area": "Members list",
-      "kind": "control",
-      "text": "{count, plural, one {# active position} other {# active positions}}"
-    },
-    {
       "key": "workspace.membersList.memberLine",
       "page": "Workspace",
       "area": "Members list",
       "kind": "control",
-      "text": "{self, select, yes {(you) · } other {}}{line}"
+      "text": "{self, select, yes {(you) · } other {}}{manage, select, yes {{email}} other {{roles} · {email}}}"
     },
     {
       "key": "workspace.membersList.noMembersMatchTheseFilters",
@@ -53948,13 +53738,6 @@
       "area": "Members list",
       "kind": "empty-state",
       "text": "No one is on the roster yet."
-    },
-    {
-      "key": "workspace.membersList.rolesAndEmail",
-      "page": "Workspace",
-      "area": "Members list",
-      "kind": "control",
-      "text": "{roles} · {email}"
     },
     {
       "key": "workspace.membersList.team",
@@ -53992,6 +53775,13 @@
       "text": "About your organization"
     },
     {
+      "key": "workspace.organisationForm.acceptDataProcessingAgreement",
+      "page": "Workspace",
+      "area": "Organisation form",
+      "kind": "description",
+      "text": "I accept the <link>Data Processing Agreement<span> (opens in a new tab)</span></link> on behalf of this organization."
+    },
+    {
       "key": "workspace.organisationForm.continue",
       "page": "Workspace",
       "area": "Organisation form",
@@ -54004,13 +53794,6 @@
       "area": "Organisation form",
       "kind": "error",
       "text": "Could not load the sign-up details. Check your connection and try again."
-    },
-    {
-      "key": "workspace.organisationForm.iAcceptTheLinkData",
-      "page": "Workspace",
-      "area": "Organisation form",
-      "kind": "description",
-      "text": "I accept the <link>Data Processing Agreement<span> (opens in a new tab)</span></link> on behalf of this organization."
     },
     {
       "key": "workspace.organisationForm.yourCompanysName",
@@ -54216,25 +53999,18 @@
       "text": "Invite"
     },
     {
-      "key": "workspace.teamPage.membersCountMembersCount",
+      "key": "workspace.teamPage.rowsOfMembers",
+      "page": "Workspace",
+      "area": "Team page",
+      "kind": "control",
+      "text": "{rows} of {members, plural, one {# member} other {# members}}"
+    },
+    {
+      "key": "workspace.teamPage.subtitleLine",
       "page": "Workspace",
       "area": "Team page",
       "kind": "description",
-      "text": "{membersCount, plural, one {# member} other {# members}} · {teamSubtitle}"
-    },
-    {
-      "key": "workspace.teamPage.rowsCountOfMembersCountMembers",
-      "page": "Workspace",
-      "area": "Team page",
-      "kind": "control",
-      "text": "{rowsCount} of {membersCount} members"
-    },
-    {
-      "key": "workspace.teamPage.subtitle",
-      "page": "Workspace",
-      "area": "Team page",
-      "kind": "control",
-      "text": "each position has its own lead"
+      "text": "{count, plural, one {# member} other {# members}} · each position has its own lead"
     },
     {
       "key": "workspace.teamPage.team",

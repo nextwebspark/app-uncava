@@ -146,7 +146,7 @@ function ArchiveClientDialog({
             <li>{unitsWording.text("clientArchive.nothingIsDeletedAnAdmin")}</li>
           </ul>
           <p className="mt-2">
-            {unitsWording.rich("clientArchive.typeBNameBTo", { name: client.name }, {
+            {unitsWording.rich("clientArchive.typeNameToConfirm", { name: client.name }, {
               b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
             })}
           </p>

@@ -134,7 +134,7 @@ export function OrganisationForm({
             name="dpaAccepted"
             render={({ field, fieldState }) => (
               <ConsentCheckbox checked={field.value} onChange={field.onChange} error={fieldState.error?.message}>
-                {workspaceWording.rich("organisationForm.iAcceptTheLinkData", {}, {
+                {workspaceWording.rich("organisationForm.acceptDataProcessingAgreement", {}, {
                   span: (chunks) => <span className="sr-only">{chunks}</span>,
                   link: (chunks) => <a href={dpaUrl} target="_blank" rel="noopener noreferrer" className="text-u-accent hover:underline">{chunks}</a>,
                 })}

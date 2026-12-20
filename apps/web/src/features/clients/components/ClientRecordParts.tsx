@@ -58,7 +58,7 @@ function MandateRow({ mandate, onOpen }: { mandate: ClientMandate; onOpen: (mand
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-medium text-u-text">{mandate.positionTitle}</span>
         <span className="block font-mono text-[11px] text-u-text3">
-          {unitsWording.text("common.leadLeadName", {
+          {unitsWording.text("common.leadNamed", {
             leadName: mandate.leadName ?? "—",
           })}
         </span>
@@ -186,10 +186,10 @@ export function Representatives({ client }: { client: ClientDetail }) {
         <div className="mt-2 rounded-lg border border-u-border bg-u-raised p-3.5">
           {error && <p className="mb-2 font-mono text-[11px] text-u-offlimits">{error}</p>}
           <DrawerField label={unitsWording.text("common.fullName")}>
-            <Input value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder={unitsWording.text("clientRecordParts.eGFarahNasser")} />
+            <Input value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder={unitsWording.text("clientRecordParts.namePlaceholder")} />
           </DrawerField>
           <DrawerField label={unitsWording.text("clientRecordParts.title")}>
-            <Input value={position} onChange={(event) => setPosition(event.target.value)} placeholder={unitsWording.text("clientRecordParts.eGEngineeringDirector")} />
+            <Input value={position} onChange={(event) => setPosition(event.target.value)} placeholder={unitsWording.text("clientRecordParts.titlePlaceholder")} />
           </DrawerField>
           <DrawerField label={unitsWording.text("common.workEmail")}>
             <Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" />

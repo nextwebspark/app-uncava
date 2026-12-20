@@ -74,7 +74,7 @@ export function BusinessUnitCombobox({
           ))}
           {offerNew && (
             <NewNameOption listId={LIST_ID} index={matches.length} list={list}>
-              {unitsWording.rich("businessUnitCombobox.createSpanValueSpan", { value: value.trim() }, {
+              {unitsWording.rich("businessUnitCombobox.createOption", { value: value.trim() }, {
                 span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
               })}
             </NewNameOption>

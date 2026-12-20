@@ -169,7 +169,7 @@ export function NewClientModal({
       {isReady && (
         <>
           <div className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-            {unitsWording.rich("newClientModal.primaryContactLowerSpanOptionalGets", { contactLower: vocabulary.contactLower, unitLower: vocabulary.unitLower }, {
+            {unitsWording.rich("newClientModal.primaryContactLabel", { contactLower: vocabulary.contactLower, unitLower: vocabulary.unitLower }, {
               span: (chunks) => <span className="ml-1 font-normal normal-case tracking-normal text-u-text3">{chunks}</span>,
             })}
           </div>
@@ -179,7 +179,7 @@ export function NewClientModal({
                 <Input
                   value={contactName}
                   onChange={(event) => setContactName(event.target.value)}
-                  placeholder={unitsWording.text("newClientModal.eGKhalidAlOtaibi")}
+                  placeholder={unitsWording.text("newClientModal.namePlaceholder")}
                 />
               </Field>
             </div>
@@ -188,7 +188,7 @@ export function NewClientModal({
                 <Input
                   value={contactPosition}
                   onChange={(event) => setContactPosition(event.target.value)}
-                  placeholder={unitsWording.text("newClientModal.eGGroupChro")}
+                  placeholder={unitsWording.text("newClientModal.titlePlaceholder")}
                 />
               </Field>
             </div>

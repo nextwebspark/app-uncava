@@ -129,10 +129,7 @@ export function TeamPage() {
     <>
       <PageHeader
         title={workspaceWording.text("teamPage.team")}
-        subtitle={workspaceWording.text("teamPage.membersCountMembersCount", {
-          membersCount: members.length,
-          teamSubtitle: workspaceWording.text("teamPage.subtitle"),
-        })}
+        subtitle={workspaceWording.text("teamPage.subtitleLine", { count: members.length })}
         action={
           isAdmin && (
             <Button
@@ -151,9 +148,9 @@ export function TeamPage() {
       <div
         className={cn("mb-3.5 items-center gap-2.5", Object.keys(columnFilters).length > 0 ? "flex" : "hidden md:flex")}
       >
-        <GridFilterButton filters={columnFilters} resultLabel={workspaceWording.text("teamPage.rowsCountOfMembersCountMembers", {
-          rowsCount: rows.length,
-          membersCount: members.length,
+        <GridFilterButton filters={columnFilters} resultLabel={workspaceWording.text("teamPage.rowsOfMembers", {
+          rows: rows.length,
+          members: members.length,
         })} />
         <div className="ms-auto hidden md:flex">
           <ColumnPicker

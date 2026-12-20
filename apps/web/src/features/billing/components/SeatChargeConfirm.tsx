@@ -1,12 +1,13 @@
+import type { WorkspaceRole } from "../../auth/api/types";
 import { formatAed, formatResetDate, type SeatCharge } from "../lib/billingView";
 import { billingWording } from "../wording";
 
 /** The confirm step before a staff invitation that will add a paid seat: what the card is charged, and when. */
-export function SeatChargeConfirm({ email, roleLabel, charge }: { email: string; roleLabel: string; charge: SeatCharge }) {
+export function SeatChargeConfirm({ email, role, charge }: { email: string; role: WorkspaceRole; charge: SeatCharge }) {
   return (
     <div className="text-[13px]/[1.55] text-u-text2">
       <p>
-        {billingWording.rich("seatChargeConfirm.spanEmailSpanJoinsAs", { email, roleLabel, planName: charge.planName }, {
+        {billingWording.rich("seatChargeConfirm.joinsAs", { email, role, planName: charge.planName }, {
           span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
         })}
       </p>

@@ -21,37 +21,35 @@ export function isHttpsAddress(value: string): boolean {
   return /^https:\/\/[^\s/]+\.[^\s/]+/.test(value.trim());
 }
 
+/** @untranslated HTTP's own reason phrases, protocol text drawn beside the status code. */
 const REASON_PHRASES: Record<number, string> = {
   200: "OK",
-  get 201() { return webhooksWording.text("webhooks.created"); },
-  get 202() { return webhooksWording.text("webhooks.accepted"); },
-  get 204() { return webhooksWording.text("webhooks.noContent"); },
-  get 400() { return webhooksWording.text("webhooks.badRequest"); },
-  get 401() { return webhooksWording.text("webhooks.unauthorized"); },
-  get 403() { return webhooksWording.text("webhooks.forbidden"); },
-  get 404() { return webhooksWording.text("webhooks.notFound"); },
-  get 408() { return webhooksWording.text("webhooks.requestTimeout"); },
-  get 429() { return webhooksWording.text("webhooks.tooManyRequests"); },
-  get 500() { return webhooksWording.text("webhooks.internalServerError"); },
-  get 502() { return webhooksWording.text("webhooks.badGateway"); },
-  get 503() { return webhooksWording.text("webhooks.serviceUnavailable"); },
-  get 504() { return webhooksWording.text("webhooks.gatewayTimeout"); },
+  201: "Created",
+  202: "Accepted",
+  204: "No Content",
+  400: "Bad Request",
+  401: "Unauthorized",
+  403: "Forbidden",
+  404: "Not Found",
+  408: "Request Timeout",
+  429: "Too Many Requests",
+  500: "Internal Server Error",
+  502: "Bad Gateway",
+  503: "Service Unavailable",
+  504: "Gateway Timeout",
 };
 
-const FAILURES: Record<string, string> = {
-  get TIMEOUT() { return webhooksWording.text("webhooks.timedOut"); },
-  get UNREACHABLE() { return webhooksWording.text("webhooks.couldNotConnect"); },
-  get PRIVATE_ADDRESS() { return webhooksWording.text("webhooks.notPublic"); },
-};
+const FAILURES = new Set(["TIMEOUT", "UNREACHABLE", "PRIVATE_ADDRESS"]);
 
-/** "503 Service Unavailable", "timed out after 10 seconds": the answer, or why there was none. */
-export function answerOf(statusCode: number | null, error: string | null): string | null {
+/** What a line says about the answer: a status code and its phrase, a known failure, or the server's own words. */
+export function answerOf(statusCode: number | null, error: string | null): Record<string, string | number> {
   if (statusCode != null) {
     const phrase = REASON_PHRASES[statusCode];
-    return phrase ? `${statusCode} ${phrase}` : webhooksWording.text("webhooks.httpStatus", { code: statusCode });
+    return { answer: phrase ? "status" : "code", code: statusCode, phrase: phrase ?? "", error: "" };
   }
-  if (!error) return null;
-  return FAILURES[error] ?? error.charAt(0).toLowerCase() + error.slice(1);
+  if (!error) return { answer: "none", code: 0, phrase: "", error: "" };
+  if (FAILURES.has(error)) return { answer: error, code: 0, phrase: "", error: "" };
+  return { answer: "other", code: 0, phrase: "", error: error.charAt(0).toLowerCase() + error.slice(1) };
 }
 
 /** "Added by Yara Haddad on 2 Oct 2026 · 3 events". */
@@ -68,27 +66,22 @@ export function addedLineOf(endpoint: WebhookEndpoint): string {
 export function lastLineOf(endpoint: WebhookEndpoint, now: Date = new Date()): string {
   const answer = answerOf(endpoint.lastStatusCode, endpoint.lastError);
   if (endpoint.status === "DISABLED" && endpoint.consecutiveFailures > 0) {
-    return [webhooksWording.text("webhooks.lastFailed", { count: endpoint.consecutiveFailures }), answer].filter(Boolean).join(" · ");
+    return webhooksWording.text("webhooks.lastFailed", { count: endpoint.consecutiveFailures, ...answer });
   }
   if (!endpoint.lastDeliveryStatus || !endpoint.lastDeliveryAt) return webhooksWording.text("webhooks.nothingSentYet");
   const when = formatTimeAgo(endpoint.lastDeliveryAt, now);
-  if (endpoint.lastDeliveryStatus === "DELIVERED") return [webhooksWording.text("webhooks.deliveredAgo", { when }), answer].filter(Boolean).join(" · ");
-  if (endpoint.lastDeliveryStatus === "FAILED") return [webhooksWording.text("webhooks.failedAgo", { when }), answer].filter(Boolean).join(" · ");
-  return answer ? webhooksWording.text("webhooks.retryingLastAnswerAnswer", { answer }) : webhooksWording.text("webhooks.sending");
+  if (endpoint.lastDeliveryStatus === "DELIVERED") return webhooksWording.text("webhooks.deliveredAgo", { when, ...answer });
+  if (endpoint.lastDeliveryStatus === "FAILED") return webhooksWording.text("webhooks.failedAgo", { when, ...answer });
+  return webhooksWording.text("webhooks.lastLineInFlight", answer);
 }
 
 /** "12 minutes ago · 6 tries · timed out after 10 seconds". */
 export function deliveryLineOf(delivery: WebhookDelivery, now: Date = new Date()): string {
-  const tries = delivery.attempts > 1 ? webhooksWording.text("webhooks.tries", { count: delivery.attempts }) : null;
-  const last = answerOf(delivery.lastStatusCode, delivery.lastError);
-  let outcome: string | null = last;
-  if (delivery.status === "PENDING" || delivery.status === "SENDING") {
-    outcome =
-      delivery.attempts === 0
-        ? webhooksWording.text("webhooks.waitingToSend")
-        : last
-          ? webhooksWording.text("webhooks.retryingWithAnswer", { answer: last })
-          : webhooksWording.text("webhooks.retrying");
-  }
-  return [formatTimeAgo(delivery.createdAt, now), tries, outcome].filter(Boolean).join(" · ");
+  const inFlight = delivery.status === "PENDING" || delivery.status === "SENDING";
+  return webhooksWording.text("webhooks.deliveryLine", {
+    when: formatTimeAgo(delivery.createdAt, now),
+    tries: delivery.attempts,
+    state: !inFlight ? "done" : delivery.attempts === 0 ? "waiting" : "retrying",
+    ...answerOf(delivery.lastStatusCode, delivery.lastError),
+  });
 }

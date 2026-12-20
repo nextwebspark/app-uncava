@@ -177,7 +177,7 @@ export const unitsWording = defineWording(
       area: "Client archive",
       text: "{count} positions here are still open. Each one's lead archives it first:",
     },
-    "agencyClientView.eGSaudiArabiasLargest": {
+    "agencyClientView.descriptionPlaceholder": {
       kind: "control",
       area: "Agency client view",
       text: "e.g. Saudi Arabia's largest private hospital operator, expanding into outpatient care",
@@ -187,7 +187,7 @@ export const unitsWording = defineWording(
     "common.saveChanges": { kind: "control", area: "Shared", text: "Save changes" },
     "agencyClientView.clientName": { kind: "control", area: "Agency client view", text: "Client name" },
     "agencyClientView.sector": { kind: "control", area: "Agency client view", text: "Sector" },
-    "agencyClientView.eGHospitalsHealthCare": {
+    "agencyClientView.industryPlaceholder": {
       kind: "control",
       area: "Agency client view",
       text: "e.g. Hospitals & Health Care",
@@ -195,7 +195,7 @@ export const unitsWording = defineWording(
     "agencyClientView.country": { kind: "control", area: "Agency client view", text: "Country" },
     "agencyClientView.website": { kind: "control", area: "Agency client view", text: "Website" },
     "agencyClientView.notes": { kind: "control", area: "Agency client view", text: "Notes" },
-    "agencyClientView.eGRetainedForThe": {
+    "agencyClientView.notesPlaceholder": {
       kind: "control",
       area: "Agency client view",
       text: "e.g. retained for the C-suite, prefers GCC nationals for board roles",
@@ -206,7 +206,7 @@ export const unitsWording = defineWording(
       area: "Business unit combobox",
       text: "Search or name a new {unitLower}",
     },
-    "businessUnitCombobox.createSpanValueSpan": {
+    "businessUnitCombobox.createOption": {
       kind: "control",
       area: "Business unit combobox",
       text: "Create <span>“{value}”</span>",
@@ -216,7 +216,11 @@ export const unitsWording = defineWording(
     "clientArchive.newPosition": { kind: "control", area: "Client archive", text: "＋ New position" },
     "clientArchive.archiveName": { kind: "control", area: "Client archive", text: "Archive {name}?" },
     "clientArchive.archiveUnitLower": { kind: "control", area: "Client archive", text: "Archive {unitLower}" },
-    "clientArchive.typeBNameBTo": { kind: "dialog", area: "Client archive", text: "Type <b>{name}</b> to confirm." },
+    "clientArchive.typeNameToConfirm": {
+      kind: "dialog",
+      area: "Client archive",
+      text: "Type <b>{name}</b> to confirm.",
+    },
     "clientArchive.nameToConfirm": { kind: "control", area: "Client archive", text: "Name to confirm" },
     "clientCombobox.searchYourUnitsLowerOrThe": {
       kind: "control",
@@ -225,13 +229,13 @@ export const unitsWording = defineWording(
     },
     "clientCombobox.yourUnitsLower": { kind: "control", area: "Client combobox", text: "Your {unitsLower}" },
     "clientCombobox.fromTheCompanyDatabase": {
-      kind: "description",
+      kind: "control",
       area: "Client combobox",
       text: "From the company database",
     },
     "clientCombobox.searching": { kind: "control", area: "Client combobox", text: "Searching…" },
-    "clientCombobox.addSpanTrimmedSpanAs": {
-      kind: "description",
+    "clientCombobox.addAsNewUnit": {
+      kind: "control",
       area: "Client combobox",
       text: "Add <span>“{trimmed}”</span> as a new {unitLower}",
     },
@@ -244,20 +248,20 @@ export const unitsWording = defineWording(
     "clientDrawer.unsaved": { kind: "control", area: "Client drawer", text: "unsaved" },
     "clientDrawer.unitName": { kind: "control", area: "Client drawer", text: "{unit} name" },
     "clientDrawer.notes": { kind: "control", area: "Client drawer", text: "Notes" },
-    "clientDrawer.eGHiringFreezeLifted": {
+    "clientDrawer.notesPlaceholder": {
       kind: "control",
       area: "Client drawer",
       text: "e.g. hiring freeze lifted Q1, prioritise senior backfills",
     },
     "clientDrawer.unitNotes": { kind: "control", area: "Client drawer", text: "{unit} notes" },
     "clientDrawer.discard": { kind: "control", area: "Client drawer", text: "Discard" },
-    "clientDrawer.eGTheGroupsHealthcare": {
+    "clientDrawer.descriptionPlaceholder": {
       kind: "control",
       area: "Client drawer",
       text: "e.g. The group's healthcare division, running 12 hospitals across the UAE and Oman",
     },
     "clientDrawer.position": { kind: "control", area: "Client drawer", text: "Position" },
-    "common.leadLeadName": { kind: "control", area: "Shared", text: "Lead · {leadName}" },
+    "common.leadNamed": { kind: "control", area: "Shared", text: "Lead · {leadName}" },
     "clientDrawer.openPosition": { kind: "control", area: "Client drawer", text: "Open position →" },
     "clientDrawer.stage": { kind: "control", area: "Client drawer", text: "Stage" },
     "clientDrawer.target": { kind: "control", area: "Client drawer", text: "Target" },
@@ -268,9 +272,9 @@ export const unitsWording = defineWording(
     "clientRecordParts.savePersona": { kind: "control", area: "Client record parts", text: "Save persona" },
     "clientRecordParts.invite": { kind: "control", area: "Client record parts", text: "Invite" },
     "common.fullName": { kind: "control", area: "Shared", text: "Full name" },
-    "clientRecordParts.eGFarahNasser": { kind: "control", area: "Client record parts", text: "e.g. Farah Nasser" },
+    "clientRecordParts.namePlaceholder": { kind: "control", area: "Client record parts", text: "e.g. Farah Nasser" },
     "clientRecordParts.title": { kind: "control", area: "Client record parts", text: "Title" },
-    "clientRecordParts.eGEngineeringDirector": {
+    "clientRecordParts.titlePlaceholder": {
       kind: "control",
       area: "Client record parts",
       text: "e.g. Engineering Director",
@@ -324,31 +328,31 @@ export const unitsWording = defineWording(
     "newClientModal.createUnitLower": { kind: "control", area: "New client modal", text: "Create {unitLower}" },
     "common.newUnitLower": { kind: "control", area: "Shared", text: "New {unitLower}" },
     "newClientModal.cancel": { kind: "control", area: "New client modal", text: "Cancel" },
-    "newClientModal.primaryContactLowerSpanOptionalGets": {
+    "newClientModal.primaryContactLabel": {
       kind: "dialog",
       area: "New client modal",
       text: "Primary {contactLower}<span>· optional — gets an invite. Add more from the {unitLower} panel later.</span>",
     },
-    "newClientModal.eGKhalidAlOtaibi": { kind: "control", area: "New client modal", text: "e.g. Khalid Al-Otaibi" },
+    "newClientModal.namePlaceholder": { kind: "control", area: "New client modal", text: "e.g. Khalid Al-Otaibi" },
     "newClientModal.position": { kind: "control", area: "New client modal", text: "Position" },
-    "newClientModal.eGGroupChro": { kind: "control", area: "New client modal", text: "e.g. Group CHRO" },
-    "clientColumns.viewers": { kind: "control", area: "Client columns", text: "Viewers" },
+    "newClientModal.titlePlaceholder": { kind: "control", area: "New client modal", text: "e.g. Group CHRO" },
+    "common.viewers": { kind: "control", area: "Shared", text: "Viewers" },
     "clientColumns.none": { kind: "control", area: "Client columns", text: "None" },
     "filtering.allUnitsLower": { kind: "control", area: "Filtering", text: "All {unitsLower}" },
     "filtering.activePositions": { kind: "control", area: "Filtering", text: "Active positions" },
     "filtering.noContactLower": { kind: "control", area: "Filtering", text: "No {contactLower}" },
     "filtering.archived": { kind: "control", area: "Filtering", text: "Archived" },
-    "openPositions.countOpenCount": {
+    "openPositions.openPositionsCount": {
       kind: "control",
       area: "Open positions",
-      text: "{count} open {count, plural, one {position} other {positions}}",
+      text: "{count, plural, one {# open position} other {# open positions}}",
     },
     "clientsPage.unitsLowerSharedAcrossReqs": {
-      kind: "control",
+      kind: "description",
       area: "Clients page",
       text: "{unitsLower} shared across reqs",
     },
-    "clientsPage.liveCountLiveCountSharedAcrossReqs": {
+    "clientsPage.unitsSharedAcrossReqs": {
       kind: "description",
       area: "Clients page",
       text: "{liveCount, plural, one {# {unitLower}} other {# {unitsLower}}} · shared across reqs",
@@ -374,10 +378,8 @@ export const unitsWording = defineWording(
       area: "Client columns",
       text: "{active, plural, =0 {} other {# active}}{both, select, yes { · } other {}}{invited, plural, =0 {} other {# invited}}",
     },
-    "clientsPage.openPositions": { kind: "control", area: "Clients page", text: "Open positions" },
-    "clientsPage.viewers": { kind: "control", area: "Clients page", text: "Viewers" },
     "clientNotes.tooLong": {
-      kind: "description",
+      kind: "error",
       area: "Client notes",
       text: "Those notes are too long. Shorten them a little.",
     },

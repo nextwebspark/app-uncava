@@ -72,7 +72,7 @@ export function clientColumnsFor(vocabulary: WorkspaceVocabulary) {
 
     helper.display({
       id: "viewers",
-      header: unitsWording.text("clientColumns.viewers"),
+      header: unitsWording.text("common.viewers"),
       enableSorting: false,
       meta: { share: 1, min: 140 },
       cell: (info) => <ViewerCell viewers={info.row.original.viewers} />,

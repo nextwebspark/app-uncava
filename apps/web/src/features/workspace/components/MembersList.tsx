@@ -115,14 +115,14 @@ function MemberCard({
           <div className="truncate font-mono text-[11px] text-u-text3">
             {workspaceWording.text("membersList.memberLine", {
               self: isSelf ? "yes" : "no",
-              line: canManage
-                ? member.email
-                : workspaceWording.text("membersList.rolesAndEmail", { roles: member.roles.map(workspaceRoleLabel).join(" · "), email: member.email }),
+              manage: canManage ? "yes" : "no",
+              roles: member.roles.map(workspaceRoleLabel).join(" · "),
+              email: member.email,
             })}
           </div>
         </div>
         <div className="flex-none font-mono text-[11px] text-u-text3">
-          {workspaceWording.text("membersList.activePositions", { count: activeCount })}
+          {workspaceWording.text("common.activePositionsCount", { count: activeCount })}
         </div>
       </div>
       {canManage && (

@@ -191,7 +191,7 @@ export function SettingsWebhooksPage() {
 
       {adding && (
         <AddWebhookDialog
-          workspaceName={user?.workspace?.name ?? webhooksWording.text("settingsWebhooksPage.theWorkspace")}
+          workspaceName={user?.workspace?.name ?? null}
           adding={add.isPending}
           error={add.error}
           onAdd={(endpoint) => add.mutate(endpoint)}

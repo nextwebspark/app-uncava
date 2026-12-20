@@ -140,7 +140,7 @@ export function ClientCombobox({
 
           {offerNew && (
             <NewNameOption listId={LIST_ID} index={matches.length + hits.length} list={list}>
-              {unitsWording.rich("clientCombobox.addSpanTrimmedSpanAs", { trimmed, unitLower: vocabulary.unitLower }, {
+              {unitsWording.rich("clientCombobox.addAsNewUnit", { trimmed, unitLower: vocabulary.unitLower }, {
                 span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
               })}
             </NewNameOption>

@@ -123,7 +123,7 @@ export function InviteModal({ open, onClose }: { open: boolean; onClose: () => v
       }
     >
       {confirmingCharge ? (
-        <SeatChargeConfirm email={email.trim()} roleLabel={workspaceRoleLabel(role)} charge={confirmingCharge} />
+        <SeatChargeConfirm email={email.trim()} role={role} charge={confirmingCharge} />
       ) : (
         <>
           <FormError message={error} />
