@@ -5076,13 +5076,6 @@
       "text": "Someone"
     },
     {
-      "key": "candidates.noteParts.someoneInASentence",
-      "page": "Candidates",
-      "area": "Note parts",
-      "kind": "control",
-      "text": "someone"
-    },
-    {
       "key": "candidates.noteParts.thisPosition",
       "page": "Candidates",
       "area": "Note parts",
@@ -5255,14 +5248,14 @@
       "page": "Candidates",
       "area": "Person positions",
       "kind": "control",
-      "text": "Next action on {positionTitle}: {title}. {openCount, plural, one {# open} other {# open}} — show all"
+      "text": "Next action on {positionTitle}: {title}. {openCount} open — show all"
     },
     {
       "key": "candidates.personPositions.nextActionOnThisPosition",
       "page": "Candidates",
       "area": "Person positions",
       "kind": "control",
-      "text": "Next action on this position: {title}. {openCount, plural, one {# open} other {# open}} — show all"
+      "text": "Next action on this position: {title}. {openCount} open — show all"
     },
     {
       "key": "candidates.personPositions.noNextActionHere",
@@ -5270,13 +5263,6 @@
       "area": "Person positions",
       "kind": "empty-state",
       "text": "No next action here"
-    },
-    {
-      "key": "candidates.personPositions.someone",
-      "page": "Candidates",
-      "area": "Person positions",
-      "kind": "control",
-      "text": "someone"
     },
     {
       "key": "candidates.personPositions.someoneOnItsOwn",
@@ -6143,7 +6129,7 @@
       "key": "candidates.recentApproach.inProcessOnAnotherPosition",
       "page": "Candidates",
       "area": "Recent approach",
-      "kind": "control",
+      "kind": "description",
       "text": "In process on another position · {stageLabel}"
     },
     {
@@ -6227,7 +6213,7 @@
       "key": "candidates.recentApproach.outOfProcessOnAnother",
       "page": "Candidates",
       "area": "Recent approach",
-      "kind": "control",
+      "kind": "description",
       "text": "Out of process on another position"
     },
     {
@@ -6312,7 +6298,7 @@
       "page": "Candidates",
       "area": "Recent approach note",
       "kind": "control",
-      "text": " · +{count} more"
+      "text": "+{count} more"
     },
     {
       "key": "candidates.recentApproachNote.recentlyApproached",

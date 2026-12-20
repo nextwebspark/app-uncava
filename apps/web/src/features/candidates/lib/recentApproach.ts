@@ -24,7 +24,7 @@ function whenOf(at: string, now: Date): string {
 
 /** A logged call or WhatsApp message says how it went: "called (left voicemail)", not "logged a call". */
 function whatOf(touch: ApproachTouch): string {
-  const values: ByWho = { by: touch.byYou ? "you" : "other", who: touch.byName ?? candidatesWording.text("common.aFormerMember") };
+  const values: ByWho = { by: touch.byYou ? "you" : touch.byName ? "other" : "former", who: touch.byName ?? "" };
   switch (touch.kind) {
     case "REPLIED":
       return candidatesWording.text("recentApproach.repliedTo", values);

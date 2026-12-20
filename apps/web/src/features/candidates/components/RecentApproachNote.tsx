@@ -17,7 +17,7 @@ export function RecentApproachNote({
   if (!hasApproach(approach)) return null;
   const lines = approachLines(approach);
   if (lines.length === 0) return null;
-  const more = lines.length > 1 ? candidatesWording.text("recentApproachNote.more", { count: lines.length - 1 }) : "";
+  const more = lines.length > 1 ? ` · ${candidatesWording.text("recentApproachNote.more", { count: lines.length - 1 })}` : "";
 
   if (approach.tier === "INFO") {
     return (

@@ -1121,12 +1121,12 @@ export const candidatesWording = defineWording(
       text: "The newest call anyone on the team logged with this person, on any position",
     },
     "recentApproach.inProcessOnAnotherPosition": {
-      kind: "control",
+      kind: "description",
       area: "Recent approach",
       text: "In process on another position · {stageLabel}",
     },
     "recentApproach.outOfProcessOnAnother": {
-      kind: "control",
+      kind: "description",
       area: "Recent approach",
       text: "Out of process on another position",
     },
@@ -1502,7 +1502,6 @@ export const candidatesWording = defineWording(
     "noteParts.edit": { kind: "control", area: "Note parts", text: "Edit" },
     "noteParts.delete": { kind: "control", area: "Note parts", text: "Delete" },
     "noteParts.aboutProjectTitle": { kind: "control", area: "Note parts", text: "About {projectTitle}" },
-    "noteParts.someoneInASentence": { kind: "control", area: "Note parts", text: "someone" },
     "noteParts.editedBy": { kind: "control", area: "Note parts", text: "Edited by {name}" },
     "noteParts.pinned": { kind: "control", area: "Note parts", text: "Pinned" },
     "noteParts.happenedAndLogged": {
@@ -1522,7 +1521,6 @@ export const candidatesWording = defineWording(
     "noteParts.deleteNote": { kind: "control", area: "Note parts", text: "Delete note" },
     "noteParts.noteOptions": { kind: "control", area: "Note parts", text: "Note options" },
     "common.untitledPosition": { kind: "control", area: "Shared", text: "Untitled position" },
-    "personPositions.someone": { kind: "control", area: "Person positions", text: "someone" },
     "personPositions.addedByOnSource": {
       kind: "control",
       area: "Person positions",
@@ -1536,7 +1534,7 @@ export const candidatesWording = defineWording(
     "personPositions.nextActionOnPosition": {
       kind: "control",
       area: "Person positions",
-      text: "Next action on {positionTitle}: {title}. {openCount, plural, one {# open} other {# open}} — show all",
+      text: "Next action on {positionTitle}: {title}. {openCount} open — show all",
     },
     "personPositions.someoneOnItsOwn": { kind: "control", area: "Person positions", text: "Someone" },
     "personSections.doNotContact": { kind: "description", area: "Person sections", text: "Do not contact." },
@@ -2279,7 +2277,7 @@ export const candidatesWording = defineWording(
       area: "Career timeline",
       text: "{where} · {count, plural, one {# post} other {# posts}}",
     },
-    "recentApproachNote.more": { kind: "control", area: "Recent approach note", text: " · +{count} more" },
+    "recentApproachNote.more": { kind: "control", area: "Recent approach note", text: "+{count} more" },
     "consentChoice.consentNamedRolesOnly": { kind: "control", area: "Consent choice", text: "{label} only: {roles}" },
     "documents.cv": { kind: "control", area: "Documents", text: "CV" },
     "recentApproach.repliedOnWhatsApp": {
@@ -2315,7 +2313,7 @@ export const candidatesWording = defineWording(
     "personPositions.nextActionOnThisPosition": {
       kind: "control",
       area: "Person positions",
-      text: "Next action on this position: {title}. {openCount, plural, one {# open} other {# open}} — show all",
+      text: "Next action on this position: {title}. {openCount} open — show all",
     },
     "personPositions.addedBySomeoneOnSource": {
       kind: "control",
