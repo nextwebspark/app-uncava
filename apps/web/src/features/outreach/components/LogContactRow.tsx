@@ -1,13 +1,22 @@
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { NoteKindMark } from "../../candidates/components/NoteKindMark";
+import { outreachWording } from "../wording";
 
 type LoggedKind = "call" | "meeting" | "linkedin" | "whatsapp";
 
 const KINDS: readonly { kind: LoggedKind; label: string; action: string }[] = [
-  { kind: "call", label: "Call", action: "Log call" },
-  { kind: "meeting", label: "Meeting", action: "Log meeting" },
-  { kind: "linkedin", label: "LinkedIn", action: "Log LinkedIn" },
-  { kind: "whatsapp", label: "WhatsApp", action: "Log WhatsApp" },
+  {
+    kind: "call",
+    get label() { return outreachWording.text("logContactRow.call"); },
+    get action() { return outreachWording.text("logContactRow.logCall"); },
+  },
+  {
+    kind: "meeting",
+    get label() { return outreachWording.text("logContactRow.meeting"); },
+    get action() { return outreachWording.text("logContactRow.logMeeting"); },
+  },
+  { kind: "linkedin", label: "LinkedIn", get action() { return outreachWording.text("logContactRow.logLinkedIn"); } },
+  { kind: "whatsapp", label: "WhatsApp", get action() { return outreachWording.text("logContactRow.logWhatsApp"); } },
 ];
 
 const LOG_CHIP =
@@ -23,9 +32,9 @@ export function LogContactRow({
   onAddNote?: () => void;
 }) {
   return (
-    <div role="group" aria-label="Log" className="flex flex-wrap items-center gap-1">
+    <div role="group" aria-label={outreachWording.text("logContactRow.log")} className="flex flex-wrap items-center gap-1">
       <span aria-hidden="true" className="me-1 text-note text-u-text3">
-        Log
+        {outreachWording.text("logContactRow.log")}
       </span>
       {KINDS.map(({ kind, label, action }) => (
         <button
@@ -46,7 +55,7 @@ export function LogContactRow({
       {onAddNote && (
         <button type="button" onClick={onAddNote} className={LOG_CHIP}>
           <Icon d={ICONS.pencil} size={12} />
-          Add note
+          {outreachWording.text("logContactRow.addNote")}
         </button>
       )}
     </div>

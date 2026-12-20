@@ -8,6 +8,7 @@ import { cn } from "../../../lib/cn";
 import { ConnectFirstButton, mailboxBlockerOf, WAITING_ON_MAILBOX } from "./ConnectFirstButton";
 import { EmailComposerDialog } from "./EmailComposerDialog";
 import { EnrolDialog } from "./EnrolDialog";
+import { outreachWording } from "../wording";
 
 /**
  * The executive drawer's two ways to reach one person: an email of the consultant's own, written in place, or a
@@ -72,9 +73,9 @@ export function CandidateOutreachButtons({
     <>
       <div className="flex flex-col gap-2.5">
         <div className={OUTREACH_ACTION_ROW}>
-          {actionOf("email", ICONS.mail, "Write email")}
+          {actionOf("email", ICONS.mail, outreachWording.text("common.writeEmail"))}
           {between}
-          {actionOf("sequence", ICONS.outreach, "Add to sequence")}
+          {actionOf("sequence", ICONS.outreach, outreachWording.text("common.addToSequence"))}
         </div>
         {below}
       </div>
@@ -90,7 +91,7 @@ export function CandidateOutreachButtons({
         <EnrolDialog
           projectId={projectId}
           scope={{ candidateIds: [candidateId] }}
-          source={`From ${fullName}'s profile`}
+          source={outreachWording.text("candidateOutreachButtons.fromNamesProfile", { name: fullName })}
           onClose={() => setOpen(null)}
         />
       )}

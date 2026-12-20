@@ -5,6 +5,7 @@ import { cn } from "../../../lib/cn";
 import { ActorFace } from "../../candidates/components/activity/ActivityVisuals";
 import { actorNameOf, type ActivityActor, type ActivityExecutive } from "../../candidates/lib/activityPresentation";
 import { cardTimeOf, type EntryTile } from "../lib/conversationVocabulary";
+import { outreachWording } from "../wording";
 
 /**
  * One entry of an executive's Outreach history, as the drawer and the Outreach page both draw it: the mark of its kind,
@@ -131,7 +132,7 @@ export function RecordedBadge() {
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-u-raised px-1.5 py-px text-meta font-medium text-u-text2">
       <Icon d={ICONS.mic} size={11} className="text-u-text3" />
-      Recorded
+      {outreachWording.text("outreachEntryCard.recorded")}
     </span>
   );
 }

@@ -7,14 +7,15 @@ import { Modal } from "../../../components/ui";
 import type { NoteOutcome, PersonNoteKind } from "../../candidates/api/types";
 import { PositionNoteComposer } from "../../candidates/components/PersonSections";
 import { LOGGED_CONTACT_KINDS } from "../../candidates/lib/noteKinds";
+import { outreachWording } from "../wording";
 
 const DIALOG_TITLES: Record<PersonNoteKind, (fullName: string) => string> = {
-  general: (fullName) => `Add a note on ${fullName}`,
-  call: (fullName) => `Log a call with ${fullName}`,
-  meeting: (fullName) => `Log a meeting with ${fullName}`,
-  email: (fullName) => `Add a note on ${fullName}`,
-  linkedin: (fullName) => `Log a LinkedIn message with ${fullName}`,
-  whatsapp: (fullName) => `Log a WhatsApp message with ${fullName}`,
+  general: (fullName) => outreachWording.text("noteComposerModal.addANoteOnFullName", { fullName }),
+  call: (fullName) => outreachWording.text("noteComposerModal.logACallWithFullName", { fullName }),
+  meeting: (fullName) => outreachWording.text("noteComposerModal.logAMeetingWithFullName", { fullName }),
+  email: (fullName) => outreachWording.text("noteComposerModal.addANoteOnFullName", { fullName }),
+  linkedin: (fullName) => outreachWording.text("noteComposerModal.logALinkedInMessageWith", { fullName }),
+  whatsapp: (fullName) => outreachWording.text("noteComposerModal.logAWhatsAppMessageWith", { fullName }),
 };
 
 /**

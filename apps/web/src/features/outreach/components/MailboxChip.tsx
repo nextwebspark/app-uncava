@@ -62,7 +62,9 @@ export function MailboxChip({
                   }}
                 >
                   <MailboxProviderMark provider={provider} />
-                  Connect {providerLabel(provider)}
+                  {outreachWording.text("common.connectProviderLabel", {
+                    providerLabel: providerLabel(provider),
+                  })}
                 </button>
               ))}
             </div>
@@ -91,7 +93,7 @@ function NotConnectedLabel() {
   return (
     <>
       <span aria-hidden="true" className="size-1.5 flex-none rounded-full border border-u-text3" />
-      Connect mailbox
+      {outreachWording.text("mailboxChip.connectMailbox")}
     </>
   );
 }
@@ -134,7 +136,7 @@ function ConnectedChip({
         align="right"
         width={300}
         hasPopup="dialog"
-        label={`Mailbox ${connection.address}`}
+        label={outreachWording.text("mailboxChip.mailboxAddress", { address: connection.address })}
         triggerClassName="inline-flex h-[34px] min-w-0 max-w-full items-center gap-2 rounded-u-control border border-u-border-strong px-3 font-sans text-note text-u-text transition hover:bg-u-raised"
         trigger={() => (
           <>
@@ -144,7 +146,10 @@ function ConnectedChip({
             />
             <span className="min-w-0 truncate">{connection.address}</span>
             <span className="hidden flex-none text-u-text3 md:inline">
-              {connection.sentToday} of {connection.dailyCap} today
+              {outreachWording.text("mailboxChip.sentTodayOfDailyCapToday", {
+                sentToday: connection.sentToday,
+                dailyCap: connection.dailyCap,
+              })}
             </span>
           </>
         )}
@@ -175,11 +180,11 @@ function ConnectedChip({
                     connector.connect(connection.provider);
                   }}
                 >
-                  Reconnect
+                  {outreachWording.text("mailboxChip.reconnect")}
                 </Button>
               ) : (
                 <Button variant="secondary" size="xs" loading={sendTest.isPending} onClick={() => sendTest.mutate()}>
-                  Send a test email
+                  {outreachWording.text("mailboxChip.sendATestEmail")}
                 </Button>
               )}
               <Button
@@ -192,7 +197,7 @@ function ConnectedChip({
                   setIsConfirmingDisconnect(true);
                 }}
               >
-                Disconnect
+                {outreachWording.text("mailboxChip.disconnect")}
               </Button>
             </div>
             {!isWithdrawn && <ZoomConnectControl />}
@@ -201,8 +206,8 @@ function ConnectedChip({
       </Popover>
       <ConfirmDialog
         open={isConfirmingDisconnect}
-        title={`Disconnect ${connection.address}?`}
-        confirmLabel="Disconnect"
+        title={outreachWording.text("mailboxChip.disconnectAddress", { address: connection.address })}
+        confirmLabel={outreachWording.text("mailboxChip.disconnect")}
         pending={disconnect.isPending}
         onConfirm={() => disconnect.mutate()}
         onClose={() => setIsConfirmingDisconnect(false)}
@@ -220,17 +225,8 @@ function ConnectedChip({
 
 /** "2 live sequences (5 people) will stop sending, and 1 scheduled email won't go unless you reconnect before it is due." */
 function stoppedLine({ liveSequences, livePeople, scheduledEmails }: ConnectedMailbox): string {
-  const parts: string[] = [];
-  if (liveSequences > 0) {
-    parts.push(
-      `${liveSequences} live ${liveSequences === 1 ? "sequence" : "sequences"} ` +
-        `(${livePeople} ${livePeople === 1 ? "person" : "people"}) will stop sending`,
-    );
-  }
-  if (scheduledEmails > 0) {
-    parts.push(
-      `${scheduledEmails} scheduled ${scheduledEmails === 1 ? "email" : "emails"} won't go unless you reconnect before ${scheduledEmails === 1 ? "it is" : "they are"} due`,
-    );
-  }
-  return `${parts.join(", and ")}.`;
+  const counts = { sequences: liveSequences, people: livePeople, emails: scheduledEmails };
+  if (liveSequences > 0 && scheduledEmails > 0) return outreachWording.text("mailboxChip.stopsLiveAndScheduled", counts);
+  if (liveSequences > 0) return outreachWording.text("mailboxChip.stopsLive", counts);
+  return outreachWording.text("mailboxChip.stopsScheduled", counts);
 }

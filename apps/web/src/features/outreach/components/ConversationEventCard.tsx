@@ -115,7 +115,7 @@ export function ConversationEventBody({
             <>
               {" · "}
               <a href={event.meeting.joinUrl} target="_blank" rel="noreferrer" className="text-u-accent hover:underline">
-                Join
+                {outreachWording.text("conversationEventCard.join")}
               </a>
             </>
           )}
@@ -171,12 +171,12 @@ function MessageAttachments({ message, projectId }: { message: ConversationMessa
     onError: (error) => toast.error(messageFor(error)),
   });
   return (
-    <ul aria-label="Attachments" className="mt-2 flex flex-wrap gap-1.5">
+    <ul aria-label={outreachWording.text("conversationEventCard.attachments")} className="mt-2 flex flex-wrap gap-1.5">
       {message.attachments.map((attachment) => (
         <li key={attachment.id}>
           <button
             type="button"
-            aria-label={`Download ${attachment.fileName}`}
+            aria-label={outreachWording.text("conversationEventCard.downloadFileName", { fileName: attachment.fileName })}
             disabled={download.isPending && download.variables?.id === attachment.id}
             onClick={() => download.mutate(attachment)}
             className="inline-flex max-w-full items-center gap-1.5 rounded-u-chip border border-u-border bg-u-raised px-2 py-0.5 text-note text-u-text2 hover:text-u-text disabled:opacity-50"
@@ -211,12 +211,13 @@ function ScheduledLine({
   return (
     <div className="mt-2 flex flex-wrap items-center gap-2 text-note text-u-text3">
       <span>
-        Goes {sendTimeOf(message.at)}
-        {message.senderName && !isMine && <> · from {message.senderName}</>}
+        {message.senderName && !isMine
+          ? outreachWording.text("conversationEventCard.goesAtFrom", { when: sendTimeOf(message.at), sender: message.senderName })
+          : outreachWording.text("conversationEventCard.goesAt", { when: sendTimeOf(message.at) })}
       </span>
       {isMine && message.kind === "MANUAL" && (
         <Button variant="secondary" size="xs" loading={cancel.isPending} onClick={() => cancel.mutate()}>
-          Cancel
+          {outreachWording.text("conversationEventCard.cancel")}
         </Button>
       )}
     </div>

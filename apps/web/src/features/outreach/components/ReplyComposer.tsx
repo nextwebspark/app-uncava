@@ -117,7 +117,11 @@ export function ReplyComposer({
   );
 }
 
-/** A first email opens greeting the executive by name; it is ordinary text, deleted like any other. */
+/**
+ * A first email opens greeting the executive by name; it is ordinary text, deleted like any other.
+ *
+ * @untranslated Starter text the composer seeds, a variable included; L6 seeds it in the reader's language.
+ */
 const GREETING = "Hi {{firstName}},";
 
 function OpenComposer({
@@ -397,11 +401,11 @@ function OpenComposer({
   });
 
   return (
-    <section aria-label="Reply" className="flex min-h-fit flex-1 flex-col">
+    <section aria-label={outreachWording.text("replyComposer.reply")} className="flex min-h-fit flex-1 flex-col">
       <div className="mb-1 flex flex-none flex-wrap items-center gap-x-3 gap-y-1">
         <span className="inline-flex items-center gap-1.5 text-body font-semibold text-u-text">
           <Icon d={ICONS.mail} size={14} className="text-u-accent" />
-          {isReply ? `Reply to ${firstName}` : `First email to ${firstName}`}
+          {isReply ? outreachWording.text("replyComposer.replyToFirstName", { firstName }) : outreachWording.text("replyComposer.firstEmailToFirstName", { firstName })}
         </span>
         {replySubject !== null && (
           <button
@@ -412,10 +416,14 @@ function OpenComposer({
               setWantsReply(!isReply);
             }}
           >
-            {isReply ? "New email instead" : "Reply in the thread"}
+            {isReply ? outreachWording.text("replyComposer.newEmailInstead") : outreachWording.text("replyComposer.replyInTheThread")}
           </button>
         )}
-        {fromAddress && <span className="ms-auto font-mono text-meta text-u-text3">From {fromAddress}</span>}
+        {fromAddress && <span className="ms-auto font-mono text-meta text-u-text3">
+          {outreachWording.text("replyComposer.fromFromAddress", {
+            fromAddress,
+          })}
+        </span>}
       </div>
       {addsPrivacyFooter && <PrivacyFooterNote />}
       <NoteEditor
@@ -423,10 +431,10 @@ function OpenComposer({
         format="markdown"
         onChange={setBody}
         teammates={null}
-        ariaLabel="Message"
-        placeholder={`Write to ${firstName}…`}
+        ariaLabel={outreachWording.text("replyComposer.message")}
+        placeholder={outreachWording.text("replyComposer.writeToFirstName", { firstName })}
         variant="field"
-        expandTitle={isReply ? `Reply to ${firstName}` : `First email to ${firstName}`}
+        expandTitle={isReply ? outreachWording.text("replyComposer.replyToFirstName", { firstName }) : outreachWording.text("replyComposer.firstEmailToFirstName", { firstName })}
         autoFocus={autoFocus && isReply}
         fillsDialog
         onExpandChange={onExpandChange}
@@ -436,12 +444,12 @@ function OpenComposer({
         header={
           <>
             <div className="flex items-center gap-2 border-b border-u-border py-2 text-note">
-              <span className="w-14 flex-none text-u-text3">To</span>
+              <span className="w-14 flex-none text-u-text3">{outreachWording.text("replyComposer.to")}</span>
               {emails.length === 1 ? (
                 <span className="min-w-0 truncate font-mono text-u-text2">{toAddress}</span>
               ) : (
                 <Select
-                  aria-label="To"
+                  aria-label={outreachWording.text("replyComposer.to")}
                   value={toAddress}
                   onChange={(event) => setChosenAddress(event.target.value)}
                   className="min-w-0 flex-1 py-1 font-mono text-note"
@@ -449,7 +457,7 @@ function OpenComposer({
                   {emails.map((address, index) => (
                     <option key={address} value={address}>
                       {address}
-                      {index === 0 ? " · primary" : ""}
+                      {index === 0 ? ` · ${outreachWording.text("common.primary")}` : ""}
                     </option>
                   ))}
                 </Select>
@@ -457,14 +465,14 @@ function OpenComposer({
             </div>
             {isReply ? (
               <div className="flex items-center gap-2 border-b border-u-border py-2 text-note">
-                <span className="w-14 flex-none text-u-text3">Subject</span>
+                <span className="w-14 flex-none text-u-text3">{outreachWording.text("replyComposer.subject")}</span>
                 <span className="min-w-0 truncate text-u-text2">{replySubject}</span>
               </div>
             ) : (
               <div className="flex items-center gap-2 border-b border-u-border py-2 text-note">
                 {/* Not wrapped round the field: a label names the first control inside it, and the chips come first. */}
                 <label htmlFor={subjectId} className="w-14 flex-none text-u-text3">
-                  Subject
+                  {outreachWording.text("replyComposer.subject")}
                 </label>
                 <span className="relative flex min-w-0 flex-1 items-center">
                   {/* The words in the field stay the variables; this reads them as the executive's values until the field is
@@ -517,7 +525,7 @@ function OpenComposer({
                   <input
                     id={subjectId}
                     ref={subjectRef}
-                    aria-label="Subject"
+                    aria-label={outreachWording.text("replyComposer.subject")}
                     autoFocus={autoFocus}
                     onFocus={() => {
                       setLastField("subject");
@@ -531,7 +539,7 @@ function OpenComposer({
                       "min-w-0 flex-1 bg-transparent text-u-text outline-none placeholder:text-u-text3",
                       subjectPieces && !isSubjectFocused && "text-transparent",
                     )}
-                    placeholder="What the email is about"
+                    placeholder={outreachWording.text("replyComposer.whatTheEmailIsAbout")}
                   />
                 </span>
               </div>
@@ -548,7 +556,7 @@ function OpenComposer({
                 open={heldSend !== null}
                 fullName={fullName}
                 approach={recentApproach}
-                confirmLabel={heldSend?.at ? "Schedule anyway" : "Send anyway"}
+                confirmLabel={heldSend?.at ? outreachWording.text("replyComposer.scheduleAnyway") : outreachWording.text("replyComposer.sendAnyway")}
                 canConfirm={canSend}
                 onClose={() => setHeldSend(null)}
                 onConfirm={() => {
@@ -593,7 +601,7 @@ function OpenComposer({
               />
               {runningSequenceId && (
                 <Button variant="ghost" size="xs" loading={insertFollowUp.isPending} onClick={() => insertFollowUp.mutate()}>
-                  Insert follow-up
+                  {outreachWording.text("replyComposer.insertFollowUp")}
                 </Button>
               )}
               <VariableMenu
@@ -617,7 +625,7 @@ function OpenComposer({
                   loading={send.isPending && send.variables === null}
                   onClick={() => requestSend(null)}
                 >
-                  Send now
+                  {outreachWording.text("common.sendNow")}
                 </Button>
               </div>
               </div>
@@ -710,12 +718,12 @@ function unsendableVariablesOf(
 ): UnsendableVariable[] {
   const unknown = unknownIn(text, vocabulary).map((name) => ({
     name,
-    text: `{{${name}}} isn't a variable Uncava fills`,
+    text: outreachWording.text("replyComposer.notAVariable", { token: `{{${name}}}` }),
     kind: "unknown" as const,
   }));
   const blank = (tokens ? unfilledIn(text, tokens) : []).map((name) => ({
     name,
-    text: `{{${name}}} has nothing on file`,
+    text: outreachWording.text("replyComposer.nothingOnFile", { token: `{{${name}}}` }),
     kind: "blank" as const,
   }));
   return [...unknown, ...blank];
@@ -756,14 +764,18 @@ function SchedulePicker({
       hasPopup="dialog"
       disabled={disabled || pending}
       triggerClassName="rounded-u-control border border-u-border-strong bg-u-surface px-3.5 py-1.5 text-note font-medium text-u-text2 hover:text-u-text disabled:opacity-50"
-      trigger={() => (pending ? "Scheduling…" : "Schedule")}
+      trigger={() => (pending ? outreachWording.text("replyComposer.scheduling") : outreachWording.text("replyComposer.schedule"))}
     >
       {(close) => (
         <div className="flex flex-col gap-2.5 p-3.5">
-          <div className="text-meta text-u-text3">Send at, {timeZone.replace(/_/g, " ")} time</div>
+          <div className="text-meta text-u-text3">
+            {outreachWording.text("replyComposer.sendAtTimeZoneTime", {
+              timeZone: timeZone.replace(/_/g, " "),
+            })}
+          </div>
           <div className="flex gap-2">
-            <DateInput value={date} onChange={setDate} min={wallClockOf(now, timeZone).date} max={latest} ariaLabel="Send on" />
-            <Select aria-label="Send at" value={time} onChange={(event) => setTime(event.target.value)}>
+            <DateInput value={date} onChange={setDate} min={wallClockOf(now, timeZone).date} max={latest} ariaLabel={outreachWording.text("replyComposer.sendOn")} />
+            <Select aria-label={outreachWording.text("replyComposer.sendAt")} value={time} onChange={(event) => setTime(event.target.value)}>
               {HALF_HOURS.map((halfHour) => (
                 <option key={halfHour} value={halfHour}>
                   {formatClock(halfHour)}
@@ -780,7 +792,7 @@ function SchedulePicker({
               onSchedule(at);
             }}
           >
-            {problem ?? `Schedule for ${whenLabelOf(at!, timeZone)}`}
+            {problem ?? outreachWording.text("replyComposer.scheduleForWhenLabel", { whenLabel: whenLabelOf(at!, timeZone) })}
           </Button>
         </div>
       )}
@@ -822,7 +834,7 @@ function LockedComposer({
   connector: MailboxConnect;
 }) {
   return (
-    <section aria-label="Reply">
+    <section aria-label={outreachWording.text("replyComposer.reply")}>
       <div className="flex flex-wrap items-center gap-3 rounded-u-chip border border-dashed border-u-border-strong bg-u-raised px-4 py-3 text-body text-u-text2">
         <span className="min-w-0 flex-1 basis-60">{lockedSentenceOf(reason, mailbox)}</span>
         {reason.kind === "mailbox" && mailbox.kind === "none" &&
@@ -836,7 +848,9 @@ function LockedComposer({
               onClick={() => connector.connect(provider)}
             >
               <MailboxProviderMark provider={provider} size={13} />
-              Connect {providerLabel(provider)}
+              {outreachWording.text("common.connectProviderLabel", {
+                providerLabel: providerLabel(provider),
+              })}
             </Button>
           ))}
         {reason.kind === "mailbox" && mailbox.kind === "error" && (
@@ -846,7 +860,7 @@ function LockedComposer({
             loading={connector.connectingProvider === mailbox.connection.provider}
             onClick={() => connector.connect(mailbox.connection.provider)}
           >
-            Reconnect
+            {outreachWording.text("replyComposer.reconnect")}
           </Button>
         )}
       </div>
@@ -865,7 +879,7 @@ function lockedSentenceOf(reason: LockReason, mailbox: MailboxState): string {
         case "unavailable":
           return outreachWording.text("replyComposer.outreachEmailIsntSwitchedOn");
         case "loading":
-          return "Checking your mailbox…";
+          return outreachWording.text("replyComposer.checkingYourMailbox");
         default:
           return outreachWording.text("replyComposer.yourMailboxCouldntBeRead");
       }

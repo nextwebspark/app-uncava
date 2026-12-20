@@ -3,6 +3,7 @@ import { Button } from "../../../components/ui";
 import { cn } from "../../../lib/cn";
 import type { TaskResponse } from "../../tasks/api/types";
 import { dueChipOf } from "../lib/conversationVocabulary";
+import { outreachWording } from "../wording";
 
 /**
  * "Required next action" over the conversation: the executive's task the queue put them in for — a reply to write, a
@@ -27,7 +28,7 @@ export function NextActionStrip({
       <div className="flex items-center gap-2">
         <span className="inline-flex items-center gap-1.5 text-meta font-semibold text-u-accent">
           <Icon d={ICONS.arrowLeft} size={12} />
-          Required next action
+          {outreachWording.text("nextActionStrip.requiredNextAction")}
         </span>
         {due && (
           <span className={cn("ms-auto font-mono text-eyebrow", due.isLate ? "text-u-offlimits" : "text-u-text3")}>
@@ -38,10 +39,10 @@ export function NextActionStrip({
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span className="min-w-0 flex-1 text-body text-u-text">{task.title}</span>
         <button type="button" className="text-note text-u-accent hover:underline" onClick={onOpenTasks}>
-          {otherOpenCount > 0 ? `${otherOpenCount} more open` : "Tasks"}
+          {otherOpenCount > 0 ? outreachWording.text("nextActionStrip.otherOpenCountMoreOpen", { otherOpenCount }) : outreachWording.text("nextActionStrip.tasks")}
         </button>
         <Button variant="secondary" size="xs" loading={isCompleting} onClick={onComplete}>
-          Mark handled
+          {outreachWording.text("nextActionStrip.markHandled")}
         </Button>
       </div>
     </div>

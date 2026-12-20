@@ -6,6 +6,7 @@ import { tokenNameOf, type SequenceTokenOption } from "../lib/sequenceTokens";
 import { chipOf, VARIABLE_LABELS } from "../lib/variableChips";
 import { outreachWording } from "../wording";
 
+/** @untranslated Each variable's group, a token the menu reads. */
 const GROUP_OF: Record<string, "person" | "position" | "you"> = {
   firstName: "person",
   currentTitle: "person",
@@ -36,8 +37,8 @@ export function VariableMenu({
 }) {
   return (
     <Popover
-      label="Insert a variable"
-      title="Insert a variable"
+      label={outreachWording.text("common.insertAVariable")}
+      title={outreachWording.text("common.insertAVariable")}
       align="left"
       placement="auto"
       width={340}
@@ -49,7 +50,7 @@ export function VariableMenu({
           <span aria-hidden className="font-mono text-note font-semibold tracking-tighter">
             {"{ }"}
           </span>
-          Variable
+          {outreachWording.text("variableMenu.variable")}
         </>
       )}
     >
@@ -101,8 +102,8 @@ export function VariableList({
   });
   const groups = [
     { label: forWhom, items: shown.filter((option) => GROUP_OF[tokenNameOf(option)] === "person") },
-    { label: "This position", items: shown.filter((option) => GROUP_OF[tokenNameOf(option)] === "position") },
-    { label: "You", items: shown.filter((option) => GROUP_OF[tokenNameOf(option)] === "you") },
+    { label: outreachWording.text("variableMenu.thisPosition"), items: shown.filter((option) => GROUP_OF[tokenNameOf(option)] === "position") },
+    { label: outreachWording.text("variableMenu.you"), items: shown.filter((option) => GROUP_OF[tokenNameOf(option)] === "you") },
   ].filter((group) => group.items.length > 0);
 
   return (
@@ -111,8 +112,8 @@ export function VariableList({
         autoFocus
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Find a variable"
-        aria-label="Find a variable"
+        placeholder={outreachWording.text("variableMenu.findAVariable")}
+        aria-label={outreachWording.text("variableMenu.findAVariable")}
         className="m-1 rounded-u-control border border-u-border bg-u-raised px-2.5 py-1.5 text-note text-u-text outline-none focus:border-u-accent"
       />
       {groups.length === 0 && <p className="p-2 text-note text-u-text3">
@@ -120,7 +121,7 @@ export function VariableList({
           query: query.trim(),
         })}
       </p>}
-      <div ref={listRef} role="menu" aria-label="Insert a variable">
+      <div ref={listRef} role="menu" aria-label={outreachWording.text("common.insertAVariable")}>
       {groups.map((group) => (
         <div key={group.label}>
           <p className="px-2 pb-1 pt-2 type-micro-label text-u-text3">{group.label}</p>
@@ -144,7 +145,7 @@ export function VariableList({
                     tokens && !hasValue ? "text-u-offlimits" : "text-u-text3",
                   )}
                 >
-                  {tokens ? (hasValue ? chip.text : "Nothing on file") : ""}
+                  {tokens ? (hasValue ? chip.text : outreachWording.text("variableMenu.nothingOnFile")) : ""}
                 </span>
               </button>
             );

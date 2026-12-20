@@ -196,10 +196,9 @@ function LoadedConversation({
           )}
           {conversation.truncated && (
             <p className="mt-3 text-note text-u-text3">
-              Older history isn&rsquo;t shown here.{" "}
-              <button type="button" className="text-u-accent hover:underline" onClick={() => onOpenRecord("activity")}>
-                Open their record
-              </button>
+              {outreachWording.rich("conversationPane.olderHistoryIsntShownHere", {}, {
+                button: (chunks) => <button type="button" className="text-u-accent hover:underline" onClick={() => onOpenRecord("activity")}>{chunks}</button>,
+              })}
             </p>
           )}
           <div className="mt-5 xl:hidden">{details}</div>
@@ -229,7 +228,7 @@ function BackToQueue({ onBack }: { onBack: () => void }) {
       className="inline-flex items-center gap-1 self-start px-5 pt-3 text-note text-u-text3 hover:text-u-text2 lg:hidden"
     >
       <Icon d={ICONS.arrowLeft} size={13} />
-      Conversations
+      {outreachWording.text("conversationPane.conversations")}
     </button>
   );
 }

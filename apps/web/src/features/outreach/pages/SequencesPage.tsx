@@ -27,7 +27,7 @@ export function SequencesPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <h1 className="sr-only">Sequences</h1>
+      <h1 className="sr-only">{outreachWording.text("sequencesPage.sequences")}</h1>
       <OutreachHeader
         projectId={project.id}
         section="sequences"

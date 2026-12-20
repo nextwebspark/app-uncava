@@ -171,14 +171,14 @@ export function CallChangesDialog({
     });
   };
 
-  const title = answer?.title ?? "Recorded call";
+  const title = answer?.title ?? outreachWording.text("callChangesDialog.recordedCall");
   const subtitle = answer ? `${title} · ${meetingDayOf(answer.startsAt)}` : undefined;
 
   return (
     <Modal
       open
       onClose={onClose}
-      title="Changes from the call"
+      title={outreachWording.text("common.changesFromTheCall")}
       subtitle={subtitle}
       closeButton
       className="md:w-[760px]"
@@ -225,10 +225,9 @@ export function CallChangesDialog({
         <div className="pb-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-2">
             <p className="text-note text-u-text2">
-              <span className="font-semibold text-u-text">
-                {waiting.length === 1 ? "1 change" : `${waiting.length} changes`} found
-              </span>{" "}
-              · {toApply.length} selected
+              {outreachWording.rich("callChangesDialog.changesFoundSelected", { found: waiting.length, selected: toApply.length }, {
+                b: (chunks) => <span className="font-semibold text-u-text">{chunks}</span>,
+              })}
             </p>
             {offered.length > 1 && (
               <span className="flex gap-3.5 text-meta">
@@ -238,7 +237,7 @@ export function CallChangesDialog({
                   onClick={() => keepAll(true)}
                   className="font-medium text-u-accent hover:underline disabled:opacity-60"
                 >
-                  Select all
+                  {outreachWording.text("callChangesDialog.selectAll")}
                 </button>
                 <button
                   type="button"
@@ -246,12 +245,12 @@ export function CallChangesDialog({
                   onClick={() => keepAll(false)}
                   className="font-medium text-u-accent hover:underline disabled:opacity-60"
                 >
-                  None
+                  {outreachWording.text("callChangesDialog.none")}
                 </button>
               </span>
             )}
           </div>
-          <ul aria-label="Changes to apply">
+          <ul aria-label={outreachWording.text("callChangesDialog.changesToApply")}>
             {waiting.map((suggestion) => (
               <SuggestionRow
                 key={suggestion.id}
@@ -264,8 +263,10 @@ export function CallChangesDialog({
             ))}
           </ul>
           {decided.length > 0 && (
-            <section aria-label="Already reviewed" className="mt-5">
-              <h3 className="type-micro-label pb-1 font-mono text-u-text3">Already reviewed</h3>
+            <section aria-label={outreachWording.text("callChangesDialog.alreadyReviewed")} className="mt-5">
+              <h3 className="type-micro-label pb-1 font-mono text-u-text3">
+                {outreachWording.text("callChangesDialog.alreadyReviewed")}
+              </h3>
               <DecidedSuggestions suggestions={decided} />
             </section>
           )}
@@ -274,10 +275,9 @@ export function CallChangesDialog({
       {phase === "reviewed" && (
         <div className="pb-1">
           <p className="pb-2 text-subhead font-semibold">
-            {decided.filter((suggestion) => suggestion.status === "APPLIED").length} applied{" "}
-            <span className="font-normal text-u-text3">
-              · {decided.filter((suggestion) => suggestion.status === "SKIPPED").length} skipped
-            </span>
+            {outreachWording.rich("callChangesDialog.filterCountAppliedSpanFilterCount2Skipped", { filterCount: decided.filter((suggestion) => suggestion.status === "APPLIED").length, filterCount2: decided.filter((suggestion) => suggestion.status === "SKIPPED").length }, {
+              span: (chunks) => <span className="font-normal text-u-text3">{chunks}</span>,
+            })}
           </p>
           <DecidedSuggestions suggestions={decided} />
           <p className="mt-3 text-meta text-u-text3">
@@ -311,7 +311,7 @@ function ReadingTranscript() {
           aria-hidden="true"
           className="size-3.5 animate-spin rounded-full border-2 border-u-accent-ring border-t-u-accent"
         />
-        Reading the transcript…
+        {outreachWording.text("callChangesDialog.readingTheTranscript")}
       </p>
       <LinesSkeleton />
     </div>
@@ -338,7 +338,7 @@ function DialogFooter({
   if (phase === "loading") {
     return (
       <Button variant="secondary" onClick={onClose}>
-        Cancel
+        {outreachWording.text("callChangesDialog.cancel")}
       </Button>
     );
   }
@@ -346,14 +346,14 @@ function DialogFooter({
     return (
       <>
         <Button variant="secondary" onClick={onClose}>
-          Close
+          {outreachWording.text("callChangesDialog.close")}
         </Button>
-        {canRetry && <Button onClick={onRetry}>Try again</Button>}
+        {canRetry && <Button onClick={onRetry}>{outreachWording.text("common.tryAgain")}</Button>}
       </>
     );
   }
   if (phase === "empty") {
-    return <Button onClick={onClose}>Close</Button>;
+    return <Button onClick={onClose}>{outreachWording.text("callChangesDialog.close")}</Button>;
   }
   return (
     <div className="flex w-full items-center justify-end gap-2">
@@ -361,10 +361,10 @@ function DialogFooter({
         {outreachWording.text("callChangesDialog.nothingIsSavedUntilYou")}
       </span>
       <Button variant="secondary" disabled={pending} onClick={onClose}>
-        Not now
+        {outreachWording.text("callChangesDialog.notNow")}
       </Button>
       <Button loading={pending} onClick={onApply}>
-        {applying === 0 ? "Skip all" : applying === 1 ? "Apply 1 change" : `Apply ${applying} changes`}
+        {applying === 0 ? outreachWording.text("callChangesDialog.skipAll") : outreachWording.text("callChangesDialog.applying", { applying })}
       </Button>
     </div>
   );

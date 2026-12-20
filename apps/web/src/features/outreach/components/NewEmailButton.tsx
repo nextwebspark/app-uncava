@@ -35,7 +35,7 @@ export function NewEmailButton({
   mailbox,
   connector,
   onPick,
-  label = "New email",
+  label = outreachWording.text("newEmailButton.newEmail"),
   icon = ICONS.plus,
   triggerClassName = TOOLBAR_PRIMARY,
   collapsible = false,
@@ -122,17 +122,17 @@ function PersonPicker({ projectId, onPick }: { projectId: string; onPick: (recip
   return (
     <div className="flex flex-col gap-1.5">
       <label className="flex items-center gap-2 rounded-u-control border border-u-border bg-u-surface px-2.5 py-1.5">
-        <span className="flex-none text-note text-u-text3">To</span>
+        <span className="flex-none text-note text-u-text3">{outreachWording.text("newEmailButton.to")}</span>
         <input
           type="text"
           role="combobox"
           autoFocus
-          aria-label="Who are you writing to?"
+          aria-label={outreachWording.text("newEmailButton.whoAreYouWritingTo")}
           aria-expanded={shown.length > 0}
           aria-controls={listId}
           aria-activedescendant={shown[highlighted] ? `${listId}-${shown[highlighted].candidateId}` : undefined}
           aria-autocomplete="list"
-          placeholder="Name, title or company"
+          placeholder={outreachWording.text("newEmailButton.nameTitleOrCompany")}
           value={query}
           maxLength={100}
           onChange={(event) => {
@@ -157,8 +157,10 @@ function PersonPicker({ projectId, onPick }: { projectId: string; onPick: (recip
         </p>
       ) : (
         <>
-          {!typed && <p className="px-2 pt-1 type-micro-label text-u-text3">Recently added</p>}
-          <ul id={listId} role="listbox" aria-label="People on this position" className="flex flex-col">
+          {!typed && <p className="px-2 pt-1 type-micro-label text-u-text3">
+            {outreachWording.text("newEmailButton.recentlyAdded")}
+          </p>}
+          <ul id={listId} role="listbox" aria-label={outreachWording.text("newEmailButton.peopleOnThisPosition")} className="flex flex-col">
             {shown.map((row, index) => (
               <li
                 key={row.candidateId}

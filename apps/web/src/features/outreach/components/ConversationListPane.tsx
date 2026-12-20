@@ -7,15 +7,15 @@ import { QUEUE_GROUPS, queueTimeOf, TONE_DOT, toneOfGroup } from "../lib/convers
 import { outreachWording } from "../wording";
 
 const SCOPES = [
-  { value: "team", label: "Team" },
-  { value: "mine", label: "Mine" },
+  { value: "team", get label() { return outreachWording.text("conversationListPane.team"); } },
+  { value: "mine", get label() { return outreachWording.text("conversationListPane.mine"); } },
 ] as const;
 
 const FILTERS: readonly { view: ConversationView; label: string }[] = [
-  { view: "all", label: "All" },
-  { view: "needs", label: "To do" },
-  { view: "scheduled", label: "Scheduled" },
-  { view: "sent", label: "Sent" },
+  { view: "all", get label() { return outreachWording.text("conversationListPane.all"); } },
+  { view: "needs", get label() { return outreachWording.text("conversationListPane.toDo"); } },
+  { view: "scheduled", get label() { return outreachWording.text("conversationListPane.scheduled"); } },
+  { view: "sent", get label() { return outreachWording.text("conversationListPane.sent"); } },
 ];
 
 /**
@@ -44,13 +44,15 @@ export function ConversationListPane({
 }) {
   const rows = list.data?.rows ?? [];
   return (
-    <section aria-label="Conversations" className="flex min-h-0 flex-1 flex-col bg-u-bg">
+    <section aria-label={outreachWording.text("conversationListPane.conversations")} className="flex min-h-0 flex-1 flex-col bg-u-bg">
       <div className="flex items-center gap-2 px-4 pt-3">
-        <h2 className="text-body font-semibold text-u-text">Conversations</h2>
-        <SegmentedControl label="Whose" options={SCOPES} value={who} onChange={onWhoChange} className="ms-auto" />
+        <h2 className="text-body font-semibold text-u-text">
+          {outreachWording.text("conversationListPane.conversations")}
+        </h2>
+        <SegmentedControl label={outreachWording.text("conversationListPane.whose")} options={SCOPES} value={who} onChange={onWhoChange} className="ms-auto" />
       </div>
       <div className="flex flex-col gap-2.5 px-4 pb-3 pt-2.5">
-        <div role="group" aria-label="Show" className="flex flex-wrap gap-1.5">
+        <div role="group" aria-label={outreachWording.text("conversationListPane.show")} className="flex flex-wrap gap-1.5">
           {FILTERS.map((filter) => {
             const isOn = filter.view === view;
             const count = countOf(filter.view, list.data);

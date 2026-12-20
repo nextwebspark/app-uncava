@@ -5,7 +5,6 @@ import { useToast } from "../../../components/ui";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { cn } from "../../../lib/cn";
 import { codeOf, messageFor } from "../../../lib/errorCodes";
-import { countOf } from "../../../lib/format";
 import { CANDIDATES_KEY_PREFIX } from "../../candidates/api/candidatesApi";
 import * as poolApi from "../../candidates/api/poolApi";
 import type { CandidateEmail, CandidateStatus } from "../../candidates/api/types";
@@ -185,10 +184,10 @@ export function MeetingsSection({
       tense="upcoming"
       menu={menuOf(meeting, {
         options: offersNotetaker(meeting)
-          ? { label: "Notetaker & questions…", icon: ICONS.mic, onSelect: () => setPanelOf(meeting.id) }
+          ? { label: outreachWording.text("meetingsSection.notetakerQuestions"), icon: ICONS.mic, onSelect: () => setPanelOf(meeting.id) }
           : isRecordingCall(meeting)
             ? undefined
-            : { label: "Prepare questions…", icon: ICONS.checklist, onSelect: () => setPlanOf(meeting.id) },
+            : { label: outreachWording.text("meetingsSection.prepareQuestions"), icon: ICONS.checklist, onSelect: () => setPlanOf(meeting.id) },
         onReschedule: meeting.editable && canReschedule ? () => setRescheduling(meeting) : undefined,
         onCancel: meeting.editable && hasActiveMailbox ? () => setCancelling(meeting) : undefined,
       })}
@@ -199,7 +198,7 @@ export function MeetingsSection({
     menuOf(meeting, {
       options:
         offersNotetaker(meeting) && !hasCallEnded(recordingOf(meeting))
-          ? { label: "Notetaker…", icon: ICONS.mic, onSelect: () => setPanelOf(meeting.id) }
+          ? { label: outreachWording.text("meetingsSection.notetaker"), icon: ICONS.mic, onSelect: () => setPanelOf(meeting.id) }
           : undefined,
       onLogNotes: onLogMeeting ? () => onLogMeeting(meeting) : undefined,
       quiet: true,
@@ -280,9 +279,9 @@ export function MeetingsSection({
 
       <ConfirmDialog
         open={cancelling !== null}
-        title={`Cancel the call with ${fullName}?`}
-        confirmLabel="Cancel call"
-        cancelLabel="Keep call"
+        title={outreachWording.text("meetingsSection.cancelTheCallWithFullName", { fullName })}
+        confirmLabel={outreachWording.text("common.cancelCall")}
+        cancelLabel={outreachWording.text("meetingsSection.keepCall")}
         pending={cancel.isPending}
         onConfirm={() => cancelling && cancel.mutate(cancelling)}
         onClose={() => setCancelling(null)}
@@ -301,14 +300,14 @@ export function MeetingsSection({
 
   if (renderPast) {
     return (
-      <section aria-label="Calls and contact" className="flex flex-col gap-5 py-4">
+      <section aria-label={outreachWording.text("meetingsSection.callsAndContact")} className="flex flex-col gap-5 py-4">
         {actions?.(canBook ? () => setIsBooking(true) : null)}
         {meetings.isError && <p className="text-note text-u-text3">
           {outreachWording.text("meetingsSection.meetingsCouldntBeLoaded")}
         </p>}
         {upcoming.length > 0 && (
-          <div role="group" aria-label="Upcoming calls" data-outreach-part="meetings">
-            <div className="type-micro-label mb-1 text-u-text3">Upcoming</div>
+          <div role="group" aria-label={outreachWording.text("meetingsSection.upcomingCalls")} data-outreach-part="meetings">
+            <div className="type-micro-label mb-1 text-u-text3">{outreachWording.text("meetingsSection.upcoming")}</div>
             {upcoming.map(upcomingRowOf)}
           </div>
         )}
@@ -324,10 +323,10 @@ export function MeetingsSection({
   }
 
   return (
-    <section aria-label="Meetings" className="border-b border-u-border py-3.5">
+    <section aria-label={outreachWording.text("meetingsSection.meetings")} className="border-b border-u-border py-3.5">
       <div className="mb-2.5 flex items-center gap-2">
         <Icon d={ICONS.calendar} size={14} className="text-u-text3" />
-        <span className="text-[13px] font-semibold">Meetings</span>
+        <span className="text-[13px] font-semibold">{outreachWording.text("meetingsSection.meetings")}</span>
         {count > 0 && <span className="font-mono text-[11px] font-medium text-u-text3">{count}</span>}
         {canBook && (
           <button
@@ -336,7 +335,7 @@ export function MeetingsSection({
             className="ms-auto inline-flex items-center gap-1.5 rounded-[6px] border border-u-accent-solid bg-u-accent-solid px-[11px] py-[5px] text-[12px] font-semibold text-white hover:bg-u-accent-solid-hover"
           >
             <Icon d={ICONS.plus} size={12} />
-            Book a meeting
+            {outreachWording.text("common.bookAMeeting")}
           </button>
         )}
       </div>
@@ -356,7 +355,7 @@ export function MeetingsSection({
       {upcoming.length > 0 && (
         <>
           <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[.12em] text-u-text3">
-            Upcoming
+            {outreachWording.text("meetingsSection.upcoming")}
           </div>
           {upcoming.map(upcomingRowOf)}
         </>
@@ -365,7 +364,7 @@ export function MeetingsSection({
       {past.length > 0 && (
         <>
           <div className="mb-1 mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[.12em] text-u-text3">
-            Past
+            {outreachWording.text("meetingsSection.past")}
           </div>
           {shownPast.map((meeting) => (
             <MeetingRow
@@ -381,7 +380,7 @@ export function MeetingsSection({
               onClick={() => setShowsAllPast((shows) => !shows)}
               className="mt-0.5 rounded-u-control font-mono text-meta text-u-text3 hover:text-u-text focus-visible:outline-2 focus-visible:outline-u-accent"
             >
-              {showsAllPast ? "Show fewer" : `Show ${countOf(foldedPastCount, "earlier call")}`}
+              {showsAllPast ? outreachWording.text("meetingsSection.showFewer") : outreachWording.text("meetingsSection.showEarlierCalls", { count: foldedPastCount })}
             </button>
           )}
         </>
@@ -410,7 +409,7 @@ function MeetingRow({ meeting, tense, menu }: { meeting: Meeting; tense: "upcomi
         <MeetingDateTile startsAt={meeting.startsAt} tense={tense} />
         <span className="min-w-0 flex-1">
           <span className={cn("block text-[13px] font-medium", !isUpcoming && "text-u-text2")}>
-            {meeting.title ?? "Untitled"}
+            {meeting.title ?? outreachWording.text("meetingsSection.untitled")}
           </span>
           <span className="block font-mono text-[11.5px] text-u-text3">
             {when}
@@ -418,7 +417,7 @@ function MeetingRow({ meeting, tense, menu }: { meeting: Meeting; tense: "upcomi
           </span>
           {isUpcoming && meeting.viaLink && (
             <span className="mt-1 inline-flex rounded-[5px] bg-u-direct-tint px-[7px] py-px font-mono text-[10px] font-semibold text-u-direct">
-              Booked through your link
+              {outreachWording.text("meetingsSection.bookedThroughYourLink")}
             </span>
           )}
         </span>
@@ -431,7 +430,7 @@ function MeetingRow({ meeting, tense, menu }: { meeting: Meeting; tense: "upcomi
               className="inline-flex items-center gap-[5px] rounded-[6px] border border-u-border px-[9px] py-1 text-[11.5px] font-medium text-u-text2 hover:text-u-text"
             >
               <Icon d={ICONS.video} size={12} />
-              {meeting.videoProvider ?? "Join"}
+              {meeting.videoProvider ?? outreachWording.text("meetingsSection.join")}
             </a>
           )}
           {menu}

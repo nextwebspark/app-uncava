@@ -45,7 +45,7 @@ export function AttachButton({
         multiple
         hidden
         accept={DOCUMENT_ACCEPT}
-        aria-label="Attach a file from this computer"
+        aria-label={outreachWording.text("composerAttachments.attachAFileFromThis")}
         onChange={(event) => {
           const picked = Array.from(event.target.files ?? []);
           event.target.value = "";
@@ -62,7 +62,7 @@ export function AttachButton({
         trigger={() => (
           <>
             <Icon d={ICONS.paperclip} size={13} />
-            Attach
+            {outreachWording.text("composerAttachments.attach")}
           </>
         )}
       >
@@ -111,10 +111,12 @@ function AttachChoices({
   return (
     <div className="flex flex-col py-1.5">
       <h3 id="attach-their-documents" className="px-2 pb-1 pt-1.5 type-micro-label text-u-text3">
-        Their documents
+        {outreachWording.text("composerAttachments.theirDocuments")}
       </h3>
       {documents.isPending ? (
-        <p className="px-2 py-1.5 text-note text-u-text3">Reading their documents…</p>
+        <p className="px-2 py-1.5 text-note text-u-text3">
+          {outreachWording.text("composerAttachments.readingTheirDocuments")}
+        </p>
       ) : documents.isError ? (
         <p className="px-2 py-1.5 text-note text-u-text3">
           {outreachWording.text("composerAttachments.theirDocumentsCouldntBeRead")}
@@ -138,7 +140,7 @@ function AttachChoices({
                   <Icon d={ICONS.fileText} size={13} className="flex-none text-u-text3" />
                   <span className="min-w-0 flex-1 truncate">{document.title}</span>
                   <span className="flex-none font-mono text-meta text-u-text3">
-                    {attached ? "Attached" : formatBytes(version.sizeBytes)}
+                    {attached ? outreachWording.text("composerAttachments.attached") : formatBytes(version.sizeBytes)}
                   </span>
                 </button>
               </li>
@@ -153,7 +155,7 @@ function AttachChoices({
           onClick={onUpload}
         >
           <Icon d={ICONS.uploadCloud} size={13} className="flex-none text-u-text3" />
-          Upload from this computer
+          {outreachWording.text("composerAttachments.uploadFromThisComputer")}
         </button>
       </div>
     </div>
@@ -174,7 +176,7 @@ export function AttachmentChips({
   const problem = attachmentProblemOf(attachments, limits);
   return (
     <div className="mt-2">
-      <ul aria-label="Attachments" className="flex flex-wrap gap-1.5">
+      <ul aria-label={outreachWording.text("composerAttachments.attachments")} className="flex flex-wrap gap-1.5">
         {attachments.map((attachment) => (
           <li
             key={attachment.key}
@@ -185,7 +187,7 @@ export function AttachmentChips({
             <span className="flex-none font-mono text-meta text-u-text3">{formatBytes(attachment.sizeBytes)}</span>
             <button
               type="button"
-              aria-label={`Remove ${attachment.fileName}`}
+              aria-label={outreachWording.text("composerAttachments.removeFileName", { fileName: attachment.fileName })}
               className="flex-none rounded-u-control p-0.5 text-u-text3 hover:text-u-text"
               onClick={() => onChange(attachments.filter((held) => held.key !== attachment.key))}
             >
@@ -200,7 +202,10 @@ export function AttachmentChips({
         </p>
       ) : (
         <p className="mt-1 text-meta text-u-text3">
-          {formatBytes(totalBytesOf(attachments))} of {formatBytes(limits.maxTotalBytes)}
+          {outreachWording.text("composerAttachments.bytesOfBytes2", {
+            bytes: formatBytes(totalBytesOf(attachments)),
+            bytes2: formatBytes(limits.maxTotalBytes),
+          })}
         </p>
       )}
     </div>

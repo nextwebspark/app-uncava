@@ -9,6 +9,7 @@ import { useComposerDialog } from "../lib/useComposerDialog";
 import { useMailbox } from "../lib/useMailbox";
 import { useMailboxConnect } from "../lib/useMailboxConnect";
 import { ReplyComposer } from "./ReplyComposer";
+import { outreachWording } from "../wording";
 
 /**
  * One email to one executive, written where they were found: the Outreach page's own composer — a reply in their
@@ -39,7 +40,7 @@ export function EmailComposerDialog({
     <Modal
       open
       onClose={onClose}
-      title={`Email ${fullName}`}
+      title={outreachWording.text("common.emailFullName", { fullName })}
       closeButton
       {...dialog.modalProps}
       footer={
@@ -48,7 +49,7 @@ export function EmailComposerDialog({
           onClick={onClose}
           className="me-auto text-note font-medium text-u-accent hover:underline"
         >
-          Open their conversation
+          {outreachWording.text("emailComposerDialog.openTheirConversation")}
         </Link>
       }
     >

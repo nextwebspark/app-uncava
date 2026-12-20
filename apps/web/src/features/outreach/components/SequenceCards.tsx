@@ -32,7 +32,7 @@ export function SequenceCards({ projectId }: { projectId: string }) {
     return (
       <EmptyState
         icon={<Icon d={ICONS.outreach} size={22} />}
-        title="No sequences on this position yet"
+        title={outreachWording.text("sequenceCards.noSequencesOnThisPosition")}
         body={
           SHORTLIST_OFFERED
             ? outreachWording.text("sequenceCards.writeOneThenAddPeople")
@@ -40,14 +40,14 @@ export function SequenceCards({ projectId }: { projectId: string }) {
         }
       >
         <Link to={newSequencePath} className={buttonClassName("primary", "px-3.5 py-2 text-body")}>
-          Write your first sequence
+          {outreachWording.text("sequenceCards.writeYourFirstSequence")}
         </Link>
       </EmptyState>
     );
   }
   return (
     <section>
-      <h2 className="mb-2.5 type-label text-u-text3">Sequences</h2>
+      <h2 className="mb-2.5 type-label text-u-text3">{outreachWording.text("sequenceCards.sequences")}</h2>
       <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(300px,1fr))]">
         {sequences.data.map((sequence) => (
           <SequenceCard key={sequence.id} projectId={projectId} sequence={sequence} />
@@ -69,9 +69,17 @@ function SequenceCard({ projectId, sequence }: { projectId: string; sequence: Se
       </div>
       <div className="mt-1 font-mono text-meta text-u-text3">{sequenceMetaOf(sequence)}</div>
       <div className="mt-2.5 flex gap-4 font-mono text-note font-medium text-u-text2">
-        <span>{sequence.enrolledCount} enrolled</span>
-        <span>{sequence.sentCount} sent</span>
-        <span className="text-u-direct">{sequence.repliedCount} replied</span>
+        <span>
+          {outreachWording.text("sequenceCards.enrolledCountEnrolled", {
+            enrolledCount: sequence.enrolledCount,
+          })}
+        </span>
+        <span>{outreachWording.text("sequenceCards.sentCountSent", { sentCount: sequence.sentCount })}</span>
+        <span className="text-u-direct">
+          {outreachWording.text("sequenceCards.repliedCountReplied", {
+            repliedCount: sequence.repliedCount,
+          })}
+        </span>
       </div>
     </Link>
   );
@@ -79,9 +87,9 @@ function SequenceCard({ projectId, sequence }: { projectId: string; sequence: Se
 
 /** "3 steps · day 0, +3, +5 sending days · Mon–Fri, 08:00–18:00 · by Yara Haddad", as the mockup's card meta reads. */
 function sequenceMetaOf(sequence: Sequence): string {
-  const steps = `${sequence.steps.length} ${sequence.steps.length === 1 ? "step" : "steps"}`;
-  const days = sequence.steps.map((step, index) => (index === 0 ? "day 0" : `+${step.delayWorkingDays}`)).join(", ");
-  const timing = sequence.steps.length > 1 ? ` · ${days} sending days` : "";
+  const steps = outreachWording.text("sequenceCards.stepsCountStepsCount", { stepsCount: sequence.steps.length });
+  const days = sequence.steps.map((step, index) => (index === 0 ? outreachWording.text("sequenceCards.dayZero") : `+${step.delayWorkingDays}`)).join(", ");
+  const timing = sequence.steps.length > 1 ? ` · ${outreachWording.text("sequenceCards.sendingDays", { days })}` : "";
   const schedule = ` · ${scheduleLabelOf(sequence.schedule)}`;
-  return `${steps}${timing}${schedule}${sequence.createdByName ? ` · by ${sequence.createdByName}` : ""}`;
+  return `${steps}${timing}${schedule}${sequence.createdByName ? ` · ${outreachWording.text("sequenceCards.byName", { name: sequence.createdByName })}` : ""}`;
 }
