@@ -1064,7 +1064,7 @@ export const settingsWording = defineWording(
     "privacyRequests.openTheNextIsDue": {
       kind: "description",
       area: "Privacy requests",
-      text: "{openCount} open · the next is due {dueOn}.",
+      text: "{openCount, plural, other {# open}} · the next is due {dueOn}.",
     },
     "profileSchema.enterYourFullName": { kind: "error", area: "Profile schema", text: "Enter your full name" },
     "profileSchema.thatNameIsTooLong": { kind: "error", area: "Profile schema", text: "That name is too long" },
@@ -1129,7 +1129,7 @@ export const settingsWording = defineWording(
     "pipelineStagesPage.automationsArePausedTheStatuses": {
       kind: "description",
       area: "Pipeline stages page",
-      text: "{pausedAutomations} automations are paused: the statuses they move people to were retired.",
+      text: "{pausedAutomations, plural, =1 {An automation is paused: the status it moves people to was retired.} other {# automations are paused: the statuses they move people to were retired.}}",
     },
     "pipelineStagesPage.openAStageToSee": {
       kind: "description",
@@ -1402,7 +1402,7 @@ export const settingsWording = defineWording(
     "settingsSecurityPage.otherSessionsSignedOutToast": {
       kind: "toast",
       area: "Settings security page",
-      text: "{revoked} other sessions signed out",
+      text: "{revoked, plural, one {# other session} other {# other sessions}} signed out",
     },
     "settingsSecurityPage.passwordUpdatedToast": {
       kind: "toast",

@@ -12,7 +12,7 @@ export const workspaceWording = defineWording(
     "firmNameField.possibleMatchesBelowOptional": {
       kind: "description",
       area: "Firm name field",
-      text: "{count} possible matches below, optional",
+      text: "{count, plural, one {# possible match} other {# possible matches}} below, optional",
     },
     "firmNameField.isThisYouOptionalIt": {
       kind: "description",
@@ -110,7 +110,7 @@ export const workspaceWording = defineWording(
     "memberManagement.invitationsAreWaiting": {
       kind: "description",
       area: "Member management",
-      text: "{count} invitations are waiting to be accepted. An admin manages them.",
+      text: "{count, plural, one {# invitation is} other {# invitations are}} waiting to be accepted. An admin manages them.",
     },
     "invitationDelivery.theInvitationToAddressIsSavedToast": {
       kind: "toast",

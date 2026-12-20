@@ -859,7 +859,7 @@
       "page": "Assistant",
       "area": "Assistant changes card",
       "kind": "description",
-      "text": "Confirm {ticked} changes, made as you"
+      "text": "Confirm {ticked, plural, one {# change} other {# changes}}, made as you"
     },
     {
       "key": "assistant.assistantChangesCard.made",
@@ -1279,7 +1279,7 @@
       "page": "Assistant",
       "area": "Assistant turn view",
       "kind": "toast",
-      "text": "{made} changes made"
+      "text": "{made, plural, one {# change} other {# changes}} made"
     },
     {
       "key": "assistant.assistantTurnView.noChangeCouldBeMadeToast",
@@ -6347,7 +6347,7 @@
       "page": "Candidates",
       "area": "Ask consent by email dialog",
       "kind": "toast",
-      "text": "{sent} consent requests sent"
+      "text": "{sent, plural, one {# consent request} other {# consent requests}} sent"
     },
     {
       "key": "candidates.askConsentByEmailDialog.eachGetsOneEmailFrom",
@@ -9182,7 +9182,7 @@
       "page": "Candidates",
       "area": "Candidates page",
       "kind": "toast",
-      "text": "Exported {count} people as a CSV — recorded in the audit trail"
+      "text": "Exported {count, plural, one {# person} other {# people}} as a CSV — recorded in the audit trail"
     },
     {
       "key": "candidates.candidatesPage.exportedPersonAsACsvToast",
@@ -12332,7 +12332,7 @@
       "page": "Candidates",
       "area": "People view",
       "kind": "toast",
-      "text": "Refreshing research for {sent} people — profiles update in a minute or two"
+      "text": "Refreshing research for {sent, plural, one {# person} other {# people}} — profiles update in a minute or two"
     },
     {
       "key": "candidates.peopleView.selectEveryPersonShown",
@@ -14187,7 +14187,7 @@
       "page": "Candidates",
       "area": "Role picker",
       "kind": "description",
-      "text": "{hiddenCount} other positions aren't yours to record for."
+      "text": "{hiddenCount, plural, one {# other position isn't} other {# other positions aren't}} yours to record for."
     },
     {
       "key": "candidates.rolePicker.rolesTheyAgreedTo",
@@ -14306,7 +14306,7 @@
       "page": "Candidates",
       "area": "Send privacy notice dialog",
       "kind": "toast",
-      "text": "{sent} privacy notices sent"
+      "text": "{sent, plural, one {# privacy notice} other {# privacy notices}} sent"
     },
     {
       "key": "candidates.sendPrivacyNoticeDialog.sendAPrivacyNoticeTo",
@@ -14831,7 +14831,7 @@
       "page": "Candidates",
       "area": "Scorecard editor",
       "kind": "toast",
-      "text": "{count} decisions saved"
+      "text": "{count, plural, one {# decision} other {# decisions}} saved"
     },
     {
       "key": "candidates.useScorecardEditor.theAiFoundTooLittleToast",
@@ -16889,14 +16889,14 @@
       "page": "Companies",
       "area": "Stage page",
       "kind": "description",
-      "text": "From the {count} executives you ticked on the pipeline"
+      "text": "From {count, plural, =1 {the executive} other {the # executives}} you ticked on the pipeline"
     },
     {
       "key": "companies.triageStagePage.fromTheExecutivesYouTickedOnLabel",
       "page": "Companies",
       "area": "Stage page",
       "kind": "description",
-      "text": "From the {count} executives you ticked on {label}"
+      "text": "From {count, plural, =1 {the executive} other {the # executives}} you ticked on {label}"
     },
     {
       "key": "companies.triageStagePage.fromTheExecutiveYouTickedOn",
@@ -25527,7 +25527,7 @@
       "page": "Home",
       "area": "Needs attention",
       "kind": "empty-state",
-      "text": "Nothing is due today. {comingUp} tasks are coming up on My tasks."
+      "text": "Nothing is due today. {comingUp, plural, one {# task is} other {# tasks are}} coming up on My tasks."
     },
     {
       "key": "home.needsAttention.nothingNeedsYouYetTitle",
@@ -27417,7 +27417,7 @@
       "page": "Outreach",
       "area": "Call changes dialog",
       "kind": "toast",
-      "text": "{count} changes saved to {firstName}'s record"
+      "text": "{count, plural, one {# change} other {# changes}} saved to {firstName}'s record"
     },
     {
       "key": "outreach.callChangesDialog.changesToApply",
@@ -31827,7 +31827,7 @@
       "page": "Outreach",
       "area": "Reply composer",
       "kind": "error",
-      "text": "Fill in or remove {count} variables to send: {problems}."
+      "text": "Fill in or remove {count, plural, one {# variable} other {# variables}} to send: {problems}."
     },
     {
       "key": "outreach.replyComposer.firstEmailToFirstName",
@@ -34984,7 +34984,7 @@
       "page": "Positions",
       "area": "Position archive",
       "kind": "dialog",
-      "text": "{count} open tasks leave My tasks and notifications until it is restored."
+      "text": "{count, plural, one {# open task leaves} other {# open tasks leave}} My tasks and notifications until it is restored."
     },
     {
       "key": "positions.positionArchive.positionTitle",
@@ -35313,7 +35313,7 @@
       "page": "Positions",
       "area": "Project drawer",
       "kind": "banner",
-      "text": "The target is {daysRemaining} days away and {coveragePercent}% of the universe is mapped."
+      "text": "The target is {daysRemaining, plural, one {# day} other {# days}} away and {coveragePercent}% of the universe is mapped."
     },
     {
       "key": "positions.projectDrawer.universe",
@@ -35859,7 +35859,7 @@
       "page": "Positions",
       "area": "Team access page",
       "kind": "description",
-      "text": "Who works this mandate and what they can do · {count} members"
+      "text": "Who works this mandate and what they can do · {count, plural, one {# member} other {# members}}"
     },
     {
       "key": "positions.teamAccessPage.whoWorksThisMandateOneMember",
@@ -43006,7 +43006,7 @@
       "page": "Settings",
       "area": "Pipeline stages page",
       "kind": "description",
-      "text": "{pausedAutomations} automations are paused: the statuses they move people to were retired."
+      "text": "{pausedAutomations, plural, =1 {An automation is paused: the status it moves people to was retired.} other {# automations are paused: the statuses they move people to were retired.}}"
     },
     {
       "key": "settings.pipelineStagesPage.collapseAll",
@@ -43349,7 +43349,7 @@
       "page": "Settings",
       "area": "Privacy requests",
       "kind": "description",
-      "text": "{openCount} open · the next is due {dueOn}."
+      "text": "{openCount, plural, other {# open}} · the next is due {dueOn}."
     },
     {
       "key": "settings.privacyRequests.overdueByDays",
@@ -45288,7 +45288,7 @@
       "page": "Settings",
       "area": "Settings security page",
       "kind": "toast",
-      "text": "{revoked} other sessions signed out"
+      "text": "{revoked, plural, one {# other session} other {# other sessions}} signed out"
     },
     {
       "key": "settings.settingsSecurityPage.passwordTwoFactorAuthenticationAnd",
@@ -46612,6 +46612,20 @@
       "area": "Workspace persona card",
       "kind": "control",
       "text": "Save persona"
+    },
+    {
+      "key": "shared.currencies.allCurrencies",
+      "page": "Across the app",
+      "area": "Currencies",
+      "kind": "control",
+      "text": "All currencies"
+    },
+    {
+      "key": "shared.currencies.suggested",
+      "page": "Across the app",
+      "area": "Currencies",
+      "kind": "control",
+      "text": "Suggested"
     },
     {
       "key": "shared.format.overdueClock",
@@ -53856,7 +53870,7 @@
       "page": "Templates",
       "area": "Import templates dialog",
       "kind": "toast",
-      "text": "Imported {written} templates"
+      "text": "Imported {written, plural, one {# template} other {# templates}}"
     },
     {
       "key": "templates.importTemplatesDialog.importedTemplateToast",
@@ -55305,35 +55319,35 @@
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "control",
-      "text": "Clear {noun}"
+      "text": "Clear {kind, select, sectors {sector} countries {country} other {workspace}}"
     },
     {
       "key": "ui.facetCombobox.hideNoun",
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "control",
-      "text": "Hide {noun}"
+      "text": "Hide {kind, select, sectors {sectors} countries {countries} other {workspaces}}"
     },
     {
       "key": "ui.facetCombobox.noNounMatchThat",
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "description",
-      "text": "No {noun} match that."
+      "text": "No {kind, select, sectors {sectors} countries {countries} other {workspaces}} match that."
     },
     {
       "key": "ui.facetCombobox.searchNoun",
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "control",
-      "text": "Search {noun}…"
+      "text": "Search {kind, select, sectors {sectors} countries {countries} other {workspaces}}…"
     },
     {
       "key": "ui.facetCombobox.showNoun",
       "page": "Shared controls",
       "area": "Facet combobox",
       "kind": "control",
-      "text": "Show {noun}"
+      "text": "Show {kind, select, sectors {sectors} countries {countries} other {workspaces}}"
     },
     {
       "key": "ui.filterAccordion.clearLabel",
@@ -55599,7 +55613,7 @@
       "page": "Shared controls",
       "area": "Selection action bar",
       "kind": "control",
-      "text": "{count, plural, one {{count} {noun}} other {{count} {plural}}} selected"
+      "text": "{kind, select, people {{count, plural, one {# person} other {# people}}} other {{count, plural, one {# company} other {# companies}}}} selected"
     },
     {
       "key": "ui.selectionActionBar.countSelected",
@@ -55844,7 +55858,7 @@
       "page": "Business units",
       "area": "Client archive",
       "kind": "dialog",
-      "text": "{count} positions here are still open. Each one's lead archives it first:"
+      "text": "{count, plural, one {# position here is} other {# positions here are}} still open. Each one's lead archives it first:"
     },
     {
       "key": "units.clientArchive.restoredToast",
@@ -57090,7 +57104,7 @@
       "page": "Workspace",
       "area": "Firm name field",
       "kind": "description",
-      "text": "{count} possible matches below, optional"
+      "text": "{count, plural, one {# possible match} other {# possible matches}} below, optional"
     },
     {
       "key": "workspace.firmNameField.useCompanyName",
@@ -57272,7 +57286,7 @@
       "page": "Workspace",
       "area": "Member management",
       "kind": "description",
-      "text": "{count} invitations are waiting to be accepted. An admin manages them."
+      "text": "{count, plural, one {# invitation is} other {# invitations are}} waiting to be accepted. An admin manages them."
     },
     {
       "key": "workspace.memberManagement.leave",

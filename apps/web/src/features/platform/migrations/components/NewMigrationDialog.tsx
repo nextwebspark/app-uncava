@@ -90,7 +90,7 @@ export function NewMigrationDialog({
           render={({ field }) => (
             <FacetCombobox
               listId="migration-firm"
-              noun="workspaces"
+              kind="workspaces"
               value={field.value}
               options={firmOptions}
               invalid={!!errors.firmWorkspaceId}

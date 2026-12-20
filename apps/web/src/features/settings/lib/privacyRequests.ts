@@ -39,9 +39,7 @@ export function howLine(request: PrivacyRequest): string {
 export function openSummary(requests: readonly PrivacyRequest[]): string {
   if (requests.length === 0) return settingsWording.text("privacyRequests.noOpenRequests");
   const dueOn = formatDate(requests[0].dueOn);
-  return requests.length === 1
-    ? settingsWording.text("privacyRequests.oneOpenTheNextIsDue", { dueOn })
-    : settingsWording.text("privacyRequests.openTheNextIsDue", { openCount: requests.length, dueOn });
+  return settingsWording.text("privacyRequests.openTheNextIsDue", { openCount: requests.length, dueOn });
 }
 
 /** The card's flag: overdue ones first, else those due this week; none when nothing is pressing. */

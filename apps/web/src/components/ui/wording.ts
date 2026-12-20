@@ -57,11 +57,31 @@ export const uiWording = defineWording(
       text: "{title} moved to column {position} of {total}",
     },
     "dateInput.selectDate": { kind: "control", area: "Date input", text: "Select date" },
-    "facetCombobox.searchNoun": { kind: "control", area: "Facet combobox", text: "Search {noun}…" },
-    "facetCombobox.clearNoun": { kind: "control", area: "Facet combobox", text: "Clear {noun}" },
-    "facetCombobox.hideNoun": { kind: "control", area: "Facet combobox", text: "Hide {noun}" },
-    "facetCombobox.showNoun": { kind: "control", area: "Facet combobox", text: "Show {noun}" },
-    "facetCombobox.noNounMatchThat": { kind: "description", area: "Facet combobox", text: "No {noun} match that." },
+    "facetCombobox.searchNoun": {
+      kind: "control",
+      area: "Facet combobox",
+      text: "Search {kind, select, sectors {sectors} countries {countries} other {workspaces}}…",
+    },
+    "facetCombobox.clearNoun": {
+      kind: "control",
+      area: "Facet combobox",
+      text: "Clear {kind, select, sectors {sector} countries {country} other {workspace}}",
+    },
+    "facetCombobox.hideNoun": {
+      kind: "control",
+      area: "Facet combobox",
+      text: "Hide {kind, select, sectors {sectors} countries {countries} other {workspaces}}",
+    },
+    "facetCombobox.showNoun": {
+      kind: "control",
+      area: "Facet combobox",
+      text: "Show {kind, select, sectors {sectors} countries {countries} other {workspaces}}",
+    },
+    "facetCombobox.noNounMatchThat": {
+      kind: "description",
+      area: "Facet combobox",
+      text: "No {kind, select, sectors {sectors} countries {countries} other {workspaces}} match that.",
+    },
     "filterAccordion.clearLabel": { kind: "control", area: "Filter accordion", text: "Clear {label}" },
     "filterAccordion.reset": { kind: "control", area: "Filter accordion", text: "Reset" },
     "filterRail.hideLabel": { kind: "control", area: "Filter rail", text: "Hide {label}" },
@@ -100,7 +120,7 @@ export const uiWording = defineWording(
     "selectionActionBar.countNounsSelected": {
       kind: "control",
       area: "Selection action bar",
-      text: "{count, plural, one {{count} {noun}} other {{count} {plural}}} selected",
+      text: "{kind, select, people {{count, plural, one {# person} other {# people}}} other {{count, plural, one {# company} other {# companies}}}} selected",
     },
     "selectionActionBar.clearSelectionEsc": {
       kind: "control",

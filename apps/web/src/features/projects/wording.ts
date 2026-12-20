@@ -160,7 +160,7 @@ export const positionsWording = defineWording(
     "projectDrawer.theTargetIsDaysAway": {
       kind: "banner",
       area: "Project drawer",
-      text: "The target is {daysRemaining} days away and {coveragePercent}% of the universe is mapped.",
+      text: "The target is {daysRemaining, plural, one {# day} other {# days}} away and {coveragePercent}% of the universe is mapped.",
     },
     "projectDrawer.activityCouldNotBeLoaded": {
       kind: "error",
@@ -251,7 +251,7 @@ export const positionsWording = defineWording(
     "teamAccessPage.whoWorksThisMandateMembers": {
       kind: "description",
       area: "Team access page",
-      text: "Who works this mandate and what they can do · {count} members",
+      text: "Who works this mandate and what they can do · {count, plural, one {# member} other {# members}}",
     },
     "teamAccessPage.aMandateAlwaysKeepsAt": {
       kind: "description",
@@ -318,7 +318,7 @@ export const positionsWording = defineWording(
     "positionArchive.openTasksLeave": {
       kind: "dialog",
       area: "Position archive",
-      text: "{count} open tasks leave My tasks and notifications until it is restored.",
+      text: "{count, plural, one {# open task leaves} other {# open tasks leave}} My tasks and notifications until it is restored.",
     },
     "projectDrawer.noRecentActivity": { kind: "empty-state", area: "Project drawer", text: "No recent activity" },
     "addTeamMemberModal.addedAsLeadToast": {

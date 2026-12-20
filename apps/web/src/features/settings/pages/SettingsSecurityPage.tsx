@@ -68,9 +68,7 @@ export function SettingsSecurityPage() {
     mutationFn: () => authApi.revokeOtherSessions(),
     onSuccess: async ({ revoked }) => {
       await refreshSessions();
-      toast(revoked === 1
-        ? settingsWording.text("settingsSecurityPage.otherSessionSignedOutToast")
-        : settingsWording.text("settingsSecurityPage.otherSessionsSignedOutToast", {
+      toast(settingsWording.text("settingsSecurityPage.otherSessionsSignedOutToast", {
           revoked,
         }));
     },

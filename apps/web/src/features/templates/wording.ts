@@ -27,7 +27,7 @@ export const templatesWording = defineWording(
     "importTemplatesDialog.importedTemplatesToast": {
       kind: "toast",
       area: "Import templates dialog",
-      text: "Imported {written} templates",
+      text: "Imported {written, plural, one {# template} other {# templates}}",
     },
     "importTemplatesDialog.aiPromptCopiedPasteItToast": {
       kind: "toast",

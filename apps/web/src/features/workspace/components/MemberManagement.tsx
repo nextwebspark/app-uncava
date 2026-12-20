@@ -188,9 +188,7 @@ export function PendingInvitations({ canManage }: { canManage: boolean }) {
     if (count === 0) return null;
     return (
       <p className="mt-5 text-note text-u-text3">
-        {count === 1
-          ? workspaceWording.text("memberManagement.oneInvitationIsWaiting")
-          : workspaceWording.text("memberManagement.invitationsAreWaiting", { count })}
+        {workspaceWording.text("memberManagement.invitationsAreWaiting", { count })}
       </p>
     );
   }

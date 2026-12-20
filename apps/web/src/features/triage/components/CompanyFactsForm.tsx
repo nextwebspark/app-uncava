@@ -175,7 +175,7 @@ export function CompanyFactsForm({
               name="industry"
               control={control}
               listId="company-sector"
-              noun={companiesWording.text("companyFactsForm.sectors")}
+              kind="sectors"
               options={industries}
               unavailable={facets.isError}
               placeholder={companiesWording.text("companyFactsForm.industrialManufacturing")}
@@ -256,7 +256,7 @@ function VocabularyField({
   name,
   control,
   listId,
-  noun,
+  kind,
   options,
   unavailable,
   placeholder,
@@ -264,7 +264,7 @@ function VocabularyField({
   name: "industry";
   control: Control<CompanyFactsValues, unknown, ParsedCompanyFacts>;
   listId: string;
-  noun: string;
+  kind: "sectors";
   options: readonly FacetOption[];
   unavailable: boolean;
   placeholder: string;
@@ -279,7 +279,7 @@ function VocabularyField({
         ) : (
           <FacetCombobox
             listId={listId}
-            noun={noun}
+            kind={kind}
             value={field.value}
             options={options}
             onChange={field.onChange}

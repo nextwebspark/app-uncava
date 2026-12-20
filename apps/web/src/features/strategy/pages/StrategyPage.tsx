@@ -459,8 +459,7 @@ function StrategyEditor({ toggle }: { toggle: ReactNode }) {
           {selectedIds.length > 0 && (
             <SelectionActionBar
               count={selectedIds.length}
-              noun={strategyWording.text("strategyPage.company")}
-              plural={strategyWording.text("strategyPage.companies")}
+              kind="companies"
               onClear={clearSelection}
             >
               {OFFERED_TRIAGE_STAGES.map((stage) => (

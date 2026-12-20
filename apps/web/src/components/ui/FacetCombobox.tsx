@@ -58,7 +58,7 @@ const LIST_CLASS: Record<FacetComboboxVariant, { list: string; active: string; c
 
 export function FacetCombobox({
   listId,
-  noun,
+  kind,
   value,
   options,
   allowFreeText,
@@ -69,7 +69,8 @@ export function FacetCombobox({
 }: {
   listId: string;
   /** Plural, lower-case — it names the input, its placeholder and the clear button. */
-  noun: string;
+  /** What it lists; its words choose by it. @untranslated A select key. */
+  kind: "sectors" | "countries" | "workspaces";
   /** The chosen wire value, or "" for nothing recorded. */
   value: string;
   /** The counted facets and the fixed country list are both offered here, so counts are not read. */
@@ -80,7 +81,7 @@ export function FacetCombobox({
    */
   allowFreeText?: boolean;
   invalid?: boolean;
-  /** Replaces the generic "Search {noun}…" where a form has a better example to give. */
+  /** Replaces the generic search placeholder where a form has a better example to give. */
   placeholder?: string;
   variant?: FacetComboboxVariant;
   onChange: (value: string) => void;
@@ -125,7 +126,7 @@ export function FacetCombobox({
           aria-autocomplete="list"
           aria-activedescendant={showList ? `${listId}-${list.active}` : undefined}
           value={shown}
-          placeholder={placeholder ?? uiWording.text("facetCombobox.searchNoun", { noun })}
+          placeholder={placeholder ?? uiWording.text("facetCombobox.searchNoun", { kind })}
           onChange={(event) => {
             setQuery(event.target.value);
             list.setActive(0);
@@ -166,7 +167,7 @@ export function FacetCombobox({
         {value !== "" && (
           <button
             type="button"
-            aria-label={uiWording.text("facetCombobox.clearNoun", { noun: noun.replace(/ies$/, "y").replace(/s$/, "") })}
+            aria-label={uiWording.text("facetCombobox.clearNoun", { kind })}
             onMouseDown={(event) => {
               event.preventDefault();
               list.cancelBlur();
@@ -181,8 +182,8 @@ export function FacetCombobox({
         <button
           type="button"
           aria-label={list.open
-            ? uiWording.text("facetCombobox.hideNoun", { noun })
-            : uiWording.text("facetCombobox.showNoun", { noun })}
+            ? uiWording.text("facetCombobox.hideNoun", { kind })
+            : uiWording.text("facetCombobox.showNoun", { kind })}
           // Toggled on mousedown: a click blurs the input first, and that timer would close the list
           // a beat after this reopened it.
           onMouseDown={(event) => {
@@ -234,7 +235,7 @@ export function FacetCombobox({
           aria-live="polite"
           className={cn("absolute z-20 mt-1 w-full", LIST_CLASS[variant].empty)}
         >
-          {uiWording.text("facetCombobox.noNounMatchThat", { noun: noun ?? "" })}
+          {uiWording.text("facetCombobox.noNounMatchThat", { kind })}
         </div>
       )}
     </div>

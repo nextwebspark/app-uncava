@@ -87,11 +87,7 @@ export function FirmNameField({
 
       <p role="status" className="sr-only">
         {suggestions.length > 0
-          ? suggestions.length === 1
-            ? workspaceWording.text("firmNameField.possibleMatchBelowOptional", {
-              count: suggestions.length,
-            })
-            : workspaceWording.text("firmNameField.possibleMatchesBelowOptional", {
+          ? workspaceWording.text("firmNameField.possibleMatchesBelowOptional", {
               count: suggestions.length,
             })
           : ""}

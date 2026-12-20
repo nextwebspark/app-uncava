@@ -702,9 +702,7 @@ function unsendableLineOf(problems: readonly UnsendableVariable[], firstName: st
       });
   }
   const listed = problems.map((problem) => problem.text).join("; ");
-  return problems.length === 1
-    ? outreachWording.text("replyComposer.fillInOrRemoveOneVariable", { problems: listed })
-    : outreachWording.text("replyComposer.fillInOrRemoveVariables", { count: problems.length, problems: listed });
+  return outreachWording.text("replyComposer.fillInOrRemoveVariables", { count: problems.length, problems: listed });
 }
 
 /**

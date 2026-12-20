@@ -158,9 +158,7 @@ export function NeedsAttention({
             title={homeWording.text("needsAttention.youreAllCaughtUpTitle")}
             body={
               comingUp > 0
-                ? comingUp === 1
-                  ? homeWording.text("needsAttention.nothingIsDueTodayOneTask")
-                  : homeWording.text("needsAttention.nothingIsDueTodayTasks", { comingUp })
+                ? homeWording.text("needsAttention.nothingIsDueTodayTasks", { comingUp })
                 : homeWording.text("needsAttention.repliesFollowUpsAndTasks")
             }
             action={

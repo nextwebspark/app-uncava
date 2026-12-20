@@ -97,9 +97,7 @@ export function PipelineStagesPage() {
           className="mb-4 flex flex-wrap items-center gap-2 rounded-u-control border border-u-signal/40 bg-u-signal-tint px-3 py-2 text-note text-u-text"
         >
           <Icon d={ICONS.warning} size={13} className="text-u-signal" />
-          {pausedAutomations === 1
-            ? settingsWording.text("pipelineStagesPage.anAutomationIsPausedThe")
-            : settingsWording.text("pipelineStagesPage.automationsArePausedTheStatuses", { pausedAutomations })}
+          {settingsWording.text("pipelineStagesPage.automationsArePausedTheStatuses", { pausedAutomations })}
           <a href={`#${AUTOMATION_CARD_ID}`} className="font-medium text-u-accent hover:underline">
             {settingsWording.text("common.chooseAnotherStatus")}
           </a>

@@ -988,9 +988,7 @@ function TriageStage() {
       setEnrolment({
         scope: { candidateIds: ids },
         source:
-          ids.length === 1
-            ? companiesWording.text("triageStagePage.fromTheExecutiveYouTickedOn")
-            : companiesWording.text("triageStagePage.fromTheExecutivesYouTickedOn", { count: ids.length }),
+          companiesWording.text("triageStagePage.fromTheExecutivesYouTickedOn", { count: ids.length }),
       });
       return;
     }
@@ -998,9 +996,7 @@ function TriageStage() {
     setEnrolment({
       scope: { candidateIds: ids },
       source:
-        ids.length === 1
-          ? companiesWording.text("triageStagePage.fromTheExecutiveYouTickedOnLabel", { label: stage.label })
-          : companiesWording.text("triageStagePage.fromTheExecutivesYouTickedOnLabel", {
+        companiesWording.text("triageStagePage.fromTheExecutivesYouTickedOnLabel", {
             count: ids.length,
             label: stage.label,
           }),
@@ -1435,8 +1431,7 @@ function TriageStage() {
         {tickedChangesOffered && tickedHere.length > 0 && (
           <SelectionActionBar
             count={tickedHere.length}
-            noun={companiesWording.text("triageStagePage.companyNoun")}
-            plural={companiesWording.text("triageStagePage.companies")}
+            kind="companies"
             onClear={lineSelection.clear}
           >
             {stage.status !== "inUniverse" && (

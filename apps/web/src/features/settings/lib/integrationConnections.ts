@@ -13,7 +13,5 @@ export function connectionsLine(provider: IntegrationProvider, count: number): s
 /** "6 mailboxes are connected through your app.", the return dialog's. */
 export function connectionsThroughYourApp(provider: IntegrationProvider, count: number): string {
   const connects = INTEGRATION_PROVIDERS[provider].connects;
-  return count === 1
-    ? settingsWording.text("integrationConnections.oneAccountIsConnectedThroughYourApp", { connects })
-    : settingsWording.text("integrationConnections.accountsAreConnectedThroughYourApp", { connects, count });
+  return settingsWording.text("integrationConnections.accountsAreConnectedThroughYourApp", { connects, count });
 }

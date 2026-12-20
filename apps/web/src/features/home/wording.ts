@@ -48,7 +48,7 @@ export const homeWording = defineWording(
     "needsAttention.nothingIsDueTodayTasks": {
       kind: "empty-state",
       area: "Needs attention",
-      text: "Nothing is due today. {comingUp} tasks are coming up on My tasks.",
+      text: "Nothing is due today. {comingUp, plural, one {# task is} other {# tasks are}} coming up on My tasks.",
     },
     "needsAttention.repliesFollowUpsAndTasks": {
       kind: "description",

@@ -266,7 +266,7 @@ export const companiesWording = defineWording(
     "triageStagePage.fromTheExecutivesYouTickedOn": {
       kind: "description",
       area: "Stage page",
-      text: "From the {count} executives you ticked on the pipeline",
+      text: "From {count, plural, =1 {the executive} other {the # executives}} you ticked on the pipeline",
     },
     "triageStagePage.fromTheExecutiveYouTickedOnLabel": {
       kind: "description",
@@ -276,7 +276,7 @@ export const companiesWording = defineWording(
     "triageStagePage.fromTheExecutivesYouTickedOnLabel": {
       kind: "description",
       area: "Stage page",
-      text: "From the {count} executives you ticked on {label}",
+      text: "From {count, plural, =1 {the executive} other {the # executives}} you ticked on {label}",
     },
     "triageStagePage.addToSequenceFromTable": {
       kind: "description",

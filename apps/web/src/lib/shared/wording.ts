@@ -75,5 +75,7 @@ export const sharedWording = defineWording(
     "languageSwitcher.languageLabel": { kind: "control", area: "Language switcher", text: "Language: {label}" },
     "languageOptions.beta": { kind: "control", area: "Language options", text: "Beta" },
     "localGridFilters.filterBy": { kind: "control", area: "Grid filters", text: "Filter by {label}" },
+    "currencies.suggested": { kind: "control", area: "Currencies", text: "Suggested" },
+    "currencies.allCurrencies": { kind: "control", area: "Currencies", text: "All currencies" },
   },
 );

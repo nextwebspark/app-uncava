@@ -65,9 +65,7 @@ export function CandidatesPage() {
     onSuccess: (count) =>
       toast(
         count > 0
-          ? count === 1
-            ? candidatesWording.text("candidatesPage.exportedPersonAsACsvToast", { count })
-            : candidatesWording.text("candidatesPage.exportedPeopleAsACsvToast", { count })
+          ? candidatesWording.text("candidatesPage.exportedPeopleAsACsvToast", { count })
           : candidatesWording.text("candidatesPage.exportedAsACsvRecordedToast"),
       ),
     onError: (error) => toast.error(messageFor(error)),

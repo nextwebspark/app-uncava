@@ -160,9 +160,7 @@ export function TeamAccessPage() {
       <div className="animate-fade-up">
         <PageHeader
           title={positionsWording.text("teamAccessPage.teamAccess")}
-          subtitle={staff.length === 1
-            ? positionsWording.text("teamAccessPage.whoWorksThisMandateOneMember", { count: staff.length })
-            : positionsWording.text("teamAccessPage.whoWorksThisMandateMembers", { count: staff.length })}
+          subtitle={positionsWording.text("teamAccessPage.whoWorksThisMandateMembers", { count: staff.length })}
           action={
             canManage && (
               <button

@@ -5,7 +5,7 @@ import { SelectionActionBar } from "./SelectionActionBar";
 describe("SelectionActionBar", () => {
   it("shows how many are ticked, and names them for a screen reader", () => {
     render(
-      <SelectionActionBar count={3} noun="company" plural="companies" onClear={vi.fn()}>
+      <SelectionActionBar count={3} kind="companies" onClear={vi.fn()}>
         <button type="button">Decline</button>
       </SelectionActionBar>,
     );

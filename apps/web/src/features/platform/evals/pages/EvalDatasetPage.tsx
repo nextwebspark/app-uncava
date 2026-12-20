@@ -14,7 +14,7 @@ import type { EvalCaseSummary, EvalDatasetDetail } from "../api/types";
 import { EvalsFrame } from "../components/EvalsFrame";
 import { ImportCasesDialog } from "../components/ImportCasesDialog";
 import { RubricView } from "../components/RubricView";
-import { countOf } from "../../../../lib/format";
+import { countOf } from "../../lib/countOf";
 import { DATASET_VIEW_PARAM, EVALS_PATH } from "../lib/evalLabels";
 
 type DatasetView = "cases" | "rubric";

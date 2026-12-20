@@ -258,9 +258,7 @@ function HealthWarning({
     ? daysRemaining === -1
       ? positionsWording.text("projectDrawer.theTargetDatePassedDay", { daysAgo: -daysRemaining })
       : positionsWording.text("projectDrawer.theTargetDatePassedDays", { daysAgo: -daysRemaining })
-    : daysRemaining === 1
-      ? positionsWording.text("projectDrawer.theTargetIsDayAway", { daysRemaining, coveragePercent })
-      : positionsWording.text("projectDrawer.theTargetIsDaysAway", { daysRemaining, coveragePercent });
+    : positionsWording.text("projectDrawer.theTargetIsDaysAway", { daysRemaining, coveragePercent });
 
   return (
     <div

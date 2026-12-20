@@ -87,9 +87,7 @@ export function ImportTemplatesDialog({
     onMutate: () => setFailure(null),
     onSuccess: (result) => {
       const written = writesIn(result);
-      toast(written === 1
-        ? templatesWording.text("importTemplatesDialog.importedTemplateToast", { written })
-        : templatesWording.text("importTemplatesDialog.importedTemplatesToast", { written }));
+      toast(templatesWording.text("importTemplatesDialog.importedTemplatesToast", { written }));
       onImported();
       close();
     },
