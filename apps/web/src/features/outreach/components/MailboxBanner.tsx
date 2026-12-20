@@ -2,6 +2,7 @@ import { Button } from "../../../components/ui";
 import type { ConnectedMailbox } from "../api/mailboxApi";
 import { providerLabel, type MailboxState } from "../lib/mailboxState";
 import type { MailboxConnect } from "../lib/useMailboxConnect";
+import { outreachWording } from "../wording";
 
 /**
  * The line under the Outreach header that says what a connected mailbox needs before outreach can go on from it —
@@ -28,8 +29,9 @@ function stripOf(state: MailboxState, connector: MailboxConnect) {
           className="flex flex-wrap items-center gap-3 rounded-u-chip bg-u-offlimits-tint px-3.5 py-2.5 text-body text-u-text"
         >
           <span className="min-w-0 flex-1 basis-64">
-            <b className="text-u-offlimits">{providerLabel(state.connection.provider)} disconnected.</b> Access to{" "}
-            {state.connection.address} was withdrawn. Reconnect to send from it again.
+            {outreachWording.rich("mailboxBanner.bProviderLabelDisconnectedBAccess", { providerLabel: providerLabel(state.connection.provider), address: state.connection.address }, {
+              b: (chunks) => <b className="text-u-offlimits">{chunks}</b>,
+            })}
           </span>
           <ReconnectButton connection={state.connection} connector={connector} />
         </div>
@@ -39,18 +41,20 @@ function stripOf(state: MailboxState, connector: MailboxConnect) {
       return (
         <div className="flex flex-wrap items-center gap-3 rounded-u-chip border border-u-border bg-u-raised px-3.5 py-2.5 text-body text-u-text">
           <span className="min-w-0 flex-1 basis-64">
-            <b>Reconnect your mailbox.</b> Uncava now connects to {providerLabel(state.connection.provider)} directly.
-            Reconnect {state.connection.address} once to keep sending from it.
+            {outreachWording.rich(
+              "mailboxBanner.reconnectYourMailbox",
+              { provider: providerLabel(state.connection.provider), address: state.connection.address },
+              { b: (chunks) => <b>{chunks}</b> },
+            )}
             {runs > 0 && (
               <>
                 {" "}
                 <span className="text-u-offlimits">
-                  {runs === 1 ? "1 running sequence stops" : `${runs} running sequences stop`} at{" "}
-                  {runs === 1 ? "its" : "their"} next email; start {runs === 1 ? "it" : "them"} again afterwards.
+                  {outreachWording.text("mailboxBanner.runningSequencesStop", { count: runs })}
                 </span>
               </>
             )}
-            {state.connection.bookingLink && <> Your booking link stops working, so sequences that send it stop too.</>}
+            {state.connection.bookingLink && <> {outreachWording.text("mailboxBanner.bookingLinkStops")}</>}
           </span>
           <ReconnectButton connection={state.connection} connector={connector} />
         </div>
@@ -60,8 +64,9 @@ function stripOf(state: MailboxState, connector: MailboxConnect) {
       return (
         <div className="flex flex-wrap items-center gap-3 rounded-u-chip border border-u-border bg-u-raised px-3.5 py-2.5 text-body text-u-text">
           <span className="min-w-0 flex-1 basis-64">
-            <b>Reconnect to show replies here.</b> Reconnect {state.connection.address} so Uncava can show what people
-            reply. Until then a reply still stops its sequence.
+            {outreachWording.rich("mailboxBanner.bReconnectToShowReplies", { address: state.connection.address }, {
+              b: (chunks) => <b>{chunks}</b>,
+            })}
           </span>
           <ReconnectButton connection={state.connection} connector={connector} />
         </div>
@@ -78,7 +83,7 @@ function ReconnectButton({ connection, connector }: { connection: ConnectedMailb
       loading={connector.connectingProvider === connection.provider}
       onClick={() => connector.connect(connection.provider)}
     >
-      Reconnect
+      {outreachWording.text("mailboxBanner.reconnect")}
     </Button>
   );
 }

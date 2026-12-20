@@ -1,5 +1,6 @@
 import { cn } from "../../../lib/cn";
 import type { SequenceTokenOption } from "../lib/sequenceTokens";
+import { outreachWording } from "../wording";
 
 /**
  * The Insert bar a sequence step and an email template share: each variable a chip, in the same order, inserted as
@@ -17,13 +18,15 @@ export function TokenInsertBar({
   return (
     <div
       role="toolbar"
-      aria-label="Insert a variable"
+      aria-label={outreachWording.text("common.insertAVariable")}
       className={cn(
         "flex flex-wrap items-center gap-1.5 rounded-u-chip border border-u-border bg-u-raised px-2.5 py-2",
         className,
       )}
     >
-      <span className="me-1 font-mono text-meta font-medium text-u-text3">Insert</span>
+      <span className="me-1 font-mono text-meta font-medium text-u-text3">
+        {outreachWording.text("tokenInsertBar.insert")}
+      </span>
       {options.map((option) => (
         <button
           key={option.token}
@@ -39,7 +42,7 @@ export function TokenInsertBar({
               : "border-u-border bg-u-surface text-u-text2 hover:text-u-text",
           )}
         >
-          {option.isAi ? "✦ opener" : option.isLink ? "▦ booking link" : option.token}
+          {option.isAi ? outreachWording.text("tokenInsertBar.opener") : option.isLink ? outreachWording.text("tokenInsertBar.bookingLink") : option.token}
         </button>
       ))}
     </div>

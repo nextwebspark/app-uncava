@@ -35,11 +35,19 @@ import { formatLongMonthYear } from "../../../lib/datetime";
 import { outreachWording } from "../wording";
 
 const KINDS: readonly { kind: TimelineKind; label: string; icon: string | null }[] = [
-  { kind: "email", label: "Email", icon: ICONS.mail },
-  { kind: "calls", label: "Calls", icon: ICONS.phoneCall },
+  { kind: "email", get label() { return outreachWording.text("drawerOutreachTimeline.email"); }, icon: ICONS.mail },
+  {
+    kind: "calls",
+    get label() { return outreachWording.text("drawerOutreachTimeline.calls"); },
+    icon: ICONS.phoneCall,
+  },
   { kind: "linkedin", label: "LinkedIn", icon: null },
   { kind: "whatsapp", label: "WhatsApp", icon: null },
-  { kind: "meetings", label: "Meetings", icon: ICONS.video },
+  {
+    kind: "meetings",
+    get label() { return outreachWording.text("drawerOutreachTimeline.meetings"); },
+    icon: ICONS.video,
+  },
 ];
 
 /** The timeline opens on its latest few; See more reveals the next batch. */
@@ -111,18 +119,21 @@ export function DrawerOutreachTimeline({
   }, [focus, conversation.isSuccess]);
 
   return (
-    <section aria-label="History" data-activity-root className="flex flex-col gap-3">
+    <section aria-label={outreachWording.text("drawerOutreachTimeline.history")} data-activity-root className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <h3 className="type-micro-label text-u-text3">History</h3>
+        <h3 className="type-micro-label text-u-text3">{outreachWording.text("drawerOutreachTimeline.history")}</h3>
         {conversation.isSuccess && lines.length > 0 && (
           <>
             <span className="ms-auto font-mono text-meta text-u-text3">
-              {isFiltering ? `${visible.length} of ${lines.length}` : lines.length}
+              {isFiltering ? outreachWording.text("drawerOutreachTimeline.visibleCountOfLinesCount", {
+                visibleCount: visible.length,
+                linesCount: lines.length,
+              }) : lines.length}
             </span>
             <ActivityFilterMenu
-              label="Filter by kind"
-              heading="Show"
-              clearLabel="Show all"
+              label={outreachWording.text("drawerOutreachTimeline.filterByKind")}
+              heading={outreachWording.text("drawerOutreachTimeline.show")}
+              clearLabel={outreachWording.text("drawerOutreachTimeline.showAll")}
               options={kindOptions}
               selected={kinds}
               onChange={chooseKinds}
@@ -133,8 +144,8 @@ export function DrawerOutreachTimeline({
               <button
                 type="button"
                 onClick={() => chooseKinds(new Set())}
-                aria-label="Clear filters"
-                title="Clear filters"
+                aria-label={outreachWording.text("drawerOutreachTimeline.clearFilters")}
+                title={outreachWording.text("drawerOutreachTimeline.clearFilters")}
                 className="grid size-6 place-items-center rounded-md border border-u-border bg-u-bg text-u-text2 hover:border-u-border-strong hover:text-u-text"
               >
                 <Icon d={ICONS.x} size={12} />
@@ -176,7 +187,9 @@ export function DrawerOutreachTimeline({
                   onClick={() => setShown(page.length + MORE_SHOWN)}
                   className="text-u-accent hover:underline"
                 >
-                  See more ({visible.length - page.length})
+                  {outreachWording.text("drawerOutreachTimeline.seeMoreVisibleCount", {
+                    visibleCount: visible.length - page.length,
+                  })}
                 </button>
               )}
               {page.length > FIRST_SHOWN && (
@@ -185,7 +198,7 @@ export function DrawerOutreachTimeline({
                   onClick={() => setShown(FIRST_SHOWN)}
                   className="text-u-text3 hover:text-u-text hover:underline"
                 >
-                  Show less
+                  {outreachWording.text("drawerOutreachTimeline.showLess")}
                 </button>
               )}
             </div>
@@ -207,7 +220,7 @@ function KindSummary({ selected, options }: { selected: ReadonlySet<string>; opt
     return (
       <>
         <Icon d={ICONS.filter} size={14} className="flex-none text-u-text3" />
-        <span className="truncate">All activity</span>
+        <span className="truncate">{outreachWording.text("drawerOutreachTimeline.allActivity")}</span>
       </>
     );
   }
@@ -345,7 +358,7 @@ function CallCard({
   flashAt: number | null;
 }) {
   const [reading, setReading] = useState(false);
-  const title = meeting.title ?? "Call";
+  const title = meeting.title ?? outreachWording.text("drawerOutreachTimeline.call");
   const when = [meeting.videoProvider, meetingWhenOf(meeting.startsAt, meeting.endsAt)].filter(Boolean).join(" · ");
   // A call known only from its recording carries no calendar owner; its notes are filed in the sender's name.
   const calendarOwner = actorOfMeeting(meeting);
@@ -366,7 +379,7 @@ function CallCard({
         <div className="mt-2.5 border-t border-u-border pt-2.5">
           <p className="mb-1 flex items-center gap-1.5 text-meta font-medium text-u-text2">
             <Icon d={ICONS.sparkle} size={13} className="text-u-text3" />
-            Meeting notes · written by the Notetaker
+            {outreachWording.text("drawerOutreachTimeline.meetingNotesWrittenByThe")}
           </p>
           <ClampedNoteText
             body={recordedNote.body}
@@ -377,7 +390,7 @@ function CallCard({
           <NoteReaderModal
             open={reading}
             onClose={() => setReading(false)}
-            title={`Meeting notes · ${title}`}
+            title={outreachWording.text("drawerOutreachTimeline.meetingNotesTitle", { title })}
             writtenAt={recordedNote.createdAt}
             body={recordedNote.body}
             format={recordedNote.format}
@@ -385,7 +398,7 @@ function CallCard({
         </div>
       )}
       {loggedNotes.length > 0 && (
-        <ul aria-label="Notes logged about this meeting" className="mt-2.5 flex flex-col gap-2 border-t border-u-border pt-2.5">
+        <ul aria-label={outreachWording.text("drawerOutreachTimeline.notesLoggedAboutThisMeeting")} className="mt-2.5 flex flex-col gap-2 border-t border-u-border pt-2.5">
           {loggedNotes.map((note) => (
             <PositionNoteCard
               key={note.id}
@@ -432,10 +445,10 @@ function noteIdsOfLine(line: Line): string[] {
 
 /** A logged note's heading where it was given no title of its own. */
 const NOTE_HEADINGS: Record<PersonNote["kind"], string> = {
-  general: "Note",
-  call: "Call",
-  meeting: "Meeting",
-  email: "Email",
+  get general() { return outreachWording.text("drawerOutreachTimeline.note"); },
+  get call() { return outreachWording.text("drawerOutreachTimeline.call"); },
+  get meeting() { return outreachWording.text("drawerOutreachTimeline.meeting"); },
+  get email() { return outreachWording.text("drawerOutreachTimeline.email"); },
   linkedin: "LinkedIn",
   whatsapp: "WhatsApp",
 };

@@ -36,7 +36,9 @@ export default function BookingPage() {
         ) : (
           <>
             <h1 className="text-center text-[20px] font-semibold">
-              {page.data.consultantName ? `Book a call with ${page.data.consultantName}` : "Book a call"}
+              {page.data.consultantName ? outreachWording.text("bookingPage.bookACallWithConsultantName", {
+                consultantName: page.data.consultantName,
+              }) : outreachWording.text("bookingPage.bookACall")}
             </h1>
             <div className="w-full">
               {page.data.kind === "DIRECT" ? (
@@ -50,10 +52,9 @@ export default function BookingPage() {
                     />
                   </Suspense>
                   <p className="mt-3 text-center text-meta text-u-text3">
-                    Our scheduling provider handles the times shown and the details you enter.{" "}
-                    <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline">
-                      Privacy
-                    </a>
+                    {outreachWording.rich("bookingPage.ourSchedulingProviderHandlesThe", {}, {
+                      link: (chunks) => <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline">{chunks}</a>,
+                    })}
                   </p>
                 </>
               )}

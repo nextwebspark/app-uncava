@@ -9,12 +9,21 @@ import {
   type ToolbarView,
 } from "../../../components/ui/Toolbar";
 import { cn } from "../../../lib/cn";
+import { outreachWording } from "../wording";
 
 export type OutreachSection = "conversations" | "sequences";
 
 const SECTIONS: readonly ToolbarView<OutreachSection>[] = [
-  { value: "conversations", label: "Conversations", icon: ICONS.mail },
-  { value: "sequences", label: "Sequences", icon: ICONS.listOrdered },
+  {
+    value: "conversations",
+    get label() { return outreachWording.text("outreachHeader.conversations"); },
+    icon: ICONS.mail,
+  },
+  {
+    value: "sequences",
+    get label() { return outreachWording.text("outreachHeader.sequences"); },
+    icon: ICONS.listOrdered,
+  },
 ];
 
 /**
@@ -49,7 +58,7 @@ export function OutreachHeader({
   return (
     <div className={TOOLBAR_ROW}>
       <ToolbarViewSwitch
-        label="Outreach view"
+        label={outreachWording.text("outreachHeader.outreachView")}
         views={SECTIONS}
         value={section}
         divider={divider}
@@ -73,7 +82,7 @@ export function NewSequenceLink({ projectId }: { projectId: string }) {
   return (
     <Link to={`/projects/${projectId}/outreach/sequences/new`} className={TOOLBAR_PRIMARY}>
       <Icon d={ICONS.plus} size={14} className="flex-none" />
-      New sequence
+      {outreachWording.text("common.newSequence")}
     </Link>
   );
 }

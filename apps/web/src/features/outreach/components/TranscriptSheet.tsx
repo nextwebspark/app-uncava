@@ -36,22 +36,25 @@ export function TranscriptSheet({
   const countsFrom = lines[0]?.at ?? call?.startsAt ?? null;
 
   return createPortal(
-    <Drawer open onClose={onClose} wide label="Transcript">
+    <Drawer open onClose={onClose} wide label={outreachWording.text("transcriptSheet.transcript")}>
       <header className="relative border-b border-u-border px-5 pb-3.5 pt-[18px]">
         <PanelCloseButton onClose={onClose} />
-        <div className="pe-10 text-subhead font-semibold">{call ? (call.title ?? "Untitled") : "Transcript"}</div>
+        <div className="pe-10 text-subhead font-semibold">{call ? (call.title ?? outreachWording.text("transcriptSheet.untitled")) : outreachWording.text("transcriptSheet.transcript")}</div>
         {call && <div className="mt-0.5 font-mono text-meta text-u-text3">{meetingDayOf(call.startsAt)}</div>}
         <input
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search the transcript"
-          aria-label="Search the transcript"
+          placeholder={outreachWording.text("transcriptSheet.searchTheTranscript")}
+          aria-label={outreachWording.text("transcriptSheet.searchTheTranscript")}
           className="mt-3 w-full rounded-u-control border border-u-border bg-u-raised px-2.5 py-2 text-body text-u-text outline-none focus:border-u-accent"
         />
         {call && (
           <div className="mt-2 font-mono text-meta text-u-text3">
-            {needle ? `${shown.length} of ${lines.length} lines` : `${lines.length} lines`}
+            {needle ? outreachWording.text("transcriptSheet.shownCountOfLinesCountLines", {
+              shownCount: shown.length,
+              linesCount: lines.length,
+            }) : outreachWording.text("transcriptSheet.linesCountLines", { linesCount: lines.length })}
           </div>
         )}
       </header>

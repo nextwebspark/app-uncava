@@ -1,4 +1,5 @@
 import { cn } from "../../../lib/cn";
+import { outreachWording } from "../wording";
 
 /** Live once anyone has been put on the sequence; a Draft until then. */
 export function SequenceStatePill({ isLive }: { isLive: boolean }) {
@@ -9,7 +10,7 @@ export function SequenceStatePill({ isLive }: { isLive: boolean }) {
         isLive ? "bg-u-direct-tint text-u-direct" : "bg-u-raised text-u-text3",
       )}
     >
-      {isLive ? "Live" : "Draft"}
+      {isLive ? outreachWording.text("sequenceStatePill.live") : outreachWording.text("sequenceStatePill.draft")}
     </span>
   );
 }

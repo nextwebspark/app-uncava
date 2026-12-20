@@ -16,7 +16,7 @@ export function MailboxSetupCard({
   return (
     <EmptyState
       icon={<Icon d={ICONS.mail} size={22} />}
-      title="Connect your mailbox"
+      title={outreachWording.text("mailboxSetupCard.connectYourMailbox")}
       body={outreachWording.text("mailboxSetupCard.sendFromYourOwnEmail")}
     >
       <div className="flex w-full max-w-[280px] flex-col gap-2">
@@ -31,7 +31,9 @@ export function MailboxSetupCard({
             onClick={() => connector.connect(provider)}
           >
             <MailboxProviderMark provider={provider} />
-            Connect {providerLabel(provider)}
+            {outreachWording.text("common.connectProviderLabel", {
+              providerLabel: providerLabel(provider),
+            })}
           </Button>
         ))}
       </div>

@@ -17417,6 +17417,41 @@
       "text": "Snoozed until {hint}"
     },
     {
+      "key": "outreach.bookCallDialog.15Hr",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "1.5 hr"
+    },
+    {
+      "key": "outreach.bookCallDialog.15Min",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "15 min"
+    },
+    {
+      "key": "outreach.bookCallDialog.1Hr",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "1 hr"
+    },
+    {
+      "key": "outreach.bookCallDialog.30Min",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "30 min"
+    },
+    {
+      "key": "outreach.bookCallDialog.45Min",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "45 min"
+    },
+    {
       "key": "outreach.bookCallDialog.addAnEmailForTo",
       "page": "Outreach",
       "area": "Book call dialog",
@@ -17424,11 +17459,81 @@
       "text": "Add an email for {firstName} to send an invite"
     },
     {
+      "key": "outreach.bookCallDialog.bookAMeetingWithFullName",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Book a meeting with {fullName}"
+    },
+    {
+      "key": "outreach.bookCallDialog.busy",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Busy"
+    },
+    {
+      "key": "outreach.bookCallDialog.callDate",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Call date"
+    },
+    {
+      "key": "outreach.bookCallDialog.callEnds",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Call ends"
+    },
+    {
+      "key": "outreach.bookCallDialog.callLengthInMinutes",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Call length in minutes"
+    },
+    {
+      "key": "outreach.bookCallDialog.callStarts",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Call starts"
+    },
+    {
       "key": "outreach.bookCallDialog.callWithMovedToTheyveToast",
       "page": "Outreach",
       "area": "Book call dialog",
       "kind": "toast",
       "text": "Call with {firstName} moved to {when}. They've been sent the new time."
+    },
+    {
+      "key": "outreach.bookCallDialog.cancel",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "outreach.bookCallDialog.defaultTitle",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Confidential: first conversation"
+    },
+    {
+      "key": "outreach.bookCallDialog.details",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Details"
+    },
+    {
+      "key": "outreach.bookCallDialog.dragOnYourCalendarOr",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "description",
+      "text": "Drag on your calendar, or type a time"
     },
     {
       "key": "outreach.bookCallDialog.dragToPickATime",
@@ -17452,6 +17557,34 @@
       "text": "Give the call a title"
     },
     {
+      "key": "outreach.bookCallDialog.googleMeet",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Google Meet"
+    },
+    {
+      "key": "outreach.bookCallDialog.hoursHr",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "{hours} hr"
+    },
+    {
+      "key": "outreach.bookCallDialog.invite",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Invite"
+    },
+    {
+      "key": "outreach.bookCallDialog.inviteAddress",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Invite address"
+    },
+    {
       "key": "outreach.bookCallDialog.inviteSentToForTheyMovedToast",
       "page": "Outreach",
       "area": "Book call dialog",
@@ -17466,11 +17599,95 @@
       "text": "Invite sent to {firstName} for {when}."
     },
     {
+      "key": "outreach.bookCallDialog.length",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Length"
+    },
+    {
+      "key": "outreach.bookCallDialog.meetingTitle",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Meeting title"
+    },
+    {
+      "key": "outreach.bookCallDialog.microsoftTeams",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Microsoft Teams"
+    },
+    {
+      "key": "outreach.bookCallDialog.minutesMin",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "{minutes} min"
+    },
+    {
+      "key": "outreach.bookCallDialog.minutesUpToHours",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "minutes, up to {hours} hr"
+    },
+    {
+      "key": "outreach.bookCallDialog.moveCall",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Move call"
+    },
+    {
+      "key": "outreach.bookCallDialog.movedCallKeeps",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "description",
+      "text": "Now {when}. {firstName} is sent the new time; {video, select, none {the title stays} other {the title and the {video} link stay}} as booked."
+    },
+    {
+      "key": "outreach.bookCallDialog.noVideoLink",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "No video link"
+    },
+    {
+      "key": "outreach.bookCallDialog.now",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Now"
+    },
+    {
+      "key": "outreach.bookCallDialog.other",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Other"
+    },
+    {
       "key": "outreach.bookCallDialog.outsideYourWorkingHours",
       "page": "Outreach",
       "area": "Book call dialog",
       "kind": "description",
       "text": "Outside your working hours"
+    },
+    {
+      "key": "outreach.bookCallDialog.pickATime",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Pick a time"
+    },
+    {
+      "key": "outreach.bookCallDialog.rescheduleCallWithFullName",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Reschedule call with {fullName}"
     },
     {
       "key": "outreach.bookCallDialog.seesTheTitleKeepThe",
@@ -17480,11 +17697,137 @@
       "text": "{firstName} sees the title. Keep the business unit out of it."
     },
     {
+      "key": "outreach.bookCallDialog.sendInvite",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Send invite"
+    },
+    {
+      "key": "outreach.bookCallDialog.time",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Time"
+    },
+    {
+      "key": "outreach.bookCallDialog.videoLink",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Video link"
+    },
+    {
       "key": "outreach.bookCallDialog.whereYourOrganisationDoesntOffer",
       "page": "Outreach",
       "area": "Book call dialog",
       "kind": "dialog",
       "text": "Where your organisation doesn't offer Teams, the invite goes without a link."
+    },
+    {
+      "key": "outreach.bookCallDialog.workspaceWorkingHours",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Workspace working hours"
+    },
+    {
+      "key": "outreach.bookCallDialog.yourCalendarAddressTimeZone",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Your calendar · {address} · {timeZone}"
+    },
+    {
+      "key": "outreach.bookCallDialog.yourWorkingHours",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Your working hours"
+    },
+    {
+      "key": "outreach.bookCallDialog.yourWorkingHoursOutlook",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "description",
+      "text": "Your working hours · Outlook"
+    },
+    {
+      "key": "outreach.bookCallDialog.zoom",
+      "page": "Outreach",
+      "area": "Book call dialog",
+      "kind": "control",
+      "text": "Zoom"
+    },
+    {
+      "key": "outreach.bookCallTimes.dayFree",
+      "page": "Outreach",
+      "area": "Book call times",
+      "kind": "control",
+      "text": "{day}, {count} free"
+    },
+    {
+      "key": "outreach.bookCallTimes.dayFullyBooked",
+      "page": "Outreach",
+      "area": "Book call times",
+      "kind": "control",
+      "text": "{day}, fully booked"
+    },
+    {
+      "key": "outreach.bookCallTimes.earlierDays",
+      "page": "Outreach",
+      "area": "Book call times",
+      "kind": "control",
+      "text": "Earlier days"
+    },
+    {
+      "key": "outreach.bookCallTimes.full",
+      "page": "Outreach",
+      "area": "Book call times",
+      "kind": "control",
+      "text": "Full"
+    },
+    {
+      "key": "outreach.bookCallTimes.laterDays",
+      "page": "Outreach",
+      "area": "Book call times",
+      "kind": "control",
+      "text": "Later days"
+    },
+    {
+      "key": "outreach.bookCallTimes.showTimesFrom",
+      "page": "Outreach",
+      "area": "Book call times",
+      "kind": "control",
+      "text": "Show times from"
+    },
+    {
+      "key": "outreach.bookCallTimes.startsCountFree",
+      "page": "Outreach",
+      "area": "Book call times",
+      "kind": "control",
+      "text": "{startsCount} free"
+    },
+    {
+      "key": "outreach.bookingPage.bookACall",
+      "page": "Outreach",
+      "area": "Booking page",
+      "kind": "control",
+      "text": "Book a call"
+    },
+    {
+      "key": "outreach.bookingPage.bookACallWithConsultantName",
+      "page": "Outreach",
+      "area": "Booking page",
+      "kind": "control",
+      "text": "Book a call with {consultantName}"
+    },
+    {
+      "key": "outreach.bookingPage.ourSchedulingProviderHandlesThe",
+      "page": "Outreach",
+      "area": "Booking page",
+      "kind": "description",
+      "text": "Our scheduling provider handles the times shown and the details you enter. <link>Privacy</link>"
     },
     {
       "key": "outreach.bookingPage.thisBookingLinkIsNo",
@@ -17508,11 +17851,46 @@
       "text": "Coverage and gaps, for you only, during the call."
     },
     {
+      "key": "outreach.callAssistantPanel.endFileNotes",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "End & file notes"
+    },
+    {
+      "key": "outreach.callAssistantPanel.endTheRecordingAndFile",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "End the recording and file the notes?"
+    },
+    {
+      "key": "outreach.callAssistantPanel.joinAtStart",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Join at start"
+    },
+    {
       "key": "outreach.callAssistantPanel.joinsAMinuteBefore",
       "page": "Outreach",
       "area": "Call assistant panel",
       "kind": "dialog",
       "text": "Joins a minute before {timeOfDay}."
+    },
+    {
+      "key": "outreach.callAssistantPanel.keepIt",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Keep it"
+    },
+    {
+      "key": "outreach.callAssistantPanel.keepRecording",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Keep recording"
     },
     {
       "key": "outreach.callAssistantPanel.leavingTheCallTheNotes",
@@ -17522,11 +17900,39 @@
       "text": "Leaving the call. The notes follow in a minute or two."
     },
     {
+      "key": "outreach.callAssistantPanel.liveCopilot",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Live copilot"
+    },
+    {
       "key": "outreach.callAssistantPanel.liveCopilotIsOffFor",
       "page": "Outreach",
       "area": "Call assistant panel",
       "kind": "description",
       "text": "Live copilot is off for this call. It is chosen before it is sent."
+    },
+    {
+      "key": "outreach.callAssistantPanel.meeting",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "meeting"
+    },
+    {
+      "key": "outreach.callAssistantPanel.notetaker",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Notetaker"
+    },
+    {
+      "key": "outreach.callAssistantPanel.notetakerQuestions",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Notetaker & questions"
     },
     {
       "key": "outreach.callAssistantPanel.onItsWayIntoThe",
@@ -17543,6 +17949,27 @@
       "text": "Only whoever sent the Notetaker can change it."
     },
     {
+      "key": "outreach.callAssistantPanel.openQuestions",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Open questions"
+    },
+    {
+      "key": "outreach.callAssistantPanel.openVideoProvider",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Open {videoProvider}"
+    },
+    {
+      "key": "outreach.callAssistantPanel.prepareQuestions",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Prepare questions"
+    },
+    {
       "key": "outreach.callAssistantPanel.questionsForThisCallFrom",
       "page": "Outreach",
       "area": "Call assistant panel",
@@ -17550,11 +17977,95 @@
       "text": "Questions for this call from the brief, and for what {firstName}'s record is missing."
     },
     {
+      "key": "outreach.callAssistantPanel.questionsReady",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "{count} ready"
+    },
+    {
       "key": "outreach.callAssistantPanel.recordsTheCallAndFiles",
       "page": "Outreach",
       "area": "Call assistant panel",
       "kind": "dialog",
       "text": "Records the call and files the notes on {firstName}'s record. Ask {firstName} first."
+    },
+    {
+      "key": "outreach.callAssistantPanel.removeAndDiscard",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Remove and discard?"
+    },
+    {
+      "key": "outreach.callAssistantPanel.removeAndDiscard2",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Remove and discard"
+    },
+    {
+      "key": "outreach.callAssistantPanel.removeNotetaker",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Remove Notetaker"
+    },
+    {
+      "key": "outreach.callAssistantPanel.sendNotetakerNow",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Send Notetaker now"
+    },
+    {
+      "key": "outreach.callAssistantPanel.sendTheNotetakerNow",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Send the Notetaker now?"
+    },
+    {
+      "key": "outreach.callAssistantPanel.stateEnding",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Ending"
+    },
+    {
+      "key": "outreach.callAssistantPanel.stateJoining",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Joining"
+    },
+    {
+      "key": "outreach.callAssistantPanel.stateJoinsAtStart",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Joins at start"
+    },
+    {
+      "key": "outreach.callAssistantPanel.stateOff",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Off"
+    },
+    {
+      "key": "outreach.callAssistantPanel.stateRecording",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Recording"
+    },
+    {
+      "key": "outreach.callAssistantPanel.theLastAttemptDidntWork",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "dialog",
+      "text": "The last attempt didn't work: {failureWords}. You can send it again."
     },
     {
       "key": "outreach.callAssistantPanel.theNotetakerLeavesTheCall",
@@ -17578,6 +18089,41 @@
       "text": "This call is booked for {meetingWhen}. The Notetaker joins the meeting link now, and records whoever is there."
     },
     {
+      "key": "outreach.callAssistantPanel.untitled",
+      "page": "Outreach",
+      "area": "Call assistant panel",
+      "kind": "control",
+      "text": "Untitled"
+    },
+    {
+      "key": "outreach.callChangesDialog.alreadyReviewed",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Already reviewed"
+    },
+    {
+      "key": "outreach.callChangesDialog.applying",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "{applying, plural, one {Apply # change} other {Apply # changes}}"
+    },
+    {
+      "key": "outreach.callChangesDialog.cancel",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "outreach.callChangesDialog.changesFoundSelected",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "<b>{found, plural, one {# change} other {# changes}} found</b> · {selected} selected"
+    },
+    {
       "key": "outreach.callChangesDialog.changesSavedToRecordToast",
       "page": "Outreach",
       "area": "Call changes dialog",
@@ -17585,11 +18131,39 @@
       "text": "{count} changes saved to {firstName}'s record"
     },
     {
+      "key": "outreach.callChangesDialog.changesToApply",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Changes to apply"
+    },
+    {
+      "key": "outreach.callChangesDialog.close",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
       "key": "outreach.callChangesDialog.couldntReadTheTranscriptJust",
       "page": "Outreach",
       "area": "Call changes dialog",
       "kind": "error",
       "text": "Couldn't read the transcript just now."
+    },
+    {
+      "key": "outreach.callChangesDialog.filterCountAppliedSpanFilterCount2Skipped",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "{filterCount} applied <span>· {filterCount2} skipped</span>"
+    },
+    {
+      "key": "outreach.callChangesDialog.none",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "None"
     },
     {
       "key": "outreach.callChangesDialog.nothingIsSavedUntilYou",
@@ -17606,11 +18180,46 @@
       "text": "Nothing to change"
     },
     {
+      "key": "outreach.callChangesDialog.notNow",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Not now"
+    },
+    {
       "key": "outreach.callChangesDialog.oneChangeSavedToRecordToast",
       "page": "Outreach",
       "area": "Call changes dialog",
       "kind": "toast",
       "text": "1 change saved to {firstName}'s record"
+    },
+    {
+      "key": "outreach.callChangesDialog.readingTheTranscript",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Reading the transcript…"
+    },
+    {
+      "key": "outreach.callChangesDialog.recordedCall",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Recorded call"
+    },
+    {
+      "key": "outreach.callChangesDialog.selectAll",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Select all"
+    },
+    {
+      "key": "outreach.callChangesDialog.skipAll",
+      "page": "Outreach",
+      "area": "Call changes dialog",
+      "kind": "control",
+      "text": "Skip all"
     },
     {
       "key": "outreach.callChangesDialog.theCallDidntStateAnything",
@@ -17627,11 +18236,312 @@
       "text": "To change any of it, edit {firstName}'s record."
     },
     {
+      "key": "outreach.callMenu.availableUntil",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Available until {when}"
+    },
+    {
+      "key": "outreach.callMenu.callOptions",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Call options"
+    },
+    {
+      "key": "outreach.callMenu.callOptionsWords",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Call options · {words}"
+    },
+    {
+      "key": "outreach.callMenu.changesApplied",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "{count, plural, one {# change applied} other {# changes applied}}"
+    },
+    {
+      "key": "outreach.callMenu.changesToReview",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "{count, plural, one {# change to review} other {# changes to review}}"
+    },
+    {
+      "key": "outreach.callMenu.ending",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Ending"
+    },
+    {
+      "key": "outreach.callMenu.findingChanges",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "finding changes…"
+    },
+    {
+      "key": "outreach.callMenu.letItInFromTheLobby",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "let it in if it waits in the lobby"
+    },
+    {
+      "key": "outreach.callMenu.liveCopilot",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Live copilot"
+    },
+    {
+      "key": "outreach.callMenu.logMeetingNotes",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Log meeting notes"
+    },
+    {
+      "key": "outreach.callMenu.noChangesApplied",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "no changes applied"
+    },
+    {
+      "key": "outreach.callMenu.noChangesFound",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "no changes found"
+    },
+    {
+      "key": "outreach.callMenu.noNotes",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "No notes"
+    },
+    {
+      "key": "outreach.callMenu.notesFiled",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Notes filed"
+    },
+    {
+      "key": "outreach.callMenu.notesFollowShortly",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "the notes follow in a minute or two"
+    },
+    {
+      "key": "outreach.callMenu.notetakerJoining",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Notetaker joining"
+    },
+    {
+      "key": "outreach.callMenu.notetakerJoinsAtStart",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "description",
+      "text": "Notetaker joins at start"
+    },
+    {
+      "key": "outreach.callMenu.notRecorded",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Not recorded"
+    },
+    {
+      "key": "outreach.callMenu.recording",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Recording"
+    },
+    {
+      "key": "outreach.callMenu.reschedule",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Reschedule"
+    },
+    {
+      "key": "outreach.callMenu.reviewCount",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Review {count}"
+    },
+    {
+      "key": "outreach.callMenu.suggestChanges",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Suggest changes"
+    },
+    {
+      "key": "outreach.callMenu.transcript",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Transcript"
+    },
+    {
+      "key": "outreach.callMenu.writingNotes",
+      "page": "Outreach",
+      "area": "Call menu",
+      "kind": "control",
+      "text": "Writing notes…"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.added",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Added"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.candidateDetails",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Candidate details"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.contactDetails",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Contact details"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.currentSequence",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Current sequence"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.email",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.firstContacted",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "First contacted"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.keyDates",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Key dates"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.labelNoSendsScheduled",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "description",
+      "text": "{label}. No sends scheduled."
+    },
+    {
+      "key": "outreach.candidateDetailsPane.labelNoteNoSendsScheduled",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "description",
+      "text": "{label} · {note}. No sends scheduled."
+    },
+    {
+      "key": "outreach.candidateDetailsPane.lastCall",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Last call"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.lastUpdated",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Last updated"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.location",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Location"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.markedDoNotContact",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "description",
+      "text": "Marked do not contact"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.mobile",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Mobile"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.notFound",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Not found"
+    },
+    {
       "key": "outreach.candidateDetailsPane.notInASequence",
       "page": "Outreach",
       "area": "Candidate details pane",
       "kind": "description",
       "text": "Not in a sequence."
+    },
+    {
+      "key": "outreach.candidateDetailsPane.openPersistentCandidateRecord",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Open persistent candidate record"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.pipelineStage",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Pipeline stage"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.replied",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Replied"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.sendStatus",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "Send status"
     },
     {
       "key": "outreach.candidateDetailsPane.stepDue",
@@ -17641,11 +18551,179 @@
       "text": "Step {step} due {sendTime}."
     },
     {
+      "key": "outreach.candidateDetailsPane.viewHistory",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "View history"
+    },
+    {
+      "key": "outreach.candidateDetailsPane.viewSequence",
+      "page": "Outreach",
+      "area": "Candidate details pane",
+      "kind": "control",
+      "text": "View sequence"
+    },
+    {
       "key": "outreach.candidateDetailsPane.waitingForItsSendingHours",
       "page": "Outreach",
       "area": "Candidate details pane",
       "kind": "description",
       "text": "Waiting for its sending hours."
+    },
+    {
+      "key": "outreach.candidateOutreachButtons.fromNamesProfile",
+      "page": "Outreach",
+      "area": "Candidate outreach buttons",
+      "kind": "control",
+      "text": "From {name}'s profile"
+    },
+    {
+      "key": "outreach.common.addToSequence",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Add to sequence"
+    },
+    {
+      "key": "outreach.common.aSequence",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "A sequence"
+    },
+    {
+      "key": "outreach.common.bookAMeeting",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Book a meeting"
+    },
+    {
+      "key": "outreach.common.cancelCall",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Cancel call"
+    },
+    {
+      "key": "outreach.common.changesFromTheCall",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Changes from the call"
+    },
+    {
+      "key": "outreach.common.connectProviderLabel",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Connect {providerLabel}"
+    },
+    {
+      "key": "outreach.common.emailFullName",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Email {fullName}"
+    },
+    {
+      "key": "outreach.common.insertAVariable",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Insert a variable"
+    },
+    {
+      "key": "outreach.common.newSequence",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "New sequence"
+    },
+    {
+      "key": "outreach.common.openCopilot",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Open copilot"
+    },
+    {
+      "key": "outreach.common.primary",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "primary"
+    },
+    {
+      "key": "outreach.common.sendNow",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Send now"
+    },
+    {
+      "key": "outreach.common.sentCountOfStepCountSent",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "{sentCount} of {stepCount} sent"
+    },
+    {
+      "key": "outreach.common.stopSequence",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Stop sequence"
+    },
+    {
+      "key": "outreach.common.tryAgain",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Try again"
+    },
+    {
+      "key": "outreach.common.writeEmail",
+      "page": "Outreach",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Write email"
+    },
+    {
+      "key": "outreach.composerAttachments.attach",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "Attach"
+    },
+    {
+      "key": "outreach.composerAttachments.attachAFileFromThis",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "Attach a file from this computer"
+    },
+    {
+      "key": "outreach.composerAttachments.attached",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "Attached"
+    },
+    {
+      "key": "outreach.composerAttachments.attachments",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "Attachments"
+    },
+    {
+      "key": "outreach.composerAttachments.bytesOfBytes2",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "{bytes} of {bytes2}"
     },
     {
       "key": "outreach.composerAttachments.isLargerThanTheMost",
@@ -17669,6 +18747,27 @@
       "text": "One email can carry up to {maxFiles} files."
     },
     {
+      "key": "outreach.composerAttachments.readingTheirDocuments",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "Reading their documents…"
+    },
+    {
+      "key": "outreach.composerAttachments.removeFileName",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "Remove {fileName}"
+    },
+    {
+      "key": "outreach.composerAttachments.theirDocuments",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "Their documents"
+    },
+    {
       "key": "outreach.composerAttachments.theirDocumentsCouldntBeRead",
       "page": "Outreach",
       "area": "Composer attachments",
@@ -17681,6 +18780,97 @@
       "area": "Composer attachments",
       "kind": "error",
       "text": "These files come to {totalSize}. Keep them to {limit} together."
+    },
+    {
+      "key": "outreach.composerAttachments.uploadFromThisComputer",
+      "page": "Outreach",
+      "area": "Composer attachments",
+      "kind": "control",
+      "text": "Upload from this computer"
+    },
+    {
+      "key": "outreach.connectFirstButton.connectYourMailboxFirst",
+      "page": "Outreach",
+      "area": "Connect first button",
+      "kind": "description",
+      "text": "Connect your mailbox first"
+    },
+    {
+      "key": "outreach.connectFirstButton.emailsGoFromYourOwn",
+      "page": "Outreach",
+      "area": "Connect first button",
+      "kind": "description",
+      "text": "Emails go from your own address, and replies come back here."
+    },
+    {
+      "key": "outreach.connectFirstButton.reconnectProviderLabel",
+      "page": "Outreach",
+      "area": "Connect first button",
+      "kind": "control",
+      "text": "Reconnect {providerLabel}"
+    },
+    {
+      "key": "outreach.connectFirstButton.reconnectYourMailboxFirst",
+      "page": "Outreach",
+      "area": "Connect first button",
+      "kind": "description",
+      "text": "Reconnect your mailbox first"
+    },
+    {
+      "key": "outreach.conversationDock.conversationActions",
+      "page": "Outreach",
+      "area": "Conversation dock",
+      "kind": "control",
+      "text": "Conversation actions"
+    },
+    {
+      "key": "outreach.conversationDock.reply",
+      "page": "Outreach",
+      "area": "Conversation dock",
+      "kind": "control",
+      "text": "Reply"
+    },
+    {
+      "key": "outreach.conversationEventCard.attachments",
+      "page": "Outreach",
+      "area": "Conversation event card",
+      "kind": "control",
+      "text": "Attachments"
+    },
+    {
+      "key": "outreach.conversationEventCard.cancel",
+      "page": "Outreach",
+      "area": "Conversation event card",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "outreach.conversationEventCard.downloadFileName",
+      "page": "Outreach",
+      "area": "Conversation event card",
+      "kind": "control",
+      "text": "Download {fileName}"
+    },
+    {
+      "key": "outreach.conversationEventCard.goesAt",
+      "page": "Outreach",
+      "area": "Conversation event card",
+      "kind": "control",
+      "text": "Goes {when}"
+    },
+    {
+      "key": "outreach.conversationEventCard.goesAtFrom",
+      "page": "Outreach",
+      "area": "Conversation event card",
+      "kind": "control",
+      "text": "Goes {when} · from {sender}"
+    },
+    {
+      "key": "outreach.conversationEventCard.join",
+      "page": "Outreach",
+      "area": "Conversation event card",
+      "kind": "control",
+      "text": "Join"
     },
     {
       "key": "outreach.conversationEventCard.scheduledEmailCancelledToast",
@@ -17702,6 +18892,48 @@
       "area": "Conversation event card",
       "kind": "description",
       "text": "What they wrote isn’t kept for this mailbox."
+    },
+    {
+      "key": "outreach.conversationGlance.atAGlance",
+      "page": "Outreach",
+      "area": "Conversation glance",
+      "kind": "control",
+      "text": "At a glance"
+    },
+    {
+      "key": "outreach.conversationGlance.communicationHistory",
+      "page": "Outreach",
+      "area": "Conversation glance",
+      "kind": "control",
+      "text": "Communication history"
+    },
+    {
+      "key": "outreach.conversationGlance.lastTouchLastTouch",
+      "page": "Outreach",
+      "area": "Conversation glance",
+      "kind": "control",
+      "text": "Last touch {lastTouch}"
+    },
+    {
+      "key": "outreach.conversationListPane.all",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "All"
+    },
+    {
+      "key": "outreach.conversationListPane.conversations",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "Conversations"
+    },
+    {
+      "key": "outreach.conversationListPane.mine",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "Mine"
     },
     {
       "key": "outreach.conversationListPane.noConversationsYet",
@@ -17746,11 +18978,67 @@
       "text": "Only the first 500 are listed. Search to narrow them."
     },
     {
+      "key": "outreach.conversationListPane.scheduled",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "Scheduled"
+    },
+    {
+      "key": "outreach.conversationListPane.sent",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "Sent"
+    },
+    {
+      "key": "outreach.conversationListPane.show",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "Show"
+    },
+    {
+      "key": "outreach.conversationListPane.team",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "Team"
+    },
+    {
+      "key": "outreach.conversationListPane.toDo",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "To do"
+    },
+    {
+      "key": "outreach.conversationListPane.whose",
+      "page": "Outreach",
+      "area": "Conversation list pane",
+      "kind": "control",
+      "text": "Whose"
+    },
+    {
+      "key": "outreach.conversationPane.conversations",
+      "page": "Outreach",
+      "area": "Conversation pane",
+      "kind": "control",
+      "text": "Conversations"
+    },
+    {
       "key": "outreach.conversationPane.nothingYetWithOnThis",
       "page": "Outreach",
       "area": "Conversation pane",
       "kind": "description",
       "text": "Nothing yet with {firstName} on this position. Write the first email below, or add them to a sequence."
+    },
+    {
+      "key": "outreach.conversationPane.olderHistoryIsntShownHere",
+      "page": "Outreach",
+      "area": "Conversation pane",
+      "kind": "description",
+      "text": "Older history isn’t shown here. <button>Open their record</button>"
     },
     {
       "key": "outreach.conversationVocabulary.bookedThroughTheBookingLink",
@@ -17949,11 +19237,46 @@
       "text": "Something said reads like an instruction to the AI, so it was skipped."
     },
     {
+      "key": "outreach.directBookingForm.afternoon",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "Afternoon"
+    },
+    {
+      "key": "outreach.directBookingForm.bookATime",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "Book a time"
+    },
+    {
+      "key": "outreach.directBookingForm.bookedSummary",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "description",
+      "text": "{day}, {time} ({timeZone}), {minutes} minutes{withName, select, yes { with {consultant}} other {}}. An invite is on its way to {email}."
+    },
+    {
+      "key": "outreach.directBookingForm.bookTime",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "Book {time}"
+    },
+    {
       "key": "outreach.directBookingForm.minTimesIn",
       "page": "Outreach",
       "area": "Direct booking form",
       "kind": "description",
       "text": "{minutes} min · times in {timeZone}"
+    },
+    {
+      "key": "outreach.directBookingForm.morning",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "Morning"
     },
     {
       "key": "outreach.directBookingForm.noFreeTimeOnPick",
@@ -17998,6 +19321,13 @@
       "text": "This booking link is no longer available."
     },
     {
+      "key": "outreach.directBookingForm.time",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "Time"
+    },
+    {
       "key": "outreach.directBookingForm.tooManyBookingsFromHere",
       "page": "Outreach",
       "area": "Direct booking form",
@@ -18012,6 +19342,69 @@
       "text": "Too many tries just now. Wait a few minutes, then reload."
     },
     {
+      "key": "outreach.directBookingForm.yourCall",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "Your call"
+    },
+    {
+      "key": "outreach.directBookingForm.yourDetails",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "Your details"
+    },
+    {
+      "key": "outreach.directBookingForm.youreBooked",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "You're booked"
+    },
+    {
+      "key": "outreach.directBookingForm.yourEmail",
+      "page": "Outreach",
+      "area": "Direct booking form",
+      "kind": "control",
+      "text": "Your email"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.allActivity",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "All activity"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.call",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Call"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.calls",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Calls"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.clearFilters",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Clear filters"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.email",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Email"
+    },
+    {
       "key": "outreach.drawerOutreachTimeline.emailsYouSendRepliesThe",
       "page": "Outreach",
       "area": "Drawer outreach timeline",
@@ -18019,11 +19412,67 @@
       "text": "Emails you send, replies, the calls, LinkedIn and WhatsApp messages and meetings you log, and recorded calls with their notes all land here, newest first."
     },
     {
+      "key": "outreach.drawerOutreachTimeline.filterByKind",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Filter by kind"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.history",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "History"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.meeting",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Meeting"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.meetingNotesTitle",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Meeting notes · {title}"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.meetingNotesWrittenByThe",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "description",
+      "text": "Meeting notes · written by the Notetaker"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.meetings",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Meetings"
+    },
+    {
       "key": "outreach.drawerOutreachTimeline.noContactWithYet",
       "page": "Outreach",
       "area": "Drawer outreach timeline",
       "kind": "empty-state",
       "text": "No contact with {firstName} yet"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.note",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Note"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.notesLoggedAboutThisMeeting",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Notes logged about this meeting"
     },
     {
       "key": "outreach.drawerOutreachTimeline.nothingOfThisKindYet",
@@ -18040,11 +19489,53 @@
       "text": "Older history is in the Activity tab."
     },
     {
+      "key": "outreach.drawerOutreachTimeline.seeMoreVisibleCount",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "See more ({visibleCount})"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.show",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Show"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.showAll",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Show all"
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.showLess",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "Show less"
+    },
+    {
       "key": "outreach.drawerOutreachTimeline.tickSeveralToCombineOr",
       "page": "Outreach",
       "area": "Drawer outreach timeline",
       "kind": "description",
       "text": "Tick several to combine, or choose Only. Nothing ticked shows everything."
+    },
+    {
+      "key": "outreach.drawerOutreachTimeline.visibleCountOfLinesCount",
+      "page": "Outreach",
+      "area": "Drawer outreach timeline",
+      "kind": "control",
+      "text": "{visibleCount} of {linesCount}"
+    },
+    {
+      "key": "outreach.emailComposerDialog.openTheirConversation",
+      "page": "Outreach",
+      "area": "Email composer dialog",
+      "kind": "control",
+      "text": "Open their conversation"
     },
     {
       "key": "outreach.enrolDialog.addAtMostPeopleAt",
@@ -18054,11 +19545,46 @@
       "text": "Add at most {maxPeoplePerStart} people at a time — untick {overBy}"
     },
     {
+      "key": "outreach.enrolDialog.alreadyInASequence",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "Already in a sequence"
+    },
+    {
+      "key": "outreach.enrolDialog.alreadyInSequence",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Already in {sequence}"
+    },
+    {
       "key": "outreach.enrolDialog.anyoneStillIdentifiedMovesTo",
       "page": "Outreach",
       "area": "Enrol dialog",
       "kind": "description",
       "text": "Anyone still Identified moves to Contacted when their first email goes"
+    },
+    {
+      "key": "outreach.enrolDialog.at",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "at"
+    },
+    {
+      "key": "outreach.enrolDialog.back",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Back"
+    },
+    {
+      "key": "outreach.enrolDialog.choose",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Choose"
     },
     {
       "key": "outreach.enrolDialog.chooseADayAndA",
@@ -18082,6 +19608,76 @@
       "text": "Choose a time within the next {startHorizonDays} days."
     },
     {
+      "key": "outreach.enrolDialog.cityTime",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{city} time"
+    },
+    {
+      "key": "outreach.enrolDialog.doNotContact",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Do not contact"
+    },
+    {
+      "key": "outreach.enrolDialog.draftingAnOpenerOrWrite",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "Drafting an opener… or write your own."
+    },
+    {
+      "key": "outreach.enrolDialog.edited",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Edited"
+    },
+    {
+      "key": "outreach.enrolDialog.firstEmails",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "First emails"
+    },
+    {
+      "key": "outreach.enrolDialog.firstStepOn",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Step {step} on {when}"
+    },
+    {
+      "key": "outreach.enrolDialog.followUpLineEachOnlyIfFirstName",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "{followUpLine}, each only if {firstName} hasn't replied."
+    },
+    {
+      "key": "outreach.enrolDialog.followUpLineForAnyoneWhoHasnt",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "{followUpLine}, for anyone who hasn't replied"
+    },
+    {
+      "key": "outreach.enrolDialog.followUps",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Follow-ups"
+    },
+    {
+      "key": "outreach.enrolDialog.include",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Include"
+    },
+    {
       "key": "outreach.enrolDialog.isIncludedSomeoneOnYour",
       "page": "Outreach",
       "area": "Enrol dialog",
@@ -18103,11 +19699,60 @@
       "text": "It goes at once, whatever the hour"
     },
     {
+      "key": "outreach.enrolDialog.linkConnectYourMailboxLink",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "<link>Connect your mailbox</link> before adding anyone."
+    },
+    {
+      "key": "outreach.enrolDialog.mapForAnyoneWhoHasnt",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{map}, for anyone who hasn't replied"
+    },
+    {
+      "key": "outreach.enrolDialog.next",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Next"
+    },
+    {
+      "key": "outreach.enrolDialog.nextSendingWindow",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Next sending window"
+    },
+    {
       "key": "outreach.enrolDialog.nobodyIsMappedHereYet",
       "page": "Outreach",
       "area": "Enrol dialog",
       "kind": "description",
       "text": "Nobody is mapped here yet."
+    },
+    {
+      "key": "outreach.enrolDialog.noCompanyOnFile",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "No company on file"
+    },
+    {
+      "key": "outreach.enrolDialog.noEmailFindEmailIn",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "No email · Find email in the drawer"
+    },
+    {
+      "key": "outreach.enrolDialog.noSequenceYetLinkWrite",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "empty-state",
+      "text": "No sequence yet. <link>Write one first</link>"
     },
     {
       "key": "outreach.enrolDialog.nothingIsSentUntilYou",
@@ -18117,6 +19762,41 @@
       "text": "Nothing is sent until you press Start."
     },
     {
+      "key": "outreach.enrolDialog.now",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Now"
+    },
+    {
+      "key": "outreach.enrolDialog.nowApart",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Now{many, select, yes {, the rest a few minutes apart} other {}}"
+    },
+    {
+      "key": "outreach.enrolDialog.onEveryEmailOfThe",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "on every email of the sequence"
+    },
+    {
+      "key": "outreach.enrolDialog.opener",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Opener"
+    },
+    {
+      "key": "outreach.enrolDialog.openerDraftedFor",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Opener, drafted for {firstName}"
+    },
+    {
       "key": "outreach.enrolDialog.openerRedraftedToast",
       "page": "Outreach",
       "area": "Enrol dialog",
@@ -18124,11 +19804,235 @@
       "text": "Opener redrafted."
     },
     {
+      "key": "outreach.enrolDialog.outOfTheRunningOn",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "Out of the running on this position"
+    },
+    {
+      "key": "outreach.enrolDialog.partsSomeoneOnYourTeam",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{included, plural, =0 {} other {# included}}{both, select, yes {, } other {}}{leftOut, plural, =0 {} other {# left out}}: someone on your team approached them recently{hint, select, yes {. Tick their rows on Choose to include them} other {}}"
+    },
+    {
+      "key": "outreach.enrolDialog.peopleFromSender",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{count, plural, one {# person} other {# people}} · from {sender}"
+    },
+    {
+      "key": "outreach.enrolDialog.pickADateAndTime",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Pick a date and time"
+    },
+    {
+      "key": "outreach.enrolDialog.processingRestricted",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Processing restricted"
+    },
+    {
+      "key": "outreach.enrolDialog.readyToStartName",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Ready to start {name}"
+    },
+    {
+      "key": "outreach.enrolDialog.recentlyApproached",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Recently approached"
+    },
+    {
+      "key": "outreach.enrolDialog.redraft",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "↻ Redraft"
+    },
+    {
+      "key": "outreach.enrolDialog.review",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Review"
+    },
+    {
+      "key": "outreach.enrolDialog.reviewEmails",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{count, plural, one {Review # email} other {Review # emails}}"
+    },
+    {
       "key": "outreach.enrolDialog.reviewingOfEditsAreKept",
       "page": "Outreach",
       "area": "Enrol dialog",
       "kind": "description",
       "text": "Reviewing {position} of {chosenCount}. Edits are kept for this person only."
+    },
+    {
+      "key": "outreach.enrolDialog.scheduleLabelCityTime",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{scheduleLabel} {city} time"
+    },
+    {
+      "key": "outreach.enrolDialog.sendFrom",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Send from"
+    },
+    {
+      "key": "outreach.enrolDialog.sequence",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Sequence"
+    },
+    {
+      "key": "outreach.enrolDialog.skipAlreadyInASequence",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "already in a sequence"
+    },
+    {
+      "key": "outreach.enrolDialog.skipDoNotContact",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "do not contact"
+    },
+    {
+      "key": "outreach.enrolDialog.skipNoEmail",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "no email"
+    },
+    {
+      "key": "outreach.enrolDialog.skipOutOfTheRunning",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "out of the running"
+    },
+    {
+      "key": "outreach.enrolDialog.skipped",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Skipped"
+    },
+    {
+      "key": "outreach.enrolDialog.skippedCount",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{skippedCount, plural, one {person} other {people}}"
+    },
+    {
+      "key": "outreach.enrolDialog.skipProcessingRestricted",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "processing restricted"
+    },
+    {
+      "key": "outreach.enrolDialog.start",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Start"
+    },
+    {
+      "key": "outreach.enrolDialog.startDate",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Start date"
+    },
+    {
+      "key": "outreach.enrolDialog.startedEnrolledEmailsFromWhen",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "Started. {enrolled, plural, one {# first email} other {# first emails}} from {day, select, today {today at {time}} other {on {dayLabel} at {time}}} {zoneCity} time."
+    },
+    {
+      "key": "outreach.enrolDialog.startedEnrolledEmailsGoingOut",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "Started. {enrolled, plural, one {# first email} other {# first emails}} going out now."
+    },
+    {
+      "key": "outreach.enrolDialog.startSequence",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Start sequence"
+    },
+    {
+      "key": "outreach.enrolDialog.startTime",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Start time"
+    },
+    {
+      "key": "outreach.enrolDialog.status",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Status"
+    },
+    {
+      "key": "outreach.enrolDialog.step2AfterDelayWorkingDaysSending",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "Step 2 after {delayWorkingDays} sending {delayWorkingDays, plural, one {day} other {days}}{timed, select, yes { at {time}} other {}}"
+    },
+    {
+      "key": "outreach.enrolDialog.stepIndexAfterDelayWorkingDaysMore",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "step {index} after {delayWorkingDays} more{timed, select, yes { at {time}} other {}}"
+    },
+    {
+      "key": "outreach.enrolDialog.stepOn",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "step {step} on {when}"
+    },
+    {
+      "key": "outreach.enrolDialog.stepsCount",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{stepsCount, plural, one {step} other {steps}}"
+    },
+    {
+      "key": "outreach.enrolDialog.subject",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "Subject"
     },
     {
       "key": "outreach.enrolDialog.thatIsOutsideThisSequences",
@@ -18145,11 +20049,25 @@
       "text": "The first goes at once and the rest a few minutes apart, whatever the hour"
     },
     {
+      "key": "outreach.enrolDialog.theOpenerCouldntBeDrafted",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "description",
+      "text": "The opener couldn't be drafted. Write one, or redraft."
+    },
+    {
       "key": "outreach.enrolDialog.thisSequencesFirstEmailHas",
       "page": "Outreach",
       "area": "Enrol dialog",
       "kind": "description",
       "text": "This sequence's first email has no opener."
+    },
+    {
+      "key": "outreach.enrolDialog.to",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "To"
     },
     {
       "key": "outreach.enrolDialog.toAddSkipped",
@@ -18166,11 +20084,60 @@
       "text": "Up to {startHorizonDays} days ahead, {city} time"
     },
     {
+      "key": "outreach.enrolDialog.whenLabelZoneCityTimeApart",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{whenLabel} {zoneCity} time{many, select, yes {, the rest a few minutes apart} other {}}"
+    },
+    {
+      "key": "outreach.enrolDialog.whenShouldFirstGo",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "{count, plural, one {When should the first email go?} other {When should the first emails go?}}"
+    },
+    {
+      "key": "outreach.enrolDialog.whenToSend",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "When to send"
+    },
+    {
+      "key": "outreach.enrolDialog.whenYouChoose",
+      "page": "Outreach",
+      "area": "Enrol dialog",
+      "kind": "control",
+      "text": "When you choose"
+    },
+    {
       "key": "outreach.enrolDialog.yourSignaturesCouldNotBe",
       "page": "Outreach",
       "area": "Enrol dialog",
       "kind": "error",
       "text": "Your signatures could not be read, so every email of this sequence goes without one."
+    },
+    {
+      "key": "outreach.filledVariable.fallbackStandsIn",
+      "page": "Outreach",
+      "area": "Filled variable",
+      "kind": "control",
+      "text": "{named, select, yes {Nothing on file for {name}: the fallback stands in for {token}} other {Nothing on file for this executive: the fallback stands in for {token}}}"
+    },
+    {
+      "key": "outreach.filledVariable.nothingOnFileForForWhom",
+      "page": "Outreach",
+      "area": "Filled variable",
+      "kind": "control",
+      "text": "Nothing on file for {forWhom}: it goes out blank"
+    },
+    {
+      "key": "outreach.filledVariable.thisExecutive",
+      "page": "Outreach",
+      "area": "Filled variable",
+      "kind": "control",
+      "text": "this executive"
     },
     {
       "key": "outreach.interviewPlanDialog.couldntCopyTheQuestionsToast",
@@ -18250,11 +20217,151 @@
       "text": "Tick what you'll ask. Click a question to reword it."
     },
     {
+      "key": "outreach.logContactRow.addNote",
+      "page": "Outreach",
+      "area": "Log contact row",
+      "kind": "control",
+      "text": "Add note"
+    },
+    {
+      "key": "outreach.logContactRow.call",
+      "page": "Outreach",
+      "area": "Log contact row",
+      "kind": "control",
+      "text": "Call"
+    },
+    {
+      "key": "outreach.logContactRow.log",
+      "page": "Outreach",
+      "area": "Log contact row",
+      "kind": "control",
+      "text": "Log"
+    },
+    {
+      "key": "outreach.logContactRow.logCall",
+      "page": "Outreach",
+      "area": "Log contact row",
+      "kind": "control",
+      "text": "Log call"
+    },
+    {
+      "key": "outreach.logContactRow.logLinkedIn",
+      "page": "Outreach",
+      "area": "Log contact row",
+      "kind": "control",
+      "text": "Log LinkedIn"
+    },
+    {
+      "key": "outreach.logContactRow.logMeeting",
+      "page": "Outreach",
+      "area": "Log contact row",
+      "kind": "control",
+      "text": "Log meeting"
+    },
+    {
+      "key": "outreach.logContactRow.logWhatsApp",
+      "page": "Outreach",
+      "area": "Log contact row",
+      "kind": "control",
+      "text": "Log WhatsApp"
+    },
+    {
+      "key": "outreach.logContactRow.meeting",
+      "page": "Outreach",
+      "area": "Log contact row",
+      "kind": "control",
+      "text": "Meeting"
+    },
+    {
+      "key": "outreach.mailboxBanner.bookingLinkStops",
+      "page": "Outreach",
+      "area": "Mailbox banner",
+      "kind": "description",
+      "text": "Your booking link stops working, so sequences that send it stop too."
+    },
+    {
+      "key": "outreach.mailboxBanner.bProviderLabelDisconnectedBAccess",
+      "page": "Outreach",
+      "area": "Mailbox banner",
+      "kind": "description",
+      "text": "<b>{providerLabel} disconnected.</b> Access to {address} was withdrawn. Reconnect to send from it again."
+    },
+    {
+      "key": "outreach.mailboxBanner.bReconnectToShowReplies",
+      "page": "Outreach",
+      "area": "Mailbox banner",
+      "kind": "description",
+      "text": "<b>Reconnect to show replies here.</b> Reconnect {address} so Uncava can show what people reply. Until then a reply still stops its sequence."
+    },
+    {
+      "key": "outreach.mailboxBanner.reconnect",
+      "page": "Outreach",
+      "area": "Mailbox banner",
+      "kind": "control",
+      "text": "Reconnect"
+    },
+    {
+      "key": "outreach.mailboxBanner.reconnectYourMailbox",
+      "page": "Outreach",
+      "area": "Mailbox banner",
+      "kind": "description",
+      "text": "<b>Reconnect your mailbox.</b> Uncava now connects to {provider} directly. Reconnect {address} once to keep sending from it."
+    },
+    {
+      "key": "outreach.mailboxBanner.runningSequencesStop",
+      "page": "Outreach",
+      "area": "Mailbox banner",
+      "kind": "description",
+      "text": "{count, plural, one {# running sequence stops at its next email; start it again afterwards.} other {# running sequences stop at their next email; start them again afterwards.}}"
+    },
+    {
       "key": "outreach.mailboxCallbackPage.connectingYouCanCloseThis",
       "page": "Outreach",
       "area": "Mailbox callback page",
       "kind": "description",
       "text": "Connecting… you can close this window."
+    },
+    {
+      "key": "outreach.mailboxChip.connectMailbox",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "control",
+      "text": "Connect mailbox"
+    },
+    {
+      "key": "outreach.mailboxChip.disconnect",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "control",
+      "text": "Disconnect"
+    },
+    {
+      "key": "outreach.mailboxChip.disconnectAddress",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "control",
+      "text": "Disconnect {address}?"
+    },
+    {
+      "key": "outreach.mailboxChip.livePeopleLivePeopleWillStopSending",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "description",
+      "text": "({livePeople, plural, one {# person} other {# people}}) will stop sending"
+    },
+    {
+      "key": "outreach.mailboxChip.liveSequences",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "control",
+      "text": "{liveSequences, plural, one {sequence} other {sequences}}"
+    },
+    {
+      "key": "outreach.mailboxChip.mailboxAddress",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "control",
+      "text": "Mailbox {address}"
     },
     {
       "key": "outreach.mailboxChip.mailboxDisconnectedToast",
@@ -18269,6 +20376,34 @@
       "area": "Mailbox chip",
       "kind": "description",
       "text": "{sentToday} of {dailyCap} sent today. Replies land in your own inbox."
+    },
+    {
+      "key": "outreach.mailboxChip.reconnect",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "control",
+      "text": "Reconnect"
+    },
+    {
+      "key": "outreach.mailboxChip.scheduledEmailsWontGo",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "description",
+      "text": "{count, plural, one {# scheduled email won't go unless you reconnect before it is due} other {# scheduled emails won't go unless you reconnect before they are due}}"
+    },
+    {
+      "key": "outreach.mailboxChip.sendATestEmail",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "control",
+      "text": "Send a test email"
+    },
+    {
+      "key": "outreach.mailboxChip.sentTodayOfDailyCapToday",
+      "page": "Outreach",
+      "area": "Mailbox chip",
+      "kind": "control",
+      "text": "{sentToday} of {dailyCap} today"
     },
     {
       "key": "outreach.mailboxChip.testEmailSentCheckYourToast",
@@ -18292,6 +20427,13 @@
       "text": "You can reconnect later, but sequences that stop don’t restart."
     },
     {
+      "key": "outreach.mailboxSetupCard.connectYourMailbox",
+      "page": "Outreach",
+      "area": "Mailbox setup card",
+      "kind": "control",
+      "text": "Connect your mailbox"
+    },
+    {
       "key": "outreach.mailboxSetupCard.sendFromYourOwnEmail",
       "page": "Outreach",
       "area": "Mailbox setup card",
@@ -18306,11 +20448,32 @@
       "text": "Uncava only reads threads it starts, and only keeps meetings with people you’ve mapped."
     },
     {
+      "key": "outreach.meetingsSection.bookedThroughYourLink",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "description",
+      "text": "Booked through your link"
+    },
+    {
+      "key": "outreach.meetingsSection.callsAndContact",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Calls and contact"
+    },
+    {
       "key": "outreach.meetingsSection.callWithCancelledTheyveBeenToast",
       "page": "Outreach",
       "area": "Meetings section",
       "kind": "toast",
       "text": "Call with {firstName} cancelled. They've been told."
+    },
+    {
+      "key": "outreach.meetingsSection.cancelTheCallWithFullName",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Cancel the call with {fullName}?"
     },
     {
       "key": "outreach.meetingsSection.comesOffYourCalendarAnd",
@@ -18325,6 +20488,27 @@
       "area": "Meetings section",
       "kind": "description",
       "text": "From your team's connected calendars. Only meetings with {firstName}'s addresses are kept, never the rest of anyone's calendar."
+    },
+    {
+      "key": "outreach.meetingsSection.join",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Join"
+    },
+    {
+      "key": "outreach.meetingsSection.keepCall",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Keep call"
+    },
+    {
+      "key": "outreach.meetingsSection.meetings",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Meetings"
     },
     {
       "key": "outreach.meetingsSection.meetingsCouldntBeLoaded",
@@ -18348,11 +20532,88 @@
       "text": "No meetings with {firstName} on your team's calendars yet."
     },
     {
+      "key": "outreach.meetingsSection.notetaker",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Notetaker…"
+    },
+    {
+      "key": "outreach.meetingsSection.notetakerQuestions",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Notetaker & questions…"
+    },
+    {
+      "key": "outreach.meetingsSection.past",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Past"
+    },
+    {
+      "key": "outreach.meetingsSection.prepareQuestions",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Prepare questions…"
+    },
+    {
+      "key": "outreach.meetingsSection.showEarlierCalls",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Show {count, plural, one {# earlier call} other {# earlier calls}}"
+    },
+    {
+      "key": "outreach.meetingsSection.showFewer",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Show fewer"
+    },
+    {
+      "key": "outreach.meetingsSection.untitled",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Untitled"
+    },
+    {
+      "key": "outreach.meetingsSection.upcoming",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Upcoming"
+    },
+    {
+      "key": "outreach.meetingsSection.upcomingCalls",
+      "page": "Outreach",
+      "area": "Meetings section",
+      "kind": "control",
+      "text": "Upcoming calls"
+    },
+    {
       "key": "outreach.newEmailButton.moreKeepTypingToNarrow",
       "page": "Outreach",
       "area": "New email button",
       "kind": "description",
       "text": "{moreCount} more. Keep typing to narrow."
+    },
+    {
+      "key": "outreach.newEmailButton.nameTitleOrCompany",
+      "page": "Outreach",
+      "area": "New email button",
+      "kind": "control",
+      "text": "Name, title or company"
+    },
+    {
+      "key": "outreach.newEmailButton.newEmail",
+      "page": "Outreach",
+      "area": "New email button",
+      "kind": "control",
+      "text": "New email"
     },
     {
       "key": "outreach.newEmailButton.nobodyOnThisPositionYet",
@@ -18369,11 +20630,137 @@
       "text": "No one on this position matches."
     },
     {
+      "key": "outreach.newEmailButton.peopleOnThisPosition",
+      "page": "Outreach",
+      "area": "New email button",
+      "kind": "control",
+      "text": "People on this position"
+    },
+    {
+      "key": "outreach.newEmailButton.recentlyAdded",
+      "page": "Outreach",
+      "area": "New email button",
+      "kind": "control",
+      "text": "Recently added"
+    },
+    {
+      "key": "outreach.newEmailButton.to",
+      "page": "Outreach",
+      "area": "New email button",
+      "kind": "control",
+      "text": "To"
+    },
+    {
       "key": "outreach.newEmailButton.typeToFindAnyoneOf",
       "page": "Outreach",
       "area": "New email button",
       "kind": "description",
       "text": "Type to find anyone of the {everyoneCount} on this position."
+    },
+    {
+      "key": "outreach.newEmailButton.whoAreYouWritingTo",
+      "page": "Outreach",
+      "area": "New email button",
+      "kind": "control",
+      "text": "Who are you writing to?"
+    },
+    {
+      "key": "outreach.nextActionStrip.markHandled",
+      "page": "Outreach",
+      "area": "Next action strip",
+      "kind": "control",
+      "text": "Mark handled"
+    },
+    {
+      "key": "outreach.nextActionStrip.otherOpenCountMoreOpen",
+      "page": "Outreach",
+      "area": "Next action strip",
+      "kind": "control",
+      "text": "{otherOpenCount} more open"
+    },
+    {
+      "key": "outreach.nextActionStrip.requiredNextAction",
+      "page": "Outreach",
+      "area": "Next action strip",
+      "kind": "control",
+      "text": "Required next action"
+    },
+    {
+      "key": "outreach.nextActionStrip.tasks",
+      "page": "Outreach",
+      "area": "Next action strip",
+      "kind": "control",
+      "text": "Tasks"
+    },
+    {
+      "key": "outreach.noteComposerModal.addANoteOnFullName",
+      "page": "Outreach",
+      "area": "Note composer modal",
+      "kind": "description",
+      "text": "Add a note on {fullName}"
+    },
+    {
+      "key": "outreach.noteComposerModal.logACallWithFullName",
+      "page": "Outreach",
+      "area": "Note composer modal",
+      "kind": "description",
+      "text": "Log a call with {fullName}"
+    },
+    {
+      "key": "outreach.noteComposerModal.logALinkedInMessageWith",
+      "page": "Outreach",
+      "area": "Note composer modal",
+      "kind": "description",
+      "text": "Log a LinkedIn message with {fullName}"
+    },
+    {
+      "key": "outreach.noteComposerModal.logAMeetingWithFullName",
+      "page": "Outreach",
+      "area": "Note composer modal",
+      "kind": "description",
+      "text": "Log a meeting with {fullName}"
+    },
+    {
+      "key": "outreach.noteComposerModal.logAWhatsAppMessageWith",
+      "page": "Outreach",
+      "area": "Note composer modal",
+      "kind": "description",
+      "text": "Log a WhatsApp message with {fullName}"
+    },
+    {
+      "key": "outreach.outreachEntryCard.recorded",
+      "page": "Outreach",
+      "area": "Outreach entry card",
+      "kind": "control",
+      "text": "Recorded"
+    },
+    {
+      "key": "outreach.outreachHeader.conversations",
+      "page": "Outreach",
+      "area": "Outreach header",
+      "kind": "control",
+      "text": "Conversations"
+    },
+    {
+      "key": "outreach.outreachHeader.outreachView",
+      "page": "Outreach",
+      "area": "Outreach header",
+      "kind": "control",
+      "text": "Outreach view"
+    },
+    {
+      "key": "outreach.outreachHeader.sequences",
+      "page": "Outreach",
+      "area": "Outreach header",
+      "kind": "control",
+      "text": "Sequences"
+    },
+    {
+      "key": "outreach.outreachPage.allCaughtUp",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "All caught up"
     },
     {
       "key": "outreach.outreachPage.askUncavaSupportToTurn",
@@ -18383,11 +20770,39 @@
       "text": "Ask Uncava support to turn it on."
     },
     {
+      "key": "outreach.outreachPage.clearSearch",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Clear search"
+    },
+    {
       "key": "outreach.outreachPage.conversationsYouStartShowUp",
       "page": "Outreach",
       "area": "Outreach page",
       "kind": "empty-state",
       "text": "Conversations you start show up here."
+    },
+    {
+      "key": "outreach.outreachPage.emailsShowUpHereOnce",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "description",
+      "text": "Emails show up here once they go."
+    },
+    {
+      "key": "outreach.outreachPage.emailsYouScheduleWaitHere",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "description",
+      "text": "Emails you schedule wait here until they go."
+    },
+    {
+      "key": "outreach.outreachPage.inUniverse",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "In universe"
     },
     {
       "key": "outreach.outreachPage.noConversationsYetTitle",
@@ -18411,11 +20826,74 @@
       "text": "Nothing of yours yet"
     },
     {
+      "key": "outreach.outreachPage.nothingScheduled",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Nothing scheduled"
+    },
+    {
+      "key": "outreach.outreachPage.nothingSentYet",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Nothing sent yet"
+    },
+    {
+      "key": "outreach.outreachPage.outreach",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Outreach"
+    },
+    {
       "key": "outreach.outreachPage.outreachEmailIsOffTitle",
       "page": "Outreach",
       "area": "Outreach page",
       "kind": "empty-state",
       "text": "Outreach email is off for your workspace"
+    },
+    {
+      "key": "outreach.outreachPage.pipeline",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Pipeline"
+    },
+    {
+      "key": "outreach.outreachPage.repliesFollowUpsAndBounced",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "description",
+      "text": "Replies, follow-ups and bounced emails come up here."
+    },
+    {
+      "key": "outreach.outreachPage.searchPeopleOrEmails",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Search people or emails"
+    },
+    {
+      "key": "outreach.outreachPage.searchPeopleOrEmails2",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Search people or emails…"
+    },
+    {
+      "key": "outreach.outreachPage.showAllConversations",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Show all conversations"
+    },
+    {
+      "key": "outreach.outreachPage.showTheTeams",
+      "page": "Outreach",
+      "area": "Outreach page",
+      "kind": "control",
+      "text": "Show the team’s"
     },
     {
       "key": "outreach.outreachPage.tryANameOrAn",
@@ -18432,11 +20910,95 @@
       "text": "Write to someone with New email, or add people to a sequence from In universe or the Pipeline."
     },
     {
+      "key": "outreach.outreachSection.aCallWasBookedWith",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "A call was booked with {firstName}"
+    },
+    {
+      "key": "outreach.outreachSection.afterStep",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "After step {step}"
+    },
+    {
+      "key": "outreach.outreachSection.allEmailsSent",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "{count, plural, one {all # email sent} other {all # emails sent}}"
+    },
+    {
+      "key": "outreach.outreachSection.booked",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "{viaLink, select, yes {{firstName} booked a call} other {Call booked}}{dated, select, yes { {when}} other {}}"
+    },
+    {
+      "key": "outreach.outreachSection.bouncedAfterStep",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "the address bounced after step {step}"
+    },
+    {
+      "key": "outreach.outreachSection.endedWithReply",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "ended with a reply after step {step}"
+    },
+    {
+      "key": "outreach.outreachSection.firstNameBookedACallThrough",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "{firstName} booked a call through your link"
+    },
+    {
       "key": "outreach.outreachSection.followUpInTheSame",
       "page": "Outreach",
       "area": "Outreach section",
       "kind": "description",
       "text": "Follow-up in the same thread"
+    },
+    {
+      "key": "outreach.outreachSection.latestReply",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "Latest reply"
+    },
+    {
+      "key": "outreach.outreachSection.openConversation",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "Open conversation"
+    },
+    {
+      "key": "outreach.outreachSection.openSequence",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "Open sequence"
+    },
+    {
+      "key": "outreach.outreachSection.readItInYourInbox",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "Read it in your inbox."
+    },
+    {
+      "key": "outreach.outreachSection.readItThenRecord",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "Read it in your inbox, then record where they stand."
     },
     {
       "key": "outreach.outreachSection.recordWhereTheyStand",
@@ -18446,11 +21008,200 @@
       "text": "Record where they stand."
     },
     {
+      "key": "outreach.outreachSection.replied",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "{firstName} replied{dated, select, yes { {when}} other {}}."
+    },
+    {
+      "key": "outreach.outreachSection.sentOfTotal",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "{sent} of {total} sent"
+    },
+    {
+      "key": "outreach.outreachSection.sequence",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "Sequence"
+    },
+    {
+      "key": "outreach.outreachSection.stepGoes",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "step {step} goes {when}"
+    },
+    {
+      "key": "outreach.outreachSection.stepNotSent",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "not sent"
+    },
+    {
+      "key": "outreach.outreachSection.stepNumberStepLabels",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "Step {number} · {stepLabels}"
+    },
+    {
+      "key": "outreach.outreachSection.stepNumbersWas",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "Step {numbers} was"
+    },
+    {
+      "key": "outreach.outreachSection.steps",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "Steps"
+    },
+    {
+      "key": "outreach.outreachSection.stepScheduled",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "scheduled"
+    },
+    {
+      "key": "outreach.outreachSection.stepSent",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "sent"
+    },
+    {
+      "key": "outreach.outreachSection.stepsHeadAndNumbersWere",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "Steps {head} and {numbers} were"
+    },
+    {
+      "key": "outreach.outreachSection.stepWaiting",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "control",
+      "text": "waiting"
+    },
+    {
+      "key": "outreach.outreachSection.stopped",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "Stopped"
+    },
+    {
+      "key": "outreach.outreachSection.stoppedAfterStep",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "stopped after step {step}{reasoned, select, yes { — {reason}} other {}}"
+    },
+    {
+      "key": "outreach.outreachSection.theAddressBounced",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "The address bounced."
+    },
+    {
+      "key": "outreach.outreachSection.theirSequenceStopped",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "Their sequence stopped."
+    },
+    {
+      "key": "outreach.outreachSection.unsentPhraseNotSent",
+      "page": "Outreach",
+      "area": "Outreach section",
+      "kind": "description",
+      "text": "{unsentPhrase} not sent."
+    },
+    {
       "key": "outreach.pendingContactTray.loggedAsWrongNumber",
       "page": "Outreach",
       "area": "Pending contact tray",
       "kind": "description",
       "text": "Logged as Wrong number."
+    },
+    {
+      "key": "outreach.peopleInOutreach.actions",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Actions"
+    },
+    {
+      "key": "outreach.peopleInOutreach.bounced",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Bounced"
+    },
+    {
+      "key": "outreach.peopleInOutreach.counts",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Counts"
+    },
+    {
+      "key": "outreach.peopleInOutreach.emailsSent",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Emails sent"
+    },
+    {
+      "key": "outreach.peopleInOutreach.enrolled",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Enrolled"
+    },
+    {
+      "key": "outreach.peopleInOutreach.fixTheAddressAndRe",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "fix the address and re-add"
+    },
+    {
+      "key": "outreach.peopleInOutreach.from",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "From"
+    },
+    {
+      "key": "outreach.peopleInOutreach.inFlight",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "In flight"
+    },
+    {
+      "key": "outreach.peopleInOutreach.nextSend",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Next send"
+    },
+    {
+      "key": "outreach.peopleInOutreach.nextSendSendTime",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "next send {sendTime}"
     },
     {
       "key": "outreach.peopleInOutreach.nobodyHere",
@@ -18460,11 +21211,116 @@
       "text": "Nobody here."
     },
     {
+      "key": "outreach.peopleInOutreach.nothingDue",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "nothing due"
+    },
+    {
+      "key": "outreach.peopleInOutreach.onThisPosition",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "on this position"
+    },
+    {
+      "key": "outreach.peopleInOutreach.peopleInOutreach",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "People in outreach"
+    },
+    {
+      "key": "outreach.peopleInOutreach.person",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Person"
+    },
+    {
+      "key": "outreach.peopleInOutreach.reachedPeopleReached",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "{reached} people reached"
+    },
+    {
+      "key": "outreach.peopleInOutreach.repliedOrBooked",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Replied or booked"
+    },
+    {
+      "key": "outreach.peopleInOutreach.replyShareOfPeopleReached",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "{replyShare}% of people reached"
+    },
+    {
+      "key": "outreach.peopleInOutreach.sequence",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Sequence"
+    },
+    {
+      "key": "outreach.peopleInOutreach.setStatus",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Set status"
+    },
+    {
+      "key": "outreach.peopleInOutreach.show",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Show"
+    },
+    {
       "key": "outreach.peopleInOutreach.someoneNoLongerOnThis",
       "page": "Outreach",
       "area": "People in outreach",
       "kind": "description",
       "text": "Someone no longer on this position"
+    },
+    {
+      "key": "outreach.peopleInOutreach.status",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Status"
+    },
+    {
+      "key": "outreach.peopleInOutreach.steps",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Steps"
+    },
+    {
+      "key": "outreach.peopleInOutreach.stop",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Stop"
+    },
+    {
+      "key": "outreach.peopleInOutreach.stopThisPersonsSequenceNothing",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "Stop this person's sequence — nothing more is sent"
+    },
+    {
+      "key": "outreach.peopleInOutreach.theyRepliedRecordWhereThey",
+      "page": "Outreach",
+      "area": "People in outreach",
+      "kind": "control",
+      "text": "They replied — record where they stand"
     },
     {
       "key": "outreach.privacyFooterPreview.addedToEveryEmail",
@@ -18474,11 +21330,39 @@
       "text": "Added to every email. It can't be removed."
     },
     {
+      "key": "outreach.privacyFooterPreview.ourPrivacyNotice",
+      "page": "Outreach",
+      "area": "Privacy footer preview",
+      "kind": "control",
+      "text": "Our privacy notice"
+    },
+    {
+      "key": "outreach.privacyFooterPreview.privacyFooter",
+      "page": "Outreach",
+      "area": "Privacy footer preview",
+      "kind": "control",
+      "text": "Privacy footer"
+    },
+    {
+      "key": "outreach.privacyFooterPreview.stopEmailsFromUs",
+      "page": "Outreach",
+      "area": "Privacy footer preview",
+      "kind": "description",
+      "text": "Stop emails from us"
+    },
+    {
       "key": "outreach.privacyFooterPreview.yourFirmsPrivacyFooterIsAdded",
       "page": "Outreach",
       "area": "Privacy footer preview",
       "kind": "description",
       "text": "Your firm's privacy footer and a link to stop emails are added when it's sent."
+    },
+    {
+      "key": "outreach.replyComposer.checkingYourMailbox",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Checking your mailbox…"
     },
     {
       "key": "outreach.replyComposer.chooseADayAndA",
@@ -18516,6 +21400,20 @@
       "text": "Fill in or remove {count} variables to send: {problems}."
     },
     {
+      "key": "outreach.replyComposer.firstEmailToFirstName",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "First email to {firstName}"
+    },
+    {
+      "key": "outreach.replyComposer.fromFromAddress",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "From {fromAddress}"
+    },
+    {
       "key": "outreach.replyComposer.goesToWithinAMinuteToast",
       "page": "Outreach",
       "area": "Reply composer",
@@ -18530,6 +21428,13 @@
       "text": "{labels} has nothing on file for {firstName}: click it to type one for this email, or remove it."
     },
     {
+      "key": "outreach.replyComposer.insertFollowUp",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Insert follow-up"
+    },
+    {
       "key": "outreach.replyComposer.isMarkedDoNotContact",
       "page": "Outreach",
       "area": "Reply composer",
@@ -18537,11 +21442,39 @@
       "text": "{firstName} is marked do not contact."
     },
     {
+      "key": "outreach.replyComposer.message",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Message"
+    },
+    {
+      "key": "outreach.replyComposer.newEmailInstead",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "New email instead"
+    },
+    {
       "key": "outreach.replyComposer.noEmailAddressOnFile",
       "page": "Outreach",
       "area": "Reply composer",
       "kind": "description",
       "text": "No email address on file for {firstName}. Add one in the candidate record."
+    },
+    {
+      "key": "outreach.replyComposer.notAVariable",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "{token} isn't a variable Uncava fills"
+    },
+    {
+      "key": "outreach.replyComposer.nothingOnFile",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "{token} has nothing on file"
     },
     {
       "key": "outreach.replyComposer.outreachEmailIsntSwitchedOn",
@@ -18565,6 +21498,48 @@
       "text": "Pick a time within the next 60 days"
     },
     {
+      "key": "outreach.replyComposer.reconnect",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Reconnect"
+    },
+    {
+      "key": "outreach.replyComposer.reply",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Reply"
+    },
+    {
+      "key": "outreach.replyComposer.replyInTheThread",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Reply in the thread"
+    },
+    {
+      "key": "outreach.replyComposer.replyToFirstName",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Reply to {firstName}"
+    },
+    {
+      "key": "outreach.replyComposer.schedule",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Schedule"
+    },
+    {
+      "key": "outreach.replyComposer.scheduleAnyway",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Schedule anyway"
+    },
+    {
       "key": "outreach.replyComposer.scheduledForToast",
       "page": "Outreach",
       "area": "Reply composer",
@@ -18572,11 +21547,67 @@
       "text": "Scheduled for {whenLabel}."
     },
     {
+      "key": "outreach.replyComposer.scheduleForWhenLabel",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Schedule for {whenLabel}"
+    },
+    {
+      "key": "outreach.replyComposer.scheduling",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Scheduling…"
+    },
+    {
+      "key": "outreach.replyComposer.sendAnyway",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Send anyway"
+    },
+    {
+      "key": "outreach.replyComposer.sendAt",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Send at"
+    },
+    {
+      "key": "outreach.replyComposer.sendAtTimeZoneTime",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Send at, {timeZone} time"
+    },
+    {
+      "key": "outreach.replyComposer.sendOn",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Send on"
+    },
+    {
+      "key": "outreach.replyComposer.subject",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Subject"
+    },
+    {
       "key": "outreach.replyComposer.thisPositionIsArchivedRestore",
       "page": "Outreach",
       "area": "Reply composer",
       "kind": "description",
       "text": "This position is archived. Restore it to write from here."
+    },
+    {
+      "key": "outreach.replyComposer.to",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "To"
     },
     {
       "key": "outreach.replyComposer.tooLongToSendShorten",
@@ -18593,6 +21624,20 @@
       "text": "{blanksCount} variables have nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it."
     },
     {
+      "key": "outreach.replyComposer.whatTheEmailIsAbout",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "What the email is about"
+    },
+    {
+      "key": "outreach.replyComposer.writeToFirstName",
+      "page": "Outreach",
+      "area": "Reply composer",
+      "kind": "control",
+      "text": "Write to {firstName}…"
+    },
+    {
       "key": "outreach.replyComposer.yourMailboxCouldntBeRead",
       "page": "Outreach",
       "area": "Reply composer",
@@ -18605,6 +21650,167 @@
       "area": "Reply composer",
       "kind": "description",
       "text": "Your mailbox needs reconnecting before anything more can go from it."
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseAddressRemoved",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "address removed"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseBookingLinkUnavailable",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "booking link unavailable"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseDoNotContact",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "marked do not contact"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseLeftTheRunning",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "no longer in the running"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseMailboxInactive",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "mailbox disconnected"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseMailboxMoved",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "mailbox reconnected"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseManual",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "stopped by hand"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseOptedOut",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "opted out by email"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhrasePositionArchived",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "position archived"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseProcessingRestricted",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "processing restricted"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseSenderWithoutAccess",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "the sender no longer works this position"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseSendFailed",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "the mail service refused it"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseSendUncertain",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "a send may not have gone"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseUnmapped",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "removed from the position"
+    },
+    {
+      "key": "outreach.runVocabulary.stopPhraseWorkspaceDeleted",
+      "page": "Outreach",
+      "area": "Run vocabulary",
+      "kind": "control",
+      "text": "workspace deleted"
+    },
+    {
+      "key": "outreach.sequenceCards.dayZero",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "control",
+      "text": "day 0"
+    },
+    {
+      "key": "outreach.sequenceCards.enrolledCountEnrolled",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "control",
+      "text": "{enrolledCount} enrolled"
+    },
+    {
+      "key": "outreach.sequenceCards.noSequencesOnThisPosition",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "control",
+      "text": "No sequences on this position yet"
+    },
+    {
+      "key": "outreach.sequenceCards.repliedCountReplied",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "control",
+      "text": "{repliedCount} replied"
+    },
+    {
+      "key": "outreach.sequenceCards.sendingDays",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "control",
+      "text": "{days} sending days"
+    },
+    {
+      "key": "outreach.sequenceCards.sentCountSent",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "control",
+      "text": "{sentCount} sent"
+    },
+    {
+      "key": "outreach.sequenceCards.sequences",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "control",
+      "text": "Sequences"
+    },
+    {
+      "key": "outreach.sequenceCards.stepsCountStepsCount",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "description",
+      "text": "{stepsCount, plural, one {# step} other {# steps}}"
     },
     {
       "key": "outreach.sequenceCards.writeOneThenAddPeople",
@@ -18621,11 +21827,46 @@
       "text": "Write one, then add people to it from In universe or a conversation."
     },
     {
+      "key": "outreach.sequenceCards.writeYourFirstSequence",
+      "page": "Outreach",
+      "area": "Sequence cards",
+      "kind": "control",
+      "text": "Write your first sequence"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.addStep",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "＋ Add step"
+    },
+    {
       "key": "outreach.sequenceEditorPage.aFollowUpsTimeIs",
       "page": "Outreach",
       "area": "Sequence editor page",
       "kind": "error",
       "text": "A follow-up's time is outside these hours. Change its time or the hours."
+    },
+    {
+      "key": "outreach.sequenceEditorPage.and",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "and"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.between",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Between"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.cancel",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Cancel"
     },
     {
       "key": "outreach.sequenceEditorPage.chooseAtLeastOneDay",
@@ -18635,11 +21876,88 @@
       "text": "Choose at least one day to send on."
     },
     {
+      "key": "outreach.sequenceEditorPage.dailyCap",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Daily cap"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.daysToWait",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Days to wait"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.delayWorkingDaysSendingDelayWorkingDays",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "+{delayWorkingDays} sending {delayWorkingDays, plural, one {day} other {days}}{timed, select, yes { at {time}} other {}}"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.delete",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Delete"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.deleteSequence",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Delete sequence"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.deleteThisSequence",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Delete this sequence?"
+    },
+    {
       "key": "outreach.sequenceEditorPage.eachMailboxSendsUpTo",
       "page": "Outreach",
       "area": "Sequence editor page",
       "kind": "description",
       "text": "Each mailbox sends up to its daily cap. Anything over waits for the next window."
+    },
+    {
+      "key": "outreach.sequenceEditorPage.emailBody",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Email body"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.firstEmail",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "First email"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.followUp",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Follow-up"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.from",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "From"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.fromTemplate",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "From template"
     },
     {
       "key": "outreach.sequenceEditorPage.goesForGoodASequence",
@@ -18649,6 +21967,41 @@
       "text": "{name} goes for good. A sequence anyone has been put on stays, since it is the record of their approach."
     },
     {
+      "key": "outreach.sequenceEditorPage.ifTheyHaventRepliedAs",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "if they haven't replied, as a reply in the same thread"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.lastFollowUp",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Last follow-up"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.leaveAnyway",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Leave anyway"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.leaveWithoutSaving",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Leave without saving?"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.nobodyMappedYet",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Nobody mapped yet"
+    },
+    {
       "key": "outreach.sequenceEditorPage.peopleAreOnThisSequence",
       "page": "Outreach",
       "area": "Sequence editor page",
@@ -18656,11 +22009,67 @@
       "text": "People are on this sequence, so its steps are fixed. Their wording and timing can still change."
     },
     {
+      "key": "outreach.sequenceEditorPage.previewAs",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Preview as"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.previewOpener",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "description",
+      "text": "Their opener is drafted for each person when you add them, and you review it then."
+    },
+    {
+      "key": "outreach.sequenceEditorPage.removeThisStep",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Remove this step"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.replace",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Replace"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.replaceThisStepsText",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Replace this step's text?"
+    },
+    {
       "key": "outreach.sequenceEditorPage.replaceThisStepsTextWith",
       "page": "Outreach",
       "area": "Sequence editor page",
       "kind": "description",
       "text": "Replace this step's text with “{name}”?"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.saveAsTemplate",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Save as template"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.saveSequence",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Save sequence"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.saveStepAsTemplate",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Save step as template"
     },
     {
       "key": "outreach.sequenceEditorPage.savesThisStepsSubjectAnd",
@@ -18677,6 +22086,34 @@
       "text": "Saves this step's words, variables kept, as one of your email templates. It is a copy: editing the template later changes no step."
     },
     {
+      "key": "outreach.sequenceEditorPage.scheduleNote",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "description",
+      "text": "Emails go only on these days and between these hours, in your time zone{zoned, select, yes { ({city})} other {}} — <link>change it in your profile</link>. The days in the delays above are these days. A first email you start Now, or at a time you pick, goes when you said."
+    },
+    {
+      "key": "outreach.sequenceEditorPage.send",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Send"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.sendingDays",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Sending days"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.sendingDaysAfterTheLast",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "sending days after the last step, at"
+    },
+    {
       "key": "outreach.sequenceEditorPage.sendingHasToStopAfter",
       "page": "Outreach",
       "area": "Sequence editor page",
@@ -18684,11 +22121,53 @@
       "text": "Sending has to stop after it starts."
     },
     {
+      "key": "outreach.sequenceEditorPage.sendingSchedule",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Sending schedule"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.sendingStarts",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Sending starts"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.sendingStops",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Sending stops"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.sentWhenYouStart",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "sent when you start"
+    },
+    {
       "key": "outreach.sequenceEditorPage.sequenceDeletedToast",
       "page": "Outreach",
       "area": "Sequence editor page",
       "kind": "toast",
       "text": "Sequence deleted."
+    },
+    {
+      "key": "outreach.sequenceEditorPage.sequenceName",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Sequence name"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.sequences",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Sequences"
     },
     {
       "key": "outreach.sequenceEditorPage.sequenceSavedPeopleAlreadyInToast",
@@ -18705,6 +22184,27 @@
       "text": "Sequence saved."
     },
     {
+      "key": "outreach.sequenceEditorPage.stayOnThisPage",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Stay on this page"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.step",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Step"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.stepIndex",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Step {index}"
+    },
+    {
       "key": "outreach.sequenceEditorPage.stepNowReadsSaveTheToast",
       "page": "Outreach",
       "area": "Sequence editor page",
@@ -18712,11 +22212,53 @@
       "text": "Step {step} now reads “{name}”. Save the sequence to keep it."
     },
     {
+      "key": "outreach.sequenceEditorPage.stepTextAndSubjectReplaced",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "description",
+      "text": "What this step says now is replaced, and its subject too where the template has one."
+    },
+    {
+      "key": "outreach.sequenceEditorPage.stepTextReplaced",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "description",
+      "text": "What this step says now is replaced."
+    },
+    {
+      "key": "outreach.sequenceEditorPage.stopsWhen",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Stops when"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.subject",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Subject"
+    },
+    {
       "key": "outreach.sequenceEditorPage.theHighlightedOpenerIsDrafted",
       "page": "Outreach",
       "area": "Sequence editor page",
       "kind": "description",
       "text": "The highlighted opener is drafted by AI for each person from their profile and this brief's role. It never names the {unitLower} or any figure. You read and can rewrite every opener before the first email goes."
+    },
+    {
+      "key": "outreach.sequenceEditorPage.them",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "them"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.theSameTime",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "the same time"
     },
     {
       "key": "outreach.sequenceEditorPage.theyReplyTheyBookA",
@@ -18733,6 +22275,34 @@
       "text": "Three emails catch nearly every reply a sequence will get."
     },
     {
+      "key": "outreach.sequenceEditorPage.timeOfDay",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "Time of day"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.to",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "To"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.whenItStops",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "When it stops"
+    },
+    {
+      "key": "outreach.sequenceEditorPage.you",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "control",
+      "text": "You"
+    },
+    {
       "key": "outreach.sequenceEditorPage.yourChangesToThisSequence",
       "page": "Outreach",
       "area": "Sequence editor page",
@@ -18747,6 +22317,13 @@
       "text": "Your default signature, as Add to sequence adds it. You can choose another when you start."
     },
     {
+      "key": "outreach.sequenceEditorPage.yourEarlierEmailToFirstName",
+      "page": "Outreach",
+      "area": "Sequence editor page",
+      "kind": "description",
+      "text": "Your earlier email to {firstName} is quoted below, as in any reply."
+    },
+    {
       "key": "outreach.sequencesPage.aFirstEmailAndUp",
       "page": "Outreach",
       "area": "Sequences page",
@@ -18754,11 +22331,46 @@
       "text": "A first email and up to two follow-ups in the same thread. A sequence stops the moment someone replies."
     },
     {
+      "key": "outreach.sequencesPage.sequences",
+      "page": "Outreach",
+      "area": "Sequences page",
+      "kind": "control",
+      "text": "Sequences"
+    },
+    {
+      "key": "outreach.sequenceStatePill.draft",
+      "page": "Outreach",
+      "area": "Sequence state pill",
+      "kind": "control",
+      "text": "Draft"
+    },
+    {
+      "key": "outreach.sequenceStatePill.live",
+      "page": "Outreach",
+      "area": "Sequence state pill",
+      "kind": "control",
+      "text": "Live"
+    },
+    {
       "key": "outreach.stopRunDialog.remainingEmailsWontBeSent",
       "page": "Outreach",
       "area": "Stop run dialog",
       "kind": "dialog",
       "text": "Remaining emails won't be sent. This can't be resumed."
+    },
+    {
+      "key": "outreach.stopRunDialog.stopNameSSequence",
+      "page": "Outreach",
+      "area": "Stop run dialog",
+      "kind": "control",
+      "text": "Stop {name}'s sequence?"
+    },
+    {
+      "key": "outreach.stopRunDialog.stopThisSequence",
+      "page": "Outreach",
+      "area": "Stop run dialog",
+      "kind": "control",
+      "text": "Stop this sequence?"
     },
     {
       "key": "outreach.suggestionRow.cantBeAppliedAnyMore",
@@ -18773,6 +22385,62 @@
       "area": "Suggestion row",
       "kind": "description",
       "text": "Can't be applied any more: the package on file is in another currency. Edit it on the Compensation section."
+    },
+    {
+      "key": "outreach.tokenGapNotes.blanksCountBlank",
+      "page": "Outreach",
+      "area": "Token gap notes",
+      "kind": "control",
+      "text": "{blanksCount} blank"
+    },
+    {
+      "key": "outreach.tokenGapNotes.fallback",
+      "page": "Outreach",
+      "area": "Token gap notes",
+      "kind": "control",
+      "text": "Fallback"
+    },
+    {
+      "key": "outreach.tokenGapNotes.nothingOnFileGoesBlank",
+      "page": "Outreach",
+      "area": "Token gap notes",
+      "kind": "description",
+      "text": "Nothing on file for {firstName}: {listed} {count, plural, one {goes out blank in this sequence. Give it a fallback in the sequence, or fill in their profile.} other {go out blank in this sequence. Give them a fallback in the sequence, or fill in their profile.}}"
+    },
+    {
+      "key": "outreach.tokenGapNotes.theFallbackStandsInFor",
+      "page": "Outreach",
+      "area": "Token gap notes",
+      "kind": "description",
+      "text": "{alone, select, yes {Nothing on file for {firstName}: the fallback stands in for {listed}.} other {The fallback stands in for {listed}.}}"
+    },
+    {
+      "key": "outreach.tokenInsertBar.bookingLink",
+      "page": "Outreach",
+      "area": "Token insert bar",
+      "kind": "control",
+      "text": "▦ booking link"
+    },
+    {
+      "key": "outreach.tokenInsertBar.insert",
+      "page": "Outreach",
+      "area": "Token insert bar",
+      "kind": "control",
+      "text": "Insert"
+    },
+    {
+      "key": "outreach.tokenInsertBar.opener",
+      "page": "Outreach",
+      "area": "Token insert bar",
+      "kind": "control",
+      "text": "✦ opener"
+    },
+    {
+      "key": "outreach.transcriptSheet.linesCountLines",
+      "page": "Outreach",
+      "area": "Transcript sheet",
+      "kind": "control",
+      "text": "{linesCount} lines"
     },
     {
       "key": "outreach.transcriptSheet.noLineMatches",
@@ -18796,11 +22464,39 @@
       "text": "Only your team can read this. Speakers are named as they joined the call."
     },
     {
+      "key": "outreach.transcriptSheet.searchTheTranscript",
+      "page": "Outreach",
+      "area": "Transcript sheet",
+      "kind": "control",
+      "text": "Search the transcript"
+    },
+    {
+      "key": "outreach.transcriptSheet.shownCountOfLinesCountLines",
+      "page": "Outreach",
+      "area": "Transcript sheet",
+      "kind": "control",
+      "text": "{shownCount} of {linesCount} lines"
+    },
+    {
       "key": "outreach.transcriptSheet.theTranscriptCouldntBeLoaded",
       "page": "Outreach",
       "area": "Transcript sheet",
       "kind": "error",
       "text": "The transcript couldn't be loaded."
+    },
+    {
+      "key": "outreach.transcriptSheet.transcript",
+      "page": "Outreach",
+      "area": "Transcript sheet",
+      "kind": "control",
+      "text": "Transcript"
+    },
+    {
+      "key": "outreach.transcriptSheet.untitled",
+      "page": "Outreach",
+      "area": "Transcript sheet",
+      "kind": "control",
+      "text": "Untitled"
     },
     {
       "key": "outreach.useMailboxConnect.mailboxConnectedToast",
@@ -18873,6 +22569,34 @@
       "text": "Stopped. Nothing more goes to {fullName}."
     },
     {
+      "key": "outreach.variableChipPopover.editAsText",
+      "page": "Outreach",
+      "area": "Variable chip popover",
+      "kind": "control",
+      "text": "Edit as text"
+    },
+    {
+      "key": "outreach.variableChipPopover.eGDubai",
+      "page": "Outreach",
+      "area": "Variable chip popover",
+      "kind": "control",
+      "text": "e.g. Dubai"
+    },
+    {
+      "key": "outreach.variableChipPopover.fromForWhomSProfile",
+      "page": "Outreach",
+      "area": "Variable chip popover",
+      "kind": "control",
+      "text": "From {forWhom}'s profile:"
+    },
+    {
+      "key": "outreach.variableChipPopover.fromYourProfile",
+      "page": "Outreach",
+      "area": "Variable chip popover",
+      "kind": "control",
+      "text": "From your profile:"
+    },
+    {
       "key": "outreach.variableChipPopover.madeForYouWhenIt",
       "page": "Outreach",
       "area": "Variable chip popover",
@@ -18894,6 +22618,20 @@
       "text": "Nothing on file for {forWhom}. Type it for this email, or remove it."
     },
     {
+      "key": "outreach.variableChipPopover.remove",
+      "page": "Outreach",
+      "area": "Variable chip popover",
+      "kind": "control",
+      "text": "Remove"
+    },
+    {
+      "key": "outreach.variableChipPopover.removeFromEmail",
+      "page": "Outreach",
+      "area": "Variable chip popover",
+      "kind": "control",
+      "text": "Remove from email"
+    },
+    {
       "key": "outreach.variableChipPopover.saveAsTemplateKeepsIt",
       "page": "Outreach",
       "area": "Variable chip popover",
@@ -18901,11 +22639,60 @@
       "text": "Save as template keeps it a variable, so it fills in for whoever you write to next."
     },
     {
+      "key": "outreach.variableChipPopover.typeItForThisEmail",
+      "page": "Outreach",
+      "area": "Variable chip popover",
+      "kind": "control",
+      "text": "Type it for this email"
+    },
+    {
+      "key": "outreach.variableChipPopover.use",
+      "page": "Outreach",
+      "area": "Variable chip popover",
+      "kind": "control",
+      "text": "Use"
+    },
+    {
+      "key": "outreach.variableMenu.findAVariable",
+      "page": "Outreach",
+      "area": "Variable menu",
+      "kind": "control",
+      "text": "Find a variable"
+    },
+    {
+      "key": "outreach.variableMenu.nothingOnFile",
+      "page": "Outreach",
+      "area": "Variable menu",
+      "kind": "control",
+      "text": "Nothing on file"
+    },
+    {
       "key": "outreach.variableMenu.noVariableMatches",
       "page": "Outreach",
       "area": "Variable menu",
       "kind": "description",
       "text": "No variable matches “{query}”."
+    },
+    {
+      "key": "outreach.variableMenu.thisPosition",
+      "page": "Outreach",
+      "area": "Variable menu",
+      "kind": "control",
+      "text": "This position"
+    },
+    {
+      "key": "outreach.variableMenu.variable",
+      "page": "Outreach",
+      "area": "Variable menu",
+      "kind": "control",
+      "text": "Variable"
+    },
+    {
+      "key": "outreach.variableMenu.you",
+      "page": "Outreach",
+      "area": "Variable menu",
+      "kind": "control",
+      "text": "You"
     },
     {
       "key": "outreach.weekGrid.aCallRunsMinTo",
@@ -18941,6 +22728,55 @@
       "area": "Week grid",
       "kind": "error",
       "text": "Your calendar is busy then."
+    },
+    {
+      "key": "outreach.weekTimeGrid.busy",
+      "page": "Outreach",
+      "area": "Week time grid",
+      "kind": "control",
+      "text": "Busy"
+    },
+    {
+      "key": "outreach.weekTimeGrid.day",
+      "page": "Outreach",
+      "area": "Week time grid",
+      "kind": "control",
+      "text": "Day"
+    },
+    {
+      "key": "outreach.weekTimeGrid.yourWeek",
+      "page": "Outreach",
+      "area": "Week time grid",
+      "kind": "control",
+      "text": "Your week"
+    },
+    {
+      "key": "outreach.zoomConnectControl.connectZoom",
+      "page": "Outreach",
+      "area": "Zoom connect control",
+      "kind": "control",
+      "text": "Connect Zoom"
+    },
+    {
+      "key": "outreach.zoomConnectControl.disconnect",
+      "page": "Outreach",
+      "area": "Zoom connect control",
+      "kind": "control",
+      "text": "Disconnect"
+    },
+    {
+      "key": "outreach.zoomConnectControl.reconnectZoom",
+      "page": "Outreach",
+      "area": "Zoom connect control",
+      "kind": "control",
+      "text": "Reconnect Zoom"
+    },
+    {
+      "key": "outreach.zoomConnectControl.zoomConnected",
+      "page": "Outreach",
+      "area": "Zoom connect control",
+      "kind": "control",
+      "text": "Zoom connected"
     },
     {
       "key": "outreach.zoomConnectControl.zoomConnectedToast",

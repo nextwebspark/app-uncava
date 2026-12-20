@@ -30,25 +30,25 @@ import { formatLongMonthYear, getDateTimePreferences } from "../../../lib/dateti
 import { outreachWording } from "../wording";
 
 const LENGTHS: { value: string; label: string }[] = [
-  { value: "15", label: "15 min" },
-  { value: "30", label: "30 min" },
-  { value: "45", label: "45 min" },
-  { value: "60", label: "1 hr" },
-  { value: "90", label: "1.5 hr" },
-  { value: "other", label: "Other" },
+  { value: "15", get label() { return outreachWording.text("bookCallDialog.15Min"); } },
+  { value: "30", get label() { return outreachWording.text("bookCallDialog.30Min"); } },
+  { value: "45", get label() { return outreachWording.text("bookCallDialog.45Min"); } },
+  { value: "60", get label() { return outreachWording.text("bookCallDialog.1Hr"); } },
+  { value: "90", get label() { return outreachWording.text("bookCallDialog.15Hr"); } },
+  { value: "other", get label() { return outreachWording.text("bookCallDialog.other"); } },
 ];
 
 const WORKING_HOURS_LABEL: Record<WorkingHoursSource, string> = {
-  CALENDAR: "Your working hours · Outlook",
-  PERSONAL: "Your working hours",
-  WORKSPACE: "Workspace working hours",
+  get CALENDAR() { return outreachWording.text("bookCallDialog.yourWorkingHoursOutlook"); },
+  get PERSONAL() { return outreachWording.text("bookCallDialog.yourWorkingHours"); },
+  get WORKSPACE() { return outreachWording.text("bookCallDialog.workspaceWorkingHours"); },
 };
 
 const VIDEO_LINKS: { value: MeetingVideo; label: string }[] = [
-  { value: "GOOGLE_MEET", label: "Google Meet" },
-  { value: "MICROSOFT_TEAMS", label: "Microsoft Teams" },
-  { value: "ZOOM", label: "Zoom" },
-  { value: "NONE", label: "No video link" },
+  { value: "GOOGLE_MEET", get label() { return outreachWording.text("bookCallDialog.googleMeet"); } },
+  { value: "MICROSOFT_TEAMS", get label() { return outreachWording.text("bookCallDialog.microsoftTeams"); } },
+  { value: "ZOOM", get label() { return outreachWording.text("bookCallDialog.zoom"); } },
+  { value: "NONE", get label() { return outreachWording.text("bookCallDialog.noVideoLink"); } },
 ];
 
 /**
@@ -64,7 +64,7 @@ function videoLinksFor(provider: string | undefined, isZoomOffered: boolean) {
   });
 }
 
-const DEFAULT_TITLE = "Confidential: first conversation";
+const defaultTitle = () => outreachWording.text("bookCallDialog.defaultTitle");
 
 /**
  * Book a call (`Outreach.dc.html?dialog=bookCall`): any time on the consultant's own week, dragged on the calendar or
@@ -102,7 +102,7 @@ export function BookCallDialog({
   // The day chosen in Pick a time before any time is: the time typed next lands on it, never on the week's first day.
   const [pickedDate, setPickedDate] = useState<string | null>(null);
   const [inviteAddress, setInviteAddress] = useState(emails[0]?.address ?? "");
-  const [title, setTitle] = useState(DEFAULT_TITLE);
+  const [title, setTitle] = useState(defaultTitle());
   // Focus opens on the week's heading: landing in the invite's first field reads as something to fix.
   const weekHeading = useRef<HTMLHeadingElement>(null);
 
@@ -266,21 +266,21 @@ export function BookCallDialog({
     <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-3">
       {view && (
         <fieldset className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:flex sm:w-auto">
-          <legend className="sr-only">Pick a time</legend>
+          <legend className="sr-only">{outreachWording.text("bookCallDialog.pickATime")}</legend>
           <span aria-hidden="true" className="me-1 hidden type-micro-label font-mono text-u-text3 sm:inline">
-            Pick a time
+            {outreachWording.text("bookCallDialog.pickATime")}
           </span>
           <DateInput
             value={fields?.date ?? pickedDate ?? firstShown ?? ""}
             min={view.earliestDate}
             max={view.latestDate}
             onChange={handleDateChange}
-            ariaLabel="Call date"
+            ariaLabel={outreachWording.text("bookCallDialog.callDate")}
             className="col-span-3 bg-u-bg px-2.5 py-1.5 text-note sm:w-[140px]"
           />
           <TimeInput
             stepMinutes={5}
-            ariaLabel="Call starts"
+            ariaLabel={outreachWording.text("bookCallDialog.callStarts")}
             value={fields?.from ?? ""}
             invalid={refusal !== null}
             onChange={handleFromChange}
@@ -291,7 +291,7 @@ export function BookCallDialog({
           </span>
           <TimeInput
             stepMinutes={5}
-            ariaLabel="Call ends"
+            ariaLabel={outreachWording.text("bookCallDialog.callEnds")}
             value={fields?.to === "24:00" ? "00:00" : (fields?.to ?? "")}
             invalid={refusal !== null}
             disabled={fields === null}
@@ -328,14 +328,14 @@ export function BookCallDialog({
           view && (
             <div className="flex items-center gap-2 text-note text-u-text3">
               <Icon d={ICONS.calendar} size={14} className="flex-none" />
-              Drag on your calendar, or type a time
+              {outreachWording.text("bookCallDialog.dragOnYourCalendarOr")}
             </div>
           )
         )}
       </div>
       <div className="ms-auto flex flex-none items-center gap-2.5">
         <Button type="button" variant="secondary" onClick={onClose}>
-          Cancel
+          {outreachWording.text("bookCallDialog.cancel")}
         </Button>
         <Button
           type="button"
@@ -343,7 +343,7 @@ export function BookCallDialog({
           loading={book.isPending}
           onClick={() => book.mutate()}
         >
-          {isRescheduling ? "Move call" : "Send invite"}
+          {isRescheduling ? outreachWording.text("bookCallDialog.moveCall") : outreachWording.text("bookCallDialog.sendInvite")}
         </Button>
       </div>
     </div>
@@ -353,15 +353,18 @@ export function BookCallDialog({
     <Modal
       open
       onClose={onClose}
-      title={isRescheduling ? `Reschedule call with ${fullName}` : `Book a meeting with ${fullName}`}
-      subtitle={view ? `Your calendar · ${view.address} · ${view.timeZone}` : " "}
+      title={isRescheduling ? outreachWording.text("bookCallDialog.rescheduleCallWithFullName", { fullName }) : outreachWording.text("bookCallDialog.bookAMeetingWithFullName", { fullName })}
+      subtitle={view ? outreachWording.text("bookCallDialog.yourCalendarAddressTimeZone", {
+        address: view.address,
+        timeZone: view.timeZone,
+      }) : " "}
       closeButton
       initialFocusRef={weekHeading}
       footer={footer}
       className="md:h-[min(90dvh,860px)] md:w-[1080px]"
     >
       <div className="grid gap-6 pb-2 md:h-full md:grid-cols-[minmax(0,1fr)_300px] md:grid-rows-[minmax(0,1fr)]">
-        <section aria-label="Time" className="flex min-w-0 flex-col md:min-h-0">
+        <section aria-label={outreachWording.text("bookCallDialog.time")} className="flex min-w-0 flex-col md:min-h-0">
           <div className="mb-3 flex flex-none items-center gap-2">
             <h3 ref={weekHeading} tabIndex={-1} className="text-lead font-semibold text-u-text outline-none">{firstShown ? monthOf(firstShown) : "\u00a0"}</h3>
             {firstShown && lastShown && view && (
@@ -412,11 +415,11 @@ export function BookCallDialog({
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span aria-hidden="true" className="size-2.5 rounded-sm border border-u-border-strong bg-u-raised" />
-                    Busy
+                    {outreachWording.text("bookCallDialog.busy")}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span aria-hidden="true" className="h-0.5 w-2.5 rounded-full bg-u-offlimits" />
-                    Now
+                    {outreachWording.text("bookCallDialog.now")}
                   </span>
                   <span className="ms-auto hidden sm:inline">
                     {outreachWording.text("bookCallDialog.dragToPickATime", {
@@ -430,16 +433,16 @@ export function BookCallDialog({
         </section>
 
         <section
-          aria-label="Details"
+          aria-label={outreachWording.text("bookCallDialog.details")}
           className={cn(
             "flex flex-col gap-5 border-t border-u-border pt-5",
             "md:min-h-0 md:overflow-y-auto md:border-s md:border-t-0 md:pb-1 md:pe-1 md:ps-6 md:pt-0",
           )}
         >
           <div>
-            <SectionLabel>Length</SectionLabel>
+            <SectionLabel>{outreachWording.text("bookCallDialog.length")}</SectionLabel>
             <SegmentedControl
-              label="Length"
+              label={outreachWording.text("bookCallDialog.length")}
               options={LENGTHS}
               value={isOtherLength ? "other" : String(minutes)}
               onChange={handleLengthChange}
@@ -449,7 +452,7 @@ export function BookCallDialog({
               <label className="mt-2 flex items-center gap-2 text-note text-u-text3">
                 <Input
                   type="number"
-                  aria-label="Call length in minutes"
+                  aria-label={outreachWording.text("bookCallDialog.callLengthInMinutes")}
                   min={view?.minMinutes ?? 5}
                   max={view?.maxMinutes ?? 480}
                   step={5}
@@ -457,24 +460,27 @@ export function BookCallDialog({
                   onChange={(event) => setMinutes(Number(event.target.value))}
                   className="w-[84px] px-2.5 py-1.5 text-note"
                 />
-                minutes, up to {(view?.maxMinutes ?? 480) / 60} hr
+                {outreachWording.text("bookCallDialog.minutesUpToHours", { hours: (view?.maxMinutes ?? 480) / 60 })}
               </label>
             )}
           </div>
 
           {meeting ? (
             <p className="rounded-u-chip bg-u-surface px-3 py-2.5 text-note text-u-text2">
-              Now {meetingWhenOf(meeting.startsAt, meeting.endsAt)}. {firstName} is sent the new time; the title
-              {meeting.videoProvider ? ` and the ${meeting.videoProvider} link stay` : " stays"} as booked.
+              {outreachWording.text("bookCallDialog.movedCallKeeps", {
+                when: meetingWhenOf(meeting.startsAt, meeting.endsAt),
+                firstName,
+                video: meeting.videoProvider ?? "none",
+              })}
             </p>
           ) : (
             <>
               <div>
-                <SectionLabel>Invite</SectionLabel>
+                <SectionLabel>{outreachWording.text("bookCallDialog.invite")}</SectionLabel>
                 <div className="flex flex-col gap-2">
                   <WithIcon icon={ICONS.mail}>
                     <Select
-                      aria-label="Invite address"
+                      aria-label={outreachWording.text("bookCallDialog.inviteAddress")}
                       value={inviteAddress}
                       onChange={(event) => setInviteAddress(event.target.value)}
                       className="py-2 ps-8 pe-2.5 text-body"
@@ -488,7 +494,7 @@ export function BookCallDialog({
                   </WithIcon>
                   <WithIcon icon={ICONS.pencil}>
                     <Input
-                      aria-label="Meeting title"
+                      aria-label={outreachWording.text("bookCallDialog.meetingTitle")}
                       value={title}
                       maxLength={200}
                       onChange={(event) => setTitle(event.target.value)}
@@ -497,7 +503,7 @@ export function BookCallDialog({
                   </WithIcon>
                   <WithIcon icon={ICONS.video}>
                     <Select
-                      aria-label="Video link"
+                      aria-label={outreachWording.text("bookCallDialog.videoLink")}
                       value={video}
                       onChange={(event) => setChosenVideo(event.target.value as MeetingVideo)}
                       className="py-2 ps-8 pe-2.5 text-body"
@@ -547,9 +553,9 @@ function WithIcon({ icon, children }: { icon: string; children: ReactNode }) {
 }
 
 function lengthLabelOf(minutes: number): string {
-  if (minutes < 60) return `${minutes} min`;
+  if (minutes < 60) return outreachWording.text("bookCallDialog.minutesMin", { minutes });
   const hours = minutes / 60;
-  return Number.isInteger(hours) ? `${hours} hr` : `${minutes} min`;
+  return Number.isInteger(hours) ? outreachWording.text("bookCallDialog.hoursHr", { hours }) : outreachWording.text("bookCallDialog.minutesMin", { minutes });
 }
 
 function monthOf(isoDate: string): string {

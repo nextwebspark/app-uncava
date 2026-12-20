@@ -19,8 +19,8 @@ export function StopRunDialog({
   return (
     <ConfirmDialog
       open={open}
-      title={name ? `Stop ${name}'s sequence?` : "Stop this sequence?"}
-      confirmLabel="Stop sequence"
+      title={name ? outreachWording.text("stopRunDialog.stopNameSSequence", { name }) : outreachWording.text("stopRunDialog.stopThisSequence")}
+      confirmLabel={outreachWording.text("common.stopSequence")}
       pending={pending}
       onConfirm={onConfirm}
       onClose={onClose}

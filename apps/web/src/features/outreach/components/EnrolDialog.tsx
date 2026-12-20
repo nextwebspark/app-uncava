@@ -53,9 +53,9 @@ import { outreachWording } from "../wording";
 type EnrolStep = "choose" | "review" | "start";
 
 const STEPS: { id: EnrolStep; label: string }[] = [
-  { id: "choose", label: "Choose" },
-  { id: "review", label: "Review" },
-  { id: "start", label: "Start" },
+  { id: "choose", get label() { return outreachWording.text("enrolDialog.choose"); } },
+  { id: "review", get label() { return outreachWording.text("enrolDialog.review"); } },
+  { id: "start", get label() { return outreachWording.text("enrolDialog.start"); } },
 ];
 
 const NO_GAPS: TokenGaps = { blanks: [], fallbacks: [] };
@@ -82,19 +82,19 @@ interface StartChoice {
 }
 
 const SKIP_NOTES: Record<OutreachSkipReason, string> = {
-  NO_EMAIL: "No email · Find email in the drawer",
-  DO_NOT_CONTACT: "Do not contact",
-  PROCESSING_RESTRICTED: "Processing restricted",
-  LEFT_THE_RUNNING: "Out of the running on this position",
-  ALREADY_IN_SEQUENCE: "Already in a sequence",
+  get NO_EMAIL() { return outreachWording.text("enrolDialog.noEmailFindEmailIn"); },
+  get DO_NOT_CONTACT() { return outreachWording.text("enrolDialog.doNotContact"); },
+  get PROCESSING_RESTRICTED() { return outreachWording.text("enrolDialog.processingRestricted"); },
+  get LEFT_THE_RUNNING() { return outreachWording.text("enrolDialog.outOfTheRunningOn"); },
+  get ALREADY_IN_SEQUENCE() { return outreachWording.text("enrolDialog.alreadyInASequence"); },
 };
 
 const SKIP_SUMMARY: Record<OutreachSkipReason, string> = {
-  NO_EMAIL: "no email",
-  DO_NOT_CONTACT: "do not contact",
-  PROCESSING_RESTRICTED: "processing restricted",
-  LEFT_THE_RUNNING: "out of the running",
-  ALREADY_IN_SEQUENCE: "already in a sequence",
+  get NO_EMAIL() { return outreachWording.text("enrolDialog.skipNoEmail"); },
+  get DO_NOT_CONTACT() { return outreachWording.text("enrolDialog.skipDoNotContact"); },
+  get PROCESSING_RESTRICTED() { return outreachWording.text("enrolDialog.skipProcessingRestricted"); },
+  get LEFT_THE_RUNNING() { return outreachWording.text("enrolDialog.skipOutOfTheRunning"); },
+  get ALREADY_IN_SEQUENCE() { return outreachWording.text("enrolDialog.skipAlreadyInASequence"); },
 };
 
 /**
@@ -349,7 +349,7 @@ export function EnrolDialog({
           className="px-3.5 py-2 text-[13px]"
           onClick={() => setStep(step === "start" ? "review" : "choose")}
         >
-          Back
+          {outreachWording.text("enrolDialog.back")}
         </Button>
       )}
       {step === "choose" && (
@@ -358,7 +358,7 @@ export function EnrolDialog({
           disabled={!sequence || chosen.length === 0 || isOverTheCap || !canSend}
           onClick={handleReview}
         >
-          Review {chosen.length} {chosen.length === 1 ? "email" : "emails"}
+          {outreachWording.text("enrolDialog.reviewEmails", { count: chosen.length })}
         </Button>
       )}
       {step === "review" && (
@@ -368,7 +368,7 @@ export function EnrolDialog({
             reviewIndex < chosen.length - 1 ? setReviewingId(chosen[reviewIndex + 1].candidateId) : setStep("start")
           }
         >
-          Next
+          {outreachWording.text("enrolDialog.next")}
         </Button>
       )}
       {step === "start" && (
@@ -378,7 +378,7 @@ export function EnrolDialog({
           disabled={isAnyDrafting || startProblem !== null || signature.isPending}
           onClick={() => start.mutate()}
         >
-          Start sequence
+          {outreachWording.text("enrolDialog.startSequence")}
         </Button>
       )}
     </div>
@@ -388,7 +388,7 @@ export function EnrolDialog({
     <Modal
       open
       onClose={onClose}
-      title="Add to sequence"
+      title={outreachWording.text("common.addToSequence")}
       footer={footer}
       headerAside={<Stepper current={step} />}
       closeButton
@@ -414,7 +414,7 @@ export function EnrolDialog({
           open
           fullName={confirming.fullName}
           approach={confirming.recentApproach}
-          confirmLabel="Include"
+          confirmLabel={outreachWording.text("enrolDialog.include")}
           onClose={() => setConfirming(null)}
           onConfirm={() => {
             include(confirming.candidateId, true);
@@ -523,7 +523,7 @@ function ChooseStep({
   const byCompany = useMemo(() => {
     const groups = new Map<string, EnrollmentCandidate[]>();
     for (const person of everyone) {
-      const company = person.companyName ?? "No company on file";
+      const company = person.companyName ?? outreachWording.text("enrolDialog.noCompanyOnFile");
       groups.set(company, [...(groups.get(company) ?? []), person]);
     }
     return [...groups.entries()];
@@ -533,13 +533,12 @@ function ChooseStep({
     <div className="pb-2">
       <div className="mb-3.5 grid gap-3 md:grid-cols-2">
         <label className="flex flex-col gap-1 text-[12px] text-u-text3">
-          Sequence
+          {outreachWording.text("enrolDialog.sequence")}
           {sequences && sequences.length === 0 ? (
             <span className="text-[13px] text-u-text2">
-              No sequence yet.{" "}
-              <Link className="text-u-accent underline" to={`/projects/${projectId}/outreach/sequences/new`}>
-                Write one first
-              </Link>
+              {outreachWording.rich("enrolDialog.noSequenceYetLinkWrite", {}, {
+                link: (chunks) => <Link className="text-u-accent underline" to={`/projects/${projectId}/outreach/sequences/new`}>{chunks}</Link>,
+              })}
             </span>
           ) : (
             <select
@@ -549,14 +548,14 @@ function ChooseStep({
             >
               {(sequences ?? []).map((option) => (
                 <option key={option.id} value={option.id}>
-                  {option.name} · {option.steps.length} {option.steps.length === 1 ? "step" : "steps"}
+                  {option.name} · {option.steps.length} {outreachWording.text("enrolDialog.stepsCount", { stepsCount: option.steps.length })}
                 </option>
               ))}
             </select>
           )}
         </label>
         <div className="flex flex-col gap-1 text-[12px] text-u-text3">
-          Send from
+          {outreachWording.text("enrolDialog.sendFrom")}
           {senderAddress ? (
             <span className="flex items-center gap-2 rounded-[6px] border border-u-border px-2.5 py-2 font-mono text-[12.5px] text-u-text2">
               <span aria-hidden="true" className="size-[7px] rounded-full bg-u-direct" />
@@ -564,10 +563,9 @@ function ChooseStep({
             </span>
           ) : (
             <span className="text-[13px] text-u-text2">
-              <Link className="text-u-accent underline" to={`/projects/${projectId}/outreach`}>
-                Connect your mailbox
-              </Link>{" "}
-              before adding anyone.
+              {outreachWording.rich("enrolDialog.linkConnectYourMailboxLink", {}, {
+                link: (chunks) => <Link className="text-u-accent underline" to={`/projects/${projectId}/outreach`}>{chunks}</Link>,
+              })}
             </span>
           )}
         </div>
@@ -699,7 +697,7 @@ function ReviewStep({
               </span>
               {reviewed[person.candidateId]?.openerEdited && (
                 <span className="rounded-full bg-u-accent-tint px-1.5 py-px font-mono text-[10px] text-u-accent">
-                  Edited
+                  {outreachWording.text("enrolDialog.edited")}
                 </span>
               )}
               <TokenGapChip gaps={gapsById.get(person.candidateId) ?? NO_GAPS} />
@@ -710,7 +708,7 @@ function ReviewStep({
       <div className="min-w-0 rounded-[10px] border border-u-border p-4">
         <div className="grid grid-cols-[64px_1fr] items-center gap-x-2.5 gap-y-2 border-b border-u-border pb-3 font-mono text-[12.5px] text-u-text2">
           <label htmlFor="enrol-to" className="text-u-text3">
-            To
+            {outreachWording.text("enrolDialog.to")}
           </label>
           <select
             id="enrol-to"
@@ -722,11 +720,11 @@ function ReviewStep({
               <option key={option.address} value={option.address}>
                 {option.address}
                 {option.kind ? ` · ${option.kind}` : ""}
-                {index === 0 ? " · primary" : ""}
+                {index === 0 ? ` · ${outreachWording.text("common.primary")}` : ""}
               </option>
             ))}
           </select>
-          <span className="text-u-text3">Subject</span>
+          <span className="text-u-text3">{outreachWording.text("enrolDialog.subject")}</span>
           <span className="font-medium text-u-text">
             {drawn(renderParts(first.subject ?? "", withBookingLink(reviewing.tokens, bookingLink), null), firstName)}
           </span>
@@ -739,18 +737,18 @@ function ReviewStep({
           <div className="my-1 rounded-[8px] bg-u-inferred-tint p-2.5">
             <div className="mb-1.5 flex items-center gap-2 text-[12px] font-semibold text-u-inferred">
               <Icon d={ICONS.sparkle} size={13} />
-              Opener, drafted for {firstName}
+              {outreachWording.text("enrolDialog.openerDraftedFor", { firstName })}
               <Button
                 variant="ghost"
                 className="ms-auto px-1.5 py-0.5 text-[12px]"
                 loading={email.isDrafting}
                 onClick={onRedraft}
               >
-                ↻ Redraft
+                {outreachWording.text("enrolDialog.redraft")}
               </Button>
             </div>
             <textarea
-              aria-label="Opener"
+              aria-label={outreachWording.text("enrolDialog.opener")}
               value={email.opener}
               maxLength={600}
               rows={3}
@@ -773,7 +771,7 @@ function ReviewStep({
               choice={signature}
               unreadableNote={outreachWording.text("enrolDialog.yourSignaturesCouldNotBe")}
             />
-            {signature.included && <span>on every email of the sequence</span>}
+            {signature.included && <span>{outreachWording.text("enrolDialog.onEveryEmailOfThe")}</span>}
           </div>
           <SignatureUnderEmail choice={signature} />
         </div>
@@ -781,7 +779,10 @@ function ReviewStep({
         <TokenGapLine gaps={gapsById.get(reviewing.candidateId) ?? NO_GAPS} firstName={firstName} />
         {sequence.steps.length > 1 && (
           <p className="mt-3 border-t border-u-border pt-2.5 font-mono text-[11.5px] text-u-text3">
-            {followUpLine(sequence)}, each only if {firstName} hasn't replied.
+            {outreachWording.text("enrolDialog.followUpLineEachOnlyIfFirstName", {
+              followUpLine: followUpLine(sequence),
+              firstName,
+            })}
           </p>
         )}
       </div>
@@ -821,14 +822,14 @@ function StartStep({
   const options: ChoiceCardOption<StartMode>[] = [
     {
       value: "NOW",
-      title: "Now",
+      title: outreachWording.text("enrolDialog.now"),
       body:
         chosen.length > 1
           ? outreachWording.text("enrolDialog.theFirstGoesAtOnce")
           : outreachWording.text("enrolDialog.itGoesAtOnceWhatever"),
     },
-    { value: "NEXT_WINDOW", title: "Next sending window", body: `${scheduleLabelOf(schedule)} ${city} time` },
-    { value: "AT", title: "Pick a date and time", body: outreachWording.text("enrolDialog.upToDaysAheadTime", {
+    { value: "NEXT_WINDOW", title: outreachWording.text("enrolDialog.nextSendingWindow"), body: outreachWording.text("enrolDialog.scheduleLabelCityTime", { scheduleLabel: scheduleLabelOf(schedule), city }) },
+    { value: "AT", title: outreachWording.text("enrolDialog.pickADateAndTime"), body: outreachWording.text("enrolDialog.upToDaysAheadTime", {
       startHorizonDays: START_HORIZON_DAYS,
       city,
     }) },
@@ -850,16 +851,20 @@ function StartStep({
           <Icon d={ICONS.mail} size={20} />
         </div>
         <div>
-          <div className="text-[15px] font-semibold">Ready to start {sequence.name}</div>
+          <div className="text-[15px] font-semibold">
+            {outreachWording.text("enrolDialog.readyToStartName", {
+              name: sequence.name,
+            })}
+          </div>
           <div className="font-mono text-[12px] text-u-text3">
-            {chosen.length} {chosen.length === 1 ? "person" : "people"} · from {senderAddress}
+            {outreachWording.text("enrolDialog.peopleFromSender", { count: chosen.length, sender: senderAddress })}
           </div>
         </div>
       </div>
       <div className="mb-4">
-        <div className="mb-2 text-[13px] font-semibold">When should the first {chosen.length === 1 ? "email" : "emails"} go?</div>
+        <div className="mb-2 text-[13px] font-semibold">{outreachWording.text("enrolDialog.whenShouldFirstGo", { count: chosen.length })}</div>
         <ChoiceCardGroup
-          label="When to send"
+          label={outreachWording.text("enrolDialog.whenToSend")}
           options={options}
           value={choice.mode}
           onChange={handleMode}
@@ -871,14 +876,14 @@ function StartStep({
               value={choice.date}
               min={today}
               max={lastDay}
-              ariaLabel="Start date"
+              ariaLabel={outreachWording.text("enrolDialog.startDate")}
               onChange={(date) => onChoose({ ...choice, date })}
               className="w-auto min-w-[150px] py-1.5"
             />
-            at
+            {outreachWording.text("enrolDialog.at")}
             <select
               value={choice.time}
-              aria-label="Start time"
+              aria-label={outreachWording.text("enrolDialog.startTime")}
               onChange={(event) => onChoose({ ...choice, time: event.target.value })}
               className="rounded-[6px] border border-u-border-strong bg-u-raised px-1.5 py-1.5 font-mono text-[12px] text-u-text"
             >
@@ -888,7 +893,7 @@ function StartStep({
                 </option>
               ))}
             </select>
-            {city} time
+            {outreachWording.text("enrolDialog.cityTime", { city })}
           </div>
         )}
         {choice.mode === "AT" && chosenStart && isOutsideSchedule(schedule, chosenStart, timeZone) && (
@@ -900,33 +905,42 @@ function StartStep({
         )}
       </div>
       <dl className="grid grid-cols-[110px_1fr] gap-x-3 gap-y-2 text-[13px]/[1.5] md:grid-cols-[140px_1fr]">
-        <dt className="text-u-text3">First emails</dt>
+        <dt className="text-u-text3">{outreachWording.text("enrolDialog.firstEmails")}</dt>
         <dd>{firstSendLineOf(choice.mode, firstSend, chosen.length, timeZone)}</dd>
         {sequence.steps.length > 1 && (
           <>
-            <dt className="text-u-text3">Follow-ups</dt>
+            <dt className="text-u-text3">{outreachWording.text("enrolDialog.followUps")}</dt>
             <dd>
               {followUps.length > 0
-                ? `${followUps
-                    .map((due, index) => `${index === 0 ? "Step" : "step"} ${index + 2} on ${whenLabelOf(due, timeZone)}`)
-                    .join(", ")}, for anyone who hasn't replied`
-                : `${followUpLine(sequence)}, for anyone who hasn't replied`}
+                ? outreachWording.text("enrolDialog.mapForAnyoneWhoHasnt", {
+                  map: followUps
+                    .map((due, index) =>
+                      outreachWording.text(index === 0 ? "enrolDialog.firstStepOn" : "enrolDialog.stepOn", {
+                        step: index + 2,
+                        when: whenLabelOf(due, timeZone),
+                      }),
+                    )
+                    .join(", "),
+                })
+                : outreachWording.text("enrolDialog.followUpLineForAnyoneWhoHasnt", {
+                  followUpLine: followUpLine(sequence),
+                })}
             </dd>
           </>
         )}
-        <dt className="text-u-text3">Status</dt>
+        <dt className="text-u-text3">{outreachWording.text("enrolDialog.status")}</dt>
         <dd>{outreachWording.text("enrolDialog.anyoneStillIdentifiedMovesTo")}</dd>
         {skipped.length > 0 && (
           <>
-            <dt className="text-u-text3">Skipped</dt>
+            <dt className="text-u-text3">{outreachWording.text("enrolDialog.skipped")}</dt>
             <dd>
-              {skipped.length} {skipped.length === 1 ? "person" : "people"}: {reasons.join(", ")}
+              {skipped.length} {outreachWording.text("enrolDialog.skippedCount", { skippedCount: skipped.length })}: {reasons.join(", ")}
             </dd>
           </>
         )}
         {approached.length > 0 && (
           <>
-            <dt className="text-u-signal">Recently approached</dt>
+            <dt className="text-u-signal">{outreachWording.text("enrolDialog.recentlyApproached")}</dt>
             <dd>{approachedSummaryOf(approached, chosen)}</dd>
           </>
         )}
@@ -945,21 +959,27 @@ function startProblemOf(mode: StartMode, chosenStart: Date | null): string | nul
 }
 
 function firstSendLineOf(mode: StartMode, firstSend: Date | null, people: number, timeZone: string): string {
-  const apart = people > 1 ? ", the rest a few minutes apart" : "";
-  if (!firstSend) return "When you choose";
-  if (mode === "NOW") return `Now${apart}`;
-  return `${whenLabelOf(firstSend, timeZone)} ${zoneCityOf(timeZone)} time${apart}`;
+  const many = people > 1 ? "yes" : "no";
+  if (!firstSend) return outreachWording.text("enrolDialog.whenYouChoose");
+  if (mode === "NOW") return outreachWording.text("enrolDialog.nowApart", { many });
+  return outreachWording.text("enrolDialog.whenLabelZoneCityTimeApart", {
+    whenLabel: whenLabelOf(firstSend, timeZone),
+    zoneCity: zoneCityOf(timeZone),
+    many,
+  });
 }
 
 function startedToastOf(started: StartedSequence, mode: StartMode, timeZone: string): string {
-  const emails = started.enrolled === 1 ? "first email" : "first emails";
-  if (mode === "NOW") return `Started. ${started.enrolled} ${emails} going out now.`;
+  if (mode === "NOW") return outreachWording.text("enrolDialog.startedEnrolledEmailsGoingOut", { enrolled: started.enrolled });
   const first = new Date(started.firstSendAt);
-  const when =
-    wallClockOf(first, timeZone).date === wallClockOf(new Date(), timeZone).date
-      ? `today at ${wallClockOf(first, timeZone).time}`
-      : `on ${dayLabelOf(first, timeZone)} at ${wallClockOf(first, timeZone).time}`;
-  return `Started. ${started.enrolled} ${emails} from ${when} ${zoneCityOf(timeZone)} time.`;
+  const today = wallClockOf(first, timeZone).date === wallClockOf(new Date(), timeZone).date;
+  return outreachWording.text("enrolDialog.startedEnrolledEmailsFromWhen", {
+    enrolled: started.enrolled,
+    day: today ? "today" : "other",
+    dayLabel: dayLabelOf(first, timeZone),
+    time: wallClockOf(first, timeZone).time,
+    zoneCity: zoneCityOf(timeZone),
+  });
 }
 
 /** The texts a sequence fills for each person: its subject and every step. */
@@ -989,8 +1009,8 @@ function withBookingLink(tokens: RecipientTokens, bookingLink: string | null): R
 }
 
 function openerPlaceholderOf(email: ReviewedEmail): string | undefined {
-  if (email.isDrafting) return "Drafting an opener… or write your own.";
-  if (email.draftFailed) return "The opener couldn't be drafted. Write one, or redraft.";
+  if (email.isDrafting) return outreachWording.text("enrolDialog.draftingAnOpenerOrWrite");
+  if (email.draftFailed) return outreachWording.text("enrolDialog.theOpenerCouldntBeDrafted");
   return undefined;
 }
 
@@ -1027,14 +1047,19 @@ function approachedSummaryOf(approached: EnrollmentCandidate[], chosen: Enrollme
       ? outreachWording.text("enrolDialog.isIncludedSomeoneOnYour", { fullName: only.fullName })
       : outreachWording.text("enrolDialog.isLeftOutSomeoneOn", { fullName: only.fullName });
   }
-  const parts = [included > 0 && `${included} included`, leftOut > 0 && `${leftOut} left out`].filter(Boolean);
-  const hint = leftOut > 0 ? ". Tick their rows on Choose to include them" : "";
-  return `${parts.join(", ")}: someone on your team approached them recently${hint}`;
+  return outreachWording.text("enrolDialog.partsSomeoneOnYourTeam", {
+    included,
+    leftOut,
+    both: included > 0 && leftOut > 0 ? "yes" : "no",
+    hint: leftOut > 0 ? "yes" : "no",
+  });
 }
 
 function skipNoteOf(person: EnrollmentCandidate): string {
   if (person.skipReason === null) return person.emails[0]?.address ?? "";
-  if (person.skipReason === "ALREADY_IN_SEQUENCE" && person.inSequence) return `Already in ${person.inSequence}`;
+  if (person.skipReason === "ALREADY_IN_SEQUENCE" && person.inSequence) {
+    return outreachWording.text("enrolDialog.alreadyInSequence", { sequence: person.inSequence });
+  }
   return SKIP_NOTES[person.skipReason];
 }
 
@@ -1043,15 +1068,21 @@ function followUpLine(sequence: Sequence): string {
     .slice(1)
     .map((step, index) =>
       index === 0
-        ? `Step 2 after ${step.delayWorkingDays} sending ${step.delayWorkingDays === 1 ? "day" : "days"}${atTimeOf(step.sendTime)}`
-        : `step ${index + 2} after ${step.delayWorkingDays} more${atTimeOf(step.sendTime)}`,
+        ? outreachWording.text("enrolDialog.step2AfterDelayWorkingDaysSending", {
+          delayWorkingDays: step.delayWorkingDays,
+          timed: step.sendTime ? "yes" : "no",
+          time: step.sendTime ? clockOf(step.sendTime) : "",
+        })
+        : outreachWording.text("enrolDialog.stepIndexAfterDelayWorkingDaysMore", {
+          index: index + 2,
+          delayWorkingDays: step.delayWorkingDays,
+          timed: step.sendTime ? "yes" : "no",
+          time: step.sendTime ? clockOf(step.sendTime) : "",
+        }),
     )
     .join(", ");
 }
 
-function atTimeOf(sendTime: string | null | undefined): string {
-  return sendTime ? ` at ${clockOf(sendTime)}` : "";
-}
 
 function withEach(
   current: Record<string, ReviewedEmail>,

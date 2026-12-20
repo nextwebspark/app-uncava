@@ -93,15 +93,15 @@ export function VariableChipPopover({
             value={typedValue}
             onChange={(event) => setTypedValue(event.target.value)}
             aria-label={label}
-            placeholder={target.name === "location" ? "e.g. Dubai" : "Type it for this email"}
+            placeholder={target.name === "location" ? outreachWording.text("variableChipPopover.eGDubai") : outreachWording.text("variableChipPopover.typeItForThisEmail")}
             className="mt-2 w-full rounded-u-control border border-u-border bg-u-raised px-2.5 py-1.5 text-note text-u-text outline-none focus:border-u-accent"
           />
           <div className="mt-2.5 flex items-center gap-1.5">
             <Button type="submit" size="xs" disabled={!canUse}>
-              Use
+              {outreachWording.text("variableChipPopover.use")}
             </Button>
             <Button type="button" variant="ghost" size="xs" onClick={onRemove}>
-              Remove from email
+              {outreachWording.text("variableChipPopover.removeFromEmail")}
             </Button>
           </div>
         </form>
@@ -113,8 +113,8 @@ export function VariableChipPopover({
               : target.name === "bookingLink"
                 ? outreachWording.text("variableChipPopover.madeForYouWhenIt")
                 : target.name === "senderFirstName"
-                  ? "From your profile:"
-                  : `From ${forWhom}'s profile:`}{" "}
+                  ? outreachWording.text("variableChipPopover.fromYourProfile")
+                  : outreachWording.text("variableChipPopover.fromForWhomSProfile", { forWhom })}{" "}
             {chip.kind === "value" && target.name !== "bookingLink" && <span className="text-u-text">{chip.text}</span>}
           </p>
           <p className="mt-2 text-meta text-u-text3">
@@ -123,11 +123,11 @@ export function VariableChipPopover({
           <div className="mt-2.5 flex items-center gap-1.5">
             {target.name !== "bookingLink" && (
               <Button type="button" variant="secondary" size="xs" onClick={onEditAsText}>
-                Edit as text
+                {outreachWording.text("variableChipPopover.editAsText")}
               </Button>
             )}
             <Button type="button" variant="ghost" size="xs" onClick={onRemove}>
-              Remove
+              {outreachWording.text("variableChipPopover.remove")}
             </Button>
           </div>
         </>

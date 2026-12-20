@@ -55,13 +55,18 @@ import { outreachWording } from "../wording";
 const NEW_SEQUENCE = "new";
 const MAX_STEPS = 3;
 const DELAY_CHOICES = [2, 3, 4, 5, 7];
-const STEP_LABELS = ["First email", "Follow-up", "Last follow-up"];
-const PREVIEW_OPENER = "Their opener is drafted for each person when you add them, and you review it then.";
+const stepLabels = () => [
+  outreachWording.text("sequenceEditorPage.firstEmail"),
+  outreachWording.text("sequenceEditorPage.followUp"),
+  outreachWording.text("sequenceEditorPage.lastFollowUp"),
+];
+const previewOpener = () => outreachWording.text("sequenceEditorPage.previewOpener");
 
 type StepTemplateChoice =
   | { index: number; stage: "picking" }
   | { index: number; stage: "confirming"; template: EmailTemplate };
 
+/** @untranslated A new sequence's starter text, its variables included; L6 seeds it in the reader's language. */
 const FIRST_STEP_BODY = `Hi {{firstName}},
 
 {{opener}}
@@ -70,6 +75,7 @@ I'm leading a confidential search for a {{positionTitle}}. Given your time as {{
 
 Would a short call next week work?`;
 
+/** @untranslated A new sequence's starter steps; L6 seeds them in the reader's language. */
 const DEFAULT_STEPS: SequenceStep[] = [
   {
     delayWorkingDays: 0,
@@ -115,7 +121,7 @@ export function SequenceEditorPage() {
       <Modal
         open={pendingLeave !== null}
         onClose={() => setPendingLeave(null)}
-        title="Leave without saving?"
+        title={outreachWording.text("sequenceEditorPage.leaveWithoutSaving")}
         footer={
           <>
             <Button
@@ -127,9 +133,11 @@ export function SequenceEditorPage() {
                 if (to !== null) navigate(to);
               }}
             >
-              Leave anyway
+              {outreachWording.text("sequenceEditorPage.leaveAnyway")}
             </Button>
-            <Button onClick={() => setPendingLeave(null)}>Stay on this page</Button>
+            <Button onClick={() => setPendingLeave(null)}>
+              {outreachWording.text("sequenceEditorPage.stayOnThisPage")}
+            </Button>
           </>
         }
       >
@@ -188,7 +196,7 @@ function SequenceEditor({
   const navigate = useNavigate();
   const toast = useToast();
   const queryClient = useQueryClient();
-  const [name, setName] = useState(saved?.name ?? "New sequence");
+  const [name, setName] = useState(saved?.name ?? outreachWording.text("common.newSequence"));
   const [steps, setSteps] = useState<SequenceStep[]>(saved?.steps ?? DEFAULT_STEPS);
   const [schedule, setSchedule] = useState<SequenceSchedule>(() => (saved ? savedScheduleOf(saved) : DEFAULT_SCHEDULE));
   const [baseline, setBaseline] = useState(() => editedSnapshotOf(name, steps, schedule));
@@ -315,12 +323,12 @@ function SequenceEditor({
           className="inline-flex items-center gap-1.5 rounded-[6px] px-2 py-1.5 font-mono text-[13px] font-medium text-u-text3 hover:bg-u-raised hover:text-u-text"
         >
           <Icon d={ICONS.back} size={14} />
-          Sequences
+          {outreachWording.text("sequenceEditorPage.sequences")}
         </button>
         <input
           value={name}
           onChange={(event) => setName(event.target.value)}
-          aria-label="Sequence name"
+          aria-label={outreachWording.text("sequenceEditorPage.sequenceName")}
           maxLength={120}
           className="min-w-0 flex-1 rounded-[7px] border border-transparent bg-transparent px-2 py-1.5 text-[18px] font-semibold text-u-text outline-none focus:border-u-border focus:bg-u-raised md:max-w-[420px]"
         />
@@ -331,7 +339,7 @@ function SequenceEditor({
             className="ms-auto px-2.5 py-[7px] text-[13px]"
             onClick={() => setIsConfirmingDelete(true)}
           >
-            Delete sequence
+            {outreachWording.text("sequenceEditorPage.deleteSequence")}
           </Button>
         )}
         <Button
@@ -340,7 +348,7 @@ function SequenceEditor({
           disabled={!name.trim() || !isScheduleUsable || stepTimeOutsideWindow || holdsSignatureInWords}
           onClick={() => save.mutate({ savedSnapshot: editedSnapshotOf(name, steps, schedule) })}
         >
-          Save sequence
+          {outreachWording.text("sequenceEditorPage.saveSequence")}
         </Button>
       </div>
 
@@ -361,13 +369,15 @@ function SequenceEditor({
                 <span className="grid size-[22px] place-items-center rounded-full bg-u-accent-tint font-mono text-[11px] font-bold text-u-accent">
                   {index + 1}
                 </span>
-                <span className="text-[13px] font-semibold">{STEP_LABELS[index]}</span>
+                <span className="text-[13px] font-semibold">{stepLabels()[index]}</span>
                 <span className="font-mono text-[12px] text-u-text3">
                   {index === 0
-                    ? "sent when you start"
-                    : `+${step.delayWorkingDays} sending ${step.delayWorkingDays === 1 ? "day" : "days"}${
-                        step.sendTime ? ` at ${clockOf(step.sendTime)}` : ""
-                      }`}
+                    ? outreachWording.text("sequenceEditorPage.sentWhenYouStart")
+                    : outreachWording.text("sequenceEditorPage.delayWorkingDaysSendingDelayWorkingDays", {
+                      delayWorkingDays: step.delayWorkingDays,
+                      timed: step.sendTime ? "yes" : "no",
+                      time: step.sendTime ? clockOf(step.sendTime) : "",
+                    })}
                 </span>
                 <span className="ms-auto flex items-center gap-0.5">
                   <button
@@ -380,7 +390,7 @@ function SequenceEditor({
                     }}
                     className="rounded-u-control px-2 py-1 text-meta font-medium text-u-text3 hover:bg-u-raised hover:text-u-text"
                   >
-                    From template
+                    {outreachWording.text("sequenceEditorPage.fromTemplate")}
                   </button>
                   <button
                     type="button"
@@ -392,13 +402,13 @@ function SequenceEditor({
                     }}
                     className="rounded-u-control px-2 py-1 text-meta font-medium text-u-text3 hover:bg-u-raised hover:text-u-text"
                   >
-                    Save as template
+                    {outreachWording.text("sequenceEditorPage.saveAsTemplate")}
                   </button>
                   {index > 0 && !isLive && (
                     <button
                       type="button"
-                      title="Remove this step"
-                      aria-label="Remove this step"
+                      title={outreachWording.text("sequenceEditorPage.removeThisStep")}
+                      aria-label={outreachWording.text("sequenceEditorPage.removeThisStep")}
                       onClick={(event) => {
                         event.stopPropagation();
                         removeStep(index);
@@ -420,7 +430,7 @@ function SequenceEditor({
               {choosingTemplate?.index === index && choosingTemplate.stage === "confirming" && (
                 <div
                   role="alertdialog"
-                  aria-label="Replace this step's text?"
+                  aria-label={outreachWording.text("sequenceEditorPage.replaceThisStepsText")}
                   onClick={(event) => event.stopPropagation()}
                   className="mb-2.5 flex flex-wrap items-center gap-2.5 rounded-u-card border border-u-accent bg-u-accent-tint px-3 py-2.5"
                 >
@@ -431,24 +441,25 @@ function SequenceEditor({
                       })}
                     </span>
                     <span className="mt-0.5 block text-meta text-u-text2">
-                      What this step says now is replaced
-                      {index === 0 ? ", and its subject too where the template has one." : "."}
+                      {index === 0
+                        ? outreachWording.text("sequenceEditorPage.stepTextAndSubjectReplaced")
+                        : outreachWording.text("sequenceEditorPage.stepTextReplaced")}
                     </span>
                   </span>
                   <Button variant="secondary" size="xs" onClick={() => setChoosingTemplate(null)}>
-                    Cancel
+                    {outreachWording.text("sequenceEditorPage.cancel")}
                   </Button>
                   <Button size="xs" onClick={() => copyTemplate(index, choosingTemplate.template)}>
-                    Replace
+                    {outreachWording.text("sequenceEditorPage.replace")}
                   </Button>
                 </div>
               )}
               {index > 0 && (
                 <div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-[12px] text-u-text2">
-                  Send
+                  {outreachWording.text("sequenceEditorPage.send")}
                   <select
                     value={step.delayWorkingDays}
-                    aria-label="Days to wait"
+                    aria-label={outreachWording.text("sequenceEditorPage.daysToWait")}
                     onChange={(event) =>
                       changeStep(index, {
                         delayWorkingDays: Number(event.target.value),
@@ -462,10 +473,10 @@ function SequenceEditor({
                       </option>
                     ))}
                   </select>
-                  sending days after the last step, at
+                  {outreachWording.text("sequenceEditorPage.sendingDaysAfterTheLast")}
                   <select
                     value={step.sendTime ? clockOf(step.sendTime) : ""}
-                    aria-label="Time of day"
+                    aria-label={outreachWording.text("sequenceEditorPage.timeOfDay")}
                     onChange={(event) => changeStep(index, { sendTime: event.target.value || null })}
                     className={cn(
                       "rounded-[6px] border bg-u-raised px-1.5 py-1 font-mono text-[12px] text-u-text",
@@ -475,7 +486,7 @@ function SequenceEditor({
                         : "border-u-border",
                     )}
                   >
-                    <option value="">the same time</option>
+                    <option value="">{outreachWording.text("sequenceEditorPage.theSameTime")}</option>
                     {timeChoicesWith(
                       HALF_HOURS.filter((time) => time >= schedule.windowStart && time < schedule.windowEnd),
                       step.sendTime ? clockOf(step.sendTime) : null,
@@ -485,14 +496,14 @@ function SequenceEditor({
                       </option>
                     ))}
                   </select>
-                  if they haven't replied, as a reply in the same thread
+                  {outreachWording.text("sequenceEditorPage.ifTheyHaventRepliedAs")}
                 </div>
               )}
               {index === 0 && (
                 <input
                   ref={subjectRef}
                   value={step.subject ?? ""}
-                  aria-label="Subject"
+                  aria-label={outreachWording.text("sequenceEditorPage.subject")}
                   onFocus={() => {
                     setSelectedStep(0);
                     setEditingField("subject");
@@ -507,7 +518,7 @@ function SequenceEditor({
                   bodyRefs.current[index] = element;
                 }}
                 value={step.body}
-                aria-label="Email body"
+                aria-label={outreachWording.text("sequenceEditorPage.emailBody")}
                 rows={index === 0 ? 11 : 6}
                 maxLength={5000}
                 onFocus={() => {
@@ -531,7 +542,7 @@ function SequenceEditor({
               onClick={addStep}
               className="rounded-[6px] border border-dashed border-u-border px-[11px] py-1.5 text-[12px] font-medium text-u-text3 enabled:hover:text-u-text disabled:cursor-not-allowed"
             >
-              ＋ Add step
+              {outreachWording.text("sequenceEditorPage.addStep")}
             </button>
             {isLive
               ? outreachWording.text("sequenceEditorPage.peopleAreOnThisSequence")
@@ -558,7 +569,7 @@ function SequenceEditor({
       {savingStep !== null && (
         <SaveAsTemplateDialog
           open
-          title="Save step as template"
+          title={outreachWording.text("sequenceEditorPage.saveStepAsTemplate")}
           subtitle={savingStep === 0 && steps[0].subject?.trim()
             ? outreachWording.text("sequenceEditorPage.savesThisStepsSubjectAnd")
             : outreachWording.text("sequenceEditorPage.savesThisStepsWordsVariables")}
@@ -574,14 +585,14 @@ function SequenceEditor({
       <Modal
         open={isConfirmingDelete}
         onClose={() => setIsConfirmingDelete(false)}
-        title="Delete this sequence?"
+        title={outreachWording.text("sequenceEditorPage.deleteThisSequence")}
         footer={
           <>
             <Button variant="secondary" className="px-3.5 py-2 text-[13px]" onClick={() => setIsConfirmingDelete(false)}>
-              Cancel
+              {outreachWording.text("sequenceEditorPage.cancel")}
             </Button>
             <Button className="px-3.5 py-2 text-[13px] font-semibold" loading={remove.isPending} onClick={() => remove.mutate()}>
-              Delete
+              {outreachWording.text("sequenceEditorPage.delete")}
             </Button>
           </>
         }
@@ -620,17 +631,15 @@ function SendingScheduleCard({
 
   return (
     <div className="rounded-[10px] border border-u-border px-4 py-3.5">
-      <div className="mb-1 text-[13px] font-semibold">Sending schedule</div>
+      <div className="mb-1 text-[13px] font-semibold">{outreachWording.text("sequenceEditorPage.sendingSchedule")}</div>
       <p className="mb-2.5 text-[12px]/[1.5] text-u-text3">
-        Emails go only on these days and between these hours, in your time zone
-        {timeZone ? ` (${zoneCityOf(timeZone)})` : ""} —{" "}
-        <Link to="/settings/profile" className="font-medium text-u-accent hover:underline">
-          change it in your profile
-        </Link>
-        . The days in the delays above are these days. A first email you start Now, or at a time you pick, goes when you
-        said.
+        {outreachWording.rich(
+          "sequenceEditorPage.scheduleNote",
+          { zoned: timeZone ? "yes" : "no", city: timeZone ? zoneCityOf(timeZone) : "" },
+          { link: (chunks) => <Link to="/settings/profile" className="font-medium text-u-accent hover:underline">{chunks}</Link> },
+        )}
       </p>
-      <div role="group" aria-label="Sending days" className="mb-2.5 flex flex-wrap items-center gap-1.5">
+      <div role="group" aria-label={outreachWording.text("sequenceEditorPage.sendingDays")} className="mb-2.5 flex flex-wrap items-center gap-1.5">
         {WEEKDAYS.map(({ day, label }) => {
           const isOn = schedule.days.includes(day);
           return (
@@ -668,10 +677,10 @@ function SendingScheduleCard({
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-u-text2">
-        Between
+        {outreachWording.text("sequenceEditorPage.between")}
         <select
           value={schedule.windowStart}
-          aria-label="Sending starts"
+          aria-label={outreachWording.text("sequenceEditorPage.sendingStarts")}
           onChange={(event) => onChange({ ...schedule, windowStart: event.target.value })}
           className={timeSelectClass}
         >
@@ -681,10 +690,10 @@ function SendingScheduleCard({
             </option>
           ))}
         </select>
-        and
+        {outreachWording.text("sequenceEditorPage.and")}
         <select
           value={schedule.windowEnd}
-          aria-label="Sending stops"
+          aria-label={outreachWording.text("sequenceEditorPage.sendingStops")}
           onChange={(event) => onChange({ ...schedule, windowEnd: event.target.value })}
           className={timeSelectClass}
         >
@@ -717,11 +726,11 @@ function SendingScheduleCard({
 function SequenceRules() {
   return (
     <div className="rounded-[10px] border border-u-border px-4 py-3.5">
-      <div className="mb-2 text-[13px] font-semibold">When it stops</div>
+      <div className="mb-2 text-[13px] font-semibold">{outreachWording.text("sequenceEditorPage.whenItStops")}</div>
       <div className="grid grid-cols-[100px_1fr] gap-x-3 gap-y-1.5 text-[12.5px]/[1.5] text-u-text2 md:grid-cols-[120px_1fr]">
-        <span className="text-u-text3">Daily cap</span>
+        <span className="text-u-text3">{outreachWording.text("sequenceEditorPage.dailyCap")}</span>
         <span>{outreachWording.text("sequenceEditorPage.eachMailboxSendsUpTo")}</span>
-        <span className="text-u-text3">Stops when</span>
+        <span className="text-u-text3">{outreachWording.text("sequenceEditorPage.stopsWhen")}</span>
         <span>{outreachWording.text("sequenceEditorPage.theyReplyTheyBookA")}</span>
       </div>
     </div>
@@ -762,15 +771,17 @@ function SequencePreview({
   return (
     <div className="rounded-[10px] border border-u-border bg-u-surface lg:sticky lg:top-0">
       <div className="flex flex-wrap items-center gap-2.5 border-b border-u-border px-3.5 py-2.5">
-        <span className="text-[12px] font-semibold">Preview as</span>
+        <span className="text-[12px] font-semibold">{outreachWording.text("sequenceEditorPage.previewAs")}</span>
         <select
           value={person?.id ?? ""}
-          aria-label="Preview as"
+          aria-label={outreachWording.text("sequenceEditorPage.previewAs")}
           onChange={(event) => setPreviewId(event.target.value)}
           disabled={candidates.length === 0}
           className="min-w-0 max-w-[240px] rounded-[6px] border border-u-border bg-u-raised px-2 py-1 font-mono text-[12px] text-u-text"
         >
-          {candidates.length === 0 && <option value="">Nobody mapped yet</option>}
+          {candidates.length === 0 && <option value="">
+            {outreachWording.text("sequenceEditorPage.nobodyMappedYet")}
+          </option>}
           {candidates.map((candidate) => (
             <option key={candidate.id} value={candidate.id}>
               {candidate.fullName}
@@ -780,7 +791,7 @@ function SequencePreview({
         </select>
         <div
           role="tablist"
-          aria-label="Step"
+          aria-label={outreachWording.text("sequenceEditorPage.step")}
           className="ms-auto inline-flex rounded-[6px] border border-u-border p-0.5"
         >
           {steps.map((_, index) => (
@@ -795,21 +806,21 @@ function SequencePreview({
                 selectedStep === index ? "bg-u-raised text-u-text" : "text-u-text3",
               )}
             >
-              Step {index + 1}
+              {outreachWording.text("sequenceEditorPage.stepIndex", { index: index + 1 })}
             </button>
           ))}
         </div>
       </div>
       <div className="px-[18px] py-4">
         <div className="grid grid-cols-[56px_1fr] gap-x-2.5 gap-y-1 border-b border-u-border pb-3 font-mono text-[12.5px] text-u-text2">
-          <span className="text-u-text3">From</span>
+          <span className="text-u-text3">{outreachWording.text("sequenceEditorPage.from")}</span>
           <span className="truncate">
-            {user?.fullName ?? "You"}
+            {user?.fullName ?? outreachWording.text("sequenceEditorPage.you")}
             {sender ? ` <${sender}>` : ""}
           </span>
-          <span className="text-u-text3">To</span>
+          <span className="text-u-text3">{outreachWording.text("sequenceEditorPage.to")}</span>
           <span className="truncate">{person?.contacts.emails[0]?.address ?? "—"}</span>
-          <span className="text-u-text3">Subject</span>
+          <span className="text-u-text3">{outreachWording.text("sequenceEditorPage.subject")}</span>
           <span className="font-medium text-u-text">
             {selectedStep > 0 && "Re: "}
             {subjectParts.map((part, index) => (
@@ -818,7 +829,7 @@ function SequencePreview({
           </span>
         </div>
         <div className="whitespace-pre-wrap pt-3.5 text-[13.5px]/[1.6] text-u-text">
-          {renderParts(step?.body ?? "", tokens, PREVIEW_OPENER).map((part, index) =>
+          {renderParts(step?.body ?? "", tokens, previewOpener()).map((part, index) =>
             part.isLink ? (
               <span key={index} className="text-u-accent underline">
                 {part.text}
@@ -843,7 +854,9 @@ function SequencePreview({
         )}
         {selectedStep > 0 && (
           <div className="mt-3.5 border-s-2 border-u-border ps-2.5 text-[12px]/[1.5] text-u-text3">
-            Your earlier email to {tokens.firstName ?? "them"} is quoted below, as in any reply.
+            {outreachWording.text("sequenceEditorPage.yourEarlierEmailToFirstName", {
+              firstName: tokens.firstName ?? outreachWording.text("sequenceEditorPage.them"),
+            })}
           </div>
         )}
       </div>

@@ -65,8 +65,8 @@ export function PeopleInOutreach({
       {hasPeople && (
         <section className="mt-[26px]">
           <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
-            <h2 className="type-label text-u-text3">People in outreach</h2>
-            <div role="group" aria-label="Show" className="ms-auto flex flex-wrap gap-1.5">
+            <h2 className="type-label text-u-text3">{outreachWording.text("peopleInOutreach.peopleInOutreach")}</h2>
+            <div role="group" aria-label={outreachWording.text("peopleInOutreach.show")} className="ms-auto flex flex-wrap gap-1.5">
               {RUN_FILTERS.map((chip) => {
                 const isOn = chip.key === filter;
                 return (
@@ -91,7 +91,7 @@ export function PeopleInOutreach({
           </div>
 
           <div className="overflow-x-auto rounded-[8px] border border-u-border">
-            <div role="table" aria-label="People in outreach" className="min-w-[1040px]">
+            <div role="table" aria-label={outreachWording.text("peopleInOutreach.peopleInOutreach")} className="min-w-[1040px]">
               <div
                 role="row"
                 className={cn(
@@ -99,13 +99,13 @@ export function PeopleInOutreach({
                   "border-b border-u-border bg-u-raised px-3.5 py-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-u-text3",
                 )}
               >
-                <span role="columnheader">Person</span>
-                <span role="columnheader">Sequence</span>
-                <span role="columnheader">Steps</span>
-                <span role="columnheader">Next send</span>
-                <span role="columnheader">Status</span>
-                <span role="columnheader">From</span>
-                <span role="columnheader" aria-label="Actions" />
+                <span role="columnheader">{outreachWording.text("peopleInOutreach.person")}</span>
+                <span role="columnheader">{outreachWording.text("peopleInOutreach.sequence")}</span>
+                <span role="columnheader">{outreachWording.text("peopleInOutreach.steps")}</span>
+                <span role="columnheader">{outreachWording.text("peopleInOutreach.nextSend")}</span>
+                <span role="columnheader">{outreachWording.text("peopleInOutreach.status")}</span>
+                <span role="columnheader">{outreachWording.text("peopleInOutreach.from")}</span>
+                <span role="columnheader" aria-label={outreachWording.text("peopleInOutreach.actions")} />
               </div>
               {shown.length === 0 ? (
                 <p className="px-3.5 py-4 text-[13px] text-u-text3">
@@ -142,14 +142,14 @@ function OutreachCounts({ overview }: { overview: OutreachOverview }) {
   const answered = counts.replied + counts.booked;
   const replyShare = counts.reached > 0 ? Math.round((answered / counts.reached) * 100) : 0;
   const tiles = [
-    { label: "Enrolled", value: counts.enrolled, sub: "on this position" },
-    { label: "Emails sent", value: counts.emailsSent, sub: `${counts.reached} people reached` },
-    { label: "Replied or booked", value: answered, sub: `${replyShare}% of people reached`, isGood: true },
-    { label: "In flight", value: counts.inFlight, sub: nextSendAt ? `next send ${sendTimeOf(nextSendAt)}` : "nothing due" },
-    { label: "Bounced", value: counts.bounced, sub: "fix the address and re-add" },
+    { label: outreachWording.text("peopleInOutreach.enrolled"), value: counts.enrolled, sub: outreachWording.text("peopleInOutreach.onThisPosition") },
+    { label: outreachWording.text("peopleInOutreach.emailsSent"), value: counts.emailsSent, sub: outreachWording.text("peopleInOutreach.reachedPeopleReached", { reached: counts.reached }) },
+    { label: outreachWording.text("peopleInOutreach.repliedOrBooked"), value: answered, sub: outreachWording.text("peopleInOutreach.replyShareOfPeopleReached", { replyShare }), isGood: true },
+    { label: outreachWording.text("peopleInOutreach.inFlight"), value: counts.inFlight, sub: nextSendAt ? outreachWording.text("peopleInOutreach.nextSendSendTime", { sendTime: sendTimeOf(nextSendAt) }) : outreachWording.text("peopleInOutreach.nothingDue") },
+    { label: outreachWording.text("peopleInOutreach.bounced"), value: counts.bounced, sub: outreachWording.text("peopleInOutreach.fixTheAddressAndRe") },
   ];
   return (
-    <div aria-label="Counts" className="grid gap-2.5 [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))]">
+    <div aria-label={outreachWording.text("peopleInOutreach.counts")} className="grid gap-2.5 [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))]">
       {tiles.map((tile) => (
         <div
           key={tile.label}
@@ -262,7 +262,7 @@ function RunRow({
         {isLive(run) && (
           <button
             type="button"
-            title="Stop this person's sequence — nothing more is sent"
+            title={outreachWording.text("peopleInOutreach.stopThisPersonsSequenceNothing")}
             disabled={isStopping}
             onClick={(event) => {
               event.stopPropagation();
@@ -270,20 +270,20 @@ function RunRow({
             }}
             className="rounded-[6px] border border-u-border px-[9px] py-1 text-[11.5px] font-medium text-u-text2 hover:border-u-offlimits hover:text-u-offlimits disabled:opacity-60"
           >
-            Stop
+            {outreachWording.text("peopleInOutreach.stop")}
           </button>
         )}
         {needsStatus && (
           <button
             type="button"
-            title="They replied — record where they stand"
+            title={outreachWording.text("peopleInOutreach.theyRepliedRecordWhereThey")}
             onClick={(event) => {
               event.stopPropagation();
               onOpen(candidateId);
             }}
             className="rounded-[6px] bg-u-direct-tint px-[9px] py-1 text-[11.5px] font-semibold text-u-direct"
           >
-            Set status
+            {outreachWording.text("peopleInOutreach.setStatus")}
           </button>
         )}
       </span>
@@ -295,7 +295,10 @@ function RunRow({
 export function StepDots({ run }: { run: Pick<OutreachRun, "stepCount" | "sentCount" | "status"> }) {
   const live = isLive(run);
   return (
-    <span className="flex items-center gap-[5px]" title={`${run.sentCount} of ${run.stepCount} sent`}>
+    <span className="flex items-center gap-[5px]" title={outreachWording.text("common.sentCountOfStepCountSent", {
+      sentCount: run.sentCount,
+      stepCount: run.stepCount,
+    })}>
       {Array.from({ length: run.stepCount }, (_, step) => (
         <span
           key={step}
@@ -312,7 +315,10 @@ export function StepDots({ run }: { run: Pick<OutreachRun, "stepCount" | "sentCo
           )}
         />
       ))}
-      <span className="sr-only">{`${run.sentCount} of ${run.stepCount} sent`}</span>
+      <span className="sr-only">{outreachWording.text("common.sentCountOfStepCountSent", {
+        sentCount: run.sentCount,
+        stepCount: run.stepCount,
+      })}</span>
     </span>
   );
 }

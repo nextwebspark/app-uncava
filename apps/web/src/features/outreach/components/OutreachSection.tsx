@@ -8,7 +8,7 @@ import { cn } from "../../../lib/cn";
 import type { CandidateStatus } from "../../candidates/api/types";
 import * as runApi from "../api/runApi";
 import type { OutreachRun, OutreachStep, RunStatus } from "../api/runApi";
-import { isLive, RUN_STATES, sendTimeOf, STOP_NOTES } from "../lib/runVocabulary";
+import { isLive, RUN_STATES, sendTimeOf, STOP_NOTES, STOP_PHRASES } from "../lib/runVocabulary";
 import { useStopRun } from "../lib/useStopRun";
 import { findStatus } from "../../candidates/lib/pipelineStatus";
 import { usePipelineCatalog, useStatusStyle } from "../../workspace/lib/usePipelineCatalog";
@@ -72,12 +72,16 @@ export function OutreachSection({
   const replyText = reply?.text ?? null;
 
   return (
-    <section aria-label={run ? "Sequence" : "Latest reply"} className="flex flex-col gap-2">
-      <h3 className="type-micro-label text-u-text3">{run ? "Sequence" : "Latest reply"}</h3>
+    <section aria-label={run ? outreachWording.text("outreachSection.sequence") : outreachWording.text("outreachSection.latestReply")} className="flex flex-col gap-2">
+      <h3 className="type-micro-label text-u-text3">{run ? outreachWording.text("outreachSection.sequence") : outreachWording.text("outreachSection.latestReply")}</h3>
       {hasReplied && (
         <div className="rounded-u-chip bg-u-direct-tint px-3 py-2.5 text-body">
           <b className="text-u-direct">
-            {firstName} replied{repliedAt ? ` ${sendTimeOf(repliedAt)}` : ""}.
+            {outreachWording.text("outreachSection.replied", {
+              firstName,
+              dated: repliedAt ? "yes" : "no",
+              when: repliedAt ? sendTimeOf(repliedAt) : "",
+            })}
           </b>{" "}
           {replyText ? (
             <>
@@ -86,8 +90,9 @@ export function OutreachSection({
             </>
           ) : (
             <>
-              Read it in your inbox
-              {candidateStatus === "contacted" ? ", then record where they stand." : "."}
+              {candidateStatus === "contacted"
+                ? outreachWording.text("outreachSection.readItThenRecord")
+                : outreachWording.text("outreachSection.readItInYourInbox")}
             </>
           )}
           {candidateStatus === "contacted" && (
@@ -107,7 +112,7 @@ export function OutreachSection({
           )}
           {!run && !isOnOutreach && (
             <Link to={conversationPath} className="mt-2 inline-flex items-center gap-1 font-medium text-u-accent hover:underline">
-              Open conversation
+              {outreachWording.text("outreachSection.openConversation")}
               <Icon d={ICONS.arrowRight} size={12} />
             </Link>
           )}
@@ -182,7 +187,7 @@ function RunRow({
           <Icon d={tile.icon} size={16} />
         </span>
         <span className="min-w-0">
-          <span className="block truncate text-body font-semibold text-u-text">{run.sequenceName ?? "A sequence"}</span>
+          <span className="block truncate text-body font-semibold text-u-text">{run.sequenceName ?? outreachWording.text("common.aSequence")}</span>
           <span className="block truncate text-note text-u-text3">
             {[run.senderName, whereItStandsOf(run, firstName)].filter(Boolean).join(" · ")}
           </span>
@@ -203,7 +208,7 @@ function RunRow({
       <FoldBody id={bodyId} open={open}>
         <div className="flex flex-col gap-3.5 border-t border-u-border px-4 py-3.5">
           <ol
-            aria-label="Steps"
+            aria-label={outreachWording.text("outreachSection.steps")}
             className="grid"
             style={{ gridTemplateColumns: `repeat(${Math.max(steps.length, 1)}, minmax(0, 1fr))` }}
           >
@@ -219,11 +224,11 @@ function RunRow({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-note">
             {isLive(run) && (
               <Button variant="secondary" size="xs" disabled={isStopping} onClick={onStop}>
-                Stop sequence
+                {outreachWording.text("common.stopSequence")}
               </Button>
             )}
             <Link to={sequencePath} className="inline-flex items-center gap-1 font-medium text-u-accent hover:underline">
-              Open sequence
+              {outreachWording.text("outreachSection.openSequence")}
               <Icon d={ICONS.arrowRight} size={12} />
             </Link>
             {conversationPath && (
@@ -231,7 +236,7 @@ function RunRow({
                 to={conversationPath}
                 className="inline-flex items-center gap-1 font-medium text-u-accent hover:underline"
               >
-                Open conversation
+                {outreachWording.text("outreachSection.openConversation")}
                 <Icon d={ICONS.arrowRight} size={12} />
               </Link>
             )}
@@ -244,7 +249,10 @@ function RunRow({
 
 function StepDots({ run }: { run: OutreachRun }) {
   return (
-    <span aria-label={`${run.sentCount} of ${run.stepCount} sent`} role="img" className="flex gap-[3px]">
+    <span aria-label={outreachWording.text("common.sentCountOfStepCountSent", {
+      sentCount: run.sentCount,
+      stepCount: run.stepCount,
+    })} role="img" className="flex gap-[3px]">
       {Array.from({ length: run.stepCount }, (_, index) => (
         <span
           key={index}
@@ -292,7 +300,10 @@ function StepNode({ step, isLast }: { step: OutreachStep; isLast: boolean }) {
         {!isLast && <span aria-hidden="true" className="mx-1.5 h-0.5 flex-1 rounded-full bg-u-raised" />}
       </span>
       <span className={cn("text-note font-semibold", step.state === "NOT_SENT" ? "text-u-text3" : "text-u-text")}>
-        Step {step.number} · {STEP_LABELS[step.state]}
+        {outreachWording.text("outreachSection.stepNumberStepLabels", {
+          number: step.number,
+          stepLabels: STEP_LABELS[step.state],
+        })}
       </span>
       {meta && <span className="truncate pe-2 font-mono text-meta text-u-text3">{meta}</span>}
     </li>
@@ -300,15 +311,15 @@ function StepNode({ step, isLast }: { step: OutreachStep; isLast: boolean }) {
 }
 
 const STEP_LABELS: Record<OutreachStep["state"], string> = {
-  SENT: "sent",
-  SCHEDULED: "scheduled",
-  WAITING: "waiting",
-  NOT_SENT: "not sent",
+  get SENT() { return outreachWording.text("outreachSection.stepSent"); },
+  get SCHEDULED() { return outreachWording.text("outreachSection.stepScheduled"); },
+  get WAITING() { return outreachWording.text("outreachSection.stepWaiting"); },
+  get NOT_SENT() { return outreachWording.text("outreachSection.stepNotSent"); },
 };
 
 function stepMetaOf(step: OutreachStep): string | null {
   if (step.state === "SENT" || step.state === "SCHEDULED") return step.at ? sendTimeOf(step.at) : null;
-  if (step.state === "WAITING") return step.number > 1 ? `After step ${step.number - 1}` : null;
+  if (step.state === "WAITING") return step.number > 1 ? outreachWording.text("outreachSection.afterStep", { step: step.number - 1 }) : null;
   return null;
 }
 
@@ -318,18 +329,27 @@ function whereItStandsOf(run: OutreachRun, firstName: string): string {
     case "SCHEDULED":
     case "ACTIVE":
       return run.nextSendAt
-        ? `step ${run.sentCount + 1} goes ${sendTimeOf(run.nextSendAt)}`
-        : `${run.sentCount} of ${run.stepCount} sent`;
+        ? outreachWording.text("outreachSection.stepGoes", { step: run.sentCount + 1, when: sendTimeOf(run.nextSendAt) })
+        : outreachWording.text("outreachSection.sentOfTotal", { sent: run.sentCount, total: run.stepCount });
     case "REPLIED":
-      return `ended with a reply after step ${run.sentCount}`;
+      return outreachWording.text("outreachSection.endedWithReply", { step: run.sentCount });
     case "BOOKED":
-      return `${run.bookedViaLink ? `${firstName} booked a call` : "Call booked"}${run.endedAt ? ` ${sendTimeOf(run.endedAt)}` : ""}`;
+      return outreachWording.text("outreachSection.booked", {
+        viaLink: run.bookedViaLink ? "yes" : "no",
+        firstName,
+        dated: run.endedAt ? "yes" : "no",
+        when: run.endedAt ? sendTimeOf(run.endedAt) : "",
+      });
     case "BOUNCED":
-      return `the address bounced after step ${run.sentCount}`;
+      return outreachWording.text("outreachSection.bouncedAfterStep", { step: run.sentCount });
     case "STOPPED":
-      return `stopped after step ${run.sentCount}${run.stopReason ? ` — ${lowerFirst(STOP_NOTES[run.stopReason])}` : ""}`;
+      return outreachWording.text("outreachSection.stoppedAfterStep", {
+        step: run.sentCount,
+        reasoned: run.stopReason ? "yes" : "no",
+        reason: run.stopReason ? STOP_PHRASES[run.stopReason] : "",
+      });
     case "COMPLETED":
-      return `all ${run.stepCount} emails sent`;
+      return outreachWording.text("outreachSection.allEmailsSent", { count: run.stepCount });
   }
 }
 
@@ -343,23 +363,23 @@ interface Ending {
 /** Why the rest of the sequence never went, said once rather than under every step. */
 function endingOf(run: OutreachRun, steps: readonly OutreachStep[], firstName: string): Ending | null {
   const unsent = steps.filter((step) => step.state === "NOT_SENT").map((step) => step.number);
-  const rest = unsent.length === 0 ? "Their sequence stopped." : `${unsentPhraseOf(unsent)} not sent.`;
+  const rest = unsent.length === 0 ? outreachWording.text("outreachSection.theirSequenceStopped") : outreachWording.text("outreachSection.unsentPhraseNotSent", { unsentPhrase: unsentPhraseOf(unsent) });
   const when = run.endedAt ? ` ${sendTimeOf(run.endedAt)}.` : ".";
   switch (run.status) {
     case "BOOKED":
       return {
         tone: "bg-u-direct-tint",
         leadClassName: "text-u-direct",
-        lead: `${run.bookedViaLink ? `${firstName} booked a call through your link` : `A call was booked with ${firstName}`}${when}`,
+        lead: `${run.bookedViaLink ? outreachWording.text("outreachSection.firstNameBookedACallThrough", { firstName }) : outreachWording.text("outreachSection.aCallWasBookedWith", { firstName })}${when}`,
         rest,
       };
     case "BOUNCED":
-      return { tone: "bg-u-offlimits-tint", leadClassName: "text-u-offlimits", lead: "The address bounced.", rest };
+      return { tone: "bg-u-offlimits-tint", leadClassName: "text-u-offlimits", lead: outreachWording.text("outreachSection.theAddressBounced"), rest };
     case "STOPPED":
       return {
         tone: "bg-u-signal-tint",
         leadClassName: "text-u-signal",
-        lead: `${run.stopReason ? STOP_NOTES[run.stopReason] : "Stopped"}${when}`,
+        lead: `${run.stopReason ? STOP_NOTES[run.stopReason] : outreachWording.text("outreachSection.stopped")}${when}`,
         rest,
       };
     default:
@@ -368,14 +388,11 @@ function endingOf(run: OutreachRun, steps: readonly OutreachStep[], firstName: s
 }
 
 function unsentPhraseOf(numbers: readonly number[]): string {
-  if (numbers.length === 1) return `Step ${numbers[0]} was`;
+  if (numbers.length === 1) return outreachWording.text("outreachSection.stepNumbersWas", { numbers: numbers[0] });
   const head = numbers.slice(0, -1).join(", ");
-  return `Steps ${head} and ${numbers[numbers.length - 1]} were`;
+  return outreachWording.text("outreachSection.stepsHeadAndNumbersWere", { head, numbers: numbers[numbers.length - 1] });
 }
 
-function lowerFirst(text: string): string {
-  return text.charAt(0).toLowerCase() + text.slice(1);
-}
 
 const TILES: Record<RunStatus, { icon: string; tone: string }> = {
   SCHEDULED: { icon: ICONS.clock, tone: "bg-u-raised text-u-text2" },

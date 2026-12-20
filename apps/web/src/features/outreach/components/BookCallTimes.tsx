@@ -3,6 +3,7 @@ import { DateInput } from "../../../components/ui/DateInput";
 import { cn } from "../../../lib/cn";
 import type { SlotDay } from "../api/meetingApi";
 import { shiftDateOf, slotDayLabelOf, slotDayPartsOf, slotTimeOf } from "../lib/meetingTimes";
+import { outreachWording } from "../wording";
 
 /** The ← date → control of Book a call and the booking page: a page back, a jump to any day, a page ahead. */
 export function SlotPager({
@@ -27,7 +28,7 @@ export function SlotPager({
     <div className="ms-auto flex items-center gap-1">
       <button
         type="button"
-        aria-label="Earlier days"
+        aria-label={outreachWording.text("bookCallTimes.earlierDays")}
         disabled={previousFrom === null || isFetching}
         onClick={() => previousFrom && onShowFrom(previousFrom)}
         className={PAGER_CLASS}
@@ -39,12 +40,12 @@ export function SlotPager({
         min={earliestDate}
         max={latestDate}
         onChange={(day) => day && onShowFrom(day)}
-        ariaLabel="Show times from"
+        ariaLabel={outreachWording.text("bookCallTimes.showTimesFrom")}
         className="w-[148px] px-2.5 py-1.5 text-[12.5px]"
       />
       <button
         type="button"
-        aria-label="Later days"
+        aria-label={outreachWording.text("bookCallTimes.laterDays")}
         disabled={lastShown >= latestDate || isFetching}
         onClick={() => onShowFrom(shiftDateOf(lastShown, 1))}
         className={PAGER_CLASS}
@@ -76,7 +77,9 @@ export function SlotDayTiles({
             key={day.date}
             type="button"
             aria-pressed={isActive}
-            aria-label={`${slotDayLabelOf(day.date)}, ${isFull ? "fully booked" : `${day.starts.length} free`}`}
+            aria-label={isFull
+              ? outreachWording.text("bookCallTimes.dayFullyBooked", { day: slotDayLabelOf(day.date) })
+              : outreachWording.text("bookCallTimes.dayFree", { day: slotDayLabelOf(day.date), count: day.starts.length })}
             onClick={() => onChoose(day.date)}
             className={cn(
               "flex flex-col items-center rounded-[8px] border px-1 py-2 transition",
@@ -90,7 +93,7 @@ export function SlotDayTiles({
             <span className="mt-0.5 text-[20px] font-semibold leading-none">{parts.day}</span>
             <span className="mt-1 text-[11px] text-u-text3">{parts.month}</span>
             <span className={cn("mt-1.5 font-mono text-[10.5px]", isFull ? "text-u-text3" : "text-u-accent")}>
-              {isFull ? "Full" : `${day.starts.length} free`}
+              {isFull ? outreachWording.text("bookCallTimes.full") : outreachWording.text("bookCallTimes.startsCountFree", { startsCount: day.starts.length })}
             </span>
           </button>
         );

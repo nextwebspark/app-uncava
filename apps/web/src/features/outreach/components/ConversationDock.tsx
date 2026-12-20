@@ -13,6 +13,7 @@ import { EnrolDialog } from "./EnrolDialog";
 import { LogContactRow } from "./LogContactRow";
 import { NoteComposerModal } from "./NoteComposerModal";
 import { ReplyComposer } from "./ReplyComposer";
+import { outreachWording } from "../wording";
 
 /**
  * The foot of the conversation, laid out as the executive drawer's Outreach tab is: Reply or Write email, Book a meeting and
@@ -52,24 +53,24 @@ export function ConversationDock({
   return (
     <div
       role="toolbar"
-      aria-label="Conversation actions"
+      aria-label={outreachWording.text("conversationDock.conversationActions")}
       className="flex flex-none flex-col gap-2.5 border-t border-u-border bg-u-surface px-5 py-3"
     >
       <div className={OUTREACH_ACTION_ROW}>
         <Button variant="primary" size="xs" onClick={() => setIsEmailing(true)}>
           <Icon d={ICONS.mail} size={13} />
-          {composer.replySubject !== null ? "Reply" : "Write email"}
+          {composer.replySubject !== null ? outreachWording.text("conversationDock.reply") : outreachWording.text("common.writeEmail")}
         </Button>
         {mailbox.kind === "ready" && !isArchived && (
           <Button variant="secondary" size="xs" onClick={() => setIsBooking(true)}>
             <Icon d={ICONS.calendar} size={13} />
-            Book a meeting
+            {outreachWording.text("common.bookAMeeting")}
           </Button>
         )}
         {canEnrol && (
           <Button variant="secondary" size="xs" onClick={() => setIsEnrolling(true)}>
             <Icon d={ICONS.outreach} size={13} />
-            Add to sequence
+            {outreachWording.text("common.addToSequence")}
           </Button>
         )}
       </div>
@@ -78,7 +79,7 @@ export function ConversationDock({
       <Modal
         open={isEmailing}
         onClose={closeEmail}
-        title={`Email ${executive.fullName}`}
+        title={outreachWording.text("common.emailFullName", { fullName: executive.fullName })}
         closeButton
         {...emailDialog.modalProps}
       >

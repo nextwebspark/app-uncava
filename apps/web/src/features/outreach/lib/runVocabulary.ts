@@ -1,6 +1,7 @@
 import type { OutreachRun, RunStatus, StopReason } from "../api/runApi";
 import { canSendFrom, type MailboxState } from "./mailboxState";
 import { formatInstantTime, formatWeekdayDate } from "../../../lib/datetime";
+import { outreachWording } from "../wording";
 
 /** A run's chip, worded and coloured as `Outreach.dc.html`'s `STATE` table. */
 export const RUN_STATES: Record<RunStatus, { label: string; className: string }> = {
@@ -30,6 +31,25 @@ export const STOP_NOTES: Record<StopReason, string> = {
   WORKSPACE_DELETED: "Workspace deleted",
   SENDER_WITHOUT_ACCESS: "The sender no longer works this position",
   OPTED_OUT: "Opted out by email",
+};
+
+/** A stop's reason inside a sentence: "stopped after step 2 — marked do not contact". */
+export const STOP_PHRASES: Record<StopReason, string> = {
+  get MANUAL() { return outreachWording.text("runVocabulary.stopPhraseManual"); },
+  get DO_NOT_CONTACT() { return outreachWording.text("runVocabulary.stopPhraseDoNotContact"); },
+  get PROCESSING_RESTRICTED() { return outreachWording.text("runVocabulary.stopPhraseProcessingRestricted"); },
+  get LEFT_THE_RUNNING() { return outreachWording.text("runVocabulary.stopPhraseLeftTheRunning"); },
+  get UNMAPPED() { return outreachWording.text("runVocabulary.stopPhraseUnmapped"); },
+  get ADDRESS_REMOVED() { return outreachWording.text("runVocabulary.stopPhraseAddressRemoved"); },
+  get MAILBOX_INACTIVE() { return outreachWording.text("runVocabulary.stopPhraseMailboxInactive"); },
+  get MAILBOX_MOVED() { return outreachWording.text("runVocabulary.stopPhraseMailboxMoved"); },
+  get BOOKING_LINK_UNAVAILABLE() { return outreachWording.text("runVocabulary.stopPhraseBookingLinkUnavailable"); },
+  get SEND_FAILED() { return outreachWording.text("runVocabulary.stopPhraseSendFailed"); },
+  get SEND_UNCERTAIN() { return outreachWording.text("runVocabulary.stopPhraseSendUncertain"); },
+  get POSITION_ARCHIVED() { return outreachWording.text("runVocabulary.stopPhrasePositionArchived"); },
+  get WORKSPACE_DELETED() { return outreachWording.text("runVocabulary.stopPhraseWorkspaceDeleted"); },
+  get SENDER_WITHOUT_ACCESS() { return outreachWording.text("runVocabulary.stopPhraseSenderWithoutAccess"); },
+  get OPTED_OUT() { return outreachWording.text("runVocabulary.stopPhraseOptedOut"); },
 };
 
 export type RunFilter = "all" | "inFlight" | "replied" | "booked" | "bounced" | "stopped";

@@ -60,8 +60,8 @@ export function CandidateDetailsPane({
     },
   };
   return (
-    <aside aria-label="Candidate details" className="flex flex-col gap-5 px-5 py-4">
-      <div className="type-label text-u-text3">Candidate details</div>
+    <aside aria-label={outreachWording.text("candidateDetailsPane.candidateDetails")} className="flex flex-col gap-5 px-5 py-4">
+      <div className="type-label text-u-text3">{outreachWording.text("candidateDetailsPane.candidateDetails")}</div>
       <div className="flex items-center gap-3">
         <PersonAvatar person={{ ...executive, enrichedAt: executive.enrichedAt ?? null }} size="lg" />
         <div className="min-w-0">
@@ -71,7 +71,7 @@ export function CandidateDetailsPane({
       </div>
 
       <div className="flex items-center gap-3">
-        <span className="text-note text-u-text3">Pipeline stage</span>
+        <span className="text-note text-u-text3">{outreachWording.text("candidateDetailsPane.pipelineStage")}</span>
         <span className="ms-auto">
           <StatusPill label={executive.statusLabel} colour={executive.statusColour} />
         </span>
@@ -87,10 +87,10 @@ export function CandidateDetailsPane({
         onChanged={keepClientVisible}
       />
 
-      <DetailBlock title="Contact details">
-        <DetailRow label="Email">
+      <DetailBlock title={outreachWording.text("candidateDetailsPane.contactDetails")}>
+        <DetailRow label={outreachWording.text("candidateDetailsPane.email")}>
           {contact.emails.length === 0 ? (
-            <span className="text-u-text3">Not found</span>
+            <span className="text-u-text3">{outreachWording.text("candidateDetailsPane.notFound")}</span>
           ) : (
             contact.emails.map((email) => (
               <div key={email.address} className="truncate font-mono">
@@ -99,9 +99,9 @@ export function CandidateDetailsPane({
             ))
           )}
         </DetailRow>
-        <DetailRow label="Mobile">
+        <DetailRow label={outreachWording.text("candidateDetailsPane.mobile")}>
           {contact.phones.length === 0 ? (
-            <span className="text-u-text3">Not found</span>
+            <span className="text-u-text3">{outreachWording.text("candidateDetailsPane.notFound")}</span>
           ) : (
             contact.phones.map((phone) => (
               <div key={phone.number} className="flex min-w-0 items-center gap-0.5">
@@ -116,40 +116,42 @@ export function CandidateDetailsPane({
             ))
           )}
         </DetailRow>
-        <DetailRow label="Location">{location || <span className="text-u-text3">—</span>}</DetailRow>
+        <DetailRow label={outreachWording.text("candidateDetailsPane.location")}>{location || <span className="text-u-text3">—</span>}</DetailRow>
         {contact.doNotContact && (
-          <p className="text-meta font-semibold text-u-offlimits">Marked do not contact</p>
+          <p className="text-meta font-semibold text-u-offlimits">
+            {outreachWording.text("candidateDetailsPane.markedDoNotContact")}
+          </p>
         )}
       </DetailBlock>
 
-      <DetailBlock title="Key dates">
-        <DetailRow label="Added" mono>
+      <DetailBlock title={outreachWording.text("candidateDetailsPane.keyDates")}>
+        <DetailRow label={outreachWording.text("candidateDetailsPane.added")} mono>
           {keyDateOf(keyDates.addedAt)}
         </DetailRow>
-        <DetailRow label="First contacted" mono>
+        <DetailRow label={outreachWording.text("candidateDetailsPane.firstContacted")} mono>
           {keyDateOf(keyDates.firstContactedAt)}
         </DetailRow>
-        <DetailRow label="Replied" mono>
+        <DetailRow label={outreachWording.text("candidateDetailsPane.replied")} mono>
           {keyDateOf(keyDates.repliedAt)}
         </DetailRow>
-        <DetailRow label="Last updated" mono>
+        <DetailRow label={outreachWording.text("candidateDetailsPane.lastUpdated")} mono>
           {keyDateOf(keyDates.lastActivityAt)}
         </DetailRow>
         {keyDates.lastCall && (
-          <DetailRow label="Last call" mono>
+          <DetailRow label={outreachWording.text("candidateDetailsPane.lastCall")} mono>
             <span title={lastCallTitle(keyDates.lastCall)}>{lastCallKeyDateOf(keyDates.lastCall)}</span>
           </DetailRow>
         )}
       </DetailBlock>
 
       <DetailBlock
-        title="Current sequence"
+        title={outreachWording.text("candidateDetailsPane.currentSequence")}
         aside={run ? <span className="font-mono text-eyebrow text-u-text3">{RUN_STATES[run.status].label.toUpperCase()}</span> : null}
       >
         {run ? (
           <>
             <div className="flex items-baseline gap-2">
-              <span className="min-w-0 flex-1 truncate text-body text-u-text">{run.sequenceName ?? "A sequence"}</span>
+              <span className="min-w-0 flex-1 truncate text-body text-u-text">{run.sequenceName ?? outreachWording.text("common.aSequence")}</span>
               <span className="flex-none font-mono text-note text-u-text3">
                 {run.sentCount} / {run.stepCount}
               </span>
@@ -162,16 +164,16 @@ export function CandidateDetailsPane({
                 />
               ))}
             </div>
-            <DetailRow label="Send status">{sendStatusOf(run)}</DetailRow>
+            <DetailRow label={outreachWording.text("candidateDetailsPane.sendStatus")}>{sendStatusOf(run)}</DetailRow>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-note">
               <Link
                 to={`/projects/${projectId}/outreach/sequences/${run.sequenceId}`}
                 className="font-medium text-u-accent hover:underline"
               >
-                View sequence
+                {outreachWording.text("candidateDetailsPane.viewSequence")}
               </Link>
               <button type="button" className="font-medium text-u-accent hover:underline" onClick={() => onOpenRecord("activity")}>
-                View history
+                {outreachWording.text("candidateDetailsPane.viewHistory")}
               </button>
             </div>
           </>
@@ -186,7 +188,7 @@ export function CandidateDetailsPane({
         onClick={() => onOpenRecord(null)}
       >
         <Icon d={ICONS.externalLink} size={13} />
-        Open persistent candidate record
+        {outreachWording.text("candidateDetailsPane.openPersistentCandidateRecord")}
       </button>
     </aside>
   );
@@ -213,5 +215,5 @@ function sendStatusOf(run: NonNullable<Conversation["currentRun"]["run"]>): stri
     }) : outreachWording.text("candidateDetailsPane.waitingForItsSendingHours");
   }
   const note = runNoteOf(run);
-  return note ? `${RUN_STATES[run.status].label} · ${note}. No sends scheduled.` : `${RUN_STATES[run.status].label}. No sends scheduled.`;
+  return note ? outreachWording.text("candidateDetailsPane.labelNoteNoSendsScheduled", { label: RUN_STATES[run.status].label, note }) : outreachWording.text("candidateDetailsPane.labelNoSendsScheduled", { label: RUN_STATES[run.status].label });
 }

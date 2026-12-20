@@ -42,10 +42,17 @@ export function DirectBookingForm({ slug, consultantName }: { slug: string; cons
     const day = slots.data?.days.find((candidate) => candidate.starts.includes(slot));
     return (
       <div role="status" className="rounded-[10px] border border-u-border bg-u-raised px-5 py-6 text-center">
-        <div className="text-[15px] font-semibold">You're booked</div>
+        <div className="text-[15px] font-semibold">{outreachWording.text("directBookingForm.youreBooked")}</div>
         <p className="mt-2 text-[13px] text-u-text2">
-          {day ? slotDayLabelOf(day.date) : "Your call"}, {slotTimeOf(slot, timeZone)} ({timeZone}), {minutes} minutes
-          {consultantName ? ` with ${consultantName}` : ""}. An invite is on its way to {email.trim()}.
+          {outreachWording.text("directBookingForm.bookedSummary", {
+            day: day ? slotDayLabelOf(day.date) : outreachWording.text("directBookingForm.yourCall"),
+            time: slotTimeOf(slot, timeZone),
+            timeZone,
+            minutes,
+            withName: consultantName ? "yes" : "no",
+            consultant: consultantName ?? "",
+            email: email.trim(),
+          })}
         </p>
       </div>
     );
@@ -77,7 +84,7 @@ export function DirectBookingForm({ slug, consultantName }: { slug: string; cons
 
   return (
     <div className="grid w-full gap-6 rounded-[10px] border border-u-border bg-u-raised p-5 md:grid-cols-[minmax(0,1fr)_260px]">
-      <section aria-label="Time" className="min-w-0">
+      <section aria-label={outreachWording.text("directBookingForm.time")} className="min-w-0">
         <div className="mb-3 flex items-center gap-2">
           <span className="type-label text-u-text3">
             {outreachWording.text("directBookingForm.minTimesIn", {
@@ -111,18 +118,18 @@ export function DirectBookingForm({ slug, consultantName }: { slug: string; cons
               </p>
             ) : (
               <>
-                <SlotGroup label="Morning" starts={morning} timeZone={timeZone} chosen={slot} onChoose={setSlot} />
-                <SlotGroup label="Afternoon" starts={afternoon} timeZone={timeZone} chosen={slot} onChoose={setSlot} />
+                <SlotGroup label={outreachWording.text("directBookingForm.morning")} starts={morning} timeZone={timeZone} chosen={slot} onChoose={setSlot} />
+                <SlotGroup label={outreachWording.text("directBookingForm.afternoon")} starts={afternoon} timeZone={timeZone} chosen={slot} onChoose={setSlot} />
               </>
             )}
           </div>
         </div>
       </section>
 
-      <section aria-label="Your details" className="border-t border-u-border pt-5 md:border-s md:border-t-0 md:ps-6 md:pt-0">
-        <Field label="Your email" hint={outreachWording.text("directBookingForm.theInviteGoesHere")}>
+      <section aria-label={outreachWording.text("directBookingForm.yourDetails")} className="border-t border-u-border pt-5 md:border-s md:border-t-0 md:ps-6 md:pt-0">
+        <Field label={outreachWording.text("directBookingForm.yourEmail")} hint={outreachWording.text("directBookingForm.theInviteGoesHere")}>
           <Input
-            aria-label="Your email"
+            aria-label={outreachWording.text("directBookingForm.yourEmail")}
             type="email"
             value={email}
             maxLength={320}
@@ -135,7 +142,9 @@ export function DirectBookingForm({ slug, consultantName }: { slug: string; cons
           </p>
         )}
         <Button className="w-full" disabled={!canBook} loading={book.isPending} onClick={() => book.mutate()}>
-          Book {slot && timeZone ? slotTimeOf(slot, timeZone) : "a time"}
+          {slot && timeZone
+            ? outreachWording.text("directBookingForm.bookTime", { time: slotTimeOf(slot, timeZone) })
+            : outreachWording.text("directBookingForm.bookATime")}
         </Button>
       </section>
     </div>

@@ -19,6 +19,7 @@ import {
   type PickHit,
 } from "../lib/weekGrid";
 import { formatClock } from "../../../lib/datetime";
+import { outreachWording } from "../wording";
 
 /** One hour is 48px: a quarter hour is a 12px row, five minutes 4px. */
 const PIXELS_PER_MINUTE = 0.8;
@@ -155,7 +156,7 @@ export function WeekTimeGrid({
   return (
     <>
     {oneDayAtATime && (
-      <div role="group" aria-label="Day" className="mb-2 flex gap-1.5 overflow-x-auto">
+      <div role="group" aria-label={outreachWording.text("weekTimeGrid.day")} className="mb-2 flex gap-1.5 overflow-x-auto">
         {days.map((date) => {
           const parts = slotDayPartsOf(date);
           return (
@@ -180,7 +181,7 @@ export function WeekTimeGrid({
     <div
       ref={scroller}
       role="group"
-      aria-label="Your week"
+      aria-label={outreachWording.text("weekTimeGrid.yourWeek")}
       className={cn("relative max-h-[540px] overflow-auto rounded-u-chip border border-u-border bg-u-bg", className)}
     >
       <div className={cn("flex", !oneDayAtATime && "min-w-max")}>
@@ -252,7 +253,7 @@ export function WeekTimeGrid({
                     className="inset-x-1 rounded-u-control border border-u-border-strong bg-u-raised px-1.5 py-0.5 text-meta font-medium text-u-text2"
                     style={{ backgroundImage: BUSY_HATCH }}
                   >
-                    Busy
+                    {outreachWording.text("weekTimeGrid.busy")}
                   </Block>
                 ))}
                 {isToday && (

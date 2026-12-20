@@ -7,6 +7,7 @@ import type { NotetakerRecording } from "../api/notetakerApi";
 import { elapsedSince } from "../lib/copilotWords";
 import { callMarkOf, failureWordsOf } from "../lib/notetakerChip";
 import { useNotetakerActions } from "../lib/useNotetakerActions";
+import { outreachWording } from "../wording";
 
 /**
  * A call's ⋯, the one place its Notetaker shows on the row: a dot while it records or something waits for the
@@ -67,8 +68,8 @@ export function CallMenu({
 
   return (
     <Popover
-      label={mark ? `Call options · ${mark.words}` : "Call options"}
-      title="Call options"
+      label={mark ? outreachWording.text("callMenu.callOptionsWords", { words: mark.words }) : outreachWording.text("callMenu.callOptions")}
+      title={outreachWording.text("callMenu.callOptions")}
       align="right"
       placement="auto"
       width={240}
@@ -102,7 +103,7 @@ export function CallMenu({
           <>
             {bot && <CallState recording={bot} changesWords={changes?.words ?? null} />}
             {(hasCallItems || hasChangeItems) && (
-              <div role="menu" aria-label="Call options" className="flex flex-col">
+              <div role="menu" aria-label={outreachWording.text("callMenu.callOptions")} className="flex flex-col">
                 {options && (
                   <MenuItem icon={options.icon} onSelect={choose(options.onSelect)}>
                     {options.label}
@@ -111,50 +112,50 @@ export function CallMenu({
                 {bot && changes?.action && (
                   <MenuItem icon={ICONS.sparkle} onSelect={choose(() => onShowChanges(bot.id))}>
                     {changes.action === "review"
-                      ? `Review ${countOf(bot.pendingSuggestions, "change")}`
+                      ? outreachWording.text("callMenu.reviewCount", { count: countOf(bot.pendingSuggestions, "change") })
                       : changes.action === "view"
-                        ? "Changes from the call"
-                        : "Suggest changes"}
+                        ? outreachWording.text("common.changesFromTheCall")
+                        : outreachWording.text("callMenu.suggestChanges")}
                   </MenuItem>
                 )}
                 {bot && offersTranscript && (
                   <MenuItem icon={ICONS.fileText} onSelect={choose(() => onShowTranscript(bot.id))}>
-                    Transcript
+                    {outreachWording.text("callMenu.transcript")}
                   </MenuItem>
                 )}
                 {bot && offersRecording && (
                   <MenuItem
                     icon={ICONS.video}
-                    note={`Available until ${formatInstantDateTime(bot.recordingAvailableUntil)}`}
+                    note={outreachWording.text("callMenu.availableUntil", { when: formatInstantDateTime(bot.recordingAvailableUntil) ?? "" })}
                     onSelect={choose(() => actions.downloadRecording.mutate(bot))}
                   >
-                    Recording
+                    {outreachWording.text("callMenu.recording")}
                   </MenuItem>
                 )}
                 {bot && offersRetry && (
                   <MenuItem icon={ICONS.pencil} onSelect={choose(() => actions.retry.mutate(bot.id))}>
-                    Try again
+                    {outreachWording.text("common.tryAgain")}
                   </MenuItem>
                 )}
                 {bot && offersCopilot && (
                   <MenuItem icon={ICONS.externalLink} onSelect={choose(() => onOpenCopilot(bot.id))}>
-                    Open copilot
+                    {outreachWording.text("common.openCopilot")}
                   </MenuItem>
                 )}
                 {onLogNotes && (
                   <MenuItem icon={ICONS.pencil} onSelect={choose(onLogNotes)}>
-                    Log meeting notes
+                    {outreachWording.text("callMenu.logMeetingNotes")}
                   </MenuItem>
                 )}
                 {hasCallItems && hasChangeItems && <div role="separator" className="my-1 h-px bg-u-border" />}
                 {onReschedule && (
                   <MenuItem icon={ICONS.reschedule} onSelect={choose(onReschedule)}>
-                    Reschedule
+                    {outreachWording.text("callMenu.reschedule")}
                   </MenuItem>
                 )}
                 {onCancel && (
                   <MenuItem icon={ICONS.trash} tone="danger" onSelect={choose(onCancel)}>
-                    Cancel call
+                    {outreachWording.text("common.cancelCall")}
                   </MenuItem>
                 )}
               </div>
@@ -175,44 +176,44 @@ function CallState({ recording, changesWords }: { recording: NotetakerRecording;
       if (recording.status === "SCHEDULED" && recording.joinAt !== null) {
         return (
           <MenuHead icon={<Icon d={ICONS.mic} size={13} className="text-u-accent" />}>
-            Notetaker joins at start
-            <Dim parts={[recording.liveCopilot ? "Live copilot" : null]} />
+            {outreachWording.text("callMenu.notetakerJoinsAtStart")}
+            <Dim parts={[recording.liveCopilot ? outreachWording.text("callMenu.liveCopilot") : null]} />
           </MenuHead>
         );
       }
       return (
         <MenuHead icon={<Turning />}>
-          Notetaker joining
-          <Dim parts={["let it in if it waits in the lobby"]} />
+          {outreachWording.text("callMenu.notetakerJoining")}
+          <Dim parts={[outreachWording.text("callMenu.letItInFromTheLobby")]} />
         </MenuHead>
       );
     case "RECORDING":
       if (recording.endRequested) {
         return (
           <MenuHead icon={<Turning />}>
-            Ending
-            <Dim parts={["the notes follow in a minute or two"]} />
+            {outreachWording.text("callMenu.ending")}
+            <Dim parts={[outreachWording.text("callMenu.notesFollowShortly")]} />
           </MenuHead>
         );
       }
       return (
         <MenuHead icon={<span aria-hidden="true" className="size-1.5 animate-pulse rounded-full bg-u-offlimits" />}>
-          Recording <ElapsedClock since={recording.recordingStartedAt ?? recording.startsAt} />
+          {outreachWording.text("callMenu.recording")} <ElapsedClock since={recording.recordingStartedAt ?? recording.startsAt} />
         </MenuHead>
       );
     case "PROCESSING":
-      return <MenuHead icon={<Turning />}>Writing notes…</MenuHead>;
+      return <MenuHead icon={<Turning />}>{outreachWording.text("callMenu.writingNotes")}</MenuHead>;
     case "DONE":
       return (
         <MenuHead icon={<Icon d={ICONS.checkCircle} size={13} className="text-u-direct" />}>
-          Notes filed
+          {outreachWording.text("callMenu.notesFiled")}
           <Dim parts={[changesWords]} />
         </MenuHead>
       );
     case "FAILED":
       return (
         <MenuHead icon={<Icon d={ICONS.warning} size={13} className="text-u-signal" />}>
-          {recording.recordingStartedAt !== null || recording.retryable ? "No notes" : "Not recorded"}
+          {recording.recordingStartedAt !== null || recording.retryable ? outreachWording.text("callMenu.noNotes") : outreachWording.text("callMenu.notRecorded")}
           <Dim parts={[failureWordsOf(recording.failureReason)]} />
         </MenuHead>
       );
@@ -225,14 +226,16 @@ type ChangesAction = "review" | "view" | "ask" | null;
 
 /** Where the call's changes have got to once its notes are filed, and the one thing left to do about them. */
 function changesStepOf(recording: NotetakerRecording): { words: string | null; action: ChangesAction } {
-  if (recording.suggesting) return { words: "finding changes…", action: null };
+  if (recording.suggesting) return { words: outreachWording.text("callMenu.findingChanges"), action: null };
   if (!recording.suggestionsAsked) return { words: null, action: recording.hasTranscript ? "ask" : null };
   if (recording.pendingSuggestions > 0) {
-    return { words: `${countOf(recording.pendingSuggestions, "change")} to review`, action: "review" };
+    return { words: outreachWording.text("callMenu.changesToReview", { count: recording.pendingSuggestions }), action: "review" };
   }
-  if (recording.foundSuggestions === 0) return { words: "no changes found", action: null };
+  if (recording.foundSuggestions === 0) return { words: outreachWording.text("callMenu.noChangesFound"), action: null };
   return {
-    words: recording.appliedSuggestions > 0 ? `${countOf(recording.appliedSuggestions, "change")} applied` : "no changes applied",
+    words: recording.appliedSuggestions > 0
+      ? outreachWording.text("callMenu.changesApplied", { count: recording.appliedSuggestions })
+      : outreachWording.text("callMenu.noChangesApplied"),
     action: "view",
   };
 }

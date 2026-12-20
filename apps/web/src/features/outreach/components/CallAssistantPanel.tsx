@@ -73,8 +73,8 @@ export function CallAssistantPanel({
     <Modal
       open
       onClose={onClose}
-      title="Notetaker & questions"
-      subtitle={`${meeting.title ?? "Untitled"} · ${meetingWhenOf(meeting.startsAt, meeting.endsAt)}`}
+      title={outreachWording.text("callAssistantPanel.notetakerQuestions")}
+      subtitle={`${meeting.title ?? outreachWording.text("callAssistantPanel.untitled")} · ${meetingWhenOf(meeting.startsAt, meeting.endsAt)}`}
       closeButton
       className="md:w-[460px]"
     >
@@ -82,8 +82,8 @@ export function CallAssistantPanel({
         {offersQuestions && (
           <PanelSection
             icon={ICONS.checklist}
-            title="Prepare questions"
-            state={questionsReady === null ? null : `${questionsReady} ready`}
+            title={outreachWording.text("callAssistantPanel.prepareQuestions")}
+            state={questionsReady === null ? null : outreachWording.text("callAssistantPanel.questionsReady", { count: questionsReady })}
           >
             {questionsReady === null && (
               <p className="text-note text-u-text3">
@@ -94,14 +94,14 @@ export function CallAssistantPanel({
             )}
             <div>
               <Button size="xs" variant="secondary" onClick={onPrepareQuestions}>
-                {questionsReady === null ? "Prepare questions" : "Open questions"}
+                {questionsReady === null ? outreachWording.text("callAssistantPanel.prepareQuestions") : outreachWording.text("callAssistantPanel.openQuestions")}
               </Button>
             </div>
           </PanelSection>
         )}
 
         {(bot || mayRecord) && (
-          <PanelSection icon={ICONS.mic} title="Notetaker" state={stateOf(bot)}>
+          <PanelSection icon={ICONS.mic} title={outreachWording.text("callAssistantPanel.notetaker")} state={stateOf(bot)}>
             {(!bot || scheduled) && (
               <>
                 <p className="text-note text-u-text3">
@@ -111,11 +111,13 @@ export function CallAssistantPanel({
                 </p>
                 {!bot && recording?.status === "FAILED" && (
                   <p className="text-note text-u-text2">
-                    The last attempt didn&apos;t work: {failureWordsOf(recording.failureReason)}. You can send it again.
+                    {outreachWording.text("callAssistantPanel.theLastAttemptDidntWork", {
+                      failureWords: failureWordsOf(recording.failureReason),
+                    })}
                   </p>
                 )}
                 <SwitchRow
-                  label="Join at start"
+                  label={outreachWording.text("callAssistantPanel.joinAtStart")}
                   checked={scheduled !== null}
                   disabled={isBusy || (!scheduled && !mayJoinAtStart)}
                   onChange={switchJoinAtStart}
@@ -124,7 +126,7 @@ export function CallAssistantPanel({
                   })}
                 />
                 <SwitchRow
-                  label="Live copilot"
+                  label={outreachWording.text("callAssistantPanel.liveCopilot")}
                   checked={scheduled?.liveCopilot ?? false}
                   disabled={isBusy || !scheduled?.mayChangeCopilot}
                   onChange={(enabled) => scheduled && actions.switchLive.mutate({ recordingId: scheduled.id, enabled })}
@@ -137,7 +139,7 @@ export function CallAssistantPanel({
                 <div className="flex flex-wrap items-center gap-2">
                   {mayBringForward && (
                     <Button size="xs" variant="secondary" disabled={isBusy} onClick={pressSendNow}>
-                      Send Notetaker now
+                      {outreachWording.text("callAssistantPanel.sendNotetakerNow")}
                     </Button>
                   )}
                   <OpenMeetingLink meeting={meeting} />
@@ -154,7 +156,7 @@ export function CallAssistantPanel({
                 <CopilotLine recording={bot} onOpenCopilot={onOpenCopilot} />
                 <div>
                   <QuietButton disabled={isBusy} onClick={() => actions.remove.mutate(bot.id, { onSuccess: onClose })}>
-                    Remove Notetaker
+                    {outreachWording.text("callAssistantPanel.removeNotetaker")}
                   </QuietButton>
                 </div>
               </>
@@ -169,16 +171,16 @@ export function CallAssistantPanel({
                 <>
                   <div className="flex flex-wrap items-center gap-2">
                     <Button size="xs" disabled={actions.end.isPending} onClick={() => setConfirming("end")}>
-                      End &amp; file notes
+                      {outreachWording.text("callAssistantPanel.endFileNotes")}
                     </Button>
                     {bot.liveCopilot && (
                       <Button size="xs" variant="secondary" onClick={() => onOpenCopilot(bot.id)}>
-                        Open copilot
+                        {outreachWording.text("common.openCopilot")}
                         <Icon d={ICONS.externalLink} size={12} />
                       </Button>
                     )}
                     <QuietButton disabled={isBusy} onClick={() => setConfirming("remove")}>
-                      Remove Notetaker
+                      {outreachWording.text("callAssistantPanel.removeNotetaker")}
                     </QuietButton>
                   </div>
                 </>
@@ -190,9 +192,9 @@ export function CallAssistantPanel({
       <ConfirmDialog
         open={confirming === "early"}
         tone="primary"
-        title="Send the Notetaker now?"
-        confirmLabel="Send now"
-        cancelLabel="Keep it"
+        title={outreachWording.text("callAssistantPanel.sendTheNotetakerNow")}
+        confirmLabel={outreachWording.text("common.sendNow")}
+        cancelLabel={outreachWording.text("callAssistantPanel.keepIt")}
         pending={actions.send.isPending || actions.joinNow.isPending}
         onConfirm={() => {
           setConfirming(null);
@@ -212,9 +214,9 @@ export function CallAssistantPanel({
           <ConfirmDialog
             open={confirming === "end"}
             tone="primary"
-            title="End the recording and file the notes?"
-            confirmLabel="End & file notes"
-            cancelLabel="Keep recording"
+            title={outreachWording.text("callAssistantPanel.endTheRecordingAndFile")}
+            confirmLabel={outreachWording.text("callAssistantPanel.endFileNotes")}
+            cancelLabel={outreachWording.text("callAssistantPanel.keepRecording")}
             pending={actions.end.isPending}
             onConfirm={() =>
               actions.end.mutate(bot.id, {
@@ -228,9 +230,9 @@ export function CallAssistantPanel({
           </ConfirmDialog>
           <ConfirmDialog
             open={confirming === "remove"}
-            title="Remove and discard?"
-            confirmLabel="Remove and discard"
-            cancelLabel="Keep recording"
+            title={outreachWording.text("callAssistantPanel.removeAndDiscard")}
+            confirmLabel={outreachWording.text("callAssistantPanel.removeAndDiscard2")}
+            cancelLabel={outreachWording.text("callAssistantPanel.keepRecording")}
             pending={actions.remove.isPending}
             onConfirm={() =>
               actions.remove.mutate(bot.id, {
@@ -250,10 +252,12 @@ export function CallAssistantPanel({
 
 /** What the Notetaker is set to, in a few words beside its section's title. */
 function stateOf(bot: NotetakerRecording | null): ReactNode {
-  if (!bot) return "Off";
-  if (bot.status === "SCHEDULED" && bot.joinAt !== null) return "Joins at start";
-  if (bot.status === "RECORDING") return bot.endRequested ? "Ending" : "Recording";
-  return "Joining";
+  if (!bot) return outreachWording.text("callAssistantPanel.stateOff");
+  if (bot.status === "SCHEDULED" && bot.joinAt !== null) return outreachWording.text("callAssistantPanel.stateJoinsAtStart");
+  if (bot.status === "RECORDING") {
+    return bot.endRequested ? outreachWording.text("callAssistantPanel.stateEnding") : outreachWording.text("callAssistantPanel.stateRecording");
+  }
+  return outreachWording.text("callAssistantPanel.stateJoining");
 }
 
 function PanelSection({
@@ -290,7 +294,9 @@ function OpenMeetingLink({ meeting }: { meeting: Meeting }) {
       className="inline-flex items-center gap-1.5 rounded-u-control px-1.5 py-1 text-note font-medium text-u-text3 hover:text-u-text"
     >
       <Icon d={ICONS.video} size={12} />
-      Open {meeting.videoProvider ?? "meeting"}
+      {outreachWording.text("callAssistantPanel.openVideoProvider", {
+        videoProvider: meeting.videoProvider ?? outreachWording.text("callAssistantPanel.meeting"),
+      })}
     </a>
   );
 }
@@ -331,7 +337,7 @@ function CopilotLine({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button size="xs" variant="secondary" onClick={() => onOpenCopilot(recording.id)}>
-        Open copilot
+        {outreachWording.text("common.openCopilot")}
         <Icon d={ICONS.externalLink} size={12} />
       </Button>
     </div>

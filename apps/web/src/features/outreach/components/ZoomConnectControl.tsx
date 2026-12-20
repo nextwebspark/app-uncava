@@ -60,7 +60,7 @@ export function ZoomConnectControl({ className }: { className?: string }) {
       <div className={cn("flex items-center gap-2 text-[12px] text-u-text2", className)}>
         <span className="inline-flex items-center gap-1.5 font-mono">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-u-direct" />
-          Zoom connected
+          {outreachWording.text("zoomConnectControl.zoomConnected")}
         </span>
         <Button
           variant="ghost"
@@ -68,7 +68,7 @@ export function ZoomConnectControl({ className }: { className?: string }) {
           loading={disconnect.isPending}
           onClick={() => disconnect.mutate()}
         >
-          Disconnect
+          {outreachWording.text("zoomConnectControl.disconnect")}
         </Button>
       </div>
     );
@@ -81,7 +81,7 @@ export function ZoomConnectControl({ className }: { className?: string }) {
         {outreachWording.text("zoomConnectControl.zoomNeedsReconnecting")}
       </span>}
       <Button variant="secondary" className="px-[11px] py-[5px] text-[12px]" loading={isConnecting} onClick={handleConnect}>
-        {isWithdrawn ? "Reconnect Zoom" : "Connect Zoom"}
+        {isWithdrawn ? outreachWording.text("zoomConnectControl.reconnectZoom") : outreachWording.text("zoomConnectControl.connectZoom")}
       </Button>
     </div>
   );

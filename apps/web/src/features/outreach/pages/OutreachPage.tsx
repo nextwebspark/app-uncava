@@ -155,7 +155,7 @@ export function OutreachPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <h1 className="sr-only">Outreach</h1>
+      <h1 className="sr-only">{outreachWording.text("outreachPage.outreach")}</h1>
       <OutreachHeader
         projectId={project.id}
         section="conversations"
@@ -164,8 +164,8 @@ export function OutreachPage() {
           <ToolbarSearch
             value={searchText}
             onChange={setSearchText}
-            label="Search people or emails"
-            placeholder="Search people or emails…"
+            label={outreachWording.text("outreachPage.searchPeopleOrEmails")}
+            placeholder={outreachWording.text("outreachPage.searchPeopleOrEmails2")}
             maxLength={100}
           />
         }
@@ -291,7 +291,7 @@ function NobodyOpen({
         body={outreachWording.text("outreachPage.tryANameOrAn")}
       >
         <button type="button" onClick={onClearSearch} className={buttonClassName("secondary")}>
-          Clear search
+          {outreachWording.text("outreachPage.clearSearch")}
         </button>
       </EmptyState>
     );
@@ -304,7 +304,7 @@ function NobodyOpen({
         body={outreachWording.text("outreachPage.conversationsYouStartShowUp")}
       >
         <button type="button" onClick={onShowTeam} className={buttonClassName("secondary")}>
-          Show the team’s
+          {outreachWording.text("outreachPage.showTheTeams")}
         </button>
       </EmptyState>
     );
@@ -318,10 +318,10 @@ function NobodyOpen({
       >
         <div className="flex gap-2">
           <Link to={`/projects/${projectId}/companies/universe`} className={buttonClassName("secondary")}>
-            In universe
+            {outreachWording.text("outreachPage.inUniverse")}
           </Link>
           <Link to={positionPipelinePath(projectId)} className={buttonClassName("secondary")}>
-            Pipeline
+            {outreachWording.text("outreachPage.pipeline")}
           </Link>
         </div>
       </EmptyState>
@@ -331,16 +331,28 @@ function NobodyOpen({
   return (
     <EmptyState icon={<Icon d={empty.icon} size={22} />} title={empty.title} body={empty.body}>
       <button type="button" onClick={onShowEveryone} className={buttonClassName("secondary")}>
-        Show all conversations
+        {outreachWording.text("outreachPage.showAllConversations")}
       </button>
     </EmptyState>
   );
 }
 
 const EMPTY_FILTERS: Record<Exclude<ConversationView, "all">, { icon: string; title: string; body: string }> = {
-  needs: { icon: ICONS.checkCircle, title: "All caught up", body: "Replies, follow-ups and bounced emails come up here." },
-  scheduled: { icon: ICONS.clock, title: "Nothing scheduled", body: "Emails you schedule wait here until they go." },
-  sent: { icon: ICONS.mail, title: "Nothing sent yet", body: "Emails show up here once they go." },
+  needs: {
+    icon: ICONS.checkCircle,
+    get title() { return outreachWording.text("outreachPage.allCaughtUp"); },
+    get body() { return outreachWording.text("outreachPage.repliesFollowUpsAndBounced"); },
+  },
+  scheduled: {
+    icon: ICONS.clock,
+    get title() { return outreachWording.text("outreachPage.nothingScheduled"); },
+    get body() { return outreachWording.text("outreachPage.emailsYouScheduleWaitHere"); },
+  },
+  sent: {
+    icon: ICONS.mail,
+    get title() { return outreachWording.text("outreachPage.nothingSentYet"); },
+    get body() { return outreachWording.text("outreachPage.emailsShowUpHereOnce"); },
+  },
 };
 
 function viewOf(value: string | null): ConversationView {
