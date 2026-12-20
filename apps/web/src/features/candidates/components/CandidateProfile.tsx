@@ -437,7 +437,7 @@ export function CandidateProfile({
     ) : undefined;
 
   const missingFacts: { label: string; section: EditableSection }[] = [];
-  if (canWrite && !candidate.summary) missingFacts.push({ label: candidatesWording.text("candidateProfile.summary"), section: "summary" });
+  if (canWrite && !candidate.summary) missingFacts.push({ label: candidatesWording.text("common.summary"), section: "summary" });
   if (canWrite && candidate.career.length === 0) missingFacts.push({ label: candidatesWording.text("candidateProfile.experience"), section: "experience" });
   if (canWrite && candidate.languages.length === 0) missingFacts.push({ label: candidatesWording.text("candidateProfile.languages"), section: "background" });
 
@@ -720,7 +720,7 @@ export function CandidateProfile({
             {(candidate.summary || editing === "summary") && (
               <CollapsibleSection
                 {...foldProps("summary")}
-                title={candidatesWording.text("candidateProfile.summary")}
+                title={candidatesWording.text("common.summary")}
                 summary={firstLine(candidate.summary)}
                 action={pencil("summary", candidatesWording.text("candidateProfile.editSummary"))}
               >
@@ -795,10 +795,10 @@ export function CandidateProfile({
           <div className="min-w-0">
             <CollapsibleSection
               {...foldProps("background")}
-              title={candidatesWording.text("candidateProfile.background")}
+              title={candidatesWording.text("common.background")}
               summary={joinFacts([
                 canWrite ? nationalityName(background.data?.nationality ?? null) : null,
-                candidate.yearsExperience ? candidatesWording.text("candidateProfile.yearsShort", { years: candidate.yearsExperience }) : null,
+                candidate.yearsExperience ? candidatesWording.text("common.yearsShort", { years: candidate.yearsExperience }) : null,
                 candidate.languages.length > 0 ? candidatesWording.text("candidateProfile.languageCount", { count: candidate.languages.length }) : null,
               ])}
               action={backgroundActions}
@@ -845,12 +845,12 @@ export function CandidateProfile({
                           emptyLabel={localNationalUnsetLabel()}
                         />
                         <DetailTile
-                          label={candidatesWording.text("candidateProfile.nationality")}
+                          label={candidatesWording.text("common.nationality")}
                           value={nationalityName(background.data?.nationality ?? null)}
                           emptyLabel={candidatesWording.text("common.notRecorded")}
                         />
                         <DetailTile
-                          label={candidatesWording.text("candidateProfile.gender")}
+                          label={candidatesWording.text("common.gender")}
                           value={candidateGenderLabel(background.data?.gender ?? null)}
                           emptyLabel={candidatesWording.text("common.notRecorded")}
                         />
@@ -879,7 +879,7 @@ export function CandidateProfile({
                         onClick={() => void background.refetch()}
                         className="font-medium text-u-accent hover:underline"
                       >
-                        {candidatesWording.text("candidateProfile.tryAgain")}
+                        {candidatesWording.text("common.tryAgain")}
                       </button>
                     </div>
                   )}
@@ -893,7 +893,7 @@ export function CandidateProfile({
             {canWrite && (
               <CollapsibleSection
                 {...foldProps("compensation")}
-                title={candidatesWording.text("candidateProfile.compensation")}
+                title={candidatesWording.text("common.compensation")}
                 summary={compensationFoldSummary(compensation)}
                 action={pencil("compensation", candidatesWording.text("candidateProfile.editCompensation"))}
               >
@@ -969,9 +969,9 @@ export function CandidateProfile({
         </div>
 
         <p className={cn("py-4 font-mono text-[11px] text-u-text3", takenByRail)}>
-          {candidatesWording.text("candidateProfile.addedOn", { date: formatInstantDate(candidate.addedAt) })}
+          {candidatesWording.text("common.addedOn", { date: formatInstantDate(candidate.addedAt) })}
           {candidate.enrichedAt &&
-            ` · ${candidatesWording.text("candidateProfile.researchedOn", { date: formatInstantDate(candidate.enrichedAt) })}`}
+            ` · ${candidatesWording.text("common.researchedOn", { date: formatInstantDate(candidate.enrichedAt) })}`}
           {capturedFrom && (
             <>
               {" · "}
@@ -1246,7 +1246,7 @@ function ScorecardFooterActions({ scorecard }: { scorecard: ScorecardEditor }) {
         <Icon d={ICONS.check} size={13} className="flex-none text-u-direct" />
         <span className="truncate">
           <span className="font-semibold text-u-direct">
-            {candidatesWording.text("candidateProfile.reviewed")}
+            {candidatesWording.text("common.reviewed")}
           </span> · {saved.reviewedByName ?? candidatesWording.text("candidateProfile.someone")} ·{" "}
           {formatInstantDate(saved.reviewedAt)}
         </span>
@@ -1259,7 +1259,7 @@ function ScorecardFooterActions({ scorecard }: { scorecard: ScorecardEditor }) {
       {scorecard.isDirty && (
         <>
           <Button type="button" variant="ghost" className="ms-auto" disabled={scorecard.isBusy} onClick={scorecard.discard}>
-            {candidatesWording.text("candidateProfile.discard")}
+            {candidatesWording.text("common.discard")}
           </Button>
           <Button
             type="button"
@@ -1435,7 +1435,7 @@ function customValueOf(column: CustomColumn, values: CustomFieldValues): string 
   if (column.dataType === "boolean") return value === "true"
       ? candidatesWording.text("candidateProfile.yes")
       : value === "false"
-        ? candidatesWording.text("candidateProfile.no")
+        ? candidatesWording.text("common.no")
         : value;
   return value;
 }

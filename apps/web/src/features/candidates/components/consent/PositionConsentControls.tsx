@@ -16,6 +16,7 @@ import {
 } from "../../lib/consentChoice";
 import { useConsentTracking } from "../../lib/useConsentTracking";
 import { PositionConsentPopup } from "./PositionConsentPopup";
+import { candidatesWording } from "../../wording";
 
 const BUTTON_TONES: Record<ConsentMarkKind, string> = {
   all: "border-u-direct bg-u-direct text-u-surface",
@@ -55,7 +56,7 @@ export function PositionConsentButton({
       <button
         type="button"
         aria-haspopup="dialog"
-        aria-label={`Consent: ${label}. Change or see the proof`}
+        aria-label={candidatesWording.text("common.consentLabelChangeOrSee", { label })}
         title={[label, consentTermsOf(state)].filter(Boolean).join(" · ")}
         onClick={() => setOpen(true)}
         className={cn(
@@ -72,7 +73,7 @@ export function PositionConsentButton({
         <PositionConsentPopup
           position={{
             projectId,
-            title: outlet?.project.positionTitle ?? "This position",
+            title: outlet?.project.positionTitle ?? candidatesWording.text("common.thisPosition2"),
             context: outlet?.project.clientName ?? null,
           }}
           personId={personId}
@@ -96,7 +97,10 @@ export function AlsoOnConsentMark({
   const tracking = useConsentTracking();
   if (!tracking.on) return null;
   const kind = consentStateOf(person.privacy, projectId).kind;
-  const label = `Consent on ${positionTitle}: ${CONSENT_LABELS[kind]}`;
+  const label = candidatesWording.text("positionConsentControls.consentOnPositionTitleConsentLabels", {
+    positionTitle,
+    consentLabels: CONSENT_LABELS[kind],
+  });
   return (
     <span role="img" aria-label={label} title={label} className="grid size-4 flex-none place-items-center">
       <ConsentMark kind={kind} size={9} />

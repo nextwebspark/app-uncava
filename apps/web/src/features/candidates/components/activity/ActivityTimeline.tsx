@@ -94,7 +94,7 @@ export function ActivityTimeline({
           onClick={() => void history.refetch()}
           className="font-medium text-u-accent hover:underline"
         >
-          Try again
+          {candidatesWording.text("common.tryAgain")}
         </button>
       </div>
     );
@@ -159,9 +159,9 @@ export function ActivityTimeline({
     <div data-activity-root className="flex flex-col">
       <div className="sticky top-0 z-20 -mx-5 flex items-center gap-1.5 border-b border-u-border bg-u-surface px-5 pb-2.5 pt-1">
         <ActivityFilterMenu
-          label="Filter by kind"
-          heading="Show"
-          clearLabel="Show all"
+          label={candidatesWording.text("activityTimeline.filterByKind")}
+          heading={candidatesWording.text("common.show")}
+          clearLabel={candidatesWording.text("activityTimeline.showAll")}
           options={familyOptions}
           selected={families}
           onChange={setFamilies}
@@ -169,9 +169,9 @@ export function ActivityTimeline({
           footnote={candidatesWording.text("activityTimeline.tickSeveralToCombineOr")}
         />
         <ActivityFilterMenu
-          label="Filter by person"
-          heading="Done by"
-          clearLabel="Everyone"
+          label={candidatesWording.text("activityTimeline.filterByPerson")}
+          heading={candidatesWording.text("activityTimeline.doneBy")}
+          clearLabel={candidatesWording.text("activityTimeline.everyone")}
           options={peopleOptions}
           selected={actors}
           onChange={setActors}
@@ -179,9 +179,9 @@ export function ActivityTimeline({
         />
         {!onPosition && (
           <ActivityFilterMenu
-            label="Filter by position"
-            heading="Position"
-            clearLabel="Every position"
+            label={candidatesWording.text("activityTimeline.filterByPosition")}
+            heading={candidatesWording.text("activityTimeline.position")}
+            clearLabel={candidatesWording.text("common.everyPosition")}
             options={positionOptions}
             selected={positions}
             onChange={setPositions}
@@ -189,13 +189,16 @@ export function ActivityTimeline({
           />
         )}
         <span className="ms-auto flex flex-none items-center gap-2 font-mono text-meta text-u-text3">
-          {isFiltering ? `${shown.length} of ${entries.length}` : `${entries.length} ${entries.length === 1 ? "event" : "events"}`}
+          {isFiltering ? candidatesWording.text("activityTimeline.shownCountOfEntriesCount", {
+            shownCount: shown.length,
+            entriesCount: entries.length,
+          }) : candidatesWording.text("activityTimeline.entriesCountEntriesCount", { entriesCount: entries.length })}
           {isFiltering && (
             <button
               type="button"
               onClick={clearFilters}
-              aria-label="Clear filters"
-              title="Clear filters"
+              aria-label={candidatesWording.text("activityTimeline.clearFilters")}
+              title={candidatesWording.text("activityTimeline.clearFilters")}
               className="grid size-6 place-items-center rounded-md border border-u-border bg-u-bg text-u-text2 hover:border-u-border-strong hover:text-u-text"
             >
               <Icon d={ICONS.x} size={12} />
@@ -210,11 +213,11 @@ export function ActivityTimeline({
             ? candidatesWording.text("activityTimeline.nothingMatchesTheseFiltersOn")
             : candidatesWording.text("activityTimeline.nothingMatchesTheseFilters")}
           <button type="button" onClick={clearFilters} className="mt-2 block w-full font-medium text-u-accent hover:underline">
-            Clear filters
+            {candidatesWording.text("activityTimeline.clearFilters")}
           </button>
         </div>
       ) : (
-        <div aria-label="Activity">
+        <div aria-label={candidatesWording.text("common.activity")}>
           {groupByDay(shown).map(([day, lines]) => (
             <section key={day} aria-label={day} className="relative">
               <h3 className="sticky top-[45px] z-10 flex items-baseline gap-2 bg-u-surface/95 pb-2 pt-3 text-note font-semibold text-u-text backdrop-blur-sm">
@@ -223,7 +226,7 @@ export function ActivityTimeline({
                   <span className="font-mono text-meta font-normal text-u-text3">{shortDate(lines[0].occurredAt)}</span>
                 )}
                 <span className="font-mono text-meta font-normal text-u-text3">
-                  · {lines.length} {lines.length === 1 ? "event" : "events"}
+                  · {lines.length} {candidatesWording.text("activityTimeline.linesCount", { linesCount: lines.length })}
                 </span>
               </h3>
               <ol className="relative flex flex-col gap-2 ps-[42px] before:absolute before:start-[15px] before:top-1 before:-bottom-3 before:w-px before:bg-u-border-strong">
@@ -276,7 +279,7 @@ function FamilySummary({ selected, options }: { selected: ReadonlySet<string>; o
     return (
       <>
         <Icon d={ICONS.position} size={14} className="flex-none text-u-text3" />
-        <span className="truncate">All activity</span>
+        <span className="truncate">{candidatesWording.text("activityTimeline.allActivity")}</span>
       </>
     );
   }
@@ -297,7 +300,7 @@ function PositionSummary({ selected, options }: { selected: ReadonlySet<string>;
     <>
       <Icon d={ICONS.briefcase} size={14} className="flex-none text-u-text3" />
       <span className="truncate">
-        {chosen.length === 0 ? "Every position" : chosen[0].label}
+        {chosen.length === 0 ? candidatesWording.text("common.everyPosition") : chosen[0].label}
         {chosen.length > 1 && <span className="opacity-75"> +{chosen.length - 1}</span>}
       </span>
     </>
@@ -317,10 +320,10 @@ function PeopleSummary({
   const faces = (chosen.length > 0 ? chosen : people).slice(0, 2);
   const label =
     chosen.length === 0
-      ? "Everyone"
+      ? candidatesWording.text("activityTimeline.everyone")
       : chosen.length === 1
         ? actorNameOf(chosen[0].actor, executive).split(" ")[0]
-        : `${chosen.length} people`;
+        : candidatesWording.text("activityTimeline.chosenCountPeople", { chosenCount: chosen.length });
   return (
     <>
       <span className="flex flex-none items-center">

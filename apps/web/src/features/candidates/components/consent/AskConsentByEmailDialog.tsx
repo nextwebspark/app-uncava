@@ -44,19 +44,19 @@ export function askConsentPersonOf(record: PersonRecord, now: number = Date.now(
     blocked: askBlockOf(record, now),
     positions: record.positions
       .filter((position) => position.workable && !position.positionArchived)
-      .map((position) => ({ projectId: position.projectId, title: position.positionTitle ?? "Untitled position" })),
+      .map((position) => ({ projectId: position.projectId, title: position.positionTitle ?? candidatesWording.text("common.untitledPosition") })),
   };
 }
 
 function askBlockOf(record: PersonRecord, now: number): string | null {
-  if (record.contacts.emails.length === 0) return "No email on file";
-  if (record.doNotContact) return "Declined: do not contact";
-  if (record.processingRestriction) return "Processing restricted";
+  if (record.contacts.emails.length === 0) return candidatesWording.text("askConsentByEmailDialog.noEmailOnFile");
+  if (record.doNotContact) return candidatesWording.text("askConsentByEmailDialog.declinedDoNotContact");
+  if (record.processingRestriction) return candidatesWording.text("askConsentByEmailDialog.processingRestricted");
   const state = consentStateOf(record.privacy, null, now);
-  if (state.kind === "declined") return "Declined: do not contact";
+  if (state.kind === "declined") return candidatesWording.text("askConsentByEmailDialog.declinedDoNotContact");
   const ends = state.kind === "all" ? state.answer?.endsAt : null;
-  if (ends && Date.parse(ends) - now > ASK_DAYS * DAY_MS) return "Already agreed to all roles";
-  if (state.asked) return `Asked ${formatShortDate(state.asked.at)}, still waiting`;
+  if (ends && Date.parse(ends) - now > ASK_DAYS * DAY_MS) return candidatesWording.text("askConsentByEmailDialog.alreadyAgreedToAllRoles");
+  if (state.asked) return candidatesWording.text("askConsentByEmailDialog.askedStillWaiting", { date: formatShortDate(state.asked.at) });
   return null;
 }
 
@@ -116,7 +116,7 @@ export function AskConsentByEmailDialog({
     onError: (failure) => setError(messageFor(failure)),
   });
 
-  const title = one ? `Ask ${one.fullName} by email` : `Ask ${people.length} people by email`;
+  const title = one ? candidatesWording.text("askConsentByEmailDialog.askFullNameByEmail", { fullName: one.fullName }) : candidatesWording.text("askConsentByEmailDialog.askPeopleCountPeopleByEmail", { peopleCount: people.length });
 
   if (result) {
     const names = new Map(people.map((person) => [person.personId, person.fullName]));
@@ -127,18 +127,21 @@ export function AskConsentByEmailDialog({
         title={title}
         footer={
           <Button size="md" onClick={onClose}>
-            Done
+            {candidatesWording.text("common.done")}
           </Button>
         }
       >
         <div className="flex flex-col gap-2 pb-4 text-body text-u-text2">
           <p className="type-micro-label text-u-text3">
-            {result.sent} asked · {result.skipped.length} skipped
+            {candidatesWording.text("askConsentByEmailDialog.sentAskedSkippedCountSkipped", {
+              sent: result.sent,
+              skippedCount: result.skipped.length,
+            })}
           </p>
-          <ul aria-label="Skipped" className="flex flex-col gap-2">
+          <ul aria-label={candidatesWording.text("askConsentByEmailDialog.skipped")} className="flex flex-col gap-2">
             {result.skipped.map((skip) => (
               <li key={skip.personId} className="flex items-baseline gap-2 text-note">
-                <span className="min-w-0 flex-1 truncate text-u-text2">{names.get(skip.personId) ?? "Someone"}</span>
+                <span className="min-w-0 flex-1 truncate text-u-text2">{names.get(skip.personId) ?? candidatesWording.text("common.someoneOnItsOwn")}</span>
                 <span className="flex-none font-mono text-meta text-u-text3">{consentSkipLabel(skip.reason)}</span>
               </li>
             ))}
@@ -172,10 +175,10 @@ export function AskConsentByEmailDialog({
       footer={
         <>
           <Button variant="secondary" disabled={sending.isPending} onClick={onClose}>
-            Cancel
+            {candidatesWording.text("common.cancel")}
           </Button>
           <Button loading={sending.isPending} disabled={!!blocked} onClick={() => sending.mutate()}>
-            {one ? "Send request" : `Ask ${people.length} ${people.length === 1 ? "person" : "people"}`}
+            {one ? candidatesWording.text("askConsentByEmailDialog.sendRequest") : candidatesWording.text("askConsentByEmailDialog.askPeopleCountPeopleCount", { peopleCount: people.length })}
           </Button>
         </>
       }
@@ -191,9 +194,11 @@ export function AskConsentByEmailDialog({
         </p>
         {one && (
           <label className="flex flex-wrap items-center gap-2.5">
-            <span className="type-micro-label text-u-text3">About</span>
+            <span className="type-micro-label text-u-text3">
+              {candidatesWording.text("askConsentByEmailDialog.about")}
+            </span>
             <Select
-              aria-label="The role the email asks about"
+              aria-label={candidatesWording.text("askConsentByEmailDialog.theRoleTheEmailAsks")}
               density="compact"
               value={projectId}
               onChange={(event) => setProjectId(event.target.value)}
@@ -204,13 +209,18 @@ export function AskConsentByEmailDialog({
                   {position.title}
                 </option>
               ))}
-              <option value={NO_ROLE}>No role named: future roles only</option>
+              <option value={NO_ROLE}>
+                {candidatesWording.text("askConsentByEmailDialog.noRoleNamedFutureRoles")}
+              </option>
             </Select>
           </label>
         )}
-        <div aria-label="Consent request preview" className="rounded-u-card border border-u-border bg-u-raised px-3.5 py-3">
+        <div aria-label={candidatesWording.text("askConsentByEmailDialog.consentRequestPreview")} className="rounded-u-card border border-u-border bg-u-raised px-3.5 py-3">
           <div className="font-mono text-meta text-u-text3">
-            From: {firm.controllerName} via Uncava · Reply-to: {firm.privacyContactEmail}
+            {candidatesWording.text("common.fromControllerNameViaUncavaReply", {
+              controllerName: firm.controllerName ?? "",
+              privacyContactEmail: firm.privacyContactEmail ?? "",
+            })}
           </div>
           <div className="mt-1 text-note font-semibold text-u-text">{preview.subject}</div>
           {preview.opening.map((line) => (
@@ -218,7 +228,9 @@ export function AskConsentByEmailDialog({
               {line}
             </p>
           ))}
-          <p className="mt-2 text-note text-u-text2">What a yes means:</p>
+          <p className="mt-2 text-note text-u-text2">
+            {candidatesWording.text("askConsentByEmailDialog.whatAYesMeans")}
+          </p>
           <ul className="mt-1 list-disc ps-5 text-note text-u-text2">
             {preview.covers.map((cover) => (
               <li key={cover}>{cover}</li>
@@ -238,7 +250,7 @@ export function AskConsentByEmailDialog({
           </div>
           <p className="mt-2 text-note text-u-text3">{preview.close}</p>
           <div className="mt-2 flex flex-wrap gap-2 font-mono text-meta">
-            <span className="text-u-accent">Our privacy notice</span>
+            <span className="text-u-accent">{candidatesWording.text("askConsentByEmailDialog.ourPrivacyNotice")}</span>
             {candidateNoticeUrl && (
               <>
                 <span aria-hidden className="text-u-text3">
@@ -254,7 +266,10 @@ export function AskConsentByEmailDialog({
             role="alert"
             className="rounded-u-card border border-u-offlimits/35 bg-u-offlimits-tint px-3 py-2.5 text-note"
           >
-            {one.fullName} can&apos;t be asked: {blocked.toLowerCase()}.
+            {candidatesWording.text("askConsentByEmailDialog.fullNameCantBeAskedBlocked", {
+              fullName: one.fullName,
+              blocked: blocked.toLowerCase(),
+            })}
           </p>
         )}
         <div className="flex gap-2.5 rounded-u-card border border-u-border bg-u-raised px-3 py-2.5 font-mono text-meta text-u-text2">

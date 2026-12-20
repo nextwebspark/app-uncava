@@ -80,7 +80,7 @@ function CareerPost({ post }: { post: CandidateCareerEntry }) {
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11.5px] text-u-text3">
           {post.period && <span>{post.period}</span>}
           {tenure && <span>· {tenure}</span>}
-          {current && <DetailPill label={candidatesWording.text("careerTimeline.current")} className="bg-u-direct-tint text-u-direct" />}
+          {current && <DetailPill label={candidatesWording.text("common.current")} className="bg-u-direct-tint text-u-direct" />}
         </div>
       )}
     </div>

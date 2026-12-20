@@ -15,10 +15,10 @@ import { formatFull, formatInstantTime } from "../../../../lib/datetime";
 import { candidatesWording } from "../../wording";
 
 const RANGES = [
-  { value: "7", label: "Last 7 days" },
-  { value: "30", label: "Last 30 days" },
-  { value: "365", label: "Last 12 months" },
-  { value: "", label: "All time" },
+  { value: "7", get label() { return candidatesWording.text("activityView.last7Days"); } },
+  { value: "30", get label() { return candidatesWording.text("activityView.last30Days"); } },
+  { value: "365", get label() { return candidatesWording.text("activityView.last12Months"); } },
+  { value: "", get label() { return candidatesWording.text("activityView.allTime"); } },
 ] as const;
 
 type RangeDays = (typeof RANGES)[number]["value"];
@@ -57,23 +57,23 @@ export function ActivityView({ toggle, onOpen }: { toggle: ReactNode; onOpen: (p
         {toggle}
         <GroupChips value={group} onChange={setGroup} />
         <div className="flex flex-wrap items-center gap-2 lg:ms-auto">
-          <PillSelect label="Who" value={actor} onChange={setActor}>
-            <option value="">Everyone</option>
+          <PillSelect label={candidatesWording.text("activityView.who")} value={actor} onChange={setActor}>
+            <option value="">{candidatesWording.text("activityView.everyone")}</option>
             {lookups.staff.map((member) => (
               <option key={member.userId} value={member.userId}>
                 {member.fullName}
               </option>
             ))}
           </PillSelect>
-          <PillSelect label="Position" value={position} onChange={setPosition} className="max-w-[280px]">
-            <option value="">Every position</option>
+          <PillSelect label={candidatesWording.text("activityView.position")} value={position} onChange={setPosition} className="max-w-[280px]">
+            <option value="">{candidatesWording.text("common.everyPosition")}</option>
             {lookups.positions.map((project) => (
               <option key={project.id} value={project.id}>
                 {project.positionTitle}
               </option>
             ))}
           </PillSelect>
-          <PillSelect label="When" value={range} onChange={(value) => setRange(value as RangeDays)}>
+          <PillSelect label={candidatesWording.text("activityView.when")} value={range} onChange={(value) => setRange(value as RangeDays)}>
             {RANGES.map((option) => (
               <option key={option.label} value={option.value}>
                 {option.label}
@@ -94,7 +94,7 @@ export function ActivityView({ toggle, onOpen }: { toggle: ReactNode; onOpen: (p
               {candidatesWording.text("activityView.nothingRecordedForThisFilter")}
             </p>
           ) : (
-            <div role="feed" aria-label="Candidate activity" className="mt-1">
+            <div role="feed" aria-label={candidatesWording.text("activityView.candidateActivity")} className="mt-1">
               {groupByDay(entries).map(([day, lines]) => (
                 <section key={day} aria-label={day}>
                   <h3 className="type-micro-label sticky top-0 z-[1] bg-u-surface py-2 text-u-text3">{day}</h3>
@@ -126,7 +126,7 @@ export function ActivityView({ toggle, onOpen }: { toggle: ReactNode; onOpen: (p
                                   )}
                                 >
                                   {line.detail}
-                                  {line.isEdited && <span className="font-sans"> · Edited</span>}
+                                  {line.isEdited && <span className="font-sans">{` · ${candidatesWording.text("activityView.edited")}`}</span>}
                                 </span>
                               )}
                             </span>
@@ -152,7 +152,7 @@ export function ActivityView({ toggle, onOpen }: { toggle: ReactNode; onOpen: (p
                   className="inline-flex items-center gap-1.5 mt-3 text-note font-medium text-u-accent hover:underline disabled:opacity-60"
                 >
                   {feed.isFetchingNextPage && <Spinner />}
-                  Load older activity
+                  {candidatesWording.text("activityView.loadOlderActivity")}
                 </button>
               )}
             </div>

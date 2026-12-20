@@ -67,7 +67,7 @@ export function DocumentPreviewSheet({
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={`Preview ${document.title}`}
+        aria-label={candidatesWording.text("common.previewTitle", { title: document.title })}
         className="relative flex h-full max-h-[92dvh] w-full max-w-[1020px] animate-fade-up flex-col rounded-[10px] border border-u-border-strong bg-u-surface shadow-u-e3 outline-none"
       >
         <header className="flex flex-none items-center gap-3 border-b border-u-border px-4 py-3">
@@ -78,22 +78,23 @@ export function DocumentPreviewSheet({
             <h2 className="truncate text-[14px] font-semibold text-u-text">{document.title}</h2>
             <p className="truncate font-mono text-[11.5px] text-u-text3">
               v{version.versionNo} · {version.fileName} · {formatBytes(version.sizeBytes)} ·{" "}
-              {version.uploadedByName ?? "Someone"},{" "}
+              {version.uploadedByName ?? candidatesWording.text("common.someoneOnItsOwn")},{" "}
               {formatInstantDateTime(version.uploadedAt)}
             </p>
           </div>
           {document.versions.length > 1 && (
             <Select
               density="compact"
-              aria-label="Version"
+              aria-label={candidatesWording.text("documentPreviewSheet.version")}
               value={version.id}
               onChange={(event) => onTargetChange({ documentId: document.id, versionId: event.target.value })}
               className="hidden w-auto flex-none sm:block"
             >
               {document.versions.map((option, index) => (
                 <option key={option.id} value={option.id}>
-                  Version {option.versionNo}
-                  {index === 0 ? " (current)" : ""}
+                  {index === 0
+                    ? candidatesWording.text("documentPreviewSheet.versionNumberCurrent", { version: option.versionNo })
+                    : candidatesWording.text("documentPreviewSheet.versionNumber", { version: option.versionNo })}
                 </option>
               ))}
             </Select>
@@ -105,11 +106,11 @@ export function DocumentPreviewSheet({
             onClick={() => void documents.download(document, version)}
           >
             <Icon d={ICONS.importInto} size={13} />
-            Download
+            {candidatesWording.text("documentPreviewSheet.download")}
           </Button>
           <button
             type="button"
-            aria-label="Close preview"
+            aria-label={candidatesWording.text("documentPreviewSheet.closePreview")}
             onClick={onClose}
             className="grid flex-none place-items-center rounded-[6px] p-1.5 text-u-text3 hover:bg-u-raised hover:text-u-text"
           >
@@ -123,12 +124,14 @@ export function DocumentPreviewSheet({
           ) : (
             <div className="grid h-full place-items-center p-6 text-center">
               <div>
-                <p className="text-[14px] font-semibold text-u-text">This file can’t be previewed yet</p>
+                <p className="text-[14px] font-semibold text-u-text">
+                  {candidatesWording.text("documentPreviewSheet.thisFileCantBePreviewed")}
+                </p>
                 <p className="mb-3.5 mt-1 font-mono text-[12px] text-u-text3">
                   {candidatesWording.text("documentPreviewSheet.downloadItToReadIt")}
                 </p>
                 <Button type="button" className="mx-auto" onClick={() => void documents.download(document, version)}>
-                  Download
+                  {candidatesWording.text("documentPreviewSheet.download")}
                 </Button>
               </div>
             </div>
@@ -174,11 +177,17 @@ function PreviewBody({
   if (isPdf) {
     // Not sandboxed: Chrome refuses to run its PDF viewer inside a sandboxed frame. The blob is retyped
     // as a PDF above, so whatever the bytes were it can only ever be rendered as one.
-    return <iframe title={`${document.title}, version ${version.versionNo}`} src={url} className="size-full border-0" />;
+    return <iframe title={candidatesWording.text("documentPreviewSheet.titleVersionVersionNo", {
+      title: document.title,
+      versionNo: version.versionNo,
+    })} src={url} className="size-full border-0" />;
   }
   return (
     <div className="grid min-h-full place-items-center p-6">
-      <img src={url} alt={`${document.title}, version ${version.versionNo}`} className="max-w-full rounded-[4px] shadow-u-e3" />
+      <img src={url} alt={candidatesWording.text("documentPreviewSheet.titleVersionVersionNo", {
+        title: document.title,
+        versionNo: version.versionNo,
+      })} className="max-w-full rounded-[4px] shadow-u-e3" />
     </div>
   );
 }

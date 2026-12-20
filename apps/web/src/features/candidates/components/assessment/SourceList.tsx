@@ -1,5 +1,6 @@
 import { formatInstantDate } from "../../../../lib/format";
 import type { EvidenceSource } from "../../api/scorecardTypes";
+import { candidatesWording } from "../../wording";
 
 /** What an AI draft rests on, one chip a source: "Note · Yara Haddad · 16 Sep 2026". */
 export function SourceList({ sources }: { sources: readonly EvidenceSource[] }) {
@@ -7,9 +8,9 @@ export function SourceList({ sources }: { sources: readonly EvidenceSource[] }) 
   return (
     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
       <span aria-hidden="true" className="text-eyebrow text-u-text3">
-        Sources
+        {candidatesWording.text("sourceList.sources")}
       </span>
-      <ul aria-label="Sources" className="contents">
+      <ul aria-label={candidatesWording.text("sourceList.sources")} className="contents">
         {sources.map((source, index) => (
           <li
             key={`${source.kind}-${source.refId ?? index}-${source.label}`}

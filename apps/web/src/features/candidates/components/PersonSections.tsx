@@ -70,7 +70,7 @@ export function DoNotContactStrip({ personId }: { personId: string }) {
       role="note"
       className="mt-3 rounded-[8px] border border-u-offlimits/30 bg-u-offlimits-tint px-3 py-2 text-[12.5px] text-u-text2"
     >
-      <b className="font-semibold text-u-offlimits">{candidatesWording.text("personSections.doNotContact")}</b>
+      <b className="font-semibold text-u-offlimits">{candidatesWording.text("common.doNotContact2")}</b>
       {doNotContact.reason ? ` ${doNotContact.reason}` : ""}
     </p>
   );
@@ -178,7 +178,7 @@ export function PositionNoteComposer({
   presetMeetingId = null,
   presetOutcome = null,
   presetOccurredAt = null,
-  title = candidatesWording.text("personSections.newNote"),
+  title = candidatesWording.text("common.newNote"),
   presentation = "inline",
   onExpandChange,
   onDraftChange,
@@ -283,7 +283,7 @@ export function PositionNoteComposer({
         format="markdown"
         onChange={setDraft}
         teammates={forEveryPosition ? null : team.teammates}
-        ariaLabel={candidatesWording.text("personSections.newNote")}
+        ariaLabel={candidatesWording.text("common.newNote")}
         placeholder={
           chosenOutcome
             ? candidatesWording.text("personSections.optionalWhatWasSaidAnd")
@@ -292,7 +292,7 @@ export function PositionNoteComposer({
               : notePlaceholderOf(kind)
         }
         onSubmit={save}
-        submitLabel={candidatesWording.text("personSections.saveNote")}
+        submitLabel={candidatesWording.text("common.saveNote")}
         canSubmit={canSave}
         expandTitle={title}
         roomy={isDialog}
@@ -334,7 +334,7 @@ export function PositionNoteComposer({
                   loading={saving.isPending && saving.variables}
                   onClick={() => saving.mutate(true)}
                 >
-                  {candidatesWording.text("personSections.saveSetNextAction")}
+                  {candidatesWording.text("common.saveSetNextAction")}
                 </Button>
               )}
               <Button
@@ -344,7 +344,7 @@ export function PositionNoteComposer({
                 loading={saving.isPending && !saving.variables}
                 onClick={() => saving.mutate(false)}
               >
-                {candidatesWording.text("personSections.saveNote")}
+                {candidatesWording.text("common.saveNote")}
               </Button>
             </div>
           </>

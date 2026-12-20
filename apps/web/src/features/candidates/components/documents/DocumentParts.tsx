@@ -1,6 +1,7 @@
 import { cn } from "../../../../lib/cn";
 import type { PersonDocumentCategory } from "../../api/types";
 import { categoryOf, extensionOf } from "../../lib/documents";
+import { candidatesWording } from "../../wording";
 
 const WORD_FILES = new Set(["doc", "docx", "odt", "rtf"]);
 
@@ -20,7 +21,7 @@ export function FileTypeBadge({ fileName, compact = false }: { fileName: string;
             : "bg-u-direct-tint text-u-direct",
       )}
     >
-      {extension || "file"}
+      {extension || candidatesWording.text("documentParts.file")}
     </span>
   );
 }

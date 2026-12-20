@@ -48,8 +48,8 @@ export function SubjectAccessExportDialog({
     <ConfirmDialog
       open
       tone="primary"
-      title={`Export everything held on ${fullName}`}
-      confirmLabel="Download"
+      title={candidatesWording.text("subjectAccessExportDialog.exportEverythingHeldOnFullName", { fullName })}
+      confirmLabel={candidatesWording.text("subjectAccessExportDialog.download")}
       pending={exporting.isPending}
       confirmDisabled={referenceProblemOf(reference, fullName) !== undefined}
       onConfirm={() => exporting.mutate()}
@@ -57,15 +57,18 @@ export function SubjectAccessExportDialog({
     >
       <FormError message={error} />
       <p>{candidatesWording.text("subjectAccessExportDialog.oneZipFileToAnswer")}</p>
-      <span className="type-label mt-1 text-u-text3">What&apos;s in it</span>
-      <ul aria-label="What's in it" className="list-disc space-y-0.5 ps-5">
-        {CONTENTS.map((line) => (
+      <span className="type-label mt-1 text-u-text3">
+        {candidatesWording.text("subjectAccessExportDialog.whatsInIt")}
+      </span>
+      <ul aria-label={candidatesWording.text("subjectAccessExportDialog.whatsInIt")} className="list-disc space-y-0.5 ps-5">
+        {contents().map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
       <p role="note" className="rounded-u-card border border-u-accent/35 bg-u-accent-tint px-3 py-2">
-        <b className="font-semibold text-u-text">Check it before you send it.</b> Notes and call transcripts can
-        mention other people. Remove their details where they are not needed.
+        {candidatesWording.rich("subjectAccessExportDialog.bCheckItBeforeYou", {}, {
+          b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+        })}
       </p>
       <DataRequestFields
         fullName={fullName}
@@ -82,12 +85,12 @@ export function SubjectAccessExportDialog({
   );
 }
 
-const CONTENTS = [
-  "Their profile, contacts and where each one came from",
-  "Every position they are on, with its status, scorecard and tasks",
-  "Notes, including deleted ones not yet purged, and documents",
-  "Emails, meetings, call recordings' transcripts and the timeline",
-  "What the AI proposed about them, and how it works",
+const contents = () => [
+  candidatesWording.text("subjectAccessExportDialog.profileContacts"),
+  candidatesWording.text("subjectAccessExportDialog.positions"),
+  candidatesWording.text("subjectAccessExportDialog.notesDocuments"),
+  candidatesWording.text("subjectAccessExportDialog.emailsMeetings"),
+  candidatesWording.text("subjectAccessExportDialog.aiProposals"),
 ];
 
 /**

@@ -57,7 +57,7 @@ export function RolePicker({
         <span className={cn("min-w-0 flex-1 truncate text-note font-medium", role.closed ? "text-u-text2" : "text-u-text")}>
           {role.title}
         </span>
-        <span className="flex-none font-mono text-meta text-u-text3">{isHeld ? "Already a yes" : role.detail}</span>
+        <span className="flex-none font-mono text-meta text-u-text3">{isHeld ? candidatesWording.text("rolePicker.alreadyAYes") : role.detail}</span>
       </button>
     );
   };
@@ -65,16 +65,15 @@ export function RolePicker({
   return (
     <div
       role="group"
-      aria-label="Roles they agreed to"
+      aria-label={candidatesWording.text("rolePicker.rolesTheyAgreedTo")}
       className="mt-2 grid gap-0.5 rounded-u-card border border-u-border bg-u-raised p-1.5"
     >
       {roles.length > 0 && (
         <div className="flex items-center gap-3 px-2 pt-0.5 pb-1">
           <span className="min-w-0 flex-1 font-mono text-meta text-u-text3">
-            Tick the roles they said yes to ·{" "}
-            <b className="font-semibold text-u-text">
-              {covered} of {roles.length}
-            </b>
+            {candidatesWording.rich("rolePicker.tickTheRolesTheySaid", { covered, rolesCount: roles.length }, {
+              b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+            })}
           </span>
           {tickable.length > 1 && (
             <button
@@ -82,7 +81,7 @@ export function RolePicker({
               onClick={tickAll}
               className="flex-none text-meta font-semibold text-u-accent hover:underline"
             >
-              {allTicked ? "Clear" : "Select all"}
+              {allTicked ? candidatesWording.text("rolePicker.clear") : candidatesWording.text("rolePicker.selectAll")}
             </button>
           )}
         </div>
@@ -90,8 +89,8 @@ export function RolePicker({
       {roles.length >= ROLE_SEARCH_FROM && (
         <input
           type="search"
-          aria-label="Find a role"
-          placeholder="Find a role…"
+          aria-label={candidatesWording.text("rolePicker.findARole")}
+          placeholder={candidatesWording.text("rolePicker.findARole2")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           className="mx-1 mb-1 h-7 rounded-md border border-u-border bg-u-surface px-2 text-note text-u-text placeholder:text-u-text3"
@@ -112,7 +111,9 @@ export function RolePicker({
       {open.map(row)}
       {closed.length > 0 && (
         <>
-          <div className="px-2 pt-2 pb-0.5 type-micro-label text-u-text3">Closed</div>
+          <div className="px-2 pt-2 pb-0.5 type-micro-label text-u-text3">
+            {candidatesWording.text("rolePicker.closed")}
+          </div>
           {closed.map(row)}
         </>
       )}

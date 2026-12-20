@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Icon, ICONS } from "../../../../components/layout/Icon";
 import { ToolbarButton } from "../../../../components/ui/ToolbarButton";
 import { formatNumber } from "../../../../lib/language/format";
+import { candidatesWording } from "../../wording";
 
 /**
  * The People view's strip: the view switch, the search, the Filter button and Columns menu every grid
@@ -41,8 +42,8 @@ export function PeopleToolbar({
         <input
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Search name, title, company or email…"
-          aria-label="Search candidates"
+          placeholder={candidatesWording.text("peopleToolbar.searchNameTitleCompanyOr")}
+          aria-label={candidatesWording.text("peopleToolbar.searchCandidates")}
           className="w-full bg-transparent text-note text-u-text outline-none placeholder:text-u-text3"
         />
       </label>
@@ -51,17 +52,20 @@ export function PeopleToolbar({
         {columns}
         {shown !== null && pool !== null && (
           <span className="text-meta text-u-text3">
-            {formatNumber(shown)} of {formatNumber(pool)} people
+            {candidatesWording.text("peopleToolbar.shownOfPoolPeople", {
+              shown: formatNumber(shown),
+              pool: formatNumber(pool),
+            })}
           </span>
         )}
         {canExportView && (
           <ToolbarButton
             loading={exporting}
-            title="Download everyone matching this view as a CSV — recorded in the audit trail"
+            title={candidatesWording.text("peopleToolbar.downloadEveryoneMatchingThisView")}
             onClick={onExportView}
           >
             <Icon d={ICONS.exportOut} size={14} />
-            Export
+            {candidatesWording.text("peopleToolbar.export")}
           </ToolbarButton>
         )}
       </div>

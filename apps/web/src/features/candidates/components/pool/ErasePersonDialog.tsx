@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Icon, ICONS } from "../../../../components/layout/Icon";
@@ -73,8 +74,8 @@ export function ErasePersonDialog({
   return (
     <ConfirmDialog
       open
-      title={`Delete ${fullName} permanently?`}
-      confirmLabel="Delete permanently"
+      title={candidatesWording.text("erasePersonDialog.deleteFullNamePermanently", { fullName })}
+      confirmLabel={candidatesWording.text("erasePersonDialog.deletePermanently")}
       pending={erasing.isPending}
       confirmDisabled={
         preview.isPending ||
@@ -87,7 +88,7 @@ export function ErasePersonDialog({
     >
       <FormError message={error ?? (preview.isError ? messageFor(preview.error) : null)} />
       <p>{candidatesWording.text("erasePersonDialog.everythingUncavaHoldsAboutThem")}</p>
-      <span className="type-label mt-1 text-u-text3">What goes</span>
+      <span className="type-label mt-1 text-u-text3">{candidatesWording.text("erasePersonDialog.whatGoes")}</span>
       {preview.data && <WhatGoes preview={preview.data} />}
       <p className="text-note text-u-text3">
         {candidatesWording.text("erasePersonDialog.withThemTheirProfileContacts")}
@@ -101,7 +102,7 @@ export function ErasePersonDialog({
         />
         <span className="flex flex-col">
           <span className="text-body font-medium text-u-text">
-            Add to the suppression list so they&apos;re never added again
+            {candidatesWording.text("erasePersonDialog.addToTheSuppressionList")}
           </span>
           <span className="text-note text-u-text3">
             {candidatesWording.text("erasePersonDialog.theirLinkedinProfileAndEmailAddresses")}
@@ -117,9 +118,11 @@ export function ErasePersonDialog({
         onReceivedOnChange={setTypedReceivedOn}
       />
       <p className="mt-1">
-        Type <b className="font-semibold text-u-text">{fullName}</b> to confirm.
+        {candidatesWording.rich("erasePersonDialog.typeBFullNameBTo", { fullName }, {
+          b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+        })}
       </p>
-      <Field label="Full name">
+      <Field label={candidatesWording.text("common.fullName")}>
         <Input value={typed} onChange={(event) => setTyped(event.target.value)} autoComplete="off" autoFocus />
       </Field>
       {isBlocked && (
@@ -129,9 +132,9 @@ export function ErasePersonDialog({
         >
           <Icon d={ICONS.warning} size={14} className="mt-0.5 flex-none text-u-offlimits" />
           <span>
-            <b className="font-semibold text-u-offlimits">An email to this person is sending right now. Try again in a
-            minute.</b>{" "}
-            Nothing was deleted.
+            {candidatesWording.rich("erasePersonDialog.bAnEmailToThis", {}, {
+              b: (chunks) => <b className="font-semibold text-u-offlimits">{chunks}</b>,
+            })}
           </span>
         </div>
       )}
@@ -167,23 +170,25 @@ function ErasureLetterModal({
       open
       onClose={onDone}
       dismissible={false}
-      title={`${fullName} was deleted permanently`}
-      footer={<Button onClick={onDone}>Done</Button>}
+      title={candidatesWording.text("erasePersonDialog.fullNameWasDeletedPermanently", { fullName })}
+      footer={<Button onClick={onDone}>{candidatesWording.text("common.done")}</Button>}
     >
       <div className="flex flex-col gap-3 text-body text-u-text2">
         <p>{candidatesWording.text("erasePersonDialog.sendThemTheConfirmationLetter")}</p>
         <div className="flex gap-2">
           <Button type="button" variant="secondary" size="sm" onClick={handleDownload}>
             <Icon d={ICONS.download} size={14} />
-            Download letter
+            {candidatesWording.text("erasePersonDialog.downloadLetter")}
           </Button>
           <Button type="button" variant="secondary" size="sm" onClick={handleCopy}>
             <Icon d={ICONS.copy} size={14} />
-            Copy as text
+            {candidatesWording.text("erasePersonDialog.copyAsText")}
           </Button>
         </div>
         <p role="note" className="rounded-u-card border border-u-accent/35 bg-u-accent-tint px-3 py-2">
-          <b className="font-semibold text-u-text">Nothing keeps this letter.</b> Save or copy it before you close.
+          {candidatesWording.rich("erasePersonDialog.bNothingKeepsThisLetter", {}, {
+            b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+          })}
         </p>
       </div>
     </Modal>
@@ -191,44 +196,32 @@ function ErasureLetterModal({
 }
 
 function WhatGoes({ preview }: { preview: PersonErasurePreview }) {
-  const lines: Array<{ key: string; icon: string; count: number; label: string }> = [
-    { key: "positions", icon: ICONS.position, count: preview.positions, label: plural(preview.positions, "position", "positions") },
-    { key: "notes", icon: ICONS.noteBubble, count: preview.notes, label: plural(preview.notes, "note", "notes") },
+  const bold = { b: (chunks: ReactNode[]) => <b className="font-semibold text-u-text">{chunks}</b> };
+  const lines: Array<{ key: string; icon: string; content: ReactNode }> = [
+    { key: "positions", icon: ICONS.position, content: candidatesWording.rich("erasePersonDialog.positionsGone", { count: preview.positions }, bold) },
+    { key: "notes", icon: ICONS.noteBubble, content: candidatesWording.rich("erasePersonDialog.notesGone", { count: preview.notes }, bold) },
     {
       key: "documents",
       icon: ICONS.fileText,
-      count: preview.documents,
-      label: `${plural(preview.documents, "document", "documents")} (${preview.files} ${plural(preview.files, "file", "files")})`,
+      content: candidatesWording.rich("erasePersonDialog.documentsGone", { count: preview.documents, files: preview.files }, bold),
     },
     {
       key: "emails",
       icon: ICONS.mail,
-      count: preview.emails,
-      label: `${plural(preview.emails, "email", "emails")} and ${preview.outreachRuns} outreach ${plural(preview.outreachRuns, "run", "runs")}`,
+      content: candidatesWording.rich("erasePersonDialog.emailsGone", { count: preview.emails, runs: preview.outreachRuns }, bold),
     },
-    { key: "meetings", icon: ICONS.calendar, count: preview.meetings, label: plural(preview.meetings, "meeting", "meetings") },
-    {
-      key: "recordings",
-      icon: ICONS.mic,
-      count: preview.recordings,
-      label: plural(preview.recordings, "call recording", "call recordings"),
-    },
-    { key: "tasks", icon: ICONS.checklist, count: preview.tasks, label: plural(preview.tasks, "task", "tasks") },
+    { key: "meetings", icon: ICONS.calendar, content: candidatesWording.rich("erasePersonDialog.meetingsGone", { count: preview.meetings }, bold) },
+    { key: "recordings", icon: ICONS.mic, content: candidatesWording.rich("erasePersonDialog.recordingsGone", { count: preview.recordings }, bold) },
+    { key: "tasks", icon: ICONS.checklist, content: candidatesWording.rich("erasePersonDialog.tasksGone", { count: preview.tasks }, bold) },
   ];
   return (
-    <ul aria-label="What goes" className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+    <ul aria-label={candidatesWording.text("erasePersonDialog.whatGoes")} className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
       {lines.map((line) => (
         <li key={line.key} className="flex items-center gap-2 rounded-u-control bg-u-raised px-2.5 py-1.5 text-note">
           <Icon d={line.icon} size={13} className="flex-none text-u-text3" />
-          <span>
-            <b className="font-semibold text-u-text">{line.count}</b> {line.label}
-          </span>
+          <span>{line.content}</span>
         </li>
       ))}
     </ul>
   );
-}
-
-function plural(count: number, one: string, many: string): string {
-  return count === 1 ? one : many;
 }

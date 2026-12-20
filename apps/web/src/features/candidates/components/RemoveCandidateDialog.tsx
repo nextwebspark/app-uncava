@@ -85,7 +85,7 @@ function RemoveCandidateConfirmation({
 
       <div className="mt-5 flex justify-end gap-2">
         <Button variant="secondary" onClick={onCancel} disabled={removing}>
-          {candidatesWording.text("removeCandidateDialog.cancel")}
+          {candidatesWording.text("common.cancel")}
         </Button>
         <Button
           variant="primary"

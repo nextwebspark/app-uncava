@@ -35,15 +35,15 @@ export function PersonProfileTab({
     ? (countries.find((country) => country.code === person.nationality)?.name ?? person.nationality)
     : null;
   const background = [person.seniority, nationality, candidateGenderLabel(person.gender),
-    person.yearsExperience != null ? `${person.yearsExperience} years` : null].filter(Boolean);
+    person.yearsExperience != null ? candidatesWording.text("personProfileTab.years", { years: person.yearsExperience }) : null].filter(Boolean);
   const current = person.career[0];
 
   return (
     <div className="flex flex-col gap-1">
       <CollapsibleSection
         {...fold("summary")}
-        title="Summary"
-        summary={person.summary ? truncate(person.summary, 90) : "Not written yet"}
+        title={candidatesWording.text("common.summary")}
+        summary={person.summary ? truncate(person.summary, 90) : candidatesWording.text("personProfileTab.notWrittenYet")}
       >
         <div className="pb-3">
           <ClampedText
@@ -54,7 +54,7 @@ export function PersonProfileTab({
       </CollapsibleSection>
       <CollapsibleSection
         {...fold("experience")}
-        title="Experience"
+        title={candidatesWording.text("common.experience")}
         count={person.career.length > 0 ? person.career.length : undefined}
         summary={current ? [current.title, current.company].filter(Boolean).join(" at ") : null}
       >
@@ -65,22 +65,22 @@ export function PersonProfileTab({
       <ResearchedProfileSections details={person.research} fold={fold} />
       <CollapsibleSection
         {...fold("background")}
-        title="Background"
-        summary={background.length > 0 ? background.join(" · ") : "Nothing on file"}
+        title={candidatesWording.text("common.background")}
+        summary={background.length > 0 ? background.join(" · ") : candidatesWording.text("personProfileTab.nothingOnFile")}
       >
         <div className="pb-3">
           <DetailGrid>
-            <DetailTile label="Seniority" value={person.seniority} />
+            <DetailTile label={candidatesWording.text("common.seniority")} value={person.seniority} />
             <DetailTile
-              label="Local national"
+              label={candidatesWording.text("common.localNational")}
               value={localNationalLabel(person.localNational)}
               emptyLabel={localNationalUnsetLabel()}
             />
-            <DetailTile label="Nationality" value={nationality} emptyLabel="Not recorded" />
-            <DetailTile label="Gender" value={candidateGenderLabel(person.gender)} emptyLabel="Not recorded" />
+            <DetailTile label={candidatesWording.text("common.nationality")} value={nationality} emptyLabel={candidatesWording.text("common.notRecorded")} />
+            <DetailTile label={candidatesWording.text("common.gender")} value={candidateGenderLabel(person.gender)} emptyLabel={candidatesWording.text("common.notRecorded")} />
             <DetailTile
-              label="Experience"
-              value={person.yearsExperience != null ? `${person.yearsExperience} years` : null}
+              label={candidatesWording.text("common.experience")}
+              value={person.yearsExperience != null ? candidatesWording.text("personProfileTab.years", { years: person.yearsExperience }) : null}
             />
           </DetailGrid>
           <BackgroundStaffNote className="mt-3" />
@@ -88,8 +88,8 @@ export function PersonProfileTab({
       </CollapsibleSection>
       <CollapsibleSection
         {...fold("compensation")}
-        title="Compensation"
-        summary={compensationFoldSummary(person.compensation) ?? "Nothing on file"}
+        title={candidatesWording.text("common.compensation")}
+        summary={compensationFoldSummary(person.compensation) ?? candidatesWording.text("personProfileTab.nothingOnFile")}
       >
         <div className="pb-3">
           <CompensationSummary compensation={person.compensation} />
@@ -97,8 +97,11 @@ export function PersonProfileTab({
       </CollapsibleSection>
 
       <p className="mt-3 font-mono text-[11px] text-u-text3">
-        Added to the candidates {formatInstantDate(person.addedAt)} by {person.addedByName ?? "someone"} ·{" "}
-        {CANDIDATE_SOURCE_STYLES[person.source]?.label ?? person.source}
+        {candidatesWording.text("personProfileTab.addedToTheCandidatesInstantDate", {
+          instantDate: formatInstantDate(person.addedAt),
+          addedByName: person.addedByName ?? candidatesWording.text("personProfileTab.someone"),
+          label: CANDIDATE_SOURCE_STYLES[person.source]?.label ?? person.source,
+        })}
       </p>
     </div>
   );

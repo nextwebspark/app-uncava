@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { Icon, ICONS } from "../../../../components/layout/Icon";
 import { cn } from "../../../../lib/cn";
 import { useEscapeKey } from "../../../../lib/useEscapeKey";
+import { candidatesWording } from "../../wording";
 
 export interface FilterMenuOption {
   key: string;
@@ -78,10 +79,10 @@ export function ActivityFilterMenu({
     return (
       <span
         className="inline-flex h-[30px] min-w-0 items-center gap-1.5 rounded-lg border border-u-border px-2 text-body text-u-text2"
-        title={only ? `Only ${only.label} so far` : undefined}
+        title={only ? candidatesWording.text("activityFilterMenu.onlyLabelSoFar", { label: only.label }) : undefined}
       >
         {only?.visual}
-        <span className="truncate">{only?.label ?? "Nothing yet"}</span>
+        <span className="truncate">{only?.label ?? candidatesWording.text("activityFilterMenu.nothingYet")}</span>
       </span>
     );
   }
@@ -189,10 +190,10 @@ export function ActivityFilterMenu({
                   <button
                     type="button"
                     onClick={() => onChange(new Set([option.key]))}
-                    aria-label={`Only ${option.label}`}
+                    aria-label={candidatesWording.text("activityFilterMenu.onlyLabel", { label: option.label })}
                     className="absolute end-2 top-1/2 hidden -translate-y-1/2 rounded-md px-1.5 py-0.5 text-note font-medium text-u-accent hover:bg-u-accent-tint group-hover:block focus-visible:block"
                   >
-                    Only
+                    {candidatesWording.text("activityFilterMenu.only")}
                   </button>
                 )}
               </div>

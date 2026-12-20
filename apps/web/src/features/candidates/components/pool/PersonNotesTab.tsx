@@ -93,12 +93,12 @@ export function PersonNotesTab({
           format="markdown"
           onChange={setDraft}
           teammates={about ? team.teammates : null}
-          ariaLabel="New note"
+          ariaLabel={candidatesWording.text("common.newNote")}
           placeholder={notePlaceholderOf(PLAIN_NOTE_KIND)}
           onSubmit={save}
-          submitLabel="Save note"
+          submitLabel={candidatesWording.text("common.saveNote")}
           canSubmit={canSave}
-          expandTitle="New note"
+          expandTitle={candidatesWording.text("common.newNote")}
           footer={
             <>
               {tooLong && (
@@ -108,15 +108,15 @@ export function PersonNotesTab({
               )}
               <div className="flex items-center gap-2">
                 <Select
-                  aria-label="Position this note is about"
+                  aria-label={candidatesWording.text("personNotesTab.positionThisNoteIsAbout")}
                   value={about}
                   onChange={(event) => changeAbout(event.target.value)}
                   className="w-auto min-w-0 flex-1 py-1 text-[12.5px]"
                 >
-                  <option value="">No position — about the person</option>
+                  <option value="">{candidatesWording.text("personNotesTab.noPositionAboutThePerson")}</option>
                   {person.positions.map((position) => (
                     <option key={position.projectId} value={position.projectId}>
-                      {position.positionTitle ?? "A position"}
+                      {position.positionTitle ?? candidatesWording.text("common.aPosition")}
                     </option>
                   ))}
                 </Select>
@@ -128,7 +128,7 @@ export function PersonNotesTab({
                     loading={saving.isPending && saving.variables.nextActionOn !== null}
                     onClick={() => saving.mutate({ nextActionOn: mapping })}
                   >
-                    Save & set next action
+                    {candidatesWording.text("common.saveSetNextAction")}
                   </Button>
                 )}
                 <Button
@@ -137,7 +137,7 @@ export function PersonNotesTab({
                   loading={saving.isPending && saving.variables.nextActionOn === null}
                   onClick={() => saving.mutate({ nextActionOn: null })}
                 >
-                  Save note
+                  {candidatesWording.text("common.saveNote")}
                 </Button>
               </div>
             </>
@@ -159,8 +159,10 @@ export function PersonNotesTab({
         </ul>
       )}
       {contactLog.length > 0 && (
-        <section aria-label="Calls, meetings and messages" className="flex flex-col gap-2 border-t border-u-border pt-3">
-          <h3 className="type-micro-label text-u-text3">Calls, meetings and messages</h3>
+        <section aria-label={candidatesWording.text("personNotesTab.callsMeetingsAndMessages")} className="flex flex-col gap-2 border-t border-u-border pt-3">
+          <h3 className="type-micro-label text-u-text3">
+            {candidatesWording.text("personNotesTab.callsMeetingsAndMessages")}
+          </h3>
           <ul className="flex flex-col gap-2">
             {contactLog.map((note) => (
               <PoolNoteCard key={note.id} personId={person.personId} note={note} flashAt={flashOf(focus, note)} />

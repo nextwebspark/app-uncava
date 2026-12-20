@@ -34,8 +34,8 @@ export function RecordObjectionDialog({
   return (
     <ConfirmDialog
       open
-      title={`Mark ${person.fullName} do not contact?`}
-      confirmLabel="Mark do not contact"
+      title={candidatesWording.text("recordObjectionDialog.markFullNameDoNotContact", { fullName: person.fullName })}
+      confirmLabel={candidatesWording.text("recordObjectionDialog.markDoNotContact")}
       pending={recording.isPending}
       onConfirm={() => recording.mutate()}
       onClose={onClose}

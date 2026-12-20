@@ -477,7 +477,7 @@ export function emailCopyBlockOf(record: PersonRecord, firmReadyForNotices: bool
   if (!firmReadyForNotices) return copyNeedsFirmDetails();
   if (record.contacts.emails.length === 0) return candidatesWording.text("common.noEmailOnFile");
   if (record.doNotContact) return candidatesWording.text("candidateProfile.doNotContactIsSet");
-  if (record.processingRestriction) return candidatesWording.text("candidatePrivacy.processingRestricted");
+  if (record.processingRestriction) return candidatesWording.text("common.processingRestricted");
   return null;
 }
 

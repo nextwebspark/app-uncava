@@ -93,7 +93,7 @@ export function RecordActionRow({
                 onClick={onAddToSequence}
               >
                 <Icon d={ICONS.outreach} size={13} />
-                {candidatesWording.text("recordActionRow.sequence")}
+                {candidatesWording.text("common.sequence")}
               </Button>
             </span>
           )}

@@ -39,8 +39,8 @@ export function MarkNotifiedDialog({
     <ConfirmDialog
       open
       tone="primary"
-      title={`Mark ${person.fullName} as notified`}
-      confirmLabel="Mark as notified"
+      title={candidatesWording.text("markNotifiedDialog.markFullNameAsNotified", { fullName: person.fullName })}
+      confirmLabel={candidatesWording.text("markNotifiedDialog.markAsNotified")}
       pending={marking.isPending}
       confirmDisabled={!day || day > today}
       onConfirm={() => marking.mutate()}
@@ -48,7 +48,7 @@ export function MarkNotifiedDialog({
     >
       <FormError message={error} />
       <p>{candidatesWording.text("markNotifiedDialog.useThisWhenYouTold")}</p>
-      <Field label="When" hint={candidatesWording.text("markNotifiedDialog.todayOrEarlierKeptOn")}>
+      <Field label={candidatesWording.text("markNotifiedDialog.when")} hint={candidatesWording.text("markNotifiedDialog.todayOrEarlierKeptOn")}>
         <DateInput value={day} max={today} onChange={setDay} />
       </Field>
     </ConfirmDialog>

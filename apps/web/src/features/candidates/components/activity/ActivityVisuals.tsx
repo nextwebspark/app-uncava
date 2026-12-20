@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { PersonTimelineEntry } from "../../api/types";
 import { iconOf, noteKindOfEntry, type ActivityActor, type ActivityExecutive } from "../../lib/activityPresentation";
 import { NoteKindMark } from "../NoteKindMark";
+import { candidatesWording } from "../../wording";
 
 
 type TileSize = "dot" | "tile" | "head";
@@ -69,7 +70,7 @@ export function ActorFace({
   if (actor.kind === "automation") {
     return (
       <span
-        title={title ?? "Automation"}
+        title={title ?? candidatesWording.text("activityVisuals.automation")}
         className={cn("inline-grid flex-none place-items-center", box)}
       >
         {/* A pixel height: a percentage of a grid cell sized by its content never resolves, and the mark drew at full size. */}
@@ -79,7 +80,7 @@ export function ActorFace({
   }
   return (
     <span
-      title={title ?? "Someone"}
+      title={title ?? candidatesWording.text("common.someoneOnItsOwn")}
       className={cn("inline-grid flex-none place-items-center rounded-full border border-dashed border-u-border-strong bg-u-sunken text-eyebrow font-semibold text-u-text3", box)}
     >
       ?

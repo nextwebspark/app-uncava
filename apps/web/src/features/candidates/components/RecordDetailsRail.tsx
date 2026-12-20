@@ -175,9 +175,9 @@ export function RecordDetailsRail({
           {[
             canWrite && person?.addedByName
               ? candidatesWording.text("recordDetailsRail.addedOnBy", { date: formatInstantDate(candidate.addedAt), name: person.addedByName })
-              : candidatesWording.text("candidateProfile.addedOn", { date: formatInstantDate(candidate.addedAt) }),
+              : candidatesWording.text("common.addedOn", { date: formatInstantDate(candidate.addedAt) }),
             CANDIDATE_SOURCE_STYLES[candidate.source]?.label,
-            candidate.enrichedAt && candidatesWording.text("candidateProfile.researchedOn", { date: formatInstantDate(candidate.enrichedAt) }),
+            candidate.enrichedAt && candidatesWording.text("common.researchedOn", { date: formatInstantDate(candidate.enrichedAt) }),
           ]
             .filter(Boolean)
             .join(" · ")}

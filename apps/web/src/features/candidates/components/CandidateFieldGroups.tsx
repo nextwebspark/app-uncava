@@ -86,7 +86,7 @@ export function IdentityFields<TTransformed>({
 }) {
   return (
     <>
-      <Field label={candidatesWording.text("candidateFieldGroups.fullName")} error={errors.fullName?.message}>
+      <Field label={candidatesWording.text("common.fullName")} error={errors.fullName?.message}>
         <Input
           {...register("fullName")}
           autoFocus={autoFocus}

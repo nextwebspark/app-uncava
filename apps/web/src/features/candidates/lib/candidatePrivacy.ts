@@ -26,7 +26,7 @@ const SKIPS: Record<PrivacyNoticeSkipReason, string> = {
   get no_email() { return candidatesWording.text("common.noEmailOnFile"); },
   get do_not_contact() { return candidatesWording.text("common.doNotContact"); },
   get suppressed() { return candidatesWording.text("candidatePrivacy.onTheSuppressionList"); },
-  get processing_restricted() { return candidatesWording.text("candidatePrivacy.processingRestricted"); },
+  get processing_restricted() { return candidatesWording.text("common.processingRestricted"); },
   get recently_notified() { return candidatesWording.text("candidatePrivacy.sentOneInTheLast"); },
   get daily_cap() { return candidatesWording.text("candidatePrivacy.todaysNoticesAreUsedUp"); },
 };

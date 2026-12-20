@@ -74,7 +74,7 @@ export function ActivityCard({
   const note = preview?.type === "note" && entry.details.noteId ? notes?.get(entry.details.noteId) : undefined;
   const taskState = entry.details.taskId ? taskStates?.get(entry.details.taskId) : undefined;
   const aside = preview ? null : asideOf(entry);
-  const position = showsPosition && entry.projectId ? (entry.projectTitle ?? "A position") : null;
+  const position = showsPosition && entry.projectId ? (entry.projectTitle ?? candidatesWording.text("common.aPosition")) : null;
   const noteEdit = latestEditOf(note, preview);
   const proofNoteId = entry.kind === "CONSENT_ANSWERED" ? entry.details.noteId : undefined;
   return (
@@ -83,7 +83,19 @@ export function ActivityCard({
       <button
         type="button"
         onClick={() => onOpen(entry)}
-        aria-label={`${name} ${verbOf(entry)}${aside ? `, ${aside}` : ""}${noteEdit ? ", edited" : ""}, ${fullDateTime(entry.occurredAt)}. Open details`}
+        aria-label={noteEdit
+          ? candidatesWording.text("activityItems.nameVerbValueEditedFullDateTime", {
+            name,
+            verb: verbOf(entry),
+            value: aside ? `, ${aside}` : "",
+            fullDateTime: fullDateTime(entry.occurredAt),
+          })
+          : candidatesWording.text("activityItems.nameVerbValueFullDateTimeOpen", {
+            name,
+            verb: verbOf(entry),
+            value: aside ? `, ${aside}` : "",
+            fullDateTime: fullDateTime(entry.occurredAt),
+          })}
         className={cn(CARD, isOrigin(entry) ? "border-dashed border-u-border-strong" : "border-u-border")}
       >
         <WhoAndWhen entry={entry} executive={executive} now={now} />
@@ -135,7 +147,12 @@ function FoldLine({ entry, executive, onOpen }: Pick<ItemProps, "entry" | "execu
       <button
         type="button"
         onClick={() => onOpen(entry)}
-        aria-label={`${name} ${verbOf(entry)}${aside ? `, ${aside}` : ""}, ${fullDateTime(entry.occurredAt)}. Open details`}
+        aria-label={candidatesWording.text("activityItems.nameVerbValueFullDateTimeOpen", {
+          name,
+          verb: verbOf(entry),
+          value: aside ? `, ${aside}` : "",
+          fullDateTime: fullDateTime(entry.occurredAt),
+        })}
         className="flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-start transition hover:bg-u-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-u-accent-ring"
       >
         <EntryKindTile entry={entry} size="dot" />
@@ -170,26 +187,32 @@ export function ActivityFold({
         <button
           type="button"
           aria-expanded={isOpen}
-          aria-label={`${name} made ${entries.length} changes, ${span}`}
+          aria-label={candidatesWording.text("activityItems.nameMadeEntriesCountChangesSpan", {
+            name,
+            entriesCount: entries.length,
+            span,
+          })}
           onClick={onToggle}
           className="flex w-full min-w-0 flex-col gap-2 rounded-xl px-3 py-2.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-u-accent-ring"
         >
           <span className="flex min-w-0 items-center gap-2">
             <ActorFace actor={actor} executive={rest.executive} size="sm" title={name} />
             <span className="min-w-0 flex-1 text-body text-u-text2">
-              <span className="font-semibold text-u-text">{name}</span> made {entries.length} changes
+              {candidatesWording.rich("activityItems.spanNameSpanMadeEntriesCount", { name, entriesCount: entries.length }, {
+                span: (chunks) => <span className="font-semibold text-u-text">{chunks}</span>,
+              })}
             </span>
             <time dateTime={first.occurredAt} title={fullDateTime(first.occurredAt)} className="flex-none font-mono text-meta text-u-text3">
               {span}
             </time>
           </span>
           <span className="flex items-center gap-1.5 ps-8 text-note text-u-text3">
-            {isOpen ? "Hide changes" : summaryOf(entries)}
+            {isOpen ? candidatesWording.text("activityItems.hideChanges") : summaryOf(entries)}
             <Icon d={ICONS.chevronDown} size={14} className={cn("flex-none transition-transform", isOpen && "rotate-180")} />
           </span>
         </button>
         {isOpen && (
-          <ul className="mx-2 mb-2 flex flex-col border-t border-u-border pt-1.5" aria-label={`${name}'s ${entries.length} changes`}>
+          <ul className="mx-2 mb-2 flex flex-col border-t border-u-border pt-1.5" aria-label={candidatesWording.text("activityItems.nameSEntriesCountChanges", { name, entriesCount: entries.length })}>
             {entries.map((entry) => (
               <FoldLine key={entry.id} entry={entry} executive={rest.executive} onOpen={rest.onOpen} />
             ))}
@@ -204,7 +227,7 @@ export function ActivityFold({
 function summaryOf(entries: readonly PersonTimelineEntry[]): string {
   const verbs = [...new Set([...entries].reverse().map((entry) => verbOf(entry)))];
   const named = verbs.slice(0, 2).join(", ");
-  const sentence = verbs.length > 2 ? `${named} and ${verbs.length - 2} more` : named;
+  const sentence = verbs.length > 2 ? candidatesWording.text("activityItems.namedAndVerbsCountMore", { named, verbsCount: verbs.length - 2 }) : named;
   return sentence.charAt(0).toUpperCase() + sentence.slice(1);
 }
 
@@ -264,7 +287,9 @@ function NoteQuickView({
           <NoteText body={note.body} format={note.format} className="text-body" />
         </span>
       )}
-      {isCut && <span className="text-note font-medium text-u-accent">Read the whole note</span>}
+      {isCut && <span className="text-note font-medium text-u-accent">
+        {candidatesWording.text("activityItems.readTheWholeNote")}
+      </span>}
       <NoteChips aboutThePerson={aboutThePerson} edited={edited} />
     </span>
   );
@@ -290,7 +315,11 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
           {preview.from && <Icon d={ICONS.arrowRight} size={13} className="text-u-text3" />}
           <StatusPill label={preview.to} isCurrent leftProcess={preview.leftProcess} />
           {preview.cause && <span>{preview.cause}</span>}
-          {preview.reason && <span>Why: {preview.reason}</span>}
+          {preview.reason && <span>
+            {candidatesWording.text("activityItems.whyReason", {
+              reason: preview.reason,
+            })}
+          </span>}
         </span>
       );
     case "changes":
@@ -299,7 +328,11 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
           {preview.changes.map((change) => (
             <ChangeLine key={change.field} change={change} />
           ))}
-          {preview.hidden > 0 && <span className="text-note text-u-text3">+{preview.hidden} more</span>}
+          {preview.hidden > 0 && <span className="text-note text-u-text3">
+            {candidatesWording.text("common.hiddenMore", {
+              hidden: preview.hidden,
+            })}
+          </span>}
         </span>
       );
     case "fields":
@@ -320,7 +353,7 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
           <Icon d={ICONS.file} size={16} className="flex-none text-u-offlimits" />
           <span className="min-w-0">
             <span className="block truncate text-body font-medium text-u-text">
-              {preview.title ?? `A ${preview.noun} that has since been deleted`}
+              {preview.title ?? candidatesWording.text("activityItems.aNounThatHasSince", { noun: preview.noun })}
             </span>
             <span className="block text-meta text-u-text3">
               {preview.noun.charAt(0).toUpperCase() + preview.noun.slice(1)}
@@ -336,7 +369,11 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
         <span className="flex flex-col gap-1 text-note text-u-text3">
           {preview.door && <span>{preview.door}</span>}
           {preview.mapped && <span>{candidatesWording.text("activityItems.alreadyInYourCandidatesSo")}</span>}
-          {preview.reason && <span>Why: {preview.reason}</span>}
+          {preview.reason && <span>
+            {candidatesWording.text("activityItems.whyReason", {
+              reason: preview.reason,
+            })}
+          </span>}
         </span>
       );
     case "assessment":
@@ -344,19 +381,23 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
   }
 }
 
-const TASK_STATE_WORDS: Record<TaskState, string | null> = { open: null, done: "Done", cancelled: "Cancelled" };
+const TASK_STATE_WORDS: Record<TaskState, string | null> = {
+  open: null,
+  get done() { return candidatesWording.text("common.done"); },
+  get cancelled() { return candidatesWording.text("activityItems.cancelled"); },
+};
 
 function TaskPreview({ preview, state }: { preview: Extract<ActivityPreview, { type: "task" }>; state: TaskState }) {
   const meta = [
     TASK_STATE_WORDS[state],
-    shortDateTime(preview.dueAt) && `Due ${shortDateTime(preview.dueAt)}`,
-    preview.assignee && `Assigned to ${preview.assignee}`,
+    shortDateTime(preview.dueAt) && candidatesWording.text("activityItems.dueOn", { when: shortDateTime(preview.dueAt) }),
+    preview.assignee && candidatesWording.text("activityItems.assignedTo", { name: preview.assignee }),
   ].filter(Boolean);
   return (
     <span className="flex items-center gap-2 text-body">
       <span
         role="img"
-        aria-label={TASK_STATE_WORDS[state] ?? "Open"}
+        aria-label={TASK_STATE_WORDS[state] ?? candidatesWording.text("activityItems.open")}
         className={cn(
           "grid size-[15px] flex-none place-items-center rounded-sm border-[1.5px]",
           state === "done" && "border-u-direct bg-u-direct text-u-surface",
@@ -391,10 +432,14 @@ function MeetingPreview({ preview }: { preview: Extract<ActivityPreview, { type:
       )}
       <span className="min-w-0 text-body">
         <span className={cn("block", preview.cancelled ? "text-u-text3 line-through" : "text-u-text")}>
-          {shortDateTime(preview.startsAt) ?? "A call"}
+          {shortDateTime(preview.startsAt) ?? candidatesWording.text("activityItems.aCall")}
         </span>
         {preview.previousStartsAt && (
-          <span className="block text-note text-u-text3">Was {shortDateTime(preview.previousStartsAt)}</span>
+          <span className="block text-note text-u-text3">
+            {candidatesWording.text("activityItems.wasShortDateTime", {
+              shortDateTime: shortDateTime(preview.previousStartsAt),
+            })}
+          </span>
         )}
       </span>
     </span>
@@ -405,7 +450,9 @@ export function ChangeLine({ change }: { change: FieldChange }) {
   if (change.from === null && change.to === null) {
     return (
       <span className="text-note text-u-text2">
-        <span className="text-u-text3">{fieldLabel(change.field)}</span> edited
+        {candidatesWording.rich("activityItems.spanFieldLabelSpanEdited", { fieldLabel: fieldLabel(change.field) }, {
+          span: (chunks) => <span className="text-u-text3">{chunks}</span>,
+        })}
       </span>
     );
   }
@@ -414,8 +461,8 @@ export function ChangeLine({ change }: { change: FieldChange }) {
       <span className="truncate text-u-text3">{fieldLabel(change.field)}</span>
       <span className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
         <span className="truncate text-u-text3 line-through decoration-u-offlimits">{change.from ?? "—"}</span>
-        <span className="text-u-text3" aria-label="changed to">→</span>
-        <span className="truncate font-medium text-u-text">{change.to ?? "Cleared"}</span>
+        <span className="text-u-text3" aria-label={candidatesWording.text("activityItems.changedTo")}>→</span>
+        <span className="truncate font-medium text-u-text">{change.to ?? candidatesWording.text("activityItems.cleared")}</span>
       </span>
     </span>
   );
@@ -453,9 +500,14 @@ function NoteChips({ aboutThePerson, edited }: { aboutThePerson: boolean; edited
   return (
     <span className="flex flex-wrap gap-1.5">
       {edited && (
-        <Chip title={`Edited by ${edited.byName ?? "someone"} · ${fullDateTime(edited.at)}`}>Edited</Chip>
+        <Chip title={candidatesWording.text("activityItems.editedByByNameFullDateTime", {
+          byName: edited.byName ?? candidatesWording.text("activityItems.someone"),
+          fullDateTime: fullDateTime(edited.at),
+        })}>
+          {candidatesWording.text("activityItems.edited")}
+        </Chip>
       )}
-      {aboutThePerson && <Chip>About the person · every position</Chip>}
+      {aboutThePerson && <Chip>{candidatesWording.text("common.aboutThePersonEveryPosition2")}</Chip>}
     </span>
   );
 }
