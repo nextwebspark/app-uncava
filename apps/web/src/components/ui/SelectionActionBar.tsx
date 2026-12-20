@@ -52,7 +52,7 @@ export function SelectionActionBar({
         <button
           type="button"
           onClick={onClear}
-          aria-label={uiWording.text("dataGrid.clearSelection")}
+          aria-label={uiWording.text("common.clearSelection")}
           title={uiWording.text("selectionActionBar.clearSelectionEsc")}
           className="grid size-8 flex-none place-items-center rounded-[6px] text-u-text3 transition hover:bg-u-raised hover:text-u-text"
         >

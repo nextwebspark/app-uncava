@@ -8,12 +8,6 @@ import { sharedWording } from "./shared/wording";
 
 export type NoticeUnit = "DAYS" | "WEEKS" | "MONTHS";
 
-export const NOTICE_UNIT_LABELS: Record<NoticeUnit, string> = {
-  get MONTHS() { return sharedWording.text("noticePeriod.months"); },
-  get WEEKS() { return sharedWording.text("noticePeriod.weeks"); },
-  get DAYS() { return sharedWording.text("noticePeriod.days"); },
-};
-
 /** @untranslated The candidate contract's stored value, with the brief's own count of months. */
 export const NOTICE_PERIODS: { value: string; months: number }[] = [
   { value: "None", months: 0 },

@@ -854,7 +854,7 @@ function HeaderMenu<TData extends RowData>({
                     <button
                       type="button"
                       onClick={() => filter.onChange([])}
-                      aria-label={uiWording.text("dataGrid.clearSelection")}
+                      aria-label={uiWording.text("common.clearSelection")}
                       className="rounded px-1 font-sans text-[11px] font-medium text-u-accent hover:bg-u-raised"
                     >
                       {uiWording.text("dataGrid.clear")}

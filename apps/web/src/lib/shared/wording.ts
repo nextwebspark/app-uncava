@@ -60,9 +60,6 @@ export const sharedWording = defineWording(
     "format.overdueInstantDate": { kind: "control", area: "Format", text: "Overdue · {instantDate}" },
     "format.todayClock": { kind: "control", area: "Format", text: "Today · {clock}" },
     "format.tomorrowClock": { kind: "control", area: "Format", text: "Tomorrow · {clock}" },
-    "noticePeriod.months": { kind: "control", area: "Notice period", text: "Months" },
-    "noticePeriod.weeks": { kind: "control", area: "Notice period", text: "Weeks" },
-    "noticePeriod.days": { kind: "control", area: "Notice period", text: "Days" },
     "noticePeriod.none": { kind: "control", area: "Notice period", text: "None" },
     "noticePeriod.monthCount": {
       kind: "control",

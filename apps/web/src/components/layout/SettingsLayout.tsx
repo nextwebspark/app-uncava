@@ -45,11 +45,11 @@ export function SettingsLayout() {
 
   return (
     <AppShell
-      breadcrumb={<SettingsBreadcrumb section={section?.title ?? section?.label ?? appShellWording.text("settingsLayout.settings")} />}
+      breadcrumb={<SettingsBreadcrumb section={section?.title ?? section?.label ?? appShellWording.text("nav.settings")} />}
       navGroups={groups}
       navBackLink={{ to: "/", label: appShellWording.text("settingsLayout.backToWorkspace"), icon: ICONS.back }}
       mobileTabs={workspaceTabs(isPureClient(user?.workspace?.roles ?? []))}
-      mobileTitle={appShellWording.text("settingsLayout.settings")}
+      mobileTitle={appShellWording.text("nav.settings")}
       contentClassName={
         GRID_PAGES.has(pathname)
           ? "flex h-full w-full flex-col"
@@ -75,7 +75,7 @@ const GROUP_ORDER: SettingsGroupLabel[] = ["Your account", "Workspace"];
 
 const GROUP_LABELS: Record<SettingsGroupLabel, string> = {
   get "Your account"() { return appShellWording.text("settingsLayout.yourAccount"); },
-  get Workspace() { return appShellWording.text("topbar.workspace"); },
+  get Workspace() { return appShellWording.text("nav.workspace"); },
 };
 
 /** `/settings` itself: the section this person last had open, or the one their role most likely came for. */

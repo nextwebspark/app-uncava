@@ -50,7 +50,7 @@ export function MobileMoreSheet({
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={appShellWording.text("mobileMoreSheet.more")}
+        aria-label={appShellWording.text("nav.more")}
         className={cn(
           "fixed inset-y-0 end-0 z-[97] flex w-[min(360px,88vw)] animate-slide-in-end flex-col outline-none",
           "border-s border-u-border-strong bg-u-surface shadow-u-e3",
@@ -103,9 +103,9 @@ export function MobileMoreSheet({
           ))}
 
           {user && (
-            <section aria-label={appShellWording.text("topbar.account")}>
+            <section aria-label={appShellWording.text("nav.account")}>
               <h3 className="px-3 pb-1.5 pt-5 type-summary-label text-u-text3">
-                {appShellWording.text("topbar.account")}
+                {appShellWording.text("nav.account")}
               </h3>
               <ul className="overflow-hidden rounded-u-card border border-u-border">
                 <li className="border-b border-u-border px-3 py-2.5">
@@ -129,7 +129,7 @@ export function MobileMoreSheet({
             }}
             className="mt-5 px-3 font-mono text-meta text-u-text3 underline decoration-dotted underline-offset-2"
           >
-            {appShellWording.text("sidebar.appVersionWhatsNew", { appVersion: APP_VERSION ?? "" })}
+            {appShellWording.text("nav.appVersionWhatsNew", { appVersion: APP_VERSION ?? "" })}
           </button>
         </nav>
       </div>

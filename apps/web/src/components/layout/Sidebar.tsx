@@ -116,7 +116,7 @@ export function Sidebar({
             labelsHidden,
           )}
         >
-          {appShellWording.text("sidebar.appVersionWhatsNew", { appVersion: APP_VERSION ?? "" })}
+          {appShellWording.text("nav.appVersionWhatsNew", { appVersion: APP_VERSION ?? "" })}
         </button>
       </div>
     </nav>

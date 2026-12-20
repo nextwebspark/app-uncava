@@ -43,20 +43,6 @@
       "text": "Close"
     },
     {
-      "key": "appShell.mobileMoreSheet.more",
-      "page": "App shell",
-      "area": "Mobile more sheet",
-      "kind": "control",
-      "text": "More"
-    },
-    {
-      "key": "appShell.mobileTabBar.quickActions",
-      "page": "App shell",
-      "area": "Mobile tab bar",
-      "kind": "control",
-      "text": "Quick actions"
-    },
-    {
       "key": "appShell.mobileTabBar.quickNavigation",
       "page": "App shell",
       "area": "Mobile tab bar",
@@ -76,6 +62,104 @@
       "area": "Mobile tabs",
       "kind": "control",
       "text": "Tasks"
+    },
+    {
+      "key": "appShell.nav.account",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Account"
+    },
+    {
+      "key": "appShell.nav.appVersionWhatsNew",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "{appVersion} · What's new"
+    },
+    {
+      "key": "appShell.nav.brief",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Brief"
+    },
+    {
+      "key": "appShell.nav.candidates",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Candidates"
+    },
+    {
+      "key": "appShell.nav.dashboard",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Dashboard"
+    },
+    {
+      "key": "appShell.nav.home",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Home"
+    },
+    {
+      "key": "appShell.nav.more",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "More"
+    },
+    {
+      "key": "appShell.nav.outreach",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Outreach"
+    },
+    {
+      "key": "appShell.nav.positions",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Positions"
+    },
+    {
+      "key": "appShell.nav.quickActions",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Quick actions"
+    },
+    {
+      "key": "appShell.nav.security",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Security"
+    },
+    {
+      "key": "appShell.nav.settings",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Settings"
+    },
+    {
+      "key": "appShell.nav.team",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Team"
+    },
+    {
+      "key": "appShell.nav.workspace",
+      "page": "App shell",
+      "area": "Navigation",
+      "kind": "control",
+      "text": "Workspace"
     },
     {
       "key": "appShell.notFoundPage.goToHome",
@@ -253,20 +337,6 @@
       "text": "Back to {label}"
     },
     {
-      "key": "appShell.projectLayout.brief",
-      "page": "App shell",
-      "area": "Project layout",
-      "kind": "control",
-      "text": "Brief"
-    },
-    {
-      "key": "appShell.projectLayout.dashboard",
-      "page": "App shell",
-      "area": "Project layout",
-      "kind": "control",
-      "text": "Dashboard"
-    },
-    {
       "key": "appShell.projectLayout.engage",
       "page": "App shell",
       "area": "Project layout",
@@ -286,13 +356,6 @@
       "area": "Project layout",
       "kind": "control",
       "text": "Market mapping"
-    },
-    {
-      "key": "appShell.projectLayout.outreach",
-      "page": "App shell",
-      "area": "Project layout",
-      "kind": "control",
-      "text": "Outreach"
     },
     {
       "key": "appShell.projectLayout.position",
@@ -370,13 +433,6 @@
       "area": "Settings layout",
       "kind": "control",
       "text": "Back to workspace"
-    },
-    {
-      "key": "appShell.settingsLayout.settings",
-      "page": "App shell",
-      "area": "Settings layout",
-      "kind": "control",
-      "text": "Settings"
     },
     {
       "key": "appShell.settingsLayout.yourAccount",
@@ -505,13 +561,6 @@
       "text": "Profile"
     },
     {
-      "key": "appShell.settingsSections.security",
-      "page": "App shell",
-      "area": "Settings sections",
-      "kind": "control",
-      "text": "Security"
-    },
-    {
       "key": "appShell.settingsSections.taskPresets",
       "page": "App shell",
       "area": "Settings sections",
@@ -538,13 +587,6 @@
       "area": "Settings sections",
       "kind": "control",
       "text": "Workspaces"
-    },
-    {
-      "key": "appShell.sidebar.appVersionWhatsNew",
-      "page": "App shell",
-      "area": "Sidebar",
-      "kind": "control",
-      "text": "{appVersion} · What's new"
     },
     {
       "key": "appShell.sidebar.collapse",
@@ -587,13 +629,6 @@
       "area": "Topbar",
       "kind": "control",
       "text": "Accept"
-    },
-    {
-      "key": "appShell.topbar.account",
-      "page": "App shell",
-      "area": "Topbar",
-      "kind": "control",
-      "text": "Account"
     },
     {
       "key": "appShell.topbar.accountFullName",
@@ -666,13 +701,6 @@
       "text": "On"
     },
     {
-      "key": "appShell.topbar.positions",
-      "page": "App shell",
-      "area": "Topbar",
-      "kind": "control",
-      "text": "Positions"
-    },
-    {
       "key": "appShell.topbar.switchTo",
       "page": "App shell",
       "area": "Topbar",
@@ -680,25 +708,11 @@
       "text": "Switch to"
     },
     {
-      "key": "appShell.topbar.team",
-      "page": "App shell",
-      "area": "Topbar",
-      "kind": "control",
-      "text": "Team"
-    },
-    {
       "key": "appShell.topbar.uncavaStaff",
       "page": "App shell",
       "area": "Topbar",
       "kind": "control",
       "text": "Uncava staff"
-    },
-    {
-      "key": "appShell.topbar.workspace",
-      "page": "App shell",
-      "area": "Topbar",
-      "kind": "control",
-      "text": "Workspace"
     },
     {
       "key": "appShell.topbar.workspaceName",
@@ -771,25 +785,11 @@
       "text": "Your profile"
     },
     {
-      "key": "appShell.workspaceLayout.candidates",
-      "page": "App shell",
-      "area": "Workspace layout",
-      "kind": "control",
-      "text": "Candidates"
-    },
-    {
       "key": "appShell.workspaceLayout.dashboards",
       "page": "App shell",
       "area": "Workspace layout",
       "kind": "control",
       "text": "Dashboards"
-    },
-    {
-      "key": "appShell.workspaceLayout.home",
-      "page": "App shell",
-      "area": "Workspace layout",
-      "kind": "control",
-      "text": "Home"
     },
     {
       "key": "appShell.workspaceLayout.myTasks",
@@ -12888,25 +12888,11 @@
       "text": "{count, plural, one {# day} other {# days}}"
     },
     {
-      "key": "shared.noticePeriod.days",
-      "page": "Across the app",
-      "area": "Notice period",
-      "kind": "control",
-      "text": "Days"
-    },
-    {
       "key": "shared.noticePeriod.monthCount",
       "page": "Across the app",
       "area": "Notice period",
       "kind": "control",
       "text": "{count, plural, one {# month} other {# months}}"
-    },
-    {
-      "key": "shared.noticePeriod.months",
-      "page": "Across the app",
-      "area": "Notice period",
-      "kind": "control",
-      "text": "Months"
     },
     {
       "key": "shared.noticePeriod.none",
@@ -12935,13 +12921,6 @@
       "area": "Notice period",
       "kind": "control",
       "text": "{count, plural, one {# week} other {# weeks}}"
-    },
-    {
-      "key": "shared.noticePeriod.weeks",
-      "page": "Across the app",
-      "area": "Notice period",
-      "kind": "control",
-      "text": "Weeks"
     },
     {
       "key": "shared.seniority.board",
@@ -15065,6 +15044,27 @@
       "text": "Reset to default"
     },
     {
+      "key": "ui.common.cancel",
+      "page": "Shared controls",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Cancel"
+    },
+    {
+      "key": "ui.common.clearSelection",
+      "page": "Shared controls",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Clear selection"
+    },
+    {
+      "key": "ui.common.searchLabel",
+      "page": "Shared controls",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Search {label}"
+    },
+    {
       "key": "ui.companyDrawerHeader.nothingRecordedAboutWhereIt",
       "page": "Shared controls",
       "area": "Company drawer header",
@@ -15135,25 +15135,11 @@
       "text": "Search by code or name"
     },
     {
-      "key": "ui.currencySelect.searchLabel",
-      "page": "Shared controls",
-      "area": "Currency select",
-      "kind": "control",
-      "text": "Search {label}"
-    },
-    {
       "key": "ui.dataGrid.clear",
       "page": "Shared controls",
       "area": "Data grid",
       "kind": "control",
       "text": "Clear"
-    },
-    {
-      "key": "ui.dataGrid.clearSelection",
-      "page": "Shared controls",
-      "area": "Data grid",
-      "kind": "control",
-      "text": "Clear selection"
     },
     {
       "key": "ui.dataGrid.columnMoved",
@@ -15525,13 +15511,6 @@
       "area": "Grid filters",
       "kind": "control",
       "text": "Search {label} options"
-    },
-    {
-      "key": "ui.inlineEditCell.cancel",
-      "page": "Shared controls",
-      "area": "Inline edit cell",
-      "kind": "control",
-      "text": "Cancel"
     },
     {
       "key": "ui.inlineEditCell.clickToEdit",

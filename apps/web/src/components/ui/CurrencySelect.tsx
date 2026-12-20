@@ -198,7 +198,7 @@ function CurrencyList({
           onKeyDown={onKeyDown}
           placeholder={uiWording.text("currencySelect.searchByCodeOrName")}
           role="combobox"
-          aria-label={uiWording.text("currencySelect.searchLabel", { label: label.toLowerCase() })}
+          aria-label={uiWording.text("common.searchLabel", { label: label.toLowerCase() })}
           aria-expanded
           aria-controls={listId}
           aria-autocomplete="list"

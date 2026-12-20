@@ -61,7 +61,7 @@ export function PositionQuickActions({
     <BottomSheet
       open={open}
       onClose={close}
-      label={picking ? PERSON_ACTION_TITLES[picking] : appShellWording.text("mobileTabBar.quickActions")}
+      label={picking ? PERSON_ACTION_TITLES[picking] : appShellWording.text("nav.quickActions")}
       title={
         picking ? (
           <span className="flex items-center gap-2">
@@ -76,7 +76,7 @@ export function PositionQuickActions({
             {PERSON_ACTION_TITLES[picking]}
           </span>
         ) : (
-          appShellWording.text("mobileTabBar.quickActions")
+          appShellWording.text("nav.quickActions")
         )
       }
     >

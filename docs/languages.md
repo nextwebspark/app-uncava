@@ -75,9 +75,14 @@ words (a button, a label, a placeholder, a title, an option, a column head, a ta
 - A count's noun is an ICU plural, `{count, plural, one {# change} other {# changes}}`, never a ternary on `=== 1`;
   `#` reads in the language's number format, so an English count of a thousand or more now has its comma.
 - Words split by markup are one text with tags, drawn by `rich()`: `New to Uncava? <link>Create an account</link>`.
-- `src/lib/language/englishRatchet.test.ts` counts, file by file, the JSX text, text props, label-table values and
-  plural ternaries still written in code; counts only go down, and L2 takes them to zero outside the platform
-  console, which stays in English.
+- A value the API stores rather than words a reader reads (a notice period, a seniority token) stays English, is
+  marked `@untranslated` in its declaration's doc comment, and is drawn through a helper (`noticePeriodText`,
+  `seniorityText`) that gives the reader's words for it.
+- A schema's message is read when it is shown (`error: () => w.text(…)`), since a schema is often built at import.
+- `src/lib/language/englishRatchet.test.ts` counts, file by file, what is still written in code: JSX text, text props,
+  label-table values, a text-named default, a capitalised `??` fallback, an announcement, a drawn choice and a plural
+  chosen in code. Brand names and `@untranslated` declarations are not counted. Counts only go down, and L2 takes them
+  to zero outside the platform console, which stays in English.
 
 ## Numbers, dates and sort order
 

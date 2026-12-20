@@ -80,7 +80,7 @@ export function ProjectBreadcrumb({
       <WorkspaceMenu />
       <span className="hidden items-center gap-2 lg:flex">
         {CRUMB_SEPARATOR}
-        <Link to={positionsHref} className={CRUMB_LINK}>{appShellWording.text("topbar.positions")}</Link>
+        <Link to={positionsHref} className={CRUMB_LINK}>{appShellWording.text("nav.positions")}</Link>
       </span>
       <span className="hidden min-w-0 shrink items-center gap-2 sm:flex">
         {CRUMB_SEPARATOR}
@@ -118,7 +118,7 @@ export function SettingsBreadcrumb({ section }: { section: string }) {
       <span className="hidden items-center gap-2 sm:flex">
         {CRUMB_SEPARATOR}
         <span className="whitespace-nowrap text-sm font-medium text-u-text2">
-          {appShellWording.text("settingsLayout.settings")}
+          {appShellWording.text("nav.settings")}
         </span>
       </span>
       {CRUMB_SEPARATOR}
@@ -214,7 +214,7 @@ function WorkspaceMenu() {
         <div
           ref={menu.menuRef}
           {...menu.menuProps}
-          aria-label={appShellWording.text("topbar.workspace")}
+          aria-label={appShellWording.text("nav.workspace")}
           className="absolute left-0 top-10 z-[80] w-[min(280px,calc(100vw-24px))] rounded-[10px] border border-u-border-strong bg-u-surface p-1.5 shadow-u-e3"
         >
           <div role="presentation" className="mb-1.5 flex items-center gap-2.5 border-b border-u-border p-2.5">
@@ -264,7 +264,7 @@ function WorkspaceMenu() {
           {isStaff && (
             <MenuItem onClick={() => go("/team")}>
               <Icon d={ICONS.members} size={15} className="flex-none" />
-              {appShellWording.text("topbar.team")}
+              {appShellWording.text("nav.team")}
             </MenuItem>
           )}
           <MenuItem onClick={() => go("/settings/workspaces")}>
@@ -320,7 +320,7 @@ function AccountMenu() {
         <div
           ref={menu.menuRef}
           {...menu.menuProps}
-          aria-label={appShellWording.text("topbar.account")}
+          aria-label={appShellWording.text("nav.account")}
           className="absolute right-0 top-10 z-[80] w-[min(260px,calc(100vw-24px))] rounded-[10px] border border-u-border-strong bg-u-surface p-1.5 shadow-u-e3"
         >
           <div role="presentation" className="mb-1.5 border-b border-u-border p-2.5">

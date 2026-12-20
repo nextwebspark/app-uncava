@@ -60,6 +60,9 @@ const TEXT_ATTRIBUTES = new Set([
   "emptyBody",
   "actionLabel",
 ]);
+/** Names that read the same in every language, counted nowhere. */
+const BRANDS = new Set(["Uncava", "LinkedIn", "Apollo", "ContactOut", "Google", "Microsoft", "Outlook", "Gmail", "Chrome", "WhatsApp"]);
+
 /** A parameter or prop named for words, whose default is drawn: `cancelLabel = "Cancel"`. */
 const TEXT_NAME = /^(label|title|placeholder|heading|eyebrow|message|hint|noun|plural|singular|caption|tooltip|description|aria-label|ariaLabel|emptyText|noMatch)$|(Label|Title|Text|Placeholder|Heading|Message|Hint)$/;
 /** Calls whose argument a reader hears or sees: a live-region announcement, a status line. */
@@ -113,8 +116,8 @@ function isDrawnLiteral(node: ts.Node): boolean {
   if (ts.isCallExpression(parent) && parent.arguments.includes(node as ts.Expression)) {
     return DISPLAY_CALLEE.test(parent.expression.getText().split(".").pop() ?? "");
   }
-  // A choice drawn as a child or a text attribute: `{done ? "Saved" : "Saving…"}`.
-  if (ts.isConditionalExpression(parent) && parent.condition !== node) {
+  // A choice drawn as a child or a text attribute: `{done ? "Saved" : "Saving…"}`. A plural is counted once, as one.
+  if (ts.isConditionalExpression(parent) && parent.condition !== node && !/(===|!==)\s*1\b/.test(parent.condition.getText())) {
     for (let up: ts.Node = parent; up; up = up.parent) {
       if (ts.isJsxExpression(up)) {
         const holder = up.parent;
@@ -141,7 +144,7 @@ function englishIn(path: string, source: string): number {
     }
     if (ts.isJsxText(node)) {
       const text = node.text.replace(/\s+/g, " ").trim();
-      if (text && hasWords(text)) count += 1;
+      if (text && hasWords(text) && !BRANDS.has(text)) count += 1;
     } else if (ts.isJsxAttribute(node) && TEXT_ATTRIBUTES.has(node.name.getText()) && node.initializer) {
       const value = node.initializer;
       const literal = ts.isStringLiteral(value)
@@ -212,5 +215,17 @@ describe("English ratchet", () => {
       .filter(([path, count]) => (current[path] ?? 0) < count)
       .map(([path, count]) => `${path}: ${current[path] ?? 0} (baseline ${count})`);
     expect(stale, "rerun with UPDATE_ENGLISH_BASELINE=1").toEqual([]);
+  });
+
+  it("counts what it is meant to, and leaves a value the API stores", () => {
+    const sample = `
+      /** @untranslated The token the API stores. */
+      const TOKENS = { BOARD: "Board", C_SUITE: "C-Suite" };
+      const LABELS = { BOARD: "Board member", C_SUITE: "Chief officer" };
+      export function Bar({ cancelLabel = "Cancel", count }: { cancelLabel?: string; count: number }) {
+        return <p title={count === 1 ? "One item" : "Many items"}>Uncava{count === 1 ? "item" : "items"}</p>;
+      }`;
+    // The two labels, the default, the attribute's plural and the child's plural.
+    expect(englishIn("sample.tsx", sample)).toBe(5);
   });
 });

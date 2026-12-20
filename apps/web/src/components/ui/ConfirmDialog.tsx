@@ -15,7 +15,7 @@ export function ConfirmDialog({
   title,
   children,
   confirmLabel,
-  cancelLabel = uiWording.text("inlineEditCell.cancel"),
+  cancelLabel = uiWording.text("common.cancel"),
   pending = false,
   confirmDisabled = false,
   tone = "danger",

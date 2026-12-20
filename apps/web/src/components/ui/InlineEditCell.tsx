@@ -111,8 +111,8 @@ export function InlineEditCell({
       </button>
       <button
         type="button"
-        title={uiWording.text("inlineEditCell.cancel")}
-        aria-label={uiWording.text("inlineEditCell.cancel")}
+        title={uiWording.text("common.cancel")}
+        aria-label={uiWording.text("common.cancel")}
         disabled={saving}
         onMouseDown={(event) => event.preventDefault()}
         onClick={cancel}

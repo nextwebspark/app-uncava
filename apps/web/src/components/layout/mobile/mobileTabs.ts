@@ -4,13 +4,13 @@ import { appShellWording } from "../wording";
 
 /** The workspace's bottom bar — Home and the lists, Settings included. A pure client has Home and their positions. */
 export function workspaceTabs(clientOnly: boolean, listSearch = ""): MobileTab[] {
-  const home: MobileTab = { to: "/", label: appShellWording.text("workspaceLayout.home"), icon: ICONS.home, end: true };
-  if (clientOnly) return [home, { to: "/positions", label: appShellWording.text("topbar.positions"), icon: ICONS.myProjects, end: true }];
+  const home: MobileTab = { to: "/", label: appShellWording.text("nav.home"), icon: ICONS.home, end: true };
+  if (clientOnly) return [home, { to: "/positions", label: appShellWording.text("nav.positions"), icon: ICONS.myProjects, end: true }];
   return [
     home,
-    { to: `/positions${listSearch}`, label: appShellWording.text("topbar.positions"), icon: ICONS.myProjects, end: true },
+    { to: `/positions${listSearch}`, label: appShellWording.text("nav.positions"), icon: ICONS.myProjects, end: true },
     { to: "/tasks", label: appShellWording.text("mobileTabs.tasks"), icon: ICONS.checkCircle },
-    { to: "/candidates", label: appShellWording.text("workspaceLayout.candidates"), icon: ICONS.candidates },
+    { to: "/candidates", label: appShellWording.text("nav.candidates"), icon: ICONS.candidates },
   ];
 }
 
@@ -28,13 +28,13 @@ export function positionTabs(projectId: string, isStaff: boolean): MobileTab[] {
   };
   return isStaff
     ? [
-        { to: base, label: appShellWording.text("projectLayout.brief"), icon: ICONS.position, end: true },
+        { to: base, label: appShellWording.text("nav.brief"), icon: ICONS.position, end: true },
         companies,
-        { to: `${base}/outreach`, label: appShellWording.text("projectLayout.outreach"), icon: ICONS.outreach },
+        { to: `${base}/outreach`, label: appShellWording.text("nav.outreach"), icon: ICONS.outreach },
       ]
     : [
-        { to: base, label: appShellWording.text("projectLayout.brief"), icon: ICONS.position, end: true },
+        { to: base, label: appShellWording.text("nav.brief"), icon: ICONS.position, end: true },
         companies,
-        { to: `${base}/reports`, label: appShellWording.text("projectLayout.dashboard"), icon: ICONS.dashboard },
+        { to: `${base}/reports`, label: appShellWording.text("nav.dashboard"), icon: ICONS.dashboard },
       ];
 }

@@ -113,7 +113,7 @@ export function ProjectLayout() {
     {
       label: appShellWording.text("projectLayout.position"),
       items: [
-        { to: base, label: appShellWording.text("projectLayout.brief"), icon: ICONS.position, end: true },
+        { to: base, label: appShellWording.text("nav.brief"), icon: ICONS.position, end: true },
         { to: `${base}/strategy`, label: appShellWording.text("projectLayout.strategy"), icon: ICONS.strategy },
       ],
     },
@@ -129,12 +129,12 @@ export function ProjectLayout() {
       })),
     },
     ...(isStaff
-      ? [{ label: appShellWording.text("projectLayout.engage"), items: [{ to: `${base}/outreach`, label: appShellWording.text("projectLayout.outreach"), icon: ICONS.outreach }] }]
+      ? [{ label: appShellWording.text("projectLayout.engage"), items: [{ to: `${base}/outreach`, label: appShellWording.text("nav.outreach"), icon: ICONS.outreach }] }]
       : []),
     {
       label: appShellWording.text("projectLayout.project"),
       items: [
-        { to: `${base}/reports`, label: appShellWording.text("projectLayout.dashboard"), icon: ICONS.dashboard },
+        { to: `${base}/reports`, label: appShellWording.text("nav.dashboard"), icon: ICONS.dashboard },
         { to: `${base}/team`, label: appShellWording.text("projectLayout.teamAccess"), icon: ICONS.team },
       ],
     },
