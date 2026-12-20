@@ -32,20 +32,6 @@ export function outcomeLabel(outcome: NoteOutcome): string {
   return OUTCOME_LABELS[outcome];
 }
 
-/** An outcome inside a sentence: "called (left voicemail)". */
-const OUTCOME_PHRASES: Record<NoteOutcome, string> = {
-  get connected() { return candidatesWording.text("noteOutcomes.connectedPhrase"); },
-  get voicemail() { return candidatesWording.text("noteOutcomes.leftVoicemailPhrase"); },
-  get no_answer() { return candidatesWording.text("noteOutcomes.noAnswerPhrase"); },
-  get wrong_number() { return candidatesWording.text("noteOutcomes.wrongNumberPhrase"); },
-  get sent() { return candidatesWording.text("noteOutcomes.sentAMessagePhrase"); },
-  get replied() { return candidatesWording.text("noteOutcomes.theyRepliedPhrase"); },
-};
-
-export function outcomePhrase(outcome: NoteOutcome): string {
-  return OUTCOME_PHRASES[outcome];
-}
-
 /** The toast once a log that says how it went is saved, from the composer or the log-it tray. */
 export function loggedToastOf(kind: PersonNoteKind): string {
   return kind === "whatsapp"

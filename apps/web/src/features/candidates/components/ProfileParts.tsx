@@ -195,7 +195,7 @@ function HeaderContacts({
         ) : (
           <span className="text-u-text3">+{more}</span>
         ))}
-      {onEditContacts && (email || phone) && <SectionEditButton label={candidatesWording.text("profileParts.editContactDetails")} onClick={onEditContacts} />}
+      {onEditContacts && (email || phone) && <SectionEditButton label={candidatesWording.text("common.editContactDetails")} onClick={onEditContacts} />}
     </div>
   );
 }

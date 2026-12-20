@@ -53,6 +53,7 @@ import {
 import { AiInferredBadge } from "./AiInferredBadge";
 import { StatusPicker } from "./StatusPicker";
 import { candidatesWording } from "../wording";
+import { seniorityText } from "../../../lib/seniority";
 
 /**
  * The profile's fields, one group per section, shared by the form that adds an executive and the
@@ -106,7 +107,7 @@ export function IdentityFields<TTransformed>({
             <option value="">{candidatesWording.text("candidateFieldGroups.notEstablished")}</option>
             {CANDIDATE_SENIORITIES.map((level) => (
               <option key={level} value={level}>
-                {level}
+                {seniorityText(level)}
               </option>
             ))}
           </Select>
@@ -915,7 +916,7 @@ export function ContactEntriesFields({
   const lines = useFieldArray({ control, name });
   const primary = useStandingPrimary(name);
   const errors = formState.errors[name];
-  const noun = channel === "email" ? "email" : "phone";
+  const noun = channel;
   return (
     <div>
       <ul className="space-y-2">
@@ -1001,7 +1002,6 @@ export function ContactEntriesFields({
     </div>
   );
 }
-
 
 /**
  * Which line of a channel wears the star: the one chosen, else the first, standing in as the server's order

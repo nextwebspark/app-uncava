@@ -1,6 +1,5 @@
 import { formatTimeAgo } from "../../../lib/format";
 import type { ApproachKind, ApproachPosition, ApproachTouch, RecentApproach } from "../api/types";
-import { outcomePhrase } from "./noteOutcomes";
 import { candidatesWording } from "../wording";
 
 /** One thing a screen says, and the position it opens when the reader may open it. */
@@ -9,7 +8,7 @@ export interface ApproachLine {
   href: string | null;
 }
 
-type ByWho = { by: "you" | "other"; who: string };
+type ByWho = { by: "you" | "former" | "other"; who: string };
 
 const LOGGED: Partial<Record<ApproachKind, (values: ByWho) => string>> = {
   CALL_LOGGED: (values) => candidatesWording.text("recentApproach.loggedACall", values),
@@ -30,16 +29,15 @@ function whatOf(touch: ApproachTouch): string {
     case "REPLIED":
       return candidatesWording.text("recentApproach.repliedTo", values);
     case "WHATSAPP_REPLIED":
-      return touch.byYou
-        ? candidatesWording.text("recentApproach.repliedToYouOnWhatsApp")
-        : candidatesWording.text("recentApproach.repliedToWhoOnWhatsApp", { who: values.who });
+      return candidatesWording.text("recentApproach.repliedOnWhatsApp", values);
     case "IN_SEQUENCE":
       return candidatesWording.text("recentApproach.inSequence", values);
     case "EMAILED":
       return candidatesWording.text("recentApproach.emailed", values);
     default:
+      // A logged call says how it went: "called (left voicemail)", not "logged a call".
       if (touch.kind === "CALL_LOGGED" && touch.outcome) {
-        return candidatesWording.text("recentApproach.called", { ...values, outcome: outcomePhrase(touch.outcome) });
+        return candidatesWording.text("recentApproach.called", { ...values, outcome: touch.outcome });
       }
       if (touch.kind === "WHATSAPP_LOGGED" && touch.outcome === "sent") {
         return candidatesWording.text("recentApproach.sentAWhatsAppMessage", values);
@@ -55,7 +53,7 @@ function hrefOf(projectId: string | null): string | null {
 /** "Sara Al-Mansour emailed · 12 days ago · Head of Credit Risk": who, how, when, where. Never the words. */
 export function touchLine(touch: ApproachTouch, now: Date = new Date()): ApproachLine {
   const where = touch.samePosition
-    ? candidatesWording.text("recentApproach.thisPosition")
+    ? candidatesWording.text("common.thisPosition")
     : touch.positionHidden
       ? candidatesWording.text("recentApproach.anotherPosition")
       : touch.positionTitle;
@@ -73,13 +71,33 @@ export function positionLine(position: ApproachPosition): ApproachLine {
       : candidatesWording.text("recentApproach.outOfProcessOnAnother");
     return { text, href: null };
   }
-  const title = position.positionTitle ?? candidatesWording.text("recentApproach.anotherPosition");
+  const title = position.positionTitle;
   const href = hrefOf(position.projectId);
-  if (position.placed) return { text: candidatesWording.text("recentApproach.placedOnTitle", { title }), href };
-  if (!position.inProcess) return { text: candidatesWording.text("recentApproach.statusLabelOnTitle", { statusLabel: position.statusLabel, title }), href };
-  const text = position.addedByName
-    ? candidatesWording.text("recentApproach.inProcessOnTitleAddedBy", { title, statusLabel: position.statusLabel, name: position.addedByName })
-    : candidatesWording.text("recentApproach.inProcessOnTitleStatusLabel", { title, statusLabel: position.statusLabel });
+  const { statusLabel } = position;
+  if (position.placed) {
+    return {
+      text: title
+        ? candidatesWording.text("recentApproach.placedOnTitle", { title })
+        : candidatesWording.text("recentApproach.placedOnAnotherPosition"),
+      href,
+    };
+  }
+  if (!position.inProcess) {
+    return {
+      text: title
+        ? candidatesWording.text("recentApproach.statusLabelOnTitle", { statusLabel, title })
+        : candidatesWording.text("recentApproach.statusOnAnotherPosition", { statusLabel }),
+      href,
+    };
+  }
+  const name = position.addedByName;
+  const text = title
+    ? name
+      ? candidatesWording.text("recentApproach.inProcessOnTitleAddedBy", { title, statusLabel, name })
+      : candidatesWording.text("recentApproach.inProcessOnTitleStatusLabel", { title, statusLabel })
+    : name
+      ? candidatesWording.text("recentApproach.inProcessOnAnotherPositionAddedBy", { statusLabel, name })
+      : candidatesWording.text("recentApproach.inProcessOnAnotherPositionStatus", { statusLabel });
   return { text, href };
 }
 
@@ -92,7 +110,7 @@ export function approachLines(approach: RecentApproach, now: Date = new Date()):
   return [
     ...recent,
     ...inProcess,
-    ...older.map((line) => ({ ...line, text: candidatesWording.text("recentApproach.lastApproachedText", { text: line.text }) })),
+    ...older.map((line) => ({ ...line, text: candidatesWording.text("recentApproach.lastApproached", { approach: line.text }) })),
     ...outOfProcess,
   ];
 }

@@ -35,7 +35,7 @@ export function SectionEditButton({
     <button
       type="button"
       aria-label={label}
-      title={candidatesWording.text("profileSectionForm.editLabel", { label })}
+      title={label}
       disabled={disabled}
       onClick={onClick}
       className={cn(

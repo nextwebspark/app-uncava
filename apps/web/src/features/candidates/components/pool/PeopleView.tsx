@@ -45,7 +45,7 @@ import { candidatesWording } from "../../wording";
 import { formatNumber } from "../../../../lib/language/format";
 
 const POOL_LAYOUT_COLUMNS = layoutColumnsOf(poolColumnsFor(new Map(), new Map()));
-const HIDEABLE_POOL_COLUMNS = hideableColumnsOf(poolColumnsFor(new Map(), new Map()));
+const hideablePoolColumns = () => hideableColumnsOf(poolColumnsFor(new Map(), new Map()));
 const NOTHING_SELECTED: RowSelectionState = {};
 
 type BulkDialog = "position" | "tag" | "owner" | "notice" | "consent" | null;
@@ -197,7 +197,7 @@ export function PeopleView({
         columns={
           <ColumnPicker
             variant="toolbar"
-            columns={tracking.on ? HIDEABLE_POOL_COLUMNS : HIDEABLE_POOL_COLUMNS.filter((column) => !CONSENT_ONLY_POOL_COLUMNS.includes(column.id))}
+            columns={tracking.on ? hideablePoolColumns() : hideablePoolColumns().filter((column) => !CONSENT_ONLY_POOL_COLUMNS.includes(column.id))}
             visibility={columnVisibility}
             defaults={DEFAULT_POOL_COLUMN_VISIBILITY}
             onChange={setColumnVisibility}

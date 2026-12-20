@@ -8,10 +8,10 @@ import { candidatesWording } from "../wording";
  */
 
 const SKIPS: Record<ConsentRequestSkipReason, string> = {
-  no_email: skipReasonLabel("no_email"),
-  do_not_contact: skipReasonLabel("do_not_contact"),
-  processing_restricted: skipReasonLabel("processing_restricted"),
-  suppressed: skipReasonLabel("suppressed"),
+  get no_email() { return skipReasonLabel("no_email"); },
+  get do_not_contact() { return skipReasonLabel("do_not_contact"); },
+  get processing_restricted() { return skipReasonLabel("processing_restricted"); },
+  get suppressed() { return skipReasonLabel("suppressed"); },
   get already_given() { return candidatesWording.text("consentPreview.alreadyAgreedToAllRoles"); },
   get recently_asked() { return candidatesWording.text("consentPreview.askedOrDeclinedInThe"); },
   get daily_cap() { return candidatesWording.text("consentPreview.overTodaysLimit"); },

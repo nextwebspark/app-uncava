@@ -287,9 +287,9 @@ export function NoteCard({
       {scopeText && <span>{scopeText}</span>}
       {note.editedAt && (
         <span title={formatFull(note.editedAt) ?? undefined}>
-          {candidatesWording.text("noteParts.editedBy", {
-            name: note.editedByName ?? candidatesWording.text("noteParts.someoneInASentence"),
-          })}
+          {note.editedByName
+            ? candidatesWording.text("noteParts.editedBy", { name: note.editedByName })
+            : candidatesWording.text("noteParts.editedBySomeone")}
         </span>
       )}
     </>

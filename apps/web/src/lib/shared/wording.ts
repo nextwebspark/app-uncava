@@ -49,7 +49,7 @@ export const sharedWording = defineWording(
     "timeZones.saoPaulo": { kind: "control", area: "Time zones", text: "São Paulo" },
     "formFields.labelMustBeANumber": { kind: "error", area: "Form fields", text: "{label} must be a number" },
     "formFields.labelMustBeOrGreater": { kind: "error", area: "Form fields", text: "{label} must be 0 or greater" },
-    "formFields.thatLabelLooksLikeA": { kind: "error", area: "Form fields", text: "That {label} looks like a typo" },
+    "formFields.thatLabelLooksLikeA": { kind: "error", area: "Form fields", text: "{label} looks like a typo" },
     "formFields.labelMustBeAWhole": { kind: "error", area: "Form fields", text: "{label} must be a whole number" },
     "formFields.thatLabelDoesNotLook": {
       kind: "error",

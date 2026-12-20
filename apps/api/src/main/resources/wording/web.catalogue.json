@@ -2713,7 +2713,7 @@
       "key": "candidates.candidatePrivacy.onTheSuppressionList",
       "page": "Candidates",
       "area": "Candidate privacy",
-      "kind": "description",
+      "kind": "control",
       "text": "On the suppression list"
     },
     {
@@ -2727,14 +2727,14 @@
       "key": "candidates.candidatePrivacy.sentOneInTheLast",
       "page": "Candidates",
       "area": "Candidate privacy",
-      "kind": "description",
+      "kind": "control",
       "text": "Sent one in the last 14 days"
     },
     {
       "key": "candidates.candidatePrivacy.todaysNoticesAreUsedUp",
       "page": "Candidates",
       "area": "Candidate privacy",
-      "kind": "description",
+      "kind": "control",
       "text": "Today's notices are used up"
     },
     {
@@ -3106,14 +3106,14 @@
       "page": "Candidates",
       "area": "Candidate profile",
       "kind": "control",
-      "text": "{years} years"
+      "text": "{years, plural, one {# year} other {# years}}"
     },
     {
       "key": "candidates.candidateProfile.yearsShort",
       "page": "Candidates",
       "area": "Candidate profile",
       "kind": "control",
-      "text": "{years} yrs"
+      "text": "{years, plural, one {# yr} other {# yrs}}"
     },
     {
       "key": "candidates.candidateProfile.yes",
@@ -3315,7 +3315,7 @@
       "key": "candidates.careerTimeline.months",
       "page": "Candidates",
       "area": "Career timeline",
-      "kind": "description",
+      "kind": "control",
       "text": "{months, plural, one {# mo} other {# mos}}"
     },
     {
@@ -3326,18 +3326,25 @@
       "text": "No history captured yet."
     },
     {
-      "key": "candidates.careerTimeline.posts",
-      "page": "Candidates",
-      "area": "Career timeline",
-      "kind": "description",
-      "text": "{careerCount, plural, one {# post} other {# posts}}"
-    },
-    {
-      "key": "candidates.careerTimeline.showAllCareerCountPosts",
+      "key": "candidates.careerTimeline.onlyOnePartPosts",
       "page": "Candidates",
       "area": "Career timeline",
       "kind": "control",
-      "text": "Show all {careerCount} posts"
+      "text": "{where} · {count, plural, one {# post} other {# posts}}"
+    },
+    {
+      "key": "candidates.careerTimeline.posts",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{count, plural, one {# post} other {# posts}}"
+    },
+    {
+      "key": "candidates.careerTimeline.showAllPosts",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{count, plural, one {Show all # post} other {Show all # posts}}"
     },
     {
       "key": "candidates.careerTimeline.showFewer",
@@ -3347,10 +3354,17 @@
       "text": "Show fewer"
     },
     {
+      "key": "candidates.careerTimeline.titleAtCompanyPosts",
+      "page": "Candidates",
+      "area": "Career timeline",
+      "kind": "control",
+      "text": "{title} at {company} · {count, plural, one {# post} other {# posts}}"
+    },
+    {
       "key": "candidates.careerTimeline.years",
       "page": "Candidates",
       "area": "Career timeline",
-      "kind": "description",
+      "kind": "control",
       "text": "{years, plural, one {# yr} other {# yrs}}"
     },
     {
@@ -3455,7 +3469,7 @@
       "key": "candidates.common.noEmailOnFile",
       "page": "Candidates",
       "area": "Shared",
-      "kind": "description",
+      "kind": "control",
       "text": "No email on file"
     },
     {
@@ -3718,6 +3732,13 @@
       "text": "Consent · named roles"
     },
     {
+      "key": "candidates.consentChoice.consentNamedRolesOnly",
+      "page": "Candidates",
+      "area": "Consent choice",
+      "kind": "control",
+      "text": "{label} only: {roles}"
+    },
+    {
       "key": "candidates.consentChoice.consentRoles",
       "page": "Candidates",
       "area": "Consent choice",
@@ -3777,7 +3798,7 @@
       "key": "candidates.consentChoice.files",
       "page": "Candidates",
       "area": "Consent choice",
-      "kind": "description",
+      "kind": "control",
       "text": "{count, plural, one {# file} other {# files}}"
     },
     {
@@ -3791,7 +3812,7 @@
       "key": "candidates.consentChoice.inAMessage",
       "page": "Candidates",
       "area": "Consent choice",
-      "kind": "error",
+      "kind": "control",
       "text": "In a message"
     },
     {
@@ -3861,7 +3882,7 @@
       "key": "candidates.consentChoice.onTheConsentPage",
       "page": "Candidates",
       "area": "Consent choice",
-      "kind": "description",
+      "kind": "control",
       "text": "On the consent page"
     },
     {
@@ -3870,13 +3891,6 @@
       "area": "Consent choice",
       "kind": "control",
       "text": "{count, plural, one {# other role} other {# other roles}}"
-    },
-    {
-      "key": "candidates.consentChoice.processingRestricted",
-      "page": "Candidates",
-      "area": "Consent choice",
-      "kind": "control",
-      "text": "Processing restricted"
     },
     {
       "key": "candidates.consentChoice.proofNote",
@@ -3917,7 +3931,7 @@
       "key": "candidates.consentChoice.yesAllRoles",
       "page": "Candidates",
       "area": "Consent choice",
-      "kind": "description",
+      "kind": "control",
       "text": "Yes · all roles"
     },
     {
@@ -3938,7 +3952,7 @@
       "key": "candidates.consentChoice.yesThisRoleOnly",
       "page": "Candidates",
       "area": "Consent choice",
-      "kind": "description",
+      "kind": "control",
       "text": "Yes · this role only"
     },
     {
@@ -4092,14 +4106,14 @@
       "key": "candidates.consentPreview.alreadyAgreedToAllRoles",
       "page": "Candidates",
       "area": "Consent preview",
-      "kind": "description",
+      "kind": "control",
       "text": "Already agreed to all roles"
     },
     {
       "key": "candidates.consentPreview.askedOrDeclinedInThe",
       "page": "Candidates",
       "area": "Consent preview",
-      "kind": "description",
+      "kind": "control",
       "text": "Asked or declined in the last 14 days"
     },
     {
@@ -4220,6 +4234,13 @@
       "area": "Documents",
       "kind": "control",
       "text": "Cover letter"
+    },
+    {
+      "key": "candidates.documents.cv",
+      "page": "Candidates",
+      "area": "Documents",
+      "kind": "control",
+      "text": "CV"
     },
     {
       "key": "candidates.documents.kilobytes",
@@ -4859,17 +4880,10 @@
       "text": "Connected"
     },
     {
-      "key": "candidates.noteOutcomes.connectedPhrase",
-      "page": "Candidates",
-      "area": "Note outcomes",
-      "kind": "control",
-      "text": "connected"
-    },
-    {
       "key": "candidates.noteOutcomes.howDidTheCallGo",
       "page": "Candidates",
       "area": "Note outcomes",
-      "kind": "description",
+      "kind": "control",
       "text": "How did the call go?"
     },
     {
@@ -4880,25 +4894,11 @@
       "text": "Left voicemail"
     },
     {
-      "key": "candidates.noteOutcomes.leftVoicemailPhrase",
-      "page": "Candidates",
-      "area": "Note outcomes",
-      "kind": "control",
-      "text": "left voicemail"
-    },
-    {
       "key": "candidates.noteOutcomes.noAnswer",
       "page": "Candidates",
       "area": "Note outcomes",
       "kind": "control",
       "text": "No answer"
-    },
-    {
-      "key": "candidates.noteOutcomes.noAnswerPhrase",
-      "page": "Candidates",
-      "area": "Note outcomes",
-      "kind": "control",
-      "text": "no answer"
     },
     {
       "key": "candidates.noteOutcomes.sentAMessage",
@@ -4908,13 +4908,6 @@
       "text": "Sent a message"
     },
     {
-      "key": "candidates.noteOutcomes.sentAMessagePhrase",
-      "page": "Candidates",
-      "area": "Note outcomes",
-      "kind": "control",
-      "text": "sent a message"
-    },
-    {
       "key": "candidates.noteOutcomes.theyReplied",
       "page": "Candidates",
       "area": "Note outcomes",
@@ -4922,17 +4915,10 @@
       "text": "They replied"
     },
     {
-      "key": "candidates.noteOutcomes.theyRepliedPhrase",
-      "page": "Candidates",
-      "area": "Note outcomes",
-      "kind": "control",
-      "text": "they replied"
-    },
-    {
       "key": "candidates.noteOutcomes.whatHappened",
       "page": "Candidates",
       "area": "Note outcomes",
-      "kind": "description",
+      "kind": "control",
       "text": "What happened?"
     },
     {
@@ -4948,13 +4934,6 @@
       "area": "Note outcomes",
       "kind": "control",
       "text": "Wrong number"
-    },
-    {
-      "key": "candidates.noteOutcomes.wrongNumberPhrase",
-      "page": "Candidates",
-      "area": "Note outcomes",
-      "kind": "control",
-      "text": "wrong number"
     },
     {
       "key": "candidates.noteParts.aboutProjectTitle",
@@ -5011,6 +4990,13 @@
       "area": "Note parts",
       "kind": "control",
       "text": "Edited by {name}"
+    },
+    {
+      "key": "candidates.noteParts.editedBySomeone",
+      "page": "Candidates",
+      "area": "Note parts",
+      "kind": "control",
+      "text": "Edited by someone"
     },
     {
       "key": "candidates.noteParts.happenedAndLogged",
@@ -5244,6 +5230,13 @@
       "text": "Added by {name} · {date} · {source}"
     },
     {
+      "key": "candidates.personPositions.addedBySomeoneOnSource",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Added by someone · {date} · {source}"
+    },
+    {
       "key": "candidates.personPositions.markedOnThePositionToast",
       "page": "Candidates",
       "area": "Person positions",
@@ -5262,7 +5255,14 @@
       "page": "Candidates",
       "area": "Person positions",
       "kind": "control",
-      "text": "Next action on {positionTitle}: {title}. {openCount} open — show all"
+      "text": "Next action on {positionTitle}: {title}. {openCount, plural, one {# open} other {# open}} — show all"
+    },
+    {
+      "key": "candidates.personPositions.nextActionOnThisPosition",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Next action on this position: {title}. {openCount, plural, one {# open} other {# open}} — show all"
     },
     {
       "key": "candidates.personPositions.noNextActionHere",
@@ -5291,6 +5291,13 @@
       "area": "Person positions",
       "kind": "control",
       "text": "Status on {positionTitle}"
+    },
+    {
+      "key": "candidates.personPositions.statusOnThisPosition",
+      "page": "Candidates",
+      "area": "Person positions",
+      "kind": "control",
+      "text": "Status on this position"
     },
     {
       "key": "candidates.personProfileTab.noSummaryWrittenYet",
@@ -5391,11 +5398,11 @@
       "text": "All tags"
     },
     {
-      "key": "candidates.personTagsSection.showAllHeldCountTags",
+      "key": "candidates.personTagsSection.showAllTags",
       "page": "Candidates",
       "area": "Person tags section",
       "kind": "control",
-      "text": "Show all {heldCount} tags"
+      "text": "{count, plural, one {Show all # tag} other {Show all # tags}}"
     },
     {
       "key": "candidates.personTagsSection.tags",
@@ -5520,7 +5527,7 @@
       "key": "candidates.poolColumns.roles",
       "page": "Candidates",
       "area": "Pool columns",
-      "kind": "description",
+      "kind": "control",
       "text": "{careerRoles, plural, one {# role} other {# roles}}"
     },
     {
@@ -5557,13 +5564,6 @@
       "area": "Pool columns",
       "kind": "control",
       "text": "Title"
-    },
-    {
-      "key": "candidates.poolColumns.years",
-      "page": "Candidates",
-      "area": "Pool columns",
-      "kind": "control",
-      "text": "{years} yrs"
     },
     {
       "key": "candidates.poolFilters.added",
@@ -5646,7 +5646,7 @@
       "key": "candidates.poolFilters.filterByWhoToShow",
       "page": "Candidates",
       "area": "Pool filters",
-      "kind": "description",
+      "kind": "control",
       "text": "Filter by who to show"
     },
     {
@@ -6042,13 +6042,6 @@
       "text": "Add phone"
     },
     {
-      "key": "candidates.profileParts.editContactDetails",
-      "page": "Candidates",
-      "area": "Profile parts",
-      "kind": "control",
-      "text": "Edit contact details"
-    },
-    {
       "key": "candidates.profileParts.hiddenMore",
       "page": "Candidates",
       "area": "Profile parts",
@@ -6105,13 +6098,6 @@
       "text": "Cancel"
     },
     {
-      "key": "candidates.profileSectionForm.editLabel",
-      "page": "Candidates",
-      "area": "Profile section form",
-      "kind": "control",
-      "text": "Edit {label}"
-    },
-    {
       "key": "candidates.profileSectionForm.escCancelsCtrlSaves",
       "page": "Candidates",
       "area": "Profile section form",
@@ -6137,41 +6123,55 @@
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You approached} other {{who} approached}}"
+      "text": "{by, select, you {You approached} former {A former member approached} other {{who} approached}}"
     },
     {
       "key": "candidates.recentApproach.called",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You called ({outcome})} other {{who} called ({outcome})}}"
+      "text": "{by, select, you {You called ({outcome, select, connected {connected} voicemail {left voicemail} no_answer {no answer} wrong_number {wrong number} sent {sent a message} other {they replied}})} former {A former member called ({outcome, select, connected {connected} voicemail {left voicemail} no_answer {no answer} wrong_number {wrong number} sent {sent a message} other {they replied}})} other {{who} called ({outcome, select, connected {connected} voicemail {left voicemail} no_answer {no answer} wrong_number {wrong number} sent {sent a message} other {they replied}})}}"
     },
     {
       "key": "candidates.recentApproach.emailed",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You emailed} other {{who} emailed}}"
+      "text": "{by, select, you {You emailed} former {A former member emailed} other {{who} emailed}}"
     },
     {
       "key": "candidates.recentApproach.inProcessOnAnotherPosition",
       "page": "Candidates",
       "area": "Recent approach",
-      "kind": "description",
+      "kind": "control",
       "text": "In process on another position · {stageLabel}"
+    },
+    {
+      "key": "candidates.recentApproach.inProcessOnAnotherPositionAddedBy",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "In process on another position · {statusLabel} · added by {name}"
+    },
+    {
+      "key": "candidates.recentApproach.inProcessOnAnotherPositionStatus",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "In process on another position · {statusLabel}"
     },
     {
       "key": "candidates.recentApproach.inProcessOnTitleAddedBy",
       "page": "Candidates",
       "area": "Recent approach",
-      "kind": "description",
+      "kind": "control",
       "text": "In process on {title} · {statusLabel} · added by {name}"
     },
     {
       "key": "candidates.recentApproach.inProcessOnTitleStatusLabel",
       "page": "Candidates",
       "area": "Recent approach",
-      "kind": "description",
+      "kind": "control",
       "text": "In process on {title} · {statusLabel}"
     },
     {
@@ -6179,56 +6179,63 @@
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {In your sequence} other {In {who}'s sequence}}"
+      "text": "{by, select, you {In your sequence} former {In a former member's sequence} other {In {who}'s sequence}}"
     },
     {
-      "key": "candidates.recentApproach.lastApproachedText",
+      "key": "candidates.recentApproach.lastApproached",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "Last approached: {text}"
+      "text": "Last approached: {approach}"
     },
     {
       "key": "candidates.recentApproach.loggedACall",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You logged a call} other {{who} logged a call}}"
+      "text": "{by, select, you {You logged a call} former {A former member logged a call} other {{who} logged a call}}"
     },
     {
       "key": "candidates.recentApproach.loggedALinkedInMessage",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You logged a LinkedIn message} other {{who} logged a LinkedIn message}}"
+      "text": "{by, select, you {You logged a LinkedIn message} former {A former member logged a LinkedIn message} other {{who} logged a LinkedIn message}}"
     },
     {
       "key": "candidates.recentApproach.loggedAMeeting",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You logged a meeting} other {{who} logged a meeting}}"
+      "text": "{by, select, you {You logged a meeting} former {A former member logged a meeting} other {{who} logged a meeting}}"
     },
     {
       "key": "candidates.recentApproach.loggedAnEmail",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You logged an email} other {{who} logged an email}}"
+      "text": "{by, select, you {You logged an email} former {A former member logged an email} other {{who} logged an email}}"
     },
     {
       "key": "candidates.recentApproach.loggedAWhatsAppMessage",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You logged a WhatsApp message} other {{who} logged a WhatsApp message}}"
+      "text": "{by, select, you {You logged a WhatsApp message} former {A former member logged a WhatsApp message} other {{who} logged a WhatsApp message}}"
     },
     {
       "key": "candidates.recentApproach.outOfProcessOnAnother",
       "page": "Candidates",
       "area": "Recent approach",
-      "kind": "description",
+      "kind": "control",
       "text": "Out of process on another position"
+    },
+    {
+      "key": "candidates.recentApproach.placedOnAnotherPosition",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "Placed on another position"
     },
     {
       "key": "candidates.recentApproach.placedOnTitle",
@@ -6238,25 +6245,18 @@
       "text": "Placed on {title}"
     },
     {
+      "key": "candidates.recentApproach.repliedOnWhatsApp",
+      "page": "Candidates",
+      "area": "Recent approach",
+      "kind": "control",
+      "text": "{by, select, you {Replied to you on WhatsApp} former {Replied to a former member on WhatsApp} other {Replied to {who} on WhatsApp}}"
+    },
+    {
       "key": "candidates.recentApproach.repliedTo",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {Replied to you} other {Replied to {who}}}"
-    },
-    {
-      "key": "candidates.recentApproach.repliedToWhoOnWhatsApp",
-      "page": "Candidates",
-      "area": "Recent approach",
-      "kind": "description",
-      "text": "Replied to {who} on WhatsApp"
-    },
-    {
-      "key": "candidates.recentApproach.repliedToYouOnWhatsApp",
-      "page": "Candidates",
-      "area": "Recent approach",
-      "kind": "description",
-      "text": "Replied to you on WhatsApp"
+      "text": "{by, select, you {Replied to you} former {Replied to a former member} other {Replied to {who}}}"
     },
     {
       "key": "candidates.recentApproach.scheduled",
@@ -6270,7 +6270,7 @@
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "{by, select, you {You sent a WhatsApp message} other {{who} sent a WhatsApp message}}"
+      "text": "{by, select, you {You sent a WhatsApp message} former {A former member sent a WhatsApp message} other {{who} sent a WhatsApp message}}"
     },
     {
       "key": "candidates.recentApproach.statusLabelOnTitle",
@@ -6280,11 +6280,11 @@
       "text": "{statusLabel} on {title}"
     },
     {
-      "key": "candidates.recentApproach.thisPosition",
+      "key": "candidates.recentApproach.statusOnAnotherPosition",
       "page": "Candidates",
       "area": "Recent approach",
       "kind": "control",
-      "text": "this position"
+      "text": "{statusLabel} on another position"
     },
     {
       "key": "candidates.recentApproachConfirm.fullNameWasRecentlyApproached",
@@ -6306,6 +6306,13 @@
       "area": "Recent approach note",
       "kind": "control",
       "text": "Approached before"
+    },
+    {
+      "key": "candidates.recentApproachNote.more",
+      "page": "Candidates",
+      "area": "Recent approach note",
+      "kind": "control",
+      "text": " · +{count} more"
     },
     {
       "key": "candidates.recentApproachNote.recentlyApproached",
@@ -6434,13 +6441,6 @@
       "text": "{toggleLabel} (Esc)"
     },
     {
-      "key": "candidates.recordDetailsRail.addedOn",
-      "page": "Candidates",
-      "area": "Record details rail",
-      "kind": "control",
-      "text": "Added {date}"
-    },
-    {
       "key": "candidates.recordDetailsRail.addedOnBy",
       "page": "Candidates",
       "area": "Record details rail",
@@ -6488,13 +6488,6 @@
       "area": "Record details rail",
       "kind": "control",
       "text": "Record"
-    },
-    {
-      "key": "candidates.recordDetailsRail.researchedOn",
-      "page": "Candidates",
-      "area": "Record details rail",
-      "kind": "control",
-      "text": "Researched {date}"
     },
     {
       "key": "candidates.recordDetailsRail.sinceDate",
@@ -7022,11 +7015,11 @@
       "text": "Reason saved: {label}"
     },
     {
-      "key": "candidates.useExitReasonChange.setBy",
+      "key": "candidates.useExitReasonChange.setByName",
       "page": "Candidates",
       "area": "Exit reason",
       "kind": "control",
-      "text": "Set by {who}"
+      "text": "Set by {name}"
     },
     {
       "key": "candidates.useExitReasonChange.setByOn",
@@ -7034,6 +7027,13 @@
       "area": "Exit reason",
       "kind": "control",
       "text": "Set by {name} on {date}"
+    },
+    {
+      "key": "candidates.useExitReasonChange.setOn",
+      "page": "Candidates",
+      "area": "Exit reason",
+      "kind": "control",
+      "text": "Set on {date}"
     },
     {
       "key": "candidates.useNoteCardActions.noteDeletedToast",
@@ -22902,7 +22902,7 @@
       "page": "Across the app",
       "area": "Form fields",
       "kind": "error",
-      "text": "That {label} looks like a typo"
+      "text": "{label} looks like a typo"
     },
     {
       "key": "shared.languageOptions.beta",

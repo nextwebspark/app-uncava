@@ -13,7 +13,7 @@ export const DOCUMENT_CATEGORIES: {
   label: string;
   className: string;
 }[] = [
-  { value: "cv", label: "CV", className: "bg-u-accent-tint text-u-accent" },
+  { value: "cv", get label() { return candidatesWording.text("documents.cv"); }, className: "bg-u-accent-tint text-u-accent" },
   {
     value: "cover_letter",
     get label() { return candidatesWording.text("documents.coverLetter"); },

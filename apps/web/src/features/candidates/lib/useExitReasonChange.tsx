@@ -131,8 +131,10 @@ function hoverOf(given: CandidateExitReason): string {
   const by =
     given.setByName && date
       ? candidatesWording.text("useExitReasonChange.setByOn", { name: given.setByName, date })
-      : given.setByName || date
-        ? candidatesWording.text("useExitReasonChange.setBy", { who: given.setByName || date })
-        : null;
+      : given.setByName
+        ? candidatesWording.text("useExitReasonChange.setByName", { name: given.setByName })
+        : date
+          ? candidatesWording.text("useExitReasonChange.setOn", { date })
+          : null;
   return [given.note, by].filter(Boolean).join("\n");
 }

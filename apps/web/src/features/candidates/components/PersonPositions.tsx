@@ -126,11 +126,16 @@ function PositionCard({
           {position.positionTitle ?? candidatesWording.text("common.untitledPosition")}
         </Link>
         <span className="block truncate font-mono text-[11px] text-u-text3">
-          {candidatesWording.text("personPositions.addedByOnSource", {
-            name: position.addedByName ?? candidatesWording.text("personPositions.someone"),
-            date: formatInstantDate(position.addedAt),
-            source: CANDIDATE_SOURCE_STYLES[position.source]?.label ?? position.source,
-          })}
+          {position.addedByName
+            ? candidatesWording.text("personPositions.addedByOnSource", {
+              name: position.addedByName,
+              date: formatInstantDate(position.addedAt),
+              source: CANDIDATE_SOURCE_STYLES[position.source]?.label ?? position.source,
+            })
+            : candidatesWording.text("personPositions.addedBySomeoneOnSource", {
+              date: formatInstantDate(position.addedAt),
+              source: CANDIDATE_SOURCE_STYLES[position.source]?.label ?? position.source,
+            })}
         </span>
         <ExitReasonLine
           projectId={position.projectId}
@@ -149,9 +154,11 @@ function PositionCard({
       {consent}
       {position.workable ? (
         <StatusPicker
-          aria-label={candidatesWording.text("personPositions.statusOnPositionTitle", {
-            positionTitle: position.positionTitle ?? candidatesWording.text("common.thisPosition"),
-          })}
+          aria-label={
+            position.positionTitle != null
+              ? candidatesWording.text("personPositions.statusOnPositionTitle", { positionTitle: position.positionTitle })
+              : candidatesWording.text("personPositions.statusOnThisPosition")
+          }
           value={position.status}
           currentLabel={position.statusLabel}
           disabled={moving.isPending}
@@ -210,11 +217,15 @@ function PositionNextAction({
       <Popover
         width={380}
         hasPopup="dialog"
-        label={candidatesWording.text("personPositions.nextActionOnPosition", {
-          positionTitle: position.positionTitle ?? candidatesWording.text("common.thisPosition"),
-          title: first.title,
-          openCount: open.length,
-        })}
+        label={
+          position.positionTitle != null
+            ? candidatesWording.text("personPositions.nextActionOnPosition", {
+              positionTitle: position.positionTitle,
+              title: first.title,
+              openCount: open.length,
+            })
+            : candidatesWording.text("personPositions.nextActionOnThisPosition", { title: first.title, openCount: open.length })
+        }
         triggerClassName="flex h-full min-w-0 flex-1 items-center gap-2 text-start"
         trigger={(isOpen) => (
           <>

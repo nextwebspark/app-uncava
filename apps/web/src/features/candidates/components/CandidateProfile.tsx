@@ -125,6 +125,7 @@ import { AiActionButton } from "./AiActionButton";
 import { AiInferredBadge } from "./AiInferredBadge";
 import { focusNoteComposer } from "../../notes/lib/focusNoteComposer";
 import { candidatesWording } from "../wording";
+import { seniorityText } from "../../../lib/seniority";
 
 /** What a pencil opens: one of the form's sections, or the mandate's own columns. */
 type EditableSection = Exclude<ProfileFormSection, "note"> | "columns";
@@ -833,7 +834,7 @@ export function CandidateProfile({
                   <DetailGrid wide>
                     <DetailTile
                       label={candidatesWording.text("candidateProfile.seniority")}
-                      value={candidate.seniority}
+                      value={candidate.seniority ? seniorityText(candidate.seniority) : null}
                       badge={candidate.aiInferredFields.includes("seniority") ? <AiInferredBadge /> : undefined}
                     />
                     {canWrite && !background.isError && (
@@ -1451,7 +1452,6 @@ function joinFacts(facts: readonly (string | null | undefined)[]): string | null
   const present = facts.filter((fact): fact is string => Boolean(fact));
   return present.length > 0 ? present.join(" · ") : null;
 }
-
 
 type OutreachPart = Exclude<DrawerSection, "contact">;
 

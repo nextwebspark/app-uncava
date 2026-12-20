@@ -3,7 +3,6 @@ import type {
   CandidateSource,
   LawfulBasis,
   PersonPrivacy,
-  PrivacyNoticeChannel,
   PrivacyNoticeSkipReason,
 } from "../api/types";
 import { candidatesWording } from "../wording";
@@ -21,17 +20,6 @@ export const LAWFUL_BASES: readonly { value: LawfulBasis; label: string }[] = [
 
 export function lawfulBasisLabel(basis: LawfulBasis): string {
   return LAWFUL_BASES.find((entry) => entry.value === basis)?.label ?? basis;
-}
-
-/** @untranslated A notice's channel as the timeline's line says it; its sentence is the activity part's. */
-const CHANNELS: Record<PrivacyNoticeChannel, string> = {
-  privacy_email: "privacy email",
-  outreach_email: "first outreach email",
-  marked_by_hand: "marked by hand",
-};
-
-export function noticeChannelLabel(channel: PrivacyNoticeChannel): string {
-  return CHANNELS[channel];
 }
 
 const SKIPS: Record<PrivacyNoticeSkipReason, string> = {

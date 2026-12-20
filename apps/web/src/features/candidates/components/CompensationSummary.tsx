@@ -12,6 +12,7 @@ import {
   type PackagePart,
 } from "../lib/compensation";
 import { candidatesWording } from "../wording";
+import { noticePeriodText } from "../../../lib/noticePeriod";
 
 /**
  * A package as the profile reads it: the four figures as tiles, then the total with how it is made
@@ -60,7 +61,7 @@ export function CompensationSummary({ compensation }: { compensation: CandidateC
       <div className="mt-3">
         <DetailGrid>
           <DetailTile label={candidatesWording.text("compensationSummary.expectedPackage")} value={expectedPackageOf(currency, compensation.expectations)} full />
-          <DetailTile label={candidatesWording.text("common.noticePeriod")} value={compensation.noticePeriod} />
+          <DetailTile label={candidatesWording.text("common.noticePeriod")} value={compensation.noticePeriod ? noticePeriodText(compensation.noticePeriod) : null} />
           <DetailTile label={candidatesWording.text("common.availableFrom")} value={compensation.expectations?.availableFrom ?? null} />
           <DetailTile label={candidatesWording.text("compensationSummary.mobility")} value={mobilityOf(compensation.expectations)} full />
         </DetailGrid>

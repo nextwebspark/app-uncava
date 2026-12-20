@@ -303,7 +303,9 @@ export function consentChipTitleOf(
   titleOf: (projectId: string) => string | null,
 ): string {
   const proof = state.kind === "none" && !state.asked ? "" : consentProofLineOf(state);
-  const head = state.kind === "role" ? `${label} only: ${namedRolesOf(state, titleOf)}` : label;
+  const head = state.kind === "role"
+    ? candidatesWording.text("consentChoice.consentNamedRolesOnly", { label, roles: namedRolesOf(state, titleOf) })
+    : label;
   return [head, consentTermsOf(state), proof].filter(Boolean).join(" · ");
 }
 
@@ -475,7 +477,7 @@ export function emailCopyBlockOf(record: PersonRecord, firmReadyForNotices: bool
   if (!firmReadyForNotices) return copyNeedsFirmDetails();
   if (record.contacts.emails.length === 0) return candidatesWording.text("common.noEmailOnFile");
   if (record.doNotContact) return candidatesWording.text("candidateProfile.doNotContactIsSet");
-  if (record.processingRestriction) return candidatesWording.text("consentChoice.processingRestricted");
+  if (record.processingRestriction) return candidatesWording.text("candidatePrivacy.processingRestricted");
   return null;
 }
 

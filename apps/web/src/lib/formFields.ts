@@ -8,16 +8,16 @@ import { sharedWording } from "./shared/wording";
  * one. Both are about the same thing — an untouched input posts `""`, which is not a value.
  */
 
+/** A field's name, or a function reading it: a schema built at import reads its words when an error is shown. */
+export type FieldLabel = string | (() => string);
+
+const labelOf = (label: FieldLabel) => (typeof label === "function" ? label() : label);
+
 /**
  * A number typed into a text input arrives as a string, and an untouched one as `""`. Coercing
  * blindly would send `NaN`, and `z.coerce.number()` reads `""` as 0 — a company with no published
  * headcount would be filed as having none, which is a different claim. So: empty means omitted.
  */
-
-/** A field's name, or a function reading it: a schema built at import reads its words when an error is shown. */
-export type FieldLabel = string | (() => string);
-
-const labelOf = (label: FieldLabel) => (typeof label === "function" ? label() : label);
 
 export const optionalNumber = (label: FieldLabel, max: number) =>
   z
@@ -31,7 +31,7 @@ export const optionalNumber = (label: FieldLabel, max: number) =>
       error: () => sharedWording.text("formFields.labelMustBeOrGreater", { label: labelOf(label) }),
     })
     .refine((value) => value === undefined || value <= max, {
-      error: () => sharedWording.text("formFields.thatLabelLooksLikeA", { label: labelOf(label).toLowerCase() }),
+      error: () => sharedWording.text("formFields.thatLabelLooksLikeA", { label: labelOf(label) }),
     });
 
 /**

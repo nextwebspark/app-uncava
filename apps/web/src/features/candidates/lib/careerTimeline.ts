@@ -118,7 +118,12 @@ function sameCompany(a: string | null, b: string): boolean {
 export function careerSummary(career: readonly CandidateCareerEntry[]): string | null {
   if (career.length === 0) return null;
   const headline = career.find((post) => isCurrent(post.period)) ?? career[0];
-  const where = [headline.title, headline.company].filter(Boolean).join(" at ");
-  const count = candidatesWording.text("careerTimeline.posts", { careerCount: career.length });
-  return where ? `${where} · ${count}` : count;
+  const count = career.length;
+  if (headline.title && headline.company) {
+    return candidatesWording.text("careerTimeline.titleAtCompanyPosts", { title: headline.title, company: headline.company, count });
+  }
+  const where = headline.title || headline.company;
+  return where
+    ? candidatesWording.text("careerTimeline.onlyOnePartPosts", { where, count })
+    : candidatesWording.text("careerTimeline.posts", { count });
 }

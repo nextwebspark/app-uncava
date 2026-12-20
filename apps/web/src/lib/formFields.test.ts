@@ -33,7 +33,7 @@ describe("optionalNumber", () => {
   });
 
   it("refuses a figure past the field's ceiling", () => {
-    expect(messageFor("20000000")).toBe("That employees looks like a typo");
+    expect(messageFor("20000000")).toBe("Employees looks like a typo");
   });
 });
 

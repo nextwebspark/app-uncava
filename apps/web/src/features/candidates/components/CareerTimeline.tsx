@@ -61,7 +61,7 @@ export function CareerTimeline({ career }: { career: readonly CandidateCareerEnt
           onClick={() => setShowAll((current) => !current)}
           className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-u-accent transition hover:underline"
         >
-          {showAll ? candidatesWording.text("careerTimeline.showFewer") : candidatesWording.text("careerTimeline.showAllCareerCountPosts", { careerCount: career.length })}
+          {showAll ? candidatesWording.text("careerTimeline.showFewer") : candidatesWording.text("careerTimeline.showAllPosts", { count: career.length })}
         </button>
       )}
     </>

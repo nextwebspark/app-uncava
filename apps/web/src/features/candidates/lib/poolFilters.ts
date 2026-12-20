@@ -17,6 +17,7 @@ import type {
   PoolView,
 } from "../api/types";
 import { candidatesWording } from "../wording";
+import { seniorityText } from "../../../lib/seniority";
 
 /** The Candidates page with nothing narrowed: everyone, newest activity first. */
 export const NO_POOL_FILTERS: PoolFilters = {
@@ -167,7 +168,7 @@ export function poolColumnFilters(
     ),
     experience: ticked("experience", candidatesWording.text("poolFilters.experience"), EXPERIENCE),
     seniority: ticked("seniorities", candidatesWording.text("poolFilters.seniority"), [
-      ...CANDIDATE_SENIORITIES.map((tier) => ({ value: tier, label: tier })),
+      ...CANDIDATE_SENIORITIES.map((tier) => ({ value: tier, label: seniorityText(tier) })),
       { value: NO_SENIORITY, label: candidatesWording.text("common.notRecorded") },
     ]),
     contact: ticked("contacts", candidatesWording.text("poolFilters.contact"), CONTACTS),

@@ -68,7 +68,7 @@ export function PersonTagsSection({ person, className }: { person: PersonRecord;
           <Popover
             width={280}
             hasPopup="dialog"
-            label={candidatesWording.text("personTagsSection.showAllHeldCountTags", { heldCount: held.length })}
+            label={candidatesWording.text("personTagsSection.showAllTags", { count: held.length })}
             triggerClassName={cn(MORE_CHIP, "flex-none hover:text-u-text")}
             trigger={() => `+${hidden}`}
           >
