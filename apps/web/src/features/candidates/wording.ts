@@ -2334,9 +2334,9 @@ export const candidatesWording = defineWording(
     },
     "noteParts.editedBySomeone": { kind: "control", area: "Note parts", text: "Edited by someone" },
     "useExitReasonChange.setOn": { kind: "control", area: "Exit reason", text: "Set on {date}" },
-    "common.aboutThePersonEveryPosition": {
+    "activityDetailDialog.aboutThePersonEveryPosition": {
       kind: "control",
-      area: "Shared",
+      area: "Activity detail dialog",
       text: "About the person · every position",
     },
     "activityDetailDialog.answerAndProof": {
@@ -2395,7 +2395,7 @@ export const candidatesWording = defineWording(
     "activityDetailDialog.openAssessment": { kind: "control", area: "Activity detail dialog", text: "Open Assessment" },
     "activityDetailDialog.openTask": { kind: "control", area: "Activity detail dialog", text: "Open task" },
     "activityDetailDialog.emailSent": { kind: "control", area: "Activity detail dialog", text: "Email sent" },
-    "common.reply": { kind: "control", area: "Shared", text: "Reply" },
+    "activityDetailDialog.reply": { kind: "control", area: "Activity detail dialog", text: "Reply" },
     "activityDetailDialog.callBooked": { kind: "control", area: "Activity detail dialog", text: "Call booked" },
     "activityDetailDialog.callMoved": { kind: "control", area: "Activity detail dialog", text: "Call moved" },
     "activityDetailDialog.callCancelled": { kind: "control", area: "Activity detail dialog", text: "Call cancelled" },
@@ -2514,7 +2514,7 @@ export const candidatesWording = defineWording(
       area: "Activity timeline",
       text: "{chosenCount, plural, one {# person} other {# people}}",
     },
-    "common.automation": { kind: "control", area: "Shared", text: "Automation" },
+    "activityVisuals.automation": { kind: "control", area: "Activity visuals", text: "Automation" },
     "assessmentReviewDialog.technical": { kind: "control", area: "Assessment review dialog", text: "Technical" },
     "assessmentReviewDialog.behavioural": { kind: "control", area: "Assessment review dialog", text: "Behavioural" },
     "common.assessmentReport": {
@@ -2618,7 +2618,7 @@ export const candidatesWording = defineWording(
     "assessmentTab.clearedNotSaved": { kind: "control", area: "Assessment tab", text: "Cleared · not saved" },
     "assessmentTab.editedNotSaved": { kind: "control", area: "Assessment tab", text: "Edited · not saved" },
     "assessmentTab.scoredNotSaved": { kind: "control", area: "Assessment tab", text: "Scored · not saved" },
-    "common.noLongerInTheBrief": { kind: "control", area: "Shared", text: "No longer in the brief" },
+    "assessmentTab.noLongerInTheBrief": { kind: "control", area: "Assessment tab", text: "No longer in the brief" },
     "assessmentTab.draft": { kind: "control", area: "Assessment tab", text: "Draft" },
     "assessmentTab.needsInput": { kind: "control", area: "Assessment tab", text: "Needs input" },
     "assessmentTab.changed": { kind: "control", area: "Assessment tab", text: "Changed" },
@@ -2713,7 +2713,7 @@ export const candidatesWording = defineWording(
       area: "Ask consent by email dialog",
       text: "Ask {peopleCount, plural, one {# person} other {# people}}",
     },
-    "common.about": { kind: "control", area: "Shared", text: "About" },
+    "askConsentByEmailDialog.about": { kind: "control", area: "Ask consent by email dialog", text: "About" },
     "askConsentByEmailDialog.theRoleTheEmailAsks": {
       kind: "control",
       area: "Ask consent by email dialog",
@@ -3589,7 +3589,7 @@ export const candidatesWording = defineWording(
       area: "Assessment review dialog",
       text: "<k>{keep}</k> keep · <k>{change}</k> change · <k>{clear}</k> clear · <k>↑</k><k>↓</k> move",
     },
-    "common.taskDone": { kind: "control", area: "Shared", text: "Done" },
+    "activityItems.taskDone": { kind: "control", area: "Activity items", text: "Done" },
     "documentCard.currentVersion": { kind: "control", area: "Document card", text: "Current" },
     "activityPresentation.emails": { kind: "control", area: "Activity presentation", text: "Emails" },
     "activityPresentation.meetings": { kind: "control", area: "Activity presentation", text: "Meetings" },

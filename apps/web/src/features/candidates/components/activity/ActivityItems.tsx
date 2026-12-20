@@ -387,7 +387,7 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
 
 const TASK_STATE_WORDS: Record<TaskState, string | null> = {
   open: null,
-  get done() { return candidatesWording.text("common.taskDone"); },
+  get done() { return candidatesWording.text("activityItems.taskDone"); },
   get cancelled() { return candidatesWording.text("activityItems.cancelled"); },
 };
 
@@ -511,7 +511,7 @@ function NoteChips({ aboutThePerson, edited }: { aboutThePerson: boolean; edited
           {candidatesWording.text("activityItems.edited")}
         </Chip>
       )}
-      {aboutThePerson && <Chip>{candidatesWording.text("common.aboutThePersonEveryPosition")}</Chip>}
+      {aboutThePerson && <Chip>{candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition")}</Chip>}
     </span>
   );
 }

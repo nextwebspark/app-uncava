@@ -601,7 +601,7 @@ export function previewOf(entry: PersonTimelineEntry, catalog?: PipelineCatalog 
     case "EMAIL_REPLIED":
       return {
         type: "email",
-        label: details.sequence ? candidatesWording.text("activityPresentation.replyToSequence", { sequence: details.sequence }) : candidatesWording.text("common.reply"),
+        label: details.sequence ? candidatesWording.text("activityPresentation.replyToSequence", { sequence: details.sequence }) : candidatesWording.text("activityDetailDialog.reply"),
         detail: null,
       };
     case "DOCUMENT_ADDED":
@@ -645,7 +645,7 @@ const FIELD_LABELS: Record<string, string> = {
   get gender() { return candidatesWording.text("candidateProfile.gender"); },
   get yearsExperience() { return candidatesWording.text("candidateForm.yearsOfExperience"); },
   linkedinUrl: "LinkedIn",
-  get summary() { return candidatesWording.text("common.about"); },
+  get summary() { return candidatesWording.text("askConsentByEmailDialog.about"); },
   get currency() { return candidatesWording.text("candidateFieldGroups.currency"); },
   get baseSalary() { return candidatesWording.text("candidateForm.baseSalary"); },
   get bonus() { return candidatesWording.text("compensation.bonus"); },
@@ -814,7 +814,7 @@ export function actorNameOf(actor: ActivityActor, executive: ActivityExecutive):
     case "executive":
       return executive.fullName;
     case "automation":
-      return candidatesWording.text("common.automation");
+      return candidatesWording.text("activityVisuals.automation");
     default:
       return candidatesWording.text("personPositions.someoneOnItsOwn");
   }

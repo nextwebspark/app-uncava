@@ -1310,6 +1310,13 @@
       "text": "The role has no title yet."
     },
     {
+      "key": "candidates.activityDetailDialog.aboutThePersonEveryPosition",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "About the person · every position"
+    },
+    {
       "key": "candidates.activityDetailDialog.addedToProjectTitle",
       "page": "Candidates",
       "area": "Activity detail dialog",
@@ -1800,6 +1807,13 @@
       "text": "Received"
     },
     {
+      "key": "candidates.activityDetailDialog.reply",
+      "page": "Candidates",
+      "area": "Activity detail dialog",
+      "kind": "control",
+      "text": "Reply"
+    },
+    {
       "key": "candidates.activityDetailDialog.resultLabel",
       "page": "Candidates",
       "area": "Activity detail dialog",
@@ -2246,6 +2260,13 @@
       "area": "Activity items",
       "kind": "control",
       "text": "<span>{name}</span> made {entriesCount, plural, one {# change} other {# changes}}"
+    },
+    {
+      "key": "candidates.activityItems.taskDone",
+      "page": "Candidates",
+      "area": "Activity items",
+      "kind": "control",
+      "text": "Done"
     },
     {
       "key": "candidates.activityItems.thisNoteWasDeleted",
@@ -3151,6 +3172,13 @@
       "text": "Who"
     },
     {
+      "key": "candidates.activityVisuals.automation",
+      "page": "Candidates",
+      "area": "Activity visuals",
+      "kind": "control",
+      "text": "Automation"
+    },
+    {
       "key": "candidates.addCandidateForm.addedAsANewPersonToast",
       "page": "Candidates",
       "area": "Add candidate form",
@@ -3415,6 +3443,13 @@
       "area": "AI inferred badge",
       "kind": "description",
       "text": "AI-suggested — saving the Background section confirms it"
+    },
+    {
+      "key": "candidates.askConsentByEmailDialog.about",
+      "page": "Candidates",
+      "area": "Ask consent by email dialog",
+      "kind": "control",
+      "text": "About"
     },
     {
       "key": "candidates.askConsentByEmailDialog.askFullNameByEmail",
@@ -3996,6 +4031,13 @@
       "area": "Assessment tab",
       "kind": "empty-state",
       "text": "No AI draft kept, changed or cleared yet."
+    },
+    {
+      "key": "candidates.assessmentTab.noLongerInTheBrief",
+      "page": "Candidates",
+      "area": "Assessment tab",
+      "kind": "control",
+      "text": "No longer in the brief"
     },
     {
       "key": "candidates.assessmentTab.nothingNewSinceTheAi",
@@ -6490,20 +6532,6 @@
       "text": "{years, plural, one {# yr} other {# yrs}}"
     },
     {
-      "key": "candidates.common.about",
-      "page": "Candidates",
-      "area": "Shared",
-      "kind": "control",
-      "text": "About"
-    },
-    {
-      "key": "candidates.common.aboutThePersonEveryPosition",
-      "page": "Candidates",
-      "area": "Shared",
-      "kind": "control",
-      "text": "About the person · every position"
-    },
-    {
       "key": "candidates.common.addExecutive",
       "page": "Candidates",
       "area": "Shared",
@@ -6544,13 +6572,6 @@
       "area": "Shared",
       "kind": "control",
       "text": "Assessment report"
-    },
-    {
-      "key": "candidates.common.automation",
-      "page": "Candidates",
-      "area": "Shared",
-      "kind": "control",
-      "text": "Automation"
     },
     {
       "key": "candidates.common.availableFrom",
@@ -6651,13 +6672,6 @@
       "text": "No email on file"
     },
     {
-      "key": "candidates.common.noLongerInTheBrief",
-      "page": "Candidates",
-      "area": "Shared",
-      "kind": "control",
-      "text": "No longer in the brief"
-    },
-    {
       "key": "candidates.common.notGiven",
       "page": "Candidates",
       "area": "Shared",
@@ -6707,13 +6721,6 @@
       "text": "Remove from mandate"
     },
     {
-      "key": "candidates.common.reply",
-      "page": "Candidates",
-      "area": "Shared",
-      "kind": "control",
-      "text": "Reply"
-    },
-    {
       "key": "candidates.common.scoredAgainstThisBrief",
       "page": "Candidates",
       "area": "Shared",
@@ -6733,13 +6740,6 @@
       "area": "Shared",
       "kind": "control",
       "text": "Set owner"
-    },
-    {
-      "key": "candidates.common.taskDone",
-      "page": "Candidates",
-      "area": "Shared",
-      "kind": "control",
-      "text": "Done"
     },
     {
       "key": "candidates.common.thisPosition",

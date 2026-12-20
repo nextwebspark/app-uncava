@@ -29,7 +29,7 @@ const GROUP_TITLE: Record<ReviewGroup, string> = {
   get technical() { return candidatesWording.text("assessmentReviewDialog.technical"); },
   get behavioural() { return candidatesWording.text("assessmentReviewDialog.behavioural"); },
   get report() { return candidatesWording.text("common.assessmentReport"); },
-  get retired() { return candidatesWording.text("common.noLongerInTheBrief"); },
+  get retired() { return candidatesWording.text("assessmentTab.noLongerInTheBrief"); },
 };
 
 type ReviewItem =
