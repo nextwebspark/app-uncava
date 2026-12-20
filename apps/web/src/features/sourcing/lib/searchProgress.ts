@@ -70,13 +70,15 @@ export function secondsLeftOf(run: SourcingRun, parallelism: number, now: number
 
 const millisOf = (instant: string | null) => (instant === null ? Number.NaN : Date.parse(instant));
 
-/** "About 40 s left": rounded so the line does not flicker, and never a precise-looking promise. */
-export function timeLeftLine(seconds: number | null): string {
-  if (seconds === null) return sourcingWording.text("searchProgress.usuallyAMinuteOrTwo");
-  if (seconds < 15) return sourcingWording.text("searchProgress.almostDone");
-  if (seconds < 60) return sourcingWording.text("searchProgress.aboutSecondsLeft", { round: Math.round(seconds / 10) * 10 });
-  const minutes = Math.round(seconds / 60);
-  return sourcingWording.text("searchProgress.aboutMinutesLeft", { minutes });
+/**
+ * Which "time left" the searching line says: rounded so it does not flicker, and never a precise-looking promise.
+ * @untranslated `left` is a select key.
+ */
+export function timeLeftOf(seconds: number | null): { left: "unknown" | "almost" | "seconds" | "minutes"; seconds: number; minutes: number } {
+  if (seconds === null) return { left: "unknown", seconds: 0, minutes: 0 };
+  if (seconds < 15) return { left: "almost", seconds, minutes: 0 };
+  if (seconds < 60) return { left: "seconds", seconds: Math.round(seconds / 10) * 10, minutes: 0 };
+  return { left: "minutes", seconds, minutes: Math.round(seconds / 60) };
 }
 
 /** What the AI is doing while it drafts the search from the brief, one line at a time. */

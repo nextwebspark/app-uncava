@@ -75,9 +75,9 @@ export function SearchBar({
       ? sourcingWording.text("searchBar.counting")
       : counts?.counted
         ? sourcingWording.text("searchBar.matchAndToBuy", {
-          sum: sum(included, "match"),
-          sum2: sum(included, "toBuy"),
-          sum3: sum(included, "onFile"),
+          match: sum(included, "match"),
+          toBuy: sum(included, "toBuy"),
+          onFile: sum(included, "onFile"),
         })
         : "";
   const summary = criteria
@@ -316,7 +316,7 @@ function TitlesField({
               </button>
             )}
           </div>
-          <WordsEditor words={words} onChange={setWords} ariaLabel={sourcingWording.text("searchBar.addATitleWord")} placeholder={sourcingWording.text("searchBar.addATitleWordLabel")} />
+          <WordsEditor words={words} onChange={setWords} ariaLabel={sourcingWording.text("searchBar.addATitleWord")} placeholder={sourcingWording.text("searchBar.addATitleWordPlaceholder")} />
           <p className="mt-1.5 px-1 text-note text-u-text3">
             {full
               ? sourcingWording.text("searchBar.wordsAtMostBesidesC", { maxTerms: MAX_TERMS })
@@ -465,7 +465,7 @@ function WhereField({
             }
             className="mt-2 h-8 w-full rounded-md border border-u-border-strong bg-u-surface px-2 text-note"
           >
-            <option value="">{sourcingWording.text("searchBar.addACountryLabel")}</option>
+            <option value="">{sourcingWording.text("searchBar.addACountryPlaceholder")}</option>
             {countries
               .filter((country) => !criteria.countryCodes.includes(country.code))
               .map((country) => (

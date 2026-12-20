@@ -19647,14 +19647,14 @@
       "page": "Contact lookup",
       "area": "Contact details dialog",
       "kind": "control",
-      "text": "{label} kind"
+      "text": "{channel, select, email {Email} other {Phone}} {index} kind"
     },
     {
       "key": "contactLookup.contactDetailsDialog.labelVerified",
       "page": "Contact lookup",
       "area": "Contact details dialog",
       "kind": "control",
-      "text": "{label} verified"
+      "text": "{channel, select, email {Email} other {Phone}} {index} verified"
     },
     {
       "key": "contactLookup.contactDetailsDialog.markAsVerified",
@@ -19717,7 +19717,7 @@
       "page": "Contact lookup",
       "area": "Contact details dialog",
       "kind": "control",
-      "text": "{heading} {index}"
+      "text": "{channel, select, email {Email} other {Phone}} {index}"
     },
     {
       "key": "contactLookup.contactDetailsDialog.save",
@@ -19982,7 +19982,7 @@
       "key": "contactLookup.phoneActions.doNotContactIsSet",
       "page": "Contact lookup",
       "area": "Phone actions",
-      "kind": "control",
+      "kind": "help",
       "text": "Do not contact is set"
     },
     {
@@ -45739,7 +45739,7 @@
       "text": "Add a country"
     },
     {
-      "key": "sourcing.searchBar.addACountryLabel",
+      "key": "sourcing.searchBar.addACountryPlaceholder",
       "page": "Sourcing",
       "area": "Search bar",
       "kind": "control",
@@ -45753,7 +45753,7 @@
       "text": "Add a title word"
     },
     {
-      "key": "sourcing.searchBar.addATitleWordLabel",
+      "key": "sourcing.searchBar.addATitleWordPlaceholder",
       "page": "Sourcing",
       "area": "Search bar",
       "kind": "control",
@@ -45918,7 +45918,7 @@
       "page": "Sourcing",
       "area": "Search bar",
       "kind": "description",
-      "text": "≈ {sum} match · {sum2} to buy · {sum3} already on file"
+      "text": "≈ {match} match · {toBuy} to buy · {onFile} already on file"
     },
     {
       "key": "sourcing.searchBar.maxWordsAtMost",
@@ -45938,7 +45938,7 @@
       "key": "sourcing.searchBar.noLinkedInPage",
       "page": "Sourcing",
       "area": "Search bar",
-      "kind": "control",
+      "kind": "description",
       "text": "{company} <signal>— no LinkedIn page; add it with Edit company</signal>"
     },
     {
@@ -46173,32 +46173,11 @@
       "text": "VP · Head · Director"
     },
     {
-      "key": "sourcing.searchProgress.aboutMinutesLeft",
-      "page": "Sourcing",
-      "area": "Search progress",
-      "kind": "description",
-      "text": "About {minutes} min left"
-    },
-    {
-      "key": "sourcing.searchProgress.aboutSecondsLeft",
-      "page": "Sourcing",
-      "area": "Search progress",
-      "kind": "description",
-      "text": "About {round} s left"
-    },
-    {
       "key": "sourcing.searchProgress.addingLocalWords",
       "page": "Sourcing",
       "area": "Search progress",
       "kind": "description",
       "text": "Adding the local words for each title…"
-    },
-    {
-      "key": "sourcing.searchProgress.almostDone",
-      "page": "Sourcing",
-      "area": "Search progress",
-      "kind": "description",
-      "text": "Almost done"
     },
     {
       "key": "sourcing.searchProgress.checkingTitles",
@@ -46296,7 +46275,7 @@
       "page": "Sourcing",
       "area": "Search status",
       "kind": "description",
-      "text": "<strong>Counting who matches at each company</strong><dim> · free, nothing is bought{showElapsed, select, yes { · {elapsed}s} other {}}{slow, select, yes { · still working} other {}}</dim>"
+      "text": "<strong>Counting who matches at each company</strong><dim> · free, nothing is bought</dim>{showElapsed, select, yes {<mono> · {elapsed}s</mono>} other {}}{slow, select, yes {<dim> · still working</dim>} other {}}"
     },
     {
       "key": "sourcing.searchStatus.found",
@@ -46310,7 +46289,7 @@
       "page": "Sourcing",
       "area": "Search status",
       "kind": "description",
-      "text": "<strong>Searching · {done} of {total} done</strong><mono> · {people, plural, one {# executive} other {# executives}} fit so far{considered, plural, =0 {} other { · # looked at}}</mono><dim> · {timeLeft}</dim>"
+      "text": "<strong>Searching · {done} of {total} done</strong><mono> · {people, plural, one {# executive} other {# executives}} fit so far{considered, plural, =0 {} other { · # looked at}}</mono><dim> · {left, select, unknown {Usually a minute or two} almost {Almost done} seconds {About {seconds} s left} other {About {minutes} min left}}</dim>"
     },
     {
       "key": "sourcing.searchStatus.stop",
@@ -46525,7 +46504,7 @@
     {
       "key": "sourcing.useSuggestions.addedToast",
       "page": "Sourcing",
-      "area": "Use suggestions",
+      "area": "Suggestions",
       "kind": "toast",
       "text": "{added, plural, =0 {Nobody was added} one {Added # executive to In universe} other {Added # executives to In universe}}{already, plural, =0 {} other { · # already on this position}}{expired, plural, =0 {} other { · # expired — search again}}{withheld, plural, =0 {} other { · # on the suppression list or restricted}}"
     },
@@ -47909,7 +47888,7 @@
       "text": "Search people by name"
     },
     {
-      "key": "strategy.peopleStrategyEditor.searchPeopleByNameLabel",
+      "key": "strategy.peopleStrategyEditor.searchPeopleByNamePlaceholder",
       "page": "Strategy",
       "area": "People strategy editor",
       "kind": "control",
@@ -48091,39 +48070,11 @@
       "text": "Phone on file at ContactOut"
     },
     {
-      "key": "strategy.personPreviewDrawer.addToFind",
-      "page": "Strategy",
-      "area": "Person preview drawer",
-      "kind": "description",
-      "text": "Add them to the mandate to find it."
-    },
-    {
       "key": "strategy.personPreviewDrawer.alreadyMappedInThisMandate",
       "page": "Strategy",
       "area": "Person preview drawer",
       "kind": "description",
       "text": "Already mapped in this mandate."
-    },
-    {
-      "key": "strategy.personPreviewDrawer.aPersonalEmail",
-      "page": "Strategy",
-      "area": "Person preview drawer",
-      "kind": "control",
-      "text": "a personal email"
-    },
-    {
-      "key": "strategy.personPreviewDrawer.aPhoneNumber",
-      "page": "Strategy",
-      "area": "Person preview drawer",
-      "kind": "control",
-      "text": "a phone number"
-    },
-    {
-      "key": "strategy.personPreviewDrawer.aWorkEmail",
-      "page": "Strategy",
-      "area": "Person preview drawer",
-      "kind": "control",
-      "text": "a work email"
     },
     {
       "key": "strategy.personPreviewDrawer.collapseAll",
@@ -48145,6 +48096,20 @@
       "area": "Person preview drawer",
       "kind": "control",
       "text": "Contact"
+    },
+    {
+      "key": "strategy.personPreviewDrawer.contactsHeld",
+      "page": "Strategy",
+      "area": "Person preview drawer",
+      "kind": "description",
+      "text": "ContactOut has {held, select, work {a work email} personal {a personal email} phone {a phone number} workAndPersonal {a work email and a personal email} workAndPhone {a work email and a phone number} personalAndPhone {a personal email and a phone number} other {a work email, a personal email and a phone number}} for this person."
+    },
+    {
+      "key": "strategy.personPreviewDrawer.contactsHeldAddToFind",
+      "page": "Strategy",
+      "area": "Person preview drawer",
+      "kind": "description",
+      "text": "ContactOut has {held, select, work {a work email} personal {a personal email} phone {a phone number} workAndPersonal {a work email and a personal email} workAndPhone {a work email and a phone number} personalAndPhone {a personal email and a phone number} other {a work email, a personal email and a phone number}} for this person. Add them to the mandate to find {count, plural, one {it} other {it}}."
     },
     {
       "key": "strategy.personPreviewDrawer.countryFact",
@@ -48201,13 +48166,6 @@
       "area": "Person preview drawer",
       "kind": "control",
       "text": "Languages"
-    },
-    {
-      "key": "strategy.personPreviewDrawer.listedContacts",
-      "page": "Strategy",
-      "area": "Person preview drawer",
-      "kind": "description",
-      "text": "ContactOut has {list} for this person."
     },
     {
       "key": "strategy.personPreviewDrawer.loadingContacts",
@@ -48389,14 +48347,7 @@
       "page": "Strategy",
       "area": "Saved search row",
       "kind": "control",
-      "text": "<active>Active · </active>{provenance} · {date}"
-    },
-    {
-      "key": "strategy.savedSearchRow.provenanceLineIdle",
-      "page": "Strategy",
-      "area": "Saved search row",
-      "kind": "control",
-      "text": "{provenance} · {date}"
+      "text": "{current, select, yes {<active>Active · </active>} other {}}{provenance} · {date}"
     },
     {
       "key": "strategy.savedSearchRow.renameName",

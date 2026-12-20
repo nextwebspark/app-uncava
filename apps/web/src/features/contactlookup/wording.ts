@@ -83,11 +83,19 @@ export const contactLookupWording = defineWording(
       area: "Contact details dialog",
       text: "marks the one used first. Shared on every position this person is in.",
     },
-    "contactDetailsDialog.labelKind": { kind: "control", area: "Contact details dialog", text: "{label} kind" },
+    "contactDetailsDialog.labelKind": {
+      kind: "control",
+      area: "Contact details dialog",
+      text: "{channel, select, email {Email} other {Phone}} {index} kind",
+    },
     "contactDetailsDialog.work": { kind: "control", area: "Contact details dialog", text: "Work" },
     "contactDetailsDialog.personal": { kind: "control", area: "Contact details dialog", text: "Personal" },
     "contactDetailsDialog.verified": { kind: "control", area: "Contact details dialog", text: "Verified" },
-    "contactDetailsDialog.labelVerified": { kind: "control", area: "Contact details dialog", text: "{label} verified" },
+    "contactDetailsDialog.labelVerified": {
+      kind: "control",
+      area: "Contact details dialog",
+      text: "{channel, select, email {Email} other {Phone}} {index} verified",
+    },
     "contactDetailsDialog.verifiedClickToUnmark": {
       kind: "control",
       area: "Contact details dialog",
@@ -123,7 +131,7 @@ export const contactLookupWording = defineWording(
     },
     "phoneActions.whatsAppPersonName": { kind: "control", area: "Phone actions", text: "WhatsApp {personName}" },
     "phoneActions.saveAsInternational": { kind: "control", area: "Phone actions", text: "Save as {international}" },
-    "phoneActions.doNotContactIsSet": { kind: "control", area: "Phone actions", text: "Do not contact is set" },
+    "phoneActions.doNotContactIsSet": { kind: "help", area: "Phone actions", text: "Do not contact is set" },
     "phoneActions.youCanReadThisNumber": {
       kind: "help",
       area: "Phone actions",
@@ -161,7 +169,11 @@ export const contactLookupWording = defineWording(
       area: "Contact details dialog",
       text: "Remove {channel, select, email {email} other {phone}} {index}",
     },
-    "contactDetailsDialog.rowLabel": { kind: "control", area: "Contact details dialog", text: "{heading} {index}" },
+    "contactDetailsDialog.rowLabel": {
+      kind: "control",
+      area: "Contact details dialog",
+      text: "{channel, select, email {Email} other {Phone}} {index}",
+    },
     "phoneActions.addedFromTitle": {
       kind: "description",
       area: "Phone actions",

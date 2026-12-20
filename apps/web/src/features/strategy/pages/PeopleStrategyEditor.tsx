@@ -259,7 +259,7 @@ export function PeopleStrategyEditor({
           elsewhere: result.elsewhere,
           skipped: result.skipped,
           unavailable: result.unavailable,
-          }),
+        }),
       );
     },
     onError: (error) => toast.error(messageFor(error)),
@@ -340,7 +340,7 @@ export function PeopleStrategyEditor({
           value={filter.name ?? ""}
           onChange={(name) => applyFilter({ ...filter, name: name || null })}
           label={strategyWording.text("peopleStrategyEditor.searchPeopleByName")}
-          placeholder={strategyWording.text("peopleStrategyEditor.searchPeopleByNameLabel")}
+          placeholder={strategyWording.text("peopleStrategyEditor.searchPeopleByNamePlaceholder")}
           maxLength={120}
           onEnter={() => {
             if (canSearch) void handleSearch();

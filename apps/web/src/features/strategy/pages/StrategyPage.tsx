@@ -378,7 +378,7 @@ function StrategyEditor({ toggle }: { toggle: ReactNode }) {
           added: result.added,
           label: stageByStatus(status).label,
           skipped: result.skipped,
-          }),
+        }),
       );
     },
     onError: (error) => toast.error(messageFor(error)),

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 import type { SourcingRun } from "../api/sourcingApi";
-import { consideredOf, secondsLeftOf, timeLeftLine } from "../lib/searchProgress";
+import { consideredOf, secondsLeftOf, timeLeftOf } from "../lib/searchProgress";
 import { sourcingWording } from "../wording";
 
 /** What the panel is doing now, in the order it happens. */
@@ -72,6 +72,7 @@ function PhaseLine({ phase }: { phase: SearchPhase }) {
             { showElapsed: elapsed >= 3 ? "yes" : "no", elapsed, slow: elapsed >= 20 ? "yes" : "no" },
             {
               strong: (chunks) => <span className="font-medium">{chunks}</span>,
+              mono: (chunks) => <span className="font-mono tabular-nums text-u-text3">{chunks}</span>,
               dim: (chunks) => <span className="text-u-text3">{chunks}</span>,
             },
           )}
@@ -90,7 +91,7 @@ function PhaseLine({ phase }: { phase: SearchPhase }) {
                 total: run.companiesTotal,
                 people: run.suggested,
                 considered,
-                timeLeft: timeLeftLine(secondsLeftOf(run, phase.parallelism, now)),
+                ...timeLeftOf(secondsLeftOf(run, phase.parallelism, now)),
               },
               {
                 strong: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,

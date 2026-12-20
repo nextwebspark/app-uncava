@@ -275,7 +275,7 @@ function ContactLine({
   const { control, register, formState } = useFormContext<ContactEntriesForm>();
   const name = channel === "email" ? "emails" : "phones";
   const words = CHANNEL_WORDS[channel];
-  const label = contactLookupWording.text("contactDetailsDialog.rowLabel", { heading: words.heading, index: index + 1 });
+  const label = contactLookupWording.text("contactDetailsDialog.rowLabel", { channel, index: index + 1 });
   const valueError = formState.errors[name]?.[index]?.value?.message;
 
   return (
@@ -300,7 +300,7 @@ function ContactLine({
             control={control}
             name={`${name}.${index}.kind`}
             render={({ field }) => (
-              <div role="group" aria-label={contactLookupWording.text("contactDetailsDialog.labelKind", { label })} className="flex items-center rounded-u-control bg-u-raised p-0.5">
+              <div role="group" aria-label={contactLookupWording.text("contactDetailsDialog.labelKind", { channel, index: index + 1 })} className="flex items-center rounded-u-control bg-u-raised p-0.5">
                 {(["work", "personal"] as const).map((kind) => (
                   <button
                     key={kind}
@@ -328,7 +328,7 @@ function ContactLine({
                 type="button"
                 role="switch"
                 aria-checked={field.value}
-                aria-label={contactLookupWording.text("contactDetailsDialog.labelVerified", { label })}
+                aria-label={contactLookupWording.text("contactDetailsDialog.labelVerified", { channel, index: index + 1 })}
                 title={field.value ? contactLookupWording.text("contactDetailsDialog.verifiedClickToUnmark") : contactLookupWording.text("contactDetailsDialog.markAsVerified")}
                 onClick={() => field.onChange(!field.value)}
                 className={cn(

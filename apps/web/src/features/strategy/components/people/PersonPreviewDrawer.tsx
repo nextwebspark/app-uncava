@@ -29,7 +29,6 @@ import { PERSON_FILING_STAGES } from "../../../triage/lib/triageStages";
 import type { PersonDetails, PersonResult } from "../../api/types";
 import { PersonLinks } from "./PersonLinks";
 import { strategyWording } from "../../wording";
-import { formatList } from "../../../../lib/language/format";
 
 /**
  * A search hit read in the candidate drawer's own shape, from the page already bought, so opening it
@@ -249,14 +248,14 @@ function ContactSection({ projectId, person, fold }: { projectId: string; person
   });
   const lookup = useContactLookupConfig(candidateId !== null);
 
-  const availability = availabilityLine(person.details);
-  if (candidateId === null && !availability) return null;
+  const contacts = heldContactsOf(person.details);
+  if (candidateId === null && !contacts) return null;
 
   let body: ReactNode;
   if (candidateId === null) {
-    body = <p className="text-[13px]/[1.6] text-u-text2">
-      {[availability, strategyWording.text("personPreviewDrawer.addToFind")].filter(Boolean).join(" ")}
-    </p>;
+    body = contacts && (
+      <p className="text-[13px]/[1.6] text-u-text2">{strategyWording.text("personPreviewDrawer.contactsHeldAddToFind", contacts)}</p>
+    );
   } else if (candidate.data) {
     body = (
       <ContactPanel
@@ -277,22 +276,20 @@ function ContactSection({ projectId, person, fold }: { projectId: string; person
   }
 
   return (
-    <CollapsibleSection {...fold} title={strategyWording.text("personPreviewDrawer.contact")} summary={candidateId === null ? availability : null}>
+    <CollapsibleSection {...fold} title={strategyWording.text("personPreviewDrawer.contact")} summary={candidateId === null && contacts ? strategyWording.text("personPreviewDrawer.contactsHeld", contacts) : null}>
       {body}
     </CollapsibleSection>
   );
 }
 
-function availabilityLine(details: PersonDetails | null): string | null {
+/** @untranslated `held` is a select key naming the channels ContactOut holds. */
+function heldContactsOf(details: PersonDetails | null): { held: string; count: number } | null {
   const flags = details?.contactAvailability;
   if (!flags) return null;
-  const held = [
-    flags.workEmail && strategyWording.text("personPreviewDrawer.aWorkEmail"),
-    flags.personalEmail && strategyWording.text("personPreviewDrawer.aPersonalEmail"),
-    flags.phone && strategyWording.text("personPreviewDrawer.aPhoneNumber"),
-  ].filter((kind): kind is string => Boolean(kind));
+  const held = (["work", "personal", "phone"] as const).filter((channel) =>
+    channel === "work" ? flags.workEmail : channel === "personal" ? flags.personalEmail : flags.phone,
+  );
   if (held.length === 0) return null;
-  const listed = formatList(held);
-  return strategyWording.text("personPreviewDrawer.listedContacts", { list: listed });
+  return { held: held.join("And").replace(/And(\w)/g, (_, first: string) => `And${first.toUpperCase()}`), count: held.length };
 }
 

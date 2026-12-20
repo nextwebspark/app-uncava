@@ -503,7 +503,7 @@ export const strategyWording = defineWording(
       area: "People strategy editor",
       text: "Search people by name",
     },
-    "peopleStrategyEditor.searchPeopleByNameLabel": {
+    "peopleStrategyEditor.searchPeopleByNamePlaceholder": {
       kind: "control",
       area: "People strategy editor",
       text: "Search people by name...",
@@ -573,9 +573,6 @@ export const strategyWording = defineWording(
     "personPreviewDrawer.countryFact": { kind: "control", area: "Person preview drawer", text: "Country" },
     "personPreviewDrawer.foundedFact": { kind: "control", area: "Person preview drawer", text: "Founded" },
     "personPreviewDrawer.revenueFact": { kind: "control", area: "Person preview drawer", text: "Revenue" },
-    "personPreviewDrawer.aWorkEmail": { kind: "control", area: "Person preview drawer", text: "a work email" },
-    "personPreviewDrawer.aPersonalEmail": { kind: "control", area: "Person preview drawer", text: "a personal email" },
-    "personPreviewDrawer.aPhoneNumber": { kind: "control", area: "Person preview drawer", text: "a phone number" },
     "personLinks.emailOnFile": {
       kind: "control",
       area: "Person links",
@@ -594,23 +591,12 @@ export const strategyWording = defineWording(
     "savedSearchRow.provenanceLine": {
       kind: "control",
       area: "Saved search row",
-      text: "<active>Active · </active>{provenance} · {date}",
+      text: "{current, select, yes {<active>Active · </active>} other {}}{provenance} · {date}",
     },
-    "savedSearchRow.provenanceLineIdle": { kind: "control", area: "Saved search row", text: "{provenance} · {date}" },
     "saveSearchMenu.tab": {
       kind: "control",
       area: "Save search menu",
       text: "{tab, select, mine {Mine} other {Shared}} ({count})",
-    },
-    "personPreviewDrawer.listedContacts": {
-      kind: "description",
-      area: "Person preview drawer",
-      text: "ContactOut has {list} for this person.",
-    },
-    "personPreviewDrawer.addToFind": {
-      kind: "description",
-      area: "Person preview drawer",
-      text: "Add them to the mandate to find it.",
     },
     "tagCombobox.searchPlaceholder": {
       kind: "control",
@@ -631,6 +617,16 @@ export const strategyWording = defineWording(
       kind: "control",
       area: "Tag combobox",
       text: "Show {kind, select, industries {industries} keywords {keywords} other {places}}",
+    },
+    "personPreviewDrawer.contactsHeld": {
+      kind: "description",
+      area: "Person preview drawer",
+      text: "ContactOut has {held, select, work {a work email} personal {a personal email} phone {a phone number} workAndPersonal {a work email and a personal email} workAndPhone {a work email and a phone number} personalAndPhone {a personal email and a phone number} other {a work email, a personal email and a phone number}} for this person.",
+    },
+    "personPreviewDrawer.contactsHeldAddToFind": {
+      kind: "description",
+      area: "Person preview drawer",
+      text: "ContactOut has {held, select, work {a work email} personal {a personal email} phone {a phone number} workAndPersonal {a work email and a personal email} workAndPhone {a work email and a phone number} personalAndPhone {a personal email and a phone number} other {a work email, a personal email and a phone number}} for this person. Add them to the mandate to find {count, plural, one {it} other {it}}.",
     },
   },
 );

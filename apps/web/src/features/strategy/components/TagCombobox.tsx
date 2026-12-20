@@ -29,8 +29,7 @@ export function TagCombobox({
   onRemove,
 }: {
   listId: string;
-  /** Plural, lower-case — it names the input, its placeholder and the chevron. */
-  /** What the box searches: its words choose by it. */
+  /** What the box searches: its words choose by it. @untranslated A select key. */
   kind: "industries" | "keywords" | "places";
   tags: { value: string; label: string }[];
   options: ComboboxOption[];
