@@ -32,7 +32,6 @@ export const STOP_NOTES: Record<StopReason, string> = {
   OPTED_OUT: "Opted out by email",
 };
 
-
 export type RunFilter = "all" | "inFlight" | "replied" | "booked" | "bounced" | "stopped";
 
 export const RUN_FILTERS: { key: RunFilter; label: string }[] = [

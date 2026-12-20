@@ -1808,7 +1808,7 @@ export const outreachWording = defineWording(
     },
     "outreachPage.outreach": { kind: "control", area: "Outreach page", text: "Outreach" },
     "outreachPage.searchPeopleOrEmails": { kind: "control", area: "Outreach page", text: "Search people or emails" },
-    "outreachPage.searchPeopleOrEmailsLabel": {
+    "outreachPage.searchPeopleOrEmailsPlaceholder": {
       kind: "control",
       area: "Outreach page",
       text: "Search people or emails…",
@@ -1820,19 +1820,19 @@ export const outreachWording = defineWording(
     "outreachPage.showAllConversations": { kind: "control", area: "Outreach page", text: "Show all conversations" },
     "outreachPage.allCaughtUp": { kind: "empty-state", area: "Outreach page", text: "All caught up" },
     "outreachPage.repliesFollowUpsAndBounced": {
-      kind: "description",
+      kind: "empty-state",
       area: "Outreach page",
       text: "Replies, follow-ups and bounced emails come up here.",
     },
     "outreachPage.nothingScheduled": { kind: "empty-state", area: "Outreach page", text: "Nothing scheduled" },
     "outreachPage.emailsYouScheduleWaitHere": {
-      kind: "description",
+      kind: "empty-state",
       area: "Outreach page",
       text: "Emails you schedule wait here until they go.",
     },
     "outreachPage.nothingSentYet": { kind: "empty-state", area: "Outreach page", text: "Nothing sent yet" },
     "outreachPage.emailsShowUpHereOnce": {
-      kind: "description",
+      kind: "empty-state",
       area: "Outreach page",
       text: "Emails show up here once they go.",
     },

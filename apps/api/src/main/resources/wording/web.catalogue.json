@@ -20759,14 +20759,14 @@
       "key": "outreach.outreachPage.emailsShowUpHereOnce",
       "page": "Outreach",
       "area": "Outreach page",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Emails show up here once they go."
     },
     {
       "key": "outreach.outreachPage.emailsYouScheduleWaitHere",
       "page": "Outreach",
       "area": "Outreach page",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Emails you schedule wait here until they go."
     },
     {
@@ -20836,7 +20836,7 @@
       "key": "outreach.outreachPage.repliesFollowUpsAndBounced",
       "page": "Outreach",
       "area": "Outreach page",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Replies, follow-ups and bounced emails come up here."
     },
     {
@@ -20847,7 +20847,7 @@
       "text": "Search people or emails"
     },
     {
-      "key": "outreach.outreachPage.searchPeopleOrEmailsLabel",
+      "key": "outreach.outreachPage.searchPeopleOrEmailsPlaceholder",
       "page": "Outreach",
       "area": "Outreach page",
       "kind": "control",

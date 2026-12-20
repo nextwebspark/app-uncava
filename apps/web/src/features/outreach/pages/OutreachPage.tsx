@@ -165,7 +165,7 @@ export function OutreachPage() {
             value={searchText}
             onChange={setSearchText}
             label={outreachWording.text("outreachPage.searchPeopleOrEmails")}
-            placeholder={outreachWording.text("outreachPage.searchPeopleOrEmailsLabel")}
+            placeholder={outreachWording.text("outreachPage.searchPeopleOrEmailsPlaceholder")}
             maxLength={100}
           />
         }
