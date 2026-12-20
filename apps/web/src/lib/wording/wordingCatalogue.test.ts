@@ -1,3 +1,4 @@
+import { parse, TYPE, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { describe, expect, it } from "vitest";
 import written from "../../../../api/src/main/resources/wording/web.catalogue.json?raw";
 import { NEVER_ON_SCREEN } from "./neverOnScreen";
@@ -53,5 +54,25 @@ describe("wording catalogue", () => {
 
   it("keeps every key within the column the API stores drafts in", () => {
     expect(cataloguedTexts().filter((text) => text.key.length > 160)).toEqual([]);
+  });
+
+  it("never names a tag and a value alike, which would draw the tag where the value belongs", () => {
+    const names = (elements: MessageFormatElement[], kind: TYPE): string[] =>
+      elements.flatMap((element) => [
+        ...(element.type === kind && "value" in element && typeof element.value === "string" ? [element.value] : []),
+        ...(element.type === TYPE.tag ? names(element.children, kind) : []),
+        ...(element.type === TYPE.plural || element.type === TYPE.select
+          ? Object.values(element.options).flatMap((option) => names(option.value, kind))
+          : []),
+      ]);
+    const clashing = cataloguedTexts()
+      .filter((text) => text.text.includes("<"))
+      .filter((text) => {
+        const elements = parse(text.text, { ignoreTag: false });
+        const values = new Set([...names(elements, TYPE.argument), ...names(elements, TYPE.plural)]);
+        return names(elements, TYPE.tag).some((tag) => values.has(tag));
+      })
+      .map((text) => text.key);
+    expect(clashing).toEqual([]);
   });
 });

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../../lib/cn";
 import { Icon, ICONS } from "../layout/Icon";
+import { uiWording } from "./wording";
 
 export interface PickListOption {
   id: string;
@@ -16,7 +17,7 @@ export function PickList({
   options,
   value,
   onPick,
-  emptyText = "Nothing to choose",
+  emptyText = uiWording.text("pickList.nothingToChoose"),
 }: {
   label: string;
   options: readonly PickListOption[];

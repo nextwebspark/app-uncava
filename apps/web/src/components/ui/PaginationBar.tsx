@@ -45,7 +45,7 @@ export function PaginationBar({
 
   const countLabel = () => {
     if (totalCount === undefined) return "";
-    if (totalCount === 0) return uiWording.text("paginationBar.results");
+    if (totalCount === 0) return uiWording.text("paginationBar.noResults");
     const first = page * size + 1;
     const last = Math.min((page + 1) * size, totalCount);
     return uiWording.text("paginationBar.firstLastOfTotalCount", { first, last, totalCount: formatNumber(totalCount) });

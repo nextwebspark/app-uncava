@@ -29,25 +29,11 @@
       "text": "Your last change hasn't been saved. If you leave now, it will be lost."
     },
     {
-      "key": "appShell.mobileMoreSheet.account",
-      "page": "App shell",
-      "area": "Mobile more sheet",
-      "kind": "control",
-      "text": "Account"
-    },
-    {
       "key": "appShell.mobileMoreSheet.allScreens",
       "page": "App shell",
       "area": "Mobile more sheet",
       "kind": "control",
       "text": "All screens"
-    },
-    {
-      "key": "appShell.mobileMoreSheet.appVersionWhatsNew",
-      "page": "App shell",
-      "area": "Mobile more sheet",
-      "kind": "control",
-      "text": "{appVersion} · What's new"
     },
     {
       "key": "appShell.mobileMoreSheet.close",
@@ -60,13 +46,6 @@
       "key": "appShell.mobileMoreSheet.more",
       "page": "App shell",
       "area": "Mobile more sheet",
-      "kind": "control",
-      "text": "More"
-    },
-    {
-      "key": "appShell.mobileTabBar.more",
-      "page": "App shell",
-      "area": "Mobile tab bar",
       "kind": "control",
       "text": "More"
     },
@@ -85,53 +64,11 @@
       "text": "Quick navigation"
     },
     {
-      "key": "appShell.mobileTabs.brief",
-      "page": "App shell",
-      "area": "Mobile tabs",
-      "kind": "control",
-      "text": "Brief"
-    },
-    {
-      "key": "appShell.mobileTabs.candidates",
-      "page": "App shell",
-      "area": "Mobile tabs",
-      "kind": "control",
-      "text": "Candidates"
-    },
-    {
       "key": "appShell.mobileTabs.companies",
       "page": "App shell",
       "area": "Mobile tabs",
       "kind": "control",
       "text": "Companies"
-    },
-    {
-      "key": "appShell.mobileTabs.dashboard",
-      "page": "App shell",
-      "area": "Mobile tabs",
-      "kind": "control",
-      "text": "Dashboard"
-    },
-    {
-      "key": "appShell.mobileTabs.home",
-      "page": "App shell",
-      "area": "Mobile tabs",
-      "kind": "control",
-      "text": "Home"
-    },
-    {
-      "key": "appShell.mobileTabs.outreach",
-      "page": "App shell",
-      "area": "Mobile tabs",
-      "kind": "control",
-      "text": "Outreach"
-    },
-    {
-      "key": "appShell.mobileTabs.positions",
-      "page": "App shell",
-      "area": "Mobile tabs",
-      "kind": "control",
-      "text": "Positions"
     },
     {
       "key": "appShell.mobileTabs.tasks",
@@ -265,13 +202,6 @@
       "area": "Position quick actions",
       "kind": "help",
       "text": "Pick a time on your calendar"
-    },
-    {
-      "key": "appShell.positionQuickActions.quickActions",
-      "page": "App shell",
-      "area": "Position quick actions",
-      "kind": "control",
-      "text": "Quick actions"
     },
     {
       "key": "appShell.positionQuickActions.searchExecutives",
@@ -449,13 +379,6 @@
       "text": "Settings"
     },
     {
-      "key": "appShell.settingsLayout.workspace",
-      "page": "App shell",
-      "area": "Settings layout",
-      "kind": "control",
-      "text": "Workspace"
-    },
-    {
       "key": "appShell.settingsLayout.yourAccount",
       "page": "App shell",
       "area": "Settings layout",
@@ -596,13 +519,6 @@
       "text": "Task presets"
     },
     {
-      "key": "appShell.settingsSections.team",
-      "page": "App shell",
-      "area": "Settings sections",
-      "kind": "control",
-      "text": "Team"
-    },
-    {
       "key": "appShell.settingsSections.templates",
       "page": "App shell",
       "area": "Settings sections",
@@ -708,7 +624,7 @@
       "text": "Help"
     },
     {
-      "key": "appShell.topbar.help2",
+      "key": "appShell.topbar.helpShortcut",
       "page": "App shell",
       "area": "Topbar",
       "kind": "control",
@@ -755,13 +671,6 @@
       "area": "Topbar",
       "kind": "control",
       "text": "Positions"
-    },
-    {
-      "key": "appShell.topbar.settings",
-      "page": "App shell",
-      "area": "Topbar",
-      "kind": "control",
-      "text": "Settings"
     },
     {
       "key": "appShell.topbar.switchTo",
@@ -848,13 +757,6 @@
       "text": "Platform"
     },
     {
-      "key": "appShell.useAccountActions.security",
-      "page": "App shell",
-      "area": "Account actions",
-      "kind": "control",
-      "text": "Security"
-    },
-    {
       "key": "appShell.useAccountActions.signOut",
       "page": "App shell",
       "area": "Account actions",
@@ -890,32 +792,11 @@
       "text": "Home"
     },
     {
-      "key": "appShell.workspaceLayout.positions",
+      "key": "appShell.workspaceLayout.myTasks",
       "page": "App shell",
       "area": "Workspace layout",
       "kind": "control",
-      "text": "Positions"
-    },
-    {
-      "key": "appShell.workspaceLayout.settings",
-      "page": "App shell",
-      "area": "Workspace layout",
-      "kind": "control",
-      "text": "Settings"
-    },
-    {
-      "key": "appShell.workspaceLayout.team",
-      "page": "App shell",
-      "area": "Workspace layout",
-      "kind": "control",
-      "text": "Team"
-    },
-    {
-      "key": "appShell.workspaceLayout.workspace",
-      "page": "App shell",
-      "area": "Workspace layout",
-      "kind": "control",
-      "text": "Workspace"
+      "text": "My tasks"
     },
     {
       "key": "assistant.assistantChangesCard.aWayOutNeedsIts",
@@ -13000,6 +12881,13 @@
       "text": "Language: {label}"
     },
     {
+      "key": "shared.noticePeriod.dayCount",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "{count, plural, one {# day} other {# days}}"
+    },
+    {
       "key": "shared.noticePeriod.days",
       "page": "Across the app",
       "area": "Notice period",
@@ -13007,18 +12895,11 @@
       "text": "Days"
     },
     {
-      "key": "shared.noticePeriod.labelNotice",
+      "key": "shared.noticePeriod.monthCount",
       "page": "Across the app",
       "area": "Notice period",
       "kind": "control",
-      "text": "{label} notice"
-    },
-    {
-      "key": "shared.noticePeriod.month",
-      "page": "Across the app",
-      "area": "Notice period",
-      "kind": "control",
-      "text": "1 month"
+      "text": "{count, plural, one {# month} other {# months}}"
     },
     {
       "key": "shared.noticePeriod.months",
@@ -13026,27 +12907,6 @@
       "area": "Notice period",
       "kind": "control",
       "text": "Months"
-    },
-    {
-      "key": "shared.noticePeriod.months2",
-      "page": "Across the app",
-      "area": "Notice period",
-      "kind": "control",
-      "text": "2 months"
-    },
-    {
-      "key": "shared.noticePeriod.months3",
-      "page": "Across the app",
-      "area": "Notice period",
-      "kind": "control",
-      "text": "3 months"
-    },
-    {
-      "key": "shared.noticePeriod.months4",
-      "page": "Across the app",
-      "area": "Notice period",
-      "kind": "control",
-      "text": "6 months"
     },
     {
       "key": "shared.noticePeriod.none",
@@ -13061,6 +12921,20 @@
       "area": "Notice period",
       "kind": "control",
       "text": "No notice period"
+    },
+    {
+      "key": "shared.noticePeriod.periodNotice",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "{period} notice"
+    },
+    {
+      "key": "shared.noticePeriod.weekCount",
+      "page": "Across the app",
+      "area": "Notice period",
+      "kind": "control",
+      "text": "{count, plural, one {# week} other {# weeks}}"
     },
     {
       "key": "shared.noticePeriod.weeks",
@@ -13336,6 +13210,13 @@
       "text": "Riyadh, Jeddah"
     },
     {
+      "key": "shared.timeZones.saoPaulo",
+      "page": "Across the app",
+      "area": "Time zones",
+      "kind": "control",
+      "text": "São Paulo"
+    },
+    {
       "key": "shared.timeZones.seoul",
       "page": "Across the app",
       "area": "Time zones",
@@ -13348,13 +13229,6 @@
       "area": "Time zones",
       "kind": "control",
       "text": "Singapore"
-    },
-    {
-      "key": "shared.timeZones.sOPaulo",
-      "page": "Across the app",
-      "area": "Time zones",
-      "kind": "control",
-      "text": "São Paulo"
     },
     {
       "key": "shared.timeZones.sydney",
@@ -15177,7 +15051,7 @@
       "text": "Columns"
     },
     {
-      "key": "ui.columnPicker.hiddenCountHidden",
+      "key": "ui.columnPicker.hiddenCount",
       "page": "Shared controls",
       "area": "Column picker",
       "kind": "control",
@@ -15233,6 +15107,13 @@
       "text": "United Arab Emirates"
     },
     {
+      "key": "ui.currencySelect.currency",
+      "page": "Shared controls",
+      "area": "Currency select",
+      "kind": "control",
+      "text": "Currency"
+    },
+    {
       "key": "ui.currencySelect.noCurrencyMatches",
       "page": "Shared controls",
       "area": "Currency select",
@@ -15273,6 +15154,13 @@
       "area": "Data grid",
       "kind": "control",
       "text": "Clear selection"
+    },
+    {
+      "key": "ui.dataGrid.columnMoved",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "description",
+      "text": "{title} moved to column {position} of {total}"
     },
     {
       "key": "ui.dataGrid.deleteColumn",
@@ -15366,11 +15254,39 @@
       "text": "{title} column menu"
     },
     {
-      "key": "ui.dataGrid.titleMovedToColumnValue",
+      "key": "ui.dataGrid.titleFrozen",
       "page": "Shared controls",
       "area": "Data grid",
-      "kind": "description",
-      "text": "{title} moved to column {value} of {nextCount}"
+      "kind": "control",
+      "text": "{title} frozen"
+    },
+    {
+      "key": "ui.dataGrid.titleHidden",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "{title} hidden"
+    },
+    {
+      "key": "ui.dataGrid.titleUnfrozen",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "{title} unfrozen"
+    },
+    {
+      "key": "ui.dataGrid.titleWidthReset",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "{title} width reset"
+    },
+    {
+      "key": "ui.dataGrid.titleWidthWidthPixels",
+      "page": "Shared controls",
+      "area": "Data grid",
+      "kind": "control",
+      "text": "{title} width {width} pixels"
     },
     {
       "key": "ui.dataGrid.unfreezeColumn",
@@ -15385,6 +15301,20 @@
       "area": "Date input",
       "kind": "control",
       "text": "Select date"
+    },
+    {
+      "key": "ui.expandableText.showLess",
+      "page": "Shared controls",
+      "area": "Expandable text",
+      "kind": "control",
+      "text": "Show less"
+    },
+    {
+      "key": "ui.expandableText.showMore",
+      "page": "Shared controls",
+      "area": "Expandable text",
+      "kind": "control",
+      "text": "Show more"
     },
     {
       "key": "ui.facetCombobox.clearNoun",
@@ -15471,6 +15401,13 @@
       "text": "Add filter"
     },
     {
+      "key": "ui.gridFilters.allFiltersCleared",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "All filters cleared"
+    },
+    {
       "key": "ui.gridFilters.choose",
       "page": "Shared controls",
       "area": "Grid filters",
@@ -15541,6 +15478,13 @@
       "text": "is any of"
     },
     {
+      "key": "ui.gridFilters.labelFilterRemoved",
+      "page": "Shared controls",
+      "area": "Grid filters",
+      "kind": "control",
+      "text": "{label} filter removed"
+    },
+    {
       "key": "ui.gridFilters.labelValues",
       "page": "Shared controls",
       "area": "Grid filters",
@@ -15583,13 +15527,6 @@
       "text": "Search {label} options"
     },
     {
-      "key": "ui.index.uncava",
-      "page": "Shared controls",
-      "area": "Index",
-      "kind": "control",
-      "text": "Uncava"
-    },
-    {
       "key": "ui.inlineEditCell.cancel",
       "page": "Shared controls",
       "area": "Inline edit cell",
@@ -15611,11 +15548,18 @@
       "text": "Save"
     },
     {
-      "key": "ui.listboxSelect.searchLabel",
+      "key": "ui.listboxSelect.nothingMatches",
       "page": "Shared controls",
       "area": "Listbox select",
       "kind": "control",
-      "text": "Search {label}"
+      "text": "Nothing matches"
+    },
+    {
+      "key": "ui.listboxSelect.search",
+      "page": "Shared controls",
+      "area": "Listbox select",
+      "kind": "control",
+      "text": "Search"
     },
     {
       "key": "ui.paginationBar.firstLastOfTotalCount",
@@ -15632,18 +15576,18 @@
       "text": "Next page"
     },
     {
+      "key": "ui.paginationBar.noResults",
+      "page": "Shared controls",
+      "area": "Pagination bar",
+      "kind": "control",
+      "text": "0 results"
+    },
+    {
       "key": "ui.paginationBar.previousPage",
       "page": "Shared controls",
       "area": "Pagination bar",
       "kind": "control",
       "text": "Previous page"
-    },
-    {
-      "key": "ui.paginationBar.results",
-      "page": "Shared controls",
-      "area": "Pagination bar",
-      "kind": "control",
-      "text": "0 results"
     },
     {
       "key": "ui.paginationBar.rowsPerPage",
@@ -15660,11 +15604,11 @@
       "text": "Close"
     },
     {
-      "key": "ui.selectionActionBar.clearSelection",
+      "key": "ui.pickList.nothingToChoose",
       "page": "Shared controls",
-      "area": "Selection action bar",
+      "area": "Pick list",
       "kind": "control",
-      "text": "Clear selection"
+      "text": "Nothing to choose"
     },
     {
       "key": "ui.selectionActionBar.clearSelectionEsc",
@@ -15674,18 +15618,18 @@
       "text": "Clear selection (Esc)"
     },
     {
+      "key": "ui.selectionActionBar.countNounsSelected",
+      "page": "Shared controls",
+      "area": "Selection action bar",
+      "kind": "control",
+      "text": "{count, plural, one {{count} {noun}} other {{count} {plural}}} selected"
+    },
+    {
       "key": "ui.selectionActionBar.countSelected",
       "page": "Shared controls",
       "area": "Selection action bar",
       "kind": "control",
-      "text": "<count>{count}</count> selected"
-    },
-    {
-      "key": "ui.selectionActionBar.countValueSelected",
-      "page": "Shared controls",
-      "area": "Selection action bar",
-      "kind": "control",
-      "text": "{count} {value} selected"
+      "text": "<number>{count}</number> selected"
     },
     {
       "key": "ui.selectionPill.removeLabel",

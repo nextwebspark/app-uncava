@@ -118,7 +118,7 @@ export function SettingsBreadcrumb({ section }: { section: string }) {
       <span className="hidden items-center gap-2 sm:flex">
         {CRUMB_SEPARATOR}
         <span className="whitespace-nowrap text-sm font-medium text-u-text2">
-          {appShellWording.text("topbar.settings")}
+          {appShellWording.text("settingsLayout.settings")}
         </span>
       </span>
       {CRUMB_SEPARATOR}
@@ -368,7 +368,7 @@ function HelpButton() {
       type="button"
       onClick={() => openHelp()}
       aria-label={hasUnseenNews ? appShellWording.text("topbar.helpSomethingNewToRead") : appShellWording.text("topbar.help")}
-      title={appShellWording.text("topbar.help2")}
+      title={appShellWording.text("topbar.helpShortcut")}
       className="relative grid size-8 flex-none place-items-center rounded-full text-u-text2 transition hover:bg-u-raised hover:text-u-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-u-accent"
     >
       <Icon d={ICONS.help} size={17} />

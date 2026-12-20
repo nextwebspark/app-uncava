@@ -13,11 +13,13 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Pattern;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
@@ -27,7 +29,8 @@ import tools.jackson.databind.ObjectMapper;
 
 /**
  * Every editable text as this release shipped it ({@code wording/*.catalogue.json}); a duplicated key fails boot. A
- * control's words are catalogued for translators only: they are never loaded, so nothing offers or overrides them.
+ * control's words are catalogued for translators only: checked like any other, then never kept, so nothing offers or
+ * overrides them.
  */
 @Component
 public class WordingCatalogue {
@@ -42,13 +45,17 @@ public class WordingCatalogue {
 
     public WordingCatalogue(ObjectMapper json) {
         Map<String, WordingEntry> read = new LinkedHashMap<>();
+        Set<String> keys = new HashSet<>();
         Map<String, Pattern> words = new LinkedHashMap<>();
         for (Resource resource : resources()) {
             WordingCatalogueFile file = parse(json, resource);
-            file.entries().stream().filter(WordingCatalogue::isRewordable).forEach(fileEntry -> {
+            file.entries().forEach(fileEntry -> {
                 WordingEntry entry = entryOf(fileEntry);
-                if (read.putIfAbsent(entry.key(), entry) != null) {
+                if (!keys.add(entry.key())) {
                     throw new IllegalStateException("Wording key " + entry.key() + " is catalogued twice");
+                }
+                if (entry.kind() != WordingKind.CONTROL) {
+                    read.put(entry.key(), entry);
                 }
             });
             if (file.neverOnScreen() != null) {
@@ -103,10 +110,6 @@ public class WordingCatalogue {
         } catch (IOException | JacksonException unreadable) {
             throw new IllegalStateException("Could not read " + resource.getDescription(), unreadable);
         }
-    }
-
-    private static boolean isRewordable(WordingCatalogueFileEntry file) {
-        return !WordingKind.CONTROL.getValue().equals(file.kind());
     }
 
     private static WordingEntry entryOf(WordingCatalogueFileEntry file) {

@@ -267,14 +267,14 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
 
   const setWidth = (column: GridColumn<TData>, width: number) => {
     onLayoutChange({ ...layout, widths: { ...layout.widths, [column.id]: width } });
-    setAnnouncement(`${titleOf(column)} width ${width} pixels`);
+    setAnnouncement(uiWording.text("dataGrid.titleWidthWidthPixels", { title: titleOf(column), width }));
   };
 
   const clearWidth = (column: GridColumn<TData>) => {
     const widths = { ...layout.widths };
     delete widths[column.id];
     onLayoutChange({ ...layout, widths });
-    setAnnouncement(`${titleOf(column)} width reset`);
+    setAnnouncement(uiWording.text("dataGrid.titleWidthReset", { title: titleOf(column) }));
   };
 
   const preview = (widths: Record<string, number>) => {
@@ -376,12 +376,12 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
     // frozen column on top of that would need every one of them re-measured and re-offset on every
     // resize, for a case no grid here has asked for yet.
     onLayoutChange({ ...layout, pinnedIds: freeze ? [column.id] : [] });
-    setAnnouncement(freeze ? `${titleOf(column)} frozen` : `${titleOf(column)} unfrozen`);
+    setAnnouncement(freeze ? uiWording.text("dataGrid.titleFrozen", { title: titleOf(column) }) : uiWording.text("dataGrid.titleUnfrozen", { title: titleOf(column) }));
   };
 
   const hideColumn = (column: GridColumn<TData>) => {
     column.toggleVisibility(false);
-    setAnnouncement(`${titleOf(column)} hidden`);
+    setAnnouncement(uiWording.text("dataGrid.titleHidden", { title: titleOf(column) }));
   };
 
   const onHeaderKeyDown = (event: KeyboardEvent, column: GridColumn<TData>) => {
@@ -1035,10 +1035,10 @@ function moveColumn<TData extends RowData>(
   next.splice(from, 1);
   next.splice(next.indexOf(targetId) + (from < to ? 1 : 0), 0, moving.id);
   grid.setColumnOrder(next);
-  announce(uiWording.text("dataGrid.titleMovedToColumnValue", {
+  announce(uiWording.text("dataGrid.columnMoved", {
     title: titleOf(moving),
-    value: next.indexOf(moving.id) + 1,
-    nextCount: next.length,
+    position: next.indexOf(moving.id) + 1,
+    total: next.length,
   }));
 }
 

@@ -257,7 +257,7 @@ export function GridFilterButton({
     setAdded([]);
     setJustAdded(null);
     setAdding(false);
-    setAnnouncement("All filters cleared");
+    setAnnouncement(uiWording.text("gridFilters.allFiltersCleared"));
     setRefocus(then);
   };
 
@@ -265,7 +265,7 @@ export function GridFilterButton({
     clearFilter(filter);
     setAdded((current) => current.filter((entry) => entry !== id));
     if (justAdded === id) setJustAdded(null);
-    setAnnouncement(`${filter.label} filter removed`);
+    setAnnouncement(uiWording.text("gridFilters.labelFilterRemoved", { label: filter.label }));
     setRefocus("add");
   };
 

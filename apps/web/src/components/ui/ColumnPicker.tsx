@@ -54,7 +54,7 @@ export function ColumnPicker({
           {isToolbar ? <ToolbarLabel>{uiWording.text("columnPicker.columns")}</ToolbarLabel> : uiWording.text("columnPicker.columns")}
           {hiddenCount > 0 && (
             <span className={isToolbar ? TOOLBAR_COUNT : TOOLBAR_COUNT_ACCENT}>
-              {uiWording.text("columnPicker.hiddenCountHidden", {
+              {uiWording.text("columnPicker.hiddenCount", {
                 hiddenCount: hiddenCount ?? "",
               })}
             </span>

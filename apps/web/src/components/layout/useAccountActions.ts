@@ -29,7 +29,7 @@ export function useAccountActions(): AccountAction[] {
   const capture = useCaptureExtension();
   return [
     { key: "profile", label: appShellWording.text("useAccountActions.yourProfile"), icon: ICONS.profile, to: "/settings/profile" },
-    { key: "security", label: appShellWording.text("useAccountActions.security"), icon: ICONS.lock, to: "/settings/security" },
+    { key: "security", label: appShellWording.text("settingsSections.security"), icon: ICONS.lock, to: "/settings/security" },
     { key: "theme", label: appShellWording.text("useAccountActions.darkMode"), icon: ICONS.moon, onSelect: toggle, checked: theme === "dark" },
     ...(capture === "notInstalled"
       ? [{ key: "extension", label: appShellWording.text("useAccountActions.getChromeExtension"), icon: ICONS.puzzle, onSelect: openCaptureStoreListing } satisfies AccountAction]

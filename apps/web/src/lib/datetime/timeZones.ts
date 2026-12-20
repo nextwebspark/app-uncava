@@ -52,7 +52,7 @@ export const OFFERED_TIME_ZONES: readonly OfferedTimeZone[] = [
   { zone: "America/Chicago", get label() { return sharedWording.text("timeZones.centralTimeChicago"); } },
   { zone: "America/New_York", get label() { return sharedWording.text("timeZones.easternTimeNewYork"); } },
   { zone: "America/Mexico_City", get label() { return sharedWording.text("timeZones.mexicoCity"); } },
-  { zone: "America/Sao_Paulo", get label() { return sharedWording.text("timeZones.sOPaulo"); } },
+  { zone: "America/Sao_Paulo", get label() { return sharedWording.text("timeZones.saoPaulo"); } },
 ];
 
 /** "(GMT+04:00) Dubai, Abu Dhabi" — the offset as it stands at `now`, so daylight saving reads right. */

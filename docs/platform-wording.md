@@ -13,11 +13,10 @@ none. Mockup: `../uncava-design/PlatformWording.dc.html`.
   console (`apps/api/src/main/resources/wording/web.catalogue.json`).
 - **Emails:** every sentence of a system email, 130 texts (`EmailWording`).
 - **Reports:** the confidential report's labels and lines, 42 texts (`ReportLabel`).
-- **Not yet:** English the rules below leave in code: a string read at module level, text split by markup, a message
-  assembled from parts, the privacy and consent copy. `apps/web/src/lib/wordingRatchet.baseline.json` lists every
-  file still holding such a sentence and how many; each later move lowers it, and a rise fails the test until the
-  baseline is rewritten on purpose. It also counts a control's words held in an object (an option's label, a
-  status's name), which the ratchet cannot tell from a sentence and which stay in code.
+- **Not yet:** English the rules below leave in code: a message assembled from parts, and the privacy and consent
+  copy. `apps/web/src/lib/wordingRatchet.baseline.json` lists every file still holding such a sentence and how many;
+  each later move lowers it, and a rise fails the test until the baseline is rewritten on purpose. L2 of the language
+  work (`docs/languages.md`) moves the rest, a control's words included, and counts them with its own ratchet.
 
 ## The model
 
@@ -81,8 +80,9 @@ none. Mockup: `../uncava-design/PlatformWording.dc.html`.
   Template values print as a template literal would; a JSX value that would draw nothing (`null`) is passed as `""`.
 - **Moving a feature's text** is mechanical (one PR per group of features): every toast, and every sentence drawn
   inside a component. A control's words (titles, headings, labels, aria-labels, options, buttons, links, pills) now
-  move too, as kind `control`, so they can be translated (`docs/languages.md`); a timeline's phrases stay in code. A string read at module level is left until its constant becomes something
-  read at render, since it would never see a published edit; text split by markup (`<b>`) stays where it is. A
+  move too, as kind `control`, so they can be translated (`docs/languages.md`); a timeline's phrases stay in code. A
+  string in a module-level table becomes a getter, read at render, since a text read at import would never see a
+  published edit or the reader's language; text split by markup (`<b>`) is one text with tags, drawn by `rich()`. A
   sentence a value completes in code (`1 person` / `{n} people`, a title or `the position`) becomes one whole text per
   case, so an editor never rewords around a word chosen in code; a count with its noun (`3 parts`) stays one
   placeholder. A message assembled from several parts in code (who was added and who was left out, a list of steps)

@@ -1,6 +1,6 @@
 import { defineWording } from "../../lib/wording/wording";
 
-/** The Shared controls words: sentences rewordable from Platform → Wording, a control's words translated with the release. */
+/** Words the shared controls draw: a grid, a picker, a dialog, a toast. Most are a control's own, never reworded. */
 export const uiWording = defineWording(
   "ui",
   { page: "Shared controls" },
@@ -19,7 +19,7 @@ export const uiWording = defineWording(
     "badge.offTrack": { kind: "control", area: "Badge", text: "Off track" },
     "badge.complete": { kind: "control", area: "Badge", text: "Complete" },
     "columnPicker.columns": { kind: "control", area: "Column picker", text: "Columns" },
-    "columnPicker.hiddenCountHidden": { kind: "control", area: "Column picker", text: "{hiddenCount} hidden" },
+    "columnPicker.hiddenCount": { kind: "control", area: "Column picker", text: "{hiddenCount} hidden" },
     "columnPicker.resetToDefault": { kind: "control", area: "Column picker", text: "Reset to default" },
     "companyDrawerHeader.nothingRecordedAboutWhereIt": {
       kind: "description",
@@ -51,10 +51,10 @@ export const uiWording = defineWording(
     "dataGrid.editField": { kind: "control", area: "Data grid", text: "Edit field" },
     "dataGrid.hideColumn": { kind: "control", area: "Data grid", text: "Hide column" },
     "dataGrid.deleteColumn": { kind: "control", area: "Data grid", text: "Delete column" },
-    "dataGrid.titleMovedToColumnValue": {
+    "dataGrid.columnMoved": {
       kind: "description",
       area: "Data grid",
-      text: "{title} moved to column {value} of {nextCount}",
+      text: "{title} moved to column {position} of {total}",
     },
     "dateInput.selectDate": { kind: "control", area: "Date input", text: "Select date" },
     "facetCombobox.searchNoun": { kind: "control", area: "Facet combobox", text: "Search {noun}…" },
@@ -88,8 +88,7 @@ export const uiWording = defineWording(
     "inlineEditCell.clickToEdit": { kind: "control", area: "Inline edit cell", text: "Click to edit" },
     "inlineEditCell.save": { kind: "control", area: "Inline edit cell", text: "Save" },
     "inlineEditCell.cancel": { kind: "control", area: "Inline edit cell", text: "Cancel" },
-    "listboxSelect.searchLabel": { kind: "control", area: "Listbox select", text: "Search {label}" },
-    "paginationBar.results": { kind: "control", area: "Pagination bar", text: "0 results" },
+    "paginationBar.noResults": { kind: "control", area: "Pagination bar", text: "0 results" },
     "paginationBar.firstLastOfTotalCount": {
       kind: "control",
       area: "Pagination bar",
@@ -98,12 +97,11 @@ export const uiWording = defineWording(
     "paginationBar.previousPage": { kind: "control", area: "Pagination bar", text: "Previous page" },
     "paginationBar.nextPage": { kind: "control", area: "Pagination bar", text: "Next page" },
     "panelCloseButton.close": { kind: "control", area: "Panel close button", text: "Close" },
-    "selectionActionBar.countValueSelected": {
+    "selectionActionBar.countNounsSelected": {
       kind: "control",
       area: "Selection action bar",
-      text: "{count} {value} selected",
+      text: "{count, plural, one {{count} {noun}} other {{count} {plural}}} selected",
     },
-    "selectionActionBar.clearSelection": { kind: "control", area: "Selection action bar", text: "Clear selection" },
     "selectionActionBar.clearSelectionEsc": {
       kind: "control",
       area: "Selection action bar",
@@ -114,14 +112,26 @@ export const uiWording = defineWording(
     "tagListInput.removeValue": { kind: "control", area: "Tag list input", text: "Remove {value}" },
     "toast.dismiss": { kind: "control", area: "Toast", text: "Dismiss" },
     "toolbar.clearSearch": { kind: "control", area: "Toolbar", text: "Clear search" },
-    "index.uncava": { kind: "control", area: "Index", text: "Uncava" },
     "paginationBar.rowsPerPage": { kind: "control", area: "Pagination bar", text: "Rows per page" },
     "selectionActionBar.countSelected": {
       kind: "control",
       area: "Selection action bar",
-      text: "<count>{count}</count> selected",
+      text: "<number>{count}</number> selected",
     },
     "toast.undo": { kind: "control", area: "Toast", text: "Undo" },
     "toast.retry": { kind: "control", area: "Toast", text: "Retry" },
+    "currencySelect.currency": { kind: "control", area: "Currency select", text: "Currency" },
+    "dataGrid.titleWidthWidthPixels": { kind: "control", area: "Data grid", text: "{title} width {width} pixels" },
+    "dataGrid.titleWidthReset": { kind: "control", area: "Data grid", text: "{title} width reset" },
+    "dataGrid.titleFrozen": { kind: "control", area: "Data grid", text: "{title} frozen" },
+    "dataGrid.titleUnfrozen": { kind: "control", area: "Data grid", text: "{title} unfrozen" },
+    "dataGrid.titleHidden": { kind: "control", area: "Data grid", text: "{title} hidden" },
+    "expandableText.showMore": { kind: "control", area: "Expandable text", text: "Show more" },
+    "expandableText.showLess": { kind: "control", area: "Expandable text", text: "Show less" },
+    "gridFilters.allFiltersCleared": { kind: "control", area: "Grid filters", text: "All filters cleared" },
+    "gridFilters.labelFilterRemoved": { kind: "control", area: "Grid filters", text: "{label} filter removed" },
+    "listboxSelect.search": { kind: "control", area: "Listbox select", text: "Search" },
+    "listboxSelect.nothingMatches": { kind: "control", area: "Listbox select", text: "Nothing matches" },
+    "pickList.nothingToChoose": { kind: "control", area: "Pick list", text: "Nothing to choose" },
   },
 );

@@ -70,7 +70,7 @@ export function MobileTabBar({
             className={cn(tabClass(false), moreOpen && "text-u-text")}
           >
             <Icon d={ICONS.menu} size={20} />
-            <span>{appShellWording.text("mobileTabBar.more")}</span>
+            <span>{appShellWording.text("mobileMoreSheet.more")}</span>
           </button>
         </li>
       </ul>

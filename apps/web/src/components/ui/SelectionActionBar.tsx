@@ -38,12 +38,12 @@ export function SelectionActionBar({
       <div aria-hidden className="pointer-events-none fixed inset-0 z-[88] bg-u-scrim/50" />
       <div
         role="region"
-        aria-label={uiWording.text("selectionActionBar.countValueSelected", { count, value: count === 1 ? noun : plural })}
+        aria-label={uiWording.text("selectionActionBar.countNounsSelected", { count, noun, plural })}
         className="animate-fade-up fixed bottom-[calc(4rem+var(--mobile-nav-clearance))] left-1/2 z-[89] flex max-w-[calc(100vw-24px)] -translate-x-1/2 flex-wrap items-center gap-x-1.5 gap-y-2 rounded-[10px] border border-u-border-strong bg-u-surface px-2.5 py-2 shadow-u-e3"
       >
         <span aria-hidden className="whitespace-nowrap px-1.5 font-sans text-[13px] font-semibold text-u-text">
           {uiWording.rich("selectionActionBar.countSelected", { count }, {
-            count: (chunks) => <span className="text-u-accent">{chunks}</span>,
+            number: (chunks) => <span className="text-u-accent">{chunks}</span>,
           })}
         </span>
         <span aria-hidden className="mx-0.5 hidden h-5 w-px flex-none bg-u-border-strong sm:block" />
@@ -52,7 +52,7 @@ export function SelectionActionBar({
         <button
           type="button"
           onClick={onClear}
-          aria-label={uiWording.text("selectionActionBar.clearSelection")}
+          aria-label={uiWording.text("dataGrid.clearSelection")}
           title={uiWording.text("selectionActionBar.clearSelectionEsc")}
           className="grid size-8 flex-none place-items-center rounded-[6px] text-u-text3 transition hover:bg-u-raised hover:text-u-text"
         >

@@ -8,7 +8,8 @@ import baseline from "./englishRatchet.baseline.json";
  * Rewrite the baseline with
  *   UPDATE_ENGLISH_BASELINE=1 npx vitest run src/lib/language/englishRatchet.test.ts
  * The platform console stays in English, a language's own name stays its own, and the formats module keeps the
- * English month and weekday names English formats are drawn with.
+ * English month and weekday names English formats are drawn with. A value the API stores rather than words a reader
+ * reads (a wire token) is marked `@untranslated` in its declaration's doc comment, and is not counted.
  */
 const sources = import.meta.glob<string>(
   [
@@ -59,6 +60,10 @@ const TEXT_ATTRIBUTES = new Set([
   "emptyBody",
   "actionLabel",
 ]);
+/** A parameter or prop named for words, whose default is drawn: `cancelLabel = "Cancel"`. */
+const TEXT_NAME = /^(label|title|placeholder|heading|eyebrow|message|hint|noun|plural|singular|caption|tooltip|description|aria-label|ariaLabel|emptyText|noMatch)$|(Label|Title|Text|Placeholder|Heading|Message|Hint)$/;
+/** Calls whose argument a reader hears or sees: a live-region announcement, a status line. */
+const DISPLAY_CALLEE = /^(announce|setAnnouncement|setMessage|setStatusText|setNotice|setHint|alert|confirm)$/;
 const TEXT_PROPERTIES =
   /^(label|title|description|hint|placeholder|heading|eyebrow|subtitle|caption|tooltip|detail|sub|help|text|message|noun|verb|empty|cta)$|(Label|Title|Text|Hint|Description|Heading|Placeholder)$/;
 
@@ -83,6 +88,44 @@ function looksLikeClassList(text: string): boolean {
   return words.filter((word) => /^!?-?[a-z0-9]+([-:/[][a-z0-9[\].%#/-]*)+$/.test(word)).length * 2 > words.length;
 }
 
+/** At least two of an object's values, and most of them, read as labels: a table of labels, whatever its keys. */
+function isLabelTable(object: ts.ObjectLiteralExpression): boolean {
+  const values = object.properties.filter(ts.isPropertyAssignment).map((property) => property.initializer);
+  const labels = values.filter(
+    (value) => isLiteral(value) && /^[A-Z]/.test(value.getText().slice(1)) && hasWords(value.getText().slice(1, -1)),
+  );
+  return labels.length >= 2 && labels.length * 2 > values.length;
+}
+
+/** Whether a literal holds words a reader is shown rather than a value the code reads. */
+function isDrawnLiteral(node: ts.Node): boolean {
+  const parent = node.parent;
+  if (ts.isBinaryExpression(parent) && parent.right === node) {
+    const operator = parent.operatorToken.kind;
+    if (operator === ts.SyntaxKind.QuestionQuestionToken || operator === ts.SyntaxKind.BarBarToken) {
+      return /^[A-Z]/.test(node.getText().slice(1));
+    }
+  }
+  if ((ts.isParameter(parent) || ts.isBindingElement(parent)) && parent.initializer === node) {
+    const name = (ts.isBindingElement(parent) && parent.propertyName ? parent.propertyName : parent.name).getText();
+    return TEXT_NAME.test(name.replace(/["']/g, ""));
+  }
+  if (ts.isCallExpression(parent) && parent.arguments.includes(node as ts.Expression)) {
+    return DISPLAY_CALLEE.test(parent.expression.getText().split(".").pop() ?? "");
+  }
+  // A choice drawn as a child or a text attribute: `{done ? "Saved" : "Saving…"}`.
+  if (ts.isConditionalExpression(parent) && parent.condition !== node) {
+    for (let up: ts.Node = parent; up; up = up.parent) {
+      if (ts.isJsxExpression(up)) {
+        const holder = up.parent;
+        return ts.isJsxElement(holder) || ts.isJsxFragment(holder) || (ts.isJsxAttribute(holder) && TEXT_ATTRIBUTES.has(holder.name.getText()));
+      }
+      if (!ts.isConditionalExpression(up) && !ts.isParenthesizedExpression(up)) return false;
+    }
+  }
+  return false;
+}
+
 function isLiteral(node: ts.Node): node is ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | ts.TemplateExpression {
   return ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node);
 }
@@ -93,6 +136,9 @@ function englishIn(path: string, source: string): number {
   let count = 0;
   const visit = (node: ts.Node) => {
     if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) return;
+    if (ts.isVariableStatement(node) && ts.getJSDocTags(node.declarationList.declarations[0]).some((tag) => tag.tagName.text === "untranslated")) {
+      return;
+    }
     if (ts.isJsxText(node)) {
       const text = node.text.replace(/\s+/g, " ").trim();
       if (text && hasWords(text)) count += 1;
@@ -107,14 +153,17 @@ function englishIn(path: string, source: string): number {
     } else if (ts.isPropertyAssignment(node) && isLiteral(node.initializer)) {
       const name = node.name.getText().replace(/["']/g, "");
       const text = node.initializer.getText().slice(1, -1);
-      const inLabelTable = /^[A-Z_]+$/.test(name) && /^[A-Z][a-z]/.test(text);
+      const inLabelTable = ts.isObjectLiteralExpression(node.parent) && isLabelTable(node.parent);
       if ((TEXT_PROPERTIES.test(name) || inLabelTable) && hasWords(text) && !looksLikeClassList(text)) count += 1;
-    } else if (
-      ts.isConditionalExpression(node) &&
-      /(===|!==)\s*1\b/.test(node.condition.getText()) &&
-      isLiteral(node.whenTrue) &&
-      isLiteral(node.whenFalse)
-    ) {
+    } else if (ts.isConditionalExpression(node) && /(===|!==)\s*1\b/.test(node.condition.getText())) {
+      // A count's noun chosen in code, literal or not: `n === 1 ? noun : plural`.
+      const branches = [node.whenTrue, node.whenFalse];
+      const wordLike = (branch: ts.Expression) =>
+        isLiteral(branch) || ts.isIdentifier(branch) || ts.isPropertyAccessExpression(branch);
+      if (branches.every(wordLike) && !branches.every((branch) => ts.isIdentifier(branch) && /^(true|false|undefined)$/.test(branch.text))) {
+        count += 1;
+      }
+    } else if (isLiteral(node) && isDrawnLiteral(node) && hasWords(node.getText().slice(1, -1))) {
       count += 1;
     }
     ts.forEachChild(node, visit);

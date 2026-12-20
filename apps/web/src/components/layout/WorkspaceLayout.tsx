@@ -75,7 +75,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     label: "",
     items: [
       { to: "/", label: appShellWording.text("workspaceLayout.home"), icon: ICONS.home, end: true },
-      { to: `/positions${listSearch}`, label: appShellWording.text("workspaceLayout.positions"), icon: ICONS.myProjects, count: clientOnly ? undefined : activeCount },
+      { to: `/positions${listSearch}`, label: appShellWording.text("topbar.positions"), icon: ICONS.myProjects, count: clientOnly ? undefined : activeCount },
       ...(clientOnly ? [] : [{ to: "/dashboards", label: appShellWording.text("workspaceLayout.dashboards"), icon: ICONS.dashboard }]),
     ],
   };
@@ -85,23 +85,23 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     : [
         mainGroup,
         {
-          label: appShellWording.text("workspaceLayout.workspace"),
+          label: appShellWording.text("topbar.workspace"),
           items: [
             { to: "/candidates", label: appShellWording.text("workspaceLayout.candidates"), icon: ICONS.candidates, count: poolSize },
             { to: "/clients", label: vocabulary.units, icon: ICONS.clients, count: clients && liveClients(clients).length },
-            { to: "/team", label: appShellWording.text("workspaceLayout.team"), icon: ICONS.team, count: members?.length },
-            { to: "/settings", label: appShellWording.text("workspaceLayout.settings"), icon: ICONS.settings },
+            { to: "/team", label: appShellWording.text("topbar.team"), icon: ICONS.team, count: members?.length },
+            { to: "/settings", label: appShellWording.text("settingsLayout.settings"), icon: ICONS.settings },
           ],
         },
       ];
 
   const sections: Record<string, string> = {
-    "/positions": "Positions",
-    "/dashboards": "Dashboards",
-    "/candidates": "Candidates",
-    "/tasks": "My tasks",
+    "/positions": appShellWording.text("topbar.positions"),
+    "/dashboards": appShellWording.text("workspaceLayout.dashboards"),
+    "/candidates": appShellWording.text("workspaceLayout.candidates"),
+    "/tasks": appShellWording.text("workspaceLayout.myTasks"),
     "/clients": vocabulary.units,
-    "/team": "Team",
+    "/team": appShellWording.text("topbar.team"),
   };
 
   return (
@@ -111,7 +111,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
       breadcrumb={<WorkspaceBreadcrumb section={sections[pathname] ?? null} />}
       navGroups={groups}
       mobileTabs={workspaceTabs(clientOnly, listSearch)}
-      mobileTitle={user?.workspace?.name ?? appShellWording.text("workspaceLayout.workspace")}
+      mobileTitle={user?.workspace?.name ?? appShellWording.text("topbar.workspace")}
       contentClassName={
         fullBleed ? "flex h-full flex-col" : "mx-auto max-w-[1440px] px-4 pb-[60px] pt-5 sm:px-7 sm:pt-7"
       }

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { optionalNumber } from "./formFields";
+import { showTranslations } from "./language/languageStore";
+import { ENGLISH, PSEUDO } from "./language/languages";
 
 /** Shared by the company facts form (Employees, Revenue) and the candidate drawer's figures. */
 describe("optionalNumber", () => {
@@ -32,5 +34,20 @@ describe("optionalNumber", () => {
 
   it("refuses a figure past the field's ceiling", () => {
     expect(messageFor("20000000")).toBe("That employees looks like a typo");
+  });
+});
+
+describe("a schema built before the reader's language loads", () => {
+  it("still says its error in that language, since the message is read when it is shown", () => {
+    const builtAtImport = optionalNumber("Headcount", 10);
+    showTranslations(PSEUDO, {});
+    try {
+      const result = builtAtImport.safeParse("ten");
+      expect(result.success).toBe(false);
+      expect(result.error?.issues[0].message).not.toBe("Headcount must be a number");
+      expect(result.error?.issues[0].message).toContain("Headcount");
+    } finally {
+      showTranslations(ENGLISH, {});
+    }
   });
 });

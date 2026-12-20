@@ -1,6 +1,6 @@
 import { defineWording } from "../wording/wording";
 
-/** The Across the app words: sentences rewordable from Platform → Wording, a control's words translated with the release. */
+/** Words the shared helpers draw: time zones, notice periods, seniority, form-field errors, due dates. */
 export const sharedWording = defineWording(
   "shared",
   { page: "Across the app" },
@@ -46,7 +46,7 @@ export const sharedWording = defineWording(
     "timeZones.centralTimeChicago": { kind: "control", area: "Time zones", text: "Central Time (Chicago)" },
     "timeZones.easternTimeNewYork": { kind: "control", area: "Time zones", text: "Eastern Time (New York)" },
     "timeZones.mexicoCity": { kind: "control", area: "Time zones", text: "Mexico City" },
-    "timeZones.sOPaulo": { kind: "control", area: "Time zones", text: "São Paulo" },
+    "timeZones.saoPaulo": { kind: "control", area: "Time zones", text: "São Paulo" },
     "formFields.labelMustBeANumber": { kind: "error", area: "Form fields", text: "{label} must be a number" },
     "formFields.labelMustBeOrGreater": { kind: "error", area: "Form fields", text: "{label} must be 0 or greater" },
     "formFields.thatLabelLooksLikeA": { kind: "error", area: "Form fields", text: "That {label} looks like a typo" },
@@ -64,12 +64,15 @@ export const sharedWording = defineWording(
     "noticePeriod.weeks": { kind: "control", area: "Notice period", text: "Weeks" },
     "noticePeriod.days": { kind: "control", area: "Notice period", text: "Days" },
     "noticePeriod.none": { kind: "control", area: "Notice period", text: "None" },
-    "noticePeriod.month": { kind: "control", area: "Notice period", text: "1 month" },
-    "noticePeriod.months2": { kind: "control", area: "Notice period", text: "2 months" },
-    "noticePeriod.months3": { kind: "control", area: "Notice period", text: "3 months" },
-    "noticePeriod.months4": { kind: "control", area: "Notice period", text: "6 months" },
+    "noticePeriod.monthCount": {
+      kind: "control",
+      area: "Notice period",
+      text: "{count, plural, one {# month} other {# months}}",
+    },
+    "noticePeriod.weekCount": { kind: "control", area: "Notice period", text: "{count, plural, one {# week} other {# weeks}}" },
+    "noticePeriod.dayCount": { kind: "control", area: "Notice period", text: "{count, plural, one {# day} other {# days}}" },
     "noticePeriod.noNoticePeriod": { kind: "control", area: "Notice period", text: "No notice period" },
-    "noticePeriod.labelNotice": { kind: "control", area: "Notice period", text: "{label} notice" },
+    "noticePeriod.periodNotice": { kind: "control", area: "Notice period", text: "{period} notice" },
     "seniority.board": { kind: "control", area: "Seniority", text: "Board" },
     "seniority.cSuite": { kind: "control", area: "Seniority", text: "C-Suite" },
     "languageSwitcher.languageLabel": { kind: "control", area: "Language switcher", text: "Language: {label}" },

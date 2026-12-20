@@ -29,8 +29,8 @@ export function ListboxSelect<T extends string>({
   onChange,
   options,
   searchable = false,
-  searchPlaceholder = "Search",
-  noMatch = "Nothing matches",
+  searchPlaceholder = uiWording.text("listboxSelect.search"),
+  noMatch = uiWording.text("listboxSelect.nothingMatches"),
   invalid,
   disabled,
   width = 300,
@@ -228,7 +228,7 @@ function OptionList<T extends string>({
             onKeyDown={onKeyDown}
             placeholder={searchPlaceholder}
             role="combobox"
-            aria-label={uiWording.text("listboxSelect.searchLabel", { label: label.toLowerCase() })}
+            aria-label={uiWording.text("currencySelect.searchLabel", { label: label.toLowerCase() })}
             aria-expanded
             aria-controls={listId}
             aria-autocomplete="list"

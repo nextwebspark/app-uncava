@@ -19,13 +19,13 @@ export const optionalNumber = (label: string, max: number) =>
     .trim()
     .transform((value) => (value === "" ? undefined : Number(value)))
     .refine((value) => value === undefined || Number.isFinite(value), {
-      message: sharedWording.text("formFields.labelMustBeANumber", { label }),
+      error: () => sharedWording.text("formFields.labelMustBeANumber", { label }),
     })
     .refine((value) => value === undefined || !Number.isFinite(value) || value >= 0, {
-      message: sharedWording.text("formFields.labelMustBeOrGreater", { label }),
+      error: () => sharedWording.text("formFields.labelMustBeOrGreater", { label }),
     })
     .refine((value) => value === undefined || value <= max, {
-      message: sharedWording.text("formFields.thatLabelLooksLikeA", { label: label.toLowerCase() }),
+      error: () => sharedWording.text("formFields.thatLabelLooksLikeA", { label: label.toLowerCase() }),
     });
 
 /**
@@ -34,7 +34,7 @@ export const optionalNumber = (label: string, max: number) =>
  */
 export const optionalWholeNumber = (label: string, max: number) =>
   optionalNumber(label, max).refine((value) => value === undefined || Number.isInteger(value), {
-    message: sharedWording.text("formFields.labelMustBeAWhole", { label }),
+    error: () => sharedWording.text("formFields.labelMustBeAWhole", { label }),
   });
 
 /**
@@ -49,5 +49,5 @@ export const optionalWebAddress = (label: string) =>
     .trim()
     .max(500)
     .refine((value) => value === "" || toBrowsableUrl(value) !== null, {
-      message: sharedWording.text("formFields.thatLabelDoesNotLook", { label }),
+      error: () => sharedWording.text("formFields.thatLabelDoesNotLook", { label }),
     });

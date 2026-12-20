@@ -185,6 +185,9 @@ function textOf(key: string, values: WordingValues = {}): string {
 }
 
 function richOf(key: string, values: WordingValues, tags: WordingTags): ReactNode[] {
+  // One name for a value and a tag would draw the tag's function where the value belongs.
+  const shared = Object.keys(tags).find((name) => Object.hasOwn(values, name));
+  if (shared) throw new Error(`Wording ${key} names ${shared} as both a value and a tag`);
   const { text, language } = textInLanguage(key);
   for (const [written, locale] of [
     [text, language.formatLocale],

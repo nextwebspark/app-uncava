@@ -45,7 +45,7 @@ export function SettingsLayout() {
 
   return (
     <AppShell
-      breadcrumb={<SettingsBreadcrumb section={section?.title ?? section?.label ?? "Settings"} />}
+      breadcrumb={<SettingsBreadcrumb section={section?.title ?? section?.label ?? appShellWording.text("settingsLayout.settings")} />}
       navGroups={groups}
       navBackLink={{ to: "/", label: appShellWording.text("settingsLayout.backToWorkspace"), icon: ICONS.back }}
       mobileTabs={workspaceTabs(isPureClient(user?.workspace?.roles ?? []))}
@@ -75,7 +75,7 @@ const GROUP_ORDER: SettingsGroupLabel[] = ["Your account", "Workspace"];
 
 const GROUP_LABELS: Record<SettingsGroupLabel, string> = {
   get "Your account"() { return appShellWording.text("settingsLayout.yourAccount"); },
-  get Workspace() { return appShellWording.text("settingsLayout.workspace"); },
+  get Workspace() { return appShellWording.text("topbar.workspace"); },
 };
 
 /** `/settings` itself: the section this person last had open, or the one their role most likely came for. */

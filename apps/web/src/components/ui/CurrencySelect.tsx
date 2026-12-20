@@ -27,7 +27,7 @@ export function CurrencySelect({
   invalid,
   variant = "field",
   className,
-  "aria-label": ariaLabel = "Currency",
+  "aria-label": ariaLabel = uiWording.text("currencySelect.currency"),
 }: {
   value: string;
   onChange: (code: string) => void;

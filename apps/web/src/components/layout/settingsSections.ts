@@ -111,7 +111,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   },
   {
     to: "/team",
-    get label() { return appShellWording.text("settingsSections.team"); },
+    get label() { return appShellWording.text("topbar.team"); },
     icon: ICONS.members,
     group: "Workspace",
     everyStaff: true,

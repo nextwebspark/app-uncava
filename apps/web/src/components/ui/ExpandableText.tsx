@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../../lib/cn";
+import { uiWording } from "./wording";
 
 /** Enough of a description to judge the company by, without the panel becoming the description. */
 const DEFAULT_LINES = 5;
@@ -24,8 +25,8 @@ export function ExpandableText({
   text,
   lines = DEFAULT_LINES,
   className,
-  moreLabel = "Show more",
-  lessLabel = "Show less",
+  moreLabel = uiWording.text("expandableText.showMore"),
+  lessLabel = uiWording.text("expandableText.showLess"),
 }: {
   text: string;
   /** Lines shown before the clip. */

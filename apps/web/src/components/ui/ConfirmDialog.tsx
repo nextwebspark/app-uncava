@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "./index";
 import { Modal } from "./Modal";
+import { uiWording } from "./wording";
 
 /**
  * The one question asked before an action that cannot be taken back: the title names the object, the
@@ -14,7 +15,7 @@ export function ConfirmDialog({
   title,
   children,
   confirmLabel,
-  cancelLabel = "Cancel",
+  cancelLabel = uiWording.text("inlineEditCell.cancel"),
   pending = false,
   confirmDisabled = false,
   tone = "danger",
