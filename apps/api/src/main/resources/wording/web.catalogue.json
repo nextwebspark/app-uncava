@@ -12211,14 +12211,14 @@
     {
       "key": "companies.bulkDeclineCompaniesDialog.declineButton",
       "page": "Companies",
-      "area": "Bulk decline companies dialog",
+      "area": "Decline ticked companies dialog",
       "kind": "control",
       "text": "{companyCount, plural, =1 {Decline company} other {Decline companies}}"
     },
     {
       "key": "companies.bulkDeclineCompaniesDialog.declineCompanies",
       "page": "Companies",
-      "area": "Bulk decline companies dialog",
+      "area": "Decline ticked companies dialog",
       "kind": "control",
       "text": "Decline {companies, plural, one {# company} other {# companies}}?"
     },
@@ -12239,7 +12239,7 @@
     {
       "key": "companies.bulkRemoveCompaniesDialog.removeCompanies",
       "page": "Companies",
-      "area": "Bulk remove companies dialog",
+      "area": "Remove ticked companies dialog",
       "kind": "control",
       "text": "Remove {companies, plural, one {# company} other {# companies}}?"
     },
@@ -12839,14 +12839,14 @@
       "text": "Save note"
     },
     {
-      "key": "companies.companyNotesTab.whatWasExchangedWithThe",
+      "key": "companies.companyNotesTab.whatWasExchangedOnLinkedIn",
       "page": "Companies",
       "area": "Company notes tab",
       "kind": "control",
       "text": "What was exchanged with the company on LinkedIn…"
     },
     {
-      "key": "companies.companyNotesTab.whatWasExchangedWithTheCompany",
+      "key": "companies.companyNotesTab.whatWasExchangedOnWhatsApp",
       "page": "Companies",
       "area": "Company notes tab",
       "kind": "control",
@@ -12941,7 +12941,7 @@
       "page": "Companies",
       "area": "Import choice",
       "kind": "description",
-      "text": "Enrichment finished: {enriched} enriched{notFound, plural, =0 {} other {, # not found on LinkedIn}}{overAllowance, plural, =0 {} other {, # past this month's lookups}}{skipped, plural, =0 {} other {, # skipped}}."
+      "text": "Enrichment finished: {enriched, plural, other {# enriched}}{notFound, plural, =0 {} other {, # not found on LinkedIn}}{overAllowance, plural, =0 {} other {, # past this month's lookups}}{skipped, plural, =0 {} other {, # skipped}}."
     },
     {
       "key": "companies.importEnrichmentChoice.gridUpdates",
@@ -13185,8 +13185,8 @@
       "key": "companies.importSpreadsheetDialog.previewLine",
       "page": "Companies",
       "area": "Import spreadsheet dialog",
-      "kind": "control",
-      "text": "{file} · {count, plural, one {# row} other {# rows}} · {source, select, exactHeaders {every column matched by name} model {columns matched by the assistant} other {the assistant could not be reached — matched by header name, so check these}}"
+      "kind": "dialog",
+      "text": "{file} · {count, plural, one {# row} other {# rows}} · {source, select, exactHeaders {every column matched by name} model {columns matched by the assistant} headerMatcher {the assistant could not be reached — matched by header name, so check these} other {the assistant could not be reached — matched by header name, so check these}}"
     },
     {
       "key": "companies.importSpreadsheetDialog.ratherStartFromAFile",
@@ -13637,13 +13637,6 @@
       "text": "Executive added by {name}"
     },
     {
-      "key": "companies.triageCompanyColumns.executiveCount",
-      "page": "Companies",
-      "area": "Company columns",
-      "kind": "control",
-      "text": "{count, plural, one {# note} other {# notes}} on {companyName}"
-    },
-    {
       "key": "companies.triageCompanyColumns.labelCompanyNameAndEveryoneAt",
       "page": "Companies",
       "area": "Company columns",
@@ -13677,6 +13670,13 @@
       "area": "Company columns",
       "kind": "control",
       "text": "{count, plural, one {# note} other {# notes}}"
+    },
+    {
+      "key": "companies.triageCompanyColumns.notesOnCompany",
+      "page": "Companies",
+      "area": "Company columns",
+      "kind": "control",
+      "text": "{count, plural, one {# note} other {# notes}} on {companyName}"
     },
     {
       "key": "companies.triageCompanyColumns.notInUniverse",
@@ -14333,14 +14333,14 @@
       "key": "companies.triageStages.nothingDeclinedACompanyYou",
       "page": "Companies",
       "area": "Stages",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Nothing declined. A company you rule out lands here with everyone mapped at it, and Back to universe brings them all back."
     },
     {
       "key": "companies.triageStages.nothingShortlistedYetPromoteA",
       "page": "Companies",
       "area": "Stages",
-      "kind": "description",
+      "kind": "empty-state",
       "text": "Nothing shortlisted yet. Promote a company from In universe once it is worth mapping people at."
     },
     {
@@ -28690,7 +28690,7 @@
       "key": "pipeline.positionConsent.neverEndsHiddenFromEvery",
       "page": "Pipeline",
       "area": "Position consent",
-      "kind": "description",
+      "kind": "control",
       "text": "never ends · hidden from every client"
     },
     {
@@ -28725,7 +28725,7 @@
       "key": "pipeline.positionConsent.whileThePositionTitleSearchIs",
       "page": "Pipeline",
       "area": "Position consent",
-      "kind": "description",
+      "kind": "control",
       "text": "while the {positionTitle} search is open, and 12 months after"
     },
     {
@@ -42871,7 +42871,7 @@
     {
       "key": "talentMap.talentMapFeatures.hoverLabel",
       "page": "Talent map",
-      "area": "Talent map features",
+      "area": "Talent map globe",
       "kind": "control",
       "text": "{company} · {count, plural, one {# exec} other {# execs}}"
     },

@@ -492,17 +492,17 @@ export const companiesWording = defineWording(
     "advancedMenu.advanced": { kind: "control", area: "Advanced menu", text: "Advanced" },
     "bulkDeclineCompaniesDialog.declineCompanies": {
       kind: "control",
-      area: "Bulk decline companies dialog",
+      area: "Decline ticked companies dialog",
       text: "Decline {companies, plural, one {# company} other {# companies}}?",
     },
     "bulkDeclineCompaniesDialog.declineButton": {
       kind: "control",
-      area: "Bulk decline companies dialog",
+      area: "Decline ticked companies dialog",
       text: "{companyCount, plural, =1 {Decline company} other {Decline companies}}",
     },
     "bulkRemoveCompaniesDialog.removeCompanies": {
       kind: "control",
-      area: "Bulk remove companies dialog",
+      area: "Remove ticked companies dialog",
       text: "Remove {companies, plural, one {# company} other {# companies}}?",
     },
     "common.removeFromMandate": {
@@ -635,12 +635,12 @@ export const companiesWording = defineWording(
       area: "Company notes tab",
       text: "What was sent or received, and the reply…",
     },
-    "companyNotesTab.whatWasExchangedWithThe": {
+    "companyNotesTab.whatWasExchangedOnLinkedIn": {
       kind: "control",
       area: "Company notes tab",
       text: "What was exchanged with the company on LinkedIn…",
     },
-    "companyNotesTab.whatWasExchangedWithTheCompany": {
+    "companyNotesTab.whatWasExchangedOnWhatsApp": {
       kind: "control",
       area: "Company notes tab",
       text: "What was exchanged with the company on WhatsApp…",
@@ -866,7 +866,7 @@ export const companiesWording = defineWording(
       area: "Company columns",
       text: "Status for {fullName}",
     },
-    "triageCompanyColumns.executiveCount": {
+    "triageCompanyColumns.notesOnCompany": {
       kind: "control",
       area: "Company columns",
       text: "{count, plural, one {# note} other {# notes}} on {companyName}",
@@ -895,13 +895,13 @@ export const companiesWording = defineWording(
     },
     "triageStages.shortlisted": { kind: "control", area: "Stages", text: "Shortlisted" },
     "triageStages.nothingShortlistedYetPromoteA": {
-      kind: "description",
+      kind: "empty-state",
       area: "Stages",
       text: "Nothing shortlisted yet. Promote a company from In universe once it is worth mapping people at.",
     },
     "triageStages.declined": { kind: "control", area: "Stages", text: "Declined" },
     "triageStages.nothingDeclinedACompanyYou": {
-      kind: "description",
+      kind: "empty-state",
       area: "Stages",
       text: "Nothing declined. A company you rule out lands here with everyone mapped at it, and Back to universe brings them all back.",
     },
@@ -1082,14 +1082,14 @@ export const companiesWording = defineWording(
     "triageColumns.addedByCompanyTitle": { kind: "control", area: "Company columns", text: "Company: {name}" },
     "triageColumns.addedByExecutiveTitle": { kind: "control", area: "Company columns", text: "Executive: {name}" },
     "importSpreadsheetDialog.previewLine": {
-      kind: "control",
+      kind: "dialog",
       area: "Import spreadsheet dialog",
-      text: "{file} · {count, plural, one {# row} other {# rows}} · {source, select, exactHeaders {every column matched by name} model {columns matched by the assistant} other {the assistant could not be reached — matched by header name, so check these}}",
+      text: "{file} · {count, plural, one {# row} other {# rows}} · {source, select, exactHeaders {every column matched by name} model {columns matched by the assistant} headerMatcher {the assistant could not be reached — matched by header name, so check these} other {the assistant could not be reached — matched by header name, so check these}}",
     },
     "importEnrichmentChoice.finished": {
       kind: "description",
       area: "Import choice",
-      text: "Enrichment finished: {enriched} enriched{notFound, plural, =0 {} other {, # not found on LinkedIn}}{overAllowance, plural, =0 {} other {, # past this month's lookups}}{skipped, plural, =0 {} other {, # skipped}}.",
+      text: "Enrichment finished: {enriched, plural, other {# enriched}}{notFound, plural, =0 {} other {, # not found on LinkedIn}}{overAllowance, plural, =0 {} other {, # past this month's lookups}}{skipped, plural, =0 {} other {, # skipped}}.",
     },
     "triageCompanyColumns.moveAria": { kind: "control", area: "Company columns", text: "{label}: {name}" },
   },

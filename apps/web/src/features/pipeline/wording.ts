@@ -197,12 +197,12 @@ export const pipelineWording = defineWording(
     "positionConsent.inANote": { kind: "control", area: "Position consent", text: "In a note" },
     "positionConsent.onTheConsentPage": { kind: "control", area: "Position consent", text: "On the consent page" },
     "positionConsent.whileThePositionTitleSearchIs": {
-      kind: "description",
+      kind: "control",
       area: "Position consent",
       text: "while the {positionTitle} search is open, and 12 months after",
     },
     "positionConsent.neverEndsHiddenFromEvery": {
-      kind: "description",
+      kind: "control",
       area: "Position consent",
       text: "never ends · hidden from every client",
     },
