@@ -1104,7 +1104,7 @@
       "page": "Assistant",
       "area": "Assistant proposal card",
       "kind": "description",
-      "text": "{count} suggested{held, plural, =0 {} other { · # already in this position}}{researched, plural, =0 {} other { · # from LinkedIn}}"
+      "text": "{count, plural, other {# suggested}}{held, plural, =0 {} other { · # already in this position}}{researched, plural, =0 {} other { · # from LinkedIn}}"
     },
     {
       "key": "assistant.assistantProposalCard.decline",
@@ -1149,7 +1149,7 @@
       "text": "In mandate"
     },
     {
-      "key": "assistant.assistantProposalCard.operatesIn",
+      "key": "assistant.assistantProposalCard.operatesLine",
       "page": "Assistant",
       "area": "Assistant proposal card",
       "kind": "control",
@@ -21173,7 +21173,7 @@
       "page": "Dashboards",
       "area": "Chart card",
       "kind": "error",
-      "text": "This data no longer fits the {chartLabels} chart type. Use the pencil to pick another way to show it."
+      "text": "This data no longer fits the {type, select, kpi {Number} bar {Bar} column {Column} pie {Pie} donut {Donut} line {Line} area {Area} stacked {Stacked bar} other {Table}} chart type. Use the pencil to pick another way to show it."
     },
     {
       "key": "dashboards.chartLibraryDrawer.addToDashboard",
@@ -53051,7 +53051,7 @@
       "page": "Tasks",
       "area": "Next action modal",
       "kind": "toast",
-      "text": "Assigned to {fullName} · they've been notified"
+      "text": "{named, select, yes {Assigned to {fullName}} other {Assigned to someone}} · they've been notified"
     },
     {
       "key": "tasks.nextActionModal.assigneeIsTold",

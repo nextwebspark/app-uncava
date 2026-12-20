@@ -22,7 +22,7 @@ export const dashboardsWording = defineWording(
     "chartCard.thisDataNoLongerFits": {
       kind: "error",
       area: "Chart card",
-      text: "This data no longer fits the {chartLabels} chart type. Use the pencil to pick another way to show it.",
+      text: "This data no longer fits the {type, select, kpi {Number} bar {Bar} column {Column} pie {Pie} donut {Donut} line {Line} area {Area} stacked {Stacked bar} other {Table}} chart type. Use the pencil to pick another way to show it.",
     },
     "chartLibraryDrawer.noChartMatchesThatSearch": {
       kind: "empty-state",

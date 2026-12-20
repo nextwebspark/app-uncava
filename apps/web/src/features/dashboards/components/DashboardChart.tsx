@@ -194,7 +194,7 @@ function LineChart({ result, area }: { result: ChartResult; area: boolean }) {
       <svg viewBox="0 0 560 200" className="block h-auto w-full overflow-visible" role="img"
            aria-label={dashboardsWording.text("dashboardChart.measurePerDimension", {
              measured: result.measure ? "yes" : "no",
-      measure: result.measure ?? "",
+             measure: result.measure ?? "",
              dimension: result.dimension.toLowerCase(),
            })}>
         {grid.map((step) => (

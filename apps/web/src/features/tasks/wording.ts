@@ -33,7 +33,7 @@ export const tasksWording = defineWording(
     "nextActionModal.assignedToTheyveBeenNotifiedToast": {
       kind: "toast",
       area: "Next action modal",
-      text: "Assigned to {fullName} · they've been notified",
+      text: "{named, select, yes {Assigned to {fullName}} other {Assigned to someone}} · they've been notified",
     },
     "nextActionModal.nextActionSavedToast": { kind: "toast", area: "Next action modal", text: "Next action saved" },
     "nextActionModal.nextActionSetDueToast": {

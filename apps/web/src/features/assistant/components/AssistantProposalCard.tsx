@@ -131,7 +131,7 @@ export function AssistantProposalCard({
                 <p className="truncate font-mono text-[10.5px] text-u-text3">{meta(company)}</p>
                 {company.operates && company.operates !== company.companyName && (
                   <p className="truncate font-sans text-[11px] text-u-text2">
-                    {assistantWording.text("assistantProposalCard.operatesIn", {
+                    {assistantWording.text("assistantProposalCard.operatesLine", {
                       operates: company.operates,
                     })}
                   </p>

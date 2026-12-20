@@ -233,11 +233,12 @@ function NextActionForm({
     },
     onSuccess: () => {
       if (notifies && assignee) succeed(tasksWording.text("nextActionModal.assignedToTheyveBeenNotifiedToast", {
+        named: assignee.unnamed ? "no" : "yes",
         fullName: assignee.fullName,
       }));
       else if (editing) succeed(tasksWording.text("nextActionModal.nextActionSavedToast"));
       else succeed(tasksWording.text("nextActionModal.nextActionSetDueToast", {
-        due: formatInstantDateTime(dueAt),
+        due: formatInstantDateTime(dueAt) ?? "",
       }));
     },
     onError: fail,

@@ -3,7 +3,7 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { LinesSkeleton } from "../../../components/ui/Skeleton";
 import { cn } from "../../../lib/cn";
 import type { ChartAnswer, ChartQueryDef, DashboardScope, DashboardWidget } from "../api/types";
-import { CHART_LABELS, defaultTitle, optionSummary } from "../lib/chartRules";
+import { defaultTitle, optionSummary } from "../lib/chartRules";
 import { useRelabel } from "../lib/useRelabel";
 import { DashboardChart } from "./DashboardChart";
 import { dashboardsWording } from "../wording";
@@ -63,9 +63,7 @@ export function ChartCard({
             : dashboardsWording.text("chartCard.couldntLoadThisChartAskAnAdmin")}
         </Unavailable>
       ) : !fits ? (
-        <Unavailable>{dashboardsWording.text("chartCard.thisDataNoLongerFits", {
-          chartLabels: CHART_LABELS[widget.chart],
-        })}</Unavailable>
+        <Unavailable>{dashboardsWording.text("chartCard.thisDataNoLongerFits", { type: widget.chart })}</Unavailable>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col overflow-auto">
           <DashboardChart result={{ ...result, dimension: relabel(result.dimension) }} chart={widget.chart} />

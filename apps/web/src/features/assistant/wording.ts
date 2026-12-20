@@ -162,7 +162,7 @@ export const assistantWording = defineWording(
       text: "Already in this mandate",
     },
     "assistantProposalCard.inMandate": { kind: "control", area: "Assistant proposal card", text: "In mandate" },
-    "assistantProposalCard.operatesIn": {
+    "assistantProposalCard.operatesLine": {
       kind: "control",
       area: "Assistant proposal card",
       text: "Operates {operates}",
@@ -220,7 +220,7 @@ export const assistantWording = defineWording(
     "assistantProposalCard.compositionLine": {
       kind: "description",
       area: "Assistant proposal card",
-      text: "{count} suggested{held, plural, =0 {} other { · # already in this position}}{researched, plural, =0 {} other { · # from LinkedIn}}",
+      text: "{count, plural, other {# suggested}}{held, plural, =0 {} other { · # already in this position}}{researched, plural, =0 {} other { · # from LinkedIn}}",
     },
     "assistantProposalCard.companyMeta": {
       kind: "description",
