@@ -150,7 +150,7 @@ export const positionsWording = defineWording(
     "projectDrawer.theTargetDatePassedDays": {
       kind: "banner",
       area: "Project drawer",
-      text: "The target date passed {daysAgo} days ago. Move it or close the position.",
+      text: "The target date passed {daysAgo, plural, one {# day} other {# days}} ago. Move it or close the position.",
     },
     "projectDrawer.theTargetIsDayAway": {
       kind: "banner",

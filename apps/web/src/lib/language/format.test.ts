@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   compareCodes,
   compareWords,
+  currencyName,
   formatAgo,
   formatCompactAmount,
   formatCompactNumber,
@@ -202,5 +203,19 @@ describe("compareCodes", () => {
 
   it("orders numbered labels as numbers when asked", () => {
     expect(["Item 10", "Item 2"].sort((a, b) => compareWords(a, b, { numeric: true }))).toEqual(["Item 2", "Item 10"]);
+  });
+});
+
+describe("currencyName", () => {
+  it("keeps English's own short name", () => {
+    expect(currencyName("AED", "UAE Dirham")).toBe("UAE Dirham");
+  });
+
+  it("names a currency in the reader's language, and keeps the given name for a code it cannot read", () => {
+    show("de");
+    expect(currencyName("EUR", "Euro")).toBe("Euro");
+    expect(currencyName("USD", "US Dollar")).toBe("US-Dollar");
+    expect(currencyName("AE", "Stored")).toBe("Stored");
+    expect(currencyName("US$", null)).toBeNull();
   });
 });

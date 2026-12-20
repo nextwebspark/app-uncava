@@ -138,12 +138,12 @@ export const homeWording = defineWording(
     "homePage.positionsSharedWithYouBy": {
       kind: "description",
       area: "Home page",
-      text: "{liveCount} positions shared with you by {sharer}",
+      text: "{liveCount, plural, one {# position} other {# positions}} shared with you by {sharer}",
     },
     "homePage.positionsSharedWithYouByYourSearchFirm": {
       kind: "description",
       area: "Home page",
-      text: "{liveCount} positions shared with you by your search firm",
+      text: "{liveCount, plural, one {# position} other {# positions}} shared with you by your search firm",
     },
     "homePage.noPositionsSharedWithYou": {
       kind: "empty-state",

@@ -120,7 +120,7 @@ export const workspaceWording = defineWording(
     "invitationDelivery.theInvitationToPeopleIsSavedToast": {
       kind: "toast",
       area: "Invitation delivery",
-      text: "The invitation to {count} people is saved, but the email didn't go out. Resend it from Team.",
+      text: "The invitation to {count, plural, other {# people}} is saved, but the email didn't go out. Resend it from Team.",
     },
     "firmNameField.firmNamePlaceholder": {
       kind: "control",

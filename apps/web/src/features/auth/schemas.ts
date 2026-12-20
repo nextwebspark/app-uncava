@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TERMS_REQUIRED_MESSAGE } from "../../lib/errorCodes";
+import { termsRequiredMessage } from "../../lib/errorCodes";
 import { WORKSPACE_MODES } from "./api/types";
 import { signInWording } from "./wording";
 
@@ -25,7 +25,7 @@ export const passwordRule = z
   .regex(/\d/, { error: () => signInWording.text("schemas.includeAtLeastOneNumber") });
 
 /** The terms tick (#928): required on every signup door, in the mockups' own words. */
-const termsAccepted = z.boolean().refine((ticked) => ticked, { message: TERMS_REQUIRED_MESSAGE });
+const termsAccepted = z.boolean().refine((ticked) => ticked, { error: () => termsRequiredMessage() });
 
 // Trimmed before validating, and the server does the same on the way in: a pasted address routinely
 // carries a trailing space, and telling someone their own address is malformed over it is absurd.

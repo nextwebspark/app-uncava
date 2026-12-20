@@ -119,6 +119,8 @@ step_node spa/reports.mjs
 step_node spa/client-hiding.mjs
 # Stubs /api/v1 itself and needs only Vite: every screen at phone, tablet and desktop width.
 step_node spa/responsive.mjs
+# The same stubs in the pseudo language: a visible word without its accents is English outside a catalogue.
+step_node spa/pseudo.mjs
 # The same stubs: dialogs and drawers keep Tab inside and hand focus back on close.
 step_node spa/a11y-dialogs.mjs
 

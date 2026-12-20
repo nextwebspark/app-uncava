@@ -16,5 +16,6 @@ const COPY: Record<WorkspaceMode, { title: string; body: string }> = {
 /** The two answers to "who do you hire for", as the organisation step and Settings → General draw them. */
 export const WORKSPACE_MODE_OPTIONS: readonly ChoiceCardOption<WorkspaceMode>[] = WORKSPACE_MODES.map((mode) => ({
   value: mode,
-  ...COPY[mode],
+  get title() { return COPY[mode].title; },
+  get body() { return COPY[mode].body; },
 }));

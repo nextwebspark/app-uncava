@@ -459,7 +459,7 @@ export const outreachWording = defineWording(
     "replyComposer.variablesHaveNothingOnFile": {
       kind: "error",
       area: "Reply composer",
-      text: "{blanksCount} variables have nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it.",
+      text: "{blanksCount, plural, other {# variables have}} nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it.",
     },
     "replyComposer.fillInOrRemoveOneVariable": {
       kind: "error",

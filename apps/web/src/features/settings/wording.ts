@@ -3437,5 +3437,7 @@ export const settingsWording = defineWording(
       area: "Settings notifications page",
       text: "{count} unread",
     },
+    "dateTimeOptions.hour24": { kind: "control", area: "Date time options", text: "24-hour" },
+    "dateTimeOptions.hour12": { kind: "control", area: "Date time options", text: "12-hour" },
   },
 );

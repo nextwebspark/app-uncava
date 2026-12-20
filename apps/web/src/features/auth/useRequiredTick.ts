@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TERMS_REQUIRED_MESSAGE } from "../../lib/errorCodes";
+import { termsRequiredMessage } from "../../lib/errorCodes";
 
 /** The terms box outside a form: `consent` spreads onto `LegalConsent`, and `confirm` says why when it is unticked. */
 export function useRequiredTick() {
@@ -12,7 +12,7 @@ export function useRequiredTick() {
   };
 
   const confirm = () => {
-    if (!checked) setError(TERMS_REQUIRED_MESSAGE);
+    if (!checked) setError(termsRequiredMessage());
     return checked;
   };
 

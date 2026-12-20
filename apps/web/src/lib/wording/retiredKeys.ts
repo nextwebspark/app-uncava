@@ -1,6 +1,6 @@
 /**
  * Texts that shipped and so keep their keys — a published rewording may name them — but that no screen draws any more.
- * Translation and Platform → Wording skip them.
+ * Translation (L6) and Platform → Wording (L7) are to skip them; nothing reads the list yet.
  */
 export const RETIRED_KEYS: ReadonlySet<string> = new Set([
   "assistant.assistantChangesCard.confirmChangeMadeAsYou",
@@ -23,10 +23,13 @@ export const RETIRED_KEYS: ReadonlySet<string> = new Set([
   "confidentialReports.reportTemplates.oneMoreExampleBlockTakenOut",
   "contactLookup.phoneActions.addedFromSLocation",
   "contactLookup.phoneActions.addedFromYourFirmsCountry",
+  "home.homePage.positionSharedWithYouBy",
+  "home.homePage.positionSharedWithYouByYourSearchFirm",
   "home.needsAttention.nothingIsDueTodayOneTask",
   "outreach.callChangesDialog.oneChangeSavedToRecordToast",
   "outreach.replyComposer.fillInOrRemoveOneVariable",
   "positions.positionArchive.oneOpenTaskLeaves",
+  "positions.projectDrawer.theTargetDatePassedDay",
   "positions.projectDrawer.theTargetIsDayAway",
   "positions.teamAccessPage.whoWorksThisMandateOneMember",
   "settings.integrationCard.usesTheSharedAppOneAccountAskedToast",

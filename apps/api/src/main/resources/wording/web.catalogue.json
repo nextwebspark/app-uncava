@@ -883,27 +883,6 @@
       "text": "Note for {targetName}"
     },
     {
-      "key": "assistant.assistantChangesCard.made",
-      "page": "Assistant",
-      "area": "Assistant changes card",
-      "kind": "control",
-      "text": "Made"
-    },
-    {
-      "key": "assistant.assistantChangesCard.notConfirmed",
-      "page": "Assistant",
-      "area": "Assistant changes card",
-      "kind": "control",
-      "text": "Not confirmed"
-    },
-    {
-      "key": "assistant.assistantChangesCard.noteForTargetName",
-      "page": "Assistant",
-      "area": "Assistant changes card",
-      "kind": "control",
-      "text": "Note for {targetName}"
-    },
-    {
       "key": "assistant.assistantChangesCard.nothingHasChangedYet",
       "page": "Assistant",
       "area": "Assistant changes card",
@@ -3249,6 +3228,13 @@
       "text": "Country"
     },
     {
+      "key": "brief.orgChartCanvas.controlsLabel",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "Control Panel"
+    },
+    {
       "key": "brief.orgChartCanvas.fitView",
       "page": "Position brief",
       "area": "Org chart canvas",
@@ -3256,11 +3242,46 @@
       "text": "Fit view"
     },
     {
+      "key": "brief.orgChartCanvas.handleLabel",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "control",
+      "text": "Handle"
+    },
+    {
+      "key": "brief.orgChartCanvas.lineHelp",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "help",
+      "text": "Press enter or space to select an edge. You can then press delete to remove it or escape to cancel."
+    },
+    {
       "key": "brief.orgChartCanvas.orgChart",
       "page": "Position brief",
       "area": "Org chart canvas",
       "kind": "control",
       "text": "Org chart"
+    },
+    {
+      "key": "brief.orgChartCanvas.seatHelp",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "help",
+      "text": "Press enter or space to select a node. Press delete to remove it and escape to cancel."
+    },
+    {
+      "key": "brief.orgChartCanvas.seatHelpKeyboard",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "help",
+      "text": "Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel."
+    },
+    {
+      "key": "brief.orgChartCanvas.seatMoved",
+      "page": "Position brief",
+      "area": "Org chart canvas",
+      "kind": "description",
+      "text": "Moved selected node {direction, select, up {up} down {down} left {left} other {right}}. New position, x: {x}, y: {y}"
     },
     {
       "key": "brief.orgChartCanvas.zoomIn",
@@ -25310,14 +25331,14 @@
       "page": "Home",
       "area": "Home page",
       "kind": "description",
-      "text": "{liveCount} positions shared with you by {sharer}"
+      "text": "{liveCount, plural, one {# position} other {# positions}} shared with you by {sharer}"
     },
     {
       "key": "home.homePage.positionsSharedWithYouByYourSearchFirm",
       "page": "Home",
       "area": "Home page",
       "kind": "description",
-      "text": "{liveCount} positions shared with you by your search firm"
+      "text": "{liveCount, plural, one {# position} other {# positions}} shared with you by your search firm"
     },
     {
       "key": "home.homePage.repliesAndFollowUpsReach",
@@ -32072,7 +32093,7 @@
       "page": "Outreach",
       "area": "Reply composer",
       "kind": "error",
-      "text": "{blanksCount} variables have nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it."
+      "text": "{blanksCount, plural, other {# variables have}} nothing on file for {firstName}: {labels}. Click one to type it for this email, or remove it."
     },
     {
       "key": "outreach.replyComposer.whatTheEmailIsAbout",
@@ -35320,7 +35341,7 @@
       "page": "Positions",
       "area": "Project drawer",
       "kind": "banner",
-      "text": "The target date passed {daysAgo} days ago. Move it or close the position."
+      "text": "The target date passed {daysAgo, plural, one {# day} other {# days}} ago. Move it or close the position."
     },
     {
       "key": "positions.projectDrawer.theTargetIsDayAway",
@@ -38480,6 +38501,13 @@
       "text": "Overall sourcing coverage"
     },
     {
+      "key": "reports.researcherPerformanceCard.perDay",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "{count}/day"
+    },
+    {
       "key": "reports.researcherPerformanceCard.perWeek",
       "page": "Reports",
       "area": "Researcher performance card",
@@ -41054,6 +41082,20 @@
       "area": "Date time options",
       "kind": "control",
       "text": "Hong Kong"
+    },
+    {
+      "key": "settings.dateTimeOptions.hour12",
+      "page": "Settings",
+      "area": "Date time options",
+      "kind": "control",
+      "text": "12-hour"
+    },
+    {
+      "key": "settings.dateTimeOptions.hour24",
+      "page": "Settings",
+      "area": "Date time options",
+      "kind": "control",
+      "text": "24-hour"
     },
     {
       "key": "settings.dateTimeOptions.india",
@@ -46647,6 +46689,41 @@
       "area": "Currencies",
       "kind": "control",
       "text": "Suggested"
+    },
+    {
+      "key": "shared.failure.fieldProblem",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "{field}: {message}"
+    },
+    {
+      "key": "shared.failure.generic",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "Something went wrong. Try again."
+    },
+    {
+      "key": "shared.failure.termsRequired",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "Tick the box to accept the Terms and Privacy Policy."
+    },
+    {
+      "key": "shared.failure.unsavedChanges",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "Couldn't save your last change. Check your connection and try again."
+    },
+    {
+      "key": "shared.failure.withReference",
+      "page": "Across the app",
+      "area": "Failures",
+      "kind": "error",
+      "text": "Something went wrong on our side. Try again, or contact support and quote reference {reference}."
     },
     {
       "key": "shared.format.overdueClock",
@@ -57146,7 +57223,7 @@
       "page": "Workspace",
       "area": "Invitation delivery",
       "kind": "toast",
-      "text": "The invitation to {count} people is saved, but the email didn't go out. Resend it from Team."
+      "text": "The invitation to {count, plural, other {# people}} is saved, but the email didn't go out. Resend it from Team."
     },
     {
       "key": "workspace.inviteModal.addAPaidSeat",

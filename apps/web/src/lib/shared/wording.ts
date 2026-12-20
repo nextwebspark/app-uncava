@@ -77,5 +77,22 @@ export const sharedWording = defineWording(
     "localGridFilters.filterBy": { kind: "control", area: "Grid filters", text: "Filter by {label}" },
     "currencies.suggested": { kind: "control", area: "Currencies", text: "Suggested" },
     "currencies.allCurrencies": { kind: "control", area: "Currencies", text: "All currencies" },
+    "failure.termsRequired": {
+      kind: "error",
+      area: "Failures",
+      text: "Tick the box to accept the Terms and Privacy Policy.",
+    },
+    "failure.unsavedChanges": {
+      kind: "error",
+      area: "Failures",
+      text: "Couldn't save your last change. Check your connection and try again.",
+    },
+    "failure.generic": { kind: "error", area: "Failures", text: "Something went wrong. Try again." },
+    "failure.withReference": {
+      kind: "error",
+      area: "Failures",
+      text: "Something went wrong on our side. Try again, or contact support and quote reference {reference}.",
+    },
+    "failure.fieldProblem": { kind: "error", area: "Failures", text: "{field}: {message}" },
   },
 );

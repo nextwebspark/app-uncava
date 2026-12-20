@@ -27,7 +27,7 @@ export const assistantWording = defineWording(
     "assistantChangesCard.confirmChangesMadeAsYou": {
       kind: "description",
       area: "Assistant changes card",
-      text: "Confirm {ticked} changes, made as you",
+      text: "Confirm {ticked, plural, one {# change} other {# changes}}, made as you",
     },
     "assistantChangesCard.nothingHasChangedYet": {
       kind: "description",
@@ -71,7 +71,11 @@ export const assistantWording = defineWording(
       text: "No change could be made",
     },
     "assistantTurnView.changeMadeToast": { kind: "toast", area: "Assistant turn view", text: "{made} change made" },
-    "assistantTurnView.changesMadeToast": { kind: "toast", area: "Assistant turn view", text: "{made} changes made" },
+    "assistantTurnView.changesMadeToast": {
+      kind: "toast",
+      area: "Assistant turn view",
+      text: "{made, plural, one {# change} other {# changes}} made",
+    },
     "common.nothingSelected": {
       kind: "control",
       area: "Shared",

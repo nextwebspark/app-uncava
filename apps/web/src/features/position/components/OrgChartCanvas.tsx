@@ -245,4 +245,13 @@ const ARIA_LABELS = {
   get "controls.zoomIn.ariaLabel"() { return briefWording.text("orgChartCanvas.zoomIn"); },
   get "controls.zoomOut.ariaLabel"() { return briefWording.text("orgChartCanvas.zoomOut"); },
   get "controls.fitView.ariaLabel"() { return briefWording.text("orgChartCanvas.fitView"); },
+  get "controls.ariaLabel"() { return briefWording.text("orgChartCanvas.controlsLabel"); },
+  get "node.a11yDescription.default"() { return briefWording.text("orgChartCanvas.seatHelp"); },
+  get "node.a11yDescription.keyboardDisabled"() { return briefWording.text("orgChartCanvas.seatHelpKeyboard"); },
+  get "node.a11yDescription.ariaLiveMessage"() {
+    return ({ direction, x, y }: { direction: string; x: number; y: number }) =>
+      briefWording.text("orgChartCanvas.seatMoved", { direction, x, y });
+  },
+  get "edge.a11yDescription.default"() { return briefWording.text("orgChartCanvas.lineHelp"); },
+  get "handle.ariaLabel"() { return briefWording.text("orgChartCanvas.handleLabel"); },
 };

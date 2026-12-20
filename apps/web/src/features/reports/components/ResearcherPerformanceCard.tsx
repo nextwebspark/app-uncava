@@ -277,7 +277,7 @@ function ResearcherTable({
                 />
               </span>
             </span>
-            <span className="font-u-num text-xs font-medium text-u-text2">{formatNumber(row.perDay, ONE_DECIMAL)}/day</span>
+            <span className="font-u-num text-xs font-medium text-u-text2">{reportsWording.text("researcherPerformanceCard.perDay", { count: formatNumber(row.perDay, ONE_DECIMAL) })}</span>
             <QualityBadge researcher={row} />
             <span className="text-right font-u-num text-[12.5px] font-bold">{row.sharePct}%</span>
           </button>

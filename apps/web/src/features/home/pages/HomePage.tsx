@@ -245,13 +245,9 @@ function ClientHome({ projects, header }: { projects: Project[]; header: HeaderF
   return (
     <>
       {header(
-        live.length === 1
-          ? sharer != null
-            ? homeWording.text("homePage.positionSharedWithYouBy", { sharer })
-            : homeWording.text("homePage.positionSharedWithYouByYourSearchFirm")
-          : sharer != null
-            ? homeWording.text("homePage.positionsSharedWithYouBy", { liveCount: live.length, sharer })
-            : homeWording.text("homePage.positionsSharedWithYouByYourSearchFirm", { liveCount: live.length }),
+        sharer != null
+          ? homeWording.text("homePage.positionsSharedWithYouBy", { liveCount: live.length, sharer })
+          : homeWording.text("homePage.positionsSharedWithYouByYourSearchFirm", { liveCount: live.length }),
       )}
       <StartPageNotice />
       {live.length === 0 ? (

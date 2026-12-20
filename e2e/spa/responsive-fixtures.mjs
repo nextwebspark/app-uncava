@@ -132,7 +132,7 @@ const CLIENTS = [
     activeMandates: 3,
     deliveredMandates: 7,
     contacts: [{ id: "rep-1", fullName: "Noura Al Mansoori", avatarUrl: null, status: "ACTIVE" }],
-    viewers: { total: 2, names: ["Noura Al Mansoori", "Khalid Rahman"] },
+    viewers: { active: 2, invited: 0 },
   },
   {
     id: "client-2",
@@ -143,7 +143,7 @@ const CLIENTS = [
     activeMandates: 1,
     deliveredMandates: 2,
     contacts: [],
-    viewers: { total: 0, names: [] },
+    viewers: { active: 0, invited: 0 },
   },
 ];
 

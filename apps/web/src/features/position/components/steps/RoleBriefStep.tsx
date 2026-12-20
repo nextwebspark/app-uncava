@@ -42,7 +42,7 @@ import { briefWording } from "../../wording";
 
 const EMPLOYMENT_OPTIONS: ChipOption<EmploymentType>[] = OFFERED_EMPLOYMENT_TYPES.map((value) => ({
   value,
-  label: EMPLOYMENT_TYPE_LABELS[value],
+  get label() { return EMPLOYMENT_TYPE_LABELS[value]; },
 }));
 
 /** Read when drawn: at import the reader's language has not loaded yet. */
