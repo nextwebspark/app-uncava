@@ -16,12 +16,12 @@ import { formatNumber, ONE_DECIMAL } from "../../../lib/language/format";
 type MomentumView = "weeks" | "days";
 
 const BASIS_OPTIONS = [
-  { value: "recent" as const, label: "Last 3 weeks" },
-  { value: "full" as const, label: "Full-mandate avg" },
+  { value: "recent" as const, get label() { return reportsWording.text("progressSection.last3Weeks"); } },
+  { value: "full" as const, get label() { return reportsWording.text("progressSection.fullMandateAvg"); } },
 ];
 const MOMENTUM_OPTIONS = [
-  { value: "weeks" as const, label: "Weeks" },
-  { value: "days" as const, label: "Days" },
+  { value: "weeks" as const, get label() { return reportsWording.text("progressSection.weeks"); } },
+  { value: "days" as const, get label() { return reportsWording.text("progressSection.days"); } },
 ];
 
 /** Are we going to hit the deadline? Projected from actual recent pace, not the plan. */
@@ -51,49 +51,56 @@ export function ProgressSection({
 
   return (
     <ReportSection
-      question="Are we going to hit the deadline?"
+      question={reportsWording.text("progressSection.question")}
       lede={
         <>
-          Coverage against the scoped universe, weekly research momentum, and a completion date{" "}
-          <b>projected from actual recent pace</b> — not the original plan.
+          {reportsWording.rich("progressSection.coverageAgainstTheScopedUniverse", {}, {
+            b: (chunks) => <b>{chunks}</b>,
+          })}
         </>
       }
-      findingLabel={complete ? "Coverage complete" : firstWeek ? "Too early to project" : "At the current pace"}
+      findingLabel={complete ? reportsWording.text("progressSection.coverageComplete") : firstWeek ? reportsWording.text("progressSection.tooEarlyToProject") : reportsWording.text("progressSection.atTheCurrentPace")}
       finding={<ProgressFinding projection={projection} pace={pace} target={target} />}
     >
       <KpiTileRow>
         <KpiTile
           tone="lead"
-          label="Companies mapped"
+          label={reportsWording.text("progressSection.companiesMapped")}
           value={covered}
           unit={`/${progress.targetCompanies}`}
           sub={reportsWording.text("progressSection.ofTheScopedUniverse", {
             percent: percent(covered, progress.targetCompanies),
           })}
         />
-        <KpiTile label="Executives identified" value={pace.total} sub={weeks === 1 ? "in the first week" : `across ${weeks} weeks`} />
+        <KpiTile label={reportsWording.text("progressSection.executivesIdentified")} value={pace.total} sub={reportsWording.text("progressSection.acrossWeeks", { weeks })} />
         <KpiTile
           tone="alarm"
-          label="Recent pace"
+          label={reportsWording.text("common.recentPace")}
           value={formatNumber(projection.pace, ONE_DECIMAL)}
-          unit="/wk"
-          sub={projection.targetPace !== null ? `vs ${formatNumber(projection.targetPace, ONE_DECIMAL)}/wk needed` : "no target date set"}
+          unit={reportsWording.text("kpiTiles.perWeek")}
+          sub={projection.targetPace !== null ? reportsWording.text("progressSection.vsTargetPaceWkNeeded", {
+            targetPace: formatNumber(projection.targetPace, ONE_DECIMAL),
+          }) : reportsWording.text("progressSection.noTargetDateSet")}
         />
         <KpiTile
           tone="alarm"
-          label="Since last new executive"
+          label={reportsWording.text("progressSection.sinceLastNewExecutive")}
           value={gap ?? "—"}
-          unit={gap === null ? undefined : "d"}
-          sub={gap === null ? "no executive mapped yet" : "gap since the last one filed"}
+          unit={gap === null ? undefined : reportsWording.text("kpiTiles.days")}
+          sub={gap === null ? reportsWording.text("common.noExecutiveMappedYet") : reportsWording.text("progressSection.gapSinceTheLastOne")}
         />
       </KpiTileRow>
 
       <ReportCard
-        title="Coverage vs. target"
-        caption={`cumulative companies mapped · ${formatShortDate(progress.kickoff)}${projectedDate ? ` – projected ${formatShortDate(projectedDate)}` : ""}`}
+        title={reportsWording.text("progressSection.coverageVsTarget")}
+        caption={reportsWording.text("progressSection.coverageCaption", {
+          start: formatShortDate(progress.kickoff),
+          projected: projectedDate ? "yes" : "no",
+          end: projectedDate ? formatShortDate(projectedDate) : "",
+        })}
         action={
           firstWeek ? undefined : (
-            <SegmentedControl variant="uncava" label="Projection basis" options={BASIS_OPTIONS} value={basis} onChange={setBasis} />
+            <SegmentedControl variant="uncava" label={reportsWording.text("progressSection.projectionBasis")} options={BASIS_OPTIONS} value={basis} onChange={setBasis} />
           )
         }
         note={
@@ -102,8 +109,9 @@ export function ProgressSection({
               <>{reportsWording.text("progressSection.everyCompanyAlreadyHasAnExecutive")}</>
             ) : (
               <>
-                The line runs from kickoff to today. A pace needs two weeks to measure, so the completion date is{" "}
-                <b>projected from the second week on</b>.
+                {reportsWording.rich("progressSection.theLineRunsFromKickoff", {}, {
+                  b: (chunks) => <b>{chunks}</b>,
+                })}
               </>
             )
           ) : (
@@ -114,28 +122,32 @@ export function ProgressSection({
         <Legend
           className="mb-1 mt-2.5"
           items={[
-            { label: "Actual", swatchClass: "bg-u-accent", shape: "line" },
-            ...(projectedDate ? [{ label: "Projected", swatchClass: "bg-u-offlimits", shape: "dashed" as const }] : []),
-            { label: "Target", swatchClass: "bg-u-border-strong", shape: "line" },
+            { label: reportsWording.text("progressSection.actual"), swatchClass: "bg-u-accent", shape: "line" },
+            ...(projectedDate ? [{ label: reportsWording.text("progressSection.projected"), swatchClass: "bg-u-offlimits", shape: "dashed" as const }] : []),
+            { label: reportsWording.text("progressSection.target"), swatchClass: "bg-u-border-strong", shape: "line" },
           ]}
         />
         <CoverageChart progress={progress} projection={projection} />
       </ReportCard>
 
       <ReportCard
-        title="Recent momentum"
-        caption={`executives identified ${momentum === "weeks" ? "per week" : "per day"} · not cumulative`}
-        action={<SegmentedControl variant="uncava" label="Resolution" options={MOMENTUM_OPTIONS} value={momentum} onChange={setMomentum} />}
+        title={reportsWording.text("progressSection.recentMomentum")}
+        caption={momentum === "weeks"
+          ? reportsWording.text("progressSection.executivesIdentifiedPerWeekNot")
+          : reportsWording.text("progressSection.executivesIdentifiedPerDayNot")}
+        action={<SegmentedControl variant="uncava" label={reportsWording.text("progressSection.resolution")} options={MOMENTUM_OPTIONS} value={momentum} onChange={setMomentum} />}
         note={
           momentum === "weeks" ? (
             <>
-              A cumulative chart would still be climbing and look healthy through a slowdown. This view is what catches
-              one <b>before</b> it costs a missed company milestone.
+              {reportsWording.rich("progressSection.aCumulativeChartWouldStill", {}, {
+                b: (chunks) => <b>{chunks}</b>,
+              })}
             </>
           ) : (
             <>
-              Daily counts are noisy on their own — the GCC weekend (Fri–Sat) shows near-zero every week by design, not
-              as a signal. The <b>7-day rolling average</b> is what shows the trend.
+              {reportsWording.rich("progressSection.dailyCountsAreNoisyOn", {}, {
+                b: (chunks) => <b>{chunks}</b>,
+              })}
             </>
           )
         }
@@ -145,8 +157,8 @@ export function ProgressSection({
             <Legend
               className="mb-1 mt-2.5"
               items={[
-                { label: "At or above average", swatchClass: "bg-u-direct", shape: "dot" },
-                { label: `Below average (${Math.round(pace.average)}/wk)`, swatchClass: "bg-u-offlimits", shape: "dot" },
+                { label: reportsWording.text("progressSection.atOrAboveAverage"), swatchClass: "bg-u-direct", shape: "dot" },
+                { label: reportsWording.text("progressSection.belowAverageRoundWk", { round: Math.round(pace.average) }), swatchClass: "bg-u-offlimits", shape: "dot" },
               ]}
             />
             <WeeklyMomentumChart progress={progress} average={pace.average} />
@@ -156,8 +168,8 @@ export function ProgressSection({
             <Legend
               className="mb-1 mt-2.5"
               items={[
-                { label: "Daily count", swatchClass: "border border-u-border-strong bg-u-sunken", shape: "dot" },
-                { label: "7-day rolling average", swatchClass: "bg-u-accent", shape: "line" },
+                { label: reportsWording.text("progressSection.dailyCount"), swatchClass: "border border-u-border-strong bg-u-sunken", shape: "dot" },
+                { label: reportsWording.text("progressSection.7DayRollingAverage"), swatchClass: "bg-u-accent", shape: "line" },
               ]}
             />
             <DailyMomentumChart progress={progress} />
@@ -179,30 +191,32 @@ function CoverageNote({ basis, projection, complete }: { basis: ProjectionBasis;
   if (complete) {
     return (
       <>
-        Every company of the scoped universe has at least one executive mapped — the line has reached{" "}
-        <b>full coverage</b>, so there is nothing left to project.
+        {reportsWording.rich("progressSection.everyCompanyOfTheScoped", {}, {
+          b: (chunks) => <b>{chunks}</b>,
+        })}
       </>
     );
   }
   if (projection.projectedDate === null) {
     return (
       <>
-        Nothing is projected: on this basis the mandate covered <b>no new company at all</b>, and a zero pace
-        never reaches full coverage. The line stops at today.
+        {reportsWording.rich("progressSection.nothingIsProjectedOnThis", {}, {
+          b: (chunks) => <b>{chunks}</b>,
+        })}
       </>
     );
   }
   return basis === "recent" ? (
     <>
-      Projected from the average pace of the <b>last 3 weeks</b> ({formatNumber(projection.pace, ONE_DECIMAL)}/wk). A slowdown
-      this recent would be masked by blending it with the faster early weeks — switch to “Full-mandate avg” to
-      see how much difference that makes.
+      {reportsWording.rich("progressSection.projectedFromTheAveragePace", { pace: formatNumber(projection.pace, ONE_DECIMAL) }, {
+        b: (chunks) => <b>{chunks}</b>,
+      })}
     </>
   ) : (
     <>
-      Projected from the <b>full-mandate average</b> ({formatNumber(projection.pace, ONE_DECIMAL)}/wk). This blends in the
-      early weeks and understates any recent slowdown. “Last 3 weeks” is the more honest basis for a live
-      decision.
+      {reportsWording.rich("progressSection.projectedFromTheBFull", { pace: formatNumber(projection.pace, ONE_DECIMAL) }, {
+        b: (chunks) => <b>{chunks}</b>,
+      })}
     </>
   );
 }
@@ -221,24 +235,35 @@ function ProgressFinding({
   const momentum =
     projection.lastWeek > 0 && pace.firstMonth > 0 ? (
       <>
-        Weekly pace has gone from <Figure>~{Math.round(pace.firstMonth)}/week</Figure> in the first month to{" "}
-        <Figure>~{Math.round(pace.recent)}/week</Figure> recently.{" "}
+        {reportsWording.rich(
+          "progressSection.momentum",
+          { first: Math.round(pace.firstMonth), recent: Math.round(pace.recent) },
+          { f: (chunks) => <Figure>{chunks}</Figure> },
+        )}{" "}
       </>
     ) : null;
+  const ahead = {
+    pace: formatNumber(projection.pace, ONE_DECIMAL),
+    remaining: projection.remaining,
+    date: projection.projectedDate ? formatShortDate(projection.projectedDate) : "",
+  };
 
   if (projection.remaining === 0) {
     return (
       <>
-        {momentum}Every company of the universe has at least one executive mapped — coverage is complete.
+        {momentum}
+        {reportsWording.text("progressSection.findingComplete")}
       </>
     );
   }
   if (projection.lastWeek === 0) {
     return (
       <>
-        <Figure>{projection.covered} companies</Figure> have an executive mapped and{" "}
-        <Figure>{projection.remaining}</Figure> do not, in a mandate whose first week has yet to close. A pace needs a
-        second week before a completion date can be projected from it.
+        {reportsWording.rich(
+          "progressSection.findingFirstWeek",
+          { covered: projection.covered, remaining: projection.remaining },
+          { f: (chunks) => <Figure>{chunks}</Figure> },
+        )}
       </>
     );
   }
@@ -246,41 +271,40 @@ function ProgressFinding({
     return (
       <>
         {momentum}
-        <Figure>{projection.remaining} companies</Figure> still have no executive, and no company gained a first one in the
-        last three weeks — there is no pace to project from.
+        {reportsWording.rich("progressSection.findingNoPace", { remaining: projection.remaining }, { f: (chunks) => <Figure>{chunks}</Figure> })}
       </>
     );
   }
   if (target === null || projection.daysLate === null) {
     return (
       <>
-        {momentum}At <Figure>{formatNumber(projection.pace, ONE_DECIMAL)} companies/week</Figure>, the remaining{" "}
-        <Figure>{projection.remaining} companies</Figure> clear on{" "}
-        <Figure>{formatShortDate(projection.projectedDate)}</Figure>. No target date is set on the mandate.
+        {momentum}
+        {reportsWording.rich("progressSection.findingNoTarget", ahead, { f: (chunks) => <Figure>{chunks}</Figure> })}
       </>
     );
   }
   if (projection.daysLate > 0) {
     return (
       <>
-        {momentum}At <Figure>{formatNumber(projection.pace, ONE_DECIMAL)} companies/week</Figure>
-        {projection.targetPace !== null ? (
-          <>
-            {" "}
-            against the <Figure>{formatNumber(projection.targetPace, ONE_DECIMAL)}/week</Figure> originally needed
-          </>
-        ) : null}
-        , the remaining <Figure>{projection.remaining} companies</Figure> won't clear until{" "}
-        <Figure>{formatShortDate(projection.projectedDate)}</Figure> — <Figure>{projection.daysLate} days</Figure> behind the{" "}
-        {target} target.
+        {momentum}
+        {reportsWording.rich(
+          "progressSection.findingLate",
+          {
+            ...ahead,
+            needed: projection.targetPace !== null ? "yes" : "no",
+            targetPace: projection.targetPace !== null ? formatNumber(projection.targetPace, ONE_DECIMAL) : "",
+            daysLate: projection.daysLate,
+            target,
+          },
+          { f: (chunks) => <Figure>{chunks}</Figure> },
+        )}
       </>
     );
   }
   return (
     <>
-      {momentum}At <Figure>{formatNumber(projection.pace, ONE_DECIMAL)} companies/week</Figure>, the remaining{" "}
-      <Figure>{projection.remaining} companies</Figure> clear on{" "}
-      <Figure>{formatShortDate(projection.projectedDate)}</Figure>, inside the {target} target.
+      {momentum}
+      {reportsWording.rich("progressSection.findingInside", { ...ahead, target }, { f: (chunks) => <Figure>{chunks}</Figure> })}
     </>
   );
 }

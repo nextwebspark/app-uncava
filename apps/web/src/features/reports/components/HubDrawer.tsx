@@ -29,7 +29,7 @@ export function HubDrawer({
     <ReportDrawer
       open={hub !== null}
       onClose={onClose}
-      eyebrow="Market"
+      eyebrow={reportsWording.text("hubDrawer.market")}
       title={hub?.country ?? ""}
       subtitle={hub ? reportsWording.text("hubDrawer.executivesOfLocatedTalent", { count: hub.count, share }) : ""}
     >
@@ -37,17 +37,17 @@ export function HubDrawer({
         <>
           <DrawerSection>
             <DrawerKpis columns={2}>
-              <DrawerKpi value={hub.count} label="Execs" />
-              <DrawerKpi value={`${share}%`} label="Share" />
-              <DrawerKpi value={shareOf(hub.female, hub.recordedGender)} label="Female · recorded" />
-              <DrawerKpi value={`${percent(hub.interested, hub.count)}%`} label="Interested" />
+              <DrawerKpi value={hub.count} label={reportsWording.text("hubDrawer.execs")} />
+              <DrawerKpi value={`${share}%`} label={reportsWording.text("hubDrawer.share")} />
+              <DrawerKpi value={shareOf(hub.female, hub.recordedGender)} label={reportsWording.text("hubDrawer.femaleRecorded")} />
+              <DrawerKpi value={`${percent(hub.interested, hub.count)}%`} label={reportsWording.text("hubDrawer.interested")} />
             </DrawerKpis>
           </DrawerSection>
-          <DrawerSection label="Market position">
+          <DrawerSection label={reportsWording.text("hubDrawer.marketPosition")}>
             <div className="flex flex-col gap-[9px]">
               {hub.medianPackage !== null && highestMedian > 0 && (
                 <DrawerMeter
-                  label="Median package"
+                  label={reportsWording.text("hubDrawer.medianPackage")}
                   pct={(hub.medianPackage / highestMedian) * 100}
                   valueLabel={formatCompactMoney(currency, hub.medianPackage)}
                   fillClass="bg-u-accent"
@@ -56,8 +56,10 @@ export function HubDrawer({
               <DrawerMeter
                 label={
                   hub.localNationalConfirmed === null
-                    ? "GCC nationals · held back so no one is identifiable"
-                    : `GCC nationals · ${hub.localNationalConfirmed} confirmed`
+                    ? reportsWording.text("hubDrawer.gccNationalsHeldBackSo")
+                    : reportsWording.text("hubDrawer.gccNationalsConfirmed", {
+                      localNationalConfirmed: hub.localNationalConfirmed,
+                    })
                 }
                 pct={percent(hub.gccNationals ?? 0, hub.localNationalConfirmed ?? 0)}
                 valueLabel={shareOf(hub.gccNationals, hub.localNationalConfirmed)}
@@ -65,19 +67,23 @@ export function HubDrawer({
               />
             </div>
           </DrawerSection>
-          <DrawerSection label="Talent depth by level">
+          <DrawerSection label={reportsWording.text("hubDrawer.talentDepthByLevel")}>
             <StackedBar
               segments={hub.depth.map((d, i) => ({ label: d.level, count: d.count, fillClass: DEPTH_FILL[i % DEPTH_FILL.length] }))}
             />
           </DrawerSection>
           {hub.employers.length > 0 && (
-            <DrawerSection label="Top employers mapped here">
+            <DrawerSection label={reportsWording.text("hubDrawer.topEmployersMappedHere")}>
               {hub.employers.map((c) => (
                 <DrawerListRow key={c}>{c}</DrawerListRow>
               ))}
             </DrawerSection>
           )}
-          <DrawerLink to={`/projects/${projectId}/companies/universe`}>Open {hub.country} on the map</DrawerLink>
+          <DrawerLink to={`/projects/${projectId}/companies/universe`}>
+            {reportsWording.text("hubDrawer.openCountryOnTheMap", {
+              country: hub.country,
+            })}
+          </DrawerLink>
         </>
       )}
     </ReportDrawer>

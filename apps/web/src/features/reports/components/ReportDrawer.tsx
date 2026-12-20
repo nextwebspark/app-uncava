@@ -9,6 +9,7 @@ import { useFocusTrap } from "../../../lib/useFocusTrap";
 import { statusStyle } from "../../candidates/lib/pipelineStatus";
 import { usePipelineCatalog } from "../../workspace/lib/usePipelineCatalog";
 import { STATUS_TONES, statusTone, type StagedStatus } from "../lib/statusTone";
+import { reportsWording } from "../wording";
 
 /**
  * The chapters' full-height drill-in panel, portalled to the body: `animate-fade-up` leaves a transform that made
@@ -55,7 +56,7 @@ export function ReportDrawer({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={reportsWording.text("reportDrawer.close")}
             className="grid size-[30px] flex-none place-items-center rounded-[7px] border border-u-border-strong bg-u-surface text-u-text2 transition hover:bg-u-raised hover:text-u-text"
           >
             <Icon d={ICONS.close} size={15} />

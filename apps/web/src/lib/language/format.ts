@@ -177,6 +177,12 @@ function compactCurrency(amount: number, currency: string, display: "symbol" | "
 }
 
 /** "a", "a and b", "a, b and c"; "a, b und c"; "a, b et c". */
+/** "one", "two", "few" or "other": which ordinal ending a number takes in the reader's language (1st, 2nd, 3rd, 4th). */
+export function ordinalCategory(n: number): Intl.LDMLPluralRule {
+  const locale = localeOf();
+  return cached(`ordinal|${locale}`, () => new Intl.PluralRules(locale, { type: "ordinal" })).select(n);
+}
+
 export function formatList(items: readonly string[]): string {
   const locale = localeOf();
   return cached(`list|${locale}`, () => new Intl.ListFormat(locale, { style: "long", type: "conjunction" })).format(

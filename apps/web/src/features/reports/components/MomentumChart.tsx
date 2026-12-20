@@ -2,6 +2,7 @@ import { cn } from "../../../lib/cn";
 import type { ReportProgress } from "../api/types";
 import { formatShortDate } from "../lib/figures";
 import { rollingAverage } from "../lib/projection";
+import { reportsWording } from "../wording";
 
 /**
  * Executives identified per week — not cumulative, which is the point: a cumulative line keeps
@@ -11,7 +12,7 @@ import { rollingAverage } from "../lib/projection";
 export function WeeklyMomentumChart({ progress, average }: { progress: ReportProgress; average: number }) {
   const max = Math.max(...progress.weekly.map((w) => w.identified), 1);
   return (
-    <div className="mt-5 flex h-40 items-end gap-3 px-1" role="img" aria-label="Executives identified per week">
+    <div className="mt-5 flex h-40 items-end gap-3 px-1" role="img" aria-label={reportsWording.text("momentumChart.executivesIdentifiedPerWeek")}>
       {progress.weekly.map((week) => {
         const isBelow = week.identified < average;
         return (
@@ -19,7 +20,10 @@ export function WeeklyMomentumChart({ progress, average }: { progress: ReportPro
             key={week.weekEnding}
             // Capped, so a mandate two weeks old draws two bars rather than two slabs across the card.
             className="flex h-full min-w-0 max-w-[96px] flex-1 flex-col items-center justify-end gap-[7px]"
-            title={`${week.identified} executives in the week ending ${formatShortDate(week.weekEnding)}`}
+            title={reportsWording.text("momentumChart.identifiedExecutivesInTheWeek", {
+              identified: week.identified,
+              shortDate: formatShortDate(week.weekEnding),
+            })}
           >
             <span className={cn("font-u-num text-[13px] font-bold", isBelow ? "text-u-offlimits" : "text-u-direct")}>
               {week.identified}
@@ -68,7 +72,7 @@ export function DailyMomentumChart({ progress }: { progress: ReportProgress }) {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label="Executives identified per day with a seven-day rolling average"
+        aria-label={reportsWording.text("momentumChart.executivesIdentifiedPerDayWith")}
         className="block h-auto w-full min-w-[560px]"
       >
         {[0, 0.5, 1].map((f) => (
@@ -97,7 +101,7 @@ export function DailyMomentumChart({ progress }: { progress: ReportProgress }) {
             rx={1.2}
             className="fill-u-sunken"
           >
-            <title>{`${count} on day ${day + 1}`}</title>
+            <title>{reportsWording.text("momentumChart.countOnDay", { count, day: day + 1 })}</title>
           </rect>
         ))}
         <polyline points={linePoints} fill="none" className="stroke-u-accent" strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />

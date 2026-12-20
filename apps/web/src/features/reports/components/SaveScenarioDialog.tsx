@@ -36,26 +36,26 @@ export function SaveScenarioDialog({
       open={open}
       onClose={onCancel}
       onSubmit={onSave}
-      title={atBaseline ? "Return to the agreed baseline?" : "Save scenario"}
+      title={atBaseline ? reportsWording.text("saveScenarioDialog.returnToTheAgreedBaseline") : reportsWording.text("common.saveScenario")}
       subtitle={reportsWording.text("saveScenarioDialog.sharedWithEveryoneOnThis")}
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onCancel} disabled={saving}>
-            Cancel
+            {reportsWording.text("saveScenarioDialog.cancel")}
           </Button>
           <Button type="submit" loading={saving}>
-            {atBaseline ? "Clear scenario" : "Save"}
+            {atBaseline ? reportsWording.text("saveScenarioDialog.clearScenario") : reportsWording.text("saveScenarioDialog.save")}
           </Button>
         </div>
       }
     >
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 rounded-lg bg-u-raised px-4 py-3 text-body">
-        <dt className="text-u-text3">Technical : behavioural</dt>
+        <dt className="text-u-text3">{reportsWording.text("saveScenarioDialog.technicalBehavioural")}</dt>
         <dd className="text-right">
           <span className="font-u-num">{splitLabel(weighting.share)}</span>
-          <span className="text-u-text3"> · baseline {splitLabel(baseline.share)}</span>
+          <span className="text-u-text3">{reportsWording.text("saveScenarioDialog.baselineSplit", { split: splitLabel(baseline.share) })}</span>
         </dd>
-        <dt className="text-u-text3">Competency weights</dt>
+        <dt className="text-u-text3">{reportsWording.text("common.competencyWeights")}</dt>
         <dd className="text-right">
           {changed.length === 0
             ? reportsWording.text("saveScenarioDialog.asTheBrief")
@@ -71,13 +71,13 @@ export function SaveScenarioDialog({
         </p>
       ) : (
         <div className="mt-4">
-          <Field label="Rationale (optional)">
+          <Field label={reportsWording.text("saveScenarioDialog.rationaleOptional")}>
             <textarea
               value={rationale}
               maxLength={MAX_RATIONALE}
               rows={4}
               onChange={(event) => onRationale(event.target.value)}
-              placeholder="Why the team is trying these priorities"
+              placeholder={reportsWording.text("saveScenarioDialog.whyTheTeamIsTrying")}
               className="w-full resize-y rounded-md border border-u-border bg-u-sunken px-3 py-2 text-body placeholder:text-u-text3 focus:border-u-accent focus:outline-none"
             />
           </Field>

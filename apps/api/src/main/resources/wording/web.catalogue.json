@@ -24991,11 +24991,319 @@
       "text": "You're a lead on this mandate — you can add members and change their roles."
     },
     {
+      "key": "reports.aiAssistedMarker.aiAssisted",
+      "page": "Reports",
+      "area": "AI assisted marker",
+      "kind": "control",
+      "text": "AI-assisted"
+    },
+    {
+      "key": "reports.aiAssistedMarker.explained",
+      "page": "Reports",
+      "area": "AI-assisted marker",
+      "kind": "description",
+      "text": "Parts of the research behind this report were drafted with AI and confirmed by our consultants."
+    },
+    {
+      "key": "reports.common.agreedBaseline",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Agreed baseline"
+    },
+    {
+      "key": "reports.common.atTheseSettings",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "At these settings"
+    },
+    {
+      "key": "reports.common.competencyWeights",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Competency weights"
+    },
+    {
+      "key": "reports.common.disclosedCompensation",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Disclosed compensation"
+    },
+    {
+      "key": "reports.common.ksaNationals",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "KSA nationals"
+    },
+    {
+      "key": "reports.common.measurePerYear",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "{measure, select, package {total package} other {fixed pay}} / yr"
+    },
+    {
+      "key": "reports.common.noExecutiveMappedYet",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "no executive mapped yet"
+    },
+    {
+      "key": "reports.common.openAssessment",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Open assessment"
+    },
+    {
+      "key": "reports.common.outOfProcess",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Out of process"
+    },
+    {
+      "key": "reports.common.recentPace",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Recent pace"
+    },
+    {
+      "key": "reports.common.researcherPerformance",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Researcher performance"
+    },
+    {
+      "key": "reports.common.saveScenario",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "Save scenario"
+    },
+    {
+      "key": "reports.common.uaeNationals",
+      "page": "Reports",
+      "area": "Shared",
+      "kind": "control",
+      "text": "UAE nationals"
+    },
+    {
+      "key": "reports.compensationStrip.ourOfferedBand",
+      "page": "Reports",
+      "area": "Compensation strip",
+      "kind": "control",
+      "text": "OUR OFFERED BAND"
+    },
+    {
+      "key": "reports.competencyBars.sharedPerformanceScale",
+      "page": "Reports",
+      "area": "Competency bars",
+      "kind": "control",
+      "text": "Shared performance scale"
+    },
+    {
+      "key": "reports.coverageChart.companiesCoveredPerWeekAgainst",
+      "page": "Reports",
+      "area": "Coverage chart",
+      "kind": "control",
+      "text": "Companies covered per week against a universe of {targetCompanies}"
+    },
+    {
+      "key": "reports.coverageChart.fullCoverageTargetCompanies",
+      "page": "Reports",
+      "area": "Coverage chart",
+      "kind": "control",
+      "text": "FULL COVERAGE ({targetCompanies})"
+    },
+    {
+      "key": "reports.coverageChart.today",
+      "page": "Reports",
+      "area": "Coverage chart",
+      "kind": "control",
+      "text": "today"
+    },
+    {
+      "key": "reports.diversitySection.allLevels",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "all levels"
+    },
+    {
+      "key": "reports.diversitySection.allLevelsOption",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "All levels"
+    },
+    {
+      "key": "reports.diversitySection.aRequirementCanOnlyBe",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "A requirement can only be checked against local-national status your team confirmed. Confirm it on the executives already mapped and this answers a client's question directly."
+    },
+    {
+      "key": "reports.diversitySection.bCrossMandateDiversityBenchmark",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "<b>Cross-mandate diversity benchmark — not built.</b> Every figure above is this mandate's own pool, so nothing here says whether that mix is normal for the sector and seniority. Comparing across mandates is a later piece of work."
+    },
+    {
+      "key": "reports.diversitySection.citizenshipByCountryNTotal",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "citizenship by country, n={total} with a nationality recorded"
+    },
+    {
+      "key": "reports.diversitySection.everyFigureHereCountsOnly",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "Every figure here counts only what your team <b>recorded or confirmed</b> — never inferred from a name, a photo or a profile. Local-national status is what a localisation quota (Emiratisation, Nitaqat) is measured against; nationality is citizenship. Any group smaller than {smallest} is folded into <b2>{other}</b2>, so no individual is identifiable."
+    },
+    {
+      "key": "reports.diversitySection.feasibilityNote",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "A client requiring <b>{requirement, select, gcc {a GCC national} uae {a UAE national} ksa {a KSA national} other {a GCC national from outside the UAE and KSA}}</b> at {all, select, yes {any level} other {{level}}} can realistically draw from <b>{qualifying}</b> of the {scope} executives in that scope with local-national status confirmed.{unconfirmed, plural, =0 {} other { <b># not confirmed</b> — not counted until your team confirms them.}}{heldBack, plural, =0 {} other { # more sit at levels too small to show even folded together, held back so no one is identifiable.}}"
+    },
+    {
+      "key": "reports.diversitySection.femaleLevel",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Female — {level}"
+    },
+    {
+      "key": "reports.diversitySection.femaleOfRecorded",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "{female} of {recorded} recorded{heldBack, plural, =0 {} other { · # held back so no one is identifiable}}"
+    },
+    {
       "key": "reports.diversitySection.femaleOfRecordedAggregateOnly",
       "page": "Reports",
       "area": "Diversity section",
       "kind": "description",
       "text": "{femalePct}% female of {recorded} recorded · aggregate only, no individual identifiable"
+    },
+    {
+      "key": "reports.diversitySection.femaleOverall",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Female, overall"
+    },
+    {
+      "key": "reports.diversitySection.findingGender",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "Women are <f>{femalePct}% of the recorded pool</f>{thinnest, select, yes { and thinnest at <f>{level} ({levelPct}%)</f>} other {}}."
+    },
+    {
+      "key": "reports.diversitySection.findingLocal",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "GCC nationals are <f>{gccPct}%</f> of the {base} executives with local-national status confirmed{unconfirmed, plural, =0 {} other { — # not confirmed, not counted}}."
+    },
+    {
+      "key": "reports.diversitySection.findingNationality",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "Nationality is recorded for {total}, and {majority, select, yes {<f>{largest}</f> holds a majority at {largestPct}%} other {no country holds a majority — {largest} is the largest at {largestPct}%}}."
+    },
+    {
+      "key": "reports.diversitySection.gccNationalsOverall",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "GCC nationals, overall"
+    },
+    {
+      "key": "reports.diversitySection.gccOfConfirmed",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "{gcc} of {base} with local-national status confirmed · {unconfirmed} not confirmed — not counted{heldBack, plural, =0 {} other { · # held back so no one is identifiable}}"
+    },
+    {
+      "key": "reports.diversitySection.genderIsRecordedOnAn",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "Gender is recorded on an executive's profile by your team and is never guessed, so this chart stays empty until somebody records one. Set it in the Background section of a profile and this fills in."
+    },
+    {
+      "key": "reports.diversitySection.genderNote",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "Bar <b>length</b> is scaled to headcount, not share, so a small level is not drawn the size of a big one. Every share divides by the executives <b>recorded</b> at that level{unrecorded, plural, =0 {} other {, not by its headcount — # across the map have no gender on file}}. A level where any group has fewer than {smallest} recorded is folded into <b>{other}</b>{heldBack, plural, =0 {} other {, and # more are held back so no one is identifiable}}.{withoutLevel, plural, =0 {} other { # recorded on executives with no seniority level count toward the overall share and sit on no bar.}}"
+    },
+    {
+      "key": "reports.diversitySection.genderThroughTheSeniorityPipeline",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Gender through the seniority pipeline"
+    },
+    {
+      "key": "reports.diversitySection.howManyMappedExecutivesQualify",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "how many mapped executives qualify against a local-national requirement · counted only where your team confirmed it"
+    },
+    {
+      "key": "reports.diversitySection.localisationFeasibilityChecker",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Localisation feasibility checker"
+    },
+    {
+      "key": "reports.diversitySection.localNationalRequirement",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Local-national requirement"
+    },
+    {
+      "key": "reports.diversitySection.nationalityIsCitizenshipRecordedOn",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "Nationality is citizenship, recorded on an executive's profile, so this ring stays empty until somebody records one. Set it in the Background section of a profile and this fills in."
+    },
+    {
+      "key": "reports.diversitySection.nationalityMix",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Nationality mix"
+    },
+    {
+      "key": "reports.diversitySection.nationalityNote",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "description",
+      "text": "Citizenship as your team recorded it, not where they live. {folded, plural, =0 {} one {# country with fewer than {smallest} executives each is folded into {other}. } other {# countries with fewer than {smallest} executives each are folded into {other}. }}{heldBack, plural, =0 {} one {# more is held back so no one is identifiable. } other {# more are held back so no one is identifiable. }}A localisation quota counts local-national status — the figures above — not this mix."
     },
     {
       "key": "reports.diversitySection.nobodyOnThisMandateHas",
@@ -25026,6 +25334,13 @@
       "text": "Nobody's local-national status is confirmed yet, so there is no localisation figure to report."
     },
     {
+      "key": "reports.diversitySection.noExecutiveWithLocalNational",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "empty-state",
+      "text": "No executive with local-national status confirmed has a seniority level yet."
+    },
+    {
       "key": "reports.diversitySection.noGenderRecordedOnThis",
       "page": "Reports",
       "area": "Diversity section",
@@ -25047,11 +25362,53 @@
       "text": "no nationality recorded on this mandate yet"
     },
     {
+      "key": "reports.diversitySection.ofEveryoneWithLocal",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "of {all, select, yes {everyone with local-national status confirmed} other {{level} executives with it confirmed}}"
+    },
+    {
+      "key": "reports.diversitySection.qualifyingExecutives",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Qualifying executives"
+    },
+    {
+      "key": "reports.diversitySection.question",
+      "page": "Reports",
+      "area": "Report chapters",
+      "kind": "control",
+      "text": "What does the mapped talent pool actually look like?"
+    },
+    {
       "key": "reports.diversitySection.recordedHeldBackSoNo",
       "page": "Reports",
       "area": "Diversity section",
       "kind": "description",
       "text": "{heldBack} recorded, held back so no one is identifiable"
+    },
+    {
+      "key": "reports.diversitySection.seniorityLevel",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Seniority level"
+    },
+    {
+      "key": "reports.diversitySection.shareOfThisScope",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "Share of this scope"
+    },
+    {
+      "key": "reports.diversitySection.thinnestLevelRecorded",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "the thinnest level · {recorded} recorded"
     },
     {
       "key": "reports.diversitySection.tooFewExecutivesHaveLocal",
@@ -25089,6 +25446,69 @@
       "text": "{requirement} — where they sit by level · one square per executive"
     },
     {
+      "key": "reports.diversitySection.withLocalNationalStatusConfirmed",
+      "page": "Reports",
+      "area": "Diversity section",
+      "kind": "control",
+      "text": "with local-national status confirmed"
+    },
+    {
+      "key": "reports.diversityStats.gccNationals",
+      "page": "Reports",
+      "area": "Diversity stats",
+      "kind": "control",
+      "text": "GCC nationals"
+    },
+    {
+      "key": "reports.diversityStats.otherGccNationals",
+      "page": "Reports",
+      "area": "Diversity stats",
+      "kind": "control",
+      "text": "Other GCC nationals"
+    },
+    {
+      "key": "reports.figures.countCount",
+      "page": "Reports",
+      "area": "Figures",
+      "kind": "description",
+      "text": "{count, plural, one {# country} other {# countries}}"
+    },
+    {
+      "key": "reports.figures.ordinal",
+      "page": "Reports",
+      "area": "Figures",
+      "kind": "control",
+      "text": "{category, select, one {{n}st} two {{n}nd} few {{n}rd} other {{n}th}}"
+    },
+    {
+      "key": "reports.genderPyramid.femaleAndMaleExecutivesBy",
+      "page": "Reports",
+      "area": "Gender pyramid",
+      "kind": "control",
+      "text": "Female and male executives by seniority level"
+    },
+    {
+      "key": "reports.genderPyramid.levelCaption",
+      "page": "Reports",
+      "area": "Gender pyramid",
+      "kind": "control",
+      "text": "{folded, select, yes {{levels} folded together · } other {}}{femalePct}% female{other, plural, =0 {} other { · # other}}"
+    },
+    {
+      "key": "reports.genderPyramid.noneRecorded",
+      "page": "Reports",
+      "area": "Gender pyramid",
+      "kind": "control",
+      "text": "none recorded"
+    },
+    {
+      "key": "reports.hubDrawer.execs",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Execs"
+    },
+    {
       "key": "reports.hubDrawer.executivesOfLocatedTalent",
       "page": "Reports",
       "area": "Hub drawer",
@@ -25096,11 +25516,165 @@
       "text": "{count} executives · {share}% of located talent"
     },
     {
+      "key": "reports.hubDrawer.femaleRecorded",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Female · recorded"
+    },
+    {
+      "key": "reports.hubDrawer.gccNationalsConfirmed",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "GCC nationals · {localNationalConfirmed} confirmed"
+    },
+    {
+      "key": "reports.hubDrawer.gccNationalsHeldBackSo",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "GCC nationals · held back so no one is identifiable"
+    },
+    {
+      "key": "reports.hubDrawer.interested",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Interested"
+    },
+    {
+      "key": "reports.hubDrawer.market",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Market"
+    },
+    {
+      "key": "reports.hubDrawer.marketPosition",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Market position"
+    },
+    {
+      "key": "reports.hubDrawer.medianPackage",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Median package"
+    },
+    {
+      "key": "reports.hubDrawer.openCountryOnTheMap",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Open {country} on the map"
+    },
+    {
+      "key": "reports.hubDrawer.share",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Share"
+    },
+    {
+      "key": "reports.hubDrawer.talentDepthByLevel",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Talent depth by level"
+    },
+    {
+      "key": "reports.hubDrawer.topEmployersMappedHere",
+      "page": "Reports",
+      "area": "Hub drawer",
+      "kind": "control",
+      "text": "Top employers mapped here"
+    },
+    {
+      "key": "reports.hubGlobe.talentByCountryOnA",
+      "page": "Reports",
+      "area": "Hub globe",
+      "kind": "control",
+      "text": "Talent by country on a map"
+    },
+    {
+      "key": "reports.kpiTiles.days",
+      "page": "Reports",
+      "area": "KPI tiles",
+      "kind": "control",
+      "text": "d"
+    },
+    {
+      "key": "reports.kpiTiles.perWeek",
+      "page": "Reports",
+      "area": "KPI tiles",
+      "kind": "control",
+      "text": "/wk"
+    },
+    {
+      "key": "reports.marketSection.acrossAllSectorsCountSectors",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "across all {sectorsCount} sectors"
+    },
+    {
+      "key": "reports.marketSection.boardLevelTotal",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "Board-level total"
+    },
+    {
+      "key": "reports.marketSection.countExecutivesInCountryClick",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "{count} executives in {country} · click for detail"
+    },
+    {
+      "key": "reports.marketSection.deepestPocket",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "Deepest pocket"
+    },
+    {
+      "key": "reports.marketSection.emptyPockets",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "Empty pockets"
+    },
+    {
       "key": "reports.marketSection.executivesPlacedHatchedNoExecutive",
       "page": "Reports",
       "area": "Market section",
       "kind": "description",
       "text": "{placed} executives placed · hatched = no executive identified yet · click a cell for detail"
+    },
+    {
+      "key": "reports.marketSection.hubsCaption",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "geographic concentration · {located} located across {hubsCount} countries{unlocated, plural, =0 {} other { · # with no country on file}} · click a country for detail"
+    },
+    {
+      "key": "reports.marketSection.hubsNote",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "description",
+      "text": "<b>{topPct}%</b> of located talent sits in {topCount} countries — {hubs}. Efficient to work, but thin coverage outside the core markets is a blind spot worth closing.{elsewhere, plural, =0 {} other { # more sit in places past this list.}}"
+    },
+    {
+      "key": "reports.marketSection.lede",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "description",
+      "text": "<b>{sector} leads</b> the universe, deepest at {level}. {boardTotal, plural, =0 {<b>Nobody is mapped at Board level</b>} other {Board-level coverage is <b># executives</b>}} across {sectors} sectors, and {empty} of {cells} sector × seniority pockets are still empty."
     },
     {
       "key": "reports.marketSection.nobodyHasACountryOn",
@@ -25131,11 +25705,102 @@
       "text": "No executive mapped at a universe company has a seniority on file yet."
     },
     {
+      "key": "reports.marketSection.nothingPlacedYet",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "nothing placed yet"
+    },
+    {
       "key": "reports.marketSection.ofMappedExecutives",
       "page": "Reports",
       "area": "Market section",
       "kind": "description",
       "text": "{percent}% of mapped executives"
+    },
+    {
+      "key": "reports.marketSection.onlyAnExecutiveWithBoth",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "description",
+      "text": "Only an executive with both a sector and a level can sit in a cell: <b>{withoutSector}</b> are mapped at no universe company and <b2>{withoutSeniority}</b2> have no seniority on file."
+    },
+    {
+      "key": "reports.marketSection.placedInTheMatrix",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "Placed in the matrix"
+    },
+    {
+      "key": "reports.marketSection.question",
+      "page": "Reports",
+      "area": "Report chapters",
+      "kind": "control",
+      "text": "Where does the universe actually sit?"
+    },
+    {
+      "key": "reports.marketSection.sectorLevel",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "{sector} · {level}"
+    },
+    {
+      "key": "reports.marketSection.sectorSeniority",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "Sector × seniority"
+    },
+    {
+      "key": "reports.marketSection.sectorSeniorityPairs",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "sector × seniority pairs"
+    },
+    {
+      "key": "reports.marketSection.whereTalentSits",
+      "page": "Reports",
+      "area": "Market section",
+      "kind": "control",
+      "text": "Where talent sits"
+    },
+    {
+      "key": "reports.marketSliceDrawer.companiesContributing",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "Companies contributing"
+    },
+    {
+      "key": "reports.marketSliceDrawer.context",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "Context"
+    },
+    {
+      "key": "reports.marketSliceDrawer.executivesInThisSliceSampled",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "Executives in this slice{sampled}"
+    },
+    {
+      "key": "reports.marketSliceDrawer.interested",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "Interested"
+    },
+    {
+      "key": "reports.marketSliceDrawer.interestInThisSliceSampled",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "Interest in this slice{sampled}"
     },
     {
       "key": "reports.marketSliceDrawer.isInScopeButHas",
@@ -25145,11 +25810,319 @@
       "text": "{sector} · {level} is in scope but has not produced an executive. Worth a targeted pass on {sectorLower} companies at this level before assuming the market is genuinely empty here."
     },
     {
+      "key": "reports.marketSliceDrawer.mappedCount",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "{count, plural, one {# executive} other {# executives}} mapped{companies, plural, =0 {} other { · # companies}}"
+    },
+    {
+      "key": "reports.marketSliceDrawer.marketSlice",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "Market slice"
+    },
+    {
+      "key": "reports.marketSliceDrawer.noEmployerOnFile",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "No employer on file"
+    },
+    {
+      "key": "reports.marketSliceDrawer.noExecutivesIdentifiedInThis",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "No executives identified in this slice yet."
+    },
+    {
+      "key": "reports.marketSliceDrawer.notYet",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "Not yet"
+    },
+    {
+      "key": "reports.marketSliceDrawer.openTheseCountExecutivesIn",
+      "page": "Reports",
+      "area": "Market slice drawer",
+      "kind": "control",
+      "text": "Open these {count} executives in the grid"
+    },
+    {
+      "key": "reports.momentumChart.countOnDay",
+      "page": "Reports",
+      "area": "Momentum chart",
+      "kind": "control",
+      "text": "{count} on day {day}"
+    },
+    {
+      "key": "reports.momentumChart.executivesIdentifiedPerDayWith",
+      "page": "Reports",
+      "area": "Momentum chart",
+      "kind": "control",
+      "text": "Executives identified per day with a seven-day rolling average"
+    },
+    {
+      "key": "reports.momentumChart.executivesIdentifiedPerWeek",
+      "page": "Reports",
+      "area": "Momentum chart",
+      "kind": "control",
+      "text": "Executives identified per week"
+    },
+    {
+      "key": "reports.momentumChart.identifiedExecutivesInTheWeek",
+      "page": "Reports",
+      "area": "Momentum chart",
+      "kind": "control",
+      "text": "{identified} executives in the week ending {shortDate}"
+    },
+    {
+      "key": "reports.nationalityDonut.nationalityMixOfTotalExecutives",
+      "page": "Reports",
+      "area": "Nationality donut",
+      "kind": "control",
+      "text": "Nationality mix of {total} executives, by citizenship"
+    },
+    {
+      "key": "reports.nationalityDots.countAtLevel",
+      "page": "Reports",
+      "area": "Nationality dots",
+      "kind": "control",
+      "text": "{count} at {level}"
+    },
+    {
+      "key": "reports.nationalityDots.noneQualifying",
+      "page": "Reports",
+      "area": "Nationality dots",
+      "kind": "control",
+      "text": "none qualifying"
+    },
+    {
+      "key": "reports.progressSection.7DayRollingAverage",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "7-day rolling average"
+    },
+    {
+      "key": "reports.progressSection.acrossWeeks",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "{weeks, plural, one {in the first week} other {across # weeks}}"
+    },
+    {
+      "key": "reports.progressSection.actual",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Actual"
+    },
+    {
+      "key": "reports.progressSection.aCumulativeChartWouldStill",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "A cumulative chart would still be climbing and look healthy through a slowdown. This view is what catches one <b>before</b> it costs a missed company milestone."
+    },
+    {
+      "key": "reports.progressSection.atOrAboveAverage",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "At or above average"
+    },
+    {
+      "key": "reports.progressSection.atTheCurrentPace",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "At the current pace"
+    },
+    {
+      "key": "reports.progressSection.belowAverageRoundWk",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Below average ({round}/wk)"
+    },
+    {
+      "key": "reports.progressSection.companiesMapped",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Companies mapped"
+    },
+    {
+      "key": "reports.progressSection.coverageAgainstTheScopedUniverse",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Coverage against the scoped universe, weekly research momentum, and a completion date <b>projected from actual recent pace</b> — not the original plan."
+    },
+    {
+      "key": "reports.progressSection.coverageCaption",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "cumulative companies mapped · {start}{projected, select, yes { – projected {end}} other {}}"
+    },
+    {
+      "key": "reports.progressSection.coverageComplete",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Coverage complete"
+    },
+    {
+      "key": "reports.progressSection.coverageVsTarget",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Coverage vs. target"
+    },
+    {
+      "key": "reports.progressSection.dailyCount",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Daily count"
+    },
+    {
+      "key": "reports.progressSection.dailyCountsAreNoisyOn",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Daily counts are noisy on their own — the GCC weekend (Fri–Sat) shows near-zero every week by design, not as a signal. The <b>7-day rolling average</b> is what shows the trend."
+    },
+    {
+      "key": "reports.progressSection.days",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Days"
+    },
+    {
       "key": "reports.progressSection.everyCompanyAlreadyHasAnExecutive",
       "page": "Reports",
       "area": "Progress section",
       "kind": "description",
       "text": "Every company of the scoped universe already has an executive mapped, inside the kickoff week — there is nothing to project."
+    },
+    {
+      "key": "reports.progressSection.everyCompanyOfTheScoped",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Every company of the scoped universe has at least one executive mapped — the line has reached <b>full coverage</b>, so there is nothing left to project."
+    },
+    {
+      "key": "reports.progressSection.executivesIdentified",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Executives identified"
+    },
+    {
+      "key": "reports.progressSection.executivesIdentifiedPerDayNot",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "executives identified per day · not cumulative"
+    },
+    {
+      "key": "reports.progressSection.executivesIdentifiedPerWeekNot",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "executives identified per week · not cumulative"
+    },
+    {
+      "key": "reports.progressSection.findingComplete",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Every company of the universe has at least one executive mapped — coverage is complete."
+    },
+    {
+      "key": "reports.progressSection.findingFirstWeek",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "<f>{covered, plural, other {# companies}}</f> have an executive mapped and <f>{remaining}</f> do not, in a mandate whose first week has yet to close. A pace needs a second week before a completion date can be projected from it."
+    },
+    {
+      "key": "reports.progressSection.findingInside",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "At <f>{pace} companies/week</f>, the remaining <f>{remaining, plural, other {# companies}}</f> clear on <f>{date}</f>, inside the {target} target."
+    },
+    {
+      "key": "reports.progressSection.findingLate",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "At <f>{pace} companies/week</f>{needed, select, yes { against the <f>{targetPace}/week</f> originally needed} other {}}, the remaining <f>{remaining, plural, other {# companies}}</f> won't clear until <f>{date}</f> — <f>{daysLate, plural, other {# days}}</f> behind the {target} target."
+    },
+    {
+      "key": "reports.progressSection.findingNoPace",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "<f>{remaining, plural, other {# companies}}</f> still have no executive, and no company gained a first one in the last three weeks — there is no pace to project from."
+    },
+    {
+      "key": "reports.progressSection.findingNoTarget",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "At <f>{pace} companies/week</f>, the remaining <f>{remaining, plural, other {# companies}}</f> clear on <f>{date}</f>. No target date is set on the mandate."
+    },
+    {
+      "key": "reports.progressSection.fullMandateAvg",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Full-mandate avg"
+    },
+    {
+      "key": "reports.progressSection.gapSinceTheLastOne",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "gap since the last one filed"
+    },
+    {
+      "key": "reports.progressSection.last3Weeks",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Last 3 weeks"
+    },
+    {
+      "key": "reports.progressSection.momentum",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Weekly pace has gone from <f>~{first}/week</f> in the first month to <f>~{recent}/week</f> recently."
+    },
+    {
+      "key": "reports.progressSection.noTargetDateSet",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "no target date set"
+    },
+    {
+      "key": "reports.progressSection.nothingIsProjectedOnThis",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Nothing is projected: on this basis the mandate covered <b>no new company at all</b>, and a zero pace never reaches full coverage. The line stops at today."
     },
     {
       "key": "reports.progressSection.ofTheScopedUniverse",
@@ -25159,6 +26132,97 @@
       "text": "{percent}% of the scoped universe"
     },
     {
+      "key": "reports.progressSection.projected",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Projected"
+    },
+    {
+      "key": "reports.progressSection.projectedFromTheAveragePace",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Projected from the average pace of the <b>last 3 weeks</b> ({pace}/wk). A slowdown this recent would be masked by blending it with the faster early weeks — switch to “Full-mandate avg” to see how much difference that makes."
+    },
+    {
+      "key": "reports.progressSection.projectedFromTheBFull",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "Projected from the <b>full-mandate average</b> ({pace}/wk). This blends in the early weeks and understates any recent slowdown. “Last 3 weeks” is the more honest basis for a live decision."
+    },
+    {
+      "key": "reports.progressSection.projectionBasis",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Projection basis"
+    },
+    {
+      "key": "reports.progressSection.question",
+      "page": "Reports",
+      "area": "Report chapters",
+      "kind": "control",
+      "text": "Are we going to hit the deadline?"
+    },
+    {
+      "key": "reports.progressSection.recentMomentum",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Recent momentum"
+    },
+    {
+      "key": "reports.progressSection.resolution",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Resolution"
+    },
+    {
+      "key": "reports.progressSection.sinceLastNewExecutive",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Since last new executive"
+    },
+    {
+      "key": "reports.progressSection.target",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Target"
+    },
+    {
+      "key": "reports.progressSection.theLineRunsFromKickoff",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "description",
+      "text": "The line runs from kickoff to today. A pace needs two weeks to measure, so the completion date is <b>projected from the second week on</b>."
+    },
+    {
+      "key": "reports.progressSection.tooEarlyToProject",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Too early to project"
+    },
+    {
+      "key": "reports.progressSection.vsTargetPaceWkNeeded",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "vs {targetPace}/wk needed"
+    },
+    {
+      "key": "reports.progressSection.weeks",
+      "page": "Reports",
+      "area": "Progress section",
+      "kind": "control",
+      "text": "Weeks"
+    },
+    {
       "key": "reports.rankingSection.agreedBaselineUnchanged",
       "page": "Reports",
       "area": "Ranking section",
@@ -25166,11 +26230,39 @@
       "text": "Agreed baseline unchanged"
     },
     {
+      "key": "reports.rankingSection.allAssessed",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "All assessed"
+    },
+    {
       "key": "reports.rankingSection.baselineAssessmentScoresUnchanged",
       "page": "Reports",
       "area": "Ranking section",
       "kind": "description",
       "text": "Baseline {splitLabel} · assessment scores unchanged"
+    },
+    {
+      "key": "reports.rankingSection.briefChanged",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "description",
+      "text": "The brief's competencies changed since this scenario was saved{dropped, select, yes { — it no longer weighs {criteria}} other {}}. New competencies take the brief's weight."
+    },
+    {
+      "key": "reports.rankingSection.candidatesAreRankedOnTheir",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "description",
+      "text": "Candidates are ranked on their assessments against the brief's competencies. <link>Add them in Assessment Criteria</link>."
+    },
+    {
+      "key": "reports.rankingSection.couldntLoadTheRanking",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Couldn't load the ranking"
     },
     {
       "key": "reports.rankingSection.decisionSupportNotAnAutomated",
@@ -25187,6 +26279,20 @@
       "text": "Each group you change must total 100% before the scenario can be saved."
     },
     {
+      "key": "reports.rankingSection.explorationScenario",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Exploration scenario"
+    },
+    {
+      "key": "reports.rankingSection.hideOutOfProcess",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Hide out of process"
+    },
+    {
       "key": "reports.rankingSection.mappedNoneAssessedYetScore",
       "page": "Reports",
       "area": "Ranking section",
@@ -25201,11 +26307,53 @@
       "text": "Only the {candidatesCount} best-scored at the baseline are listed."
     },
     {
+      "key": "reports.rankingSection.question",
+      "page": "Reports",
+      "area": "Report chapters",
+      "kind": "control",
+      "text": "Candidate ranking"
+    },
+    {
       "key": "reports.rankingSection.rankUnderCurrentPrioritiesCompare",
       "page": "Reports",
       "area": "Ranking section",
       "kind": "description",
       "text": "Rank under current priorities. Compare the tradeoffs behind your shortlist."
+    },
+    {
+      "key": "reports.rankingSection.reloadKeepingMine",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Reload, keeping mine"
+    },
+    {
+      "key": "reports.rankingSection.resetEntireScenario",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Reset entire scenario"
+    },
+    {
+      "key": "reports.rankingSection.reviewedOnly",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Reviewed only"
+    },
+    {
+      "key": "reports.rankingSection.savedByUpdatedByName",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Saved by {updatedByName}"
+    },
+    {
+      "key": "reports.rankingSection.scenarioWeighting",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Scenario weighting"
     },
     {
       "key": "reports.rankingSection.showingTheAgreedBaseline",
@@ -25222,6 +26370,13 @@
       "text": "Someone saved this scenario after you opened it."
     },
     {
+      "key": "reports.rankingSection.theBriefNamesNoCompetencies",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "The brief names no competencies yet"
+    },
+    {
       "key": "reports.rankingSection.theBriefsOwnWeights",
       "page": "Reports",
       "area": "Ranking section",
@@ -25236,11 +26391,25 @@
       "text": "Tick two candidates in the ranking to compare them side by side."
     },
     {
+      "key": "reports.rankingSection.unsavedChanges",
+      "page": "Reports",
+      "area": "Ranking section",
+      "kind": "control",
+      "text": "Unsaved changes"
+    },
+    {
       "key": "reports.rankingSection.youMayNoLongerHave",
       "page": "Reports",
       "area": "Ranking section",
       "kind": "description",
       "text": "You may no longer have access to this position, or the request failed. Reload the page, and ask the lead if it keeps happening."
+    },
+    {
+      "key": "reports.rankingTable.backToRankingOrder",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Back to ranking order"
     },
     {
       "key": "reports.rankingTable.bothLevelsOfWeightingAre",
@@ -25250,11 +26419,151 @@
       "text": "Both levels of weighting are applied together. Score shifts use unrounded totals; assessment scores are unchanged. Equal totals order a reviewed assessment first, then the one with more scored."
     },
     {
+      "key": "reports.rankingTable.candidate",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Candidate"
+    },
+    {
+      "key": "reports.rankingTable.candidateRanking",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Candidate ranking"
+    },
+    {
+      "key": "reports.rankingTable.clearSelection",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Clear selection"
+    },
+    {
+      "key": "reports.rankingTable.columnBaseline",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Baseline"
+    },
+    {
+      "key": "reports.rankingTable.columnCandidate",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Candidate"
+    },
+    {
+      "key": "reports.rankingTable.columnRank",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Rank"
+    },
+    {
+      "key": "reports.rankingTable.columnRankShift",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Rank shift"
+    },
+    {
+      "key": "reports.rankingTable.columnScenario",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Scenario"
+    },
+    {
+      "key": "reports.rankingTable.columnScoreShift",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Score shift"
+    },
+    {
+      "key": "reports.rankingTable.compareFullName",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Compare {fullName}"
+    },
+    {
+      "key": "reports.rankingTable.draft",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Draft"
+    },
+    {
+      "key": "reports.rankingTable.filterByCandidate",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Filter by candidate"
+    },
+    {
+      "key": "reports.rankingTable.fullNameFullName2ComparedBelow",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "{fullName} + {fullName2} · compared below"
+    },
+    {
+      "key": "reports.rankingTable.howTheShortlistChanges",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "How the shortlist changes"
+    },
+    {
+      "key": "reports.rankingTable.nameTitleOrCompany",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Name, title or company"
+    },
+    {
       "key": "reports.rankingTable.noCandidateMatchesTheseFilters",
       "page": "Reports",
       "area": "Ranking table",
       "kind": "empty-state",
       "text": "No candidate matches these filters."
+    },
+    {
+      "key": "reports.rankingTable.outOfProcess",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Out of process"
+    },
+    {
+      "key": "reports.rankingTable.processingRestricted",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "Processing restricted"
+    },
+    {
+      "key": "reports.rankingTable.selectedCountSelected",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "{selectedCount} selected"
+    },
+    {
+      "key": "reports.rankingTable.shownCountOfRowsCountCandidates",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "{shownCount} of {rowsCount} candidates"
+    },
+    {
+      "key": "reports.rankingTable.summary",
+      "page": "Reports",
+      "area": "Ranking table",
+      "kind": "control",
+      "text": "{filtered, select, yes {{shown} of } other {}}{total, plural, one {# candidate} other {# candidates}} · Baseline vs scenario{notAssessed, plural, =0 {} other { · # not assessed}}"
     },
     {
       "key": "reports.rankingTable.theRankingCouldNotBe",
@@ -25278,6 +26587,62 @@
       "text": "Tick two candidates to compare them"
     },
     {
+      "key": "reports.rankingWeighting.adjustmentsStayActiveWhileHidden",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "description",
+      "text": "Adjustments stay active while hidden. {filter}."
+    },
+    {
+      "key": "reports.rankingWeighting.baselineSplit",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Baseline {splitLabel}"
+    },
+    {
+      "key": "reports.rankingWeighting.behavioural",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Behavioural"
+    },
+    {
+      "key": "reports.rankingWeighting.changedCountChanged",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "{changedCount} changed"
+    },
+    {
+      "key": "reports.rankingWeighting.contributesOverall",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "description",
+      "text": "{name} {changed, select, yes {now contributes} other {contributes}} {percent} overall."
+    },
+    {
+      "key": "reports.rankingWeighting.effectiveOverallPercent",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Effective overall: {percent}"
+    },
+    {
+      "key": "reports.rankingWeighting.groupWeighting",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Group weighting"
+    },
+    {
+      "key": "reports.rankingWeighting.hideCompetencyWeights",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Hide competency weights"
+    },
+    {
       "key": "reports.rankingWeighting.overallTechnicalBehavioural",
       "page": "Reports",
       "area": "Ranking weighting",
@@ -25285,11 +26650,438 @@
       "text": "Overall = 10 × ({technical}% × Technical + {behavioural}% × Behavioural)"
     },
     {
+      "key": "reports.rankingWeighting.scenarioSplit",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Scenario {splitLabel}"
+    },
+    {
+      "key": "reports.rankingWeighting.showCompetencyWeights",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Show competency weights"
+    },
+    {
+      "key": "reports.rankingWeighting.technical",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Technical"
+    },
+    {
+      "key": "reports.rankingWeighting.technicalWeight",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Technical weight"
+    },
+    {
       "key": "reports.rankingWeighting.theBriefScoresOneGroup",
       "page": "Reports",
       "area": "Ranking weighting",
       "kind": "description",
       "text": "The brief scores one group of competencies, so the split moves nothing."
+    },
+    {
+      "key": "reports.rankingWeighting.weighting",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Weighting"
+    },
+    {
+      "key": "reports.rankingWeighting.withinGroup",
+      "page": "Reports",
+      "area": "Ranking weighting",
+      "kind": "control",
+      "text": "Within-group · {total}%{off, select, yes { · must total 100%} other {}}"
+    },
+    {
+      "key": "reports.rankingWording.agreedBaselineEyebrow",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "AGREED BASELINE · {split}"
+    },
+    {
+      "key": "reports.rankingWording.allocation",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "The {share}% technical allocation {verdict, select, favours {favours} other {limits}} {name}'s {points}/100 technical score."
+    },
+    {
+      "key": "reports.rankingWording.assessedScoresUnchanged",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "Assessed scores are unchanged."
+    },
+    {
+      "key": "reports.rankingWording.baselineScores",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "On the agreed {split} baseline, {leader} scores {leaderTotal} against {runner}'s {runnerTotal}."
+    },
+    {
+      "key": "reports.rankingWording.downShift",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "Down {value}"
+    },
+    {
+      "key": "reports.rankingWording.evidenceOn",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "evidence on {evidenced} of {count}"
+    },
+    {
+      "key": "reports.rankingWording.firstNameIsTheOnlyCandidate",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "{firstName} is the only candidate assessed so far."
+    },
+    {
+      "key": "reports.rankingWording.firstNameLeadsByLeadPts",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{firstName} leads by {lead} pts"
+    },
+    {
+      "key": "reports.rankingWording.firstNameLeadsUnderThesePriorities",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{firstName} leads under these priorities"
+    },
+    {
+      "key": "reports.rankingWording.flipPoint",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{at}%{first, select, yes { technical} other {}} ({from} → {to})"
+    },
+    {
+      "key": "reports.rankingWording.focusLine",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "{direction, select, greater {Greater} other {Less}} emphasis on {criterion} within {panel, select, technical {technical} other {behavioural}} {effect, select, narrows {narrows} other {extends}} {name}'s lead."
+    },
+    {
+      "key": "reports.rankingWording.gapIn",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "+{gap} in {criterion}"
+    },
+    {
+      "key": "reports.rankingWording.leadOver",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{lead}-point lead over {runner}"
+    },
+    {
+      "key": "reports.rankingWording.noChange",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "No change"
+    },
+    {
+      "key": "reports.rankingWording.notCompared",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "{lines} {notCompared, plural, one {# competency is} other {# competencies are}} not compared, being unscored on one side."
+    },
+    {
+      "key": "reports.rankingWording.onlyOneGroupOfCompetencies",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "Only one group of competencies is scored, so the technical split moves nothing."
+    },
+    {
+      "key": "reports.rankingWording.panelVerdict",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "{panel, select, technical {Technical} other {Behavioural}} weighting at {share}% {verdict, select, favours {favours} other {does not overturn}} {leader}'s {points}/100 {panel, select, technical {technical} other {behavioural}} score."
+    },
+    {
+      "key": "reports.rankingWording.pointThenPoint",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{before}, then {after}"
+    },
+    {
+      "key": "reports.rankingWording.retiredNotCounted",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{retiredCount, plural, one {# retired score} other {# retired scores}} not counted"
+    },
+    {
+      "key": "reports.rankingWording.reviewState",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{name}: {status, select, reviewed {reviewed{by, select, yes { by {reviewer}} other {}}{on, select, yes { on {date}} other {}}} other {a draft, not yet reviewed}}"
+    },
+    {
+      "key": "reports.rankingWording.reviewTheEvidence",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "Review the evidence behind the largest competency differences, and confirm which assessed competencies support {name}'s baseline advantage before deciding."
+    },
+    {
+      "key": "reports.rankingWording.scoresAgainst",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "{leader} scores {leaderTotal} against {runner}'s {runnerTotal}."
+    },
+    {
+      "key": "reports.rankingWording.scoreTheUnscored",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "Score the {unscored, plural, one {# unscored competency} other {# unscored competencies}} before relying on this order."
+    },
+    {
+      "key": "reports.rankingWording.sensitivityFlips",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "Reference sensitivity: {points}. Check these thresholds against the competency weights in force before relying on them."
+    },
+    {
+      "key": "reports.rankingWording.sensitivityNoFlip",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "Reference sensitivity: {firstName} leads at every technical weighting from {sensitivityFrom}% to {sensitivityTo}%."
+    },
+    {
+      "key": "reports.rankingWording.sideGaps",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "{name}: {gaps}."
+    },
+    {
+      "key": "reports.rankingWording.signedPoints",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{sign, select, plus {+{points} pts} minus {−{points} pts} other {0 pts}}"
+    },
+    {
+      "key": "reports.rankingWording.splitLabelCompetencyWeightChanges",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "{splitLabel} + COMPETENCY WEIGHT CHANGES"
+    },
+    {
+      "key": "reports.rankingWording.theyScoreAlikeOnEvery",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "description",
+      "text": "They score alike on every competency both have scored."
+    },
+    {
+      "key": "reports.rankingWording.unscoredUnscored",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{unscored} unscored"
+    },
+    {
+      "key": "reports.rankingWording.unscoredWithDrafts",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "{unscored} unscored ({unconfirmed, plural, one {# AI draft} other {# AI drafts}})"
+    },
+    {
+      "key": "reports.rankingWording.upShift",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "Up {shift}"
+    },
+    {
+      "key": "reports.rankingWording.whyTheOrderChanges",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "Why the order changes"
+    },
+    {
+      "key": "reports.rankingWording.whyTheOrderHolds",
+      "page": "Reports",
+      "area": "Ranking wording",
+      "kind": "control",
+      "text": "Why the order holds"
+    },
+    {
+      "key": "reports.remunerationSection.allCountries",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "All countries"
+    },
+    {
+      "key": "reports.remunerationSection.bCrossMandateCompensationBenchmark",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "<b>Cross-mandate compensation benchmark — not built.</b> The percentile above ranks our band against the executives <em>this</em> mandate has spoken to, not against the market. Aggregating verified packages across mandates is a later piece of work."
+    },
+    {
+      "key": "reports.remunerationSection.bGccNationalsCommandA",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "<b>GCC nationals command a {gapPct}% premium</b> over executives who are not local nationals in this pool — worth pricing in explicitly if this mandate needs a GCC national."
+    },
+    {
+      "key": "reports.remunerationSection.compensationMeasure",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Compensation measure"
+    },
+    {
+      "key": "reports.remunerationSection.competitiveAgainstThisPool",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "competitive against this pool"
+    },
+    {
+      "key": "reports.remunerationSection.countedOnlyWhereConfirmed",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "Counted only where your team confirmed local-national status; both sides clear n ≥ {reliableFrom}."
+    },
+    {
+      "key": "reports.remunerationSection.country",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Country"
+    },
+    {
+      "key": "reports.remunerationSection.disclosedPackages",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Disclosed packages"
+    },
+    {
+      "key": "reports.remunerationSection.everyPointBelowIsA",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "Every point below is a <b>named executive</b> whose package is on file — evidence from this mandate's own conversations, not a market survey. Click one for the full picture."
+    },
+    {
+      "key": "reports.remunerationSection.findingCeiling",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "Our offered ceiling (<f>{ceiling} {measure, select, package {total package} other {fixed pay}}</f>) sits at the <f>{percentile} percentile</f> of {total} disclosed packages{scoped, select, yes { (in {country})} other {}} — {above} of {total} are priced above it{saidNo, plural, =0 {} other {, and so were {saidNoAbove} of # who said no}}."
+    },
+    {
+      "key": "reports.remunerationSection.findingNoBand",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "The brief states <f>no salary band</f> yet, so {count, plural, other {# disclosed packages}} are shown without a benchmark to rank against."
+    },
+    {
+      "key": "reports.remunerationSection.findingTooFew",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "Only <f>{total, plural, one {# disclosed package} other {# disclosed packages}}</f>{scoped, select, yes { (in {country})} other {}} — too few to compute a reliable percentile."
+    },
+    {
+      "key": "reports.remunerationSection.gccNationalsMedian",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "GCC nationals, median"
+    },
+    {
+      "key": "reports.remunerationSection.inCountry",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "in {country}"
+    },
+    {
+      "key": "reports.remunerationSection.inCurrency",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "in {currency}{otherCurrency, plural, =0 {} other { · # in other currencies not shown}}"
+    },
+    {
+      "key": "reports.remunerationSection.inThisPoolBExecutives",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "description",
+      "text": "In this pool, <b>executives who are not local nationals command a {gapPct}% premium</b> over GCC nationals. Worth confirming at scale before pricing a localisation requirement."
+    },
+    {
+      "key": "reports.remunerationSection.median",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Median"
+    },
+    {
+      "key": "reports.remunerationSection.medianDisclosed",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Median disclosed"
+    },
+    {
+      "key": "reports.remunerationSection.mostOfTheMarketPays",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "most of the market pays more"
+    },
+    {
+      "key": "reports.remunerationSection.nGccCountDisclosures",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "n = {gccCount} disclosures"
+    },
+    {
+      "key": "reports.remunerationSection.nNotLocalCountDisclosures",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "n = {notLocalCount} disclosures"
     },
     {
       "key": "reports.remunerationSection.noBandInTheBrief",
@@ -25303,7 +27095,7 @@
       "page": "Reports",
       "area": "Remuneration section",
       "kind": "description",
-      "text": "Nobody in this slice{scope} has said no yet — too few data points to read into."
+      "text": "Nobody in this slice{scoped, select, yes { (in {country})} other {}} has said no yet — too few data points to read into."
     },
     {
       "key": "reports.remunerationSection.noDisclosedPackagesInThis",
@@ -25311,6 +27103,27 @@
       "area": "Remuneration section",
       "kind": "empty-state",
       "text": "No disclosed packages in this slice."
+    },
+    {
+      "key": "reports.remunerationSection.notLocalNationalsMedian",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Not local nationals, median"
+    },
+    {
+      "key": "reports.remunerationSection.nTooSmallToCompute",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "n too small to compute"
+    },
+    {
+      "key": "reports.remunerationSection.nTotalNamedExecutivesScope",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "n = {total} named executives{scoped, select, yes { (in {country})} other {}} · click a dot for detail"
     },
     {
       "key": "reports.remunerationSection.ofDisclosedPackages",
@@ -25324,7 +27137,42 @@
       "page": "Reports",
       "area": "Remuneration section",
       "kind": "description",
-      "text": "{notInterestedAboveBand} of {notInterested} who said no were priced above our top-of-band{scope} — the offered range is likely capping otherwise-strong candidates."
+      "text": "{notInterestedAboveBand} of {notInterested} who said no were priced above our top-of-band{scoped, select, yes { (in {country})} other {}} — the offered range is likely capping otherwise-strong candidates."
+    },
+    {
+      "key": "reports.remunerationSection.payByLocalNationalStatus",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Pay by local-national status"
+    },
+    {
+      "key": "reports.remunerationSection.payCaption",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "total package · all {disclosuresCount} disclosures · a fixed comparison, independent of the filters above"
+    },
+    {
+      "key": "reports.remunerationSection.percentileOfOurCeiling",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Percentile of our ceiling"
+    },
+    {
+      "key": "reports.remunerationSection.pricedAboveOurBand",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Priced above our band"
+    },
+    {
+      "key": "reports.remunerationSection.question",
+      "page": "Reports",
+      "area": "Report chapters",
+      "kind": "control",
+      "text": "Are we underpaying — against real evidence, not an estimate?"
     },
     {
       "key": "reports.remunerationSection.stateTheCompensationBandIn",
@@ -25341,6 +27189,20 @@
       "text": "Too few disclosures per local-national group to compare reliably — shown for completeness, not as a finding."
     },
     {
+      "key": "reports.remunerationSection.totalFixed",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Total fixed"
+    },
+    {
+      "key": "reports.remunerationSection.totalPackage",
+      "page": "Reports",
+      "area": "Remuneration section",
+      "kind": "control",
+      "text": "Total package"
+    },
+    {
       "key": "reports.remunerationSection.tryAllCountriesForA",
       "page": "Reports",
       "area": "Remuneration section",
@@ -25348,11 +27210,235 @@
       "text": "Try “All countries” for a larger sample."
     },
     {
+      "key": "reports.reportDrawer.close",
+      "page": "Reports",
+      "area": "Report drawer",
+      "kind": "control",
+      "text": "Close"
+    },
+    {
+      "key": "reports.reportNav.collapse",
+      "page": "Reports",
+      "area": "Report nav",
+      "kind": "control",
+      "text": "Collapse"
+    },
+    {
+      "key": "reports.reportNav.collapseChapters",
+      "page": "Reports",
+      "area": "Report nav",
+      "kind": "control",
+      "text": "Collapse chapters"
+    },
+    {
+      "key": "reports.reportNav.expandChapters",
+      "page": "Reports",
+      "area": "Report nav",
+      "kind": "control",
+      "text": "Expand chapters"
+    },
+    {
+      "key": "reports.reportNav.reportChapters",
+      "page": "Reports",
+      "area": "Report nav",
+      "kind": "control",
+      "text": "Report chapters"
+    },
+    {
+      "key": "reports.reportsPage.couldntLoadThisReport",
+      "page": "Reports",
+      "area": "Reports page",
+      "kind": "control",
+      "text": "Couldn't load this report"
+    },
+    {
+      "key": "reports.reportsPage.diversityDei",
+      "page": "Reports",
+      "area": "Reports page",
+      "kind": "control",
+      "text": "Diversity & DEI"
+    },
+    {
+      "key": "reports.reportsPage.footer",
+      "page": "Reports",
+      "area": "Reports page",
+      "kind": "description",
+      "text": "Talent mapping report, prepared for {client} — confidential{ai, select, yes { · <marker></marker>} other {}}. Generated {when}, live from the mandate's rows.{truncated, select, yes { Row caps were hit: the chapters describe a sample.} other {}}"
+    },
+    {
+      "key": "reports.reportsPage.mappingProgress",
+      "page": "Reports",
+      "area": "Reports page",
+      "kind": "control",
+      "text": "Mapping progress"
+    },
+    {
+      "key": "reports.reportsPage.ranking",
+      "page": "Reports",
+      "area": "Reports page",
+      "kind": "control",
+      "text": "Ranking"
+    },
+    {
+      "key": "reports.reportsPage.remuneration",
+      "page": "Reports",
+      "area": "Reports page",
+      "kind": "control",
+      "text": "Remuneration"
+    },
+    {
+      "key": "reports.reportsPage.shapeOfTheMarket",
+      "page": "Reports",
+      "area": "Reports page",
+      "kind": "control",
+      "text": "Shape of the market"
+    },
+    {
       "key": "reports.reportsPage.youMayNoLongerHave",
       "page": "Reports",
       "area": "Reports page",
       "kind": "description",
       "text": "You may no longer have access to this mandate, or the request failed. Reload the page, and ask the project lead if it keeps happening."
+    },
+    {
+      "key": "reports.researcherPerformanceCard.attention",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Attention"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.atTheLast3Weeks",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "at the last 3 weeks' pace"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.companiesCompanies",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "description",
+      "text": "{companies, plural, one {# company} other {# companies}}"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.companiesCovered",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Companies covered"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.companyCoverageStatus",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Company coverage status"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.complete",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Complete"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.eachExecutiveCountsForB",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "description",
+      "text": "Each executive counts for <b>whoever filed it</b>, and a company for whoever filed its <b2>first</b2>. Quality is what is on file — a contact, a verified one, a base salary — and a status is where someone stands now, not a step they converted through."
+    },
+    {
+      "key": "reports.researcherPerformanceCard.everyCompanyHasAnExecutive",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "every company has an executive"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.everyCompanyIsCovered",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "every company is covered"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.executivesExecs",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "{executives} execs"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.executivesFiledByResearcher",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "executives filed, by researcher"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.executivesInRangeMapped",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "{executivesInRange} mapped"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.executivesMapped",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Executives mapped"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.from",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "From"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.good",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Good"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.lastAddedByFiledLast",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "{lastAddedBy} filed last"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.lastNewExecutive",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Last new executive"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.loadingResearcherPerformance",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Loading researcher performance"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.mapped",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Mapped"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.needsASecondWeekOf",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "needs a second week of pace"
     },
     {
       "key": "reports.researcherPerformanceCard.nobodyOnTheTeamHas",
@@ -25369,11 +27455,95 @@
       "text": "No company of the universe has an executive mapped yet."
     },
     {
+      "key": "reports.researcherPerformanceCard.noRecentPaceToProject",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "no recent pace to project from"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.notYetMapped",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Not yet mapped"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.overallSourcingCoverage",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Overall sourcing coverage"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.perWeekValue",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "{pace}/wk"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.projectedCompletion",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Projected completion"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.quality",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Quality"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.range",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Range"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.remainingStillToMap",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "{remaining} still to map"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.researcher",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Researcher"
+    },
+    {
       "key": "reports.researcherPerformanceCard.researcherPerformanceCouldNotBe",
       "page": "Reports",
       "area": "Researcher performance card",
       "kind": "error",
       "text": "Researcher performance could not be loaded. Reload the page to try again."
+    },
+    {
+      "key": "reports.researcherPerformanceCard.resetFilters",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Reset filters"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.share",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Share"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.shareCaption",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "share of the {executives} executives filed {range, select, all {all time} week {this week} sevenDays {last 7 days} thirtyDays {last 30 days} other {{from} – {to}}}, by researcher"
     },
     {
       "key": "reports.researcherPerformanceCard.theMostMappedOfCovered",
@@ -25390,11 +27560,53 @@
       "text": "The start date must be on or before the end date."
     },
     {
+      "key": "reports.researcherPerformanceCard.to",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "To"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.total",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Total"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.velocity",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "Velocity"
+    },
+    {
+      "key": "reports.researcherPerformanceCard.vsMandatePerWeekWkAcrossThe",
+      "page": "Reports",
+      "area": "Researcher performance card",
+      "kind": "control",
+      "text": "vs {mandatePerWeek}/wk across the mandate"
+    },
+    {
       "key": "reports.saveScenarioDialog.asTheBrief",
       "page": "Reports",
       "area": "Save scenario dialog",
       "kind": "dialog",
       "text": "As the brief"
+    },
+    {
+      "key": "reports.saveScenarioDialog.baselineSplit",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": " · baseline {split}"
+    },
+    {
+      "key": "reports.saveScenarioDialog.cancel",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": "Cancel"
     },
     {
       "key": "reports.saveScenarioDialog.changedFromTheBrief",
@@ -25404,11 +27616,46 @@
       "text": "{changedCount} changed from the brief"
     },
     {
+      "key": "reports.saveScenarioDialog.clearScenario",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": "Clear scenario"
+    },
+    {
+      "key": "reports.saveScenarioDialog.rationaleOptional",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": "Rationale (optional)"
+    },
+    {
+      "key": "reports.saveScenarioDialog.returnToTheAgreedBaseline",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": "Return to the agreed baseline?"
+    },
+    {
+      "key": "reports.saveScenarioDialog.save",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": "Save"
+    },
+    {
       "key": "reports.saveScenarioDialog.sharedWithEveryoneOnThis",
       "page": "Reports",
       "area": "Save scenario dialog",
       "kind": "description",
       "text": "Shared with everyone on this position. The brief's weights are unchanged."
+    },
+    {
+      "key": "reports.saveScenarioDialog.technicalBehavioural",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": "Technical : behavioural"
     },
     {
       "key": "reports.saveScenarioDialog.thisWeightingIsTheBriefs",
@@ -25418,11 +27665,74 @@
       "text": "This weighting is the brief's own, so saving clears the team's saved scenario and everyone sees the agreed baseline."
     },
     {
+      "key": "reports.saveScenarioDialog.whyTheTeamIsTrying",
+      "page": "Reports",
+      "area": "Save scenario dialog",
+      "kind": "control",
+      "text": "Why the team is trying these priorities"
+    },
+    {
+      "key": "reports.sectorSeniorityHeatmap.cellLabel",
+      "page": "Reports",
+      "area": "Sector seniority heatmap",
+      "kind": "control",
+      "text": "{sector} · {level}: {count} executives"
+    },
+    {
+      "key": "reports.sectorSeniorityHeatmap.cellTitle",
+      "page": "Reports",
+      "area": "Sector seniority heatmap",
+      "kind": "control",
+      "text": "{sector} · {level} — {count, plural, =0 {no executive yet} other {# executives}}"
+    },
+    {
+      "key": "reports.sectorTreemap.companiesBySector",
+      "page": "Reports",
+      "area": "Sector treemap",
+      "kind": "control",
+      "text": "Companies by sector"
+    },
+    {
+      "key": "reports.sectorTreemap.intelligenceUniverse",
+      "page": "Reports",
+      "area": "Sector treemap",
+      "kind": "control",
+      "text": "Intelligence universe"
+    },
+    {
       "key": "reports.sectorTreemap.noCompanyOfTheUniverse",
       "page": "Reports",
       "area": "Sector treemap",
       "kind": "empty-state",
       "text": "No company of the universe has a sector on file yet."
+    },
+    {
+      "key": "reports.sectorTreemap.targetUniverse",
+      "page": "Reports",
+      "area": "Sector treemap",
+      "kind": "control",
+      "text": "Target universe"
+    },
+    {
+      "key": "reports.sectorTreemap.tileDescription",
+      "page": "Reports",
+      "area": "Sector treemap",
+      "kind": "control",
+      "text": "{sector} — {count} companies, {share}% of the sectored universe"
+    },
+    {
+      "key": "reports.shortlistComparison.biggestDifferentiators",
+      "page": "Reports",
+      "area": "Shortlist comparison",
+      "kind": "control",
+      "text": "Biggest differentiators"
+    },
+    {
+      "key": "reports.shortlistComparison.competencyScoresSpan10Span",
+      "page": "Reports",
+      "area": "Shortlist comparison",
+      "kind": "control",
+      "text": "Competency scores <span>/ 10</span>"
     },
     {
       "key": "reports.shortlistComparison.competencyStrengthsFirstPrioritiesAnd",
@@ -25432,11 +27742,39 @@
       "text": "Competency strengths first. Priorities and decision checks below."
     },
     {
+      "key": "reports.shortlistComparison.currentScenario",
+      "page": "Reports",
+      "area": "Shortlist comparison",
+      "kind": "control",
+      "text": "Current scenario"
+    },
+    {
+      "key": "reports.shortlistComparison.evidenceContext",
+      "page": "Reports",
+      "area": "Shortlist comparison",
+      "kind": "control",
+      "text": "Evidence context"
+    },
+    {
       "key": "reports.shortlistComparison.inScenarioBaseline",
       "page": "Reports",
       "area": "Shortlist comparison",
       "kind": "description",
       "text": "#{rank} in scenario · {wholeNumber} baseline"
+    },
+    {
+      "key": "reports.shortlistComparison.reviewBeforeDeciding",
+      "page": "Reports",
+      "area": "Shortlist comparison",
+      "kind": "description",
+      "text": "Review source evidence before recording a hiring decision. Baseline is {splitLabel}."
+    },
+    {
+      "key": "reports.shortlistComparison.shortlistComparison",
+      "page": "Reports",
+      "area": "Shortlist comparison",
+      "kind": "control",
+      "text": "Shortlist comparison"
     },
     {
       "key": "reports.shortlistComparison.weightingChangesInfluenceNotAssessed",
@@ -25446,11 +27784,298 @@
       "text": "Weighting changes influence, not assessed ability"
     },
     {
+      "key": "reports.shortlistComparison.whatToValidate",
+      "page": "Reports",
+      "area": "Shortlist comparison",
+      "kind": "control",
+      "text": "What to validate"
+    },
+    {
+      "key": "reports.statusTone.identified",
+      "page": "Reports",
+      "area": "Status tone",
+      "kind": "control",
+      "text": "Identified"
+    },
+    {
+      "key": "reports.statusTone.inConversation",
+      "page": "Reports",
+      "area": "Status tone",
+      "kind": "control",
+      "text": "In conversation"
+    },
+    {
+      "key": "reports.statusTone.interestedOrFurther",
+      "page": "Reports",
+      "area": "Status tone",
+      "kind": "control",
+      "text": "Interested or further"
+    },
+    {
+      "key": "reports.teamDrawers.activeActiveDaysOfSparkCountDays",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Active {activeDays} of {sparkCount} days"
+    },
+    {
+      "key": "reports.teamDrawers.addedBy",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "added by {name}"
+    },
+    {
+      "key": "reports.teamDrawers.bAddedByNameBAddedName",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "<b>{addedByName}</b> added {name}<span>{relativeTime}</span>"
+    },
+    {
+      "key": "reports.teamDrawers.companies",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Companies"
+    },
+    {
+      "key": "reports.teamDrawers.companyCoverage",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Company coverage"
+    },
+    {
+      "key": "reports.teamDrawers.compCaptured",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Comp captured"
+    },
+    {
+      "key": "reports.teamDrawers.contactCaptured",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Contact captured"
+    },
+    {
+      "key": "reports.teamDrawers.executives",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Executives"
+    },
+    {
+      "key": "reports.teamDrawers.executivesFiledPerDayOver",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Executives filed per day over the last {sparkCount} days"
+    },
+    {
+      "key": "reports.teamDrawers.lastAdded",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Last added"
+    },
+    {
+      "key": "reports.teamDrawers.mapped",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Mapped"
+    },
+    {
+      "key": "reports.teamDrawers.mappedExecutives",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Mapped executives"
+    },
+    {
       "key": "reports.teamDrawers.nothingFiledInThisRange",
       "page": "Reports",
       "area": "Team drawers",
       "kind": "description",
       "text": "Nothing filed in this range."
+    },
+    {
+      "key": "reports.teamDrawers.perDay",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Per day"
+    },
+    {
+      "key": "reports.teamDrawers.recentlyAddedExecutives",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Recently added executives"
+    },
+    {
+      "key": "reports.teamDrawers.recentSourcingActivity",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Recent sourcing activity"
+    },
+    {
+      "key": "reports.teamDrawers.researchers",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Researchers"
+    },
+    {
+      "key": "reports.teamDrawers.share",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Share"
+    },
+    {
+      "key": "reports.teamDrawers.someone",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Someone"
+    },
+    {
+      "key": "reports.teamDrawers.sourcingDataQuality",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Sourcing data quality"
+    },
+    {
+      "key": "reports.teamDrawers.sparkCountDayActivity",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "{sparkCount}-day activity"
+    },
+    {
+      "key": "reports.teamDrawers.stage",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Stage"
+    },
+    {
+      "key": "reports.teamDrawers.stageShortlist",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Shortlist"
+    },
+    {
+      "key": "reports.teamDrawers.stageUniverse",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Universe"
+    },
+    {
+      "key": "reports.teamDrawers.verifiedContact",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Verified contact"
+    },
+    {
+      "key": "reports.teamDrawers.whereTheirExecutivesStand",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Where their executives stand"
+    },
+    {
+      "key": "reports.teamDrawers.whereTheyStandExecutivesMapped",
+      "page": "Reports",
+      "area": "Team drawers",
+      "kind": "control",
+      "text": "Where they stand ({executives} mapped)"
+    },
+    {
+      "key": "reports.teamLabels.filedJustNow",
+      "page": "Reports",
+      "area": "Team labels",
+      "kind": "control",
+      "text": "filed just now"
+    },
+    {
+      "key": "reports.teamLabels.filedRelativeTime",
+      "page": "Reports",
+      "area": "Team labels",
+      "kind": "control",
+      "text": "filed {relativeTime}"
+    },
+    {
+      "key": "reports.teamLabels.formerMember",
+      "page": "Reports",
+      "area": "Team labels",
+      "kind": "control",
+      "text": "Former member"
+    },
+    {
+      "key": "reports.teamLabels.lead",
+      "page": "Reports",
+      "area": "Team labels",
+      "kind": "control",
+      "text": "Lead"
+    },
+    {
+      "key": "reports.teamLabels.nothingFiledYet",
+      "page": "Reports",
+      "area": "Team labels",
+      "kind": "control",
+      "text": "nothing filed yet"
+    },
+    {
+      "key": "reports.teamLabels.researcher",
+      "page": "Reports",
+      "area": "Team labels",
+      "kind": "control",
+      "text": "Researcher"
+    },
+    {
+      "key": "reports.teamRange.allTime",
+      "page": "Reports",
+      "area": "Team range",
+      "kind": "control",
+      "text": "All time"
+    },
+    {
+      "key": "reports.teamRange.custom",
+      "page": "Reports",
+      "area": "Team range",
+      "kind": "control",
+      "text": "Custom"
+    },
+    {
+      "key": "reports.teamRange.last30Days",
+      "page": "Reports",
+      "area": "Team range",
+      "kind": "control",
+      "text": "Last 30 days"
+    },
+    {
+      "key": "reports.teamRange.last7Days",
+      "page": "Reports",
+      "area": "Team range",
+      "kind": "control",
+      "text": "Last 7 days"
+    },
+    {
+      "key": "reports.teamRange.thisWeek",
+      "page": "Reports",
+      "area": "Team range",
+      "kind": "control",
+      "text": "This week"
     },
     {
       "key": "reports.useRankingScenario.scenarioClearedBackToTheToast",

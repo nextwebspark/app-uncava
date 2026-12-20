@@ -48,14 +48,18 @@ export function ShortlistComparison({
 
   return (
     <ReportCard
-      title="Shortlist comparison"
+      title={reportsWording.text("shortlistComparison.shortlistComparison")}
       caption={reportsWording.text("shortlistComparison.competencyStrengthsFirstPrioritiesAnd")}
       action={
         <span className="rounded-full bg-u-inferred-tint px-2.5 py-0.5 text-meta font-medium text-u-inferred">
-          {atBaseline ? "Agreed baseline" : "Current scenario"}
+          {atBaseline ? reportsWording.text("common.agreedBaseline") : reportsWording.text("shortlistComparison.currentScenario")}
         </span>
       }
-      note={<>Review source evidence before recording a hiring decision. Baseline is {splitLabel(baseline.share)}.</>}
+      note={<>
+        {reportsWording.text("shortlistComparison.reviewBeforeDeciding", {
+          splitLabel: splitLabel(baseline.share),
+        })}
+      </>}
     >
       <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
         {pair.map((row, index) => (
@@ -75,7 +79,7 @@ export function ShortlistComparison({
                 onClick={() => onOpenAssessment(row.candidate.candidateId)}
                 className="self-start text-meta text-u-text2 underline underline-offset-2 hover:text-u-text"
               >
-                Open assessment
+                {reportsWording.text("common.openAssessment")}
               </button>
             </div>
             <div className="flex flex-col items-end gap-0.5">
@@ -90,7 +94,9 @@ export function ShortlistComparison({
 
       <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
         <div className="text-body font-semibold">
-          Competency scores <span className="font-normal text-u-text3">/ 10</span>
+          {reportsWording.rich("shortlistComparison.competencyScoresSpan10Span", {}, {
+            span: (chunks) => <span className="font-normal text-u-text3">{chunks}</span>,
+          })}
         </div>
         <div className="text-meta text-u-text3">
           {reportsWording.text("shortlistComparison.weightingChangesInfluenceNotAssessed")}
@@ -102,11 +108,13 @@ export function ShortlistComparison({
 
       <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-7 gap-y-4 border-t border-u-border pt-4">
         <div className="flex flex-col gap-2">
-          <div className={`${EYEBROW} text-u-inferred`}>Biggest differentiators</div>
+          <div className={`${EYEBROW} text-u-inferred`}>
+            {reportsWording.text("shortlistComparison.biggestDifferentiators")}
+          </div>
           <p className="text-body">{differentiatorsOf(a.candidate, b.candidate, criteria)}</p>
         </div>
         <div className="flex flex-col gap-2">
-          <div className={`${EYEBROW} text-u-signal`}>Evidence context</div>
+          <div className={`${EYEBROW} text-u-signal`}>{reportsWording.text("shortlistComparison.evidenceContext")}</div>
           <p className="text-body">
             {evidenceContextOf(a.candidate, formatDay)} {evidenceContextOf(b.candidate, formatDay)}
           </p>
@@ -133,7 +141,7 @@ export function ShortlistComparison({
       </div>
 
       <div className="mt-4 flex flex-col gap-2">
-        <div className={`${EYEBROW} text-u-inferred`}>What to validate</div>
+        <div className={`${EYEBROW} text-u-inferred`}>{reportsWording.text("shortlistComparison.whatToValidate")}</div>
         <p className="text-body">{validateOf(pair, baselineLeader)}</p>
       </div>
     </ReportCard>

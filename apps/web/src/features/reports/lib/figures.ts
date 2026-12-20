@@ -1,5 +1,7 @@
+import { ordinalCategory } from "../../../lib/language/format";
 import { formatShortDate as formatShortDateOf } from "../../../lib/datetime";
 import { formatCompactAmount } from "../../../lib/language/format";
+import { reportsWording } from "../wording";
 
 /** The report's small formatting vocabulary — shared so every chapter states a figure the same way. */
 
@@ -15,10 +17,7 @@ export function formatShortDate(isoDate: string): string {
 
 /** 38 → "38th", 1 → "1st", 12 → "12th". */
 export function ordinal(n: number): string {
-  const rem = n % 100;
-  if (rem >= 11 && rem <= 13) return `${n}th`;
-  const suffix = ["th", "st", "nd", "rd"][n % 10] ?? "th";
-  return `${n}${suffix}`;
+  return reportsWording.text("figures.ordinal", { category: ordinalCategory(n), n });
 }
 
 export function percent(part: number, whole: number): number {
@@ -41,5 +40,5 @@ export function addDays(isoDate: string, days: number): string {
 
 /** 1 → "1 country", 3 → "3 countries". */
 export function countriesOf(count: number): string {
-  return `${count} ${count === 1 ? "country" : "countries"}`;
+  return reportsWording.text("figures.countCount", { count });
 }

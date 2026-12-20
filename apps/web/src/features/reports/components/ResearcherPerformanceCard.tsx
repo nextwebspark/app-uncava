@@ -40,6 +40,9 @@ type OpenDrawer = { kind: "researcher"; id: string } | { kind: "company"; id: st
  * Who on the team is mapping the mandate, and how fully — staff-only, so it has its own read the
  * report's client-visible one never carries. Every figure is attributed by who filed the executive.
  */
+/** The caption chooses the range's own words by its key. */
+const RANGE_WORD: Record<TeamRangeKey, string> = { all: "all", week: "week", "7d": "sevenDays", "30d": "thirtyDays", custom: "custom" };
+
 export function ResearcherPerformanceCard({ projectId, progress }: { projectId: string; progress: ReportProgress }) {
   const [rangeKey, setRangeKey] = useState<TeamRangeKey>(DEFAULT_TEAM_RANGE);
   const [custom, setCustom] = useState<TeamRange>({ from: progress.kickoff, to: progress.asOf });
@@ -56,14 +59,18 @@ export function ResearcherPerformanceCard({ projectId, progress }: { projectId: 
   });
   const [open, setOpen] = useState<OpenDrawer>(null);
 
-  const rangeLabel = TEAM_RANGES.find((option) => option.key === rangeKey)?.label.toLowerCase() ?? "";
   const caption = team
-    ? `share of the ${team.kpis.executivesInRange} executives filed ${rangeKey === "custom" ? `${formatShortDate(team.from)} – ${formatShortDate(team.to)}` : rangeLabel}, by researcher`
-    : "executives filed, by researcher";
+    ? reportsWording.text("researcherPerformanceCard.shareCaption", {
+      executives: team.kpis.executivesInRange,
+      range: RANGE_WORD[rangeKey],
+      from: formatShortDate(team.from),
+      to: formatShortDate(team.to),
+    })
+    : reportsWording.text("researcherPerformanceCard.executivesFiledByResearcher");
 
   return (
     <ReportCard
-      title="Researcher performance"
+      title={reportsWording.text("common.researcherPerformance")}
       caption={caption}
       action={
         <RangePills
@@ -79,9 +86,10 @@ export function ResearcherPerformanceCard({ projectId, progress }: { projectId: 
       note={
         team ? (
           <>
-            Each executive counts for <b>whoever filed it</b>, and a company for whoever filed its <b>first</b>. Quality
-            is what is on file — a contact, a verified one, a base salary — and a status is where someone stands now,
-            not a step they converted through.
+            {reportsWording.rich("researcherPerformanceCard.eachExecutiveCountsForB", {}, {
+              b: (chunks) => <b>{chunks}</b>,
+              b2: (chunks) => <b>{chunks}</b>,
+            })}
           </>
         ) : undefined
       }
@@ -89,7 +97,7 @@ export function ResearcherPerformanceCard({ projectId, progress }: { projectId: 
       {isError && !isBackwards ? (
         <ChartEmpty>{reportsWording.text("researcherPerformanceCard.researcherPerformanceCouldNotBe")}</ChartEmpty>
       ) : !team ? (
-        <div className="mt-[18px] h-[220px] animate-pulse rounded-[9px] bg-u-sunken" aria-label="Loading researcher performance" />
+        <div className="mt-[18px] h-[220px] animate-pulse rounded-[9px] bg-u-sunken" aria-label={reportsWording.text("researcherPerformanceCard.loadingResearcherPerformance")} />
       ) : (
         <TeamBody team={team} progress={progress} onOpen={setOpen} />
       )}
@@ -132,58 +140,62 @@ function TeamBody({
       value: share.companies,
       series: seriesOf.get(share.userId) ?? TAIL,
     })),
-    ...(remaining > 0 ? [{ key: "unmapped", label: "Not yet mapped", value: remaining, series: UNMAPPED }] : []),
+    ...(remaining > 0 ? [{ key: "unmapped", label: reportsWording.text("researcherPerformanceCard.notYetMapped"), value: remaining, series: UNMAPPED }] : []),
   ];
 
   return (
     <>
       <div className="mt-[18px] grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <TeamKpi label="Recent pace" value={`${formatNumber(kpis.rangePerWeek, ONE_DECIMAL)}/wk`} sub={`vs ${formatNumber(kpis.mandatePerWeek, ONE_DECIMAL)}/wk across the mandate`} />
+        <TeamKpi label={reportsWording.text("common.recentPace")} value={reportsWording.text("researcherPerformanceCard.perWeekValue", { pace: formatNumber(kpis.rangePerWeek, ONE_DECIMAL) })} sub={reportsWording.text("researcherPerformanceCard.vsMandatePerWeekWkAcrossThe", {
+          mandatePerWeek: formatNumber(kpis.mandatePerWeek, ONE_DECIMAL),
+        })} />
         <TeamKpi
-          label="Companies covered"
+          label={reportsWording.text("researcherPerformanceCard.companiesCovered")}
           value={`${kpis.coveredCompanies} / ${kpis.targetCompanies}`}
-          sub={remaining === 0 ? "every company has an executive" : `${remaining} still to map`}
+          sub={remaining === 0 ? reportsWording.text("researcherPerformanceCard.everyCompanyHasAnExecutive") : reportsWording.text("researcherPerformanceCard.remainingStillToMap", { remaining })}
         />
         <TeamKpi
-          label="Last new executive"
+          label={reportsWording.text("researcherPerformanceCard.lastNewExecutive")}
           value={lastGap === null ? "—" : lastGap === 0 ? sentenceCase(formatDaysAgo(0)) : formatAgo(lastGap, "day", "narrow")}
-          sub={kpis.lastAddedBy ? `${kpis.lastAddedBy} filed last` : "no executive mapped yet"}
+          sub={kpis.lastAddedBy ? reportsWording.text("researcherPerformanceCard.lastAddedByFiledLast", { lastAddedBy: kpis.lastAddedBy }) : reportsWording.text("common.noExecutiveMappedYet")}
         />
         <TeamKpi
-          label="Projected completion"
+          label={reportsWording.text("researcherPerformanceCard.projectedCompletion")}
           value={
             projection.remaining === 0
-              ? "Complete"
+              ? reportsWording.text("researcherPerformanceCard.complete")
               : firstWeek || projection.projectedDate === null
                 ? "—"
                 : formatProjectedDate(projection.projectedDate, progress.asOf)
           }
           sub={
             projection.remaining === 0
-              ? "every company is covered"
+              ? reportsWording.text("researcherPerformanceCard.everyCompanyIsCovered")
               : firstWeek
-                ? "needs a second week of pace"
+                ? reportsWording.text("researcherPerformanceCard.needsASecondWeekOf")
                 : projection.projectedDate === null
-                  ? "no recent pace to project from"
-                  : "at the last 3 weeks' pace"
+                  ? reportsWording.text("researcherPerformanceCard.noRecentPaceToProject")
+                  : reportsWording.text("researcherPerformanceCard.atTheLast3Weeks")
           }
         />
       </div>
 
       <div className="mt-[18px] grid grid-cols-1 gap-5 md:grid-cols-[280px_minmax(0,1fr)]">
         <div className="rounded-[9px] border border-u-border p-4">
-          <div className={EYEBROW}>Overall sourcing coverage</div>
+          <div className={EYEBROW}>{reportsWording.text("researcherPerformanceCard.overallSourcingCoverage")}</div>
           <CoverageDonut
             segments={segments}
             total={Math.max(kpis.targetCompanies, kpis.coveredCompanies)}
             centre={`${percent(kpis.coveredCompanies, kpis.targetCompanies)}%`}
-            centreLabel="Mapped"
+            centreLabel={reportsWording.text("researcherPerformanceCard.mapped")}
           />
         </div>
         <ResearcherTable team={team} seriesOf={seriesOf} onOpen={(id) => onOpen({ kind: "researcher", id })} />
       </div>
 
-      <div className={cn(EYEBROW, "mt-[18px]")}>Company coverage status</div>
+      <div className={cn(EYEBROW, "mt-[18px]")}>
+        {reportsWording.text("researcherPerformanceCard.companyCoverageStatus")}
+      </div>
       {team.companies.length === 0 ? (
         <ChartEmpty>{reportsWording.text("researcherPerformanceCard.noCompanyOfTheUniverse")}</ChartEmpty>
       ) : (
@@ -226,11 +238,11 @@ function ResearcherTable({
             TABLE_COLUMNS,
           )}
         >
-          <span>Researcher</span>
-          <span>Executives mapped</span>
-          <span>Velocity</span>
-          <span>Quality</span>
-          <span className="text-right">Share</span>
+          <span>{reportsWording.text("researcherPerformanceCard.researcher")}</span>
+          <span>{reportsWording.text("researcherPerformanceCard.executivesMapped")}</span>
+          <span>{reportsWording.text("researcherPerformanceCard.velocity")}</span>
+          <span>{reportsWording.text("researcherPerformanceCard.quality")}</span>
+          <span className="text-right">{reportsWording.text("researcherPerformanceCard.share")}</span>
         </div>
         {team.researchers.length === 0 && (
           <div className="px-3.5 py-4 text-xs text-u-text3">
@@ -269,8 +281,12 @@ function ResearcherTable({
           </button>
         ))}
         <div className={cn("grid gap-2 border-t border-u-border-strong bg-u-sunken px-3.5 py-[11px] text-xs font-bold", TABLE_COLUMNS)}>
-          <span>Total</span>
-          <span>{team.kpis.executivesInRange} mapped</span>
+          <span>{reportsWording.text("researcherPerformanceCard.total")}</span>
+          <span>
+            {reportsWording.text("researcherPerformanceCard.executivesInRangeMapped", {
+              executivesInRange: team.kpis.executivesInRange,
+            })}
+          </span>
           <span />
           <span />
           <span className="text-right">{team.kpis.executivesInRange > 0 ? "100%" : "—"}</span>
@@ -291,7 +307,7 @@ function QualityBadge({ researcher }: { researcher: Researcher }) {
         good ? "bg-u-direct-tint text-u-direct" : "bg-u-signal-tint text-u-signal",
       )}
     >
-      {good ? "Good" : "Attention"}
+      {good ? reportsWording.text("researcherPerformanceCard.good") : reportsWording.text("researcherPerformanceCard.attention")}
     </span>
   );
 }
@@ -319,7 +335,11 @@ function CompanyCoverageGrid({
           >
             <span className="flex justify-between gap-1.5 text-xs font-semibold">
               <span className="truncate">{company.name}</span>
-              <span className="flex-none font-medium text-u-text3">{company.executives} execs</span>
+              <span className="flex-none font-medium text-u-text3">
+                {reportsWording.text("researcherPerformanceCard.executivesExecs", {
+                  executives: company.executives,
+                })}
+              </span>
             </span>
             <span className="mt-2 block h-[5px] w-full overflow-hidden rounded-[3px] bg-u-sunken">
               <span className="block h-full rounded-[3px] bg-u-direct" style={{ width: `${(company.executives / most) * 100}%` }} />
@@ -360,7 +380,7 @@ function formatProjectedDate(isoDate: string, asOf: string): string {
 
 function researcherMeta(row: Researcher): string {
   const role = row.role === "FORMER" ? `${roleLabel(row.role)} · ` : "";
-  const companies = `${row.companies} ${row.companies === 1 ? "company" : "companies"}`;
+  const companies = reportsWording.text("researcherPerformanceCard.companiesCompanies", { companies: row.companies });
   return `${role}${companies} · ${sinceLabel(row.lastAddedAt)}`;
 }
 
@@ -383,7 +403,7 @@ function RangePills({
 }) {
   return (
     <div className="flex flex-col items-end gap-2">
-      <div role="radiogroup" aria-label="Range" className="flex flex-wrap items-center gap-1.5">
+      <div role="radiogroup" aria-label={reportsWording.text("researcherPerformanceCard.range")} className="flex flex-wrap items-center gap-1.5">
         {TEAM_RANGES.map((option) => (
           <button
             key={option.key}
@@ -406,15 +426,15 @@ function RangePills({
           onClick={onReset}
           className="px-1 py-1.5 text-[11.5px] font-semibold text-u-text3 hover:text-u-text2"
         >
-          Reset filters
+          {reportsWording.text("researcherPerformanceCard.resetFilters")}
         </button>
       </div>
       {active === "custom" && (
         <div className="flex items-center gap-2 text-[11.5px] text-u-text2">
           <span className="flex items-center gap-1.5">
-            <span aria-hidden="true">From</span>
+            <span aria-hidden="true">{reportsWording.text("researcherPerformanceCard.from")}</span>
             <DateInput
-              ariaLabel="From"
+              ariaLabel={reportsWording.text("researcherPerformanceCard.from")}
               value={custom.from ?? ""}
               min={bounds.min}
               max={custom.to ?? bounds.max}
@@ -423,9 +443,9 @@ function RangePills({
             />
           </span>
           <span className="flex items-center gap-1.5">
-            <span aria-hidden="true">To</span>
+            <span aria-hidden="true">{reportsWording.text("researcherPerformanceCard.to")}</span>
             <DateInput
-              ariaLabel="To"
+              ariaLabel={reportsWording.text("researcherPerformanceCard.to")}
               value={custom.to ?? ""}
               min={custom.from ?? bounds.min}
               max={bounds.max}

@@ -3,6 +3,7 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { UncavaRailNav, type RailNavItem } from "../../../components/layout/UncavaRailNav";
 import { cn } from "../../../lib/cn";
 import { useReportNavCollapsed } from "../lib/useReportNavCollapsed";
+import { reportsWording } from "../wording";
 
 export type ReportChapterLink = RailNavItem;
 
@@ -38,7 +39,7 @@ export function ReportNav({
         )}
       >
         <UncavaRailNav
-          label="Report chapters"
+          label={reportsWording.text("reportNav.reportChapters")}
           param="chapter"
           items={chapters}
           activeKey={activeKey}
@@ -56,15 +57,17 @@ export function ReportNav({
         <button
           type="button"
           onClick={toggle}
-          aria-label={collapsed ? "Expand chapters" : "Collapse chapters"}
-          title={collapsed ? "Expand chapters" : "Collapse chapters"}
+          aria-label={collapsed ? reportsWording.text("reportNav.expandChapters") : reportsWording.text("reportNav.collapseChapters")}
+          title={collapsed ? reportsWording.text("reportNav.expandChapters") : reportsWording.text("reportNav.collapseChapters")}
           className={cn(
             "mt-4 hidden w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-body text-u-text2 transition hover:bg-u-raised hover:text-u-text lg:flex",
             collapsed && "justify-center",
           )}
         >
           <Icon d={collapsed ? ICONS.expand : ICONS.collapse} className="flex-none" />
-          <span className={cn("whitespace-nowrap", collapsed && "hidden")}>Collapse</span>
+          <span className={cn("whitespace-nowrap", collapsed && "hidden")}>
+            {reportsWording.text("reportNav.collapse")}
+          </span>
         </button>
       </div>
     </aside>

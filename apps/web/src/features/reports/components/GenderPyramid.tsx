@@ -1,5 +1,6 @@
 import { cn } from "../../../lib/cn";
 import type { GenderLevel, GenderStats } from "../lib/diversityStats";
+import { reportsWording } from "../wording";
 
 const W = 720;
 const ROW_H = 58;
@@ -18,7 +19,7 @@ export function GenderPyramid({ stats }: { stats: GenderStats }) {
 
   return (
     <div className="mt-2 overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label="Female and male executives by seniority level" className="block h-auto w-full min-w-[520px]">
+      <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={reportsWording.text("genderPyramid.femaleAndMaleExecutivesBy")} className="block h-auto w-full min-w-[520px]">
         <text x={CENTER - 10} y={14} textAnchor="end" className="fill-u-accent text-[10px] font-bold tracking-[0.06em]">
           FEMALE
         </text>
@@ -64,7 +65,11 @@ export function GenderPyramid({ stats }: { stats: GenderStats }) {
 }
 
 function captionOf(level: GenderLevel): string {
-  if (level.recorded === 0) return "none recorded";
-  const folded = level.foldedLevels.length > 0 ? `${level.foldedLevels.join(" · ")} folded together · ` : "";
-  return `${folded}${level.femalePct}% female${level.other > 0 ? ` · ${level.other} other` : ""}`;
+  if (level.recorded === 0) return reportsWording.text("genderPyramid.noneRecorded");
+  return reportsWording.text("genderPyramid.levelCaption", {
+    folded: level.foldedLevels.length > 0 ? "yes" : "no",
+    levels: level.foldedLevels.join(" · "),
+    femalePct: level.femalePct,
+    other: level.other,
+  });
 }

@@ -1,5 +1,6 @@
 import type { RankedCandidate, RankingCriterion } from "../api/types";
 import { criteriaOf, PANELS, scoreOf } from "../lib/ranking";
+import { reportsWording } from "../wording";
 
 const COLUMNS = "grid-cols-[minmax(0,110px)_minmax(0,1fr)_64px] @min-[640px]:grid-cols-[minmax(0,200px)_minmax(0,1fr)_80px]";
 const TICKS = [0, 2, 4, 6, 8, 10];
@@ -21,7 +22,7 @@ export function CompetencyBars({
   return (
     <div className="flex flex-col">
       <div className={`grid items-center gap-4 pb-2.5 text-eyebrow tracking-[0.04em] text-u-text2 ${COLUMNS}`}>
-        <span className="uppercase">Shared performance scale</span>
+        <span className="uppercase">{reportsWording.text("competencyBars.sharedPerformanceScale")}</span>
         <div className="flex justify-between font-u-num" aria-hidden="true">
           {TICKS.map((tick) => (
             <span key={tick}>{tick}</span>

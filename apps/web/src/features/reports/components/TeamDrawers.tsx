@@ -31,16 +31,16 @@ export function ResearcherDrawer({
     <ReportDrawer
       open
       onClose={onClose}
-      eyebrow="Researcher performance"
+      eyebrow={reportsWording.text("common.researcherPerformance")}
       title={researcher.name}
       subtitle={`${roleLabel(researcher.role)} · ${sinceLabel(researcher.lastAddedAt)}`}
     >
       <DrawerSection>
         <DrawerKpis columns={2}>
-          <DrawerKpi value={researcher.executives} label="Executives" />
-          <DrawerKpi value={researcher.companies} label="Companies" />
-          <DrawerKpi value={`${researcher.sharePct}%`} label="Share" />
-          <DrawerKpi value={formatNumber(researcher.perDay, ONE_DECIMAL)} label="Per day" />
+          <DrawerKpi value={researcher.executives} label={reportsWording.text("teamDrawers.executives")} />
+          <DrawerKpi value={researcher.companies} label={reportsWording.text("teamDrawers.companies")} />
+          <DrawerKpi value={`${researcher.sharePct}%`} label={reportsWording.text("teamDrawers.share")} />
+          <DrawerKpi value={formatNumber(researcher.perDay, ONE_DECIMAL)} label={reportsWording.text("teamDrawers.perDay")} />
         </DrawerKpis>
       </DrawerSection>
       {researcher.executives === 0 ? (
@@ -51,20 +51,23 @@ export function ResearcherDrawer({
         </DrawerSection>
       ) : (
         <>
-          <StatusMix label="Where their executives stand" mix={researcher.statusMix} total={researcher.executives} />
+          <StatusMix label={reportsWording.text("teamDrawers.whereTheirExecutivesStand")} mix={researcher.statusMix} total={researcher.executives} />
           {researcher.quality && <QualityBars quality={researcher.quality} />}
           <DrawerSection>
             <div className="mb-2 flex justify-between">
               <h3 className="text-[10px] font-bold uppercase tracking-[0.08em] text-u-text3">
-                {spark.length}-day activity
+                {reportsWording.text("teamDrawers.sparkCountDayActivity", { sparkCount: spark.length })}
               </h3>
               <span className="text-[11.5px] font-semibold text-u-direct">
-                Active {activeDays} of {spark.length} days
+                {reportsWording.text("teamDrawers.activeActiveDaysOfSparkCountDays", {
+                  activeDays,
+                  sparkCount: spark.length,
+                })}
               </span>
             </div>
-            <Sparkline counts={spark} label={`Executives filed per day over the last ${spark.length} days`} />
+            <Sparkline counts={spark} label={reportsWording.text("teamDrawers.executivesFiledPerDayOver", { sparkCount: spark.length })} />
           </DrawerSection>
-          <DrawerSection label="Recently added executives">
+          <DrawerSection label={reportsWording.text("teamDrawers.recentlyAddedExecutives")}>
             {researcher.recent.map((executive) => (
               <PersonRow
                 key={executive.id}
@@ -91,34 +94,36 @@ export function CoverageCompanyDrawer({ company, onClose }: { company: CompanyCo
     .join(" · ");
 
   return (
-    <ReportDrawer open onClose={onClose} eyebrow="Company coverage" title={company.name} subtitle={subtitle || "—"}>
+    <ReportDrawer open onClose={onClose} eyebrow={reportsWording.text("teamDrawers.companyCoverage")} title={company.name} subtitle={subtitle || "—"}>
       <DrawerSection>
         <DrawerKpis columns={2}>
-          <DrawerKpi value={company.executives} label="Mapped" />
-          <DrawerKpi value={company.contributors} label="Researchers" />
-          <DrawerKpi value={company.stage === "shortlisted" ? "Shortlist" : "Universe"} label="Stage" />
-          <DrawerKpi value={company.lastAddedAt ? formatRelativeTime(company.lastAddedAt) : "—"} label="Last added" />
+          <DrawerKpi value={company.executives} label={reportsWording.text("teamDrawers.mapped")} />
+          <DrawerKpi value={company.contributors} label={reportsWording.text("teamDrawers.researchers")} />
+          <DrawerKpi value={company.stage === "shortlisted" ? reportsWording.text("teamDrawers.stageShortlist") : reportsWording.text("teamDrawers.stageUniverse")} label={reportsWording.text("teamDrawers.stage")} />
+          <DrawerKpi value={company.lastAddedAt ? formatRelativeTime(company.lastAddedAt) : "—"} label={reportsWording.text("teamDrawers.lastAdded")} />
         </DrawerKpis>
       </DrawerSection>
-      <StatusMix label={`Where they stand (${company.executives} mapped)`} mix={company.statusMix} total={company.executives} />
-      <DrawerSection label="Mapped executives">
+      <StatusMix label={reportsWording.text("teamDrawers.whereTheyStandExecutivesMapped", { executives: company.executives })} mix={company.statusMix} total={company.executives} />
+      <DrawerSection label={reportsWording.text("teamDrawers.mappedExecutives")}>
         {company.mappedExecutives.map((executive) => (
           <PersonRow
             key={executive.id}
             executive={executive}
-            detail={[executive.title, executive.addedByName ? `added by ${executive.addedByName}` : null].filter(Boolean).join(" · ")}
+            detail={[executive.title, executive.addedByName ? reportsWording.text("teamDrawers.addedBy", { name: executive.addedByName }) : null].filter(Boolean).join(" · ")}
           />
         ))}
       </DrawerSection>
       <QualityBars quality={company.quality} />
-      <DrawerSection label="Recent sourcing activity">
+      <DrawerSection label={reportsWording.text("teamDrawers.recentSourcingActivity")}>
         <ol className="flex flex-col gap-3">
           {company.mappedExecutives.slice(0, MAX_ACTIVITY).map((executive) => (
             <li key={executive.id} className="flex gap-2.5">
               <span aria-hidden className="mt-[5px] size-2 flex-none rounded-full bg-u-direct" />
               <span className="text-xs leading-[1.5] text-u-text2">
-                <b className="font-semibold text-u-text">{executive.addedByName ?? "Someone"}</b> added {executive.name}
-                <span className="block text-[10.5px] text-u-text3">{formatRelativeTime(executive.addedAt)}</span>
+                {reportsWording.rich("teamDrawers.bAddedByNameBAddedName", { addedByName: executive.addedByName ?? reportsWording.text("teamDrawers.someone"), name: executive.name, relativeTime: formatRelativeTime(executive.addedAt) }, {
+                  b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
+                  span: (chunks) => <span className="block text-[10.5px] text-u-text3">{chunks}</span>,
+                })}
               </span>
             </li>
           ))}
@@ -159,12 +164,12 @@ function StatusMix({ label, mix, total }: { label: string; mix: StatusCount[]; t
 
 function QualityBars({ quality }: { quality: SourcingQuality }) {
   const rows = [
-    { label: "Contact captured", pct: quality.contactPct },
-    { label: "Verified contact", pct: quality.verifiedPct },
-    { label: "Comp captured", pct: quality.compPct },
+    { label: reportsWording.text("teamDrawers.contactCaptured"), pct: quality.contactPct },
+    { label: reportsWording.text("teamDrawers.verifiedContact"), pct: quality.verifiedPct },
+    { label: reportsWording.text("teamDrawers.compCaptured"), pct: quality.compPct },
   ];
   return (
-    <DrawerSection label="Sourcing data quality">
+    <DrawerSection label={reportsWording.text("teamDrawers.sourcingDataQuality")}>
       <div className="flex flex-col gap-[11px]">
         {rows.map((row) => (
           <div key={row.label}>

@@ -25,11 +25,15 @@ import { reportsWording } from "../wording";
 const CHAPTER_PARAM = "chapter";
 
 const CHAPTERS = [
-  { key: "progress", label: "Mapping progress", icon: ICONS.trendingUp },
-  { key: "market", label: "Shape of the market", icon: ICONS.globe },
-  { key: "comp", label: "Remuneration", icon: ICONS.currency },
-  { key: "dei", label: "Diversity & DEI", icon: ICONS.team },
-  { key: "ranking", label: "Ranking", icon: ICONS.ranking },
+  {
+    key: "progress",
+    get label() { return reportsWording.text("reportsPage.mappingProgress"); },
+    icon: ICONS.trendingUp,
+  },
+  { key: "market", get label() { return reportsWording.text("reportsPage.shapeOfTheMarket"); }, icon: ICONS.globe },
+  { key: "comp", get label() { return reportsWording.text("reportsPage.remuneration"); }, icon: ICONS.currency },
+  { key: "dei", get label() { return reportsWording.text("reportsPage.diversityDei"); }, icon: ICONS.team },
+  { key: "ranking", get label() { return reportsWording.text("reportsPage.ranking"); }, icon: ICONS.ranking },
 ] as const;
 
 type ChapterKey = (typeof CHAPTERS)[number]["key"];
@@ -65,7 +69,7 @@ export function ReportsPage() {
     return (
       <div className={`${GROUND} items-start justify-center pt-16`}>
         <div className="max-w-[440px]">
-          <ReportGap icon={ICONS.lock} title="Couldn't load this report">
+          <ReportGap icon={ICONS.lock} title={reportsWording.text("reportsPage.couldntLoadThisReport")}>
             <div className="rounded-[9px] bg-u-sunken px-4 py-3.5 text-xs leading-[1.6] text-u-text2">
               {reportsWording.text("reportsPage.youMayNoLongerHave")}
             </div>
@@ -98,16 +102,16 @@ function ReportBody({ project, report }: { project: Project; report: Report }) {
         ) : undefined}
         footer={
           <>
-            Talent mapping report, prepared for {project.clientName} — confidential
-            {report.aiAssisted && (
-              <>
-                {" · "}
-                <AiAssistedMarker />
-              </>
+            {reportsWording.rich(
+              "reportsPage.footer",
+              {
+                client: project.clientName,
+                ai: report.aiAssisted ? "yes" : "no",
+                when: formatRelativeTime(report.head.generatedAt),
+                truncated: report.head.truncated ? "yes" : "no",
+              },
+              { marker: () => <AiAssistedMarker /> },
             )}
-            . Generated{" "}
-            {formatRelativeTime(report.head.generatedAt)}, live from the mandate's rows.
-            {report.head.truncated && " Row caps were hit: the chapters describe a sample."}
           </>
         }
       />

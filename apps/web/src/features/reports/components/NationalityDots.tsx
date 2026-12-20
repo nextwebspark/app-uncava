@@ -1,5 +1,6 @@
 import { cn } from "../../../lib/cn";
 import type { Feasibility } from "../lib/diversityStats";
+import { reportsWording } from "../wording";
 
 const STAGGER_MS = 12;
 const MAX_DELAY_MS = 300;
@@ -17,9 +18,11 @@ export function NationalityDots({ feasibility }: { feasibility: Feasibility }) {
             <span className="text-[11.5px] font-semibold text-u-text2">{row.level}</span>
             <span className="font-u-num text-[11px] font-bold">{row.count}</span>
           </div>
-          <div className="flex min-h-3.5 flex-wrap gap-1" aria-label={`${row.count} at ${row.level}`}>
+          <div className="flex min-h-3.5 flex-wrap gap-1" aria-label={reportsWording.text("nationalityDots.countAtLevel", { count: row.count, level: row.level })}>
             {row.count === 0 ? (
-              <span className="text-[10.5px] italic text-u-text3">none qualifying</span>
+              <span className="text-[10.5px] italic text-u-text3">
+                {reportsWording.text("nationalityDots.noneQualifying")}
+              </span>
             ) : (
               Array.from({ length: row.count }, (_, i) => (
                 <span

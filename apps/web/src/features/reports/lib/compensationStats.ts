@@ -2,6 +2,7 @@ import type { CompensationBand, Disclosure, ReportRemuneration } from "../api/ty
 
 export type CompensationMeasure = "package" | "fixed";
 
+/** @untranslated A filter value compared with the disclosures' countries; the select draws its own label. */
 export const ALL_COUNTRIES = "All countries";
 
 /** Below this many disclosures a percentile is a coin toss, so the screen shows the points and no rank. */

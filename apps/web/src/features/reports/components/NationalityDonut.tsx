@@ -2,6 +2,7 @@ import { cn } from "../../../lib/cn";
 import type { NationalityRow } from "../api/types";
 import { shortNameOf } from "../lib/diversityStats";
 import { countriesOf, percent } from "../lib/figures";
+import { reportsWording } from "../wording";
 
 const SIZE = 200;
 const RADIUS = 66;
@@ -58,7 +59,7 @@ export function NationalityDonut({
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         className="flex-none"
         role="img"
-        aria-label={`Nationality mix of ${total} executives, by citizenship`}
+        aria-label={reportsWording.text("nationalityDonut.nationalityMixOfTotalExecutives", { total })}
       >
         <g transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}>
           {segments.map(({ row, dash, offset, series }) => (

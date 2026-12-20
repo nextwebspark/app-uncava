@@ -25,6 +25,7 @@ export function MarketSliceDrawer({
   onClose: () => void;
 }) {
   const sector = selection?.sector ?? "";
+  /** @untranslated A seniority level the server names; only drawn while a selection is open. */
   const level = selection?.level ?? "Board";
   const count = selection?.count ?? 0;
   const companies = selection?.slice?.companies ?? [];
@@ -39,13 +40,16 @@ export function MarketSliceDrawer({
     <ReportDrawer
       open={selection !== null}
       onClose={onClose}
-      eyebrow="Market slice"
+      eyebrow={reportsWording.text("marketSliceDrawer.marketSlice")}
       title={`${sector} · ${level}`}
-      subtitle={`${count} executive${count === 1 ? "" : "s"} mapped${companies.length ? ` · ${companies.length} companies` : ""}`}
+      subtitle={reportsWording.text("marketSliceDrawer.mappedCount", {
+        count,
+        companies: companies.length,
+      })}
     >
       {count === 0 ? (
-        <ReportGap icon={ICONS.searchX} title="No executives identified in this slice yet.">
-          <DrawerContext label="Context">
+        <ReportGap icon={ICONS.searchX} title={reportsWording.text("marketSliceDrawer.noExecutivesIdentifiedInThis")}>
+          <DrawerContext label={reportsWording.text("marketSliceDrawer.context")}>
             {reportsWording.text("marketSliceDrawer.isInScopeButHas", {
               sector,
               level,
@@ -57,30 +61,34 @@ export function MarketSliceDrawer({
         <>
           {executives.length > 0 && (
             <>
-              <DrawerSection label={`Interest in this slice${sampled}`}>
+              <DrawerSection label={reportsWording.text("marketSliceDrawer.interestInThisSliceSampled", { sampled })}>
                 <StackedBar
                   segments={[
-                    { label: "Interested", count: interest.interested, fillClass: "bg-u-direct" },
-                    { label: "Not yet", count: interest.passive, fillClass: "bg-u-border-strong" },
-                    { label: "Out of process", count: interest.closed, fillClass: "bg-u-offlimits" },
+                    { label: reportsWording.text("marketSliceDrawer.interested"), count: interest.interested, fillClass: "bg-u-direct" },
+                    { label: reportsWording.text("marketSliceDrawer.notYet"), count: interest.passive, fillClass: "bg-u-border-strong" },
+                    { label: reportsWording.text("common.outOfProcess"), count: interest.closed, fillClass: "bg-u-offlimits" },
                   ]}
                 />
               </DrawerSection>
-              <DrawerSection label={`Executives in this slice${sampled}`}>
+              <DrawerSection label={reportsWording.text("marketSliceDrawer.executivesInThisSliceSampled", { sampled })}>
                 {executives.map((e) => (
-                  <DrawerPersonRow key={e.id} name={e.fullName} detail={`${e.company ?? "No employer on file"} · ${level}`} status={e} />
+                  <DrawerPersonRow key={e.id} name={e.fullName} detail={`${e.company ?? reportsWording.text("marketSliceDrawer.noEmployerOnFile")} · ${level}`} status={e} />
                 ))}
               </DrawerSection>
             </>
           )}
           {companies.length > 0 && (
-            <DrawerSection label="Companies contributing">
+            <DrawerSection label={reportsWording.text("marketSliceDrawer.companiesContributing")}>
               {companies.map((c) => (
                 <DrawerListRow key={c}>{c}</DrawerListRow>
               ))}
             </DrawerSection>
           )}
-          <DrawerLink to={`/projects/${projectId}/companies/universe`}>Open these {count} executives in the grid</DrawerLink>
+          <DrawerLink to={`/projects/${projectId}/companies/universe`}>
+            {reportsWording.text("marketSliceDrawer.openTheseCountExecutivesIn", {
+              count,
+            })}
+          </DrawerLink>
         </>
       )}
     </ReportDrawer>

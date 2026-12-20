@@ -2,6 +2,7 @@ import type { ReportProgress } from "../api/types";
 import { daysBetween, formatShortDate } from "../lib/figures";
 import type { Projection } from "../lib/projection";
 import { PulseRings } from "./PulseRings";
+import { reportsWording } from "../wording";
 
 const W = 760;
 const H = 280;
@@ -63,7 +64,9 @@ export function CoverageChart({ progress, projection }: { progress: ReportProgre
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Companies covered per week against a universe of ${progress.targetCompanies}`}
+        aria-label={reportsWording.text("coverageChart.companiesCoveredPerWeekAgainst", {
+          targetCompanies: progress.targetCompanies,
+        })}
         className="block h-auto w-full min-w-[560px] overflow-visible"
       >
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
@@ -88,7 +91,9 @@ export function CoverageChart({ progress, projection }: { progress: ReportProgre
         )}
         <line x1={PAD_LEFT} x2={W - PAD_RIGHT} y1={fullY} y2={fullY} className="stroke-u-border-strong" strokeWidth={1} strokeDasharray="3 3" />
         <text x={PAD_LEFT} y={fullY - 8} className={`fill-u-text3 ${LABEL}`}>
-          FULL COVERAGE ({progress.targetCompanies})
+          {reportsWording.text("coverageChart.fullCoverageTargetCompanies", {
+            targetCompanies: progress.targetCompanies,
+          })}
         </text>
         {targetX !== null && progress.targetDate && (
           <>
@@ -141,7 +146,7 @@ export function CoverageChart({ progress, projection }: { progress: ReportProgre
         <PulseRings cx={todayX} cy={todayY} r={6} strokeClass="stroke-u-accent" />
         <circle cx={todayX} cy={todayY} r={6.5} className="fill-u-accent stroke-u-surface" strokeWidth={2} />
         <text x={todayX} y={H - PAD_BOTTOM + 18} textAnchor="middle" className="fill-u-text text-[10.5px] font-bold">
-          today
+          {reportsWording.text("coverageChart.today")}
         </text>
         <text x={todayX} y={H - PAD_BOTTOM + 30} textAnchor="middle" className="fill-u-text3 text-[9.5px]">
           {formatShortDate(progress.asOf)}
