@@ -121,11 +121,9 @@ export function DocumentsPanel({
     sendingNow.current = false;
     setSending(false);
     documents.refresh();
-    const parts = [
-      created > 0 ? candidatesWording.text("documentsPanel.createdNewCreated", { created }) : null,
-      versions > 0 ? candidatesWording.text("documentsPanel.versionsNewVersions", { versions }) : null,
-    ].filter(Boolean);
-    if (parts.length > 0) toast(candidatesWording.text("documentsPanel.partsOnTheTimelineToast", { parts: parts.join(" and ") }));
+    if (created > 0 && versions > 0) toast(candidatesWording.text("documentsPanel.newDocumentsAndVersionsToast", { created, versions }));
+    else if (created > 0) toast(candidatesWording.text("documentsPanel.newDocumentsToast", { created }));
+    else if (versions > 0) toast(candidatesWording.text("documentsPanel.newVersionsToast", { versions }));
   };
 
   const handleDragOver = (event: DragEvent) => {
@@ -258,7 +256,7 @@ export function DocumentsPanel({
               loading={sending}
               onClick={() => void send()}
             >
-              {ready === 0 ? candidatesWording.text("documentsPanel.nothingToUpload") : candidatesWording.text("documentsPanel.uploadReady", { value: `${ready} files`, ready })}
+              {ready === 0 ? candidatesWording.text("documentsPanel.nothingToUpload") : candidatesWording.text("documentsPanel.uploadReady", { ready })}
             </Button>
           </div>
         </section>

@@ -93,13 +93,13 @@ const ADDED: Option<PoolRecencyBand>[] = [
 
 const ACTIVITY: Option<PoolRecencyBand>[] = [...ADDED, {
   value: "never",
-  get label() { return candidatesWording.text("common.nothingRecorded"); },
+  get label() { return candidatesWording.text("poolFilters.nothingRecorded"); },
 }];
 
 const VIEWS: Option<Exclude<PoolView, "all">>[] = [
   { value: "mine", get label() { return candidatesWording.text("poolFilters.ownedByMe"); } },
   { value: "active", get label() { return candidatesWording.text("poolFilters.inAnActivePosition"); } },
-  { value: "unplaced", get label() { return candidatesWording.text("common.notInAPosition"); } },
+  { value: "unplaced", get label() { return candidatesWording.text("poolFilters.notInAPosition"); } },
   { value: "not_notified", get label() { return candidatesWording.text("poolFilters.notNotified"); } },
   { value: "notice_outdated", get label() { return candidatesWording.text("poolFilters.onAnOlderNotice"); } },
 ];
@@ -166,7 +166,7 @@ export function poolColumnFilters(
         filters.countries,
       ),
     ),
-    experience: ticked("experience", candidatesWording.text("common.experience"), EXPERIENCE),
+    experience: ticked("experience", candidatesWording.text("poolFilters.experience"), EXPERIENCE),
     seniority: ticked("seniorities", candidatesWording.text("poolFilters.seniority"), [
       ...CANDIDATE_SENIORITIES.map((tier) => ({ value: tier, label: seniorityText(tier) })),
       { value: NO_SENIORITY, label: candidatesWording.text("common.notRecorded") },
@@ -174,17 +174,17 @@ export function poolColumnFilters(
     contact: ticked("contacts", candidatesWording.text("poolFilters.contact"), CONTACTS),
     positions: ticked(
       "positions",
-      candidatesWording.text("common.positions"),
+      candidatesWording.text("poolFilters.positions"),
       sources.positions.map((position) => ({ value: position.id, label: position.positionTitle })),
     ),
     status: statusFilter(filters, onChange, sources.catalog),
     tags: ticked(
       "tagIds",
       candidatesWording.text("poolFilters.tags"),
-      sources.tags.map((tag) => ({ value: tag.id, label: tag.retired ? candidatesWording.text("common.labelRetired", { label: tag.label }) : tag.label })),
+      sources.tags.map((tag) => ({ value: tag.id, label: tag.retired ? candidatesWording.text("poolFilters.labelRetired", { label: tag.label }) : tag.label })),
     ),
-    owner: ticked("owners", candidatesWording.text("common.owner"), [
-      { value: NOBODY, label: candidatesWording.text("common.nobody") },
+    owner: ticked("owners", candidatesWording.text("poolFilters.owner"), [
+      { value: NOBODY, label: candidatesWording.text("poolFilters.nobody") },
       ...sources.staff.map((member) => ({ value: member.userId, label: member.fullName })),
     ]),
     source: ticked(
@@ -221,7 +221,7 @@ function viewFilter(
 ): DataGridColumnFilter {
   return {
     kind: "check",
-    label: candidatesWording.text("common.show"),
+    label: candidatesWording.text("poolFilters.show"),
     options: VIEWS.filter((option) => sources.showsPrivacyViews || !PRIVACY_VIEWS.includes(option.value)),
     selected: filters.view === "all" ? [] : [filters.view],
     onChange: (selected) => onChange((current) => ({ ...current, view: pickedView(selected, current.view) })),

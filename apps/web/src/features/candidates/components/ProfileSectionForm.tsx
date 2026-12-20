@@ -60,7 +60,7 @@ export function ProfileSectionForm({
   onCancel,
   saving,
   error,
-  saveLabel = candidatesWording.text("common.save"),
+  saveLabel = candidatesWording.text("profileSectionForm.save"),
   footer = "ruled",
   children,
 }: {

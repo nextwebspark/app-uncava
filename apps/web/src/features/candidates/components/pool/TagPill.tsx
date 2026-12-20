@@ -16,7 +16,7 @@ export function TagPill({
   onRemove?: () => void;
   removing?: boolean;
 }) {
-  const title = tag.retired ? candidatesWording.text("common.labelRetired", { label: tag.label }) : tag.label;
+  const title = tag.retired ? candidatesWording.text("poolFilters.labelRetired", { label: tag.label }) : tag.label;
   const swatch = cn(
     "min-w-0 max-w-[140px] shrink rounded-full py-px font-mono text-[10.5px] font-medium",
     tagClassName(tag.colour),

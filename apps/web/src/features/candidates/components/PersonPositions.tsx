@@ -233,7 +233,7 @@ function PositionNextAction({
             <span className="min-w-0 truncate font-medium text-u-text">{first.title}</span>
             <DueText dueAt={first.dueAt} className="flex-none font-mono text-meta font-semibold" />
             <span className="ms-auto flex flex-none items-center gap-1.5">
-              <Avatar id={first.assignee.userId} name={first.assignee.fullName ?? candidatesWording.text("common.someoneOnItsOwn")} src={first.assignee.avatarUrl} size="xs" />
+              <Avatar id={first.assignee.userId} name={first.assignee.fullName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} src={first.assignee.avatarUrl} size="xs" />
               {open.length > 1 && (
                 <span className="rounded-full bg-u-raised px-1.5 font-mono text-meta font-semibold text-u-text2">
                   +{open.length - 1}

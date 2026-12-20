@@ -80,7 +80,7 @@ export function ActorFace({
   }
   return (
     <span
-      title={title ?? candidatesWording.text("common.someoneOnItsOwn")}
+      title={title ?? candidatesWording.text("personPositions.someoneOnItsOwn")}
       className={cn("inline-grid flex-none place-items-center rounded-full border border-dashed border-u-border-strong bg-u-sunken text-eyebrow font-semibold text-u-text3", box)}
     >
       ?

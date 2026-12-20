@@ -81,7 +81,7 @@ export function SendPrivacyNoticeDialog({
         title={title}
         footer={
           <Button size="md" onClick={onClose}>
-            {candidatesWording.text("common.done")}
+            {candidatesWording.text("exitReasonDialog.done")}
           </Button>
         }
       >
@@ -95,7 +95,7 @@ export function SendPrivacyNoticeDialog({
           <ul aria-label={candidatesWording.text("sendPrivacyNoticeDialog.skipped")} className="flex flex-col gap-2">
             {result.skipped.map((skip) => (
               <li key={skip.personId} className="flex items-baseline gap-2 text-note">
-                <span className="min-w-0 flex-1 truncate text-u-text2">{names.get(skip.personId) ?? candidatesWording.text("common.someoneOnItsOwn")}</span>
+                <span className="min-w-0 flex-1 truncate text-u-text2">{names.get(skip.personId) ?? candidatesWording.text("personPositions.someoneOnItsOwn")}</span>
                 <span className="flex-none font-mono text-meta text-u-text3">{skipReasonLabel(skip.reason)}</span>
               </li>
             ))}
@@ -118,7 +118,7 @@ export function SendPrivacyNoticeDialog({
       footer={
         <>
           <Button variant="secondary" disabled={sending.isPending} onClick={onClose}>
-            {candidatesWording.text("common.cancel")}
+            {candidatesWording.text("removeCandidateDialog.cancel")}
           </Button>
           {ready ? (
             <Button loading={sending.isPending} onClick={() => sending.mutate()}>
@@ -166,9 +166,7 @@ export function SendPrivacyNoticeDialog({
                   })}
                 </div>
                 <div className="mt-1 text-note font-semibold text-u-text">
-                  {candidatesWording.text("sendPrivacyNoticeDialog.howControllerNameHoldsYourDetails", {
-                    controllerName: firm.controllerName ?? "",
-                  })}
+                  {noticeSubjectOf(firm.controllerName ?? "")}
                 </div>
                 {preview?.map((paragraph) => (
                   <p key={paragraph} className="mt-2 text-note text-u-text2">
@@ -186,4 +184,9 @@ export function SendPrivacyNoticeDialog({
       </div>
     </Modal>
   );
+}
+
+/** @untranslated The notice email's subject, word for word: it goes out in the candidate's language (L4). */
+function noticeSubjectOf(controllerName: string): string {
+  return `How ${controllerName} holds your details`;
 }

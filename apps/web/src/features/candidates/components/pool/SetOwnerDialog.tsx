@@ -33,7 +33,7 @@ export function SetOwnerDialog({
   const toast = useToast();
   /** `undefined` until a choice is made; `null` is the choice of nobody. */
   const [owner, setOwner] = useState<string | null | undefined>(undefined);
-  const target = candidatesWording.text("common.personIdsCountPersonIdsCount", { personIdsCount: personIds.length });
+  const targetValues = { target: "counted", targetName: "", count: personIds.length };
 
   const saving = useMutation({
     mutationFn: (ownerUserId: string | null) => poolApi.assignOwners(personIds, ownerUserId),
@@ -41,9 +41,9 @@ export function SetOwnerDialog({
       const name = staff.find((member) => member.userId === ownerUserId)?.fullName;
       toast(name ? candidatesWording.text("setOwnerDialog.nowOwnsToast", {
         name,
-        target,
+        ...targetValues,
       }) : candidatesWording.text("setOwnerDialog.clearedTheOwnerOfToast", {
-        target,
+        ...targetValues,
       }));
       void queryClient.invalidateQueries({ queryKey: poolApi.POOL_KEY });
       onDone?.();
@@ -63,11 +63,11 @@ export function SetOwnerDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title={candidatesWording.text("setOwnerDialog.setTheOwnerOfTarget", { target })}
+      title={candidatesWording.text("setOwnerDialog.setTheOwnerOfTarget", { ...targetValues })}
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>
-            {candidatesWording.text("common.cancel")}
+            {candidatesWording.text("removeCandidateDialog.cancel")}
           </Button>
           <Button
             disabled={owner === undefined}
@@ -85,7 +85,7 @@ export function SetOwnerDialog({
       <div
         ref={keys.ref}
         role="radiogroup"
-        aria-label={candidatesWording.text("common.owner")}
+        aria-label={candidatesWording.text("poolFilters.owner")}
         onKeyDown={keys.onKeyDown}
         className="flex max-h-[320px] flex-col gap-1 overflow-y-auto"
       >
@@ -107,7 +107,7 @@ export function SetOwnerDialog({
             ) : (
               <span className="grid size-6 place-items-center rounded-full bg-u-raised font-mono text-[11px] text-u-text3">—</span>
             )}
-            <span className="flex-1 text-[13px] text-u-text">{member ? member.fullName : candidatesWording.text("common.nobody")}</span>
+            <span className="flex-1 text-[13px] text-u-text">{member ? member.fullName : candidatesWording.text("poolFilters.nobody")}</span>
             {owner === id && <Icon d={ICONS.check} size={13} className="text-u-accent" />}
           </button>
         ))}

@@ -59,7 +59,7 @@ export function RecordCornerControls({
     <div className="absolute end-3.5 top-3.5 flex items-center gap-0.5">
       {stepper && <StepperButtons stepper={stepper} held={held} />}
       {showClose && (
-        <button type="button" onClick={onClose} aria-label={candidatesWording.text("common.close")} className={CORNER_BUTTON}>
+        <button type="button" onClick={onClose} aria-label={candidatesWording.text("recordCornerControls.close")} className={CORNER_BUTTON}>
           <Icon d={ICONS.close} size={16} />
         </button>
       )}

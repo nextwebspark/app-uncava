@@ -232,7 +232,7 @@ export function ConsentPopup({
   const latestReply = useLatestEmailReply(replySources, kind === "email" && !!pick && !fixing && !quoted);
   const quote = () => {
     if (!latestReply || !editorRef.current) return;
-    const by = `${first}, by email, ${formatShortDate(latestReply.at) ?? ""}`;
+    const by = candidatesWording.text("consentPopup.quoteAttribution", { first, date: formatShortDate(latestReply.at) ?? "" });
     editorRef.current.insertDoc({
       type: "doc",
       content: [
@@ -260,8 +260,8 @@ export function ConsentPopup({
       ? `${CONSENT_LABELS.all}. ${termsLine}.`
       : now === "role"
         ? position
-          ? `${nowLabel}. ${termsLine}.`
-          : `${nowLabel} only: ${namedRolesOf(state, roleTitleOf)}. ${termsLine}.`
+          ? candidatesWording.text("consentPopup.labelAndTerms", { label: nowLabel, terms: termsLine })
+          : candidatesWording.text("consentPopup.labelOnlyRolesAndTerms", { label: nowLabel, roles: namedRolesOf(state, roleTitleOf), terms: termsLine })
         : now === "declined"
           ? candidatesWording.text("consentPopup.declinedNeverEnds")
           : candidatesWording.text("consentPopup.noConsentYet");
@@ -322,7 +322,6 @@ export function ConsentPopup({
           ? [position.title, position.context].filter(Boolean).join(" · ")
           : candidatesWording.text("consentPopup.aboutFirstOnPositionCount", {
             first,
-            value: `${positionCount} positions`,
             positionCount,
           })
       }
@@ -345,7 +344,7 @@ export function ConsentPopup({
             )}
             <span className="flex-1" />
             <Button variant="secondary" disabled={saving.isPending} onClick={onClose}>
-              {candidatesWording.text("common.cancel")}
+              {candidatesWording.text("removeCandidateDialog.cancel")}
             </Button>
             <Button
               variant={pick === "declined" ? "danger" : "primary"}
@@ -354,7 +353,7 @@ export function ConsentPopup({
               title={saveBlock ?? undefined}
               onClick={save}
             >
-              {candidatesWording.text("common.save")}
+              {candidatesWording.text("profileSectionForm.save")}
             </Button>
           </div>
         </div>
@@ -471,7 +470,7 @@ export function ConsentPopup({
                 ariaLabel={proofTitle}
                 placeholder={placeholder}
                 onSubmit={save}
-                submitLabel={candidatesWording.text("common.save")}
+                submitLabel={candidatesWording.text("profileSectionForm.save")}
                 canSubmit={!saveBlock && !saving.isPending}
                 expandTitle={candidatesWording.text("consentPopup.consentFromFullName", { fullName: person.fullName })}
                 editorRef={editorRef}
@@ -495,7 +494,7 @@ export function ConsentPopup({
                   <span className="min-w-0 flex-1 truncate">
                     {candidatesWording.text("consentPopup.firstSLatestReplyShortDate", {
                       first,
-                      shortDate: formatShortDate(latestReply.at),
+                      shortDate: formatShortDate(latestReply.at) ?? "",
                       text: latestReply.text,
                     })}
                   </span>

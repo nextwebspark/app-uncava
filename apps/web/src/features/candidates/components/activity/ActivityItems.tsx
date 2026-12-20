@@ -26,6 +26,7 @@ import { ConsentProof, ProofToggle } from "../consent/ConsentProof";
 import { ActorFace, EntryKindTile, KindTile } from "./ActivityVisuals";
 import { datePartsOf, formatInstantTime } from "../../../../lib/datetime";
 import { candidatesWording } from "../../wording";
+import { sentenceStart } from "../../../../lib/language/format";
 
 interface ItemProps {
   entry: PersonTimelineEntry;
@@ -87,13 +88,15 @@ export function ActivityCard({
           ? candidatesWording.text("activityItems.nameVerbValueEditedFullDateTime", {
             name,
             verb: verbOf(entry),
-            value: aside ? `, ${aside}` : "",
+            hasAside: aside ? "yes" : "no",
+            aside: aside ?? "",
             fullDateTime: fullDateTime(entry.occurredAt),
           })
           : candidatesWording.text("activityItems.nameVerbValueFullDateTimeOpen", {
             name,
             verb: verbOf(entry),
-            value: aside ? `, ${aside}` : "",
+            hasAside: aside ? "yes" : "no",
+            aside: aside ?? "",
             fullDateTime: fullDateTime(entry.occurredAt),
           })}
         className={cn(CARD, isOrigin(entry) ? "border-dashed border-u-border-strong" : "border-u-border")}
@@ -150,7 +153,8 @@ function FoldLine({ entry, executive, onOpen }: Pick<ItemProps, "entry" | "execu
         aria-label={candidatesWording.text("activityItems.nameVerbValueFullDateTimeOpen", {
           name,
           verb: verbOf(entry),
-          value: aside ? `, ${aside}` : "",
+          hasAside: aside ? "yes" : "no",
+            aside: aside ?? "",
           fullDateTime: fullDateTime(entry.occurredAt),
         })}
         className="flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-start transition hover:bg-u-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-u-accent-ring"
@@ -228,7 +232,7 @@ function summaryOf(entries: readonly PersonTimelineEntry[]): string {
   const verbs = [...new Set([...entries].reverse().map((entry) => verbOf(entry)))];
   const named = verbs.slice(0, 2).join(", ");
   const sentence = verbs.length > 2 ? candidatesWording.text("activityItems.namedAndVerbsCountMore", { named, verbsCount: verbs.length - 2 }) : named;
-  return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+  return sentenceStart(sentence);
 }
 
 function WhoAndWhen({ entry, executive, now }: Pick<ItemProps, "entry" | "executive" | "now">) {
@@ -329,7 +333,7 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
             <ChangeLine key={change.field} change={change} />
           ))}
           {preview.hidden > 0 && <span className="text-note text-u-text3">
-            {candidatesWording.text("common.hiddenMore", {
+            {candidatesWording.text("profileParts.hiddenMore", {
               hidden: preview.hidden,
             })}
           </span>}
@@ -383,7 +387,7 @@ export function PreviewOf({ preview, taskState = "open" }: { preview: ActivityPr
 
 const TASK_STATE_WORDS: Record<TaskState, string | null> = {
   open: null,
-  get done() { return candidatesWording.text("common.done"); },
+  get done() { return candidatesWording.text("exitReasonDialog.done"); },
   get cancelled() { return candidatesWording.text("activityItems.cancelled"); },
 };
 
@@ -501,13 +505,13 @@ function NoteChips({ aboutThePerson, edited }: { aboutThePerson: boolean; edited
     <span className="flex flex-wrap gap-1.5">
       {edited && (
         <Chip title={candidatesWording.text("activityItems.editedByByNameFullDateTime", {
-          byName: edited.byName ?? candidatesWording.text("activityItems.someone"),
+          byName: edited.byName ?? "", named: edited.byName ? "yes" : "no",
           fullDateTime: fullDateTime(edited.at),
         })}>
           {candidatesWording.text("activityItems.edited")}
         </Chip>
       )}
-      {aboutThePerson && <Chip>{candidatesWording.text("common.aboutThePersonEveryPosition2")}</Chip>}
+      {aboutThePerson && <Chip>{candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition")}</Chip>}
     </span>
   );
 }

@@ -94,7 +94,7 @@ export function ActivityTimeline({
           onClick={() => void history.refetch()}
           className="font-medium text-u-accent hover:underline"
         >
-          {candidatesWording.text("common.tryAgain")}
+          {candidatesWording.text("candidateProfile.tryAgain")}
         </button>
       </div>
     );
@@ -160,7 +160,7 @@ export function ActivityTimeline({
       <div className="sticky top-0 z-20 -mx-5 flex items-center gap-1.5 border-b border-u-border bg-u-surface px-5 pb-2.5 pt-1">
         <ActivityFilterMenu
           label={candidatesWording.text("activityTimeline.filterByKind")}
-          heading={candidatesWording.text("common.show")}
+          heading={candidatesWording.text("poolFilters.show")}
           clearLabel={candidatesWording.text("activityTimeline.showAll")}
           options={familyOptions}
           selected={families}
@@ -217,7 +217,7 @@ export function ActivityTimeline({
           </button>
         </div>
       ) : (
-        <div aria-label={candidatesWording.text("common.activity")}>
+        <div aria-label={candidatesWording.text("candidatesPage.activity")}>
           {groupByDay(shown).map(([day, lines]) => (
             <section key={day} aria-label={day} className="relative">
               <h3 className="sticky top-[45px] z-10 flex items-baseline gap-2 bg-u-surface/95 pb-2 pt-3 text-note font-semibold text-u-text backdrop-blur-sm">
@@ -226,7 +226,7 @@ export function ActivityTimeline({
                   <span className="font-mono text-meta font-normal text-u-text3">{shortDate(lines[0].occurredAt)}</span>
                 )}
                 <span className="font-mono text-meta font-normal text-u-text3">
-                  · {lines.length} {candidatesWording.text("activityTimeline.linesCount", { linesCount: lines.length })}
+                  {candidatesWording.text("activityTimeline.dayEvents", { count: lines.length })}
                 </span>
               </h3>
               <ol className="relative flex flex-col gap-2 ps-[42px] before:absolute before:start-[15px] before:top-1 before:-bottom-3 before:w-px before:bg-u-border-strong">

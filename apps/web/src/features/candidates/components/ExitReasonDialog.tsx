@@ -94,7 +94,7 @@ export function ExitReasonDialog({
             {candidatesWording.text("exitReasonDialog.cancel")}
           </Button>
           <Button type="submit" size="md" disabled={!ready} loading={saving}>
-            {candidatesWording.text("common.done")}
+            {candidatesWording.text("exitReasonDialog.done")}
           </Button>
         </>
       }

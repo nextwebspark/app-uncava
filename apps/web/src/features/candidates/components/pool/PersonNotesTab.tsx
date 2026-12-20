@@ -93,12 +93,12 @@ export function PersonNotesTab({
           format="markdown"
           onChange={setDraft}
           teammates={about ? team.teammates : null}
-          ariaLabel={candidatesWording.text("common.newNote")}
+          ariaLabel={candidatesWording.text("personSections.newNote")}
           placeholder={notePlaceholderOf(PLAIN_NOTE_KIND)}
           onSubmit={save}
-          submitLabel={candidatesWording.text("common.saveNote")}
+          submitLabel={candidatesWording.text("personSections.saveNote")}
           canSubmit={canSave}
-          expandTitle={candidatesWording.text("common.newNote")}
+          expandTitle={candidatesWording.text("personSections.newNote")}
           footer={
             <>
               {tooLong && (
@@ -128,7 +128,7 @@ export function PersonNotesTab({
                     loading={saving.isPending && saving.variables.nextActionOn !== null}
                     onClick={() => saving.mutate({ nextActionOn: mapping })}
                   >
-                    {candidatesWording.text("common.saveSetNextAction")}
+                    {candidatesWording.text("personSections.saveSetNextAction")}
                   </Button>
                 )}
                 <Button
@@ -137,7 +137,7 @@ export function PersonNotesTab({
                   loading={saving.isPending && saving.variables.nextActionOn === null}
                   onClick={() => saving.mutate({ nextActionOn: null })}
                 >
-                  {candidatesWording.text("common.saveNote")}
+                  {candidatesWording.text("personSections.saveNote")}
                 </Button>
               </div>
             </>

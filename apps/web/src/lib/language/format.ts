@@ -209,6 +209,12 @@ export function sentenceCase(text: string): string {
 }
 
 /** A moment too recent to count: English says it its own way in each place, another language says "now". */
+/** A phrase opening a sentence: its first letter as the language capitalises it ("added them" → "Added them"). */
+export function sentenceStart(phrase: string): string {
+  const [first = "", ...rest] = Array.from(phrase);
+  return first.toLocaleUpperCase(localeOf()) + rest.join("");
+}
+
 export function formatJustNow(english: string): string {
   return formatsInEnglish() ? english : relativeFormatOf("long", "auto").format(0, "second");
 }

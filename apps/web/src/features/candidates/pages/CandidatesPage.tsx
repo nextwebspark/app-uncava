@@ -17,7 +17,7 @@ import { candidatesWording } from "../wording";
 
 const VIEWS = [
   { value: "people", get label() { return candidatesWording.text("candidatesPage.people"); } },
-  { value: "activity", get label() { return candidatesWording.text("common.activity"); } },
+  { value: "activity", get label() { return candidatesWording.text("candidatesPage.activity"); } },
 ] as const;
 
 /**

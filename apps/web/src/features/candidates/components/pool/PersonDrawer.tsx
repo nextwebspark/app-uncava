@@ -62,7 +62,8 @@ import { candidatesWording } from "../../wording";
 
 const TAB_ID_PREFIX = "person-drawer";
 
-const defaultReason = () => candidatesWording.text("personDrawer.markedFromTheCandidateDrawer");
+/** @untranslated The do-not-contact reason the API stores, which every colleague reads. */
+const DEFAULT_REASON = "Marked from the candidate drawer.";
 
 /**
  * A workspace person on the Candidates page, laid out as a position's executive drawer is — the same
@@ -180,13 +181,13 @@ function PersonDrawerBody({
   const consentOfPosition = (position: PersonPosition) => {
     const state = consentStateOf(person.privacy, position.projectId);
     const label = CONSENT_LABELS[state.kind];
-    const title = position.positionTitle ?? candidatesWording.text("common.thisPosition");
+    const title = position.positionTitle ?? "";
     return (
       <ConsentChip
         kind={state.kind}
         label={CONSENT_SHORT_LABELS[state.kind]}
         title={[label, consentTermsOf(state)].filter(Boolean).join(" · ")}
-        ariaLabel={candidatesWording.text("personDrawer.consentOnTitleLabelChange", { title, label })}
+        ariaLabel={candidatesWording.text("personDrawer.consentOnTitleLabelChange", { title, titled: position.positionTitle ? "yes" : "no", label })}
         onOpen={position.workable ? () => setConsentScope({ projectId: position.projectId }) : undefined}
       />
     );
@@ -199,7 +200,7 @@ function PersonDrawerBody({
   });
   const marking = useMutation({
     mutationFn: (doNotContact: boolean) =>
-      poolApi.setDoNotContact(person.personId, doNotContact, doNotContact ? defaultReason() : undefined),
+      poolApi.setDoNotContact(person.personId, doNotContact, doNotContact ? DEFAULT_REASON : undefined),
     onSuccess: changed,
     onError: (error) => toast.error(messageFor(error)),
   });
@@ -334,15 +335,15 @@ function PersonDrawerBody({
         >
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-1.5">
-              <span className="type-label text-u-text3">{candidatesWording.text("common.owner")}</span>
+              <span className="type-label text-u-text3">{candidatesWording.text("poolFilters.owner")}</span>
               <Select
-                aria-label={candidatesWording.text("common.owner")}
+                aria-label={candidatesWording.text("poolFilters.owner")}
                 value={person.ownerUserId ?? ""}
                 disabled={owning.isPending}
                 onChange={(event) => owning.mutate(event.target.value || null)}
                 className="h-7 w-auto py-0 text-[12.5px]"
               >
-                <option value="">{candidatesWording.text("common.nobody")}</option>
+                <option value="">{candidatesWording.text("poolFilters.nobody")}</option>
                 {lookups.staff.map((member) => (
                   <option key={member.userId} value={member.userId}>
                     {member.fullName}
@@ -384,7 +385,7 @@ function PersonDrawerBody({
                 className="flex h-7 items-center gap-1.5 rounded-full bg-u-signal-tint px-2.5 font-mono text-meta font-semibold text-u-signal"
               >
                 <Icon d={ICONS.lock} size={12} />
-                {candidatesWording.text("common.processingRestricted")}
+                {candidatesWording.text("candidatePrivacy.processingRestricted")}
               </span>
             )}
           </div>
@@ -398,40 +399,40 @@ function PersonDrawerBody({
           )}
           {doNotContact && !optedOutAt && (
             <div role="note" className="mt-3 rounded-u-card border border-u-offlimits/30 bg-u-offlimits-tint px-3 py-2 text-[12.5px] text-u-text2">
-              <b className="font-semibold text-u-offlimits">{candidatesWording.text("common.doNotContact2")}</b>
+              <b className="font-semibold text-u-offlimits">{candidatesWording.text("personSections.doNotContact")}</b>
               {doNotContact.reason && ` ${doNotContact.reason}`}
               <span className="mt-0.5 block font-mono text-[11px] text-u-text3">
-                {doNotContact.setAt
-                  ? candidatesWording.text("personDrawer.setByOn", {
-                    name: doNotContact.setByName ?? candidatesWording.text("personDrawer.someone"),
-                    when: formatInstantDateTime(doNotContact.setAt),
-                  })
-                  : candidatesWording.text("personDrawer.setBy", { name: doNotContact.setByName ?? candidatesWording.text("personDrawer.someone") })}
+                {candidatesWording.text("personDrawer.setByOn", {
+                  named: doNotContact.setByName ? "yes" : "no",
+                  name: doNotContact.setByName ?? "",
+                  dated: doNotContact.setAt ? "yes" : "no",
+                  when: doNotContact.setAt ? formatInstantDateTime(doNotContact.setAt) : "",
+                })}
               </span>
             </div>
           )}
           {restriction && (
             <div
               role="note"
-              aria-label={candidatesWording.text("common.processingRestricted")}
+              aria-label={candidatesWording.text("candidatePrivacy.processingRestricted")}
               className="mt-3 flex items-start gap-2.5 rounded-u-card border border-u-signal/35 bg-u-signal-tint px-3 py-2"
             >
               <Icon d={ICONS.lock} size={14} className="mt-0.5 flex-none text-u-signal" />
               <div className="min-w-0 flex-1">
                 <div className="text-body font-semibold text-u-signal">
-                  {candidatesWording.text("common.processingRestricted")}
+                  {candidatesWording.text("candidatePrivacy.processingRestricted")}
                 </div>
                 <div className="mt-0.5 text-note text-u-text2">{restriction.reason}</div>
                 <div className="mt-0.5 font-mono text-meta text-u-text3">
                   {candidatesWording.text("personDrawer.restrictedByRestrictedByNameInstantDateTime", {
-                    restrictedByName: restriction.restrictedByName ?? candidatesWording.text("personDrawer.someone"),
+                    restrictedByName: restriction.restrictedByName ?? "", named: restriction.restrictedByName ? "yes" : "no",
                     instantDateTime: formatInstantDateTime(restriction.restrictedAt) ?? "—",
                   })}
                 </div>
                 {!restriction.mayLift && (
                   <div className="mt-0.5 text-note text-u-text3">
                     {candidatesWording.text("personDrawer.onlyRestrictedByNameOrAnAdmin", {
-                      restrictedByName: restriction.restrictedByName ?? candidatesWording.text("personDrawer.whoeverRestrictedThem"),
+                      restrictedByName: restriction.restrictedByName ?? "", named: restriction.restrictedByName ? "yes" : "no",
                     })}
                   </div>
                 )}
@@ -525,7 +526,7 @@ function PersonDrawerBody({
         )}
         {tab === "positions" && (
           <PositionsSection
-            title={candidatesWording.text("common.positions")}
+            title={candidatesWording.text("poolFilters.positions")}
             personName={person.fullName}
             positions={person.positions}
             onSetNextAction={setNextActionOn}
@@ -553,7 +554,7 @@ function PersonDrawerBody({
           {candidatesWording.text("common.addNote")}
         </Button>
         <Button variant="secondary" onClick={onClose}>
-          {candidatesWording.text("common.close")}
+          {candidatesWording.text("recordCornerControls.close")}
         </Button>
       </DrawerFooter>
 

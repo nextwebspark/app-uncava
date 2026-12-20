@@ -48,7 +48,7 @@ export function researchedProfileFacts(details: PersonResearchDetails): [string,
   return presentFacts([
     [candidatesWording.text("researchedProfileSections.industry"), details.industry],
     [candidatesWording.text("researchedProfileSections.jobFunction"), details.jobFunction],
-    [candidatesWording.text("common.seniority"), details.seniority],
+    [candidatesWording.text("researchedProfileSections.seniority"), details.seniority],
     [candidatesWording.text("researchedProfileSections.workStatus"), details.workStatus],
     [candidatesWording.text("researchedProfileSections.followers"), formatOptionalNumber(details.followers)],
     [candidatesWording.text("researchedProfileSections.connections"), formatOptionalNumber(details.connections)],

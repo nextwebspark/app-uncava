@@ -36,14 +36,14 @@ export function TagPeopleDialog({
   const toast = useToast();
   const [remove, setRemove] = useState(false);
   const [chosen, setChosen] = useState<string[]>([]);
-  const target = candidatesWording.text("common.personIdsCountPersonIdsCount", { personIdsCount: personIds.length });
+  const targetValues = { target: "counted", targetName: "", count: personIds.length };
 
   const saving = useMutation({
     mutationFn: () => poolApi.retagPeople(personIds, chosen, remove),
     onSuccess: () => {
       toast(remove
-        ? candidatesWording.text("tagPeopleDialog.untaggedToast", { target })
-        : candidatesWording.text("tagPeopleDialog.taggedToast", { target }));
+        ? candidatesWording.text("tagPeopleDialog.untaggedToast", { ...targetValues })
+        : candidatesWording.text("tagPeopleDialog.taggedToast", { ...targetValues }));
       void queryClient.invalidateQueries({ queryKey: poolApi.POOL_KEY });
       void queryClient.invalidateQueries({ queryKey: poolApi.TAGS_KEY });
       onDone?.();
@@ -59,14 +59,16 @@ export function TagPeopleDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title={candidatesWording.text("tagPeopleDialog.tagTarget", { target })}
+      title={candidatesWording.text("tagPeopleDialog.tagTarget", { ...targetValues })}
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>
-            {candidatesWording.text("common.cancel")}
+            {candidatesWording.text("removeCandidateDialog.cancel")}
           </Button>
           <Button disabled={chosen.length === 0} loading={saving.isPending} onClick={() => saving.mutate()}>
-            {remove ? candidatesWording.text("tagPeopleDialog.remove") : candidatesWording.text("tagPeopleDialog.add")} {candidatesWording.text("tagPeopleDialog.chosenCount", { chosenCount: chosen.length })}
+            {remove
+              ? candidatesWording.text("tagPeopleDialog.removeTagCount", { count: chosen.length })
+              : candidatesWording.text("tagPeopleDialog.addTagCount", { count: chosen.length })}
           </Button>
         </div>
       }

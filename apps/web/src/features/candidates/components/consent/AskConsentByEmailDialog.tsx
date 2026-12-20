@@ -25,7 +25,7 @@ export interface AskConsentPerson {
   email: string | null;
   source: CandidateSource | null;
   /** Why they cannot be asked, before the server says so; null when they can. */
-  blocked: string | null;
+  blocked: AskBlock | null;
   /** The open positions the email may name: ones the viewer works on. */
   positions: readonly { projectId: string; title: string }[];
 }
@@ -48,15 +48,17 @@ export function askConsentPersonOf(record: PersonRecord, now: number = Date.now(
   };
 }
 
-function askBlockOf(record: PersonRecord, now: number): string | null {
-  if (record.contacts.emails.length === 0) return candidatesWording.text("askConsentByEmailDialog.noEmailOnFile");
-  if (record.doNotContact) return candidatesWording.text("askConsentByEmailDialog.declinedDoNotContact");
-  if (record.processingRestriction) return candidatesWording.text("askConsentByEmailDialog.processingRestricted");
+type AskBlock = { reason: "noEmail" | "declined" | "restricted" | "agreed" | "asked"; date: string };
+
+function askBlockOf(record: PersonRecord, now: number): AskBlock | null {
+  if (record.contacts.emails.length === 0) return { reason: "noEmail", date: "" };
+  if (record.doNotContact) return { reason: "declined", date: "" };
+  if (record.processingRestriction) return { reason: "restricted", date: "" };
   const state = consentStateOf(record.privacy, null, now);
-  if (state.kind === "declined") return candidatesWording.text("askConsentByEmailDialog.declinedDoNotContact");
+  if (state.kind === "declined") return { reason: "declined", date: "" };
   const ends = state.kind === "all" ? state.answer?.endsAt : null;
-  if (ends && Date.parse(ends) - now > ASK_DAYS * DAY_MS) return candidatesWording.text("askConsentByEmailDialog.alreadyAgreedToAllRoles");
-  if (state.asked) return candidatesWording.text("askConsentByEmailDialog.askedStillWaiting", { date: formatShortDate(state.asked.at) });
+  if (ends && Date.parse(ends) - now > ASK_DAYS * DAY_MS) return { reason: "agreed", date: "" };
+  if (state.asked) return { reason: "asked", date: formatShortDate(state.asked.at) ?? "" };
   return null;
 }
 
@@ -127,7 +129,7 @@ export function AskConsentByEmailDialog({
         title={title}
         footer={
           <Button size="md" onClick={onClose}>
-            {candidatesWording.text("common.done")}
+            {candidatesWording.text("exitReasonDialog.done")}
           </Button>
         }
       >
@@ -141,7 +143,7 @@ export function AskConsentByEmailDialog({
           <ul aria-label={candidatesWording.text("askConsentByEmailDialog.skipped")} className="flex flex-col gap-2">
             {result.skipped.map((skip) => (
               <li key={skip.personId} className="flex items-baseline gap-2 text-note">
-                <span className="min-w-0 flex-1 truncate text-u-text2">{names.get(skip.personId) ?? candidatesWording.text("common.someoneOnItsOwn")}</span>
+                <span className="min-w-0 flex-1 truncate text-u-text2">{names.get(skip.personId) ?? candidatesWording.text("personPositions.someoneOnItsOwn")}</span>
                 <span className="flex-none font-mono text-meta text-u-text3">{consentSkipLabel(skip.reason)}</span>
               </li>
             ))}
@@ -175,7 +177,7 @@ export function AskConsentByEmailDialog({
       footer={
         <>
           <Button variant="secondary" disabled={sending.isPending} onClick={onClose}>
-            {candidatesWording.text("common.cancel")}
+            {candidatesWording.text("removeCandidateDialog.cancel")}
           </Button>
           <Button loading={sending.isPending} disabled={!!blocked} onClick={() => sending.mutate()}>
             {one ? candidatesWording.text("askConsentByEmailDialog.sendRequest") : candidatesWording.text("askConsentByEmailDialog.askPeopleCountPeopleCount", { peopleCount: people.length })}
@@ -229,7 +231,7 @@ export function AskConsentByEmailDialog({
             </p>
           ))}
           <p className="mt-2 text-note text-u-text2">
-            {candidatesWording.text("askConsentByEmailDialog.whatAYesMeans")}
+            {EMAIL_WORDS.whatAYesMeans}
           </p>
           <ul className="mt-1 list-disc ps-5 text-note text-u-text2">
             {preview.covers.map((cover) => (
@@ -250,7 +252,7 @@ export function AskConsentByEmailDialog({
           </div>
           <p className="mt-2 text-note text-u-text3">{preview.close}</p>
           <div className="mt-2 flex flex-wrap gap-2 font-mono text-meta">
-            <span className="text-u-accent">{candidatesWording.text("askConsentByEmailDialog.ourPrivacyNotice")}</span>
+            <span className="text-u-accent">{EMAIL_WORDS.ourPrivacyNotice}</span>
             {candidateNoticeUrl && (
               <>
                 <span aria-hidden className="text-u-text3">
@@ -268,7 +270,8 @@ export function AskConsentByEmailDialog({
           >
             {candidatesWording.text("askConsentByEmailDialog.fullNameCantBeAskedBlocked", {
               fullName: one.fullName,
-              blocked: blocked.toLowerCase(),
+              reason: blocked.reason,
+              date: blocked.date,
             })}
           </p>
         )}
@@ -284,3 +287,9 @@ export function AskConsentByEmailDialog({
     </Modal>
   );
 }
+
+/** @untranslated The consent email's own words, previewed as sent: they follow the candidate's language (L4). */
+const EMAIL_WORDS = {
+  whatAYesMeans: "What a yes means:",
+  ourPrivacyNotice: "Our privacy notice",
+};

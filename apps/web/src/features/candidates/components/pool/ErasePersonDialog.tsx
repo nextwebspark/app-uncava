@@ -122,7 +122,7 @@ export function ErasePersonDialog({
           b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
         })}
       </p>
-      <Field label={candidatesWording.text("common.fullName")}>
+      <Field label={candidatesWording.text("candidateFieldGroups.fullName")}>
         <Input value={typed} onChange={(event) => setTyped(event.target.value)} autoComplete="off" autoFocus />
       </Field>
       {isBlocked && (
@@ -171,7 +171,7 @@ function ErasureLetterModal({
       onClose={onDone}
       dismissible={false}
       title={candidatesWording.text("erasePersonDialog.fullNameWasDeletedPermanently", { fullName })}
-      footer={<Button onClick={onDone}>{candidatesWording.text("common.done")}</Button>}
+      footer={<Button onClick={onDone}>{candidatesWording.text("exitReasonDialog.done")}</Button>}
     >
       <div className="flex flex-col gap-3 text-body text-u-text2">
         <p>{candidatesWording.text("erasePersonDialog.sendThemTheConfirmationLetter")}</p>

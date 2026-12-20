@@ -47,7 +47,7 @@ export function ExitReasonPill({
         trigger={(open) => (
           <>
             <span className="flex-none font-normal text-u-text3">
-              {candidatesWording.text("common.reason")}
+              {candidatesWording.text("exitReasonPill.reason")}
             </span>
             <span className={cn("truncate", given ? "text-u-text" : "italic text-u-text3")}>
               {given?.label ?? candidatesWording.text("common.notGiven")}

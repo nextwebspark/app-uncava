@@ -91,7 +91,7 @@ export function DocumentCard({
                   type="submit"
                   className="rounded-[6px] bg-u-accent-solid px-2.5 py-1 text-[12px] font-semibold text-white"
                 >
-                  {candidatesWording.text("common.save")}
+                  {candidatesWording.text("profileSectionForm.save")}
                 </button>
               </form>
             ) : (
@@ -104,7 +104,7 @@ export function DocumentCard({
             title={formatFull(latest.uploadedAt) ?? undefined}
             className="mt-1 font-mono text-[11px] text-u-text3"
           >
-            {formatBytes(latest.sizeBytes)} · {latest.uploadedByName ?? candidatesWording.text("common.someoneOnItsOwn")} · {shortWhen(latest.uploadedAt)}
+            {formatBytes(latest.sizeBytes)} · {latest.uploadedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} · {shortWhen(latest.uploadedAt)}
           </p>
         </div>
         <div className="flex flex-none items-center gap-0.5">
@@ -286,12 +286,12 @@ export function DocumentCard({
                   <span className="min-w-0 truncate text-[12.5px] font-medium text-u-text">{version.fileName}</span>
                   {index === 0 && (
                     <span className="type-micro-label flex-none text-[9.5px] text-u-direct">
-                      {candidatesWording.text("common.current")}
+                      {candidatesWording.text("careerTimeline.current")}
                     </span>
                   )}
                 </div>
                 <p className="font-mono text-[11px] text-u-text3">
-                  {formatBytes(version.sizeBytes)} · {version.uploadedByName ?? candidatesWording.text("common.someoneOnItsOwn")} ·{" "}
+                  {formatBytes(version.sizeBytes)} · {version.uploadedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} ·{" "}
                   {formatInstantDateTime(version.uploadedAt)}
                 </p>
               </div>
@@ -333,7 +333,7 @@ export function DocumentCard({
                     onClick={() => setConfirming(version.id)}
                     className="rounded-[5px] px-1.5 py-1 font-mono text-[11.5px] text-u-text3 hover:bg-u-raised hover:text-u-offlimits disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    {candidatesWording.text("common.delete")}
+                    {candidatesWording.text("noteParts.delete")}
                   </button>
                 </>
               )}
@@ -353,7 +353,7 @@ function ConfirmRow({ question, onYes, onNo }: { question: string; onYes: () => 
         {candidatesWording.text("documentCard.yesDelete")}
       </button>
       <button type="button" onClick={onNo} className="text-u-text3 hover:text-u-text">
-        {candidatesWording.text("common.no")}
+        {candidatesWording.text("candidateProfile.no")}
       </button>
     </span>
   );

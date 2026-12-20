@@ -51,7 +51,7 @@ export function RestrictProcessingDialog({
       <FormError message={error} />
       <p>{candidatesWording.text("restrictProcessingDialog.uncavaKeepsWhatsOnFile")}</p>
       <Field
-        label={candidatesWording.text("common.reason")}
+        label={candidatesWording.text("exitReasonPill.reason")}
         action={<span className="text-meta text-u-text3">{`${reason.length} / ${REASON_LIMIT}`}</span>}
         hint={candidatesWording.text("restrictProcessingDialog.shownOnTheDrawerTo")}
       >

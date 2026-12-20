@@ -52,7 +52,7 @@ export function AddToPositionDialog({
     chosen,
     setChosen,
   );
-  const target = targetName ?? candidatesWording.text("common.personIdsCountPersonIdsCount", { personIdsCount: personIds.length });
+  const targetValues = { target: targetName ? "named" : "counted", targetName: targetName ?? "", count: personIds.length };
   const alreadyIn = chosen ? (alreadyInByPosition.get(chosen) ?? 0) : 0;
   const toAdd = personIds.length - alreadyIn;
   const withoutConsent = chosen && withoutConsentFor ? withoutConsentFor(chosen) : 0;
@@ -60,7 +60,7 @@ export function AddToPositionDialog({
   const adding = useMutation({
     mutationFn: (projectId: string) => poolApi.addToPosition(projectId, personIds),
     onSuccess: (result, projectId) => {
-      const title = positions.find((position) => position.id === projectId)?.positionTitle ?? candidatesWording.text("addToPositionDialog.thePosition");
+      const title = positions.find((position) => position.id === projectId)?.positionTitle ?? null;
       const message = addedMessageOf(result, title, targetName);
       if (result.added === 0 && result.suppressed + result.restricted > 0) toast.error(message);
       else toast(message);
@@ -77,11 +77,11 @@ export function AddToPositionDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title={candidatesWording.text("addToPositionDialog.addTargetToAPosition", { target })}
+      title={candidatesWording.text("addToPositionDialog.addTargetToAPosition", { ...targetValues })}
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>
-            {candidatesWording.text("common.cancel")}
+            {candidatesWording.text("removeCandidateDialog.cancel")}
           </Button>
           <Button
             disabled={!chosen || toAdd <= 0}
@@ -128,7 +128,7 @@ export function AddToPositionDialog({
               {held > 0 && (
                 <span className="flex-none font-mono text-[11px] text-u-text3">
                   {candidatesWording.text("addToPositionDialog.personIdsCount", {
-                    personIdsCount: personIds.length,
+                    who: personIds.length > 1 ? "many" : "one",
                     held,
                   })}
                 </span>
@@ -179,10 +179,12 @@ export function AddPersonToPositionDialog({ person, onClose }: { person: PersonR
 }
 
 /** What adding said: who went in, and who the suppression list left out. */
-export function addedMessageOf(result: MapToPositionResult, title: string, targetName: string | null): string {
+export function addedMessageOf(result: MapToPositionResult, positionTitle: string | null, targetName: string | null): string {
+  const title = positionTitle ?? "";
+  const titled = positionTitle ? "yes" : "no";
   const leftOut = result.suppressed + result.restricted;
   if (result.added === 0) {
-    if (leftOut === 0) return candidatesWording.text("addToPositionDialog.everyoneWasAlreadyInTitle", { title });
+    if (leftOut === 0) return candidatesWording.text("addToPositionDialog.everyoneWasAlreadyInTitle", { title, titled });
     if (targetName && leftOut === 1 && result.alreadyIn === 0) {
       return candidatesWording.text("addToPositionDialog.targetCantBeAdded", {
         reason: result.suppressed > 0 ? "suppressed" : "restricted",
@@ -193,12 +195,12 @@ export function addedMessageOf(result: MapToPositionResult, title: string, targe
       result.suppressed > 0 && candidatesWording.text("addToPositionDialog.suppressed", { suppressed: result.suppressed }),
       result.restricted > 0 && candidatesWording.text("addToPositionDialog.restricted", { restricted: result.restricted }),
     ].filter(Boolean);
-    return candidatesWording.text("addToPositionDialog.nobodyWasAddedToTitle", { title, reasons: reasons.join("; ") });
+    return candidatesWording.text("addToPositionDialog.nobodyWasAddedToTitle", { title, titled, reasons: reasons.join("; ") });
   }
   const parts = [
     result.added === 1 && targetName
-      ? candidatesWording.text("addToPositionDialog.addedNameToTitle", { name: targetName, title })
-      : candidatesWording.text("addToPositionDialog.addedPeopleToTitle", { count: result.added, title }),
+      ? candidatesWording.text("addToPositionDialog.addedNameToTitle", { name: targetName, title, titled })
+      : candidatesWording.text("addToPositionDialog.addedPeopleToTitle", { count: result.added, title, titled }),
   ];
   if (result.suppressed > 0) parts.push(candidatesWording.text("addToPositionDialog.suppressedLeftOut", { count: result.suppressed }));
   if (result.restricted > 0) parts.push(candidatesWording.text("addToPositionDialog.restrictedLeftOut", { count: result.restricted }));

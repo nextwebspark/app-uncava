@@ -350,7 +350,7 @@ export function PeopleView({
             kind: "selection",
             people: selectedIds.map((personId) => ({
               personId,
-              fullName: rows.find((row) => row.personId === personId)?.fullName ?? candidatesWording.text("common.someoneOnItsOwn"),
+              fullName: rows.find((row) => row.personId === personId)?.fullName ?? candidatesWording.text("personPositions.someoneOnItsOwn"),
             })),
           }}
           onClose={() => setDialog(null)}
@@ -366,7 +366,7 @@ export function PeopleView({
             kind: "selection",
             people: selectedIds.map((personId) => ({
               personId,
-              fullName: rows.find((row) => row.personId === personId)?.fullName ?? candidatesWording.text("common.someoneOnItsOwn"),
+              fullName: rows.find((row) => row.personId === personId)?.fullName ?? candidatesWording.text("personPositions.someoneOnItsOwn"),
             })),
           }}
           firm={tracking.firm}

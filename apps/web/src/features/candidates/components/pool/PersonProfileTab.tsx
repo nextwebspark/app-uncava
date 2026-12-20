@@ -42,7 +42,7 @@ export function PersonProfileTab({
     <div className="flex flex-col gap-1">
       <CollapsibleSection
         {...fold("summary")}
-        title={candidatesWording.text("common.summary")}
+        title={candidatesWording.text("candidateProfile.summary")}
         summary={person.summary ? truncate(person.summary, 90) : candidatesWording.text("personProfileTab.notWrittenYet")}
       >
         <div className="pb-3">
@@ -54,9 +54,15 @@ export function PersonProfileTab({
       </CollapsibleSection>
       <CollapsibleSection
         {...fold("experience")}
-        title={candidatesWording.text("common.experience")}
+        title={candidatesWording.text("poolFilters.experience")}
         count={person.career.length > 0 ? person.career.length : undefined}
-        summary={current ? [current.title, current.company].filter(Boolean).join(" at ") : null}
+        summary={
+          current
+            ? current.title && current.company
+              ? candidatesWording.text("personProfileTab.titleAtCompany", { title: current.title, company: current.company })
+              : current.title || current.company || null
+            : null
+        }
       >
         <div className="pb-3">
           <CareerTimeline career={person.career} />
@@ -65,21 +71,21 @@ export function PersonProfileTab({
       <ResearchedProfileSections details={person.research} fold={fold} />
       <CollapsibleSection
         {...fold("background")}
-        title={candidatesWording.text("common.background")}
+        title={candidatesWording.text("candidateProfile.background")}
         summary={background.length > 0 ? background.join(" · ") : candidatesWording.text("personProfileTab.nothingOnFile")}
       >
         <div className="pb-3">
           <DetailGrid>
-            <DetailTile label={candidatesWording.text("common.seniority")} value={person.seniority} />
+            <DetailTile label={candidatesWording.text("researchedProfileSections.seniority")} value={person.seniority} />
             <DetailTile
               label={candidatesWording.text("common.localNational")}
               value={localNationalLabel(person.localNational)}
               emptyLabel={localNationalUnsetLabel()}
             />
-            <DetailTile label={candidatesWording.text("common.nationality")} value={nationality} emptyLabel={candidatesWording.text("common.notRecorded")} />
-            <DetailTile label={candidatesWording.text("common.gender")} value={candidateGenderLabel(person.gender)} emptyLabel={candidatesWording.text("common.notRecorded")} />
+            <DetailTile label={candidatesWording.text("candidateProfile.nationality")} value={nationality} emptyLabel={candidatesWording.text("common.notRecorded")} />
+            <DetailTile label={candidatesWording.text("candidateProfile.gender")} value={candidateGenderLabel(person.gender)} emptyLabel={candidatesWording.text("common.notRecorded")} />
             <DetailTile
-              label={candidatesWording.text("common.experience")}
+              label={candidatesWording.text("poolFilters.experience")}
               value={person.yearsExperience != null ? candidatesWording.text("personProfileTab.years", { years: person.yearsExperience }) : null}
             />
           </DetailGrid>
@@ -88,7 +94,7 @@ export function PersonProfileTab({
       </CollapsibleSection>
       <CollapsibleSection
         {...fold("compensation")}
-        title={candidatesWording.text("common.compensation")}
+        title={candidatesWording.text("candidateProfile.compensation")}
         summary={compensationFoldSummary(person.compensation) ?? candidatesWording.text("personProfileTab.nothingOnFile")}
       >
         <div className="pb-3">
@@ -98,8 +104,8 @@ export function PersonProfileTab({
 
       <p className="mt-3 font-mono text-[11px] text-u-text3">
         {candidatesWording.text("personProfileTab.addedToTheCandidatesInstantDate", {
-          instantDate: formatInstantDate(person.addedAt),
-          addedByName: person.addedByName ?? candidatesWording.text("personProfileTab.someone"),
+          instantDate: formatInstantDate(person.addedAt) ?? "",
+          addedByName: person.addedByName ?? "", named: person.addedByName ? "yes" : "no",
           label: CANDIDATE_SOURCE_STYLES[person.source]?.label ?? person.source,
         })}
       </p>

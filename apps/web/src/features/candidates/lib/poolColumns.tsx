@@ -164,7 +164,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
       meta: { share: 17, min: 200, sortKind: "number" },
       cell: (info) => {
         const positions = info.row.original.positions;
-        if (positions.length === 0) return <DataGridCell value={candidatesWording.text("common.notInAPosition")} muted />;
+        if (positions.length === 0) return <DataGridCell value={candidatesWording.text("poolFilters.notInAPosition")} muted />;
         return (
           <span className="flex min-w-0 items-center gap-1.5 overflow-hidden">
             {positions.slice(0, CHIPS_SHOWN).map((position) => {
@@ -288,7 +288,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
       meta: { share: 15, min: 210, sortKind: "date" },
       cell: (info) => {
         const latest = info.row.original.lastActivity;
-        if (!latest) return <DataGridCell value={candidatesWording.text("common.nothingRecorded")} muted />;
+        if (!latest) return <DataGridCell value={candidatesWording.text("poolFilters.nothingRecorded")} muted />;
         const line = lastActivityOf(latest);
         return (
           <span className="flex min-w-0 flex-col">
@@ -303,7 +303,7 @@ export function poolColumnsFor(tagsById: Map<string, CandidateTag>, membersByUse
 
 function experienceOf(row: PoolRow): string | null {
   const parts = [
-    row.yearsExperience != null && candidatesWording.text("common.yearsShort", { years: row.yearsExperience }),
+    row.yearsExperience != null && candidatesWording.text("candidateProfile.yearsShort", { years: row.yearsExperience }),
     row.careerRoles > 0 && candidatesWording.text("poolColumns.roles", { careerRoles: row.careerRoles }),
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(" · ") : null;
@@ -319,7 +319,7 @@ function StatusChips({ row }: { row: PoolRow }) {
     if (!seen.has(position.status)) seen.set(position.status, statusStyle(position.status, position));
   }
   const statuses = [...seen.entries()];
-  if (statuses.length === 0) return <DataGridCell value={candidatesWording.text("common.notInAPosition")} muted />;
+  if (statuses.length === 0) return <DataGridCell value={candidatesWording.text("poolFilters.notInAPosition")} muted />;
   return (
     <span className="flex min-w-0 items-center gap-1.5 overflow-hidden">
       {statuses.slice(0, CHIPS_SHOWN).map(([key, status]) => (

@@ -309,7 +309,7 @@ export function PillRow({ label, values, empty }: { label: string; values: reado
               onClick={() => setIsExpanded((current) => !current)}
               className={cn(MORE_PILL, "transition hover:bg-u-accent-tint")}
             >
-              {isExpanded ? candidatesWording.text("profileParts.seeLess") : candidatesWording.text("common.hiddenMore", { hidden })}
+              {isExpanded ? candidatesWording.text("profileParts.seeLess") : candidatesWording.text("profileParts.hiddenMore", { hidden })}
             </button>
           )}
           <span ref={chip} aria-hidden className={cn(MORE_PILL, LEFT_OUT_PILL)}>

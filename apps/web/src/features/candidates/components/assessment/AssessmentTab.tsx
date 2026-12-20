@@ -115,7 +115,7 @@ export function AssessmentTab({
       {editor.restored && editor.isDirty && !editor.stale && (
         <Banner tone="info">
           <span className="flex-1">{candidatesWording.text("assessmentTab.yourUnsavedChangesFromEarlier")}</span>
-          <BannerButton onClick={editor.discard}>{candidatesWording.text("common.discard")}</BannerButton>
+          <BannerButton onClick={editor.discard}>{candidatesWording.text("candidateProfile.discard")}</BannerButton>
         </Banner>
       )}
       {editor.pendingDrafts.length > 0 && <ReviewBanner editor={editor} />}
@@ -376,10 +376,7 @@ function ReviewBanner({ editor }: { editor: ScorecardEditor }) {
   const pending = editor.pendingDrafts.length;
   const sections = editor.pendingDrafts.filter(isReportDraftKey).length;
   const scores = pending - sections;
-  const parts = [
-    scores > 0 && candidatesWording.text("assessmentTab.scoresScores", { scores }),
-    sections > 0 && candidatesWording.text("assessmentTab.sectionsReportSections", { sections }),
-  ].filter(Boolean);
+
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-u-control bg-u-inferred-tint px-3 py-2.5">
       <Icon d={ICONS.sparkle} size={14} className="flex-none text-u-inferred" />
@@ -388,7 +385,7 @@ function ReviewBanner({ editor }: { editor: ScorecardEditor }) {
           {candidatesWording.text("assessmentTab.aiDraftsNeedYourDecision", { pending })}
         </span>
         <span className="block text-meta text-u-text2">
-          {candidatesWording.text("assessmentTab.partsNoneCountsUntilYou", { parts: parts.join(" · ") })}
+          {candidatesWording.text("assessmentTab.pendingNoneCounts", { scores, sections, both: scores > 0 && sections > 0 ? "yes" : "no" })}
         </span>
       </span>
       <Button size="xs" disabled={editor.isBusy} onClick={editor.openReview}>
@@ -412,8 +409,8 @@ function DecidedLine({ decision }: { decision: AssessmentAiDecision }) {
   return (
     <p className="text-meta text-u-text3">
       {candidatesWording.text("assessmentTab.decidedAsByDecidedByNameInstantDate", {
-        decidedAs: DECIDED_AS[decision.outcome],
-        decidedByName: decision.decidedByName ?? candidatesWording.text("common.someoneOnItsOwn"),
+        outcome: decision.outcome,
+        decidedByName: decision.decidedByName ?? "", named: decision.decidedByName ? "yes" : "no",
         instantDate: formatInstantDate(decision.decidedAt),
       })}
     </p>
@@ -430,12 +427,6 @@ type DraftState =
 
 type RowTagLook = { text: string; tone: "ai" | "quiet" };
 
-const DECIDED_AS: Record<AssessmentAiDecision["outcome"], string> = {
-  get kept() { return candidatesWording.text("assessmentTab.kept"); },
-  get changed() { return candidatesWording.text("assessmentTab.edited"); },
-  get cleared() { return candidatesWording.text("assessmentTab.cleared"); },
-  get scored() { return candidatesWording.text("assessmentTab.scored"); },
-};
 
 function criterionStateOf(editor: ScorecardEditor, draftKey: string, key: string, score: number | null): DraftState {
   if (editor.isAiDrafted(key)) return { kind: "draft" };
@@ -689,7 +680,7 @@ function AiDecisionsLog({ editor, scorecard }: { editor: ScorecardEditor; scorec
               </span>
               {" · "}
               <span className="text-u-text3">
-                {line.decidedByName ?? candidatesWording.text("common.someoneOnItsOwn")} · {formatShortDate(line.decidedAt)}
+                {line.decidedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} · {formatShortDate(line.decidedAt)}
               </span>
             </div>
           ))}
@@ -728,10 +719,10 @@ function StatusChip({
       <span className="flex flex-col items-end gap-0.5">
         <span className="inline-flex items-center gap-1 rounded-sm bg-u-direct-tint px-1.5 py-0.5 text-meta font-medium text-u-direct">
           <Icon d={ICONS.check} size={11} />
-          {candidatesWording.text("common.reviewed")}
+          {candidatesWording.text("candidateProfile.reviewed")}
         </span>
         <span className="font-mono text-eyebrow text-u-text3">
-          {scorecard.reviewedByName ?? candidatesWording.text("common.someoneOnItsOwn")} · {formatInstantDate(scorecard.reviewedAt)}
+          {scorecard.reviewedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")} · {formatInstantDate(scorecard.reviewedAt)}
         </span>
       </span>
     );

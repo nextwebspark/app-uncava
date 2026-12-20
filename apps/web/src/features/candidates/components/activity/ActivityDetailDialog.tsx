@@ -93,7 +93,7 @@ export function ActivityDetailDialog({
             {candidatesWording.text("activityDetailDialog.readOnlyChangesAreMade")}
           </span>
           <Button type="button" variant="secondary" size="sm" onClick={onClose}>
-            {candidatesWording.text("common.close")}
+            {candidatesWording.text("recordCornerControls.close")}
           </Button>
           {way?.kind === "action" && (
             <Button type="button" size="sm" onClick={go(way.run)}>
@@ -123,7 +123,7 @@ export function ActivityDetailDialog({
               {fullDateTime(entry.occurredAt)}
             </time>
             <span className="block text-meta text-u-text3">
-              {entry.projectId === null ? candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition") : (entry.projectTitle ?? candidatesWording.text("common.thisPosition2"))}
+              {entry.projectId === null ? candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition") : (entry.projectTitle ?? candidatesWording.text("noteParts.thisPosition"))}
             </span>
           </div>
         </div>
@@ -280,7 +280,7 @@ function DetailBody({
     case "UNTAGGED":
       return <Facts rows={[[candidatesWording.text("activityDetailDialog.tagLabel"), details.tag ?? candidatesWording.text("activityDetailDialog.aTagThatHasSince")]]} />;
     case "OWNER_CHANGED":
-      return <Facts rows={[[candidatesWording.text("activityDetailDialog.ownerLabel"), details.owner ?? candidatesWording.text("common.nobody")]]} />;
+      return <Facts rows={[[candidatesWording.text("activityDetailDialog.ownerLabel"), details.owner ?? candidatesWording.text("poolFilters.nobody")]]} />;
     case "AI_ASSESSED":
       return (
         <Callout>
@@ -312,8 +312,8 @@ function NoteDetail({ entry, projectId, candidateId }: { entry: PersonTimelineEn
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-1.5">
         <Pill>{noteTitleOf(note.kind)}</Pill>
-        {note.pinned && <Pill>{candidatesWording.text("common.pinned")}</Pill>}
-        <Pill>{note.projectId === null ? candidatesWording.text("common.aboutThePersonEveryPosition2") : candidatesWording.text("common.thisPosition2")}</Pill>
+        {note.pinned && <Pill>{candidatesWording.text("noteParts.pinned")}</Pill>}
+        <Pill>{note.projectId === null ? candidatesWording.text("activityDetailDialog.aboutThePersonEveryPosition") : candidatesWording.text("noteParts.thisPosition")}</Pill>
       </div>
       {note.outcome && <Facts rows={[[candidatesWording.text("activityDetailDialog.outcomeLabel"), outcomeLabel(note.outcome)]]} />}
       {note.body.trim() && (
@@ -324,7 +324,7 @@ function NoteDetail({ entry, projectId, candidateId }: { entry: PersonTimelineEn
       {note.editedAt && (
         <p className="text-meta text-u-text3">
           {candidatesWording.text("activityDetailDialog.lastEditedByEditedByNameFullDateTime", {
-            editedByName: note.editedByName ?? candidatesWording.text("activityDetailDialog.someone"),
+            editedByName: note.editedByName ?? "", named: note.editedByName ? "yes" : "no",
             fullDateTime: fullDateTime(note.editedAt),
           })}
         </p>
@@ -418,13 +418,13 @@ function EmailBody({ message, executive }: { message: ConversationMessage; execu
         <dd className="font-mono text-meta text-u-text">{fullDateTime(message.at)}</dd>
         {message.sequenceName && (
           <>
-            <dt className="text-u-text3">{candidatesWording.text("common.sequence")}</dt>
+            <dt className="text-u-text3">{candidatesWording.text("recordActionRow.sequence")}</dt>
             <dd className="text-u-text2">
               {message.sequenceName}
               {message.stepNumber
                 ? message.stepCount
-                  ? candidatesWording.text("activityDetailDialog.stepOfCount", { step: message.stepNumber, count: message.stepCount })
-                  : candidatesWording.text("activityDetailDialog.step", { step: message.stepNumber })
+                  ? ` · ${candidatesWording.text("activityDetailDialog.stepOfCount", { step: message.stepNumber, count: message.stepCount })}`
+                  : ` · ${candidatesWording.text("activityDetailDialog.step", { step: message.stepNumber })}`
                 : ""}
             </dd>
           </>
@@ -671,7 +671,7 @@ function TaskDetail({
 
 const TASK_STATES: Record<string, string> = {
   get open() { return candidatesWording.text("activityDetailDialog.open"); },
-  get done() { return candidatesWording.text("common.done"); },
+  get done() { return candidatesWording.text("exitReasonDialog.done"); },
   get cancelled() { return candidatesWording.text("activityDetailDialog.cancelled"); },
 };
 
@@ -780,7 +780,7 @@ function titleOf(entry: PersonTimelineEntry): string {
     case "ADDED_TO_POOL":
     case "MAPPED":
       return entry.projectId === null ? candidatesWording.text("activityDetailDialog.addedToYourCandidates") : candidatesWording.text("activityDetailDialog.addedToProjectTitle", {
-        projectTitle: entry.projectTitle ?? candidatesWording.text("common.thisPosition"),
+        projectTitle: entry.projectTitle ?? "", titled: entry.projectTitle ? "yes" : "no",
       });
   }
   const verb = verbOf(entry);
@@ -825,7 +825,7 @@ function ReadFailed({ error, onRetry }: { error: unknown; onRetry: () => void })
         {candidatesWording.text("activityDetailDialog.couldntLoadTheDetails")} {messageFor(error)}
       </span>
       <button type="button" onClick={onRetry} className="font-medium underline-offset-2 hover:underline">
-        {candidatesWording.text("common.tryAgain")}
+        {candidatesWording.text("candidateProfile.tryAgain")}
       </button>
     </div>
   );

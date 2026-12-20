@@ -73,7 +73,7 @@ export function PositionConsentButton({
         <PositionConsentPopup
           position={{
             projectId,
-            title: outlet?.project.positionTitle ?? candidatesWording.text("common.thisPosition2"),
+            title: outlet?.project.positionTitle ?? candidatesWording.text("noteParts.thisPosition"),
             context: outlet?.project.clientName ?? null,
           }}
           personId={personId}

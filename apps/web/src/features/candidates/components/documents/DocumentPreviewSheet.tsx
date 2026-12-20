@@ -78,7 +78,7 @@ export function DocumentPreviewSheet({
             <h2 className="truncate text-[14px] font-semibold text-u-text">{document.title}</h2>
             <p className="truncate font-mono text-[11.5px] text-u-text3">
               v{version.versionNo} · {version.fileName} · {formatBytes(version.sizeBytes)} ·{" "}
-              {version.uploadedByName ?? candidatesWording.text("common.someoneOnItsOwn")},{" "}
+              {version.uploadedByName ?? candidatesWording.text("personPositions.someoneOnItsOwn")},{" "}
               {formatInstantDateTime(version.uploadedAt)}
             </p>
           </div>

@@ -60,7 +60,7 @@ export function NoteScopePicker({
     <NoteChoiceChips
       label={candidatesWording.text("noteParts.whoReadsThisNote")}
       options={[
-        { value: "position", label: candidatesWording.text("common.thisPosition2"), title: positionTitle ?? undefined },
+        { value: "position", label: candidatesWording.text("noteParts.thisPosition"), title: positionTitle ?? undefined },
         { value: "everywhere", label: candidatesWording.text("noteParts.allPositions") },
       ]}
       value={value}
@@ -277,7 +277,7 @@ export function NoteCard({
     ? [
         { label: note.pinned ? candidatesWording.text("noteParts.unpin") : candidatesWording.text("noteParts.pin"), icon: ICONS.pin, active: note.pinned, run: actions.onPin },
         ...(editable && !editing ? [{ label: candidatesWording.text("noteParts.edit"), icon: ICONS.pencil, run: startEditing }] : []),
-        ...(editable ? [{ label: candidatesWording.text("common.delete"), icon: ICONS.trash, danger: true, run: () => setConfirmingRemove(true) }] : []),
+        ...(editable ? [{ label: candidatesWording.text("noteParts.delete"), icon: ICONS.trash, danger: true, run: () => setConfirmingRemove(true) }] : []),
       ]
     : [];
   const scopeText =
@@ -304,7 +304,7 @@ export function NoteCard({
   const pinnedMark = note.pinned && (
     <span className="flex items-center gap-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-u-accent">
       <Icon d={ICONS.pin} size={10} />
-      {candidatesWording.text("common.pinned")}
+      {candidatesWording.text("noteParts.pinned")}
     </span>
   );
   // A log is dated by when it happened; the hover says when it was written, where that differs.

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Icon, ICONS } from "../../../../components/layout/Icon";
 import { Button, TextArea } from "../../../../components/ui";
@@ -28,7 +29,7 @@ const GROUP_TITLE: Record<ReviewGroup, string> = {
   get technical() { return candidatesWording.text("assessmentReviewDialog.technical"); },
   get behavioural() { return candidatesWording.text("assessmentReviewDialog.behavioural"); },
   get report() { return candidatesWording.text("common.assessmentReport"); },
-  get retired() { return candidatesWording.text("assessmentReviewDialog.noLongerInTheBrief"); },
+  get retired() { return candidatesWording.text("assessmentTab.noLongerInTheBrief"); },
 };
 
 type ReviewItem =
@@ -100,7 +101,8 @@ export function AssessmentReviewDialog({
   const save = (markReviewed: boolean) => editor.review(inForce, markReviewed);
 
   const subtitle = candidatesWording.text("assessmentReviewDialog.valueTotalAiTotalTo", {
-    value: candidateName ? `${candidateName} · ` : "",
+    named: candidateName ? "yes" : "no",
+    candidateName: candidateName ?? "",
     total,
   });
 
@@ -172,8 +174,7 @@ export function AssessmentReviewDialog({
               })}
             </p>
             <span aria-hidden="true" className="hidden text-meta text-u-text3 md:inline">
-              <Kbd>K</Kbd> {candidatesWording.text("assessmentReviewDialog.keep")} <Kbd>C</Kbd> {candidatesWording.text("assessmentReviewDialog.change")} <Kbd>X</Kbd> {candidatesWording.text("assessmentReviewDialog.clear")} <Kbd>↑</Kbd>
-              <Kbd>↓</Kbd> {candidatesWording.text("assessmentReviewDialog.move")}
+              {candidatesWording.rich("assessmentReviewDialog.keyboardLegend", {}, { k: (chunks) => <Kbd>{chunks}</Kbd> })}
             </span>
           </div>
           <div
@@ -336,7 +337,7 @@ function ReviewRow({
 
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
         <DecisionButton
-          label={candidatesWording.text("assessmentReviewDialog.keep2")}
+          label={candidatesWording.text("assessmentReviewDialog.keepButton")}
           hint="K"
           name={item.name}
           pressed={kind === "keep"}
@@ -347,7 +348,7 @@ function ReviewRow({
         {!isRetired && (
           <>
             <DecisionButton
-              label={candidatesWording.text("assessmentReviewDialog.change2")}
+              label={candidatesWording.text("assessmentReviewDialog.changeButton")}
               hint="C"
               name={item.name}
               pressed={isChanging}
@@ -356,7 +357,7 @@ function ReviewRow({
               onClick={() => (isChanging ? onDecide(null, false) : onStartChange())}
             />
             <DecisionButton
-              label={candidatesWording.text("assessmentReviewDialog.clear2")}
+              label={candidatesWording.text("assessmentReviewDialog.clearButton")}
               hint="X"
               name={item.name}
               pressed={kind === "clear"}
@@ -459,7 +460,7 @@ function DecisionButton({
   );
 }
 
-function Kbd({ children }: { children: string }) {
+function Kbd({ children }: { children: ReactNode }) {
   return (
     <kbd
       aria-hidden="true"
