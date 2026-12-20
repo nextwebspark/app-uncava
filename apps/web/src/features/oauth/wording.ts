@@ -104,7 +104,7 @@ export const connectAppWording = defineWording(
     },
     "consentOutcomes.backToUncava": { kind: "control", area: "Consent outcomes", text: "Back to Uncava" },
     "scopeChoices.personalData": { kind: "control", area: "Scope choices", text: "Personal data" },
-    "common.workspace": { kind: "control", area: "Shared", text: "Workspace" },
+    "workspacePicker.workspace": { kind: "control", area: "Workspace picker", text: "Workspace" },
     "consentRequest.positions": { kind: "control", area: "Consent request", text: "Positions" },
     "consentRequest.titleStageTypeDatesAnd": {
       kind: "description",
@@ -148,6 +148,7 @@ export const connectAppWording = defineWording(
     "consentRequest.nothing": { kind: "control", area: "Consent request", text: "nothing" },
     "consentRequest.registeredItself": { kind: "control", area: "Consent request", text: "Registered itself" },
     "oAuthConsentPage.theApp": { kind: "control", area: "OAuth consent page", text: "The app" },
+    "oAuthConsentPage.thisWorkspace": { kind: "control", area: "OAuth consent page", text: "this workspace" },
     "oAuthConsentPage.clientNameWantsToReadYour": {
       kind: "control",
       area: "OAuth consent page",
@@ -166,6 +167,7 @@ export const connectAppWording = defineWording(
       text: "It registered itself and will send you back to <code>{redirectHost}</code>. Allow it only if you set it up yourself or your firm told you to.",
     },
     "oAuthConsentPage.notYou": { kind: "control", area: "OAuth consent page", text: "Not you?" },
+    "oAuthConsentPage.workspace": { kind: "control", area: "OAuth consent page", text: "Workspace" },
     "oAuthConsentPage.whatItCanRead": { kind: "description", area: "OAuth consent page", text: "What it can read" },
     "oAuthConsentPage.deny": { kind: "control", area: "OAuth consent page", text: "Deny" },
     "oAuthConsentPage.allow": { kind: "control", area: "OAuth consent page", text: "Allow" },

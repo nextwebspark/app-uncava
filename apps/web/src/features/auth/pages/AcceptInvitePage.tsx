@@ -36,7 +36,7 @@ export function AcceptInvitePage() {
   if (loading) {
     return (
       <Centered>
-        <span role="status" aria-label={signInWording.text("common.loading")} className="text-u-text3">
+        <span role="status" aria-label={signInWording.text("acceptInvitePage.loading")} className="text-u-text3">
           <Spinner />
         </span>
       </Centered>
@@ -173,21 +173,21 @@ function AcceptSignupForm({ token, invitation }: { token: string; invitation: In
           <Input
             autoComplete="name"
             autoFocus
-            placeholder={signInWording.text("common.yaraHaddad")}
+            placeholder={signInWording.text("common.fullNamePlaceholder")}
             invalid={!!errors.fullName}
             {...register("fullName")}
           />
         </Field>
 
         <Field
-          label={signInWording.text("common.password")}
+          label={signInWording.text("acceptInvitePage.password")}
           error={errors.password?.message}
           hint={signInWording.text("acceptInvitePage.useAtLeastEightCharacters")}
         >
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder={signInWording.text("common.8Characters")}
+            placeholder={signInWording.text("common.passwordPlaceholder")}
             invalid={!!errors.password}
             {...register("password")}
           />
@@ -205,16 +205,18 @@ function AcceptSignupForm({ token, invitation }: { token: string; invitation: In
 
         {alreadyRegistered ? (
           <Notice>
-            {signInWording.rich("acceptInvitePage.emailAlreadyHasAnAccount", { email: invitation.email ?? "" }, {
+            {/* Back to this page without the token: signed in, /me lists the invitation, and the token never rides
+              sessionStorage through an OAuth round trip. Without it a member of another workspace landed there. */}
+            {signInWording.rich("acceptInvitePage.emailAlreadyHasAnAccount", { email: invitation.email }, {
               link: (chunks) => <Link
-                  to="/login"
-                  state={{ email: invitation.email, from: ACCEPT_INVITE_PATH }}
-                  className="font-medium text-u-accent hover:underline"
+                to="/login"
+                state={{ email: invitation.email, from: ACCEPT_INVITE_PATH }}
+                className="font-medium text-u-accent hover:underline"
               >{chunks}</Link>,
               link2: (chunks) => <Link
-                  to="/forgot-password"
-                  state={{ email: invitation.email }}
-                  className="font-medium text-u-accent hover:underline"
+                to="/forgot-password"
+                state={{ email: invitation.email }}
+                className="font-medium text-u-accent hover:underline"
               >{chunks}</Link>,
               span: (chunks) => <span className="mt-1.5 block">{chunks}</span>,
             })}
@@ -300,9 +302,7 @@ function ServerDerivedArrival() {
               <div className="min-w-0 flex-1">
                 <div className="truncate text-body font-medium">{candidate.workspaceName}</div>
                 <div className="font-mono text-meta text-u-text3">
-                  {signInWording.text("acceptInvitePage.asTitleCase", {
-                    titleCase: titleCase(candidate.role),
-                  })}
+                  {signInWording.text("acceptInvitePage.asRole", { role: titleCase(candidate.role) })}
                 </div>
               </div>
               <Button
@@ -323,10 +323,7 @@ function ServerDerivedArrival() {
   return (
     <Shell
       workspaceName={invitation.workspaceName}
-      subtitle={signInWording.text("acceptInvitePage.valueAsTitleCase", {
-        value: invitation.inviterName ? `${invitation.inviterName} invited you` : "You were invited",
-        titleCase: titleCase(invitation.role),
-      })}
+      subtitle={invitedAs(invitation)}
       error={error}
     >
       <Notice>{signInWording.text("acceptInvitePage.youllBeInAsSoon")}</Notice>
@@ -441,9 +438,11 @@ function ConfirmAddressFirst({ email }: { email: string }) {
 // ── Presentational ───────────────────────────────────────────────────────────
 
 /** "Alok invited you as Member", or "You were invited as Member" when the inviter is unknown. */
-function invitedAs(invitation: InvitationPreview): string {
-  const who = invitation.inviterName ? `${invitation.inviterName} invited you` : "You were invited";
-  return `${who} as ${titleCase(invitation.role)}`;
+function invitedAs(invitation: Pick<InvitationPreview, "inviterName" | "role">): string {
+  const role = titleCase(invitation.role);
+  return invitation.inviterName
+    ? signInWording.text("acceptInvitePage.inviterInvitedYouAs", { inviter: invitation.inviterName, role })
+    : signInWording.text("acceptInvitePage.youWereInvitedAs", { role });
 }
 
 function Shell({
@@ -464,7 +463,7 @@ function Shell({
       <Card className="w-[440px] max-w-[94vw] text-center [animation-delay:60ms]">
         <h1 className="text-[19px] font-semibold leading-tight">
           {signInWording.text("acceptInvitePage.joinWorkspaceName", {
-            workspaceName: workspaceName ?? "",
+            workspaceName,
           })}
         </h1>
         <p className="mb-6 mt-1 font-mono text-xs text-u-text3">{subtitle}</p>

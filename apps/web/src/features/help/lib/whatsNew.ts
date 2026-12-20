@@ -1,4 +1,5 @@
 import { helpWording } from "../wording";
+
 export interface WhatsNewHighlight {
   title: string;
   body: string;

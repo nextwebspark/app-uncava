@@ -81,11 +81,7 @@ export const POSITION_SECTIONS: { section: PositionSection; label: string; staff
   { section: "STRATEGY", get label() { return startPageWording.text("startPage.strategy"); }, staffOnly: false },
   { section: "UNIVERSE", get label() { return startPageWording.text("startPage.inUniverse"); }, staffOnly: false },
   { section: "OUTREACH", get label() { return startPageWording.text("startPage.outreach"); }, staffOnly: true },
-  {
-    section: "DASHBOARD",
-    get label() { return startPageWording.text("common.dashboard"); },
-    staffOnly: false,
-  },
+  { section: "DASHBOARD", get label() { return startPageWording.text("startPage.dashboard"); }, staffOnly: false },
 ];
 
 /** The start page in a few words, for Home's Options. */

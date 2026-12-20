@@ -15,13 +15,13 @@ export function OutcomeView({ outcome, clientName }: { outcome: ConsentOutcome; 
           </span>
           <h1 className="mt-4 text-lg font-semibold text-u-text">
             {connectAppWording.text("consentOutcomes.clientNameIsConnected", {
-              clientName: clientName ?? "",
+              clientName,
             })}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-u-text2">
             {connectAppWording.text("consentOutcomes.itCanNowReadGrantedSummary", {
               grantedSummary: grantedSummary(outcome.scopes),
-              workspaceName: outcome.workspaceName ?? "",
+              workspaceName: outcome.workspaceName,
             })}
           </p>
           <p className="mt-3.5 text-xs text-u-text3">

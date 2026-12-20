@@ -112,7 +112,7 @@ function ConsentForm({ clientRequest, user }: { clientRequest: AuthorizeRequest;
       <ConsentFrame>
         <RefusedOutcome
           clientName={context.data.clientName}
-          workspaceName={current?.name ?? user.workspace?.name ?? "this workspace"}
+          workspaceName={current?.name ?? user.workspace?.name ?? connectAppWording.text("oAuthConsentPage.thisWorkspace")}
         />
       </ConsentFrame>
     );
@@ -177,9 +177,7 @@ function ConsentAsk({
         <ClientMark client={context} />
         <div className="min-w-0">
           <h1 className="text-[17px] font-semibold leading-[1.35] text-u-text">
-            {connectAppWording.text("oAuthConsentPage.clientNameWantsToReadYour", {
-              clientName: context.clientName ?? "",
-            })}
+            {connectAppWording.text("oAuthConsentPage.clientNameWantsToReadYour", { clientName: context.clientName })}
           </h1>
           <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[12px] text-u-text3">
             <span>{clientSubtitle(context)}</span>
@@ -202,7 +200,7 @@ function ConsentAsk({
         >
           <div className="font-semibold">{connectAppWording.text("oAuthConsentPage.uncavaCantConfirmWhoMade")}</div>
           <div className="mt-0.5 text-u-text2">
-            {connectAppWording.rich("oAuthConsentPage.itRegisteredItselfAndWill", { redirectHost: context.redirectHost ?? "" }, {
+            {connectAppWording.rich("oAuthConsentPage.itRegisteredItselfAndWill", { redirectHost: context.redirectHost }, {
               code: (chunks) => <code className="font-mono text-[12px] font-medium text-u-text">{chunks}</code>,
             })}
           </div>
@@ -228,7 +226,7 @@ function ConsentAsk({
 
       <div className="mt-[18px]">
         <span className="type-micro-label mb-1.5 block font-mono text-u-text3">
-          {connectAppWording.text("common.workspace")}
+          {connectAppWording.text("oAuthConsentPage.workspace")}
         </span>
         <WorkspacePicker workspaces={eligible} value={workspace.id} onChange={setWorkspaceId} />
       </div>

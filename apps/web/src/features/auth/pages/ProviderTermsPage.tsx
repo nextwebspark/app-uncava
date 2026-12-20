@@ -66,7 +66,7 @@ export function ProviderTermsPage() {
 
       <Card className="w-[440px] max-w-[94vw] [animation-delay:80ms]">
         {pending.isPending ? (
-          <div className="grid place-items-center py-6 text-u-text3" role="status" aria-label={signInWording.text("common.loading")}>
+          <div className="grid place-items-center py-6 text-u-text3" role="status" aria-label={signInWording.text("providerTermsPage.loading")}>
             <Spinner />
           </div>
         ) : pending.isError && codeOf(pending.error) !== "REGISTRATION_EXPIRED" ? (

@@ -81,7 +81,7 @@ export function TwoFactorChallengePage() {
                 autoCapitalize="characters"
                 spellCheck={false}
                 autoFocus
-                placeholder={signInWording.text("twoFactorChallengePage.abcdEfghIjklMnop")}
+                placeholder={signInWording.text("twoFactorChallengePage.recoveryCodePlaceholder")}
                 invalid={!!errors.code}
                 {...register("code")}
               />
@@ -101,7 +101,7 @@ export function TwoFactorChallengePage() {
           )}
 
           <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-            {signInWording.text("common.verify")}
+            {signInWording.text("twoFactorChallengePage.verify")}
           </Button>
         </form>
 

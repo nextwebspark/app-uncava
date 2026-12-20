@@ -17,11 +17,8 @@ import { helpWording } from "../wording";
 const ARTICLES_SHOWN = 4;
 
 const SHORTCUTS: { keys: string; does: string }[] = [
-  { keys: "?", does: "Open Help" },
-  {
-    get keys() { return helpWording.text("helpPanel.esc"); },
-    get does() { return helpWording.text("helpPanel.closeAMenuDialogOr"); },
-  },
+  { keys: "?", get does() { return helpWording.text("helpPanel.openHelp"); } },
+  { keys: "Esc", get does() { return helpWording.text("helpPanel.closeAMenuDialogOr"); } },
   { keys: "⌘ Enter / Ctrl Enter", get does() { return helpWording.text("helpPanel.saveOrSendInMost"); } },
   { keys: "↑ ↓", get does() { return helpWording.text("helpPanel.moveThroughTheWorkspaceAnd"); } },
 ];
@@ -85,7 +82,7 @@ export default function HelpPanel({
   };
 
   return (
-    <Drawer open onClose={onClose} label={helpWording.text("common.help")}>
+    <Drawer open onClose={onClose} label={helpWording.text("helpPanel.help")}>
       <PanelCloseButton onClose={onClose} />
       <div className="border-b border-u-border px-5 pb-4 pt-5">
         {article ? (
@@ -96,7 +93,7 @@ export default function HelpPanel({
               className="mb-1 inline-flex items-center gap-1 rounded text-note text-u-accent hover:underline"
             >
               <Icon d={ICONS.arrowLeft} size={13} />
-              {helpWording.text("common.help")}
+              {helpWording.text("helpPanel.help")}
             </button>
             <h2 ref={articleTitleRef} tabIndex={-1} className="pr-8 text-subhead font-semibold outline-none">
               {article.title}
@@ -104,7 +101,7 @@ export default function HelpPanel({
           </>
         ) : (
           <>
-            <h2 className="text-subhead font-semibold">{helpWording.text("common.help")}</h2>
+            <h2 className="text-subhead font-semibold">{helpWording.text("helpPanel.help")}</h2>
             <div className="mt-3">
               <Input
                 ref={searchRef}
@@ -151,7 +148,7 @@ export default function HelpPanel({
                   onClick={showAllArticles}
                   className="mt-1 rounded text-note font-medium text-u-accent hover:underline"
                 >
-                  {helpWording.text("helpPanel.showOthersCountMore", { othersCount: others.length - ARTICLES_SHOWN })}
+                  {helpWording.text("helpPanel.showMore", { count: others.length - ARTICLES_SHOWN })}
                 </button>
               )}
             </Section>
@@ -184,7 +181,7 @@ export default function HelpPanel({
           onClick={showWhatsNew}
           className="rounded font-mono text-meta text-u-text3 underline decoration-dotted underline-offset-2 hover:text-u-text2"
         >
-          {helpWording.text("helpPanel.versionAppVersion", { appVersion: APP_VERSION ?? "" })}
+          {helpWording.text("helpPanel.versionAppVersion", { appVersion: APP_VERSION })}
         </button>
       </div>
     </Drawer>
@@ -309,7 +306,7 @@ function SupportLink({ className, children }: { className?: string; children: Re
     "",
     "",
     "—",
-    `Workspace: ${user?.workspace?.name ?? "none"} (${user?.workspace?.id ?? "no id"})`,
+    `Workspace: ${user?.workspace?.name ?? "none"} (${user?.workspace?.id ?? helpWording.text("helpPanel.noId")})`,
     `Version: ${APP_VERSION}`,
   ].join("\n");
   const href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Help with Uncava")}&body=${encodeURIComponent(body)}`;

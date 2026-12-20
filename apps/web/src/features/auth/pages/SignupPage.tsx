@@ -118,7 +118,7 @@ export function SignupPage() {
           <Input
             autoComplete="name"
             autoFocus={!carriedFullName}
-            placeholder={signInWording.text("common.yaraHaddad")}
+            placeholder={signInWording.text("common.fullNamePlaceholder")}
             invalid={!!errors.fullName}
             {...register("fullName")}
           />
@@ -152,14 +152,14 @@ export function SignupPage() {
         )}
 
         <Field
-          label={signInWording.text("common.password")}
+          label={signInWording.text("signupPage.password")}
           error={errors.password?.message}
           hint={signInWording.text("signupPage.useAtLeastEightCharacters")}
         >
           <Input
             type="password"
             autoComplete="new-password"
-            placeholder={signInWording.text("common.8Characters")}
+            placeholder={signInWording.text("common.passwordPlaceholder")}
             invalid={!!errors.password}
             {...register("password")}
           />
@@ -184,7 +184,7 @@ export function SignupPage() {
         />
 
         <Button type="submit" loading={isSubmitting} className="w-full">
-          {signInWording.text("common.continue")}
+          {signInWording.text("signupPage.continue")}
         </Button>
         <SubmitError message={formError} />
       </form>

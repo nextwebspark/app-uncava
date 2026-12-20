@@ -78,7 +78,7 @@ export function ForgotPasswordPage() {
           <h1 className="text-title font-semibold">{signInWording.text("forgotPasswordPage.checkYourInbox")}</h1>
 
           <p className="mb-6 mt-2 text-sm text-u-text2">
-            {signInWording.rich("forgotPasswordPage.ifAnAccountExistsFor", { sentTo: sentTo ?? "" }, {
+            {signInWording.rich("forgotPasswordPage.ifAnAccountExistsFor", { sentTo }, {
               span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
             })}
           </p>

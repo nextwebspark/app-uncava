@@ -64,7 +64,7 @@ export function SsoSignInPage() {
         </Field>
 
         <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-          {signInWording.text("common.continue")}
+          {signInWording.text("ssoSignInPage.continue")}
         </Button>
         <SubmitError message={formError} />
       </form>

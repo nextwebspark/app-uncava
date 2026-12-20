@@ -117,7 +117,7 @@ export function ResetPasswordPage() {
                   type="password"
                   autoComplete="new-password"
                   autoFocus
-                  placeholder={signInWording.text("common.8Characters")}
+                  placeholder={signInWording.text("common.passwordPlaceholder")}
                   invalid={!!errors.password}
                   {...register("password")}
                 />

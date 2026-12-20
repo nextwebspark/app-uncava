@@ -78,11 +78,11 @@ export function StartPageSection() {
 
   const handleSave = async () => {
     if (choice.kind === "DASHBOARD" && !choice.dashboardId) {
-      setErrors({ dashboard: "Choose a dashboard" });
+      setErrors({ dashboard: startPageWording.text("startPageSection.chooseADashboard") });
       return;
     }
     if (choice.kind === "POSITION" && !choice.projectId) {
-      setErrors({ project: "Choose a position" });
+      setErrors({ project: startPageWording.text("startPageSection.chooseAPosition") });
       return;
     }
     const body: SaveStartPage =
@@ -121,7 +121,7 @@ export function StartPageSection() {
       </h2>
       <p className="mb-4 mt-0.5 max-w-[560px] font-mono text-meta text-u-text3">
         {startPageWording.text("startPageSection.whereUncavaOpensInName", {
-          name: user?.workspace?.name ?? "this workspace",
+          name: user?.workspace?.name ?? startPageWording.text("startPageSection.thisWorkspace"),
         })}
       </p>
 
@@ -168,9 +168,9 @@ export function StartPageSection() {
 
               {on && option.kind === "DASHBOARD" && (
                 <div className="px-3 pb-1 ps-9">
-                  <Field label={startPageWording.text("common.dashboard")} error={errors.dashboard}>
+                  <Field label={startPageWording.text("startPageSection.dashboard")} error={errors.dashboard}>
                     <Select
-                      aria-label={startPageWording.text("common.dashboard")}
+                      aria-label={startPageWording.text("startPageSection.dashboard")}
                       value={choice.dashboardId}
                       invalid={Boolean(errors.dashboard)}
                       onChange={(event) => {

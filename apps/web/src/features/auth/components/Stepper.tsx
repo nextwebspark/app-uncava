@@ -16,7 +16,7 @@ export interface Step {
 
 export const SIGNUP_STEPS: Step[] = [
   { n: 1, get label() { return signInWording.text("stepper.account"); } },
-  { n: 2, get label() { return signInWording.text("common.verify"); } },
+  { n: 2, get label() { return signInWording.text("stepper.verify"); } },
   { n: 3, get label() { return signInWording.text("stepper.organization"); } },
 ];
 

@@ -276,7 +276,6 @@ export const signInWording = defineWording(
       area: "Legal consent",
       text: "I agree to the <link>Terms<span> (opens in a new tab)</span></link> and the <link2>Privacy Policy<span2> (opens in a new tab)</span2></link2>.",
     },
-    "oAuthButtons.signInWithMapOr": { kind: "control", area: "OAuth buttons", text: "Sign in with {map} or {last}" },
     "oAuthButtons.or": { kind: "control", area: "OAuth buttons", text: "or" },
     "oAuthButtons.continueWithLabel": { kind: "control", area: "OAuth buttons", text: "Continue with {label}" },
     "passwordInput.hideWhatYouTyped": { kind: "control", area: "Password input", text: "Hide what you typed" },
@@ -287,7 +286,7 @@ export const signInWording = defineWording(
       text: "We couldn’t send the email. Try again, or <link>contact Uncava support</link>.",
     },
     "stepper.account": { kind: "control", area: "Stepper", text: "Account" },
-    "common.verify": { kind: "control", area: "Shared", text: "Verify" },
+    "stepper.verify": { kind: "control", area: "Stepper", text: "Verify" },
     "stepper.organization": { kind: "control", area: "Stepper", text: "Organization" },
     "stepper.signupProgress": { kind: "control", area: "Stepper", text: "Signup progress" },
     "termsUpdateSheet.weveUpdatedOurTerms": {
@@ -300,17 +299,17 @@ export const signInWording = defineWording(
       area: "Terms update sheet",
       text: "What changed<span> (opens in a new tab)</span>",
     },
-    "invitationLabel.invitedAsInvitationRoleWordHere": {
+    "invitationLabel.invitedAsRoleHere": {
       kind: "control",
       area: "Invitation label",
-      text: "Invited as {invitationRoleWord} here",
+      text: "Invited as {role} here",
     },
     "invitationLabel.invitedToWorkspaceName": {
       kind: "control",
       area: "Invitation label",
       text: "Invited to {workspaceName}",
     },
-    "common.loading": { kind: "control", area: "Shared", text: "Loading" },
+    "acceptInvitePage.loading": { kind: "control", area: "Accept invite page", text: "Loading" },
     "acceptInvitePage.noInvitation": { kind: "control", area: "Accept invite page", text: "No invitation" },
     "acceptInvitePage.checkingYourInvitation": {
       kind: "control",
@@ -329,9 +328,9 @@ export const signInWording = defineWording(
     },
     "common.workEmail": { kind: "control", area: "Shared", text: "Work email" },
     "common.fullName": { kind: "control", area: "Shared", text: "Full name" },
-    "common.yaraHaddad": { kind: "control", area: "Shared", text: "Yara Haddad" },
-    "common.password": { kind: "control", area: "Shared", text: "Password" },
-    "common.8Characters": { kind: "control", area: "Shared", text: "8+ characters" },
+    "common.fullNamePlaceholder": { kind: "control", area: "Shared", text: "Yara Haddad" },
+    "acceptInvitePage.password": { kind: "control", area: "Accept invite page", text: "Password" },
+    "common.passwordPlaceholder": { kind: "control", area: "Shared", text: "8+ characters" },
     "common.confirmPassword": { kind: "control", area: "Shared", text: "Confirm password" },
     "common.reEnterYourPassword": {
       kind: "control",
@@ -345,13 +344,8 @@ export const signInWording = defineWording(
     },
     "acceptInvitePage.acceptJoin": { kind: "control", area: "Accept invite page", text: "Accept & join" },
     "acceptInvitePage.oneStepLeft": { kind: "control", area: "Accept invite page", text: "one step left" },
-    "acceptInvitePage.asTitleCase": { kind: "control", area: "Accept invite page", text: "as {titleCase}" },
+    "acceptInvitePage.asRole": { kind: "control", area: "Accept invite page", text: "as {role}" },
     "acceptInvitePage.accept": { kind: "control", area: "Accept invite page", text: "Accept" },
-    "acceptInvitePage.valueAsTitleCase": {
-      kind: "control",
-      area: "Accept invite page",
-      text: "{value} as {titleCase}",
-    },
     "acceptInvitePage.acceptInvitation": { kind: "control", area: "Accept invite page", text: "Accept invitation" },
     "acceptInvitePage.signOutAndSwitchAccount": {
       kind: "control",
@@ -394,11 +388,13 @@ export const signInWording = defineWording(
       area: "Shared",
       text: "New to Uncava? <link>Sign up</link>",
     },
-    "common.continue": { kind: "control", area: "Shared", text: "Continue" },
+    "loginPage.password": { kind: "control", area: "Login page", text: "Password" },
+    "loginPage.continue": { kind: "control", area: "Login page", text: "Continue" },
     "loginPage.signIn": { kind: "control", area: "Login page", text: "Sign in" },
     "loginPage.continueWithSso": { kind: "control", area: "Login page", text: "Continue with SSO" },
     "loginPage.forgotPassword": { kind: "control", area: "Login page", text: "Forgot password?" },
     "loginPage.signInAnotherWay": { kind: "control", area: "Login page", text: "Sign in another way" },
+    "providerTermsPage.loading": { kind: "control", area: "Provider terms page", text: "Loading" },
     "providerTermsPage.oneMoreStep": { kind: "control", area: "Provider terms page", text: "One more step" },
     "providerTermsPage.tryAgain": { kind: "control", area: "Provider terms page", text: "Try again" },
     "providerTermsPage.thisSignUpHasExpired": {
@@ -438,6 +434,8 @@ export const signInWording = defineWording(
       text: "Already have an account? <link>Sign in</link>",
     },
     "signupPage.logInInstead": { kind: "control", area: "Signup page", text: "Log in instead →" },
+    "signupPage.password": { kind: "control", area: "Signup page", text: "Password" },
+    "signupPage.continue": { kind: "control", area: "Signup page", text: "Continue" },
     "signupVerifyStepPage.confirmYourEmail": {
       kind: "control",
       area: "Signup verify step page",
@@ -464,6 +462,7 @@ export const signInWording = defineWording(
     },
     "signupVerifyStepPage.resendTheLink": { kind: "control", area: "Signup verify step page", text: "Resend the link" },
     "ssoSignInPage.signInWithSso": { kind: "control", area: "SSO sign in page", text: "Sign in with SSO" },
+    "ssoSignInPage.continue": { kind: "control", area: "SSO sign in page", text: "Continue" },
     "ssoSignInPage.signInWithEmail": { kind: "control", area: "SSO sign in page", text: "Sign in with email" },
     "twoFactorChallengePage.twoFactorAuthentication": {
       kind: "control",
@@ -475,12 +474,13 @@ export const signInWording = defineWording(
       area: "Two factor challenge page",
       text: "Recovery code",
     },
-    "twoFactorChallengePage.abcdEfghIjklMnop": {
+    "twoFactorChallengePage.recoveryCodePlaceholder": {
       kind: "control",
       area: "Two factor challenge page",
       text: "ABCD-EFGH-IJKL-MNOP",
     },
     "twoFactorChallengePage.code": { kind: "control", area: "Two factor challenge page", text: "Code" },
+    "twoFactorChallengePage.verify": { kind: "control", area: "Two factor challenge page", text: "Verify" },
     "twoFactorChallengePage.useYourAuthenticatorAppInstead": {
       kind: "control",
       area: "Two factor challenge page",
@@ -493,7 +493,8 @@ export const signInWording = defineWording(
     },
     "verifyEmailPage.verifyingYourEmail": { kind: "control", area: "Verify email page", text: "Verifying your email…" },
     "verifyEmailPage.emailVerified": { kind: "control", area: "Verify email page", text: "Email verified" },
-    "verifyEmailPage.oneMoment2": { kind: "control", area: "Verify email page", text: "One moment…" },
+    "verifyEmailPage.oneMomentEllipsis": { kind: "control", area: "Verify email page", text: "One moment…" },
+    "verifyEmailPage.continue": { kind: "control", area: "Verify email page", text: "Continue" },
     "verifyEmailPage.verificationFailed": { kind: "control", area: "Verify email page", text: "Verification failed" },
     "verifyEmailPage.wellSendItToSpan": {
       kind: "description",
@@ -530,7 +531,6 @@ export const signInWording = defineWording(
       text: "Enter a recovery code, like ABCD-EFGH-IJKL-MNOP",
     },
     "schemas.enterA6DigitCode": { kind: "error", area: "Schemas", text: "Enter a 6-digit code or a recovery code" },
-    "timeZoneMove.null": { kind: "control", area: "Time zone move", text: "null" },
     "authShell.couldNotReachUncava": {
       kind: "error",
       area: "Auth shell",
@@ -547,5 +547,13 @@ export const signInWording = defineWording(
       text: "Our Terms and Privacy Policy changed. Read what changed, then accept them to keep using Uncava.",
     },
     "signupVerifyStepPage.wrongAddress": { kind: "control", area: "Signup verify step page", text: "Wrong address?" },
+    "acceptInvitePage.inviterInvitedYouAs": { kind: "control", area: "Accept invite page", text: "{inviter} invited you as {role}" },
+    "acceptInvitePage.youWereInvitedAs": { kind: "control", area: "Accept invite page", text: "You were invited as {role}" },
+    "oAuthButtons.signInWithProvidersOrSso": { kind: "control", area: "OAuth buttons", text: "Sign in with {providers} or SSO" },
+    "oAuthButtons.signInWithProvidersOrEmail": {
+      kind: "control",
+      area: "OAuth buttons",
+      text: "Sign in with {providers} or email",
+    },
   },
 );

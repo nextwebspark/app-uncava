@@ -108,7 +108,7 @@ export function VerifyEmailPage() {
             </p>
 
             <Button className="w-full" onClick={handleContinue} disabled={continuing}>
-              {continuing ? signInWording.text("verifyEmailPage.oneMoment2") : signInWording.text("common.continue")}
+              {continuing ? signInWording.text("verifyEmailPage.oneMomentEllipsis") : signInWording.text("verifyEmailPage.continue")}
             </Button>
           </>
         )}
@@ -185,7 +185,7 @@ function SendNewLink({ knownEmail }: { knownEmail: string | null }) {
       {sendFailed && <SendFailedNotice />}
       {knownEmail ? (
         <p className="mb-3 text-center text-note text-u-text2">
-          {signInWording.rich("verifyEmailPage.wellSendItToSpan", { knownEmail: knownEmail ?? "" }, {
+          {signInWording.rich("verifyEmailPage.wellSendItToSpan", { knownEmail }, {
             span: (chunks) => <span className="font-medium text-u-text">{chunks}</span>,
           })}
         </p>

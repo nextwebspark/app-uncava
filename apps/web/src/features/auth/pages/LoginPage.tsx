@@ -152,7 +152,7 @@ export function LoginPage() {
         </Field>
 
         {step === "password" && (
-          <Field label={signInWording.text("common.password")} error={errors.password?.message}>
+          <Field label={signInWording.text("loginPage.password")} error={errors.password?.message}>
             <PasswordInput
               autoComplete="current-password"
               autoFocus
@@ -164,7 +164,7 @@ export function LoginPage() {
         )}
 
         <Button type="submit" loading={isSubmitting} className="mt-1 w-full">
-          {step === "email" ? signInWording.text("common.continue") : signInWording.text("loginPage.signIn")}
+          {step === "email" ? signInWording.text("loginPage.continue") : signInWording.text("loginPage.signIn")}
         </Button>
         <SubmitError message={formError} />
       </form>
@@ -181,7 +181,7 @@ export function LoginPage() {
             {signInWording.text("loginPage.forgotPassword")}
           </Link>
           <button type="button" onClick={backToEmail} className={AUTH_LINK_CLASS}>
-            {signInWithLabel(providers?.providers ?? [], "SSO", signInWording.text("loginPage.signInAnotherWay"))}
+            {signInWithLabel(providers?.providers ?? [], "sso", signInWording.text("loginPage.signInAnotherWay"))}
           </button>
         </div>
       )}

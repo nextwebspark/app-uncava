@@ -24,8 +24,8 @@ export function invitationLabel(
   vocabulary: WorkspaceVocabulary,
 ): string {
   return isInvitationHere(invitation, currentWorkspaceId)
-    ? signInWording.text("invitationLabel.invitedAsInvitationRoleWordHere", {
-      invitationRoleWord: invitationRoleWord(invitation, vocabulary),
+    ? signInWording.text("invitationLabel.invitedAsRoleHere", {
+      role: invitationRoleWord(invitation, vocabulary),
     })
     : signInWording.text("invitationLabel.invitedToWorkspaceName", { workspaceName: invitation.workspaceName });
 }

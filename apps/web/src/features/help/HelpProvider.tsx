@@ -60,12 +60,12 @@ export function HelpProvider({ children }: { children: ReactNode }) {
 
 function HelpUnavailable({ onClose }: { onClose: () => void }) {
   return (
-    <Drawer open onClose={onClose} label={helpWording.text("common.help")}>
+    <Drawer open onClose={onClose} label={helpWording.text("helpProvider.help")}>
       <PanelCloseButton onClose={onClose} />
       <div className="px-5 pt-5">
         <h2 className="text-subhead font-semibold">{helpWording.text("helpProvider.helpCouldntLoad")}</h2>
         <p className="mt-2 text-body text-u-text2">
-          {helpWording.rich("helpProvider.reloadThePageToTry", { supportEmail: SUPPORT_EMAIL ?? "" }, {
+          {helpWording.rich("helpProvider.reloadThePageToTry", { supportEmail: SUPPORT_EMAIL }, {
             link: (chunks) => <a href={`mailto:${SUPPORT_EMAIL}`} className="text-u-accent hover:underline">{chunks}</a>,
           })}
         </p>

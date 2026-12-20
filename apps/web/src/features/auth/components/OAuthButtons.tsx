@@ -26,9 +26,12 @@ export function providerLabel(id: string): string {
 }
 
 /** "Sign in with LinkedIn, Google or SSO", naming only the providers the server reports; `fallback` when it reports none. */
-export function signInWithLabel(providerIds: readonly string[], last: string, fallback: string): string {
+export function signInWithLabel(providerIds: readonly string[], alternative: "sso" | "email", fallback: string): string {
   if (providerIds.length === 0) return fallback;
-  return signInWording.text("oAuthButtons.signInWithMapOr", { map: providerIds.map(providerLabel).join(", "), last });
+  const providers = providerIds.map(providerLabel).join(", ");
+  return alternative === "sso"
+    ? signInWording.text("oAuthButtons.signInWithProvidersOrSso", { providers })
+    : signInWording.text("oAuthButtons.signInWithProvidersOrEmail", { providers });
 }
 
 export interface OAuthButtonsProps {
@@ -155,7 +158,7 @@ export function OAuthButtons({
               onClick={() => signIn(id)}
             >
               <Mark />
-              {signInWording.text("oAuthButtons.continueWithLabel", { label: label ?? "" })}
+              {signInWording.text("oAuthButtons.continueWithLabel", { label })}
             </Button>
           );
         })}

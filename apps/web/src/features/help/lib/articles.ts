@@ -79,10 +79,12 @@ const CATALOG: Omit<HelpArticle, "body">[] = [
 
 export const HELP_ARTICLES: HelpArticle[] = CATALOG.filter(
   (article) => SHORTLIST_OFFERED || article.slug !== "companies-pages",
-).map((article) => ({
-  ...article,
-  body: article.href ? null : (bodies[`../../../../../../docs/help/${article.slug}.md`] ?? ""),
-}));
+).map((article) =>
+  Object.defineProperties({} as HelpArticle, {
+    ...Object.getOwnPropertyDescriptors(article),
+    body: { value: article.href ? null : (bodies[`../../../../../../docs/help/${article.slug}.md`] ?? ""), enumerable: true },
+  }),
+);
 
 export function articlesForPage(pathname: string): HelpArticle[] {
   return HELP_ARTICLES.filter((article) => article.pages.some((page) => page.test(pathname))).slice(0, 3);

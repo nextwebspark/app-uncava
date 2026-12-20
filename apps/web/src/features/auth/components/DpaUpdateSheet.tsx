@@ -83,7 +83,7 @@ function DpaUpdateDialog({ update, firm }: { update: DpaUpdate; firm: string }) 
     >
       <FormError message={formError} />
       <p className="text-body text-u-text2">
-        {signInWording.text("dpaUpdateSheet.asAnAdminAcceptIt", { firm: firm ?? "" })}
+        {signInWording.text("dpaUpdateSheet.asAnAdminAcceptIt", { firm })}
       </p>
       <a
         href={update.url}
