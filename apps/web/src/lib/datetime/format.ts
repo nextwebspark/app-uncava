@@ -1,3 +1,4 @@
+import { monthName, namedDate, weekdayName } from "../language/format";
 import { getDateTimePreferences, type DateFormatStyle, type TimeFormatStyle } from "./preferences";
 import { dayKeyOf, offsetOf, wallClockOf, type Weekday } from "./zone";
 
@@ -17,16 +18,6 @@ export interface FormatOptions {
   timeFormat?: TimeFormatStyle;
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const WEEKDAY_LABELS: Record<Weekday, string> = {
-  MONDAY: "Mon",
-  TUESDAY: "Tue",
-  WEDNESDAY: "Wed",
-  THURSDAY: "Thu",
-  FRIDAY: "Fri",
-  SATURDAY: "Sat",
-  SUNDAY: "Sun",
-};
 const CALENDAR_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 interface Day {
@@ -41,7 +32,7 @@ interface Moment extends Day {
   minute: number;
 }
 
-/** "04 Dec 2026", "Dec 4, 2026", "04/12/2026", "12/04/2026" or "2026-12-04". */
+/** "04 Dec 2026", "Dec 4, 2026", "04/12/2026", "04.12.2026", "12/04/2026" or "2026-12-04". */
 export function formatDate(value: DateValue | null | undefined, options?: FormatOptions): string {
   const day = dayOf(value, options);
   return day ? dateOf(day, dateFormatOf(options)) : "—";
@@ -68,20 +59,13 @@ export function formatInstantTime(value: DateValue | null | undefined, options?:
 /** "4 Dec" or "Dec 4": a date this year's reader places without the year. */
 export function formatShortDate(value: DateValue | null | undefined, options?: FormatOptions): string | null {
   const day = dayOf(value, options);
-  if (!day) return null;
-  return isMonthFirst(dateFormatOf(options))
-    ? `${MONTHS[day.month - 1]} ${day.day}`
-    : `${day.day} ${MONTHS[day.month - 1]}`;
+  return day ? namedDate(day, "dayMonth", isMonthFirst(dateFormatOf(options))) : null;
 }
 
 /** "Tue 4 Dec" or "Tue, Dec 4". */
 export function formatWeekdayDate(value: DateValue | null | undefined, options?: FormatOptions): string | null {
   const day = dayOf(value, options);
-  if (!day) return null;
-  const weekday = WEEKDAY_LABELS[day.weekday];
-  return isMonthFirst(dateFormatOf(options))
-    ? `${weekday}, ${MONTHS[day.month - 1]} ${day.day}`
-    : `${weekday} ${day.day} ${MONTHS[day.month - 1]}`;
+  return day ? namedDate(day, "weekdayDayMonth", isMonthFirst(dateFormatOf(options))) : null;
 }
 
 /** "Tue 4 Dec, 14:30" or "Tue, Dec 4, 2:30 PM". */
@@ -97,34 +81,19 @@ export function datePartsOf(
   options?: FormatOptions,
 ): { weekday: string; day: string; month: string } | null {
   const day = dayOf(value, options);
-  return day ? { weekday: WEEKDAY_LABELS[day.weekday], day: String(day.day), month: MONTHS[day.month - 1] } : null;
+  return day ? { weekday: weekdayName(day.weekday), day: String(day.day), month: monthName(day.month) } : null;
 }
 
 /** "Mar 2026". */
 export function formatMonthYear(value: DateValue | null | undefined, options?: FormatOptions): string | null {
   const day = dayOf(value, options);
-  return day ? `${MONTHS[day.month - 1]} ${day.year}` : null;
+  return day ? namedDate(day, "monthYear", false) : null;
 }
-
-const LONG_MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 /** "December 2026" — a calendar's own heading. */
 export function formatLongMonthYear(value: DateValue | null | undefined, options?: FormatOptions): string | null {
   const day = dayOf(value, options);
-  return day ? `${LONG_MONTHS[day.month - 1]} ${day.year}` : null;
+  return day ? namedDate(day, "longMonthYear", false) : null;
 }
 
 /** "Tue, 04 Dec 2026, 14:30 GMT+4" — everything, for a timestamp's hover title. */
@@ -134,7 +103,7 @@ export function formatFull(value: DateValue | null | undefined, options?: Format
     return formatInstantDate(value, options);
   }
   const instant = value instanceof Date ? value : new Date(value);
-  return `${WEEKDAY_LABELS[moment.weekday]}, ${dateOf(moment, dateFormatOf(options))}, ${timeOf(
+  return `${weekdayName(moment.weekday)}, ${dateOf(moment, dateFormatOf(options))}, ${timeOf(
     moment,
     timeFormatOf(options),
   )} ${offsetLabelOf(instant, zoneOf(options))}`;
@@ -165,18 +134,19 @@ export function isMonthFirst(format: DateFormatStyle): boolean {
 function dateOf(day: Day, format: DateFormatStyle): string {
   const dd = String(day.day).padStart(2, "0");
   const mm = String(day.month).padStart(2, "0");
-  const month = MONTHS[day.month - 1];
   switch (format) {
     case "MMM_D_YYYY":
-      return `${month} ${day.day}, ${day.year}`;
+      return namedDate(day, "date", true);
     case "DD_MM_YYYY":
       return `${dd}/${mm}/${day.year}`;
+    case "DD_MM_YYYY_DOT":
+      return `${dd}.${mm}.${day.year}`;
     case "MM_DD_YYYY":
       return `${mm}/${dd}/${day.year}`;
     case "YYYY_MM_DD":
       return `${day.year}-${mm}-${dd}`;
     default:
-      return `${dd} ${month} ${day.year}`;
+      return namedDate(day, "date", false);
   }
 }
 

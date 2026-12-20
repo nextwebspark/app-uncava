@@ -21,7 +21,7 @@ import {
 } from "../../../components/ui/DataGrid";
 import { TruncatedText } from "../../../components/ui/TruncatedText";
 import { cn } from "../../../lib/cn";
-import { formatInstantDate, formatMoney } from "../../../lib/format";
+import { formatInstantDate, formatMoney, formatOptionalNumber } from "../../../lib/format";
 import type { Candidate, CandidateStatus } from "../../candidates/api/types";
 import { CandidateAvatar } from "../../candidates/components/CandidateAvatar";
 import { StatusPicker } from "../../candidates/components/StatusPicker";
@@ -436,7 +436,7 @@ const BUILT_IN_COLUMNS = helper.columns([
     id: "employees",
     header: "Employees",
     meta: { share: 9, min: 74, sortKind: "number" },
-    cell: (info) => <DataGridCell value={info.getValue()?.toLocaleString() ?? null} />,
+    cell: (info) => <DataGridCell value={formatOptionalNumber(info.getValue())} />,
   }),
 
   // Keeps the old Note column's id, so a grid that hid or widened it still does. Staff-only, as the notes are.

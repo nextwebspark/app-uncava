@@ -58,6 +58,7 @@ import {
 import { loadReceipts, saveReceipts } from "../lib/receiptStore";
 import { STEP_PARAM, openingStepOf, stepOf, type PositionStep, type StepKey } from "../lib/steps";
 import { briefWording } from "../wording";
+import { formatList } from "../../../lib/language/format";
 
 const GROUND = "flex flex-1 bg-u-bg text-u-text";
 
@@ -1038,6 +1039,6 @@ function readProblemOf(
 
 /** "a", "a and b", "a, b and c" — capitalised as a sentence unless it sits mid-line. */
 function sentenceOf(parts: readonly string[], capitalise = true): string {
-  const joined = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+  const joined = formatList(parts);
   return capitalise ? joined.charAt(0).toUpperCase() + joined.slice(1) : joined;
 }

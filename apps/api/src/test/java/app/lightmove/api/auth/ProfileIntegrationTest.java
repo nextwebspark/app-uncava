@@ -112,6 +112,22 @@ class ProfileIntegrationTest extends FlowTestSupport {
     }
 
     @Test
+    @DisplayName("the dotted date, 04.12.2026, is a workspace's and a person's to choose")
+    void theDottedDateIsChoosable() throws Exception {
+        String token = adminOf("Lena Hartmann", "Dotted Date Firm");
+
+        mvc.perform(putDateTime(token, """
+                        {"timeZone":"Europe/Berlin","dateFormat":"DD_MM_YYYY_DOT","timeFormat":null}"""))
+                .andExpect(status().isOk());
+        mvc.perform(patchProfile(token, """
+                        {"fullName":"Lena Hartmann","title":null,"timezone":null,
+                         "dateFormat":"DD_MM_YYYY_DOT","timeFormat":null,"language":null}"""))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.dateTime.own.dateFormat").value("DD_MM_YYYY_DOT"))
+                .andExpect(jsonPath("$.dateTime.workspace.dateFormat").value("DD_MM_YYYY_DOT"));
+    }
+
+    @Test
     @DisplayName("an Automatic clock follows the browser's reported zone, any region's, until a zone is pinned")
     void anAutomaticClockFollowsTheDevice() throws Exception {
         String token = adminOf("Alok Kumar", "Device Clock Firm");

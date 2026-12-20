@@ -13,6 +13,7 @@ import type { MailboxState } from "../lib/mailboxState";
 import type { MailboxConnect } from "../lib/useMailboxConnect";
 import { ConnectFirstButton, mailboxBlockerOf, WAITING_ON_MAILBOX } from "./ConnectFirstButton";
 import { outreachWording } from "../wording";
+import { compareCodes } from "../../../lib/language/format";
 
 /** Who is offered before anything is typed: the newest on the position, the likeliest first approach. */
 const SUGGESTED = 5;
@@ -203,5 +204,5 @@ function matches(row: PipelineRow, typed: string): boolean {
 }
 
 function newestFirst(rows: readonly PipelineRow[]): PipelineRow[] {
-  return [...rows].sort((left, right) => right.addedAt.localeCompare(left.addedAt));
+  return [...rows].sort((left, right) => compareCodes(right.addedAt, left.addedAt));
 }

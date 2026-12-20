@@ -19,6 +19,7 @@ import { FacetsUnavailable } from "../FacetsUnavailable";
 import { FilterAccordion, type SelectedTag } from "../../../../components/ui/FilterAccordion";
 import { LocationFilter } from "./LocationFilter";
 import { strategyWording } from "../../wording";
+import { formatCompactNumber, formatNumber } from "../../../../lib/language/format";
 
 type AccordionKey =
   | "title"
@@ -529,7 +530,7 @@ function MatchCount({ count, pending, isEmpty }: { count: PeopleCount | undefine
               pending && "opacity-50",
             )}
           >
-            {count ? count.total.toLocaleString() : "—"}
+            {count ? formatNumber(count.total) : "—"}
           </p>
           {count && count.total > 0 && (
             <dl
@@ -547,7 +548,6 @@ function MatchCount({ count, pending, isEmpty }: { count: PeopleCount | undefine
   );
 }
 
-const COMPACT = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
 /** One estimated contact figure: compact, because three must share a rail a third of the width each. */
 function ContactStat({ icon, label, value }: { icon: string; label: string; value: number }) {
@@ -557,8 +557,8 @@ function ContactStat({ icon, label, value }: { icon: string; label: string; valu
         <Icon d={icon} size={11} className="flex-none" />
         {label}
       </dt>
-      <dd className="mt-0.5 text-note font-semibold tabular-nums text-u-text2" title={`~${value.toLocaleString()}`}>
-        ~{COMPACT.format(value)}
+      <dd className="mt-0.5 text-note font-semibold tabular-nums text-u-text2" title={`~${formatNumber(value)}`}>
+        ~{formatCompactNumber(value)}
       </dd>
     </div>
   );

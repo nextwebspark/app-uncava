@@ -1,4 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { showTranslations } from "../../../lib/language/languageStore";
+import { ENGLISH, languageOf } from "../../../lib/language/languages";
+import { formatNumber } from "../../../lib/format";
+import { amountOf, candidateSchema } from "./candidateForm";
 import {
   allowanceTotalOf,
   amountTyped,
@@ -126,5 +130,21 @@ describe("mobilityOf", () => {
   it("keeps a recorded no apart from nobody having asked", () => {
     expect(mobilityOf({ mobility: "none", mobilityNote: null })).toBe("Not open to relocating");
     expect(mobilityOf({ mobility: null, mobilityNote: null })).toBeNull();
+  });
+});
+
+describe("a figure in the reader's own marks", () => {
+  afterEach(() => showTranslations(ENGLISH, {}));
+
+  it("reads back what a German amount field shows, so an untouched form keeps its figures", () => {
+    showTranslations(languageOf("de")!, {});
+    expect(amountOf(420_000)).toBe("420.000");
+    expect(amountTyped(amountOf(420_000))).toBe(420_000);
+    expect(amountTyped(amountOf(1_234_567))).toBe(1_234_567);
+    expect(shareTyped("12,5%")).toBe(12.5);
+    expect(candidateSchema.shape.baseSalary.parse(amountOf(1_234_567))).toBe(1_234_567);
+    expect(candidateSchema.shape.bonus.parse("12,5%")).toBe(12.5);
+    expect(shareTyped(`${formatNumber(12.5)}%`)).toBe(12.5);
+    expect(shareTyped("12.5%")).toBe(12.5);
   });
 });

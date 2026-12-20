@@ -13,6 +13,7 @@ import type { PictureShape, SignatureFields, SignatureLayout, SignatureSources }
 import { customBodyFor, drawsLogo, drawsPhoto, LAYOUT_DETAILS, payloadOf, type SignatureDraft } from "../lib/signatureDraft";
 import { SignaturePreviewFrame } from "./SignaturePreviewFrame";
 import { signaturesWording } from "../wording";
+import { formatNumber } from "../../../lib/language/format";
 
 /** How long typing settles before the server draws the preview again. */
 const PREVIEW_DELAY_MS = 350;
@@ -113,7 +114,7 @@ export function SignatureEditor({
   const customBodyTooLong = words.length > CUSTOM_BODY_MAX_LENGTH;
   const customBodyError =
     fieldErrors.customBody || (customBodyTooLong ? signaturesWording.text("signatureEditor.keepItToCharacters", {
-      customBodyMaxLength: CUSTOM_BODY_MAX_LENGTH.toLocaleString(),
+      customBodyMaxLength: formatNumber(CUSTOM_BODY_MAX_LENGTH),
     }) : "");
 
   const editFreely = useMutation({
@@ -227,7 +228,7 @@ export function SignatureEditor({
             <span aria-live="polite">
               {customBodyError && (
                 <span className="mt-1.5 block font-mono text-meta text-u-offlimits">
-                  {customBodyError} ({draft.customBody.length.toLocaleString()} now).
+                  {customBodyError} ({formatNumber(draft.customBody.length)} now).
                 </span>
               )}
             </span>
@@ -313,7 +314,7 @@ export function SignatureEditor({
               <span aria-live="polite">
                 {customBodyError && (
                   <span className="mt-1.5 block font-mono text-meta text-u-offlimits">
-                    {customBodyError} ({draft.extras.length.toLocaleString()} now).
+                    {customBodyError} ({formatNumber(draft.extras.length)} now).
                   </span>
                 )}
               </span>

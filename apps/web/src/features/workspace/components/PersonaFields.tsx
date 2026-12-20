@@ -7,6 +7,7 @@ import { useCountries } from "../../../lib/countries";
 import { industryDisplayName } from "../../../lib/format";
 import * as companiesApi from "../../strategy/api/companiesApi";
 import type { HiringPersona } from "../api/types";
+import { compareWords } from "../../../lib/language/format";
 
 /** Mirrors the `@Size` caps on both persona update requests. */
 const MAX_LIST_ITEMS = 20;
@@ -114,7 +115,7 @@ function useSectorOptions(): ComboboxOption[] | undefined {
       ...groups.map((group) => group.name),
     ];
     return [...new Set(labels)]
-      .sort((first, second) => first.localeCompare(second))
+      .sort((first, second) => compareWords(first, second))
       .map((label) => ({ value: label, label }));
   }, [groups]);
 }

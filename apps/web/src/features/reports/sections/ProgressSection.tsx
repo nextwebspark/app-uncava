@@ -11,6 +11,7 @@ import { Figure, ReportSection } from "../components/ReportSection";
 import { formatShortDate, percent } from "../lib/figures";
 import { type Projection, type ProjectionBasis, projectCoverage, type WeeklyPace, weeklyPace } from "../lib/projection";
 import { reportsWording } from "../wording";
+import { formatNumber, ONE_DECIMAL } from "../../../lib/language/format";
 
 type MomentumView = "weeks" | "days";
 
@@ -74,9 +75,9 @@ export function ProgressSection({
         <KpiTile
           tone="alarm"
           label="Recent pace"
-          value={projection.pace.toFixed(1)}
+          value={formatNumber(projection.pace, ONE_DECIMAL)}
           unit="/wk"
-          sub={projection.targetPace !== null ? `vs ${projection.targetPace.toFixed(1)}/wk needed` : "no target date set"}
+          sub={projection.targetPace !== null ? `vs ${formatNumber(projection.targetPace, ONE_DECIMAL)}/wk needed` : "no target date set"}
         />
         <KpiTile
           tone="alarm"
@@ -193,13 +194,13 @@ function CoverageNote({ basis, projection, complete }: { basis: ProjectionBasis;
   }
   return basis === "recent" ? (
     <>
-      Projected from the average pace of the <b>last 3 weeks</b> ({projection.pace.toFixed(1)}/wk). A slowdown
+      Projected from the average pace of the <b>last 3 weeks</b> ({formatNumber(projection.pace, ONE_DECIMAL)}/wk). A slowdown
       this recent would be masked by blending it with the faster early weeks — switch to “Full-mandate avg” to
       see how much difference that makes.
     </>
   ) : (
     <>
-      Projected from the <b>full-mandate average</b> ({projection.pace.toFixed(1)}/wk). This blends in the
+      Projected from the <b>full-mandate average</b> ({formatNumber(projection.pace, ONE_DECIMAL)}/wk). This blends in the
       early weeks and understates any recent slowdown. “Last 3 weeks” is the more honest basis for a live
       decision.
     </>
@@ -253,7 +254,7 @@ function ProgressFinding({
   if (target === null || projection.daysLate === null) {
     return (
       <>
-        {momentum}At <Figure>{projection.pace.toFixed(1)} companies/week</Figure>, the remaining{" "}
+        {momentum}At <Figure>{formatNumber(projection.pace, ONE_DECIMAL)} companies/week</Figure>, the remaining{" "}
         <Figure>{projection.remaining} companies</Figure> clear on{" "}
         <Figure>{formatShortDate(projection.projectedDate)}</Figure>. No target date is set on the mandate.
       </>
@@ -262,11 +263,11 @@ function ProgressFinding({
   if (projection.daysLate > 0) {
     return (
       <>
-        {momentum}At <Figure>{projection.pace.toFixed(1)} companies/week</Figure>
+        {momentum}At <Figure>{formatNumber(projection.pace, ONE_DECIMAL)} companies/week</Figure>
         {projection.targetPace !== null ? (
           <>
             {" "}
-            against the <Figure>{projection.targetPace.toFixed(1)}/week</Figure> originally needed
+            against the <Figure>{formatNumber(projection.targetPace, ONE_DECIMAL)}/week</Figure> originally needed
           </>
         ) : null}
         , the remaining <Figure>{projection.remaining} companies</Figure> won't clear until{" "}
@@ -277,7 +278,7 @@ function ProgressFinding({
   }
   return (
     <>
-      {momentum}At <Figure>{projection.pace.toFixed(1)} companies/week</Figure>, the remaining{" "}
+      {momentum}At <Figure>{formatNumber(projection.pace, ONE_DECIMAL)} companies/week</Figure>, the remaining{" "}
       <Figure>{projection.remaining} companies</Figure> clear on{" "}
       <Figure>{formatShortDate(projection.projectedDate)}</Figure>, inside the {target} target.
     </>

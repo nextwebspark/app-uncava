@@ -1,5 +1,6 @@
 import type { Project } from "../api/types";
 import { deadlineOf } from "./timeline";
+import { formatNumber, ONE_DECIMAL } from "../../../lib/language/format";
 
 export interface ProjectProgress {
   /** Universe companies with someone mapped, out of the universe; 0 when there is no universe yet. */
@@ -28,7 +29,7 @@ export function projectProgress(project: Project, today: Date = new Date()): Pro
     : null;
 
   const weeksOpen = Math.max(1, (midnight.getTime() - startOfDay(new Date(project.createdAt)).getTime()) / (7 * DAY_MS));
-  const weeklyVelocity = (project.mappedCandidates / weeksOpen).toFixed(1);
+  const weeklyVelocity = formatNumber(project.mappedCandidates / weeksOpen, ONE_DECIMAL);
 
   return { coveragePercent, daysRemaining, weeklyVelocity };
 }

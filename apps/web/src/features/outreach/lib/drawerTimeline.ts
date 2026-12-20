@@ -3,6 +3,7 @@ import { isContactNote } from "../../candidates/lib/noteKinds";
 import { recordingIdOfCall } from "./notetakerChip";
 import type { ConversationEvent } from "../api/conversationApi";
 import type { Meeting } from "../api/meetingApi";
+import { compareCodes } from "../../../lib/language/format";
 
 /** The kinds the timeline narrows to; none chosen shows them all. */
 export type TimelineKind = "email" | "calls" | "linkedin" | "whatsapp" | "meetings";
@@ -42,7 +43,7 @@ export function linesOf(events: readonly ConversationEvent[], past: PastCallNote
     if (recordedNote) pairedNoteIds.add(recordedNote.id);
     const loggedNotes = [...notesById.values()]
       .filter((note) => isAbout(note, meeting) && note.id !== recordedNote?.id)
-      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+      .sort((a, b) => compareCodes(a.createdAt, b.createdAt));
     loggedNotes.forEach((note) => pairedNoteIds.add(note.id));
     return { key: `call:${meeting.id}`, at: meeting.startsAt, kind: "call", meeting, recordedNote, loggedNotes };
   });

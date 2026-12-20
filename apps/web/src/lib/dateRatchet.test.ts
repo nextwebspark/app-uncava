@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 /**
  * Every date and time reads in the person's own zone and formats (Settings → General, Settings → Profile), which only
  * `lib/datetime` knows. A browser formatter elsewhere reads the computer's zone and its own shapes, so none is allowed
- * outside it; a new shape belongs in `lib/datetime/format.ts`.
+ * outside it (and `lib/language/format.ts`, which names the months and weekdays); a new shape belongs in
+ * `lib/datetime/format.ts`.
  */
 const FORBIDDEN = [
   /\.toLocaleDateString\(/,
@@ -15,7 +16,7 @@ const FORBIDDEN = [
 ];
 
 const sources = import.meta.glob<string>(
-  ["../**/*.{ts,tsx}", "!../**/*.test.{ts,tsx}", "!../lib/datetime/**", "!../test/**"],
+  ["../**/*.{ts,tsx}", "!../**/*.test.{ts,tsx}", "!../lib/datetime/**", "!../lib/language/format.ts", "!../test/**"],
   { query: "?raw", import: "default", eager: true },
 );
 

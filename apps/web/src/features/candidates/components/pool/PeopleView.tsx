@@ -42,6 +42,7 @@ import { useConsentTracking } from "../../lib/useConsentTracking";
 import { useDataProtection } from "../../lib/useDataProtection";
 import { withoutConsentOf } from "../../lib/consentStanding";
 import { candidatesWording } from "../../wording";
+import { formatNumber } from "../../../../lib/language/format";
 
 const POOL_LAYOUT_COLUMNS = layoutColumnsOf(poolColumnsFor(new Map(), new Map()));
 const HIDEABLE_POOL_COLUMNS = hideableColumnsOf(poolColumnsFor(new Map(), new Map()));
@@ -189,7 +190,7 @@ export function PeopleView({
           <GridFilterButton
             filters={columnFilters}
             resultLabel={
-              page.data ? `${page.data.totalCount.toLocaleString()} of ${page.data.poolSize.toLocaleString()} people` : undefined
+              page.data ? `${formatNumber(page.data.totalCount)} of ${formatNumber(page.data.poolSize)} people` : undefined
             }
           />
         }

@@ -2,6 +2,7 @@ import { isLinkedInProfileUrl } from "../../../lib/linkedinUrls";
 import { formatInstantDate, formatInstantDateTime } from "../../../lib/datetime";
 import type { RetentionErased, SuppressionKind, SuppressionReason } from "../api/dataRetentionApi";
 import { settingsWording } from "../wording";
+import { formatList, formatNumber } from "../../../lib/language/format";
 
 /**
  * Settings → Data & retention's words (`Settings.dc.html`, `data`), worked out from the period alone so every
@@ -104,8 +105,7 @@ export function peopleCount(count: number): string {
 
 /** "Dina and Karim"; "Dina, Karim and Rami". */
 export function namesSentence(names: readonly string[]): string {
-  if (names.length <= 2) return names.join(" and ");
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  return formatList(names);
 }
 
 export function deleteTitle(count: number): string {
@@ -204,7 +204,7 @@ export function exportSizeLabel(bytes: number): string {
     size /= 1024;
     unit += 1;
   }
-  return `${size >= 10 || unit === 0 ? Math.max(1, Math.round(size)) : Number(size.toFixed(1))} ${units[unit]}`;
+  return `${size >= 10 || unit === 0 ? Math.max(1, Math.round(size)) : formatNumber(size, { maximumFractionDigits: 1 })} ${units[unit]}`;
 }
 
 /** "5 Oct 2026, 14:09" in the viewer's zone and formats. */

@@ -16,6 +16,7 @@ import { CoverageDonut, type DonutSegment } from "./CoverageDonut";
 import { ReportCard } from "./ReportCard";
 import { CoverageCompanyDrawer, ResearcherDrawer } from "./TeamDrawers";
 import { reportsWording } from "../wording";
+import { compareWords, formatAgo, formatDaysAgo, formatNumber, ONE_DECIMAL, sentenceCase } from "../../../lib/language/format";
 
 // The mock's four researcher hues first, then the categorical ramp; the palette has no ninth.
 const SERIES = [
@@ -137,7 +138,7 @@ function TeamBody({
   return (
     <>
       <div className="mt-[18px] grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <TeamKpi label="Recent pace" value={`${kpis.rangePerWeek.toFixed(1)}/wk`} sub={`vs ${kpis.mandatePerWeek.toFixed(1)}/wk across the mandate`} />
+        <TeamKpi label="Recent pace" value={`${formatNumber(kpis.rangePerWeek, ONE_DECIMAL)}/wk`} sub={`vs ${formatNumber(kpis.mandatePerWeek, ONE_DECIMAL)}/wk across the mandate`} />
         <TeamKpi
           label="Companies covered"
           value={`${kpis.coveredCompanies} / ${kpis.targetCompanies}`}
@@ -145,7 +146,7 @@ function TeamBody({
         />
         <TeamKpi
           label="Last new executive"
-          value={lastGap === null ? "—" : lastGap === 0 ? "Today" : `${lastGap}d ago`}
+          value={lastGap === null ? "—" : lastGap === 0 ? sentenceCase(formatDaysAgo(0)) : formatAgo(lastGap, "day", "narrow")}
           sub={kpis.lastAddedBy ? `${kpis.lastAddedBy} filed last` : "no executive mapped yet"}
         />
         <TeamKpi
@@ -262,7 +263,7 @@ function ResearcherTable({
                 />
               </span>
             </span>
-            <span className="font-u-num text-xs font-medium text-u-text2">{row.perDay.toFixed(1)}/day</span>
+            <span className="font-u-num text-xs font-medium text-u-text2">{formatNumber(row.perDay, ONE_DECIMAL)}/day</span>
             <QualityBadge researcher={row} />
             <span className="text-right font-u-num text-[12.5px] font-bold">{row.sharePct}%</span>
           </button>
@@ -347,7 +348,7 @@ function seriesByResearcher(team: TeamPerformance): Map<string, { fill: string; 
   const covered = team.coverage.map((share) => share.userId);
   const rest = team.researchers
     .filter((row) => !covered.includes(row.userId))
-    .sort((left, right) => left.name.localeCompare(right.name))
+    .sort((left, right) => compareWords(left.name, right.name))
     .map((row) => row.userId);
   return new Map([...covered, ...rest].map((userId, index) => [userId, SERIES[index] ?? TAIL]));
 }

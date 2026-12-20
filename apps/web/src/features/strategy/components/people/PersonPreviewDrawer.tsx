@@ -29,6 +29,7 @@ import { PERSON_FILING_STAGES } from "../../../triage/lib/triageStages";
 import type { PersonDetails, PersonResult } from "../../api/types";
 import { PersonLinks } from "./PersonLinks";
 import { strategyWording } from "../../wording";
+import { formatList } from "../../../../lib/language/format";
 
 /**
  * A search hit read in the candidate drawer's own shape, from the page already bought, so opening it
@@ -287,7 +288,7 @@ function availabilityLine(details: PersonDetails | null): string | null {
     flags.phone && "a phone number",
   ].filter((kind): kind is string => Boolean(kind));
   if (held.length === 0) return null;
-  const listed = held.length === 1 ? held[0] : `${held.slice(0, -1).join(", ")} and ${held.at(-1)}`;
+  const listed = formatList(held);
   return `ContactOut has ${listed} for this person.`;
 }
 

@@ -4,6 +4,7 @@ import { statusLabelOf } from "./pipelineStatus";
 import { dayKeyOf, formatDate, formatInstantTime, formatShortDate, formatWeekdayDateTime } from "../../../lib/datetime";
 import { noteOutcomeOf, outcomeLabel } from "./noteOutcomes";
 import { consentAnswerPhraseOf } from "./consentChoice";
+import { formatList } from "../../../lib/language/format";
 
 /**
  * A person's history as sentences: what the actor did, and a second line of detail. Worded as the
@@ -79,8 +80,7 @@ function callFieldsOf(keys: string | undefined): string {
     .split(",")
     .filter(Boolean)
     .map((key) => CALL_FIELDS[key] ?? key);
-  if (labels.length <= 1) return labels[0] ?? "the record";
-  return `${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}`;
+  return labels.length === 0 ? "the record" : formatList(labels);
 }
 
 export const NOTE_VERBS: Record<string, string> = {

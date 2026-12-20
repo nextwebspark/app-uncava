@@ -21,6 +21,7 @@ export const DATE_FORMAT_PATTERNS: Record<DateFormatStyle, string> = {
   DD_MMM_YYYY: "DD MMM YYYY",
   MMM_D_YYYY: "MMM D, YYYY",
   DD_MM_YYYY: "DD/MM/YYYY",
+  DD_MM_YYYY_DOT: "DD.MM.YYYY",
   MM_DD_YYYY: "MM/DD/YYYY",
   YYYY_MM_DD: "YYYY-MM-DD",
 };

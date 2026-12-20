@@ -4,6 +4,7 @@ import { cn } from "../../../lib/cn";
 import { useComboboxList } from "../../../lib/useComboboxList";
 import { focusFieldWithin } from "../../../lib/focusFieldWithin";
 import { SelectionPill } from "../../../components/ui/SelectionPill";
+import { formatNumber } from "../../../lib/language/format";
 
 interface ComboboxOption {
   value: string;
@@ -140,7 +141,7 @@ export function TagCombobox({
               </span>
               {option.count !== undefined && (
                 <span className="ms-auto flex-none font-sans text-[11px] text-u-text3">
-                  {option.count.toLocaleString()}
+                  {formatNumber(option.count)}
                 </span>
               )}
             </li>

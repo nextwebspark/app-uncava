@@ -40,6 +40,7 @@ import { createVariableChips, replaceRangeInEditor, replaceVariableInEditor } fr
 import type { MailboxConnect } from "../lib/useMailboxConnect";
 import { formatClock, getDateTimePreferences } from "../../../lib/datetime";
 import { outreachWording } from "../wording";
+import { formatNumber } from "../../../lib/language/format";
 
 /** As far ahead as the server takes a scheduled email. */
 const SCHEDULE_HORIZON_DAYS = 60;
@@ -570,7 +571,7 @@ function OpenComposer({
               {isTooLong && (
                 <p role="alert" className="mb-1.5 text-meta text-u-offlimits">
                   {outreachWording.text("replyComposer.tooLongToSendShorten", {
-                    bodyMaxLength: BODY_MAX_LENGTH.toLocaleString("en-GB"),
+                    bodyMaxLength: formatNumber(BODY_MAX_LENGTH),
                   })}
                 </p>
               )}

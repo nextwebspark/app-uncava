@@ -1,6 +1,7 @@
 import type { ApiKeyScope } from "../../settings/api/types";
 import type { ClientIdentity, ConsentContext } from "../api/types";
 import { connectAppWording } from "../wording";
+import { formatList } from "../../../lib/language/format";
 
 /** What each scope reads, in the API's order; the last two are personal data and say so. */
 export const CONSENT_SCOPES: readonly { scope: ApiKeyScope; label: string; note: string; personalData: boolean }[] = [
@@ -94,8 +95,7 @@ export function consentOutcomeOf(
 export function grantedSummary(scopes: readonly ApiKeyScope[]): string {
   const labels = CONSENT_SCOPES.filter(({ scope }) => scopes.includes(scope)).map(({ label }) => label.toLowerCase());
   if (labels.length === 0) return "nothing";
-  if (labels.length === 1) return labels[0];
-  return `${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}`;
+  return formatList(labels);
 }
 
 /** The one line under the app's name that says how Uncava knows it. */

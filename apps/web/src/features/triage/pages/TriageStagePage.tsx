@@ -56,7 +56,7 @@ import { TASKS_KEY_PREFIX } from "../../tasks/api/tasksApi";
 import * as exportApi from "../api/exportApi";
 import * as sourcingApi from "../../sourcing/api/sourcingApi";
 import { FindExecutivesPanel } from "../../sourcing/components/FindExecutivesPanel";
-import { formatRelativeTime } from "../../../lib/format";
+import { formatRelativeTime, isActiveNow } from "../../../lib/format";
 import type { SourcingRun } from "../../sourcing/api/sourcingApi";
 import { companiesOf, peopleOf } from "../../sourcing/lib/sourcingSummary";
 import { useSourcingRun } from "../../sourcing/lib/useSourcingRun";
@@ -1689,6 +1689,7 @@ function lastSearchSummary(run: SourcingRun): string {
   if (run.status === "QUEUED" || run.status === "RUNNING") {
     return `Searching ${companiesOf(run.companiesTotal)} · ${run.companiesDone} done`;
   }
-  const when = formatRelativeTime(run.finishedAt ?? run.requestedAt);
-  return `${companiesOf(run.companiesTotal)} · ${peopleOf(run.suggested)} found · ${when === "active now" ? "just now" : when}`;
+  const at = run.finishedAt ?? run.requestedAt;
+  const when = isActiveNow(at) ? "just now" : formatRelativeTime(at);
+  return `${companiesOf(run.companiesTotal)} · ${peopleOf(run.suggested)} found · ${when}`;
 }

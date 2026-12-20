@@ -304,7 +304,7 @@ export function billingBannerOf(billing: Billing, isAdmin: boolean): BillingBann
 /** Fils → "AED 499", or "AED 499.50" where there are fils to show. */
 export function formatAed(fils: number): string {
   const dirhams = fils / 100;
-  return `AED ${dirhams.toLocaleString("en-GB", {
+  return `AED ${formatNumber(dirhams, {
     minimumFractionDigits: Number.isInteger(dirhams) ? 0 : 2,
     maximumFractionDigits: 2,
   })}`;

@@ -1,6 +1,6 @@
 import { DetailGrid, DetailTile, DrawerSection } from "../../../components/ui/DetailList";
 import { ExpandableText } from "../../../components/ui/ExpandableText";
-import { formatMoney } from "../../../lib/format";
+import { formatMoney, formatOptionalNumber } from "../../../lib/format";
 import { companiesWording } from "../wording";
 
 /**
@@ -40,7 +40,7 @@ export function CompanyFactsSections({
       <DrawerSection title="Scale snapshot">
         <DetailGrid>
           <DetailTile label="Revenue" value={formatMoney(company.annualRevenue)} />
-          <DetailTile label="Employees" value={company.numEmployees?.toLocaleString() ?? null} />
+          <DetailTile label="Employees" value={formatOptionalNumber(company.numEmployees)} />
           <DetailTile label="Founded" value={company.foundedYear?.toString() ?? null} />
           <DetailTile label="Sector" value={company.industry} />
         </DetailGrid>

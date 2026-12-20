@@ -2,6 +2,7 @@ import { formatDate, formatInstantDateTime, formatInstantTime } from "../../../l
 import { noteWordsOf } from "../../tasks/lib/linkedNote";
 import type { NotificationResponse } from "../api/types";
 import { dayKeyOf } from "../../../lib/datetime";
+import { formatList } from "../../../lib/language/format";
 
 export interface SentencePart {
   text: string;
@@ -163,8 +164,7 @@ export function namesLine(names: readonly string[], count: number): string {
   const named = names.slice(0, 2);
   if (named.length === 0) return "";
   const others = Math.max(0, count - named.length);
-  if (others === 0) return named.length === 1 ? named[0] : `${named[0]} and ${named[1]}`;
-  return `${named.join(", ")} and ${others} ${others === 1 ? "other" : "others"}`;
+  return formatList(others === 0 ? named : [...named, `${others} ${others === 1 ? "other" : "others"}`]);
 }
 
 function actorNameOf(notification: NotificationResponse): string {

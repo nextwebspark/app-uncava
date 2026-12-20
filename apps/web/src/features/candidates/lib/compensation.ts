@@ -6,6 +6,7 @@ import type {
   LongTermIncentiveType,
 } from "../api/types";
 import { candidateMobilityLabel } from "./candidateVocabulary";
+import { plainFigure } from "../../../lib/language/format";
 
 /** One element of a package: a stored figure and its share of the total, for the composition bar. */
 export interface PackagePart {
@@ -43,7 +44,7 @@ export function packageOf(
 /** "420,000" as typed, or "" — what an amount field holds, back as the number it means. */
 export function amountTyped(value: string | undefined): number | null {
   if (!value) return null;
-  const figure = Number(value.replace(/[,\s]/g, ""));
+  const figure = Number(plainFigure(value));
   return Number.isFinite(figure) && figure >= 0 ? figure : null;
 }
 

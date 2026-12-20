@@ -1,7 +1,13 @@
 import { useSyncExternalStore } from "react";
 
 /** The date shapes on offer — the API's `DateFormatStyle`. */
-export type DateFormatStyle = "DD_MMM_YYYY" | "MMM_D_YYYY" | "DD_MM_YYYY" | "MM_DD_YYYY" | "YYYY_MM_DD";
+export type DateFormatStyle =
+  | "DD_MMM_YYYY"
+  | "MMM_D_YYYY"
+  | "DD_MM_YYYY"
+  | "DD_MM_YYYY_DOT"
+  | "MM_DD_YYYY"
+  | "YYYY_MM_DD";
 
 /** The two clocks — the API's `TimeFormatStyle`. */
 export type TimeFormatStyle = "H24" | "H12";
@@ -10,6 +16,7 @@ export const DATE_FORMATS: readonly DateFormatStyle[] = [
   "DD_MMM_YYYY",
   "MMM_D_YYYY",
   "DD_MM_YYYY",
+  "DD_MM_YYYY_DOT",
   "MM_DD_YYYY",
   "YYYY_MM_DD",
 ];

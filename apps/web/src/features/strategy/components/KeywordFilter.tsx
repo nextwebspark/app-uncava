@@ -5,6 +5,7 @@ import { useDebouncedValue } from "../../../lib/useComboboxList";
 import { FilterCheckRow } from "../../../components/ui/FilterCheckRow";
 import { TagCombobox } from "./TagCombobox";
 import { strategyWording } from "../wording";
+import { compareWords } from "../../../lib/language/format";
 
 const LIST_ID = "keyword-suggestions";
 /** Mirrors the server's `keywordMinQueryLength`. */
@@ -41,7 +42,7 @@ export function KeywordFilter({
   const offered = isSearchable
     ? (data?.keywords ?? [])
         .filter((keyword) => !taken.has(keyword.value))
-        .sort((first, second) => first.label.localeCompare(second.label))
+        .sort((first, second) => compareWords(first.label, second.label))
     : [];
 
   const toggleIncludingKeywords = () => {

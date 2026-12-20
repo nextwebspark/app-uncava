@@ -31,6 +31,8 @@ class DateTimeFormatsTest {
                 .isEqualTo("Dec 4, 2026, 5:30 AM");
         assertThat(formatsOf(newYork, DateFormatStyle.DD_MM_YYYY, TimeFormatStyle.H24).date(MOMENT))
                 .isEqualTo("04/12/2026");
+        assertThat(formatsOf(newYork, DateFormatStyle.DD_MM_YYYY_DOT, TimeFormatStyle.H24).date(MOMENT))
+                .isEqualTo("04.12.2026");
         assertThat(formatsOf(newYork, DateFormatStyle.MM_DD_YYYY, TimeFormatStyle.H24).date(MOMENT))
                 .isEqualTo("12/04/2026");
         assertThat(formatsOf(newYork, DateFormatStyle.YYYY_MM_DD, TimeFormatStyle.H24).date(MOMENT))

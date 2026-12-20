@@ -1,6 +1,7 @@
 import { cn } from "../../../lib/cn";
 import type { ChartResult, ChartType } from "../api/types";
 import { dashboardsWording } from "../wording";
+import { formatCompactNumber, formatNumber } from "../../../lib/language/format";
 
 const HUES = [
   "var(--color-u-chart-1)",
@@ -17,12 +18,10 @@ const hue = (index: number) => HUES[index % HUES.length];
 /** Labels repeat — two positions with one title, a week-ending date a year apart — so a key needs the place too. */
 const keyOf = (label: string, index: number) => `${index}:${label}`;
 
-const plain = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
-const compact = new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 });
 
 /** A figure as a chart states it: compact past ten thousand, so a package reads "1.2M", not seven digits. */
 export function formatFigure(value: number, unit = ""): string {
-  const figure = Math.abs(value) >= 10_000 ? compact.format(value) : plain.format(value);
+  const figure = Math.abs(value) >= 10_000 ? formatCompactNumber(value) : formatNumber(value, { maximumFractionDigits: 1 });
   return unit ? `${figure} ${unit}` : figure;
 }
 

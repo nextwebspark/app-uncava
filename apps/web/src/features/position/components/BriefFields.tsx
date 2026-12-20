@@ -1,6 +1,7 @@
 import { useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
+import { formatNumber } from "../../../lib/language/format";
 
 /**
  * The brief's field kit, in the UNCAVA palette (`u-*` tokens only). The screen draws a field as a
@@ -345,7 +346,7 @@ export function FigureInput({
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "max" | "size">) {
   // While a decimal is being typed the text runs ahead of the number: "7." is 7 until the next digit lands.
   const [typing, setTyping] = useState<string | null>(null);
-  const shown = typing ?? (value === null ? "" : grouped ? value.toLocaleString("en-GB") : String(value));
+  const shown = typing ?? (value === null ? "" : grouped ? formatNumber(value) : String(value));
   return (
     <input
       {...rest}

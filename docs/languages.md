@@ -63,6 +63,20 @@ given no number) gives way to the English.
 `module.rich(key, values, tags)` draws a text whose words wrap markup (`Reach <b>{name}</b> today.`) through the
 functions it is given, so a sentence split by a link or a bold name moves into the catalogue whole.
 
+## Numbers, dates and sort order
+
+`apps/web/src/lib/language/format.ts` is the one place a locale is named (`hardCodedLocale.test.ts` refuses one
+anywhere else, and a bare `toLocaleString()` or `localeCompare`). Numbers, compact figures, dollars, lists, "5 minutes
+ago", month and weekday names and alphabetical order follow the reader's language, through `Intl` and the manifest's
+format locale. English keeps its long-standing shapes ("Sep", "24m ago", "$1.2B"); compact figures read "1.2K", "1.2M"
+in English. A month-named date takes the language's own order and marks ("04. Dez. 2026", "04 déc. 2026"); a date of
+digits only follows the person's date format, which since V290 includes the dotted 04.12.2026. Keys, ids and ISO dates
+sort by `compareCodes`, the same in every language. A field that shows a `formatNumber` figure reads what is typed back
+through `plainFigure`, so a German "420.000" stays 420000. A format runs when drawn, never at import, which is before the
+reader's language is known. The platform console stays in English, its figures too; the server's dates take the
+language in L3; and English words around a figure ("filed just now", the inbox's "3h", "2D") move with the rest of the
+text in L2.
+
 ## Translations
 
 English ships compiled in, as before. A translation lives beside it, one file per language and surface, key →

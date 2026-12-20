@@ -1,6 +1,7 @@
 import { statusLabelOf } from "../../candidates/lib/pipelineStatus";
 import type { ProjectActivityEntry } from "../api/types";
 import { formatDate } from "../../../lib/datetime";
+import { formatAgo, formatDaysAgo, formatJustNow, sentenceCase } from "../../../lib/language/format";
 
 /** One line of the side panel's Recent activity: a run of the same act by the same person, merged. */
 export interface ActivityLine {
@@ -192,12 +193,12 @@ export function formatActivityTime(isoInstant: string, now: Date = new Date()): 
   if (Number.isNaN(elapsedMs)) return "—";
 
   const minutes = Math.floor(elapsedMs / 60_000);
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return minutes === 1 ? "1 minute ago" : `${minutes} minutes ago`;
+  if (minutes < 1) return formatJustNow("just now");
+  if (minutes < 60) return formatAgo(minutes, "minute");
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
+  if (hours < 24) return formatAgo(hours, "hour");
   const days = Math.floor(hours / 24);
-  if (days === 1) return "Yesterday";
-  if (days < 7) return `${days} days ago`;
+  if (days === 1) return sentenceCase(formatDaysAgo(1));
+  if (days < 7) return formatAgo(days, "day");
   return formatDate(at);
 }

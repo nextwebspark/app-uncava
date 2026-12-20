@@ -1,4 +1,5 @@
 import type { PersonDocument, PersonDocumentCategory } from "../api/types";
+import { compareCodes, formatNumber } from "../../../lib/language/format";
 
 export const MAX_DOCUMENT_BYTES = 20 * 1024 * 1024;
 
@@ -60,7 +61,7 @@ export function pdfFileNameOf(fileName: string): string {
 }
 
 export function formatBytes(bytes: number): string {
-  if (bytes >= 1024 * 1024) return `${Number((bytes / (1024 * 1024)).toFixed(1))} MB`;
+  if (bytes >= 1024 * 1024) return `${formatNumber(bytes / (1024 * 1024), { maximumFractionDigits: 1 })} MB`;
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
@@ -95,6 +96,6 @@ export function groupDocuments(
     category,
     documents: documents
       .filter((document) => document.category === category.value)
-      .sort((a, b) => Number(b.primaryCv) - Number(a.primaryCv) || latest(b).localeCompare(latest(a))),
+      .sort((a, b) => Number(b.primaryCv) - Number(a.primaryCv) || compareCodes(latest(b), latest(a))),
   })).filter((group) => group.documents.length > 0);
 }

@@ -104,10 +104,10 @@ function sortedRows(rows: readonly RankedRow[], sort: GridSort<RankingSortField>
 }
 
 function matches(row: RankedRow, query: string): boolean {
-  const needle = query.trim().toLocaleLowerCase();
+  const needle = query.trim().toLowerCase();
   if (!needle) return true;
   const { fullName, title, companyName } = row.candidate;
-  return [fullName, title, companyName].some((value) => value?.toLocaleLowerCase().includes(needle));
+  return [fullName, title, companyName].some((value) => value?.toLowerCase().includes(needle));
 }
 
 /**

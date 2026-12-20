@@ -5,6 +5,14 @@ import {
   formatInstantDateTime,
   formatInstantTime,
 } from "./datetime";
+import {
+  formatAgo,
+  formatDaysAgo,
+  formatDollars,
+  formatJustNow,
+  formatList,
+  formatNumber,
+} from "./language/format";
 
 /** Tiny display helpers shared across features — the roster, drawers and tables all speak these. */
 
@@ -66,9 +74,11 @@ export function describeDue(
   return { label: formatInstantDateTime(due) ?? "", tone: "plain" };
 }
 
-/** 450000 → "450,000". The money shape a package reads in, where the exact figure is the point. */
-export function formatNumber(value: number): string {
-  return value.toLocaleString("en-GB");
+export { formatCompactNumber, formatNumber } from "./language/format";
+
+/** A figure that may be unknown: null stays null, so a cell shows its own blank. */
+export function formatOptionalNumber(value: number | null | undefined): string | null {
+  return value === null || value === undefined ? null : formatNumber(value);
 }
 
 /** "Sara Al-Mansour" → "SA". */
@@ -78,6 +88,14 @@ export function initials(fullName: string): string {
   const first = parts[0][0];
   const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
   return (first + last).toUpperCase();
+}
+
+const ACTIVE_NOW_MINUTES = 5;
+
+/** Whether {@link formatRelativeTime} calls this instant "active now", so a caller can phrase that moment itself. */
+export function isActiveNow(isoInstant: string, now: number = Date.now()): boolean {
+  const elapsedMs = now - new Date(isoInstant).getTime();
+  return !Number.isNaN(elapsedMs) && elapsedMs < ACTIVE_NOW_MINUTES * 60_000;
 }
 
 /**
@@ -91,34 +109,33 @@ export function formatRelativeTime(isoInstant: string): string {
   if (Number.isNaN(elapsedMs)) return "—";
 
   const minutes = Math.floor(elapsedMs / 60_000);
-  if (minutes < 5) return "active now";
-  if (minutes < 60) return `${minutes} minutes ago`;
+  if (minutes < ACTIVE_NOW_MINUTES) return formatJustNow("active now");
+  if (minutes < 60) return formatAgo(minutes, "minute");
 
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
+  if (hours < 24) return formatAgo(hours, "hour");
 
-  const days = Math.floor(hours / 24);
-  return days === 1 ? "1 day ago" : `${days} days ago`;
+  return formatAgo(Math.floor(hours / 24), "day");
 }
 
 /** An instant → "just now" / "5 minutes ago" / "yesterday", for a key's or an AI app's last use. */
 export function formatTimeAgo(isoInstant: string, now: Date = new Date()): string {
   const minutes = Math.floor((now.getTime() - new Date(isoInstant).getTime()) / 60_000);
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return minutes === 1 ? "1 minute ago" : `${minutes} minutes ago`;
+  if (minutes < 1) return formatJustNow("just now");
+  if (minutes < 60) return formatAgo(minutes, "minute");
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
+  if (hours < 24) return formatAgo(hours, "hour");
   const days = Math.floor(hours / 24);
-  return days === 1 ? "yesterday" : `${days} days ago`;
+  return days === 1 ? formatDaysAgo(1) : formatAgo(days, "day");
 }
 
 /** {@link formatTimeAgo} for a chip: "24m ago", "3h ago", "2d ago". */
 export function formatTimeAgoShort(isoInstant: string, now: Date = new Date()): string {
   const minutes = Math.max(1, Math.floor((now.getTime() - new Date(isoInstant).getTime()) / 60_000));
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 60) return formatAgo(minutes, "minute", "narrow");
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.floor(hours / 24)}d ago`;
+  if (hours < 24) return formatAgo(hours, "hour", "narrow");
+  return formatAgo(Math.floor(hours / 24), "day", "narrow");
 }
 
 /**
@@ -127,10 +144,7 @@ export function formatTimeAgoShort(isoInstant: string, now: Date = new Date()): 
  * "1200000000" under Companies is the same fact told twice.
  */
 export function formatMoney(amount: number | null): string {
-  if (amount === null) return "—";
-  if (amount >= 1_000_000_000) return `$${trimAmount(amount / 1_000_000_000)}B`;
-  if (amount >= 1_000_000) return `$${trimAmount(amount / 1_000_000)}M`;
-  return `$${amount.toLocaleString()}`;
+  return amount === null ? "—" : formatDollars(amount);
 }
 
 /** An empty list is nothing to show, not an empty string in a cell that looks like a blank value. */
@@ -145,10 +159,5 @@ export function countOf(count: number, noun: string): string {
 
 /** "a", "a and b", "a, b and c". */
 export function joinNames(names: readonly string[]): string {
-  if (names.length < 2) return names.join("");
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
-
-function trimAmount(value: number): string {
-  return value >= 10 ? String(Math.round(value)) : value.toFixed(1).replace(/\.0$/, "");
+  return formatList(names);
 }

@@ -1,5 +1,6 @@
 import type { TeamMember } from "../../projects/api/types";
 import type { TaskPerson } from "../api/types";
+import { compareWords } from "../../../lib/language/format";
 
 /** Someone a task can be assigned to, or a note can mention: a staff seat on the position. */
 export interface TeammateOption {
@@ -16,7 +17,7 @@ export interface Viewer {
   avatarUrl: string | null;
 }
 
-const byName = (a: TeammateOption, b: TeammateOption) => a.fullName.localeCompare(b.fullName);
+const byName = (a: TeammateOption, b: TeammateOption) => compareWords(a.fullName, b.fullName);
 
 /**
  * The position's team as every picker lists it: me first, then the leads, then the researchers, each A–Z.

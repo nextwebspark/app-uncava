@@ -2,6 +2,7 @@ import type { SequenceStep } from "../../outreach/api/sequenceApi";
 import { tokenUsesIn } from "../../outreach/lib/sequenceTokens";
 import type { EmailTemplate } from "../api/emailTemplatesApi";
 import { emailTemplatesWording } from "../wording";
+import { formatNumber } from "../../../lib/language/format";
 
 /** A sequence email's own limit (`SequenceStepRequest`), half a template's. */
 export const STEP_BODY_LIMIT = 5000;
@@ -26,8 +27,8 @@ export function stepRefusalOf(template: EmailTemplate): string | null {
   const length = template.plainBody.trim().length;
   return length > STEP_BODY_LIMIT
     ? emailTemplatesWording.text("stepTemplates.charactersAsPlainTextA", {
-      length: length.toLocaleString(),
-      stepBodyLimit: STEP_BODY_LIMIT.toLocaleString(),
+      length: formatNumber(length),
+      stepBodyLimit: formatNumber(STEP_BODY_LIMIT),
     })
     : null;
 }

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { DataGridCheckFilter } from "./gridFilters";
+import { compareWords } from "./language/format";
 
 /** A closed-vocabulary column filter over rows the screen already holds in full. */
 export interface LocalGridFilterSpec<TRow, TValue extends string = string> {
@@ -55,7 +56,7 @@ export function useLocalGridFilters<TRow>(rows: readonly TRow[], specs: readonly
         .sort((a, b) =>
           spec.order
             ? rank(spec.order, a.value) - rank(spec.order, b.value)
-            : a.label.localeCompare(b.label, undefined, { sensitivity: "base" }),
+            : compareWords(a.label, b.label, { sensitivity: "base" }),
         );
       offered[spec.id] = {
         kind: "check",
