@@ -146,7 +146,7 @@ export function CandidateDetailsPane({
 
       <DetailBlock
         title={outreachWording.text("candidateDetailsPane.currentSequence")}
-        aside={run ? <span className="font-mono text-eyebrow text-u-text3">{RUN_STATES[run.status].label.toUpperCase()}</span> : null}
+        aside={run ? <span className="font-mono text-eyebrow uppercase text-u-text3">{RUN_STATES[run.status].label}</span> : null}
       >
         {run ? (
           <>

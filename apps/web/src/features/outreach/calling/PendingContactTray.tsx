@@ -120,10 +120,10 @@ function PendingCard({
             isWrong
               ? outreachWording.text("pendingContactTray.doneWithTheCallTo", { personName: card.personName })
               : isWhatsApp
-                ? outreachWording.text("pendingContactTray.notNowDontLogThe", { personName: card.personName })
+                ? outreachWording.text("pendingContactTray.notNowDontLogTheWhatsApp", { personName: card.personName })
                 : outreachWording.text("pendingContactTray.notNowDontLogTheCall", { personName: card.personName })
           }
-          title={isWrong ? undefined : outreachWording.text("common.notNow")}
+          title={isWrong ? undefined : outreachWording.text("callChangesDialog.notNow")}
           className={cn(
             "-my-0.5 flex-none rounded text-u-text3 hover:bg-u-raised hover:text-u-text focus-visible:outline-2 focus-visible:outline-u-accent",
             isWrong ? "px-1.5 py-0.5 text-note font-medium" : "p-1",
@@ -176,7 +176,7 @@ function PendingCard({
                 onClick={() => onWrite(null)}
                 className="px-1 py-1 text-note font-medium text-u-accent hover:underline"
               >
-                {outreachWording.text("common.addNote")}
+                {outreachWording.text("logContactRow.addNote")}
               </button>
             )}
           </div>
@@ -231,7 +231,13 @@ function useNewCardAnnouncement(cards: readonly PendingContact[]): string {
     const newest = cards[0];
     const isNew = newest !== undefined && !seen.current.has(newest.id);
     for (const card of cards) seen.current.add(card.id);
-    if (isNew) setAnnouncement(outreachWording.text("pendingContactTray.titleToLog", { title: titleOf(newest) }));
+    if (isNew) {
+      setAnnouncement(
+        newest.channel === "whatsapp"
+          ? outreachWording.text("pendingContactTray.whatsAppToLog", { personName: newest.personName })
+          : outreachWording.text("pendingContactTray.callToLog", { personName: newest.personName }),
+      );
+    }
   }, [cards]);
   return announcement;
 }

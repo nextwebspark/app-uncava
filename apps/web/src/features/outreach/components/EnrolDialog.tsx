@@ -34,7 +34,7 @@ import {
   zoneCityOf,
 } from "../lib/sendSchedule";
 import {
-  BOOKING_LINK_PLACEHOLDER,
+  bookingLinkPlaceholder,
   renderParts,
   tokenGapsIn,
   type RenderedPart,
@@ -1000,7 +1000,7 @@ function drawn(parts: RenderedPart[], firstName: string, trim?: "start" | "end")
 
 /** Until the sender's first Start makes their real link, the review says where it will go. */
 function withBookingLink(tokens: RecipientTokens, bookingLink: string | null): RecipientTokens {
-  return { ...tokens, bookingLink: tokens.bookingLink ?? bookingLink ?? BOOKING_LINK_PLACEHOLDER };
+  return { ...tokens, bookingLink: tokens.bookingLink ?? bookingLink ?? bookingLinkPlaceholder() };
 }
 
 function openerPlaceholderOf(email: ReviewedEmail): string | undefined {

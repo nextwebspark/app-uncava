@@ -37,8 +37,8 @@ const SECTIONS: { section: InterviewQuestionSection; title: string; short: strin
   },
   {
     section: "CLARIFY",
-    get title() { return outreachWording.text("interviewPlanDialog.clarify"); },
-    get short() { return outreachWording.text("interviewPlanDialog.clarify"); },
+    get title() { return outreachWording.text("common.clarify"); },
+    get short() { return outreachWording.text("interviewPlanDialog.clarifyShort"); },
   },
 ];
 
@@ -156,14 +156,14 @@ export function InterviewPlanDialog({
         open
         onClose={handleClose}
         title={outreachWording.text("interviewPlanDialog.interviewPlan")}
-        subtitle={plan ? `${firstName} · ${plan.title ?? outreachWording.text("common.call")} · ${meetingDayOf(plan.startsAt)}` : undefined}
+        subtitle={plan ? `${firstName} · ${plan.title ?? outreachWording.text("logContactRow.call")} · ${meetingDayOf(plan.startsAt)}` : undefined}
         closeButton
         className="md:w-[600px]"
         footer={
           failed ? (
             <>
               <Button variant="secondary" size="sm" onClick={onClose}>
-                {outreachWording.text("common.close")}
+                {outreachWording.text("callChangesDialog.close")}
               </Button>
               {codeOf(draftFailure) !== "VALIDATION_FAILED" && (
                 <Button
@@ -180,7 +180,7 @@ export function InterviewPlanDialog({
             </>
           ) : isReading ? (
             <Button variant="secondary" size="sm" onClick={onClose}>
-              {outreachWording.text("common.cancel")}
+              {outreachWording.text("sequenceEditorPage.cancel")}
             </Button>
           ) : (
             <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
@@ -362,7 +362,7 @@ function PlanBody({
             <div className="flex items-baseline gap-2 border-b border-u-border pb-1.5">
               <h3 className="type-heading">{title}</h3>
               <span className="ms-auto text-note text-u-text3">
-                {under.length === 0 ? outreachWording.text("common.none") : outreachWording.text("interviewPlanDialog.askingOfUnderCountToAsk", {
+                {under.length === 0 ? outreachWording.text("callChangesDialog.none") : outreachWording.text("interviewPlanDialog.askingOfUnderCountToAsk", {
                   asking,
                   underCount: under.length,
                 })}
@@ -428,7 +428,7 @@ function FitQuestions({
               {competency.name}
               <span className="font-mono text-meta font-normal text-u-text3">{competency.weight}%</span>
               {competency.evidenced && <span className="font-normal text-u-text3">
-                {outreachWording.text("interviewPlanDialog.alreadyInNotes")}
+                · {outreachWording.text("interviewPlanDialog.alreadyInNotes")}
               </span>}
             </p>
             {rows(under)}

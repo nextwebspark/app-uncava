@@ -1,4 +1,4 @@
-import type { LastCall, PersonNote, PersonNoteKind } from "../../candidates/api/types";
+import type { LastCall, PersonNote } from "../../candidates/api/types";
 import { actorOf, type ActivityActor } from "../../candidates/lib/activityPresentation";
 import { timelineLines } from "../../candidates/lib/candidateActivity";
 import { outcomeLabel } from "../../candidates/lib/noteOutcomes";
@@ -35,7 +35,7 @@ export const QUEUE_GROUPS: readonly { group: ConversationGroup; label: string; t
     get label() { return outreachWording.text("conversationVocabulary.needsReply"); },
     tone: "green",
   },
-  { group: "FOLLOW_UP", get label() { return outreachWording.text("common.followUps"); }, tone: "signal" },
+  { group: "FOLLOW_UP", get label() { return outreachWording.text("enrolDialog.followUps"); }, tone: "signal" },
   {
     group: "PREPARATION",
     get label() { return outreachWording.text("conversationVocabulary.beforeFirstEmail"); },
@@ -59,7 +59,7 @@ export function toneOfGroup(group: ConversationGroup | null): ConversationTone {
 export function queueTimeOf(row: ConversationRow, now: Date = new Date()): { text: string; isLate: boolean } {
   switch (row.group) {
     case "PREPARATION":
-      return { text: "PREP", isLate: false };
+      return { text: outreachWording.text("conversationVocabulary.prep"), isLate: false };
     case "FOLLOW_UP": {
       const due = row.action?.dueAt ? new Date(row.action.dueAt) : null;
       if (!due) return { text: sinceOf(row.latest?.at ?? row.lastActivityAt, now), isLate: false };
@@ -73,22 +73,28 @@ export function queueTimeOf(row: ConversationRow, now: Date = new Date()): { tex
   }
 }
 
+type SinceUnit = "now" | "minutes" | "hours" | "days";
+
+function sinceParts(isoInstant: string, now: Date): { unit: SinceUnit; count: number } {
+  const minutes = Math.floor((now.getTime() - new Date(isoInstant).getTime()) / 60_000);
+  if (minutes < 1) return { unit: "now", count: 0 };
+  if (minutes < 60) return { unit: "minutes", count: minutes };
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return { unit: "hours", count: hours };
+  return { unit: "days", count: Math.floor(hours / 24) };
+}
+
 /** "NOW", "12m", "3h", "2D" — the queue's short since. */
 export function sinceOf(isoInstant: string | null, now: Date = new Date()): string {
   if (!isoInstant) return "";
-  const minutes = Math.floor((now.getTime() - new Date(isoInstant).getTime()) / 60_000);
-  if (minutes < 1) return "NOW";
-  if (minutes < 60) return `${minutes}m`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h`;
-  return `${Math.floor(hours / 24)}D`;
+  return outreachWording.text("conversationVocabulary.sinceShort", sinceParts(isoInstant, now));
 }
 
 /** "11:00" for later today, "1D" once a day late, "07 OCT" further out. */
 function dueLabelOf(due: Date, now: Date): string {
   if (due.getTime() < now.getTime()) {
     const days = Math.floor((now.getTime() - due.getTime()) / 86_400_000);
-    return days < 1 ? clockOf(due) : `${days}D`;
+    return days < 1 ? clockOf(due) : outreachWording.text("conversationVocabulary.sinceShort", { unit: "days", count: days });
   }
   return sameDay(due, now) ? clockOf(due) : shortDateOf(due);
 }
@@ -99,10 +105,16 @@ export function dueChipOf(isoInstant: string | null, now: Date = new Date()): { 
   const due = new Date(isoInstant);
   if (due.getTime() < now.getTime()) {
     const days = Math.max(1, Math.floor((now.getTime() - due.getTime()) / 86_400_000));
-    return { text: outreachWording.text("conversationVocabulary.overdueDaysDays", { days }), isLate: true };
+    return { text: outreachWording.text("conversationVocabulary.overdueDays", { days }), isLate: true };
   }
-  const day = sameDay(due, now) ? "TODAY" : shortDateOf(due);
-  return { text: outreachWording.text("conversationVocabulary.dueDayClock", { day, clock: clockOf(due) }), isLate: false };
+  return {
+    text: outreachWording.text("conversationVocabulary.dueDayClock", {
+      today: sameDay(due, now) ? "yes" : "no",
+      day: shortDateOf(due),
+      clock: clockOf(due),
+    }),
+    isLate: false,
+  };
 }
 
 export interface EventCardFace {
@@ -112,14 +124,6 @@ export interface EventCardFace {
   context: string | null;
 }
 
-const NOTE_TITLES: Record<PersonNoteKind, string> = {
-  get general() { return outreachWording.text("common.note"); },
-  get call() { return outreachWording.text("conversationVocabulary.callNote"); },
-  get meeting() { return outreachWording.text("conversationVocabulary.meetingNote"); },
-  get email() { return outreachWording.text("conversationVocabulary.emailNote"); },
-  get linkedin() { return outreachWording.text("conversationVocabulary.linkedInNote"); },
-  get whatsapp() { return outreachWording.text("conversationVocabulary.whatsAppNote"); },
-};
 
 /** What a history card says about one event: its tag, its tone, its title and the line beneath, as the mockup draws them. */
 export function eventFaceOf(event: ConversationEvent, firstName: string, projectId: string): EventCardFace {
@@ -136,42 +140,42 @@ export function eventFaceOf(event: ConversationEvent, firstName: string, project
           : outreachWording.text("conversationVocabulary.oneOffEmail");
       if (message.direction === "INBOUND") {
         return message.kind === "BOUNCE"
-          ? { tag: "DELIVERY", tone: "red", title: outreachWording.text("conversationVocabulary.emailBounced"), context: null }
+          ? { tag: outreachWording.text("conversationVocabulary.tagDelivery"), tone: "red", title: outreachWording.text("conversationVocabulary.emailBounced"), context: null }
           : { tag: outreachWording.text("conversationVocabulary.syncedEmail"), tone: "green", title: outreachWording.text("conversationVocabulary.firstNameReplied", { firstName }), context: null };
       }
       if (message.status === "FAILED") {
         const reason = message.failReason ? STOP_NOTES[message.failReason] : null;
-        return { tag: "DELIVERY", tone: "red", title: outreachWording.text("conversationVocabulary.emailNotSent"), context: reason };
+        return { tag: outreachWording.text("conversationVocabulary.tagDelivery"), tone: "red", title: outreachWording.text("conversationVocabulary.emailNotSent"), context: reason };
       }
       if (message.status === "SCHEDULED") {
-        return { tag: "SCHEDULED", tone: "signal", title: message.subject ?? outreachWording.text("common.email"), context };
+        return { tag: outreachWording.text("conversationVocabulary.tagScheduled"), tone: "signal", title: message.subject ?? outreachWording.text("drawerOutreachTimeline.email"), context };
       }
-      return { tag: outreachWording.text("conversationVocabulary.sentEmail"), tone: "accent", title: message.subject ?? outreachWording.text("common.email"), context };
+      return { tag: outreachWording.text("conversationVocabulary.sentEmail"), tone: "accent", title: message.subject ?? outreachWording.text("drawerOutreachTimeline.email"), context };
     }
     case "NOTE": {
-      const author = event.note.authorName ?? outreachWording.text("conversationVocabulary.aTeammate");
       return {
         tag: outreachWording.text("conversationVocabulary.humanNote"),
         tone: "accent",
-        title: outreachWording.text("conversationVocabulary.noteTitlesAddedByAuthor", {
-          noteTitles: NOTE_TITLES[event.note.kind],
-          author,
+        title: outreachWording.text("conversationVocabulary.noteAddedBy", {
+          kind: event.note.kind,
+          named: event.note.authorName ? "yes" : "no",
+          author: event.note.authorName ?? "",
         }),
         context: outreachWording.text("conversationVocabulary.privateTeamNoteNotShared"),
       };
     }
     case "MEETING":
       return {
-        tag: "MEETING",
+        tag: outreachWording.text("conversationVocabulary.tagMeeting"),
         tone: "green",
-        title: event.meeting.title ?? outreachWording.text("common.meeting"),
+        title: event.meeting.title ?? outreachWording.text("logContactRow.meeting"),
         context: event.meeting.viaLink
           ? outreachWording.text("conversationVocabulary.bookedThroughTheBookingLink")
           : null,
       };
     case "ACTIVITY": {
       const [line] = timelineLines([event.activity], projectId);
-      return { tag: "AUTOMATION", tone: "signal", title: `${line.actorName} ${line.text}`, context: line.detail };
+      return { tag: outreachWording.text("conversationVocabulary.tagAutomation"), tone: "signal", title: `${line.actorName} ${line.text}`, context: line.detail };
     }
   }
 }
@@ -299,7 +303,7 @@ export function historyRangeOf(events: readonly ConversationEvent[], now: Date =
   if (instants.length === 0) return null;
   const oldest = new Date(Math.min(...instants.map((at) => at.getTime())));
   const newest = new Date(Math.max(...instants.map((at) => at.getTime())));
-  const label = (at: Date) => (sameDay(at, now) ? "TODAY" : shortDateOf(at));
+  const label = (at: Date) => (dayOrToday(at, now));
   const from = label(oldest);
   const to = label(newest);
   return from === to ? from : `${from} — ${to}`;
@@ -369,16 +373,19 @@ export function glanceOf(
     { id: "whatsapp", count: whatsapp, key: "conversationVocabulary.factWhatsapp", tone: "accent" },
     { id: "notes", count: notes, key: "conversationVocabulary.factNotes", tone: "neutral" },
   ];
-  const since = latest === null ? null : sinceOf(latest.at, now);
+  const since = latest === null ? null : sinceParts(latest.at, now);
   return {
     facts: counted.filter((fact) => fact.count > 0),
-    lastTouch: since === null
-      ? null
-      : since === "NOW"
-        ? outreachWording.text("conversationVocabulary.justNow")
-        : outreachWording.text("conversationVocabulary.sinceAgo", { since }),
+    lastTouch: since === null ? null : outreachWording.text("conversationVocabulary.lastTouch", since),
     sequence:
-      run && isLive(run) ? `${run.sequenceName ?? outreachWording.text("common.sequence")} · ${run.sentCount} of ${run.stepCount} sent` : null,
+      run && isLive(run)
+        ? outreachWording.text("conversationVocabulary.sequenceProgress", {
+          named: run.sequenceName ? "yes" : "no",
+          name: run.sequenceName ?? "",
+          sentCount: run.sentCount,
+          stepCount: run.stepCount,
+        })
+        : null,
   };
 }
 
@@ -386,7 +393,7 @@ export function glanceOf(
 export function cardTimeOf(isoInstant: string, now: Date = new Date()): string {
   const at = new Date(isoInstant);
   if (Number.isNaN(at.getTime())) return "";
-  return `${sameDay(at, now) ? "TODAY" : shortDateOf(at)} · ${clockOf(at)}`;
+  return `${dayOrToday(at, now)} · ${clockOf(at)}`;
 }
 
 /** "05 OCT 2026" — a key date. */
@@ -410,6 +417,10 @@ function clockOf(at: Date): string {
 
 function shortDateOf(at: Date): string {
   return (formatShortDate(at) ?? "").toUpperCase();
+}
+
+function dayOrToday(at: Date, now: Date): string {
+  return sameDay(at, now) ? outreachWording.text("conversationVocabulary.today") : shortDateOf(at);
 }
 
 function sameDay(left: Date, right: Date): boolean {

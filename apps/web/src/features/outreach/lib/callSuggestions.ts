@@ -9,33 +9,40 @@ import type {
 import { outreachWording } from "../wording";
 
 /** What each change is called on its row, and where in the record it lands. */
-export const SUGGESTION_FIELD: Record<CallSuggestionKind, { label: string; lands: string }> = {
+export const SUGGESTION_FIELD: Record<CallSuggestionKind, { label: string; noun: string; lands: string }> = {
   NOTICE_PERIOD: {
     get label() { return outreachWording.text("callSuggestions.noticePeriod"); },
+    get noun() { return outreachWording.text("callSuggestions.nounNoticePeriod"); },
     get lands() { return outreachWording.text("callSuggestions.compensation"); },
   },
   CURRENT_PACKAGE: {
     get label() { return outreachWording.text("callSuggestions.currentPackage"); },
+    get noun() { return outreachWording.text("callSuggestions.nounCurrentPackage"); },
     get lands() { return outreachWording.text("callSuggestions.compensation"); },
   },
   LOCATION: {
-    get label() { return outreachWording.text("common.location"); },
+    get label() { return outreachWording.text("candidateDetailsPane.location"); },
+    get noun() { return outreachWording.text("callSuggestions.nounLocation"); },
     get lands() { return outreachWording.text("callSuggestions.identity"); },
   },
   OPEN_TO_RELOCATE: {
     get label() { return outreachWording.text("callSuggestions.openToRelocate"); },
+    get noun() { return outreachWording.text("callSuggestions.nounOpenToRelocate"); },
     get lands() { return outreachWording.text("callSuggestions.tags"); },
   },
   MOTIVATION: {
     get label() { return outreachWording.text("callSuggestions.motivation"); },
+    get noun() { return outreachWording.text("callSuggestions.nounMotivation"); },
     get lands() { return outreachWording.text("callSuggestions.assessmentAddedBelowWhatsWritten"); },
   },
   EXPECTED_PACKAGE: {
     get label() { return outreachWording.text("callSuggestions.expectedPackage"); },
+    get noun() { return outreachWording.text("callSuggestions.nounExpectedPackage"); },
     get lands() { return outreachWording.text("callSuggestions.assessmentAddedBelowWhatsWritten"); },
   },
   TASK: {
     get label() { return outreachWording.text("callSuggestions.taskForYou"); },
+    get noun() { return outreachWording.text("callSuggestions.nounTask"); },
     get lands() { return outreachWording.text("callSuggestions.nextActionDueTomorrow"); },
   },
 };
@@ -51,9 +58,9 @@ export function valueTextOf(kind: CallSuggestionKind, value: SuggestedValue | nu
   if (!value) return null;
   switch (kind) {
     case "CURRENT_PACKAGE": {
-      const parts = PACKAGE_LINES.flatMap(({ field, label }) => {
+      const parts = PACKAGE_LINES.flatMap(({ field }) => {
         const figure = value[field];
-        return figure === null ? [] : [`${label.toLowerCase()} ${formatNumber(figure)}`];
+        return figure === null ? [] : [outreachWording.text("callSuggestions.packageLine", { field, amount: formatNumber(figure) })];
       });
       return parts.length === 0 ? null : `${value.currency ?? ""} ${parts.join(" · ")}`.trim();
     }

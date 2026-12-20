@@ -81,7 +81,7 @@ export function useNotetakerActions(projectId: string, candidateId: string, firs
 
 /** "First conversation 2026-10-29.mp4": the call's title and day, with nothing a file system refuses. */
 export function recordingFileNameOf(recording: NotetakerRecording): string {
-  const title = (recording.title ?? "").replace(/[^\p{L}\p{N}._ -]/gu, "_").trim() || outreachWording.text("common.call");
+  const title = (recording.title ?? "").replace(/[^\p{L}\p{N}._ -]/gu, "_").trim() || outreachWording.text("logContactRow.call");
   return `${title} ${recording.startsAt.slice(0, 10)}.mp4`;
 }
 

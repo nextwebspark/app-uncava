@@ -87,7 +87,7 @@ export function copilotPagePath({ projectId, candidateId, recordingId }: Copilot
 /** The floating window is a blank document: it takes this page's styles and theme, then the panel. */
 function mountInto(floating: Window, target: CopilotTarget, onShowInUncava?: () => void): void {
   const { document: doc } = floating;
-  doc.title = outreachWording.text("copilotWindow.title");
+  doc.title = outreachWording.text("common.interviewCopilot");
   for (const node of document.head.querySelectorAll('link[rel="stylesheet"], style')) {
     doc.head.appendChild(node.cloneNode(true));
   }

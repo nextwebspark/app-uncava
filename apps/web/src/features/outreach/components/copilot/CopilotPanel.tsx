@@ -120,7 +120,7 @@ export function CopilotPanel({
             : "invisible",
         )}
       />
-      <span className="truncate">{copilot ? (copilot.title ?? outreachWording.text("common.recordedCall")) : outreachWording.text("copilotPanel.interviewCopilot")}</span>
+      <span className="truncate">{copilot ? (copilot.title ?? outreachWording.text("callChangesDialog.recordedCall")) : outreachWording.text("common.interviewCopilot")}</span>
       {copilot && copilot.status === "RECORDING" && (
         <span className="flex-none font-mono tabular-nums">
           {elapsedSince(copilot.recordingStartedAt ?? copilot.startsAt, now)}
@@ -189,7 +189,7 @@ export function CopilotPanel({
 
   return (
     <section
-      aria-label={outreachWording.text("copilotPanel.interviewCopilot")}
+      aria-label={outreachWording.text("common.interviewCopilot")}
       className="relative flex h-full min-h-0 flex-col overflow-hidden bg-u-surface text-u-text"
     >
       {/* The window heads with the executive; the drawer already does, so its tab heads with the copilot itself. */}
@@ -203,10 +203,10 @@ export function CopilotPanel({
         )}
         <div className="flex min-w-0 flex-1 flex-col">
           {variant === "window" ? (
-            <h1 className="truncate text-body font-semibold">{copilot?.candidateName ?? outreachWording.text("copilotPanel.interviewCopilot")}</h1>
+            <h1 className="truncate text-body font-semibold">{copilot?.candidateName ?? outreachWording.text("common.interviewCopilot")}</h1>
           ) : (
             <h2 className="truncate text-body font-semibold">
-              {outreachWording.text("copilotPanel.interviewCopilot")}
+              {outreachWording.text("common.interviewCopilot")}
             </h2>
           )}
           <p className="flex min-w-0 items-center gap-1.5 text-meta text-u-text3">{callLine}</p>
@@ -236,14 +236,14 @@ export function CopilotPanel({
           className="grid grid-cols-3 rounded-u-control border border-u-border bg-u-raised p-0.5"
         >
           <ViewButton current={tab} value="live" onSelect={setTab}>
-            {outreachWording.text("common.live")}
+            {outreachWording.text("sequenceStatePill.live")}
           </ViewButton>
           <ViewButton current={tab} value="plan" onSelect={setTab}>
             {outreachWording.text("copilotPanel.plan")}
             {planCount}
           </ViewButton>
           <ViewButton current={tab} value="transcript" onSelect={setTab}>
-            {outreachWording.text("common.transcript")}
+            {outreachWording.text("transcriptSheet.transcript")}
           </ViewButton>
         </div>
       </div>
@@ -361,7 +361,7 @@ function LiveTab({
                 key={`${line.panel}-${line.competency}`}
                 type="button"
                 aria-expanded={openCompetency === line.competency}
-                title={`${line.competency}: ${COVERAGE_LABEL[line.state]}`}
+                title={outreachWording.text("copilotPanel.competencyCoverageTitle", { competency: line.competency, coverage: COVERAGE_LABEL[line.state] })}
                 onClick={() => setOpenCompetency((open) => (open === line.competency ? null : line.competency))}
                 className={cn(
                   "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-note font-medium transition-colors",
@@ -385,7 +385,7 @@ function LiveTab({
               </>
             ) : (
               <>
-                {opened.competency}: {COVERAGE_LABEL[opened.state].toLowerCase()}
+                {outreachWording.text("copilotPanel.competencyCoverage", { competency: opened.competency, state: opened.state })}
               </>
             )}
           </p>
@@ -410,8 +410,9 @@ function LiveTab({
                 >
                   {gap.heard ? "✓" : ""}
                 </span>
-                {GAP_LABEL[gap.gap]}
-                <span className="sr-only">{gap.heard ? outreachWording.text("copilotPanel.said") : outreachWording.text("copilotPanel.notSaidYet")}</span>
+                {outreachWording.rich("copilotPanel.gapHeard", { gap: GAP_LABEL[gap.gap], heard: gap.heard ? "yes" : "no" }, {
+                  sr: (chunks) => <span className="sr-only">{chunks}</span>,
+                })}
               </li>
             ))}
           </ul>
@@ -448,7 +449,7 @@ function PlanTab({
   const sections = [
     { section: "FIT", title: outreachWording.text("common.fitForTheRole") },
     { section: "GAP", title: outreachWording.text("common.fillTheGaps") },
-    { section: "CLARIFY", title: outreachWording.text("copilotPanel.clarify") },
+    { section: "CLARIFY", title: outreachWording.text("common.clarify") },
   ] as const;
   return (
     <>
@@ -580,7 +581,7 @@ function EndedSummary({ copilot }: { copilot: Copilot }) {
   if (!hasRecorded(copilot)) {
     return (
       <div className="rounded-u-control bg-u-raised px-2.5 py-2 text-note text-u-text2">
-        {outreachWording.rich("copilotPanel.bTheNotetakerLeftB", {}, {
+        {outreachWording.rich("copilotPanel.notetakerLeftNothingFiled", {}, {
           b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
         })}
       </div>
@@ -588,9 +589,11 @@ function EndedSummary({ copilot }: { copilot: Copilot }) {
   }
   return (
     <div className="rounded-u-control bg-u-raised px-2.5 py-2 text-note text-u-text2">
-      <b className="font-semibold text-u-text">{outreachWording.text("copilotPanel.callEnded")}</b>{" "}
-      {copilot.status === "PROCESSING" ? outreachWording.text("copilotPanel.notesOnTheWay") : outreachWording.text("copilotPanel.notesAreFiledFromThe")}{" "}
-      {open.length > 0 ? outreachWording.text("copilotPanel.notCoveredOpen", { open: open.join(" · ") }) : outreachWording.text("copilotPanel.everythingWasCovered")}
+      {outreachWording.rich(
+        "copilotPanel.callEndedSummary",
+        { processing: copilot.status === "PROCESSING" ? "yes" : "no", covered: open.length > 0 ? "no" : "yes", open: open.join(" · ") },
+        { b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b> },
+      )}
     </div>
   );
 }
@@ -676,9 +679,10 @@ function Viewers({ viewers }: { viewers: Copilot["viewers"] }) {
     <span className="ms-auto flex flex-none items-center gap-1.5">
       {others.length > 0 && (
         <span>
-          {outreachWording.text("copilotPanel.othersCount", {
+          {outreachWording.text("copilotPanel.othersWatching", {
             othersCount: others.length,
-            firstName: firstNameOf(others[0].name) ?? outreachWording.text("copilotPanel.aTeammate"),
+            named: firstNameOf(others[0].name) ? "yes" : "no",
+            firstName: firstNameOf(others[0].name) ?? "",
           })}
         </span>
       )}
@@ -690,10 +694,10 @@ function Viewers({ viewers }: { viewers: Copilot["viewers"] }) {
               name={viewer.name ?? (viewer.you ? outreachWording.text("copilotPanel.you") : outreachWording.text("copilotPanel.aTeammate"))}
               src={viewer.avatarUrl}
               size="xs"
-              title={viewer.you ? outreachWording.text("copilotPanel.nameYou", {
-                name: viewer.name ?? outreachWording.text("common.you"),
-              }) : outreachWording.text("copilotPanel.nameIsWatching", {
-                name: viewer.name ?? outreachWording.text("copilotPanel.aTeammate"),
+              title={outreachWording.text("copilotPanel.viewerTitle", {
+                you: viewer.you ? "yes" : "no",
+                named: viewer.name ? "yes" : "no",
+                name: viewer.name ?? "",
               })}
             />
           </span>

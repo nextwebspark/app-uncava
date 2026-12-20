@@ -5,7 +5,7 @@ import { outreachWording } from "../wording";
 export const GAP_LABEL: Record<RecordGap, string> = {
   get NOTICE() { return outreachWording.text("copilotWords.notice"); },
   get PACKAGE() { return outreachWording.text("copilotWords.package"); },
-  get LOCATION() { return outreachWording.text("common.location"); },
+  get LOCATION() { return outreachWording.text("candidateDetailsPane.location"); },
   get RELOCATION() { return outreachWording.text("copilotWords.relocation"); },
   get MOTIVATION() { return outreachWording.text("copilotWords.motivation"); },
   get EXPECTED_PACKAGE() { return outreachWording.text("copilotWords.expected"); },

@@ -8,9 +8,20 @@ export const VARIABLE_LABELS: Record<string, string> = {
   get currentTitle() { return outreachWording.text("variableChips.currentTitle"); },
   get currentCompany() { return outreachWording.text("variableChips.currentCompany"); },
   get positionTitle() { return outreachWording.text("variableChips.positionTitle"); },
-  get location() { return outreachWording.text("common.location"); },
+  get location() { return outreachWording.text("candidateDetailsPane.location"); },
   get senderFirstName() { return outreachWording.text("variableChips.yourFirstName"); },
   get bookingLink() { return outreachWording.text("variableChips.yourBookingLink"); },
+};
+
+/** A variable's name inside a sentence. */
+const VARIABLE_NOUNS: Record<string, string> = {
+  get firstName() { return outreachWording.text("variableChips.nounFirstName"); },
+  get currentTitle() { return outreachWording.text("variableChips.nounCurrentTitle"); },
+  get currentCompany() { return outreachWording.text("variableChips.nounCurrentCompany"); },
+  get positionTitle() { return outreachWording.text("variableChips.nounPositionTitle"); },
+  get location() { return outreachWording.text("variableChips.nounLocation"); },
+  get senderFirstName() { return outreachWording.text("variableChips.nounSenderFirstName"); },
+  get bookingLink() { return outreachWording.text("variableChips.nounBookingLink"); },
 };
 
 export type VariableChipKind = "value" | "fallback" | "blank";
@@ -43,9 +54,9 @@ export function chipOf(
     return { kind: "value", text: value, label, title: name === "senderFirstName" ? label : outreachWording.text("variableChips.labelFromForWhomSProfile", { label, forWhom }) };
   }
   if (fallback) {
-    return { kind: "fallback", text: fallback, label, title: outreachWording.text("variableChips.nothingOnFileForForWhom", { forWhom, label: label.toLowerCase() }) };
+    return { kind: "fallback", text: fallback, label, title: outreachWording.text("variableChips.nothingOnFileForForWhom", { forWhom, label: VARIABLE_NOUNS[name] }) };
   }
-  return { kind: "blank", text: label, label, title: outreachWording.text("variableChips.nothingOnFileForForWhomLabel", { forWhom, label: label.toLowerCase() }) };
+  return { kind: "blank", text: label, label, title: outreachWording.text("variableChips.nothingOnFileForForWhomLabel", { forWhom, label: VARIABLE_NOUNS[name] }) };
 }
 
 export const CHIP_CLASS: Record<VariableChipKind, string> = {

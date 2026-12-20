@@ -6,7 +6,7 @@ import { outreachWording } from "../wording";
 /** A run's chip, worded and coloured as `Outreach.dc.html`'s `STATE` table. */
 export const RUN_STATES: Record<RunStatus, { label: string; className: string }> = {
   SCHEDULED: {
-    get label() { return outreachWording.text("common.scheduled"); },
+    get label() { return outreachWording.text("conversationListPane.scheduled"); },
     className: "bg-u-raised text-u-text2",
   },
   ACTIVE: {
@@ -14,15 +14,15 @@ export const RUN_STATES: Record<RunStatus, { label: string; className: string }>
     className: "bg-u-signal-tint text-u-signal",
   },
   REPLIED: {
-    get label() { return outreachWording.text("common.replied"); },
+    get label() { return outreachWording.text("candidateDetailsPane.replied"); },
     className: "bg-u-direct-tint text-u-direct",
   },
   BOUNCED: {
-    get label() { return outreachWording.text("common.bounced"); },
+    get label() { return outreachWording.text("peopleInOutreach.bounced"); },
     className: "bg-u-offlimits-tint text-u-offlimits",
   },
   STOPPED: {
-    get label() { return outreachWording.text("common.stopped"); },
+    get label() { return outreachWording.text("outreachSection.stopped"); },
     className: "bg-u-sunken text-u-text3",
   },
   COMPLETED: {
@@ -38,8 +38,8 @@ export const RUN_STATES: Record<RunStatus, { label: string; className: string }>
 /** Why a run stopped short, as the table's note under the chip and the drawer say it. */
 export const STOP_NOTES: Record<StopReason, string> = {
   get MANUAL() { return outreachWording.text("runVocabulary.stoppedByHand"); },
-  get DO_NOT_CONTACT() { return outreachWording.text("common.markedDoNotContact"); },
-  get PROCESSING_RESTRICTED() { return outreachWording.text("common.processingRestricted"); },
+  get DO_NOT_CONTACT() { return outreachWording.text("candidateDetailsPane.markedDoNotContact"); },
+  get PROCESSING_RESTRICTED() { return outreachWording.text("enrolDialog.processingRestricted"); },
   get LEFT_THE_RUNNING() { return outreachWording.text("runVocabulary.noLongerInTheRunning"); },
   get UNMAPPED() { return outreachWording.text("runVocabulary.removedFromThePosition"); },
   get ADDRESS_REMOVED() { return outreachWording.text("runVocabulary.addressRemoved"); },
@@ -57,12 +57,12 @@ export const STOP_NOTES: Record<StopReason, string> = {
 export type RunFilter = "all" | "inFlight" | "replied" | "booked" | "bounced" | "stopped";
 
 export const RUN_FILTERS: { key: RunFilter; label: string }[] = [
-  { key: "all", get label() { return outreachWording.text("common.all"); } },
-  { key: "inFlight", get label() { return outreachWording.text("common.inFlight"); } },
-  { key: "replied", get label() { return outreachWording.text("common.replied"); } },
+  { key: "all", get label() { return outreachWording.text("conversationListPane.all"); } },
+  { key: "inFlight", get label() { return outreachWording.text("peopleInOutreach.inFlight"); } },
+  { key: "replied", get label() { return outreachWording.text("candidateDetailsPane.replied"); } },
   { key: "booked", get label() { return outreachWording.text("runVocabulary.bookedACall"); } },
-  { key: "bounced", get label() { return outreachWording.text("common.bounced"); } },
-  { key: "stopped", get label() { return outreachWording.text("common.stopped"); } },
+  { key: "bounced", get label() { return outreachWording.text("peopleInOutreach.bounced"); } },
+  { key: "stopped", get label() { return outreachWording.text("outreachSection.stopped"); } },
 ];
 
 export function isLive(run: Pick<OutreachRun, "status">): boolean {
