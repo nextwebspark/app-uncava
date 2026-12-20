@@ -122,7 +122,7 @@ export function AddCompanyPanel({
     <>
       <div className="relative flex-none border-b border-u-border px-5 py-4">
         <PanelCloseButton onClose={onClose} />
-        <h2 className="font-sans text-base font-semibold">Add a company</h2>
+        <h2 className="font-sans text-base font-semibold">{companiesWording.text("common.addACompany")}</h2>
         <p className="mt-1 pe-8 font-mono text-[11.5px] text-u-text3">{heading}</p>
       </div>
 
@@ -150,12 +150,12 @@ export function AddCompanyPanel({
       {draft.step === "search" && (
         <>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-4">
-            <Field label="Company name">
+            <Field label={companiesWording.text("common.companyName")}>
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 autoFocus
-                placeholder="Search the market…"
+                placeholder={companiesWording.text("addCompanyPanel.searchTheMarket")}
               />
             </Field>
 
@@ -167,7 +167,7 @@ export function AddCompanyPanel({
               </p>
             ) : (
               <ul
-                aria-label="Companies in the market"
+                aria-label={companiesWording.text("addCompanyPanel.companiesInTheMarket")}
                 className="divide-y divide-u-border overflow-hidden rounded-lg border border-u-border"
               >
                 {(matches.data?.companies ?? []).map((match) => (
@@ -189,7 +189,9 @@ export function AddCompanyPanel({
                           {marketMetaOf(match) || "—"}
                         </span>
                       </span>
-                      <span className="flex-none font-mono text-[11px] text-u-accent">Select →</span>
+                      <span className="flex-none font-mono text-[11px] text-u-accent">
+                        {companiesWording.text("addCompanyPanel.select")}
+                      </span>
                     </button>
                   </li>
                 ))}
@@ -199,7 +201,9 @@ export function AddCompanyPanel({
                   </li>
                 )}
                 {matches.isFetching && matches.data === undefined && (
-                  <li className="px-3 py-3 font-mono text-[11.5px] text-u-text3">Searching…</li>
+                  <li className="px-3 py-3 font-mono text-[11.5px] text-u-text3">
+                    {companiesWording.text("addCompanyPanel.searching")}
+                  </li>
                 )}
                 {matches.isSuccess && matches.data.companies.length === 0 && (
                   <li className="px-3 py-3 font-mono text-[11.5px] text-u-text3">
@@ -218,8 +222,8 @@ export function AddCompanyPanel({
                   >
                     <Icon d={ICONS.plus} size={12} className="flex-none" />
                     {matches.isError
-                      ? `The market could not be searched — add “${query.trim()}” as a new company anyway`
-                      : `Not here — add “${query.trim()}” as a new company`}
+                      ? companiesWording.text("addCompanyPanel.theMarketCouldNotBe", { query: query.trim() })
+                      : companiesWording.text("addCompanyPanel.notHereAddQueryAs", { query: query.trim() })}
                   </button>
                 </li>
               </ul>
@@ -228,7 +232,7 @@ export function AddCompanyPanel({
 
           <div className="flex flex-none justify-end gap-2 border-t border-u-border px-5 py-3">
             <Button type="button" variant="secondary" onClick={onClose}>
-              Cancel
+              {companiesWording.text("addCompanyPanel.cancel")}
             </Button>
           </div>
         </>
@@ -260,7 +264,7 @@ export function AddCompanyPanel({
                   />
                 </span>
                 <span className="block truncate font-mono text-[11px] text-u-text3">
-                  {[marketMetaOf(draft.company), "from the market export"]
+                  {[marketMetaOf(draft.company), companiesWording.text("addCompanyPanel.fromTheMarketExport")]
                     .filter(Boolean)
                     .join(" · ")}
                 </span>
@@ -270,7 +274,7 @@ export function AddCompanyPanel({
                 onClick={() => setDraft({ step: "search" })}
                 className="flex-none font-mono text-[11px] text-u-accent transition hover:underline"
               >
-                Change
+                {companiesWording.text("addCompanyPanel.change")}
               </button>
             </div>
 
@@ -294,12 +298,12 @@ export function AddCompanyPanel({
             )}
 
             <div className="mt-4">
-              <Field label="Note" hint={companiesWording.text("addCompanyPanel.yourOwnRemarkOnThis")}>
+              <Field label={companiesWording.text("addCompanyPanel.note")} hint={companiesWording.text("addCompanyPanel.yourOwnRemarkOnThis")}>
                 <TextArea
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
                   rows={3}
-                  placeholder="Why this one is worth a look…"
+                  placeholder={companiesWording.text("common.whyThisOneIsWorth")}
                 />
               </Field>
             </div>
@@ -307,7 +311,7 @@ export function AddCompanyPanel({
 
           <div className="flex flex-none justify-end gap-2 border-t border-u-border px-5 py-3">
             <Button type="button" variant="secondary" onClick={onClose} disabled={take.isPending}>
-              Cancel
+              {companiesWording.text("addCompanyPanel.cancel")}
             </Button>
             <Button
               type="button"
@@ -318,7 +322,7 @@ export function AddCompanyPanel({
                 take.mutate(draft.company);
               }}
             >
-              Add company
+              {companiesWording.text("common.addCompany")}
             </Button>
           </div>
         </>

@@ -1,5 +1,6 @@
 import { ICONS } from "../../../components/layout/Icon";
 import type { TriageCompanyStatus } from "../api/types";
+import { companiesWording } from "../wording";
 
 /**
  * The three Companies pages in order, the one list the router, sidebar and pages read. `slug` (URL) and
@@ -23,26 +24,23 @@ export const TRIAGE_STAGES: TriageStage[] = [
   {
     slug: "universe",
     status: "inUniverse",
-    label: "In universe",
+    get label() { return companiesWording.text("triageStages.inUniverse"); },
     icon: ICONS.globe,
-    emptyMessage:
-      "No companies in the universe yet. Filter the market on Strategy and add the ones worth a closer look, or add a company here.",
+    get emptyMessage() { return companiesWording.text("triageStages.noCompaniesInTheUniverse"); },
   },
   {
     slug: "shortlisted",
     status: "shortlisted",
-    label: "Shortlisted",
+    get label() { return companiesWording.text("triageStages.shortlisted"); },
     icon: ICONS.star,
-    emptyMessage:
-      "Nothing shortlisted yet. Promote a company from In universe once it is worth mapping people at.",
+    get emptyMessage() { return companiesWording.text("triageStages.nothingShortlistedYetPromoteA"); },
   },
   {
     slug: "declined",
     status: "declined",
-    label: "Declined",
+    get label() { return companiesWording.text("triageStages.declined"); },
     icon: ICONS.close,
-    emptyMessage:
-      "Nothing declined. A company you rule out lands here with everyone mapped at it, and Back to universe brings them all back.",
+    get emptyMessage() { return companiesWording.text("triageStages.nothingDeclinedACompanyYou"); },
   },
 ];
 

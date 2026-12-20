@@ -11,6 +11,7 @@ import type { CardConsentLines } from "../lib/positionConsent";
 import { PipelineConsentMark } from "./PipelineConsentMark";
 import { HiddenFromClient, VisibilityToggle } from "./PipelineControls";
 import { BoardNextAction } from "./PipelineNextAction";
+import { pipelineWording } from "../wording";
 
 /** A card's consent, where the firm tracks it. */
 export interface CardConsent {
@@ -79,7 +80,7 @@ export function PipelineCard({
         <span className="mt-1 flex" onClick={(event) => event.stopPropagation()}>
           <SelectionCheckbox
             checked={isSelected}
-            label={`Select ${row.fullName}`}
+            label={pipelineWording.text("pipelineCard.selectFullName", { fullName: row.fullName })}
             onChange={() => onToggleSelected(row.candidateId)}
           />
         </span>
@@ -94,7 +95,7 @@ export function PipelineCard({
         </span>
         {consent ? (
           <span className="flex" onClick={(event) => event.stopPropagation()}>
-            <ActionMenu label={`${row.fullName} options`} width={220} triggerClassName="h-[18px] w-[22px] size-auto">
+            <ActionMenu label={pipelineWording.text("pipelineCard.fullNameOptions", { fullName: row.fullName })} width={220} triggerClassName="h-[18px] w-[22px] size-auto">
               {(close) => (
                 <>
                   <MenuItem
@@ -104,7 +105,7 @@ export function PipelineCard({
                       onOpen(row.candidateId);
                     }}
                   >
-                    Open record
+                    {pipelineWording.text("pipelineCard.openRecord")}
                   </MenuItem>
                   <MenuItem
                     icon={ICONS.shield}
@@ -113,7 +114,7 @@ export function PipelineCard({
                       consent.onOpen();
                     }}
                   >
-                    Consent…
+                    {pipelineWording.text("pipelineCard.consent")}
                   </MenuItem>
                 </>
               )}
@@ -122,8 +123,8 @@ export function PipelineCard({
         ) : (
           <button
             type="button"
-            aria-label={`Open ${row.fullName}`}
-            title="Open record"
+            aria-label={pipelineWording.text("pipelineCard.openFullName", { fullName: row.fullName })}
+            title={pipelineWording.text("pipelineCard.openRecord")}
             onClick={(event) => {
               event.stopPropagation();
               onOpen(row.candidateId);

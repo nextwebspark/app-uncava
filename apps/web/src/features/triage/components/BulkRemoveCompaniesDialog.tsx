@@ -1,7 +1,5 @@
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
-import { companiesOf } from "../../sourcing/lib/sourcingSummary";
 import { DECLINE_OFFERED } from "../lib/triageStages";
-import { executivesOf } from "../lib/triageVocabulary";
 import { companiesWording } from "../wording";
 
 /** Asked before the ticked companies leave the mandate, naming everyone who goes with them; Remove waits for that count. */
@@ -24,13 +22,13 @@ export function BulkRemoveCompaniesDialog({
   onConfirm: () => void;
 }) {
   if (!open) return null;
-  const companies = companiesOf(companyCount);
+  const companies = companyCount;
 
   return (
     <ConfirmDialog
       open
-      title={`Remove ${companies}?`}
-      confirmLabel="Remove from mandate"
+      title={companiesWording.text("bulkRemoveCompaniesDialog.removeCompanies", { companies })}
+      confirmLabel={companiesWording.text("common.removeFromMandate")}
       pending={removing}
       confirmDisabled={countFailed || executiveCount === undefined}
       onConfirm={onConfirm}
@@ -45,7 +43,7 @@ export function BulkRemoveCompaniesDialog({
       {!!executiveCount && (
         <p className="font-medium text-u-text">
           {companiesWording.text("bulkRemoveCompaniesDialog.everyoneMappedThereGoesToo", {
-            executives: executivesOf(executiveCount),
+            executives: executiveCount,
           })}
         </p>
       )}

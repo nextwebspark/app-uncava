@@ -1,5 +1,6 @@
 import type { MappingTree, TreeCompany, TreeExecutive } from "./talentMapTree";
 import { compareCodes } from "../../../lib/language/format";
+import { talentMapWording } from "../wording";
 
 /**
  * The tree as GeoJSON for the globe. Places are centroids, so `spreadPoints` fans shared points on a sunflower spiral
@@ -114,6 +115,7 @@ function latitudeStretch(latitude: number): number {
   return Math.max(0.2, Math.cos((latitude * Math.PI) / 180));
 }
 
+/** @untranslated GeoJSON's own type names. */
 export function toFeatureCollection(tree: MappingTree, showExecutives: boolean): PinCollection {
   const companies: TreeCompany[] = [];
   const executives: TreeExecutive[] = [];
@@ -171,7 +173,7 @@ export function toFeatureCollection(tree: MappingTree, showExecutives: boolean):
         employees: company.company.numEmployees ?? 0,
         parentId: null,
         executives: company.executives.length,
-        hoverLabel: `${company.company.companyName} · ${countOf(company.executives.length, "exec")}`,
+        hoverLabel: `${company.company.companyName} · ${talentMapWording.text("common.executivesCount", { executivesCount: company.executives.length })}`,
       },
     });
   }
@@ -203,10 +205,6 @@ export function toFeatureCollection(tree: MappingTree, showExecutives: boolean):
   return { type: "FeatureCollection", features };
 }
 
-/** "1 exec", "3 execs", "2 companies" — the panel's and the pill's counts, spelled once. */
-export function countOf(count: number, noun: string, plural = `${noun}s`): string {
-  return `${count} ${count === 1 ? noun : plural}`;
-}
 
 /** The box every pin fits in, for "Fit to mapping"; null when nothing is drawn. */
 export function boundsOf(collection: PinCollection): [[number, number], [number, number]] | null {

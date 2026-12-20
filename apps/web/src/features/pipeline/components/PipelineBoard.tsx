@@ -302,7 +302,7 @@ export function PipelineBoard({
               <div
                 key={cell.stage.key}
                 role="group"
-                aria-label={`Out of process · ${cell.stage.label}`}
+                aria-label={pipelineWording.text("pipelineBoard.outOfProcessLabel", { label: cell.stage.label })}
                 data-band-cell
                 data-drop-target={cell.waysOut.length > 0 ? "true" : "false"}
                 style={{ gridColumn: index + 1, gridRow: 3 }}

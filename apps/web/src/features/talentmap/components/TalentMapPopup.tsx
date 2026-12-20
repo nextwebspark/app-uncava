@@ -2,8 +2,8 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { CompanyLogo } from "../../../components/ui/CompanyLogo";
 import { cn } from "../../../lib/cn";
 import { CandidateAvatar } from "../../candidates/components/CandidateAvatar";
-import { countOf } from "../lib/talentMapFeatures";
 import type { TreeCompany, TreeExecutive } from "../lib/talentMapTree";
+import { talentMapWording } from "../wording";
 
 const POPUP_BUTTON =
   "inline-flex cursor-pointer items-center gap-1 rounded-[6px] border px-2.5 py-1.5 font-sans text-[12px] font-medium transition";
@@ -47,12 +47,12 @@ export function TalentMapPopup({
             isCompany ? "bg-u-raised text-u-text2" : "bg-u-accent-tint text-u-accent",
           )}
         >
-          {isCompany ? "Company" : "Executive"}
+          {isCompany ? talentMapWording.text("talentMapPopup.company") : talentMapWording.text("talentMapPopup.executive")}
         </span>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={talentMapWording.text("talentMapPopup.close")}
           className="ms-auto -mt-1 -me-1 cursor-pointer rounded-md p-1 text-u-text3 transition hover:bg-u-raised hover:text-u-text"
         >
           <Icon d={ICONS.close} size={13} />
@@ -77,7 +77,7 @@ export function TalentMapPopup({
       </div>
       {isCompany && (
         <div className="mt-1 text-[11.5px] text-u-text3">
-          {countOf(node.executives.length, "executive")} mapped
+          {talentMapWording.text("talentMapPopup.executivesMapped", { count: node.executives.length })}
         </div>
       )}
       {isCompany && canWrite && onAddExecutive && (
@@ -88,7 +88,7 @@ export function TalentMapPopup({
             className={cn(POPUP_BUTTON, "border-u-border-strong bg-u-surface text-u-text2 hover:border-u-text3 hover:text-u-text")}
           >
             <Icon d={ICONS.userPlus} size={12} />
-            Add executive
+            {talentMapWording.text("talentMapPopup.addExecutive")}
           </button>
         </div>
       )}

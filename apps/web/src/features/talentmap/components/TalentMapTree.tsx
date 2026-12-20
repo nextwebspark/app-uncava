@@ -3,14 +3,15 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { CompanyLogo } from "../../../components/ui/CompanyLogo";
 import { cn } from "../../../lib/cn";
 import { CandidateAvatar } from "../../candidates/components/CandidateAvatar";
-import { countOf } from "../lib/talentMapFeatures";
 import {
+  OTHER_COUNTRY,
   UNLOCATED_KEY,
   type MappingTree,
   type TreeCompany,
   type TreeCountry,
   type TreeExecutive,
 } from "../lib/talentMapTree";
+import { talentMapWording } from "../wording";
 
 /** One line of the panel as the keyboard walks it: a group header or a row it can open. */
 type Line =
@@ -142,7 +143,7 @@ export function TalentMapTree({
   }, [focusLine]);
 
   return (
-    <div ref={rootRef} role="tree" aria-label="Mapping" className="flex flex-col py-1">
+    <div ref={rootRef} role="tree" aria-label={talentMapWording.text("talentMapTree.mapping")} className="flex flex-col py-1">
       {lines.map((line, index) =>
         line.kind === "group" ? (
           <GroupRow
@@ -274,7 +275,7 @@ const NodeRow = memo(function NodeRow({
             event.stopPropagation();
             handlers.toggle(node.id);
           }}
-          aria-label={open ? `Collapse ${name}` : `Expand ${name}`}
+          aria-label={open ? talentMapWording.text("talentMapTree.collapseName", { name }) : talentMapWording.text("talentMapTree.expandName", { name })}
           className="-ms-1 flex-none cursor-pointer rounded p-0.5 text-u-text3 hover:text-u-text"
         >
           <Icon d={ICONS.chevronRight} size={12} className={cn("transition-transform", open && "rotate-90")} />
@@ -303,12 +304,12 @@ const NodeRow = memo(function NodeRow({
         <span className="block truncate ps-3.5 text-[11.5px] text-u-text3">
           {isCompany
             ? [
-                countOf(node.executives.length, "exec"),
-                node.location?.placeLabel ?? node.company.companyCity ?? (located ? null : "No location"),
+                talentMapWording.text("common.executivesCount", { executivesCount: node.executives.length }),
+                node.location?.placeLabel ?? node.company.companyCity ?? (located ? null : talentMapWording.text("talentMapTree.noLocation")),
               ]
                 .filter(Boolean)
                 .join(" · ")
-            : node.candidate.title ?? (located ? "" : "No location")}
+            : node.candidate.title ?? (located ? "" : talentMapWording.text("talentMapTree.noLocation"))}
         </span>
       </span>
 
@@ -319,8 +320,8 @@ const NodeRow = memo(function NodeRow({
           event.stopPropagation();
           handlers.open(node);
         }}
-        aria-label={`Open ${name}`}
-        title="Open"
+        aria-label={talentMapWording.text("talentMapTree.openName", { name })}
+        title={talentMapWording.text("talentMapTree.open")}
         className="flex-none cursor-pointer rounded p-1 text-u-text3 opacity-0 transition hover:bg-u-surface hover:text-u-text group-hover:opacity-100 focus-visible:opacity-100"
       >
         <Icon d={ICONS.arrowRight} size={13} />
@@ -344,8 +345,8 @@ function linesOf(tree: MappingTree, expanded: ReadonlySet<string>): Line[] {
     lines.push({
       kind: "group",
       key: country.key,
-      label: country.name,
-      count: countOf(country.companyCount, "company", "companies"),
+      label: country.name === OTHER_COUNTRY ? talentMapWording.text("talentMapTree.otherCountry") : country.name,
+      count: talentMapWording.text("talentMapTree.companyCount", { count: country.companyCount }),
       expandable: true,
     });
     if (!expanded.has(country.key)) return;
@@ -354,8 +355,8 @@ function linesOf(tree: MappingTree, expanded: ReadonlySet<string>): Line[] {
       lines.push({
         kind: "group",
         key: `${country.key}:unmapped`,
-        label: "No company in this mandate",
-        count: countOf(country.unmapped.length, "exec"),
+        label: talentMapWording.text("talentMapTree.noCompanyInThisMandate"),
+        count: talentMapWording.text("talentMapTree.unmappedCount", { unmappedCount: country.unmapped.length }),
         expandable: false,
         muted: true,
       });
@@ -371,7 +372,7 @@ function linesOf(tree: MappingTree, expanded: ReadonlySet<string>): Line[] {
     lines.push({
       kind: "group",
       key: UNLOCATED_KEY,
-      label: "No location",
+      label: talentMapWording.text("talentMapTree.noLocation"),
       count: `${unlocatedCount}`,
       expandable: true,
       muted: true,

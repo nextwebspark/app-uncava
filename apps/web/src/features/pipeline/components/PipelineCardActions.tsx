@@ -1,6 +1,7 @@
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
 import type { PipelineRow } from "../api/types";
+import { pipelineWording } from "../wording";
 
 export type CardActionKind = "call" | "email" | "note" | "schedule";
 
@@ -30,25 +31,25 @@ export function PipelineCardActions({
     <span className="ms-auto flex items-center gap-0.5" onClick={(event) => event.stopPropagation()}>
       <CardActionButton
         icon={ICONS.phone}
-        label="Log call"
+        label={pipelineWording.text("pipelineCardActions.logCall")}
         unavailable={null}
         onPress={() => onAction("call", row)}
       />
       <CardActionButton
         icon={ICONS.mail}
-        label="Email"
+        label={pipelineWording.text("pipelineCardActions.email")}
         unavailable={unavailable.email}
         onPress={() => onAction("email", row)}
       />
       <CardActionButton
         icon={ICONS.noteBubble}
-        label="Add note"
+        label={pipelineWording.text("pipelineCardActions.addNote")}
         unavailable={null}
         onPress={() => onAction("note", row)}
       />
       <CardActionButton
         icon={ICONS.calendar}
-        label="Schedule"
+        label={pipelineWording.text("pipelineCardActions.schedule")}
         unavailable={unavailable.schedule}
         onPress={() => onAction("schedule", row)}
       />

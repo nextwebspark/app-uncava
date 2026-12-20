@@ -11,12 +11,30 @@ import { companiesWording } from "../wording";
 
 /** "Plugin" rather than "Extension" — that is what people call it. */
 export const SOURCE_STYLES: Record<TriageCompanySource, { label: string; className: string }> = {
-  strategy: { label: "Strategy", className: "text-u-accent bg-u-accent-tint" },
-  manual: { label: "Manual", className: "text-u-accent bg-u-accent-tint" },
-  extension: { label: "Plugin", className: "text-u-direct bg-u-direct-tint" },
-  csv: { label: "Import", className: "text-u-text2 bg-u-border" },
-  assistant: { label: "Assistant", className: "text-u-inferred bg-u-inferred-tint" },
-  people_search: { label: "People search", className: "text-u-text2 bg-u-border" },
+  strategy: {
+    get label() { return companiesWording.text("triageVocabulary.strategy"); },
+    className: "text-u-accent bg-u-accent-tint",
+  },
+  manual: {
+    get label() { return companiesWording.text("triageVocabulary.manual"); },
+    className: "text-u-accent bg-u-accent-tint",
+  },
+  extension: {
+    get label() { return companiesWording.text("triageVocabulary.plugin"); },
+    className: "text-u-direct bg-u-direct-tint",
+  },
+  csv: {
+    get label() { return companiesWording.text("triageVocabulary.import"); },
+    className: "text-u-text2 bg-u-border",
+  },
+  assistant: {
+    get label() { return companiesWording.text("triageVocabulary.assistant"); },
+    className: "text-u-inferred bg-u-inferred-tint",
+  },
+  people_search: {
+    get label() { return companiesWording.text("triageVocabulary.peopleSearch"); },
+    className: "text-u-text2 bg-u-border",
+  },
 };
 
 export interface TriageMove {
@@ -27,25 +45,48 @@ export interface TriageMove {
   tooltip?: string;
 }
 
-/** What clicking Decline means, versus the trash bin beside it — read by the grid and the drawer alike. */
-const DECLINE_TOOLTIP = "Decline — rule this company out for now, with everyone mapped at it";
-
 /**
  * The moves a stage offers, keyed by where the company currently is. A company is never offered the
  * stage it is already in, so every button on a row and in the panel's footer does something.
  */
 export const MOVES: Record<TriageCompanyStatus, TriageMove[]> = {
   inUniverse: [
-    { status: "shortlisted", label: "Shortlist", icon: ICONS.star },
-    { status: "declined", label: "Decline", icon: ICONS.close, tooltip: DECLINE_TOOLTIP },
+    {
+      status: "shortlisted",
+      get label() { return companiesWording.text("triageVocabulary.shortlist"); },
+      icon: ICONS.star,
+    },
+    {
+      status: "declined",
+      get label() { return companiesWording.text("triageVocabulary.decline"); },
+      icon: ICONS.close,
+      get tooltip() { return companiesWording.text("triageVocabulary.declineTooltip"); },
+    },
   ],
   shortlisted: [
-    { status: "inUniverse", label: "Back to universe", icon: ICONS.globe },
-    { status: "declined", label: "Decline", icon: ICONS.close, tooltip: DECLINE_TOOLTIP },
+    {
+      status: "inUniverse",
+      get label() { return companiesWording.text("common.backToUniverse"); },
+      icon: ICONS.globe,
+    },
+    {
+      status: "declined",
+      get label() { return companiesWording.text("triageVocabulary.decline"); },
+      icon: ICONS.close,
+      get tooltip() { return companiesWording.text("triageVocabulary.declineTooltip"); },
+    },
   ],
   declined: [
-    { status: "inUniverse", label: "Back to universe", icon: ICONS.globe },
-    { status: "shortlisted", label: "Shortlist", icon: ICONS.star },
+    {
+      status: "inUniverse",
+      get label() { return companiesWording.text("common.backToUniverse"); },
+      icon: ICONS.globe,
+    },
+    {
+      status: "shortlisted",
+      get label() { return companiesWording.text("triageVocabulary.shortlist"); },
+      icon: ICONS.star,
+    },
   ],
 };
 
@@ -79,5 +120,5 @@ export function removeTooltip(name: string): string {
 }
 
 export function executivesOf(count: number): string {
-  return count === 1 ? "1 executive" : `${count} executives`;
+  return companiesWording.text("triageVocabulary.count", { count });
 }

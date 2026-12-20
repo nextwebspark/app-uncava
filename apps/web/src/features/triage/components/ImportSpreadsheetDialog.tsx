@@ -30,10 +30,10 @@ import { companiesWording } from "../wording";
 type Step = "choose" | "map" | "done";
 
 const CUSTOM_TYPES: { value: CustomColumnType; label: string }[] = [
-  { value: "text", label: "Text" },
-  { value: "number", label: "Number" },
-  { value: "date", label: "Date" },
-  { value: "boolean", label: "Yes / no" },
+  { value: "text", get label() { return companiesWording.text("importSpreadsheetDialog.text"); } },
+  { value: "number", get label() { return companiesWording.text("importSpreadsheetDialog.number"); } },
+  { value: "date", get label() { return companiesWording.text("importSpreadsheetDialog.date"); } },
+  { value: "boolean", get label() { return companiesWording.text("common.yesNo"); } },
 ];
 
 const LABEL = "font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3";
@@ -41,9 +41,9 @@ const LABEL = "font-mono text-[10px] font-semibold uppercase tracking-[0.12em] t
 const LINK = "rounded-[4px] text-u-accent underline transition hover:brightness-110 disabled:opacity-50";
 
 const MAPPING_SOURCE_LABELS: Record<MappingSource, string> = {
-  exactHeaders: "every column matched by name",
-  model: "columns matched by the assistant",
-  headerMatcher: "the assistant could not be reached — matched by header name, so check these",
+  get exactHeaders() { return companiesWording.text("importSpreadsheetDialog.matchedByName"); },
+  get model() { return companiesWording.text("importSpreadsheetDialog.matchedByAssistant"); },
+  get headerMatcher() { return companiesWording.text("importSpreadsheetDialog.assistantUnreachable"); },
 };
 
 /**
@@ -169,7 +169,7 @@ export function ImportSpreadsheetDialog({
     );
 
   return (
-    <Modal open={open} onClose={close} title="Import companies and people" className="md:w-[880px]">
+    <Modal open={open} onClose={close} title={companiesWording.text("importSpreadsheetDialog.importCompaniesAndPeople")} className="md:w-[880px]">
       {failure && (
         // FormError carries its own bottom margin, which the action row tucks back under itself.
         <div>
@@ -178,12 +178,12 @@ export function ImportSpreadsheetDialog({
             <p className="-mt-2 mb-4 flex flex-wrap items-center gap-3 font-mono text-[11.5px] text-u-text3">
               {failure.retryable && (
                 <button type="button" onClick={retry} className={LINK}>
-                  Try again
+                  {companiesWording.text("importSpreadsheetDialog.tryAgain")}
                 </button>
               )}
               {failure.offerTemplate && (
                 <button type="button" onClick={() => template.mutate()} className={LINK}>
-                  Download a sample file
+                  {companiesWording.text("importSpreadsheetDialog.downloadASampleFile")}
                 </button>
               )}
             </p>
@@ -195,8 +195,8 @@ export function ImportSpreadsheetDialog({
         <div className="flex flex-col gap-3">
           <FileDropzone
             accept=".csv,.tsv,.xlsx,.xls"
-            label="Spreadsheet to import"
-            title="Choose a CSV or Excel file"
+            label={companiesWording.text("importSpreadsheetDialog.spreadsheetToImport")}
+            title={companiesWording.text("importSpreadsheetDialog.chooseACsvOrExcel")}
             hint={companiesWording.text("importSpreadsheetDialog.companiesPeopleOrBothOne")}
             disabled={read.isPending}
             onFile={(chosen) => {
@@ -207,7 +207,7 @@ export function ImportSpreadsheetDialog({
           {read.isPending && (
             <span className="flex items-center gap-[7px] font-mono text-[11.5px] text-u-text3">
               <Spinner />
-              Reading {file?.name}…
+              {companiesWording.text("importSpreadsheetDialog.readingName", { name: file?.name ?? "" })}
             </span>
           )}
 
@@ -223,7 +223,7 @@ export function ImportSpreadsheetDialog({
       {step === "map" && preview && (
         <div className="flex flex-col gap-4">
           <p className="font-mono text-[11.5px] text-u-text3">
-            {preview.fileName} · {preview.rowCount} {preview.rowCount === 1 ? "row" : "rows"} ·{" "}
+            {preview.fileName} · {preview.rowCount} {companiesWording.text("importSpreadsheetDialog.rowCount", { rowCount: preview.rowCount })} ·{" "}
             {/* Said plainly rather than hidden: the three differ in how far they are worth trusting,
                 and a user who knows which one answered knows how hard to look at the rows below. */}
             {MAPPING_SOURCE_LABELS[preview.mappingSource]}
@@ -245,8 +245,12 @@ export function ImportSpreadsheetDialog({
             <table className="w-full table-fixed border-collapse">
               <thead className="sticky top-0 bg-u-raised">
                 <tr>
-                  <th className={`p-2.5 text-start ${LABEL}`}>Column in your file</th>
-                  <th className={`p-2.5 text-start ${LABEL}`}>Imports as</th>
+                  <th className={`p-2.5 text-start ${LABEL}`}>
+                    {companiesWording.text("importSpreadsheetDialog.columnInYourFile")}
+                  </th>
+                  <th className={`p-2.5 text-start ${LABEL}`}>
+                    {companiesWording.text("importSpreadsheetDialog.importsAs")}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -269,21 +273,23 @@ export function ImportSpreadsheetDialog({
                         <span className="mt-px block truncate font-mono text-[11px] text-u-text3">
                           {column.sampleValues.length > 0
                             ? column.sampleValues.join(" · ")
-                            : "no values"}
+                            : companiesWording.text("importSpreadsheetDialog.noValues")}
                         </span>
                       </td>
                       <td className="p-2.5">
                         <Select
-                          aria-label={`What "${column.header}" imports as`}
+                          aria-label={companiesWording.text("importSpreadsheetDialog.whatHeaderImportsAs", {
+                            header: column.header,
+                          })}
                           value={selectionOf(mapping)}
                           onChange={(event) =>
                             setMapping(column.index, changeFor(event.target.value, column.header))
                           }
                         >
-                          <option value="ignore">Don't import</option>
-                          <option value="new">New column…</option>
+                          <option value="ignore">{companiesWording.text("importSpreadsheetDialog.dontImport")}</option>
+                          <option value="new">{companiesWording.text("importSpreadsheetDialog.newColumn")}</option>
                           {customColumns.length > 0 && (
-                            <optgroup label="This mandate's columns">
+                            <optgroup label={companiesWording.text("importSpreadsheetDialog.thisMandatesColumns")}>
                               {customColumns.map((custom) => (
                                 <option
                                   key={custom.id}
@@ -294,7 +300,7 @@ export function ImportSpreadsheetDialog({
                               ))}
                             </optgroup>
                           )}
-                          <optgroup label="Company">
+                          <optgroup label={companiesWording.text("importSpreadsheetDialog.company")}>
                             {preview.availableFields
                               .filter((field) => field.target === "company")
                               .map((field) => (
@@ -307,7 +313,7 @@ export function ImportSpreadsheetDialog({
                                 </option>
                               ))}
                           </optgroup>
-                          <optgroup label="Person">
+                          <optgroup label={companiesWording.text("importSpreadsheetDialog.person")}>
                             {preview.availableFields
                               .filter((field) => field.target === "candidate")
                               .map((field) => (
@@ -335,7 +341,9 @@ export function ImportSpreadsheetDialog({
                           mapping.customLabel !== null && (
                             <div className="mt-2 flex flex-wrap gap-2">
                               <Input
-                                aria-label={`Name of the new column for "${column.header}"`}
+                                aria-label={companiesWording.text("importSpreadsheetDialog.nameOfTheNewColumn", {
+                                  header: column.header,
+                                })}
                                 value={mapping.customLabel}
                                 onChange={(event) =>
                                   setMapping(column.index, { customLabel: event.target.value })
@@ -344,7 +352,9 @@ export function ImportSpreadsheetDialog({
                                 aria-invalid={isUnnamedNewColumn(mapping) || undefined}
                               />
                               <Select
-                                aria-label={`What the new column for "${column.header}" describes`}
+                                aria-label={companiesWording.text("importSpreadsheetDialog.whatTheNewColumnFor", {
+                                  header: column.header,
+                                })}
                                 value={mapping.customTarget ?? "candidate"}
                                 onChange={(event) =>
                                   setMapping(column.index, {
@@ -353,11 +363,17 @@ export function ImportSpreadsheetDialog({
                                 }
                                 className="w-auto flex-none"
                               >
-                                <option value="candidate">About the person</option>
-                                <option value="company">About the company</option>
+                                <option value="candidate">
+                                  {companiesWording.text("common.aboutThePerson")}
+                                </option>
+                                <option value="company">
+                                  {companiesWording.text("common.aboutTheCompany")}
+                                </option>
                               </Select>
                               <Select
-                                aria-label={`Kind of value in the new column for "${column.header}"`}
+                                aria-label={companiesWording.text("importSpreadsheetDialog.kindOfValueInThe", {
+                                  header: column.header,
+                                })}
                                 value={mapping.customType ?? "text"}
                                 onChange={(event) =>
                                   setMapping(column.index, {
@@ -399,10 +415,10 @@ export function ImportSpreadsheetDialog({
 
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={close} disabled={commit.isPending}>
-              Cancel
+              {companiesWording.text("importSpreadsheetDialog.cancel")}
             </Button>
             <Button onClick={() => commit.mutate()} loading={commit.isPending} disabled={hasUnnamedNewColumn}>
-              Import {preview.rowCount} {preview.rowCount === 1 ? "row" : "rows"}
+              {companiesWording.text("importSpreadsheetDialog.importRows", { count: preview.rowCount })}
             </Button>
           </div>
         </div>
@@ -411,16 +427,11 @@ export function ImportSpreadsheetDialog({
       {step === "done" && summary && (
         <div className="flex flex-col gap-4">
           <ul className="flex flex-col gap-1.5 font-sans text-[13px] text-u-text2">
-            <Tally count={summary.companiesCreated} noun="company" plural="companies" verb="added" />
-            <Tally count={summary.companiesUpdated} noun="company" plural="companies" verb="updated" />
-            <Tally
-              count={summary.companiesSkipped}
-              noun="company"
-              plural="companies"
-              verb="left as the market has them"
-            />
-            <Tally count={summary.candidatesCreated} noun="person" plural="people" verb="added" />
-            <Tally count={summary.candidatesUpdated} noun="person" plural="people" verb="updated" />
+            <Tally count={summary.companiesCreated} text="importSpreadsheetDialog.companiesAdded" />
+            <Tally count={summary.companiesUpdated} text="importSpreadsheetDialog.companiesUpdated" />
+            <Tally count={summary.companiesSkipped} text="importSpreadsheetDialog.companiesLeftAsTheMarketHasThem" />
+            <Tally count={summary.candidatesCreated} text="importSpreadsheetDialog.peopleAdded" />
+            <Tally count={summary.candidatesUpdated} text="importSpreadsheetDialog.peopleUpdated" />
           </ul>
 
           {summary.enrichment && summary.enrichment.peopleQueued + summary.enrichment.companiesQueued > 0 && (
@@ -429,15 +440,17 @@ export function ImportSpreadsheetDialog({
 
           {summary.customColumnsCreated.length > 0 && (
             <p className="rounded-lg bg-u-accent-tint px-3 py-2 font-sans text-[12.5px] text-u-accent">
-              New {summary.customColumnsCreated.length === 1 ? "column" : "columns"} on this mandate:{" "}
-              {summary.customColumnsCreated.join(", ")}
+              {companiesWording.text("importSpreadsheetDialog.newColumns", {
+                count: summary.customColumnsCreated.length,
+                names: summary.customColumnsCreated.join(", "),
+              })}
             </p>
           )}
 
           {summary.rowErrors.length > 0 && (
             <div>
               <p className={`mb-1.5 ${LABEL}`}>
-                {summary.rowErrors.length} {summary.rowErrors.length === 1 ? "row" : "rows"} skipped
+                {companiesWording.text("importSpreadsheetDialog.rowsSkipped", { count: summary.rowErrors.length })}
               </p>
               <ul className="max-h-[24dvh] overflow-y-auto rounded-lg border border-u-border">
                 {summary.rowErrors.map((rowError) => (
@@ -445,7 +458,11 @@ export function ImportSpreadsheetDialog({
                     key={rowError.rowNumber}
                     className="flex gap-2 border-b border-u-border px-2.5 py-1.5 font-mono text-[11.5px] text-u-text3 last:border-b-0"
                   >
-                    <span className="flex-none text-u-offlimits">Row {rowError.rowNumber}</span>
+                    <span className="flex-none text-u-offlimits">
+                      {companiesWording.text("importSpreadsheetDialog.rowRowNumber", {
+                        rowNumber: rowError.rowNumber,
+                      })}
+                    </span>
                     <span className="min-w-0 flex-1">{rowError.message}</span>
                   </li>
                 ))}
@@ -456,7 +473,7 @@ export function ImportSpreadsheetDialog({
           {summary.rowWarnings.length > 0 && (
             <div>
               <p className={`mb-1.5 ${LABEL}`}>
-                {summary.rowWarnings.length} {summary.rowWarnings.length === 1 ? "cell" : "cells"} left out
+                {companiesWording.text("importSpreadsheetDialog.cellsLeftOut", { count: summary.rowWarnings.length })}
               </p>
               <ul className="max-h-[24dvh] overflow-y-auto rounded-lg border border-u-border">
                 {summary.rowWarnings.map((warning, index) => (
@@ -464,7 +481,11 @@ export function ImportSpreadsheetDialog({
                     key={`${warning.rowNumber}-${index}`}
                     className="flex gap-2 border-b border-u-border px-2.5 py-1.5 font-mono text-meta text-u-text3 last:border-b-0"
                   >
-                    <span className="flex-none text-u-text2">Row {warning.rowNumber}</span>
+                    <span className="flex-none text-u-text2">
+                      {companiesWording.text("importSpreadsheetDialog.rowRowNumber", {
+                        rowNumber: warning.rowNumber,
+                      })}
+                    </span>
                     <span className="min-w-0 flex-1">{warning.message}</span>
                   </li>
                 ))}
@@ -475,9 +496,9 @@ export function ImportSpreadsheetDialog({
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={reset}>
               <Icon d={ICONS.uploadCloud} size={14} />
-              Import another
+              {companiesWording.text("importSpreadsheetDialog.importAnother")}
             </Button>
-            <Button onClick={close}>Done</Button>
+            <Button onClick={close}>{companiesWording.text("importSpreadsheetDialog.done")}</Button>
           </div>
         </div>
       )}
@@ -524,31 +545,23 @@ function TemplateLine({
 }) {
   return (
     <p className="font-mono text-[11.5px] text-u-text3">
-      {lead}{" "}
-      <button type="button" onClick={onDownload} disabled={pending} className={LINK}>
-        Download a sample file
-      </button>{" "}
-      with this mandate's columns already in it.
+      {companiesWording.rich("importSpreadsheetDialog.leadButtonDownloadASample", { lead }, {
+        button: (chunks) => <button type="button" onClick={onDownload} disabled={pending} className={LINK}>{chunks}</button>,
+      })}
     </p>
   );
 }
 
 /** A count line, or nothing at all — a summary of five zeros tells the reader less than three lines. */
-function Tally({
-  count,
-  noun,
-  plural,
-  verb,
-}: {
+function Tally({ count, text }: {
   count: number;
-  noun: string;
-  plural: string;
-  verb: string;
+  /** The tally's own text, its count in bold. */
+  text: Parameters<typeof companiesWording.rich>[0];
 }) {
   if (count === 0) return null;
   return (
     <li>
-      <span className="font-semibold text-u-text">{count}</span> {count === 1 ? noun : plural} {verb}
+      {companiesWording.rich(text, { count }, { b: (chunks) => <span className="font-semibold text-u-text">{chunks}</span> })}
     </li>
   );
 }

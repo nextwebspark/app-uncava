@@ -1,5 +1,6 @@
 import { findStatus, liveStages, liveStatuses, offeredStatusLabel, statusLabelOf } from "../../candidates/lib/pipelineStatus";
 import type { PipelineCatalog, PipelineStage } from "../../workspace/api/types";
+import { companiesWording } from "../wording";
 
 const STAGE_PREFIX = "stage:";
 
@@ -17,7 +18,7 @@ export function executiveStatusOptions(
     const held = stage.statuses.filter((status) => seen.has(status.key));
     if (held.length === 0) continue;
     const grouped = held.length > 1 || held.some((status) => namedElsewhere(catalog, stage, status.label));
-    if (grouped) options.push({ value: STAGE_PREFIX + stage.key, label: `All ${stage.label}` });
+    if (grouped) options.push({ value: STAGE_PREFIX + stage.key, label: companiesWording.text("executiveStatusFilter.allLabel", { label: stage.label }) });
     for (const status of held) options.push({ value: status.key, label: offeredStatusLabel(stage, status), indent: grouped });
   }
   for (const key of seen) {

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { cn } from "../../../lib/cn";
 import type { ClientHiddenReason } from "../api/types";
+import { pipelineWording } from "../wording";
 
 /** Whether a client seat on the position sees this executive: an eye, open or struck through. */
 export function VisibilityToggle({ visible, name, onToggle }: { visible: boolean; name: string; onToggle: () => void }) {
@@ -10,8 +11,8 @@ export function VisibilityToggle({ visible, name, onToggle }: { visible: boolean
       type="button"
       role="switch"
       aria-checked={visible}
-      aria-label={`Visible to client: ${name}`}
-      title={visible ? "Client visible" : "Internal only"}
+      aria-label={pipelineWording.text("pipelineControls.visibleToClientName", { name })}
+      title={visible ? pipelineWording.text("common.clientVisible") : pipelineWording.text("pipelineControls.internalOnly")}
       onClick={(event) => {
         event.stopPropagation();
         onToggle();
@@ -53,7 +54,7 @@ export function HiddenFromClient({
         role="switch"
         aria-checked={false}
         aria-disabled
-        aria-label={`Visible to client: ${name}. ${title}`}
+        aria-label={pipelineWording.text("pipelineControls.visibleToClientNameTitle", { name, title })}
         title={title}
         onClick={(event) => event.stopPropagation()}
         className="grid size-[22px] flex-none cursor-not-allowed place-items-center rounded-u-control opacity-45"
@@ -65,7 +66,7 @@ export function HiddenFromClient({
         title={title}
         className="min-w-0 truncate rounded-u-control bg-u-offlimits-tint px-1.5 py-0.5 text-eyebrow font-semibold text-u-offlimits"
       >
-        Hidden from {clientName}
+        {pipelineWording.text("pipelineControls.hiddenFromClientName", { clientName })}
       </span>
     </span>
   );
@@ -74,12 +75,12 @@ export function HiddenFromClient({
 function hiddenTitleOf(reason: ClientHiddenReason, clientName: string): string {
   switch (reason) {
     case "share_declined":
-      return `They said no to being shared with ${clientName}. They stay hidden until they say yes.`;
+      return pipelineWording.text("pipelineControls.theySaidNoToBeing", { clientName });
     case "share_withdrawn":
-      return `They withdrew their consent to be shared with ${clientName}. They stay hidden until they say yes.`;
+      return pipelineWording.text("pipelineControls.theyWithdrewTheirConsentTo", { clientName });
     case "processing_restricted":
-      return `Processing is restricted. They're hidden from ${clientName} until it's lifted.`;
+      return pipelineWording.text("pipelineControls.processingIsRestrictedTheyreHidden", { clientName });
     case "objected":
-      return `They asked not to be contacted, so they're hidden from ${clientName}.`;
+      return pipelineWording.text("pipelineControls.theyAskedNotToBe", { clientName });
   }
 }

@@ -166,7 +166,7 @@ export function TriageCompanyTable({
           <SelectionCheckbox
             checked={allOnPageSelected}
             indeterminate={!allOnPageSelected && someOnPageSelected}
-            label="Select all rows on this page"
+            label={companiesWording.text("triageCompanyTable.selectAllRowsOnThis")}
             onChange={() => selection.onToggleAll(rows)}
           />
         )
@@ -176,7 +176,7 @@ export function TriageCompanyTable({
         ((row: TriageCompanyRow) => (
           <SelectionCheckbox
             checked={selection.isTicked(row)}
-            label={`Select ${lineName(row)}`}
+            label={companiesWording.text("triageCompanyTable.selectLineName", { lineName: lineName(row) })}
             onChange={() => selection.onToggle(row)}
           />
         ))
@@ -228,8 +228,10 @@ function CardAddExecutiveFace({ company }: { company: TriageCompany }) {
   return (
     <>
       <Icon d={ICONS.userPlus} size={16} />
-      Add executive
-      {company.noExecutiveFound && <span className="ms-auto text-meta font-normal text-u-text3">Nobody suitable found</span>}
+      {companiesWording.text("common.addExecutive")}
+      {company.noExecutiveFound && <span className="ms-auto text-meta font-normal text-u-text3">
+        {companiesWording.text("triageCompanyTable.nobodySuitableFound")}
+      </span>}
     </>
   );
 }
@@ -238,7 +240,7 @@ function CardAddExecutiveFace({ company }: { company: TriageCompany }) {
 function lineName(row: TriageCompanyRow): string {
   if (!row.candidate) return row.company?.companyName ?? "";
   const employer = row.company?.companyName ?? row.candidate.companyName;
-  return employer ? `${row.candidate.fullName} at ${employer}` : row.candidate.fullName;
+  return employer ? companiesWording.text("triageCompanyTable.fullNameAtEmployer", { fullName: row.candidate.fullName, employer }) : row.candidate.fullName;
 }
 
 /**
@@ -278,7 +280,7 @@ function TriageLineCard({
         {selection && (
           <SelectionCheckbox
             checked={selection.checked}
-            label={`Select ${lineName(row)}`}
+            label={companiesWording.text("triageCompanyTable.selectLineName", { lineName: lineName(row) })}
             onChange={selection.onToggle}
           />
         )}
@@ -317,7 +319,7 @@ function TriageLineCard({
               <StatusPicker
                 value={candidate.status}
                 currentLabel={candidate.statusLabel}
-                aria-label={`Status of ${candidate.fullName}`}
+                aria-label={companiesWording.text("triageCompanyTable.statusOfFullName", { fullName: candidate.fullName })}
                 disabled={candidateBusy}
                 onChange={(status) => onChangeCandidateStatus(candidate, status)}
               />
@@ -328,8 +330,8 @@ function TriageLineCard({
         ) : canWrite && company && onFindExecutives && !busy ? (
           <AddExecutiveChoice
             company={company}
-            label={`Add executive at ${company.companyName}`}
-            title="Add executive"
+            label={companiesWording.text("triageCompanyTable.addExecutiveAtCompanyName", { companyName: company.companyName })}
+            title={companiesWording.text("common.addExecutive")}
             triggerClassName={CARD_ADD_EXECUTIVE}
             trigger={<CardAddExecutiveFace company={company} />}
             onFind={onFindExecutives}
@@ -339,14 +341,14 @@ function TriageLineCard({
           <button
             type="button"
             disabled={busy}
-            aria-label={`Add executive at ${company.companyName}`}
+            aria-label={companiesWording.text("triageCompanyTable.addExecutiveAtCompanyName", { companyName: company.companyName })}
             onClick={() => onAddExecutive(company)}
             className={CARD_ADD_EXECUTIVE}
           >
             <CardAddExecutiveFace company={company} />
           </button>
         ) : (
-          <span className="text-meta text-u-text3">Nobody mapped yet</span>
+          <span className="text-meta text-u-text3">{companiesWording.text("triageCompanyTable.nobodyMappedYet")}</span>
         )}
       </div>
     </article>

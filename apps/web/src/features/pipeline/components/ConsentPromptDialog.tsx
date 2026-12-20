@@ -40,17 +40,17 @@ export function ConsentPromptDialog({
     <Modal
       open
       onClose={onClose}
-      title={`No consent from ${first} yet`}
+      title={pipelineWording.text("consentPromptDialog.noConsentFromFirstYet", { first })}
       className="md:w-[460px]"
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {pipelineWording.text("consentPromptDialog.cancel")}
           </Button>
           <Button variant="secondary" onClick={onShowAnyway}>
-            Show anyway
+            {pipelineWording.text("consentPromptDialog.showAnyway")}
           </Button>
-          <Button onClick={onRecordConsent}>Record consent</Button>
+          <Button onClick={onRecordConsent}>{pipelineWording.text("consentPromptDialog.recordConsent")}</Button>
         </>
       }
     >

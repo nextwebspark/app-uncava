@@ -15,15 +15,15 @@ import type {
 import { companiesWording } from "../wording";
 
 const TYPE_LABELS: Record<CustomColumnType, string> = {
-  text: "Text",
-  number: "Number",
-  date: "Date",
-  boolean: "Yes / no",
+  get text() { return companiesWording.text("manageColumnsDialog.text"); },
+  get number() { return companiesWording.text("manageColumnsDialog.number"); },
+  get date() { return companiesWording.text("manageColumnsDialog.date"); },
+  get boolean() { return companiesWording.text("common.yesNo"); },
 };
 
 const TARGET_LABELS: Record<CustomColumnTarget, string> = {
-  company: "Company",
-  candidate: "Person",
+  get company() { return companiesWording.text("manageColumnsDialog.company"); },
+  get candidate() { return companiesWording.text("manageColumnsDialog.person"); },
 };
 
 const LABEL = "font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3";
@@ -120,7 +120,7 @@ export function ManageColumnsDialog({
   };
 
   return (
-    <Modal open={open} onClose={onClose} title="Columns on this mandate" className="md:w-[620px]">
+    <Modal open={open} onClose={onClose} title={companiesWording.text("manageColumnsDialog.columnsOnThisMandate")} className="md:w-[620px]">
       <div className="flex flex-col gap-4">
         {columns.length === 0 ? (
           <p className="font-sans text-[13px] text-u-text3">
@@ -136,7 +136,7 @@ export function ManageColumnsDialog({
                 {renaming?.id === column.id ? (
                   <Input
                     autoFocus
-                    aria-label={`New name for ${column.label}`}
+                    aria-label={companiesWording.text("manageColumnsDialog.newNameForLabel", { label: column.label })}
                     value={renaming.label}
                     onChange={(event) => setRenaming({ id: column.id, label: event.target.value })}
                     onKeyDown={(event) => {
@@ -170,7 +170,7 @@ export function ManageColumnsDialog({
                 <span className="flex flex-none gap-1.5">
                   <button
                     type="button"
-                    aria-label={`Move ${column.label} earlier`}
+                    aria-label={companiesWording.text("manageColumnsDialog.moveLabelEarlier", { label: column.label })}
                     onClick={() => move(column, -1)}
                     disabled={reorder.isPending}
                     className={`${ROW_BUTTON} text-u-text2 hover:border-u-text3 hover:text-u-text`}
@@ -179,7 +179,7 @@ export function ManageColumnsDialog({
                   </button>
                   <button
                     type="button"
-                    aria-label={`Move ${column.label} later`}
+                    aria-label={companiesWording.text("manageColumnsDialog.moveLabelLater", { label: column.label })}
                     onClick={() => move(column, 1)}
                     disabled={reorder.isPending}
                     className={`${ROW_BUTTON} text-u-text2 hover:border-u-text3 hover:text-u-text`}
@@ -191,7 +191,7 @@ export function ManageColumnsDialog({
                     onClick={() => setRenaming({ id: column.id, label: column.label })}
                     className={`${ROW_BUTTON} text-u-text2 hover:border-u-text3 hover:text-u-text`}
                   >
-                    Rename
+                    {companiesWording.text("manageColumnsDialog.rename")}
                   </button>
                   <button
                     type="button"
@@ -199,7 +199,7 @@ export function ManageColumnsDialog({
                     disabled={update.isPending}
                     className={`${ROW_BUTTON} text-u-text2 hover:border-u-text3 hover:text-u-text`}
                   >
-                    {column.hidden ? "Show" : "Hide"}
+                    {column.hidden ? companiesWording.text("manageColumnsDialog.show") : companiesWording.text("manageColumnsDialog.hide")}
                   </button>
                   <button
                     type="button"
@@ -207,7 +207,7 @@ export function ManageColumnsDialog({
                     disabled={remove.isPending}
                     className={`${ROW_BUTTON} text-u-offlimits hover:border-u-offlimits`}
                   >
-                    Remove
+                    {companiesWording.text("manageColumnsDialog.remove")}
                   </button>
                 </span>
               </li>
@@ -216,26 +216,26 @@ export function ManageColumnsDialog({
         )}
 
         <div className="rounded-lg border border-u-border p-2.5">
-          <p className={`mb-2 ${LABEL}`}>Add a column</p>
+          <p className={`mb-2 ${LABEL}`}>{companiesWording.text("manageColumnsDialog.addAColumn")}</p>
           <div className="flex flex-wrap gap-2">
             <Input
-              aria-label="New column name"
-              placeholder="e.g. Ethnicity"
+              aria-label={companiesWording.text("manageColumnsDialog.newColumnName")}
+              placeholder={companiesWording.text("manageColumnsDialog.eGEthnicity")}
               value={newLabel}
               onChange={(event) => setNewLabel(event.target.value)}
               className="min-w-[160px] flex-1"
             />
             <Select
-              aria-label="What the new column is about"
+              aria-label={companiesWording.text("manageColumnsDialog.whatTheNewColumnIs")}
               value={newTarget}
               onChange={(event) => setNewTarget(event.target.value as CustomColumnTarget)}
               className="w-auto flex-none"
             >
-              <option value="candidate">About the person</option>
-              <option value="company">About the company</option>
+              <option value="candidate">{companiesWording.text("common.aboutThePerson")}</option>
+              <option value="company">{companiesWording.text("common.aboutTheCompany")}</option>
             </Select>
             <Select
-              aria-label="Kind of value in the new column"
+              aria-label={companiesWording.text("manageColumnsDialog.kindOfValueInThe")}
               value={newType}
               onChange={(event) => setNewType(event.target.value as CustomColumnType)}
               className="w-auto flex-none"
@@ -252,14 +252,14 @@ export function ManageColumnsDialog({
               disabled={newLabel.trim().length === 0}
               className="flex-none"
             >
-              Add
+              {companiesWording.text("manageColumnsDialog.add")}
             </Button>
           </div>
         </div>
 
         <div className="flex justify-end">
           <Button variant="secondary" onClick={onClose}>
-            Done
+            {companiesWording.text("manageColumnsDialog.done")}
           </Button>
         </div>
       </div>

@@ -25,8 +25,8 @@ import { ConsentPromptDialog } from "./ConsentPromptDialog";
 import { PositionConsentPopup } from "../../candidates/components/consent/PositionConsentPopup";
 import { pipelineWording } from "../wording";
 
-const CLIENT_VISIBLE_HINT = "Client-visible profile only. Emails and private notes remain internal.";
-const DECLINED_EVERYWHERE = "Declined: hidden from every client until an admin undoes it.";
+const clientVisibleHint = () => pipelineWording.text("clientVisibleSwitch.clientVisibleHint");
+const declinedEverywhere = () => pipelineWording.text("clientVisibleSwitch.declinedEverywhere");
 
 const PILL_TONES: Record<ConsentMarkKind, string> = {
   all: "border-u-direct bg-u-direct text-u-surface",
@@ -93,25 +93,25 @@ export function ClientVisibleSwitch({
     : clientVisibility.isPending
       ? (clientVisibility.variables?.clientVisible ?? clientVisible)
       : clientVisible;
-  const lockedWhy = consentDisplay === "row" ? declinedHiddenTitleOf(consentRow) : DECLINED_EVERYWHERE;
+  const lockedWhy = consentDisplay === "row" ? declinedHiddenTitleOf(consentRow) : declinedEverywhere();
   const terms = state ? consentTermsOf(state) : "";
   const title = [CONSENT_LABELS[kind], terms].filter(Boolean).join(" · ");
   const position = {
     projectId,
-    title: outlet?.project.positionTitle ?? "This position",
+    title: outlet?.project.positionTitle ?? pipelineWording.text("clientVisibleSwitch.thisPosition"),
     context: outlet?.project.clientName ?? null,
   };
 
   return (
     <div>
-      <div className="flex items-center gap-2" title={locked ? lockedWhy : CLIENT_VISIBLE_HINT}>
+      <div className="flex items-center gap-2" title={locked ? lockedWhy : clientVisibleHint()}>
         <Icon d={ICONS.eye} size={14} className="text-u-text3" />
-        <span className="text-body text-u-text">Client visible</span>
+        <span className="text-body text-u-text">{pipelineWording.text("common.clientVisible")}</span>
         <Icon d={ICONS.info} size={13} className="text-u-text3" />
         <span className={cn("ms-auto", locked && "opacity-45")}>
           <Toggle
             checked={shown}
-            label="Client visible"
+            label={pipelineWording.text("common.clientVisible")}
             disabled={locked || clientVisibility.isPending}
             onChange={(checked) => {
               if (checked && consents.asksBeforeShowing && kind === "none") setPrompting(true);
@@ -123,18 +123,18 @@ export function ClientVisibleSwitch({
       {locked ? (
         <p className="mt-1 text-meta text-u-text3">{lockedWhy}</p>
       ) : (
-        <p className="sr-only">{CLIENT_VISIBLE_HINT}</p>
+        <p className="sr-only">{clientVisibleHint()}</p>
       )}
 
       {consents.on && consentDisplay === "row" && (
         <>
           <div className="mt-3 flex items-center gap-2">
             <Icon d={ICONS.shield} size={14} className="flex-none text-u-text3" />
-            <span className="text-body text-u-text">Consent</span>
+            <span className="text-body text-u-text">{pipelineWording.text("clientVisibleSwitch.consent")}</span>
             <button
               type="button"
               aria-haspopup="dialog"
-              aria-label={`Consent: ${title}. Change or see the proof`}
+              aria-label={pipelineWording.text("clientVisibleSwitch.consentTitleChangeOrSee", { title })}
               title={title}
               onClick={() => setRecording(true)}
               className={cn(
@@ -154,7 +154,7 @@ export function ClientVisibleSwitch({
         <button
           type="button"
           aria-haspopup="dialog"
-          aria-label={`Consent: ${title}. Change or see the proof`}
+          aria-label={pipelineWording.text("clientVisibleSwitch.consentTitleChangeOrSee", { title })}
           title={[CONSENT_SHORT_LABELS[kind], state ? consentProofLineOf(state) : "", terms].filter(Boolean).join(" · ")}
           onClick={() => setRecording(true)}
           className={cn(
