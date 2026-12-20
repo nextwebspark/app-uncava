@@ -1597,7 +1597,7 @@
       "text": "Vesting schedule"
     },
     {
-      "key": "brief.compensationStep.vestingScheduleEG4",
+      "key": "brief.compensationStep.vestingSchedulePlaceholder",
       "page": "Position brief",
       "area": "Compensation step",
       "kind": "control",
@@ -2290,7 +2290,7 @@
       "text": "Couldn't read {list} from {fileName}. The rest was filled."
     },
     {
-      "key": "brief.positionPage.couldntReadListFromFileNameThe",
+      "key": "brief.positionPage.couldntReadListNothingNew",
       "page": "Position brief",
       "area": "Position page",
       "kind": "description",
@@ -2388,6 +2388,13 @@
       "text": "Read from document"
     },
     {
+      "key": "brief.positionPage.readSummaryWithSkippedLines",
+      "page": "Position brief",
+      "area": "Position page",
+      "kind": "toast",
+      "text": "{summary} — some reporting lines didn't fit because {reason, select, full {the org chart is at its seat limit} other {this mandate has no seat yet}}."
+    },
+    {
       "key": "brief.positionPage.redraftTheBrief",
       "page": "Position brief",
       "area": "Position page",
@@ -2409,7 +2416,7 @@
       "text": "renamed the mandate \"{name}\""
     },
     {
-      "key": "brief.positionPage.reportingLinesFromFileNameDidntToast",
+      "key": "brief.positionPage.reportingLinesSkipped",
       "page": "Position brief",
       "area": "Position page",
       "kind": "toast",
@@ -2442,13 +2449,6 @@
       "area": "Position page",
       "kind": "control",
       "text": "the role brief"
-    },
-    {
-      "key": "brief.positionPage.summarySomeReportingLinesDidntToast",
-      "page": "Position brief",
-      "area": "Position page",
-      "kind": "toast",
-      "text": "{summary} — some reporting lines didn't fit because {reason, select, full {the org chart is at its seat limit} other {this mandate has no seat yet}}."
     },
     {
       "key": "brief.positionPage.thatFileIsTooLargeToast",
@@ -31074,7 +31074,7 @@
       "text": "A mandate must keep a lead — make someone else lead first"
     },
     {
-      "key": "positions.common.bCompaniesBCosB2",
+      "key": "positions.common.companiesCos",
       "page": "Positions",
       "area": "Shared",
       "kind": "control",
@@ -31945,7 +31945,7 @@
       "key": "positions.projectRoleChips.ownsTheMandateItsTeam",
       "page": "Positions",
       "area": "Project role chips",
-      "kind": "control",
+      "kind": "description",
       "text": "owns the mandate, its team and client access"
     },
     {
@@ -31966,7 +31966,7 @@
       "key": "positions.projectRoleChips.sourcesAndVerifiesCandidates",
       "page": "Positions",
       "area": "Project role chips",
-      "kind": "control",
+      "kind": "description",
       "text": "sources and verifies candidates"
     },
     {
@@ -32075,13 +32075,6 @@
       "text": "Nothing fits this search and stage."
     },
     {
-      "key": "positions.projectsPage.positionCount",
-      "page": "Positions",
-      "area": "Projects page",
-      "kind": "control",
-      "text": "{shown, plural, one {# position} other {# positions}}"
-    },
-    {
       "key": "positions.projectsPage.positionCountFiltered",
       "page": "Positions",
       "area": "Projects page",
@@ -32110,7 +32103,7 @@
       "text": "Show all stages"
     },
     {
-      "key": "positions.projectsPage.showArchivedArchivedCount",
+      "key": "positions.projectsPage.showArchived",
       "page": "Positions",
       "area": "Projects page",
       "kind": "control",

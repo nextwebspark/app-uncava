@@ -180,7 +180,7 @@ export function CompensationStep({
             <UnderlineField
               value={compensation.incentiveVesting ?? ""}
               aria-label={briefWording.text("compensationStep.vestingSchedule")}
-              placeholder={briefWording.text("compensationStep.vestingScheduleEG4")}
+              placeholder={briefWording.text("compensationStep.vestingSchedulePlaceholder")}
               onChange={(event) => onChange({ incentiveVesting: event.target.value || null })}
               // Quiet inline caption under the LTIP figure, not a field of its own — kept borderless
               // and unboxed rather than inheriting UnderlineField's usual box.

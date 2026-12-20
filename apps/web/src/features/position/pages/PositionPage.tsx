@@ -754,8 +754,8 @@ function PositionBrief({ projectId, position }: { projectId: string; position: P
         const reason = orgChartSkip.reason === "full" ? "full" : "noSeat";
         toast(
           summary
-            ? briefWording.text("positionPage.summarySomeReportingLinesDidntToast", { summary, reason })
-            : briefWording.text("positionPage.reportingLinesFromFileNameDidntToast", { fileName, reason }),
+            ? briefWording.text("positionPage.readSummaryWithSkippedLines", { summary, reason })
+            : briefWording.text("positionPage.reportingLinesSkipped", { fileName, reason }),
         );
       } else toast(summary ?? briefWording.text("positionPage.nothingNewToReadFromToast"));
     },
@@ -1025,7 +1025,7 @@ function readProblemOf(
     const list = sentenceOf(rejected.map((section) => SECTION_NAMES[section]), false);
     return changedAnything
       ? briefWording.text("positionPage.couldntReadListFromFileName", { list, fileName })
-      : briefWording.text("positionPage.couldntReadListFromFileNameThe", { list, fileName });
+      : briefWording.text("positionPage.couldntReadListNothingNew", { list, fileName });
   }
   if (changedAnything) return null;
 

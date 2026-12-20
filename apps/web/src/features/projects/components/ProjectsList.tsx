@@ -121,7 +121,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         <div className="flex items-center gap-2.5 border-t border-u-border pt-2.5">
           <TeamStack team={project.team} />
           <span className="ml-auto font-mono text-[11px] text-u-text2">
-            {positionsWording.rich("common.bCompaniesBCosB2", { companies: project.companies, candidates: project.candidates }, {
+            {positionsWording.rich("common.companiesCos", { companies: project.companies, candidates: project.candidates }, {
               b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
               b2: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
             })}

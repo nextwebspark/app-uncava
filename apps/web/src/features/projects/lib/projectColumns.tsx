@@ -104,7 +104,7 @@ export const projectColumnsOf = () =>
       const project = info.row.original;
       return (
         <span className="whitespace-nowrap font-mono text-xs text-u-text2">
-          {positionsWording.rich("common.bCompaniesBCosB2", { companies: project.companies, candidates: project.candidates }, {
+          {positionsWording.rich("common.companiesCos", { companies: project.companies, candidates: project.candidates }, {
             b: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
             b2: (chunks) => <b className="font-semibold text-u-text">{chunks}</b>,
           })}

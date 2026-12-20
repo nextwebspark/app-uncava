@@ -324,7 +324,7 @@ export const briefWording = defineWording(
     "compensationStep.incentiveAmount": { kind: "control", area: "Compensation step", text: "Incentive amount" },
     "compensationStep.totalValue": { kind: "control", area: "Compensation step", text: "total value" },
     "compensationStep.vestingSchedule": { kind: "control", area: "Compensation step", text: "Vesting schedule" },
-    "compensationStep.vestingScheduleEG4": {
+    "compensationStep.vestingSchedulePlaceholder": {
       kind: "control",
       area: "Compensation step",
       text: "Vesting schedule, e.g. 4-year vesting",
@@ -470,12 +470,12 @@ export const briefWording = defineWording(
       text: "Name every competency, or remove the empty one. The weighting can't be saved until then.",
     },
     "positionPage.positionBrief": { kind: "control", area: "Position page", text: "Position brief" },
-    "positionPage.summarySomeReportingLinesDidntToast": {
+    "positionPage.readSummaryWithSkippedLines": {
       kind: "toast",
       area: "Position page",
       text: "{summary} — some reporting lines didn't fit because {reason, select, full {the org chart is at its seat limit} other {this mandate has no seat yet}}.",
     },
-    "positionPage.reportingLinesFromFileNameDidntToast": {
+    "positionPage.reportingLinesSkipped": {
       kind: "toast",
       area: "Position page",
       text: "Reporting lines from {fileName} didn't fit because {reason, select, full {the org chart is at its seat limit} other {this mandate has no seat yet}}.",
@@ -498,7 +498,7 @@ export const briefWording = defineWording(
       area: "Position page",
       text: "Couldn't read {list} from {fileName}. The rest was filled.",
     },
-    "positionPage.couldntReadListFromFileNameThe": {
+    "positionPage.couldntReadListNothingNew": {
       kind: "description",
       area: "Position page",
       text: "Couldn't read {list} from {fileName}. The rest was read, with nothing new in it.",

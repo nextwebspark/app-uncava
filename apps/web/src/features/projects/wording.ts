@@ -517,13 +517,13 @@ export const positionsWording = defineWording(
     "projectPeopleBar.invite": { kind: "control", area: "Project people bar", text: "Invite" },
     "projectRoleChips.lead": { kind: "control", area: "Project role chips", text: "Lead" },
     "projectRoleChips.ownsTheMandateItsTeam": {
-      kind: "control",
+      kind: "description",
       area: "Project role chips",
       text: "owns the mandate, its team and client access",
     },
     "projectRoleChips.researcher": { kind: "control", area: "Project role chips", text: "Researcher" },
     "projectRoleChips.sourcesAndVerifiesCandidates": {
-      kind: "control",
+      kind: "description",
       area: "Project role chips",
       text: "sources and verifies candidates",
     },
@@ -546,7 +546,7 @@ export const positionsWording = defineWording(
     "projectTeamTable.you": { kind: "control", area: "Project team table", text: "You" },
     "projectsList.positions": { kind: "control", area: "Projects list", text: "Positions" },
     "projectsList.leadFullName": { kind: "control", area: "Projects list", text: "Lead · {fullName}" },
-    "common.bCompaniesBCosB2": {
+    "common.companiesCos": {
       kind: "control",
       area: "Shared",
       text: "<b>{companies}</b> cos · <b2>{candidates}</b2> cand",
@@ -590,11 +590,7 @@ export const positionsWording = defineWording(
     },
     "projectsPage.clearFilters": { kind: "control", area: "Projects page", text: "Clear filters" },
     "projectsPage.showAllStages": { kind: "control", area: "Projects page", text: "Show all stages" },
-    "projectsPage.showArchivedArchivedCount": {
-      kind: "control",
-      area: "Projects page",
-      text: "Show archived ({archivedCount})",
-    },
+    "projectsPage.showArchived": { kind: "control", area: "Projects page", text: "Show archived ({archivedCount})" },
     "teamAccessPage.teamAccess": { kind: "control", area: "Team access page", text: "Team & access" },
     "teamAccessPage.addContact": { kind: "control", area: "Team access page", text: "Add contact" },
     "teamAccessPage.removeYourselfFromPositionTitle": {
@@ -739,11 +735,6 @@ export const positionsWording = defineWording(
       kind: "description",
       area: "Activity",
       text: "<b>{named, select, yes {{actor}} other {Someone}}</b> {stage, select, inUniverse {exported the universe} shortlisted {exported the shortlist} declined {exported the declined list} other {exported companies}}",
-    },
-    "projectsPage.positionCount": {
-      kind: "control",
-      area: "Projects page",
-      text: "{shown, plural, one {# position} other {# positions}}",
     },
     "projectsPage.positionCountFiltered": {
       kind: "control",

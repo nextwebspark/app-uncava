@@ -276,7 +276,7 @@ export function ProjectsPage() {
           chips={chips}
           activeChip={chip}
           onChipChange={setChip}
-          filter={<GridFilterButton filters={columnFilters} resultLabel={countLabel(rows.length, searched.length, true)} />}
+          filter={<GridFilterButton filters={columnFilters} resultLabel={countLabel(rows.length, searched.length)} />}
           trailing={
             <ColumnPicker
               columns={hideableProjectColumns}
@@ -376,7 +376,7 @@ function ListEmptyState({
       </Button>
       {archivedCount > 0 && (
         <Button variant="secondary" onClick={onShowArchived}>
-          {positionsWording.text("projectsPage.showArchivedArchivedCount", { archivedCount })}
+          {positionsWording.text("projectsPage.showArchived", { archivedCount })}
         </Button>
       )}
     </EmptyState>
@@ -384,10 +384,8 @@ function ListEmptyState({
 }
 
 
-/** "3 positions", or under a filter "0 of 3 positions" — so a narrowed list never reads as having none. */
-function countLabel(shown: number, total: number, filtered: boolean): string {
-  return filtered
-    ? positionsWording.text("projectsPage.positionCountFiltered", { shown, total })
-    : positionsWording.text("projectsPage.positionCount", { shown });
+/** "0 of 3 positions" under a filter, so a narrowed list never reads as having none. */
+function countLabel(shown: number, total: number): string {
+  return positionsWording.text("projectsPage.positionCountFiltered", { shown, total });
 }
 
