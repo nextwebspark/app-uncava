@@ -59,6 +59,8 @@ const TEXT_ATTRIBUTES = new Set([
   "emptyTitle",
   "emptyBody",
   "actionLabel",
+  "question",
+  "findingLabel",
 ]);
 /** Names that read the same in every language, counted nowhere. */
 const BRANDS = new Set([

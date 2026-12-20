@@ -48,11 +48,13 @@ export function SectorTreemap({ rows, universeCount }: { rows: Breakdown[]; univ
     <ReportPanel as="figure">
       <figcaption className="mb-3.5">
         <div className="flex items-baseline justify-between gap-3 text-[9.5px] font-bold uppercase tracking-[0.1em] text-u-text3">
-          <span>Intelligence universe</span>
-          <span>Target universe</span>
+          <span>{reportsWording.text("sectorTreemap.intelligenceUniverse")}</span>
+          <span>{reportsWording.text("sectorTreemap.targetUniverse")}</span>
         </div>
         <div className="mt-1 flex items-end justify-between gap-3">
-          <div className="text-[19px] font-bold leading-tight tracking-[-0.01em]">Companies by sector</div>
+          <div className="text-[19px] font-bold leading-tight tracking-[-0.01em]">
+            {reportsWording.text("sectorTreemap.companiesBySector")}
+          </div>
           <div className="font-u-num text-[19px] font-bold leading-tight">n={universeCount}</div>
         </div>
       </figcaption>
@@ -66,7 +68,11 @@ export function SectorTreemap({ rows, universeCount }: { rows: Breakdown[]; univ
             const share = tile.width * tile.height * 0.01;
             // A tail tile draws neither figure, so without this it would carry no text at all — and
             // `title` alone reaches no screen reader, no keyboard and no touch.
-            const description = `${tile.row.key} — ${tile.row.value} companies, ${share1(tile.row.value, counted)}% of the sectored universe`;
+            const description = reportsWording.text("sectorTreemap.tileDescription", {
+              sector: tile.row.key,
+              count: tile.row.value,
+              share: share1(tile.row.value, counted),
+            });
             return (
               <div
                 key={tile.row.key}

@@ -17,7 +17,10 @@ import { Icon, ICONS } from "../../../components/layout/Icon";
 import { ReportPanel } from "./ReportCard";
 import { reportsWording } from "../wording";
 
-const PANEL_LABEL: Record<CompetencyPanel, string> = { technical: "Technical", behavioural: "Behavioural" };
+const PANEL_LABEL: Record<CompetencyPanel, string> = {
+  get technical() { return reportsWording.text("rankingWeighting.technical"); },
+  get behavioural() { return reportsWording.text("rankingWeighting.behavioural"); },
+};
 const PANEL_TEXT: Record<CompetencyPanel, string> = { technical: "text-u-inferred", behavioural: "text-u-signal" };
 const PANEL_FILL: Record<CompetencyPanel, string> = { technical: "bg-u-inferred", behavioural: "bg-u-signal" };
 const STEP = 5;
@@ -47,30 +50,34 @@ export function GroupWeighting({ criteria, baseline, weighting, onChange }: Weig
   return (
     <ReportPanel className={WEIGHTING_PANEL}>
       <div className="flex flex-col gap-3">
-        <WeightingHeader title="Weighting">
+        <WeightingHeader title={reportsWording.text("rankingWeighting.weighting")}>
           <span className="rounded-full bg-u-inferred-tint px-2.5 py-1 text-meta text-u-inferred">
-            Scenario {splitLabel(technical)}
+            {reportsWording.text("rankingWeighting.scenarioSplit", { splitLabel: splitLabel(technical) })}
           </span>
         </WeightingHeader>
         <div className="flex justify-between text-note text-u-text2">
-          <span>Group weighting</span>
-          <span>Baseline {splitLabel(baseline.share)}</span>
+          <span>{reportsWording.text("rankingWeighting.groupWeighting")}</span>
+          <span>
+            {reportsWording.text("rankingWeighting.baselineSplit", {
+              splitLabel: splitLabel(baseline.share),
+            })}
+          </span>
         </div>
         <div className="flex items-end justify-between">
           <div className="flex flex-col gap-0.5 text-u-inferred">
             <span className="font-u-num text-figure font-semibold">{technical}%</span>
-            <span className="text-body">Technical</span>
+            <span className="text-body">{reportsWording.text("rankingWeighting.technical")}</span>
           </div>
           <div className="flex flex-col items-end gap-0.5 text-u-signal">
             <span className="font-u-num text-figure font-semibold">{100 - technical}%</span>
-            <span className="text-body">Behavioural</span>
+            <span className="text-body">{reportsWording.text("rankingWeighting.behavioural")}</span>
           </div>
         </div>
         <SplitSlider
           value={technical}
           disabled={!onChange || !splitMoves}
           onChange={setShare}
-          label="Technical weight"
+          label={reportsWording.text("rankingWeighting.technicalWeight")}
         />
         <div className="text-meta text-u-text2">
           {splitMoves
@@ -96,33 +103,35 @@ export function CompetencyWeights({ criteria, weighting, onChange }: Omit<Weight
 
   return (
     <ReportPanel className={WEIGHTING_PANEL}>
-      <WeightingHeader title="Competency weights">
+      <WeightingHeader title={reportsWording.text("common.competencyWeights")}>
         {changed.length > 0 && (
           <span className="rounded-full bg-u-signal-tint px-2.5 py-1 text-meta text-u-signal">
-            {changed.length} changed
+            {reportsWording.text("rankingWeighting.changedCount", { changedCount: changed.length })}
           </span>
         )}
         <button
           type="button"
           onClick={() => setShowWeights((shown) => !shown)}
           aria-expanded={showWeights}
-          aria-label={showWeights ? "Hide competency weights" : "Show competency weights"}
+          aria-label={showWeights ? reportsWording.text("rankingWeighting.hideCompetencyWeights") : reportsWording.text("rankingWeighting.showCompetencyWeights")}
           className="flex p-0.5 text-u-text2 transition hover:text-u-text"
         >
           <Icon d={ICONS.chevronDown} size={16} className={cn("transition", showWeights && "rotate-180")} />
         </button>
       </WeightingHeader>
       <p className="mt-3 text-note text-u-text2">
-        Adjustments stay active while hidden. {PANELS.map((panel) =>
-          criteriaOf(criteria, panel).length === 0
-            ? null
-            : `${PANEL_LABEL[panel]} ${criteriaOf(criteria, panel)
-                .map((criterion) => weighting.weights[criterion.key])
-                .join("/")}`,
-        )
-          .filter(Boolean)
-          .join(" · ")}
-        .
+        {reportsWording.text("rankingWeighting.adjustmentsStayActive", {
+          weights: PANELS.flatMap((panel) =>
+            criteriaOf(criteria, panel).length === 0
+              ? []
+              : [
+                reportsWording.text("rankingWeighting.panelWeights", {
+                  panel,
+                  weights: criteriaOf(criteria, panel).map((criterion) => weighting.weights[criterion.key]).join("/"),
+                }),
+              ],
+          ).join(" · "),
+        })}
       </p>
       {showWeights && (
         <div className="mt-3 flex flex-col gap-4">
@@ -136,7 +145,7 @@ export function CompetencyWeights({ criteria, weighting, onChange }: Omit<Weight
                 <div className="flex justify-between gap-2.5">
                   <span className="text-note font-semibold">{PANEL_LABEL[panel]}</span>
                   <span className={cn("text-meta", isOff ? "text-u-offlimits" : PANEL_TEXT[panel])}>
-                    Within-group · {total}%{isOff && " · must total 100%"}
+                    {reportsWording.text("rankingWeighting.withinGroup", { total, off: isOff ? "yes" : "no" })}
                   </span>
                 </div>
                 {panelCriteria.map((criterion) => (
@@ -155,7 +164,9 @@ export function CompetencyWeights({ criteria, weighting, onChange }: Omit<Weight
                       onChange={(weight) => setWeight(criterion.key, weight)}
                     />
                     <span className="text-meta text-u-text2">
-                      Effective overall: {formatPercent(effectiveOverall(criterion, criteria, weighting))}
+                      {reportsWording.text("rankingWeighting.effectiveOverallPercent", {
+                        percent: formatPercent(effectiveOverall(criterion, criteria, weighting)),
+                      })}
                     </span>
                   </div>
                 ))}
@@ -164,8 +175,11 @@ export function CompetencyWeights({ criteria, weighting, onChange }: Omit<Weight
           })}
           {noted && (
             <p className="text-meta text-u-text2">
-              {noted.name} {changed.includes(noted) ? "now contributes" : "contributes"}{" "}
-              {formatPercent(effectiveOverall(noted, criteria, weighting))} overall.
+              {reportsWording.text("rankingWeighting.contributesOverall", {
+                name: noted.name,
+                changed: changed.includes(noted) ? "yes" : "no",
+                percent: formatPercent(effectiveOverall(noted, criteria, weighting)),
+              })}
             </p>
           )}
         </div>

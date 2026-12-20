@@ -411,7 +411,7 @@ describe("ReportsPage", () => {
 
     renderPage("dei");
     const requirement = await screen.findByRole("combobox", { name: "Local-national requirement" });
-    expect(requirement).toHaveValue("GCC nationals");
+    expect(requirement).toHaveDisplayValue("GCC nationals");
 
     await user.selectOptions(screen.getByRole("combobox", { name: "Seniority level" }), "C-Suite");
 

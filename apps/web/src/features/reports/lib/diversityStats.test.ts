@@ -63,7 +63,7 @@ describe("feasibility", () => {
   const diversity = SAMPLE_REPORT.diversity;
 
   it("counts GCC nationals across every level by default, and says how many are not confirmed", () => {
-    const fit = feasibility(diversity, { requirement: LOCAL_REQUIREMENTS[0].label, level: ALL_LEVELS_FILTER });
+    const fit = feasibility(diversity, { requirement: LOCAL_REQUIREMENTS[0].id, level: ALL_LEVELS_FILTER });
 
     expect(fit.qualifying).toBe(58);
     expect(fit.scope).toBe(110);
@@ -71,7 +71,7 @@ describe("feasibility", () => {
   });
 
   it("narrows to one status at one level", () => {
-    const fit = feasibility(diversity, { requirement: "KSA nationals", level: "C-Suite" });
+    const fit = feasibility(diversity, { requirement: "ksa", level: "C-Suite" });
 
     expect(fit.qualifying).toBe(14);
     expect(fit.scope).toBe(48);
@@ -81,7 +81,7 @@ describe("feasibility", () => {
   });
 
   it("says none when a requirement has nobody at a level that holds confirmed people", () => {
-    const fit = feasibility(diversity, { requirement: "Other GCC nationals", level: "Board" });
+    const fit = feasibility(diversity, { requirement: "otherGcc", level: "Board" });
 
     expect(fit.qualifying).toBe(0);
     expect(fit.scope).toBe(5);
@@ -100,7 +100,7 @@ describe("feasibility", () => {
         },
       ],
     };
-    const fit = feasibility(folded, { requirement: "KSA nationals", level: "Other / fewer than 3" });
+    const fit = feasibility(folded, { requirement: "ksa", level: "Other / fewer than 3" });
 
     expect(fit.qualifying).toBe(3);
     expect(fit.scope).toBe(6);
@@ -116,7 +116,7 @@ describe("feasibility", () => {
           : row,
       ),
     };
-    const fit = feasibility(unconfirmed, { requirement: "GCC nationals", level: ALL_LEVELS_FILTER });
+    const fit = feasibility(unconfirmed, { requirement: "gcc", level: ALL_LEVELS_FILTER });
 
     expect(fit.byLevel.map((l) => l.level)).toEqual(["C-Suite", "N-1", "N-2"]);
     expect(fit.unconfirmedInScope).toBe(11);

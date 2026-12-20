@@ -6,7 +6,9 @@ import type {
   SeniorityLevel,
 } from "../api/types";
 import { percent } from "./figures";
+import { reportsWording } from "../wording";
 
+/** @untranslated A filter value compared with the server's level names; the select draws its own label. */
 export const ALL_LEVELS_FILTER = "All levels";
 
 /**
@@ -15,23 +17,31 @@ export const ALL_LEVELS_FILTER = "All levels";
  */
 export const LOCAL_REQUIREMENTS = [
   {
-    label: "GCC nationals",
-    phrase: "a GCC national",
+    id: "gcc",
+    get label() { return reportsWording.text("diversityStats.gccNationals"); },
     meets: (split: LocalNationalSplit) => split.uaeNationals + split.ksaNationals + split.otherGccNationals,
   },
-  { label: "UAE nationals", phrase: "a UAE national", meets: (split: LocalNationalSplit) => split.uaeNationals },
-  { label: "KSA nationals", phrase: "a KSA national", meets: (split: LocalNationalSplit) => split.ksaNationals },
   {
-    label: "Other GCC nationals",
-    phrase: "a GCC national from outside the UAE and KSA",
+    id: "uae",
+    get label() { return reportsWording.text("common.uaeNationals"); },
+    meets: (split: LocalNationalSplit) => split.uaeNationals,
+  },
+  {
+    id: "ksa",
+    get label() { return reportsWording.text("common.ksaNationals"); },
+    meets: (split: LocalNationalSplit) => split.ksaNationals,
+  },
+  {
+    id: "otherGcc",
+    get label() { return reportsWording.text("diversityStats.otherGccNationals"); },
     meets: (split: LocalNationalSplit) => split.otherGccNationals,
   },
 ] as const;
 
 export type LocalRequirement = (typeof LOCAL_REQUIREMENTS)[number];
 
-export function requirementOf(label: string): LocalRequirement {
-  return LOCAL_REQUIREMENTS.find((requirement) => requirement.label === label) ?? LOCAL_REQUIREMENTS[0];
+export function requirementOf(id: string): LocalRequirement {
+  return LOCAL_REQUIREMENTS.find((requirement) => requirement.id === id) ?? LOCAL_REQUIREMENTS[0];
 }
 
 /** Everyone whose status somebody confirmed, either way — the denominator every localisation figure uses. */
@@ -91,7 +101,12 @@ export function nationalityStats(diversity: ReportDiversity): NationalityStats {
   };
 }
 
-const SHORT_COUNTRY: Record<string, string> = { AE: "UAE", SA: "KSA", GB: "UK", US: "USA" };
+const SHORT_COUNTRY: Record<string, string> = {
+  get AE() { return reportsWording.text("diversityStats.shortAE"); },
+  get SA() { return reportsWording.text("diversityStats.shortSA"); },
+  get GB() { return reportsWording.text("diversityStats.shortGB"); },
+  get US() { return reportsWording.text("diversityStats.shortUS"); },
+};
 
 /** The ring's centre is narrow: the four names the mockup shortens, shortened. */
 export function shortNameOf(row: NationalityRow): string {

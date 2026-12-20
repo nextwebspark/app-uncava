@@ -1,3 +1,4 @@
+import { reportsWording } from "../wording";
 import { cn } from "../../../lib/cn";
 import type { SeniorityLevel } from "../api/types";
 import type { HeatRow } from "../lib/marketStats";
@@ -51,8 +52,8 @@ function HeatmapRow({ row, onSelect }: { row: HeatRow; onSelect: (sector: string
             key={cell.sector}
             type="button"
             onClick={() => onSelect(cell.sector, cell.level)}
-            aria-label={`${cell.sector} · ${cell.level}: ${cell.count} executives`}
-            title={`${cell.sector} · ${cell.level} — ${isEmpty ? "no executive yet" : `${cell.count} executives`}`}
+            aria-label={reportsWording.text("sectorSeniorityHeatmap.cellLabel", { sector: cell.sector, level: cell.level, count: cell.count })}
+            title={reportsWording.text("sectorSeniorityHeatmap.cellTitle", { sector: cell.sector, level: cell.level, count: isEmpty ? 0 : cell.count })}
             className={cn(
               "grid h-11 place-items-center rounded-[7px] font-u-num text-[13px] transition-[transform,box-shadow] duration-100",
               isEmpty

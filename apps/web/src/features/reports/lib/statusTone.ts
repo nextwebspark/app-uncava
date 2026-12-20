@@ -1,26 +1,32 @@
 import type { CandidatePipelineStage } from "../../candidates/api/types";
 import { findStatus, isOutOfProcess, LEGACY_CATALOG } from "../../candidates/lib/pipelineStatus";
 import type { PipelineCatalog } from "../../workspace/api/types";
+import { reportsWording } from "../wording";
 
 /** Where the mandate has got to with someone, in the four readings the report draws — read off their status. */
 export type StatusTone = "interested" | "inConversation" | "closed" | "untouched";
 
 export const STATUS_TONES: Record<StatusTone, { label: string; fill: string; swatch: string; pill: string }> = {
-  interested: { label: "Interested or further", fill: "fill-u-direct", swatch: "bg-u-direct", pill: "bg-u-direct-tint text-u-direct" },
+  interested: {
+    get label() { return reportsWording.text("statusTone.interestedOrFurther"); },
+    fill: "fill-u-direct",
+    swatch: "bg-u-direct",
+    pill: "bg-u-direct-tint text-u-direct",
+  },
   inConversation: {
-    label: "In conversation",
+    get label() { return reportsWording.text("statusTone.inConversation"); },
     fill: "fill-u-adjacent",
     swatch: "bg-u-adjacent",
     pill: "bg-u-adjacent-tint text-u-adjacent",
   },
   closed: {
-    label: "Out of process",
+    get label() { return reportsWording.text("common.outOfProcess"); },
     fill: "fill-u-offlimits",
     swatch: "bg-u-offlimits",
     pill: "bg-u-offlimits-tint text-u-offlimits",
   },
   untouched: {
-    label: "Identified",
+    get label() { return reportsWording.text("statusTone.identified"); },
     fill: "fill-u-text3",
     swatch: "bg-u-text3",
     pill: "border border-u-border-strong bg-u-sunken text-u-text2",

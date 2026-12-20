@@ -1,14 +1,15 @@
 import type { TeamRange } from "../api/reportApi";
 import { addDays } from "./figures";
+import { reportsWording } from "../wording";
 
 export type TeamRangeKey = "all" | "week" | "7d" | "30d" | "custom";
 
 export const TEAM_RANGES: { key: TeamRangeKey; label: string }[] = [
-  { key: "all", label: "All time" },
-  { key: "week", label: "This week" },
-  { key: "7d", label: "Last 7 days" },
-  { key: "30d", label: "Last 30 days" },
-  { key: "custom", label: "Custom" },
+  { key: "all", get label() { return reportsWording.text("teamRange.allTime"); } },
+  { key: "week", get label() { return reportsWording.text("teamRange.thisWeek"); } },
+  { key: "7d", get label() { return reportsWording.text("teamRange.last7Days"); } },
+  { key: "30d", get label() { return reportsWording.text("teamRange.last30Days"); } },
+  { key: "custom", get label() { return reportsWording.text("teamRange.custom"); } },
 ];
 
 export const DEFAULT_TEAM_RANGE: TeamRangeKey = "30d";

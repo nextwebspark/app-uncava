@@ -39,7 +39,7 @@ export function RankingSection({ project }: { project: Project }) {
   if (isPending) return <LinesSkeleton lines={6} />;
   if (isError) {
     return (
-      <ReportGap icon={ICONS.lock} title="Couldn't load the ranking">
+      <ReportGap icon={ICONS.lock} title={reportsWording.text("rankingSection.couldntLoadTheRanking")}>
         <div className="rounded-lg bg-u-sunken px-4 py-3.5 text-note text-u-text2">
           {reportsWording.text("rankingSection.youMayNoLongerHave")}
         </div>
@@ -80,13 +80,11 @@ function RankingBody({ project, ranking }: { project: Project; ranking: Ranking 
   if (ranking.criteria.length === 0) {
     return (
       <Shell>
-        <ReportGap icon={ICONS.team} title="The brief names no competencies yet">
+        <ReportGap icon={ICONS.team} title={reportsWording.text("rankingSection.theBriefNamesNoCompetencies")}>
           <p className="text-body text-u-text2">
-            Candidates are ranked on their assessments against the brief's competencies.{" "}
-            <Link to={`/projects/${project.id}?step=assessment`} className="underline underline-offset-2">
-              Add them in Assessment Criteria
-            </Link>
-            .
+            {reportsWording.rich("rankingSection.candidatesAreRankedOnTheir", {}, {
+              link: (chunks) => <Link to={`/projects/${project.id}?step=assessment`} className="underline underline-offset-2">{chunks}</Link>,
+            })}
           </p>
         </ReportGap>
       </Shell>
@@ -113,10 +111,10 @@ function RankingBody({ project, ranking }: { project: Project; ranking: Ranking 
         <>
           <Button variant="secondary" size="sm" onClick={scenario.reset} disabled={scenario.atBaseline}>
             <Icon d={ICONS.reset} size={14} className="text-u-text2" />
-            Reset entire scenario
+            {reportsWording.text("rankingSection.resetEntireScenario")}
           </Button>
           <Button size="sm" onClick={() => setSaveOpen(true)} disabled={!canSave}>
-            Save scenario
+            {reportsWording.text("common.saveScenario")}
           </Button>
         </>
       }
@@ -125,7 +123,7 @@ function RankingBody({ project, ranking }: { project: Project; ranking: Ranking 
         <div className="flex min-w-0 flex-col">
           {insight && (
             <ReportFinding
-              label={scenario.atBaseline ? "Agreed baseline" : "Exploration scenario"}
+              label={scenario.atBaseline ? reportsWording.text("common.agreedBaseline") : reportsWording.text("rankingSection.explorationScenario")}
               aside={
                 insight.lead && (
                   <span className="rounded-full bg-u-inferred-tint px-2.5 py-0.5 text-meta font-medium text-u-inferred">
@@ -192,7 +190,7 @@ function RankingBody({ project, ranking }: { project: Project; ranking: Ranking 
           )}
         </div>
 
-        <aside aria-label="Scenario weighting" className="min-w-0">
+        <aside aria-label={reportsWording.text("rankingSection.scenarioWeighting")} className="min-w-0">
           <GroupWeighting
             criteria={ranking.criteria}
             baseline={scenario.baseline}
@@ -244,7 +242,7 @@ function Shell({ children, ...section }: Omit<ComponentProps<typeof ReportSectio
   return (
     <div className="@container">
       <ReportSection
-        question="Candidate ranking"
+        question={reportsWording.text("rankingSection.question")}
         lede={reportsWording.text("rankingSection.rankUnderCurrentPrioritiesCompare")}
         {...section}
       >
@@ -261,7 +259,7 @@ function ScenarioStatus({ ranking, scenario }: { ranking: Ranking; scenario: Sce
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-note text-u-text3">
         {scenario.isDirty && (
           <span className="rounded-full bg-u-signal-tint px-2.5 py-0.5 text-meta font-medium text-u-signal">
-            Unsaved changes
+            {reportsWording.text("rankingSection.unsavedChanges")}
           </span>
         )}
         <span>
@@ -273,14 +271,19 @@ function ScenarioStatus({ ranking, scenario }: { ranking: Ranking; scenario: Sce
               splitLabel: splitLabel(scenario.baseline.share),
             })}
         </span>
-        {saved && !scenario.isDirty && saved.updatedByName && <span>Saved by {saved.updatedByName}</span>}
+        {saved && !scenario.isDirty && saved.updatedByName && <span>
+          {reportsWording.text("rankingSection.savedByUpdatedByName", {
+            updatedByName: saved.updatedByName,
+          })}
+        </span>}
         {saved?.rationale && !scenario.isDirty && <span className="italic">“{saved.rationale}”</span>}
       </div>
       {saved?.briefChangedSinceSaved && (
         <p className="text-note text-u-signal">
-          The brief's competencies changed since this scenario was saved
-          {saved.droppedCriteria.length > 0 && ` — it no longer weighs ${saved.droppedCriteria.join(", ")}`}. New
-          competencies take the brief's weight.
+          {reportsWording.text("rankingSection.briefChanged", {
+            dropped: saved.droppedCriteria.length > 0 ? "yes" : "no",
+            criteria: saved.droppedCriteria.join(", "),
+          })}
         </p>
       )}
       {scenario.offHundred.length > 0 && (
@@ -292,7 +295,7 @@ function ScenarioStatus({ ranking, scenario }: { ranking: Ranking; scenario: Sce
         <div role="alert" className="flex flex-wrap items-center gap-3 rounded-md bg-u-signal-tint px-3.5 py-2.5 text-note">
           <span className="flex-1">{reportsWording.text("rankingSection.someoneSavedThisScenarioAfter")}</span>
           <Button size="xs" variant="secondary" onClick={() => void scenario.reloadKeepingMine()}>
-            Reload, keeping mine
+            {reportsWording.text("rankingSection.reloadKeepingMine")}
           </Button>
         </div>
       )}
@@ -315,8 +318,8 @@ function PoolFilters({
     <div className="flex flex-wrap items-center gap-2">
       {(
         [
-          ["all", "All assessed"],
-          ["reviewed", "Reviewed only"],
+          ["all", reportsWording.text("rankingSection.allAssessed")],
+          ["reviewed", reportsWording.text("rankingSection.reviewedOnly")],
         ] as const
       ).map(([value, label]) => (
         <button
@@ -340,7 +343,7 @@ function PoolFilters({
           onChange={(event) => onHideOutOfProcess(event.target.checked)}
           className="size-3.5 accent-u-accent"
         />
-        Hide out of process
+        {reportsWording.text("rankingSection.hideOutOfProcess")}
       </label>
     </div>
   );

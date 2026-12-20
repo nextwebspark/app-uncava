@@ -7,6 +7,7 @@ import { type CompensationStats, measureValue } from "../lib/compensationStats";
 import { formatCompactMoney } from "../lib/figures";
 import { STATUS_TONES, statusTone } from "../lib/statusTone";
 import { PulseRings } from "./PulseRings";
+import { reportsWording } from "../wording";
 
 const W = 760;
 const H = 172;
@@ -39,12 +40,12 @@ export function CompensationStrip({
   const span = stats.axisHigh - stats.axisLow;
   const x = (amount: number) => PAD_X + ((amount - stats.axisLow) / span) * (W - PAD_X * 2);
   const band = stats.band;
-  const unit = stats.measure === "package" ? "total package / yr" : "fixed pay / yr";
+  const unit = reportsWording.text("common.measurePerYear", { measure: stats.measure });
   const medianX = x(stats.median);
 
   return (
     <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Disclosed compensation" className="block h-auto w-full min-w-[560px] overflow-visible">
+      <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={reportsWording.text("common.disclosedCompensation")} className="block h-auto w-full min-w-[560px] overflow-visible">
         {band && (
           <>
             <rect x={x(band.low)} y={BAND_TOP} width={x(band.high) - x(band.low)} height={PLOT_BOTTOM - BAND_TOP} className="fill-u-accent" opacity={0.1} />
@@ -60,7 +61,7 @@ export function CompensationStrip({
               opacity={0.5}
             />
             <text x={(x(band.low) + x(band.high)) / 2} y={PAD_TOP - 16} textAnchor="middle" className="fill-u-accent text-[10px] font-bold tracking-[0.04em]">
-              OUR OFFERED BAND
+              {reportsWording.text("compensationStrip.ourOfferedBand")}
             </text>
             {[band.low, band.high].map((edge) => (
               <g key={edge}>
@@ -79,7 +80,7 @@ export function CompensationStrip({
             <PulseRings cx={medianX} cy={PAD_TOP - 4} r={5} strokeClass="stroke-u-offlimits" />
             <circle cx={medianX} cy={PAD_TOP - 4} r={5} className="fill-u-offlimits stroke-u-surface" strokeWidth={2} />
             <text x={medianX} y={MEDIAN_LABEL_Y} textAnchor="middle" className="fill-u-offlimits text-[9.5px] font-bold tracking-[0.03em]">
-              MEDIAN {formatCompactMoney(currency, stats.median)}
+              {reportsWording.text("compensationStrip.median", { amount: formatCompactMoney(currency, stats.median) })}
             </text>
           </>
         )}

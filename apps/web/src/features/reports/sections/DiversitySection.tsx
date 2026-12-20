@@ -20,7 +20,7 @@ import {
   nationalityStats,
   requirementOf,
 } from "../lib/diversityStats";
-import { countriesOf, percent } from "../lib/figures";
+import { percent } from "../lib/figures";
 import { useCountUp } from "../lib/useCountUp";
 import { reportsWording } from "../wording";
 
@@ -29,39 +29,36 @@ import { reportsWording } from "../wording";
  * localisation, citizenship by country, gender by level. The server folds every group smaller than three.
  */
 export function DiversitySection({ diversity }: { diversity: ReportDiversity }) {
-  const [requirement, setRequirement] = useState<string>(LOCAL_REQUIREMENTS[0].label);
+  const [requirement, setRequirement] = useState<string>(LOCAL_REQUIREMENTS[0].id);
   const [level, setLevel] = useState(ALL_LEVELS_FILTER);
   const local = localisationStats(diversity);
   const nationality = nationalityStats(diversity);
   const gender = genderStats(diversity);
   const fit = feasibility(diversity, { requirement, level });
-  const levelLabel = level === ALL_LEVELS_FILTER ? "any level" : level;
   const other = diversity.otherGroupLabel;
   const smallest = diversity.smallestGroup;
   // Nothing confirmed to check a requirement against: the card states the gap rather than measuring zero of zero.
   const nothingConfirmed = local.base === 0;
   const nothingRecorded = nationality.total === 0;
-  const heldBackNote = (count: number) => (count > 0 ? ` · ${count} held back so no one is identifiable` : "");
 
   return (
     <ReportSection
-      question="What does the mapped talent pool actually look like?"
-      findingLabel="At these settings"
+      question={reportsWording.text("diversitySection.question")}
+      findingLabel={reportsWording.text("common.atTheseSettings")}
       finding={
         <>
           {gender.recorded > 0 && (
             <>
-              Women are <Figure>{gender.femalePct}% of the recorded pool</Figure>
-              {gender.thinnest && (
-                <>
-                  {" "}
-                  and thinnest at{" "}
-                  <Figure>
-                    {gender.thinnest.level} ({gender.thinnest.femalePct}%)
-                  </Figure>
-                </>
-              )}
-              .{" "}
+              {reportsWording.rich(
+                "diversitySection.findingGender",
+                {
+                  femalePct: gender.femalePct,
+                  thinnest: gender.thinnest ? "yes" : "no",
+                  level: gender.thinnest?.level ?? "",
+                  levelPct: gender.thinnest?.femalePct ?? 0,
+                },
+                { f: (chunks) => <Figure>{chunks}</Figure> },
+              )}{" "}
             </>
           )}
           {nothingConfirmed ? (
@@ -72,42 +69,43 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
             )
           ) : (
             <>
-              GCC nationals are <Figure>{local.gccPct}%</Figure> of the {local.base} executives with local-national
-              status confirmed{local.unconfirmed > 0 ? ` — ${local.unconfirmed} not confirmed, not counted` : ""}.
+              {reportsWording.rich(
+                "diversitySection.findingLocal",
+                { gccPct: local.gccPct, base: local.base, unconfirmed: local.unconfirmed },
+                { f: (chunks) => <Figure>{chunks}</Figure> },
+              )}
             </>
           )}
           {nationality.largest && (
             <>
               {" "}
-              Nationality is recorded for {nationality.total}, and{" "}
-              {nationality.largestPct > 50 ? (
-                <>
-                  <Figure>{nationality.largest.nationality}</Figure> holds a majority at {nationality.largestPct}%
-                </>
-              ) : (
-                <>
-                  no country holds a majority — {nationality.largest.nationality} is the largest at{" "}
-                  {nationality.largestPct}%
-                </>
+              {reportsWording.rich(
+                "diversitySection.findingNationality",
+                {
+                  total: nationality.total,
+                  majority: nationality.largestPct > 50 ? "yes" : "no",
+                  largest: nationality.largest.nationality,
+                  largestPct: nationality.largestPct,
+                },
+                { f: (chunks) => <Figure>{chunks}</Figure> },
               )}
-              .
             </>
           )}
         </>
       }
       lede={
         <>
-          Every figure here counts only what your team <b>recorded or confirmed</b> — never inferred from a name, a photo
-          or a profile. Local-national status is what a localisation quota (Emiratisation, Nitaqat) is measured against;
-          nationality is citizenship. Any group smaller than {smallest} is folded into <b>{other}</b>, so no individual
-          is identifiable.
+          {reportsWording.rich("diversitySection.everyFigureHereCountsOnly", { smallest, other }, {
+            b: (chunks) => <b>{chunks}</b>,
+            b2: (chunks) => <b>{chunks}</b>,
+          })}
         </>
       }
     >
       <KpiTileRow>
         <KpiTile
           tone="lead"
-          label="Female, overall"
+          label={reportsWording.text("diversitySection.femaleOverall")}
           value={gender.recorded === 0 ? "—" : gender.femalePct}
           unit={gender.recorded === 0 ? undefined : "%"}
           sub={
@@ -115,50 +113,61 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
               ? gender.heldBack > 0
                 ? reportsWording.text("diversitySection.recordedHeldBackSoNo", { heldBack: gender.heldBack })
                 : reportsWording.text("diversitySection.noGenderRecordedYet")
-              : `${gender.female} of ${gender.recorded} recorded${heldBackNote(gender.heldBack)}`
+              : reportsWording.text("diversitySection.femaleOfRecorded", {
+                female: gender.female,
+                recorded: gender.recorded,
+                heldBack: gender.heldBack,
+              })
           }
         />
         {gender.thinnest && (
           <KpiTile
-            label={`Female — ${gender.thinnest.level}`}
+            label={reportsWording.text("diversitySection.femaleLevel", { level: gender.thinnest.level })}
             value={gender.thinnest.femalePct}
             unit="%"
             tone="alarm"
-            sub={`the thinnest level · ${gender.thinnest.recorded} recorded`}
+            sub={reportsWording.text("diversitySection.thinnestLevelRecorded", {
+              recorded: gender.thinnest.recorded,
+            })}
           />
         )}
-        <KpiTile label="UAE nationals" value={local.uae} unit={`/${local.base}`} sub="with local-national status confirmed" />
-        <KpiTile label="KSA nationals" value={local.ksa} unit={`/${local.base}`} sub="with local-national status confirmed" />
+        <KpiTile label={reportsWording.text("common.uaeNationals")} value={local.uae} unit={`/${local.base}`} sub={reportsWording.text("diversitySection.withLocalNationalStatusConfirmed")} />
+        <KpiTile label={reportsWording.text("common.ksaNationals")} value={local.ksa} unit={`/${local.base}`} sub={reportsWording.text("diversitySection.withLocalNationalStatusConfirmed")} />
         <KpiTile
           tone="positive"
-          label="GCC nationals, overall"
+          label={reportsWording.text("diversitySection.gccNationalsOverall")}
           value={nothingConfirmed ? "—" : local.gccPct}
           unit={nothingConfirmed ? undefined : "%"}
-          sub={`${local.gcc} of ${local.base} with local-national status confirmed · ${local.unconfirmed} not confirmed — not counted${heldBackNote(local.heldBack)}`}
+          sub={reportsWording.text("diversitySection.gccOfConfirmed", {
+            gcc: local.gcc,
+            base: local.base,
+            unconfirmed: local.unconfirmed,
+            heldBack: local.heldBack,
+          })}
         />
       </KpiTileRow>
 
       <ReportCard
-        title="Localisation feasibility checker"
-        caption="how many mapped executives qualify against a local-national requirement · counted only where your team confirmed it"
+        title={reportsWording.text("diversitySection.localisationFeasibilityChecker")}
+        caption={reportsWording.text("diversitySection.howManyMappedExecutivesQualify")}
         action={
           nothingConfirmed ? undefined : (
             <>
               <ReportSelect
-                aria-label="Local-national requirement"
+                aria-label={reportsWording.text("diversitySection.localNationalRequirement")}
                 value={requirement}
                 onChange={(e) => setRequirement(e.target.value)}
               >
                 {LOCAL_REQUIREMENTS.map((option) => (
-                  <option key={option.label} value={option.label}>
+                  <option key={option.id} value={option.id}>
                     {option.label}
                   </option>
                 ))}
               </ReportSelect>
-              <ReportSelect aria-label="Seniority level" value={level} onChange={(e) => setLevel(e.target.value)}>
+              <ReportSelect aria-label={reportsWording.text("diversitySection.seniorityLevel")} value={level} onChange={(e) => setLevel(e.target.value)}>
                 {levelFilterOptions(diversity).map((l) => (
                   <option key={l} value={l}>
-                    {l}
+                    {l === ALL_LEVELS_FILTER ? reportsWording.text("diversitySection.allLevelsOption") : l}
                   </option>
                 ))}
               </ReportSelect>
@@ -168,21 +177,23 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
         note={
           nothingConfirmed ? (
             <>
-              A requirement can only be checked against local-national status your team confirmed. Confirm it on the
-              executives already mapped and this answers a client&apos;s question directly.
+              {reportsWording.text("diversitySection.aRequirementCanOnlyBe")}
             </>
           ) : (
             <>
-              A client requiring <b>{requirementOf(requirement).phrase}</b> at {levelLabel} can realistically draw from{" "}
-              <b>{fit.qualifying}</b> of the {fit.scope} executives in that scope with local-national status confirmed.
-              {fit.unconfirmedInScope > 0 && (
-                <>
-                  {" "}
-                  <b>{fit.unconfirmedInScope} not confirmed</b> — not counted until your team confirms them.
-                </>
+              {reportsWording.rich(
+                "diversitySection.feasibilityNote",
+                {
+                  requirement: requirementOf(requirement).id,
+                  all: level === ALL_LEVELS_FILTER ? "yes" : "no",
+                  level,
+                  qualifying: fit.qualifying,
+                  scope: fit.scope,
+                  unconfirmed: fit.unconfirmedInScope,
+                  heldBack: local.heldBack,
+                },
+                { b: (chunks) => <b>{chunks}</b> },
               )}
-              {local.heldBack > 0 &&
-                ` ${local.heldBack} more sit at levels too small to show even folded together, held back so no one is identifiable.`}
             </>
           )
         }
@@ -199,28 +210,27 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
       </ReportCard>
 
       <ReportCard
-        title="Nationality mix"
+        title={reportsWording.text("diversitySection.nationalityMix")}
         caption={
           nothingRecorded
             ? nationality.heldBack > 0
               ? reportsWording.text("diversitySection.recordedHeldBackSoNo", { heldBack: nationality.heldBack })
               : reportsWording.text("diversitySection.noNationalityRecordedOnThis")
-            : `citizenship by country, n=${nationality.total} with a nationality recorded`
+            : reportsWording.text("diversitySection.citizenshipByCountryNTotal", { total: nationality.total })
         }
         note={
           nothingRecorded && nationality.heldBack === 0 ? (
             <>
-              Nationality is citizenship, recorded on an executive&apos;s profile, so this ring stays empty until
-              somebody records one. Set it in the Background section of a profile and this fills in.
+              {reportsWording.text("diversitySection.nationalityEmptyNote")}
             </>
           ) : (
             <>
-              Citizenship as your team recorded it, not where they live.{" "}
-              {nationality.foldedCountries > 0 &&
-                `${countriesOf(nationality.foldedCountries)} with fewer than ${smallest} executives each ${nationality.foldedCountries === 1 ? "is" : "are"} folded into ${other}. `}
-              {nationality.heldBack > 0 &&
-                `${nationality.heldBack} more ${nationality.heldBack === 1 ? "is" : "are"} held back so no one is identifiable. `}
-              A localisation quota counts local-national status — the figures above — not this mix.
+              {reportsWording.text("diversitySection.nationalityNote", {
+                folded: nationality.foldedCountries,
+                smallest,
+                other,
+                heldBack: nationality.heldBack,
+              })}
             </>
           )
         }
@@ -237,7 +247,7 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
       </ReportCard>
 
       <ReportCard
-        title="Gender through the seniority pipeline"
+        title={reportsWording.text("diversitySection.genderThroughTheSeniorityPipeline")}
         caption={
           gender.recorded === 0
             ? gender.heldBack > 0
@@ -251,21 +261,21 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
         note={
           gender.recorded === 0 && gender.heldBack === 0 ? (
             <>
-              Gender is recorded on an executive&apos;s profile by your team and is never guessed, so this chart stays
-              empty until somebody records one. Set it in the Background section of a profile and this fills in.
+              {reportsWording.text("diversitySection.genderIsRecordedOnAn")}
             </>
           ) : (
             <>
-              Bar <b>length</b> is scaled to headcount, not share, so a small level is not drawn the
-              size of a big one. Every share divides by the executives <b>recorded</b> at that level
-              {gender.unrecorded > 0
-                ? `, not by its headcount — ${gender.unrecorded} across the map have no gender on file`
-                : ""}
-              . A level where any group has fewer than {smallest} recorded is folded into <b>{other}</b>
-              {gender.heldBack > 0 ? `, and ${gender.heldBack} more are held back so no one is identifiable` : ""}
-              .
-              {gender.recordedWithoutLevel > 0 &&
-                ` ${gender.recordedWithoutLevel} recorded on executives with no seniority level count toward the overall share and sit on no bar.`}
+              {reportsWording.rich(
+                "diversitySection.genderNote",
+                {
+                  unrecorded: gender.unrecorded,
+                  smallest,
+                  other,
+                  heldBack: gender.heldBack,
+                  withoutLevel: gender.recordedWithoutLevel,
+                },
+                { b: (chunks) => <b>{chunks}</b> },
+              )}
             </>
           )
         }
@@ -280,9 +290,9 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
       </ReportCard>
 
       <LockedBenchmarkCard>
-        <b>Cross-mandate diversity benchmark — not built.</b> Every figure
-        above is this mandate's own pool, so nothing here says whether that mix is normal for the
-        sector and seniority. Comparing across mandates is a later piece of work.
+        {reportsWording.rich("diversitySection.benchmarkNotBuilt", {}, {
+          b: (chunks) => <b>{chunks}</b>,
+        })}
       </LockedBenchmarkCard>
     </ReportSection>
   );
@@ -292,32 +302,35 @@ export function DiversitySection({ diversity }: { diversity: ReportDiversity }) 
 function FeasibilityBody({ fit, requirement, level }: { fit: Feasibility; requirement: string; level: string }) {
   const qualifying = useCountUp(fit.qualifying);
   const share = useCountUp(percent(fit.qualifying, fit.scope));
-  const scopeLabel = level === ALL_LEVELS_FILTER ? "all levels" : level;
+  const scopeLabel = level === ALL_LEVELS_FILTER ? reportsWording.text("diversitySection.allLevels") : level;
 
   return (
     <>
       <KpiTileRow columns={2} className="mt-3.5">
         <KpiTile
           tone="lead"
-          label="Qualifying executives"
+          label={reportsWording.text("diversitySection.qualifyingExecutives")}
           value={Math.round(qualifying)}
           unit={`/${fit.scope}`}
-          sub={`${requirement} · ${scopeLabel}`}
+          sub={`${requirementOf(requirement).label} · ${scopeLabel}`}
         />
         <KpiTile
-          label="Share of this scope"
+          label={reportsWording.text("diversitySection.shareOfThisScope")}
           value={Math.round(share)}
           unit="%"
-          sub={`of ${level === ALL_LEVELS_FILTER ? "everyone with local-national status confirmed" : `${level} executives with it confirmed`}`}
+          sub={reportsWording.text("diversitySection.ofEveryoneWithLocal", {
+            all: level === ALL_LEVELS_FILTER ? "yes" : "no",
+            level,
+          })}
         />
       </KpiTileRow>
       {fit.byLevel.length === 0 ? (
-        <ChartEmpty>No executive with local-national status confirmed has a seniority level yet.</ChartEmpty>
+        <ChartEmpty>{reportsWording.text("diversitySection.noExecutiveWithLocalNational")}</ChartEmpty>
       ) : (
         <>
           <div className="mb-3 mt-5 text-xs text-u-text3">
             {reportsWording.text("diversitySection.whereTheySitByLevel", {
-              requirement,
+              requirement: requirementOf(requirement).label,
             })}
           </div>
           <NationalityDots feasibility={fit} />

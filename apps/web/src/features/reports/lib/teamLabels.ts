@@ -1,10 +1,11 @@
 import { formatRelativeTime, isActiveNow } from "../../../lib/format";
 import type { ResearcherRole } from "../api/types";
+import { reportsWording } from "../wording";
 
 const ROLE_LABELS: Record<ResearcherRole, string> = {
-  LEAD: "Lead",
-  RESEARCHER: "Researcher",
-  FORMER: "Former member",
+  get LEAD() { return reportsWording.text("teamLabels.lead"); },
+  get RESEARCHER() { return reportsWording.text("teamLabels.researcher"); },
+  get FORMER() { return reportsWording.text("teamLabels.formerMember"); },
 };
 
 export function roleLabel(role: ResearcherRole): string {
@@ -13,6 +14,6 @@ export function roleLabel(role: ResearcherRole): string {
 
 /** "filed 2 days ago" — coarse on purpose, like every relative time in the app. */
 export function sinceLabel(lastAddedAt: string | null): string {
-  if (!lastAddedAt) return "nothing filed yet";
-  return isActiveNow(lastAddedAt) ? "filed just now" : `filed ${formatRelativeTime(lastAddedAt)}`;
+  if (!lastAddedAt) return reportsWording.text("teamLabels.nothingFiledYet");
+  return isActiveNow(lastAddedAt) ? reportsWording.text("teamLabels.filedJustNow") : reportsWording.text("teamLabels.filedRelativeTime", { relativeTime: formatRelativeTime(lastAddedAt) });
 }

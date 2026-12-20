@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { PlacedHub } from "../api/types";
 import { RAMP_BG, RAMP_GROUND_LABEL_FROM, rampStop } from "../lib/ramp";
 import { MAPBOX_PRIVACY_OPTIONS } from "../../../lib/mapboxPrivacy";
+import { reportsWording } from "../wording";
 
 const SOURCE = "report-hubs";
 const LIGHT_STYLE = "mapbox://styles/mapbox/light-v11";
@@ -174,11 +175,12 @@ export default function HubGlobe({
     map.fitBounds(bounds, { padding: FIT_PADDING, maxZoom: MAX_FIT_ZOOM, duration: 0 });
   }, [hubs, styleReady]);
 
-  return <div ref={containerRef} className="size-full" aria-label="Talent by country on a map" />;
+  return <div ref={containerRef} className="size-full" aria-label={reportsWording.text("hubGlobe.mapLabel")} />;
 }
 
 const pointOf = (hub: PlacedHub): [number, number] => [hub.point.longitude, hub.point.latitude];
 
+/** @untranslated GeoJSON's own type names. */
 function collectionOf(hubs: PlacedHub[], selectedCountry: string | null, palette: HubPalette): GeoJSON.FeatureCollection {
   const largest = Math.max(...hubs.map((hub) => hub.count), 1);
   return {
