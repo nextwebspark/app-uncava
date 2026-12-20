@@ -9,6 +9,8 @@ import app.lightmove.api.core.config.CompanySearchSettings;
 import app.lightmove.api.core.config.LightMoveProperties;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
+import app.lightmove.api.core.security.rbac.ProjectAccess;
+import app.lightmove.api.core.security.rbac.ProjectAction;
 import app.lightmove.api.project.repository.ProjectRepository;
 import app.lightmove.api.strategy.constant.CompanySortField;
 import app.lightmove.api.strategy.constant.EmployeeBand;
@@ -65,11 +67,14 @@ public class StrategyService {
     private final PeopleFilterReader peopleFilters;
     private final CompanyListSettings listConfig;
     private final CompanySearchSettings searchConfig;
+    private final ProjectAccess projectAccess;
+    private final boolean assistantSwitchedOn;
 
     public StrategyService(StrategyRepository strategies, ProjectRepository projects,
                            StrategySearchService searches, AuditService audit,
                            ApolloCompanyQueryService companies, TriagedCompanyLookup triagedLookup,
-                           PeopleFilterReader peopleFilters, LightMoveProperties properties) {
+                           PeopleFilterReader peopleFilters, ProjectAccess projectAccess,
+                           LightMoveProperties properties) {
         this.strategies = strategies;
         this.projects = projects;
         this.searches = searches;
@@ -77,8 +82,10 @@ public class StrategyService {
         this.companies = companies;
         this.triagedLookup = triagedLookup;
         this.peopleFilters = peopleFilters;
+        this.projectAccess = projectAccess;
         this.listConfig = properties.company().list();
         this.searchConfig = properties.company().search();
+        this.assistantSwitchedOn = properties.assistant().enabled();
     }
 
     /** Does not seed: the endpoint is WORK_VIEW, and a client's page load must not INSERT. */
@@ -286,14 +293,19 @@ public class StrategyService {
         return dto == null ? null : new NumericRange(dto.min(), dto.max());
     }
 
-    /** The caller matters: the searches list hides other people's private ones. */
+    /**
+     * The caller matters: the searches list hides other people's private ones, and the assistant is offered only to
+     * someone who may ask it, which every assistant route gates {@code WORK_EXECUTE} — never a client seat.
+     */
     private StrategyResponse toResponse(Strategy strategy, UUID userId, UUID workspaceId,
                                         UUID projectId) {
         return new StrategyResponse(
                 StrategyFilterDto.of(strategy.getFilter()),
                 PeopleFilterDto.of(strategy.getPeopleFilter()),
                 strategy.getOffLimitsCompanies().stream().map(StrategyService::toDto).toList(),
-                searches.list(userId, workspaceId, projectId));
+                searches.list(userId, workspaceId, projectId),
+                assistantSwitchedOn
+                        && projectAccess.allows(userId, workspaceId, projectId, ProjectAction.WORK_EXECUTE));
     }
 
     private static CompanyRefDto toDto(StrategyCompanyRef ref) {

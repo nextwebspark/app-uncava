@@ -40,10 +40,12 @@ public class AssistantProposalService {
     private final AssistantThreadRepository threads;
     private final ProjectAccess projectAccess;
     private final TriageCompanyService triage;
+    private final AssistantSwitch assistantSwitch;
 
     @Transactional
     public TriageBulkAddResponse accept(UUID turnId, UUID userId, UUID workspaceId,
                                         AcceptProposalRequest request, HttpServletRequest httpRequest) {
+        assistantSwitch.requireOn();
         AssistantTurn turn = turns.findForUpdateByIdAndWorkspaceIdAndActorUserId(turnId, workspaceId, userId)
                 .filter(found -> found.getProposal() != null)
                 .orElseThrow(() -> ApiException.of(ErrorCode.NOT_FOUND));

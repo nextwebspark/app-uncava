@@ -75,7 +75,8 @@ export function StrategyToolbar({
   onSetSearchVisibility: (searchId: string, visibility: SearchVisibility) => void;
   onOverwriteSearch: (searchId: string) => void;
   onDeleteSearch: (searchId: string) => void;
-  onAiResearch: () => void;
+  /** Absent while the assistant is switched off, and the button with it. */
+  onAiResearch?: () => void;
   /** The assistant is docked beside the page, so the button reads pressed. */
   aiResearchOpen: boolean;
   columnVisibility: ColumnVisibilityState;
@@ -121,20 +122,22 @@ export function StrategyToolbar({
         {/* Hidden below `lg` with the panel it opens: the assistant has no layout on a phone or a tablet yet, so
             here it would set the open flag and show nothing at all. One of the toolbar's own bordered controls, the
             AI told by the sparkle's violet alone; pressed while the panel is open, and a second press closes it. */}
-        <button
-          type="button"
-          onClick={onAiResearch}
-          aria-pressed={aiResearchOpen}
-          title={strategyWording.text("strategyToolbar.aiResearch")}
-          className={cn(
-            TOOLBAR_OUTLINE,
-            "hidden lg:inline-flex",
-            "aria-pressed:border-u-inferred/50 aria-pressed:bg-u-inferred-tint aria-pressed:text-u-inferred",
-          )}
-        >
-          <Icon d={ICONS.sparkle} size={15} className="flex-none text-u-inferred" />
-          <ToolbarLabel>{strategyWording.text("strategyToolbar.aiResearch")}</ToolbarLabel>
-        </button>
+        {onAiResearch && (
+          <button
+            type="button"
+            onClick={onAiResearch}
+            aria-pressed={aiResearchOpen}
+            title={strategyWording.text("strategyToolbar.aiResearch")}
+            className={cn(
+              TOOLBAR_OUTLINE,
+              "hidden lg:inline-flex",
+              "aria-pressed:border-u-inferred/50 aria-pressed:bg-u-inferred-tint aria-pressed:text-u-inferred",
+            )}
+          >
+            <Icon d={ICONS.sparkle} size={15} className="flex-none text-u-inferred" />
+            <ToolbarLabel>{strategyWording.text("strategyToolbar.aiResearch")}</ToolbarLabel>
+          </button>
+        )}
 
         <ColumnPicker
           columns={hideableCompanyColumns()}
