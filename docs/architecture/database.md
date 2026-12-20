@@ -1107,3 +1107,11 @@ into a tenant table. The catalogue of texts, their kinds and limits is code (`wo
 V288 adds `filing` to `app_lm_import_enrichment_item`: what the row's filing created (`NEW_PERSON`, `NEW_MAPPING`,
 `HELD_MAPPING`), as the import knew it, so research naming a suppressed profile takes back only that
 (`SuppressedProfileResearch`, #1694). Null for a company row, and for a row queued before V288, which counts as held.
+
+V289 gives `app_lm_assistant_turn` what an answer's model rounds took and what its person thought of it
+(`docs/assistant-tools.md`): `rounds`, `context_tokens` (the first round's prompt), `peak_context_tokens` (the largest
+round's) and `cached_tokens` (the prompt tokens the provider read from its cache, summed over the rounds). `rounds` is
+null only on a turn answered before V289; the three token columns are also null where the provider reported no usage
+(`context_tokens` where the first round reported none); and `feedback` (`HELPFUL`/`UNHELPFUL`, checked),
+`feedback_reason` (≤ 500) and `feedback_at`, set together by the asker alone. No new table, so row-level security is
+the turn's own.
