@@ -337,13 +337,13 @@ export const workspaceWording = defineWording(
     "memberManagement.invitationLine": {
       kind: "control",
       area: "Member management",
-      text: "{role, select, ADMIN {Admin} MEMBER {Member} other {Client}} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}{problem, select, failed {<warn> · email didn't send, resend it</warn>} expired {<warn> · link expired, resend to renew</warn>} other {}}",
+      text: "{role, select, ADMIN {Admin} MEMBER {Member} CLIENT {Client} other {{role}}} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}{problem, select, failed {<warn> · email didn't send, resend it</warn>} expired {<warn> · link expired, resend to renew</warn>} other {}}",
     },
     "memberManagement.resend": { kind: "control", area: "Member management", text: "Resend" },
     "membersList.memberLine": {
       kind: "control",
       area: "Members list",
-      text: "{self, select, yes {(you) · } other {}}{manage, select, yes {{email}} other {{roles} · {email}}}",
+      text: "{self, select, yes {(you) · } other {}}{manage, select, yes {{email}} other {{admin, select, yes {Admin · } other {}}{member, select, yes {Member · } other {}}{client, select, yes {Client · } other {}}{email}}}",
     },
     "personaFields.regionLevant": { kind: "control", area: "Persona fields", text: "Levant" },
     "personaFields.regionEurope": { kind: "control", area: "Persona fields", text: "Europe" },

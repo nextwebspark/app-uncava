@@ -977,7 +977,7 @@
       "key": "billing.billingView.chooseAPlanToGet",
       "page": "Billing",
       "area": "Billing view",
-      "kind": "description",
+      "kind": "banner",
       "text": "Choose a plan to get a month of credits at once. Search and AI keep working until {resetDate}."
     },
     {
@@ -1030,13 +1030,6 @@
       "text": "Ended"
     },
     {
-      "key": "billing.billingView.nameTrialDaysLeftLabel",
-      "page": "Billing",
-      "area": "Billing view",
-      "kind": "control",
-      "text": "{named, select, yes {{name}} other {Pro}} trial · {days, plural, one {# day left} other {# days left}}"
-    },
-    {
       "key": "billing.billingView.outOfContactCredits",
       "page": "Billing",
       "area": "Billing view",
@@ -1049,6 +1042,13 @@
       "area": "Billing view",
       "kind": "control",
       "text": "Paid by invoice"
+    },
+    {
+      "key": "billing.billingView.planTrialDaysLeft",
+      "page": "Billing",
+      "area": "Billing view",
+      "kind": "control",
+      "text": "{named, select, yes {{name}} other {Pro}} trial · {days, plural, one {# day left} other {# days left}}"
     },
     {
       "key": "billing.billingView.switchToMonthly",
@@ -1093,7 +1093,7 @@
       "text": "This month's contact credits are used up"
     },
     {
-      "key": "billing.billingView.trialDaysLeftLabel",
+      "key": "billing.billingView.trialDaysLeft",
       "page": "Billing",
       "area": "Billing view",
       "kind": "control",
@@ -1131,7 +1131,7 @@
       "key": "billing.billingView.uncavaInvoicesThisWorkspaceEach",
       "page": "Billing",
       "area": "Billing view",
-      "kind": "description",
+      "kind": "banner",
       "text": "Uncava invoices this workspace each month. Write to {contactEmail} to change the plan or add credits."
     },
     {
@@ -1384,7 +1384,7 @@
       "page": "Billing",
       "area": "Seat charge confirm",
       "kind": "description",
-      "text": "<span>{email}</span> joins as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}. When they accept, your card is charged for one {planName} seat:"
+      "text": "<span>{email}</span> joins as {role, select, ADMIN {Admin} MEMBER {Member} CLIENT {Client} other {{role}}}. When they accept, your card is charged for one {planName} seat:"
     },
     {
       "key": "billing.seatChargeConfirm.monthly",
@@ -1503,7 +1503,7 @@
       "page": "Billing",
       "area": "Settings billing page",
       "kind": "control",
-      "text": "of {total} left {trial, select, yes {in your trial} other {this month}}"
+      "text": "<figure>{left}</figure><rest>of {total} left {trial, select, yes {in your trial} other {this month}}</rest>"
     },
     {
       "key": "billing.settingsBillingPage.emailFoundPhoneFound",
@@ -1545,7 +1545,7 @@
       "page": "Billing",
       "area": "Settings billing page",
       "kind": "description",
-      "text": "Includes {number} credits from Uncava"
+      "text": "{count, plural, one {Includes {number} credit from Uncava} other {Includes {number} credits from Uncava}}"
     },
     {
       "key": "billing.settingsBillingPage.invoicedMonthlyByUncava",
@@ -53534,7 +53534,7 @@
       "page": "Workspace",
       "area": "Member management",
       "kind": "control",
-      "text": "{role, select, ADMIN {Admin} MEMBER {Member} other {Client}} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}{problem, select, failed {<warn> · email didn't send, resend it</warn>} expired {<warn> · link expired, resend to renew</warn>} other {}}"
+      "text": "{role, select, ADMIN {Admin} MEMBER {Member} CLIENT {Client} other {{role}}} · first sent {sent}{resent, select, yes { · last sent by {by}} other {}}{problem, select, failed {<warn> · email didn't send, resend it</warn>} expired {<warn> · link expired, resend to renew</warn>} other {}}"
     },
     {
       "key": "workspace.memberManagement.invitationReSentToToast",
@@ -53723,7 +53723,7 @@
       "page": "Workspace",
       "area": "Members list",
       "kind": "control",
-      "text": "{self, select, yes {(you) · } other {}}{manage, select, yes {{email}} other {{roles} · {email}}}"
+      "text": "{self, select, yes {(you) · } other {}}{manage, select, yes {{email}} other {{admin, select, yes {Admin · } other {}}{member, select, yes {Member · } other {}}{client, select, yes {Client · } other {}}{email}}}"
     },
     {
       "key": "workspace.membersList.noMembersMatchTheseFilters",

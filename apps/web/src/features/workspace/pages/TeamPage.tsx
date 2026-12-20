@@ -1,3 +1,4 @@
+import { formatNumber } from "../../../lib/language/format";
 import { lazily } from "../../../lib/lazily";
 import { workspaceRoleLabel } from "../lib/vocabulary";
 import { useQuery } from "@tanstack/react-query";
@@ -149,7 +150,7 @@ export function TeamPage() {
         className={cn("mb-3.5 items-center gap-2.5", Object.keys(columnFilters).length > 0 ? "flex" : "hidden md:flex")}
       >
         <GridFilterButton filters={columnFilters} resultLabel={workspaceWording.text("teamPage.rowsOfMembers", {
-          rows: rows.length,
+          rows: formatNumber(rows.length),
           members: members.length,
         })} />
         <div className="ms-auto hidden md:flex">

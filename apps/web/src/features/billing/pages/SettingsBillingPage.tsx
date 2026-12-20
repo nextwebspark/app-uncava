@@ -344,12 +344,18 @@ function CreditMeter({
         </span>
       </div>
       <div className="mt-2.5 flex items-baseline gap-2">
-        <span className={cn("font-u-num text-[30px] font-medium", out ? "text-u-offlimits" : warn ? "text-u-signal" : "text-u-text")}>
-          {formatNumber(credits.left)}
-        </span>
-        <span className="font-mono text-[13px] text-u-text3">
-          {billingWording.text("settingsBillingPage.creditsLeft", { total: formatNumber(total), trial: trial ? "yes" : "no" })}
-        </span>
+        {billingWording.rich(
+          "settingsBillingPage.creditsLeft",
+          { left: formatNumber(credits.left), total: formatNumber(total), trial: trial ? "yes" : "no" },
+          {
+            figure: (chunks) => (
+              <span className={cn("font-u-num text-[30px] font-medium", out ? "text-u-offlimits" : warn ? "text-u-signal" : "text-u-text")}>
+                {chunks}
+              </span>
+            ),
+            rest: (chunks) => <span className="font-mono text-[13px] text-u-text3">{chunks}</span>,
+          },
+        )}
       </div>
       <div
         role="meter"
@@ -392,6 +398,7 @@ function CreditMeter({
         {credits.given > 0 && <span>
           {billingWording.text("settingsBillingPage.includesCreditsFromUncava", {
             number: formatNumber(credits.given),
+            count: credits.given,
           })}
         </span>}
       </div>

@@ -1,4 +1,3 @@
-import { workspaceRoleLabel } from "../lib/vocabulary";
 import type { ColumnVisibilityState, OnChangeFn, PaginationState } from "@tanstack/react-table";
 import { Avatar } from "../../../components/ui";
 import { DataGrid } from "../../../components/ui/DataGrid";
@@ -116,7 +115,9 @@ function MemberCard({
             {workspaceWording.text("membersList.memberLine", {
               self: isSelf ? "yes" : "no",
               manage: canManage ? "yes" : "no",
-              roles: member.roles.map(workspaceRoleLabel).join(" · "),
+              admin: member.roles.includes("ADMIN") ? "yes" : "no",
+              member: member.roles.includes("MEMBER") ? "yes" : "no",
+              client: member.roles.includes("CLIENT") ? "yes" : "no",
               email: member.email,
             })}
           </div>

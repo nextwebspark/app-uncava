@@ -22,7 +22,6 @@ export function trialOf(billing: Billing, now: number = Date.now()): Trial | nul
   return { endsAt: billing.trialEndsAt, daysLeft: Math.max(0, Math.ceil(left / DAY_MS)), ended: left <= 0 };
 }
 
-
 /**
  * The topbar chip. On a trial the days left always lead — the deadline is the fact that matters most then — coloured
  * by the deadline alone, and a credit level from 80% used rides beside it in its own colour; off a trial it is absent
@@ -39,7 +38,7 @@ export function creditChipOf(billing: Billing): CreditChip | null {
     return {
       kind: "trial",
       tone: trial.daysLeft <= 3 ? "warn" : "trial",
-      label: billingWording.text("billingView.trialDaysLeftLabel", { days: trial.daysLeft }),
+      label: billingWording.text("billingView.trialDaysLeft", { days: trial.daysLeft }),
       shortLabel: billingWording.text("billingView.trialDaysShort", { days: trial.daysLeft }),
       credits,
     };
@@ -291,8 +290,8 @@ export function billingBannerOf(billing: Billing, isAdmin: boolean): BillingBann
   if (trial) {
     return {
       tone: trial.daysLeft <= 3 ? "warn" : "info",
-      title: billingWording.text("billingView.nameTrialDaysLeftLabel", {
-        named: billing.plan?.name ? "yes" : "no",
+      title: billingWording.text("billingView.planTrialDaysLeft", {
+        named: billing.plan?.name != null ? "yes" : "no",
         name: billing.plan?.name ?? "",
         days: trial.daysLeft,
       }),

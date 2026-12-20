@@ -98,7 +98,7 @@ export const billingWording = defineWording(
     "settingsBillingPage.includesCreditsFromUncava": {
       kind: "description",
       area: "Settings billing page",
-      text: "Includes {number} credits from Uncava",
+      text: "{count, plural, one {Includes {number} credit from Uncava} other {Includes {number} credits from Uncava}}",
     },
     "settingsBillingPage.thisMonthsUseCouldNot": {
       kind: "error",
@@ -212,11 +212,11 @@ export const billingWording = defineWording(
     "seatChargeConfirm.joinsAs": {
       kind: "description",
       area: "Seat charge confirm",
-      text: "<span>{email}</span> joins as {role, select, ADMIN {Admin} MEMBER {Member} other {Client}}. When they accept, your card is charged for one {planName} seat:",
+      text: "<span>{email}</span> joins as {role, select, ADMIN {Admin} MEMBER {Member} CLIENT {Client} other {{role}}}. When they accept, your card is charged for one {planName} seat:",
     },
     "billingView.trialEnded": { kind: "control", area: "Billing view", text: "Trial ended" },
     "billingView.ended": { kind: "control", area: "Billing view", text: "Ended" },
-    "billingView.trialDaysLeftLabel": {
+    "billingView.trialDaysLeft": {
       kind: "control",
       area: "Billing view",
       text: "Trial · {days, plural, one {# day left} other {# days left}}",
@@ -256,7 +256,7 @@ export const billingWording = defineWording(
       text: "Your trial's contact credits are used up",
     },
     "billingView.chooseAPlanToGet": {
-      kind: "description",
+      kind: "banner",
       area: "Billing view",
       text: "Choose a plan to get a month of credits at once. Search and AI keep working until {resetDate}.",
     },
@@ -275,14 +275,14 @@ export const billingWording = defineWording(
       area: "Billing view",
       text: "{count, plural, other {{left} left until they reset on {resets}.}}",
     },
-    "billingView.nameTrialDaysLeftLabel": {
+    "billingView.planTrialDaysLeft": {
       kind: "control",
       area: "Billing view",
       text: "{named, select, yes {{name}} other {Pro}} trial · {days, plural, one {# day left} other {# days left}}",
     },
     "billingView.paidByInvoice": { kind: "control", area: "Billing view", text: "Paid by invoice" },
     "billingView.uncavaInvoicesThisWorkspaceEach": {
-      kind: "description",
+      kind: "banner",
       area: "Billing view",
       text: "Uncava invoices this workspace each month. Write to {contactEmail} to change the plan or add credits.",
     },
@@ -411,7 +411,7 @@ export const billingWording = defineWording(
     "settingsBillingPage.creditsLeft": {
       kind: "control",
       area: "Settings billing page",
-      text: "of {total} left {trial, select, yes {in your trial} other {this month}}",
+      text: "<figure>{left}</figure><rest>of {total} left {trial, select, yes {in your trial} other {this month}}</rest>",
     },
     "settingsBillingPage.memberName": {
       kind: "control",
