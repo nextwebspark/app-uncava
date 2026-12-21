@@ -45,8 +45,8 @@ A stored code naming no language shown in the deployment reads as not chosen, so
 anyone being stranded in it. Language and formats are separate settings: dates and times follow Date and time.
 
 Settings → General's Language card and Settings → Profile's Language row are drawn only once a language besides
-English is shown (`offersLanguageChoice`), as the sign-in switcher is drawn only with two languages to choose between.
-Until German and French are offered, production draws none of the three.
+English is shown (`offersLanguageChoice`). The sign-in switcher is drawn only with two languages to choose between,
+counting the one a page reads in that is no longer shown, so a reader can always leave it.
 
 ## Texts are ICU messages
 
