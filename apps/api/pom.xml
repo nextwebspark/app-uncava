@@ -49,6 +49,9 @@
 		<!-- Overrides the 1.62.0 Boot 4.1.3 manages (GHSA-ccrj-gw8r-854m), which google-cloud-storage pulls in.
 		     Remove once the parent manages 1.67.0 or later. -->
 		<opentelemetry.version>1.67.0</opentelemetry.version>
+		<!-- Overrides the 11.0.27 Boot 4.1.3 manages (GHSA-hjgg-fgrg-v37h, RewriteValve rules that keep matching).
+		     Remove once the parent manages 11.0.29 or later. -->
+		<tomcat.version>11.0.29</tomcat.version>
 		<!-- No parent manages Guava: google-cloud-storage 2.55.0 brings 33.4.0-jre (GHSA-xxph-c9ww-hj94).
 		     Remove once google-cloud-storage brings 33.7.2 or later itself. -->
 		<guava.version>33.8.0-jre</guava.version>
