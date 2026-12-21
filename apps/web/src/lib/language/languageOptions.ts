@@ -1,4 +1,5 @@
 import type { ListboxOption } from "../../components/ui/ListboxSelect";
+import { ENGLISH } from "./languages";
 import type { ShownLanguage } from "./useShownLanguages";
 import { sharedWording } from "../shared/wording";
 
@@ -9,4 +10,9 @@ export function languageSelectOptions(shown: readonly ShownLanguage[]): ListboxO
     label: language.name,
     badge: language.status === "BETA" ? sharedWording.text("languageOptions.beta") : undefined,
   }));
+}
+
+/** Whether there is a language to choose: one besides English is shown here. Until then no picker is drawn. */
+export function offersLanguageChoice(shown: readonly ShownLanguage[]): boolean {
+  return shown.some((language) => language.code !== ENGLISH.code);
 }

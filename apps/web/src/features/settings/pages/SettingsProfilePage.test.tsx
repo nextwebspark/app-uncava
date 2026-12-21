@@ -9,6 +9,7 @@ import { AuthProvider } from "../../auth/AuthProvider";
 import * as authApi from "../../auth/api/authApi";
 import { SettingsProfilePage } from "./SettingsProfilePage";
 import { FOLLOWING_DATE_TIME } from "../../../test/fixtures/user";
+import type { ShownLanguage } from "../../../lib/language/useShownLanguages";
 
 const picker = (name: string) => screen.getByRole("button", { name });
 
@@ -21,12 +22,12 @@ async function pick(user: ReturnType<typeof userEvent.setup>, name: string, opti
 
 vi.mock("../../auth/api/authApi");
 
-vi.mock("../../../lib/language/useShownLanguages", () => ({
-  useShownLanguages: () => [
-    { code: "en", name: "English", status: "OFFERED" },
-    { code: "es", name: "Español", status: "BETA" },
-  ],
-}));
+const ENGLISH_ESPANOL: ShownLanguage[] = [
+  { code: "en", name: "English", status: "OFFERED" },
+  { code: "es", name: "Español", status: "BETA" },
+];
+const languages = vi.hoisted(() => ({ shown: [] as ShownLanguage[] }));
+vi.mock("../../../lib/language/useShownLanguages", () => ({ useShownLanguages: () => languages.shown }));
 
 // AuthProvider exchanges the refresh cookie for a token before it will ask who the user is, so a test
 // that wants a signed-in user has to hand it one.
@@ -103,6 +104,7 @@ describe("SettingsProfilePage — your own profile", () => {
   beforeEach(() => {
     // resetAllMocks strips implementations set in the mock factory, so they are set here or not at all.
     vi.resetAllMocks();
+    languages.shown = ENGLISH_ESPANOL;
     vi.mocked(restoreSession).mockResolvedValue("token");
     vi.mocked(authApi.me).mockResolvedValue(admin);
     vi.mocked(authApi.updateProfile).mockResolvedValue(admin);
@@ -162,6 +164,18 @@ describe("SettingsProfilePage — your own profile", () => {
     // The topbar reads the name off the session, so a save that does not reload leaves it stale.
     expect(authApi.me).toHaveBeenCalledTimes(2);
     expect(await screen.findByText("Profile saved")).toBeInTheDocument();
+  });
+
+  it("draws no Language row while English is the only language shown, and a save still follows the workspace", async () => {
+    languages.shown = [{ code: "en", name: "English", status: "OFFERED" }];
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(await screen.findByLabelText(/full name/i)).toHaveValue("Alok Kumar");
+    expect(screen.queryByRole("button", { name: "Language" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /save changes/i }));
+
+    await waitFor(() => expect(authApi.updateProfile).toHaveBeenCalledWith(expect.objectContaining({ language: null })));
   });
 
   it("opens on Automatic at this device's zone, offers the fixed zones to pin one, and goes back to Automatic", async () => {

@@ -16,7 +16,7 @@ import {
   timeZoneLabelOf,
   timeZoneSelectOptions,
 } from "../lib/dateTimeOptions";
-import { languageSelectOptions } from "../../../lib/language/languageOptions";
+import { languageSelectOptions, offersLanguageChoice } from "../../../lib/language/languageOptions";
 import { ENGLISH, languageOf } from "../../../lib/language/languages";
 import { useShownLanguages } from "../../../lib/language/useShownLanguages";
 import { DateTimePreview } from "./DateTimePreview";
@@ -191,27 +191,29 @@ export function ProfileForm({
           <ReadOnlyValue>{settingsWording.text("profileForm.rolesSetByWorkspaceOwner", { roles: formatNameList(roles.map(workspaceRoleLabel)) })}</ReadOnlyValue>
         </Field>
 
-        <div>
-          <Field
-            label={settingsWording.text("profileForm.language")}
-            error={errors.language?.message}
-            hint={settingsWording.text("profileForm.screensAndTheEmailsSent")}
-          >
-            <ListboxSelect
-              aria-label={settingsWording.text("profileForm.language")}
-              value={language}
-              options={languageOptions}
-              invalid={!!errors.language}
-              onChange={choose("language")}
-              className="bg-u-surface"
-            />
-          </Field>
-          {betaLanguage && (
-            <LanguageBetaNote>
-              {settingsWording.text("profileForm.languageIsInBeta", { language: betaLanguage.name })}
-            </LanguageBetaNote>
-          )}
-        </div>
+        {offersLanguageChoice(shownLanguages) && (
+          <div>
+            <Field
+              label={settingsWording.text("profileForm.language")}
+              error={errors.language?.message}
+              hint={settingsWording.text("profileForm.screensAndTheEmailsSent")}
+            >
+              <ListboxSelect
+                aria-label={settingsWording.text("profileForm.language")}
+                value={language}
+                options={languageOptions}
+                invalid={!!errors.language}
+                onChange={choose("language")}
+                className="bg-u-surface"
+              />
+            </Field>
+            {betaLanguage && (
+              <LanguageBetaNote>
+                {settingsWording.text("profileForm.languageIsInBeta", { language: betaLanguage.name })}
+              </LanguageBetaNote>
+            )}
+          </div>
+        )}
       </div>
 
       <section aria-labelledby="profile-date-time" className="mt-2 border-t border-u-border pt-5">
