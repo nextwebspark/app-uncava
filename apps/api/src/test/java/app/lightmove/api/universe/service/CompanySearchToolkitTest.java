@@ -7,7 +7,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import app.lightmove.api.strategy.model.CompanyExclusion;
+import app.lightmove.api.strategy.model.CompanyScope;
 import app.lightmove.api.strategy.service.IndustryAdjacency;
+import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.model.MandateStages;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
@@ -30,6 +33,7 @@ class CompanySearchToolkitTest {
 
     private final MarketSearch market = mock(MarketSearch.class);
     private final IndustryAdjacency adjacency = mock(IndustryAdjacency.class);
+    private final StrategyService strategies = mock(StrategyService.class);
     private final TriageCompanyReadService triaged = mock(TriageCompanyReadService.class);
     private final RecordingToolListener listener = new RecordingToolListener();
 
@@ -117,6 +121,31 @@ class CompanySearchToolkitTest {
     }
 
     @Test
+    @DisplayName("the position's off-limits companies are kept out by the search itself, and the step says how many")
+    void keepsTheOffLimitsCompaniesOut() {
+        when(strategies.scopeOf(CONTEXT.workspaceId(), CONTEXT.projectId())).thenReturn(new CompanyScope(List.of(),
+                List.of(), List.of(), List.of(), List.of(), List.of(), null, null, List.of("barred"),
+                CompanyExclusion.NONE, null));
+        when(market.matching(any())).thenReturn(CompanyMatches.of(2, 2, List.of(
+                summary("a1", "Lulu Retail"), summary("a2", "Carrefour"))).withOffLimitsLeftOut(1));
+
+        CompanyMatches matches = toolkit().searchCompanyUniverse(CONTEXT, List.of("United Arab Emirates"),
+                List.of("retail"), null, null, null, null, listener);
+
+        verify(market).matching(argThat(scope -> scope.offLimitsAccountIds().equals(List.of("barred"))));
+        assertThat(matches.offLimitsLeftOut()).isEqualTo(1);
+        assertThat(listener.steps()).singleElement().extracting(RecordedToolStep::detail)
+                .isEqualTo("2 matched · 1 off limits left out");
+    }
+
+    @Test
+    @DisplayName("a search whose only match is off limits says so, so it is not read as no such company")
+    void saysWhenTheOnlyMatchIsOffLimits() {
+        assertThat(CompanySearchToolkit.describeMatches(CompanyMatches.of(0, 0, List.of()).withOffLimitsLeftOut(1)))
+                .isEqualTo("No companies matched · 1 off limits left out");
+    }
+
+    @Test
     @DisplayName("an empty search says so rather than reporting zero of zero")
     void saysWhenNothingMatched() {
         assertThat(CompanySearchToolkit.describeMatches(CompanyMatches.of(0, 0, List.of())))
@@ -138,12 +167,13 @@ class CompanySearchToolkitTest {
     }
 
     @BeforeEach
-    void nothingFiledYet() {
+    void nothingFiledOrBarredYet() {
         when(triaged.stagesOf(any(), any(), any(), any())).thenReturn(MandateStages.NONE);
+        when(strategies.scopeOf(any(), any())).thenReturn(CompanyScope.unfiltered());
     }
 
     private CompanySearchToolkit toolkit() {
-        return new CompanySearchToolkit(market, adjacency, triaged);
+        return new CompanySearchToolkit(market, adjacency, strategies, triaged);
     }
 
     private static MarketCompanySummary summary(String id, String name) {

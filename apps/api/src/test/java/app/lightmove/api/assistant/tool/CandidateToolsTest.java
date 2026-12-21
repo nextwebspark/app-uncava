@@ -18,6 +18,9 @@ import app.lightmove.api.candidate.service.CandidatePipelineCatalog;
 import app.lightmove.api.candidate.service.CandidateService;
 import app.lightmove.api.core.config.AssistantSettings;
 import app.lightmove.api.core.config.LightMoveProperties;
+import app.lightmove.api.strategy.model.CompanyExclusion;
+import app.lightmove.api.strategy.model.CompanyScope;
+import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
 import app.lightmove.api.triagecompany.model.TriageCompanyMatches;
@@ -33,6 +36,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.ai.chat.model.ToolContext;
@@ -41,9 +45,15 @@ class CandidateToolsTest {
 
     private final CandidateService candidates = mock(CandidateService.class);
     private final TriageCompanyReadService triaged = mock(TriageCompanyReadService.class);
+    private final StrategyService strategies = mock(StrategyService.class);
     private final TurnRecorder recorder = new TurnRecorder(step -> { });
     private final AssistantToolContext context = new AssistantToolContext(UUID.randomUUID(), UUID.randomUUID(),
             UUID.randomUUID(), recorder);
+
+    @BeforeEach
+    void nothingBarredYet() {
+        when(strategies.scopeOf(any(), any())).thenReturn(CompanyScope.unfiltered());
+    }
 
     @Test
     void namesEveryBuiltInStatusKey() {
@@ -119,7 +129,31 @@ class CandidateToolsTest {
 
         UnmappedCompanies unmapped = tools().companiesWithoutExecutives(toolContext());
 
-        assertThat(unmapped).isEqualTo(new UnmappedCompanies(40, 41, List.of("Lulu Group")));
+        assertThat(unmapped).isEqualTo(new UnmappedCompanies(40, 41, List.of("Lulu Group"), List.of()));
+    }
+
+    @Test
+    void anUnmappedCompanyTheClientHasSinceRuledOffLimitsIsNamedAsSuch() {
+        TriageCompanyResponse barred = mock(TriageCompanyResponse.class);
+        when(barred.companyName()).thenReturn("Barred Holdings");
+        when(barred.apolloAccountId()).thenReturn("barred");
+        TriageCompanyResponse open = mock(TriageCompanyResponse.class);
+        when(open.companyName()).thenReturn("Lulu Group");
+        when(open.apolloAccountId()).thenReturn("lulu");
+        when(candidates.companiesWithExecutivesOf(any(), any())).thenReturn(Set.of());
+        when(triaged.ofStageExcluding(any(), any(), any(), any(), anyInt()))
+                .thenReturn(new TriageCompanyMatches(List.of(barred, open), 2));
+        when(triaged.countOfStage(any(), any(), any())).thenReturn(2L);
+        when(strategies.scopeOf(context.workspaceId(), context.projectId())).thenReturn(new CompanyScope(List.of(),
+                List.of(), List.of(), List.of(), List.of(), List.of(), null, null, List.of("barred"),
+                CompanyExclusion.NONE, null));
+
+        UnmappedCompanies unmapped = tools().companiesWithoutExecutives(toolContext());
+
+        assertThat(unmapped.companyNames()).containsExactly("Barred Holdings", "Lulu Group");
+        assertThat(unmapped.offLimits()).containsExactly("Barred Holdings");
+        assertThat(recorder.steps()).singleElement()
+                .satisfies(step -> assertThat(step.detail()).endsWith(" · 1 off limits"));
     }
 
     private CandidateTools tools() {
@@ -128,7 +162,7 @@ class CandidateToolsTest {
         LightMoveProperties properties = mock(LightMoveProperties.class);
         when(properties.assistant()).thenReturn(new AssistantSettings("gemini-2.5-flash", 0.2, 512, 12, 25, 250,
                 4, 10, 5, Duration.ofSeconds(25), 15, Duration.ofSeconds(150), 4, Duration.ofSeconds(12), false, true));
-        return new CandidateTools(new MappedExecutiveToolkit(candidates, pipeline, triaged, properties));
+        return new CandidateTools(new MappedExecutiveToolkit(candidates, pipeline, strategies, triaged, properties));
     }
 
     private ToolContext toolContext() {

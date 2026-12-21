@@ -6,12 +6,14 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import app.lightmove.api.core.config.LightMoveProperties;
 import app.lightmove.api.strategy.constant.CompanySortField;
 import app.lightmove.api.strategy.constant.SortDirection;
+import app.lightmove.api.strategy.model.CompanyExclusion;
 import app.lightmove.api.strategy.model.CompanyRow;
 import app.lightmove.api.strategy.model.CompanyScope;
 import app.lightmove.api.strategy.service.ApolloCompanyQueryService;
@@ -71,6 +73,34 @@ class MarketSearchTest {
     }
 
     @Test
+    @DisplayName("an off-limits list is applied to the count and the page, and what it left out is counted")
+    void countsWhatTheOffLimitsListLeftOut() {
+        CompanyScope fenced = new CompanyScope(List.of(), List.of(), List.of(), List.of("Qatar"), List.of(),
+                List.of(), null, null, List.of("barred-1", "barred-2"), CompanyExclusion.NONE, null);
+        when(companies.count(fenced)).thenReturn(40L);
+        when(companies.count(fenced.withoutOffLimits())).thenReturn(42L);
+        when(companies.search(any(), any(), any(), anyInt(), anyInt())).thenReturn(rows(CAP));
+
+        CompanyMatches matches = searchWith().matching(fenced);
+
+        assertThat(matches.matched()).isEqualTo(40L);
+        assertThat(matches.offLimitsLeftOut()).isEqualTo(2L);
+        verify(companies).search(eq(fenced), eq(CompanySortField.EMPLOYEES), eq(SortDirection.DESC), eq(0),
+                eq(CAP));
+    }
+
+    @Test
+    @DisplayName("with no off-limits list there is nothing to count twice")
+    void countsOnceWithoutAnOffLimitsList() {
+        MarketSearch search = searchOver(12L, rows(12));
+
+        CompanyMatches matches = search.matching(CompanyScope.unfiltered());
+
+        assertThat(matches.offLimitsLeftOut()).isZero();
+        verify(companies, times(1)).count(any());
+    }
+
+    @Test
     @DisplayName("the country vocabulary takes the vocabulary limit, not the row limit")
     void asksForTheWholeCountryVocabulary() {
         MarketSearch search = searchOver(0L, List.of());
@@ -87,6 +117,10 @@ class MarketSearchTest {
     private MarketSearch searchOver(long matched, List<CompanyRow> page) {
         when(companies.count(any())).thenReturn(matched);
         when(companies.search(any(), any(), any(), anyInt(), anyInt())).thenReturn(page);
+        return searchWith();
+    }
+
+    private MarketSearch searchWith() {
         LightMoveProperties properties = mock(LightMoveProperties.class, RETURNS_DEEP_STUBS);
         when(properties.assistant().toolRowLimit()).thenReturn(CAP);
         when(properties.assistant().vocabularyLimit()).thenReturn(VOCABULARY);

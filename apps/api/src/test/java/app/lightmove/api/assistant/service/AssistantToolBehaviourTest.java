@@ -138,10 +138,10 @@ class AssistantToolBehaviourTest {
             ACWA);
 
     private static final CompanyScope RETAIL_IN_UAE_OR_ATLANTIS = new CompanyScope(List.of("retail"), List.of(),
-            List.of(), List.of(UAE, "Atlantis"), List.of(), List.of(), new NumericRange(500L, null), null, List.of(),
-            CompanyExclusion.NONE, null);
+            List.of(), List.of(UAE, "Atlantis"), List.of(), List.of(), new NumericRange(500L, null), null,
+            List.of("barred"), CompanyExclusion.NONE, null);
     private static final CompanyScope RETAIL_IN_UAE = new CompanyScope(List.of("retail"), List.of(), List.of(),
-            List.of(UAE), List.of(), List.of(), null, null, List.of(), CompanyExclusion.NONE, null);
+            List.of(UAE), List.of(), List.of(), null, null, List.of("barred"), CompanyExclusion.NONE, null);
     private static final CompanyScope BARRED_OFF_LIMITS = new CompanyScope(List.of(), List.of(), List.of(),
             List.of(), List.of(), List.of(), null, null, List.of("barred"), CompanyExclusion.NONE, null);
 
@@ -220,9 +220,11 @@ class AssistantToolBehaviourTest {
         });
 
         when(market.count(RETAIL_IN_UAE_OR_ATLANTIS)).thenReturn(342L);
+        when(market.count(RETAIL_IN_UAE_OR_ATLANTIS.withoutOffLimits())).thenReturn(343L);
         when(market.search(RETAIL_IN_UAE_OR_ATLANTIS, CompanySortField.EMPLOYEES, SortDirection.DESC, 0, 25))
                 .thenReturn(List.of(LULU, LANDMARK));
         when(market.count(RETAIL_IN_UAE)).thenReturn(2L);
+        when(market.count(RETAIL_IN_UAE.withoutOffLimits())).thenReturn(2L);
         when(market.search(RETAIL_IN_UAE, CompanySortField.EMPLOYEES, SortDirection.DESC, 0, 25))
                 .thenReturn(List.of(LULU, LANDMARK));
         when(adjacency.neighboursOf("retail")).thenReturn(List.of("hospitality", "Retail", "consumer goods"));
@@ -322,11 +324,12 @@ class AssistantToolBehaviourTest {
         JsonNode matches = search.call("searchCompanyUniverse", """
                 {"countries":["UAE"," Atlantis "],"industries":["Retail"],"minEmployees":500}""");
         assertThat(matches.get("matched").asLong()).isEqualTo(342);
+        assertThat(matches.get("offLimitsLeftOut").asLong()).isEqualTo(1);
         assertThat(matches.get("showing").asInt()).isEqualTo(2);
         assertThat(texts(matches.get("adjacentIndustries"))).containsExactly("hospitality", "consumer goods");
         assertThat(texts(matches.get("unrecognisedSpellings"))).containsExactly("Atlantis");
         assertThat(search.recorder.foundAccountIds()).containsExactly("lulu", "landmark");
-        assertThat(search.events).last().asString().endsWith("1 already in the mandate");
+        assertThat(search.events).last().asString().endsWith("1 already in the mandate · 1 off limits left out");
 
         ToolScenario vocabulary = scenario("describeMarket");
         JsonNode shape = vocabulary.call("describeMarket", "{}");

@@ -1,6 +1,7 @@
 package app.lightmove.api.universe.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyList;
@@ -90,6 +91,24 @@ class CompanyDiscoveryToolkitTest {
     }
 
     @Test
+    @DisplayName("a namesake the client ruled off limits is still offered, marked offLimits, so it is not put forward")
+    void marksAnOffLimitsNamesake() {
+        when(strategies.scopeOf(CONTEXT.workspaceId(), CONTEXT.projectId())).thenReturn(new CompanyScope(List.of(),
+                List.of(), List.of(), List.of(), List.of(), List.of(), null, null, List.of("seddiqi"),
+                CompanyExclusion.NONE, null));
+        when(discovery.identify(eq("Seddiqi"), any(), anyInt())).thenReturn(new CompanyDiscovery.Identified(List.of(
+                CompanyDiscovery.Found.of(row("seddiqi", "Ahmed Seddiqi & Sons", 950)),
+                CompanyDiscovery.Found.of(page("seddiqi-holding", "Seddiqi Holding", 120))), 0));
+
+        CompanyCandidates candidates = toolkit().identifyCompany(CONTEXT, "Seddiqi", UAE, listener);
+
+        assertThat(candidates.candidates()).extracting(CompanyProfile::companyName, CompanyProfile::offLimits)
+                .containsExactly(tuple("Ahmed Seddiqi & Sons", true), tuple("Seddiqi Holding", false));
+        assertThat(listener.steps()).extracting(RecordedToolStep::detail)
+                .containsExactly("2 companies go by that name · 1 off limits");
+    }
+
+    @Test
     @DisplayName("one match is named in the step, and none says it was not found")
     void namesTheOneMatch() {
         when(discovery.identify(eq("Seddiqi"), any(), anyInt())).thenReturn(new CompanyDiscovery.Identified(
@@ -102,6 +121,27 @@ class CompanyDiscoveryToolkitTest {
 
         assertThat(listener.steps()).extracting(RecordedToolStep::detail)
                 .containsExactly("Ahmed Seddiqi & Sons", "Not found");
+    }
+
+    @Test
+    @DisplayName("an anchor the client ruled off limits comes back marked so, and the step says it")
+    void marksAnOffLimitsAnchor() {
+        CompanyDiscovery.Found anchor = CompanyDiscovery.Found.of(row("seddiqi", "Ahmed Seddiqi & Sons", 950));
+        when(discovery.anchorOf("seddiqi")).thenReturn(Optional.of(anchor));
+        when(strategies.scopeOf(CONTEXT.workspaceId(), CONTEXT.projectId())).thenReturn(new CompanyScope(List.of(),
+                List.of(), List.of(), List.of(), List.of(), List.of(), null, null, List.of("seddiqi"),
+                CompanyExclusion.NONE, null));
+        when(discovery.similarTo(eq(anchor), eq(List.of(UAE)), eq(10), eq(Set.of("seddiqi")), eq(15)))
+                .thenReturn(new CompanyDiscovery.Discovered(List.of(new CompanyDiscovery.Found(
+                        row("rivoli", "Rivoli Group", 1_200), null, List.of("watch retail"))), List.of(), false, 0));
+
+        SimilarCompanies similar = toolkit().findSimilarCompanies(CONTEXT, "seddiqi", null, null, listener)
+                .orElseThrow();
+
+        assertThat(similar.anchor().offLimits()).isTrue();
+        assertThat(similar.companies()).extracting(DiscoveredCompany::companyName).containsExactly("Rivoli Group");
+        assertThat(listener.steps()).singleElement().extracting(RecordedToolStep::detail).asString()
+                .endsWith(" · Ahmed Seddiqi & Sons is off limits");
     }
 
     @Test
