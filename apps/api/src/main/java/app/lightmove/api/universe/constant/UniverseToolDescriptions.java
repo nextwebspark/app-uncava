@@ -16,7 +16,9 @@ public final class UniverseToolDescriptions {
             them, so narrow the search rather than reporting the list as the whole market. Each \
             company comes with an Apollo account id, which is what identifies it everywhere else, \
             and a mandateStage when this mandate has already filed it (inUniverse, shortlisted or \
-            declined). When an industry is given, the answer also lists the industries adjacent to it.""";
+            declined). When an industry is given, the answer also lists the industries adjacent to it. \
+            Companies the client has ruled off limits for this position are never returned; \
+            offLimitsLeftOut, when present, is how many matched and were left out for that reason.""";
 
     public static final String DESCRIBE_MARKET = """
             Report what the company universe holds: its industries grouped into sectors, the \
@@ -52,7 +54,8 @@ public final class UniverseToolDescriptions {
             each with what it does (about, niche keywords), its industry, city and headcount. matches is \
             ONE, SEVERAL (namesakes or sister companies — the consultant must choose) or NONE. Pass the \
             chosen one's apolloAccountId, or its linkedinSlug where it has no account id, to \
-            findSimilarCompanies.""";
+            findSimilarCompanies. offLimits marks a company the client has ruled off limits for this \
+            position: say so, and never put it forward.""";
 
     public static final String FIND_SIMILAR_COMPANIES = """
             Find companies like one company — its competitors and peers: the same niche first (the rare \
@@ -61,7 +64,8 @@ public final class UniverseToolDescriptions {
             given up; the country never is. The company database is searched first and LinkedIn only for \
             what it lacks. Each company comes with an apolloAccountId or a linkedinSlug for \
             proposeCompanies, the niche keywords it shares, and a mandateStage when this mandate already \
-            filed it. shortOf is how many fewer than asked could be found in those countries.""";
+            filed it. shortOf is how many fewer than asked could be found in those countries. anchor.offLimits \
+            marks a company the client has ruled off limits for this position: say so, and never put it forward.""";
 
     public static final String SEARCH_COMPANIES_BY_ACTIVITY = """
             Find companies by what they do when nobody has named one — "watch distributors", "luxury \
@@ -77,12 +81,15 @@ public final class UniverseToolDescriptions {
             about and their niche keywords — to rank, tier or compare them. Pass the keys of an earlier \
             answer's <suggested_companies> rows (the apolloAccountId or linkedinSlug after the bracket), \
             up to 50, in any order; they come back in the order given. notFound lists keys nothing is \
-            known about.""";
+            known about. offLimits marks a company the client has ruled off limits for this position: \
+            say so, and never rank or recommend it.""";
 
     public static final String LIST_MANDATE_COMPANIES = """
             Read the companies this mandate has already filed at one stage — "my shortlist", "the \
             universe", "the declined ones" — with what each does, to rank, tier or compare them. Answers \
-            the stage it read, the first 100 in name order, and total, how many the stage holds.""";
+            the stage it read, the first 100 in name order, and total, how many the stage holds. \
+            offLimits marks a company the client has ruled off limits since it was filed: say so, and \
+            never rank or recommend it.""";
 
     public static final String LIST_MAPPED_EXECUTIVES = """
             List the executives this mandate has mapped, first mapped first, with their title, \
@@ -99,7 +106,9 @@ public final class UniverseToolDescriptions {
 
     public static final String COMPANIES_WITHOUT_EXECUTIVES = """
             List the companies in this mandate's universe with no executive mapped at them yet — \
-            where mapping still has to be done. The answer gives the count and up to a page of names.""";
+            where mapping still has to be done. The answer gives the count and up to a page of names; \
+            offLimits names those the client has since ruled off limits for this position — say so, and \
+            never suggest mapping there.""";
 
     private UniverseToolDescriptions() {
     }

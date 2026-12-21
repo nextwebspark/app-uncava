@@ -29,10 +29,19 @@ class MarketSearch {
         this.maxVocabulary = properties.assistant().vocabularyLimit();
     }
 
-    /** The count tells the model whether the capped page is the market or a corner of it. */
+    /**
+     * The count tells the model whether the capped page is the market or a corner of it. A barred company is
+     * never on the page; how many the off-limits list left out is counted, so an empty answer is not read as
+     * "no such company".
+     */
     CompanyMatches matching(CompanyScope scope) {
-        return CompanyMatches.of(companies.count(scope),
+        long matched = companies.count(scope);
+        CompanyMatches found = CompanyMatches.of(matched,
                 companies.search(scope, BY_SIZE, SortDirection.DESC, 0, maxRows));
+        if (scope.offLimitsAccountIds().isEmpty()) {
+            return found;
+        }
+        return found.withOffLimitsLeftOut(Math.max(0, companies.count(scope.withoutOffLimits()) - matched));
     }
 
     /**

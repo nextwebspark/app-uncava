@@ -18,6 +18,12 @@ public record CompanyScope(List<String> industries, List<String> keywords,
         nameQuery = nameQuery == null || nameQuery.isBlank() ? null : nameQuery.trim();
     }
 
+    /** The same criteria with no company barred, to count what an off-limits list left out. */
+    public CompanyScope withoutOffLimits() {
+        return new CompanyScope(industries, keywords, marketSegments, countries, employeeBands, revenueBands,
+                employeeRange, revenueRange, List.of(), triagedExclusion, nameQuery);
+    }
+
     public static CompanyScope unfiltered() {
         return new CompanyScope(List.of(), List.of(), List.of(), List.of(), List.of(), List.of(),
                 null, null, List.of(), CompanyExclusion.NONE, null);

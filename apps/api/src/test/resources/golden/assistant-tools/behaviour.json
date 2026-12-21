@@ -3,9 +3,9 @@
   "calls" : [ {
     "tool" : "searchCompanyUniverse",
     "args" : "{\"countries\":[\"UAE\",\" Atlantis \"],\"industries\":[\"Retail\"],\"minEmployees\":500}",
-    "result" : "{\"matched\":342,\"showing\":2,\"companies\":[{\"apolloAccountId\":\"lulu\",\"companyName\":\"Lulu Group International\",\"industry\":\"retail\",\"country\":\"United Arab Emirates\",\"city\":\"Abu Dhabi\",\"employees\":50000,\"foundedYear\":1990,\"website\":\"https://lulu.example\",\"mandateStage\":\"shortlisted\"},{\"apolloAccountId\":\"landmark\",\"companyName\":\"Landmark Group\",\"industry\":\"retail\",\"country\":\"United Arab Emirates\",\"city\":\"Dubai\",\"employees\":45000,\"foundedYear\":1990,\"website\":\"https://landmark.example\",\"mandateStage\":null}],\"adjacentIndustries\":[\"hospitality\",\"consumer goods\"],\"unrecognisedSpellings\":[\"Atlantis\"]}"
+    "result" : "{\"matched\":342,\"showing\":2,\"companies\":[{\"apolloAccountId\":\"lulu\",\"companyName\":\"Lulu Group International\",\"industry\":\"retail\",\"country\":\"United Arab Emirates\",\"city\":\"Abu Dhabi\",\"employees\":50000,\"foundedYear\":1990,\"website\":\"https://lulu.example\",\"mandateStage\":\"shortlisted\"},{\"apolloAccountId\":\"landmark\",\"companyName\":\"Landmark Group\",\"industry\":\"retail\",\"country\":\"United Arab Emirates\",\"city\":\"Dubai\",\"employees\":45000,\"foundedYear\":1990,\"website\":\"https://landmark.example\",\"mandateStage\":null}],\"adjacentIndustries\":[\"hospitality\",\"consumer goods\"],\"unrecognisedSpellings\":[\"Atlantis\"],\"offLimitsLeftOut\":1}"
   } ],
-  "events" : [ "start #0 Searching retail companies in United Arab Emirates or Atlantis with at least 500 staff", "finish #0 Searching retail companies in United Arab Emirates or Atlantis with at least 500 staff — 342 matched, showing the top 2 · 1 already in the mandate" ],
+  "events" : [ "start #0 Searching retail companies in United Arab Emirates or Atlantis with at least 500 staff", "finish #0 Searching retail companies in United Arab Emirates or Atlantis with at least 500 staff — 342 matched, showing the top 2 · 1 already in the mandate · 1 off limits left out" ],
   "foundAccountIds" : [ "lulu", "landmark" ],
   "researched" : { },
   "operatedBrands" : { },

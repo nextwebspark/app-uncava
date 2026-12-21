@@ -1,6 +1,7 @@
 package app.lightmove.api.universe.service;
 
 import app.lightmove.api.strategy.service.IndustryAdjacency;
+import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
 import app.lightmove.api.universe.model.CompanyMatches;
 import app.lightmove.api.universe.model.MarketCompanySummary;
@@ -21,6 +22,7 @@ public class CompanySearchToolkit {
 
     private final MarketSearch market;
     private final IndustryAdjacency adjacency;
+    private final StrategyService strategies;
     private final TriageCompanyReadService triaged;
 
     public CompanyMatches searchCompanyUniverse(UniverseToolContext context, List<String> countries,
@@ -31,7 +33,7 @@ public class CompanySearchToolkit {
         int step = listener.startStep(describeSearch(askedCountries, askedIndustries, keyword, companyName,
                 minEmployees, maxEmployees));
         CompanyMatches found = market.matching(MarketQuery.scopeOf(askedCountries, askedIndustries, keyword,
-                companyName, minEmployees, maxEmployees));
+                companyName, minEmployees, maxEmployees, MandateView.offLimits(strategies, context)));
         CompanyMatches matches = found
                 .withMandateStages(MandateView.stagesOf(triaged, context, found.companies(),
                         MarketCompanySummary::apolloAccountId, MarketCompanySummary::companyName))
@@ -87,14 +89,17 @@ public class CompanySearchToolkit {
 
     static String describeMatches(CompanyMatches matches) {
         if (matches.matched() == 0) {
-            return "No companies matched";
+            return matches.offLimitsLeftOut() == 0 ? "No companies matched"
+                    : "No companies matched · " + matches.offLimitsLeftOut() + " off limits left out";
         }
         String matched = String.format(Locale.ROOT, "%,d matched", matches.matched());
         String described = matches.showing() < matches.matched()
                 ? matched + ", showing the top " + matches.showing()
                 : matched;
         long held = matches.alreadyInMandate();
-        return held == 0 ? described : described + " · " + held + " already in the mandate";
+        String withHeld = held == 0 ? described : described + " · " + held + " already in the mandate";
+        return matches.offLimitsLeftOut() == 0 ? withHeld
+                : withHeld + " · " + matches.offLimitsLeftOut() + " off limits left out";
     }
 
     private static String describeStaff(Long min, Long max) {

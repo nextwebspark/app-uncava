@@ -93,7 +93,8 @@ Panel ──POST /api/v1/projects/{projectId}/assistant/ask {question, threadId?
         │     describeMarket         → exact country / industry spellings
         │     searchCompanyUniverse  → top 25 by headcount, with the total matched; up to five
         │                              countries and five industries per search (any of), and
-        │                              each row's mandateStage where the mandate already filed it
+        │                              each row's mandateStage where the mandate already filed it;
+        │                              never an off-limits company (offLimitsLeftOut counts them)
         │     lookUpCompaniesByName  → names the model knows, local and global: a brand's local
         │                              operator first, then the universe, then LinkedIn in the
         │                              country via Bright Data, then the brand's own page anywhere
@@ -113,8 +114,9 @@ Panel ──POST /api/v1/projects/{projectId}/assistant/ask {question, threadId?
         │     adjacentIndustries     → the sectors beside one, from industry-adjacency.json
         │     readCompanyDetails     → what an earlier list's companies do (industry, sector, size,
         │                              about, niche), by key, from the database or the vendor cache
-        │                              — never a vendor call
+        │                              — never a vendor call; offLimits on a barred one
         │     listMandateCompanies   → one stage of this position, the first 100, with the same details
+        │                              (identifyCompany and companiesWithoutExecutives flag off limits too)
         │     proposeCompanies(ids)  → account ids from the universe, LinkedIn slugs this answer or
         │                              an earlier card researched; drops off-limits, stamps each
         │                              company the mandate already holds with its stage (shown
@@ -255,6 +257,12 @@ behind the same switch, since the same card draws the links:
   account ids and reads every name and figure from the universe row. The card's rows are vetted in
   `CompanyProposalToolkit`, which leaves out off-limits and unknown ids. Accept files only ids that the
   stored card holds.
+- **The client's off-limits list holds in every universe read**, by Apollo account id (`StrategyService.scopeOf`,
+  re-read each call). The search applies it in the query and says how many it left out (`offLimitsLeftOut`); similar,
+  by-activity and named lookups leave barred rows out; a read of a named, anchor, filed or unmapped company marks a
+  barred one (`offLimits`, `MandateView.markedOffLimits`) rather than hiding it, so the model can say why it will not
+  put it forward. Each tool's description tells the model never to. A LinkedIn page with no account id is never
+  matched against the list.
 - A chat that is not yours answers 404, and so does one whose position you may no longer work (`WORK_EXECUTE`,
   re-read on every read and rating) or whose position was deleted.
 - **What a model may read about a person is an allowlist.** The mapped-executives tools return

@@ -52,11 +52,14 @@ public class CompanyDiscoveryToolkit {
         CompanyDiscovery.Identified identified = discovery.identify(asked, country, settings.maxVendorSearchesPerAsk());
         listener.countVendorSearches(identified.vendorSearches());
         List<CompanyProfile> profiles = identified.candidates().stream().map(this::profileOf).toList();
-        CompanyCandidates candidates = CompanyCandidates.of(withStages(context, profiles));
+        CompanyCandidates candidates = CompanyCandidates.of(MandateView.markedOffLimits(strategies, context,
+                withStages(context, profiles), CompanyProfile::apolloAccountId, CompanyProfile::asOffLimits));
+        long barred = candidates.candidates().stream().filter(CompanyProfile::offLimits).count();
         listener.finishStep(step, switch (candidates.matches()) {
             case NONE -> "Not found";
-            case ONE -> profiles.getFirst().companyName();
-            case SEVERAL -> profiles.size() + " companies go by that name";
+            case ONE -> profiles.getFirst().companyName() + (barred == 0 ? "" : " · off limits");
+            case SEVERAL -> profiles.size() + " companies go by that name" + (barred == 0 ? "" : " · " + barred
+                    + " off limits");
         });
         return candidates;
     }
@@ -74,13 +77,16 @@ public class CompanyDiscoveryToolkit {
         int step = listener.startStep("Finding companies like " + anchor.name()
                 + (searched.isEmpty() ? "" : " in " + String.join(" or ", searched)));
 
-        CompanyDiscovery.Discovered discovered = discovery.similarTo(anchor, searched, target, offLimits(context),
+        Set<String> barred = offLimits(context);
+        CompanyDiscovery.Discovered discovered = discovery.similarTo(anchor, searched, target, barred,
                 settings.maxVendorSearchesPerAsk());
         List<DiscoveredCompany> companies = keep(context, discovered, listener);
         listener.countVendorSearches(discovered.vendorSearches());
         int shortOf = Math.max(0, target - companies.size());
-        listener.finishStep(step, describe(companies, discovered.loosened(), shortOf));
-        CompanyProfile profile = withStages(context, List.of(profileOf(anchor))).getFirst();
+        CompanyProfile staged = withStages(context, List.of(profileOf(anchor))).getFirst();
+        CompanyProfile profile = MandateView.isBarred(barred, staged.apolloAccountId()) ? staged.asOffLimits() : staged;
+        listener.finishStep(step, describe(companies, discovered.loosened(), shortOf)
+                + (profile.offLimits() ? " · " + anchor.name() + " is off limits" : ""));
         return Optional.of(new SimilarCompanies(profile, companies, discovered.loosened(),
                 discovered.searchedLinkedIn(), shortOf, null));
     }
@@ -139,13 +145,13 @@ public class CompanyDiscoveryToolkit {
             CompanyRow row = company.row();
             return new CompanyProfile(row.apolloAccountId(), company.slug(), row.companyName(), row.industry(),
                     row.companyCountry(), row.companyCity(), row.numEmployees(), shortened(row.shortDescription()),
-                    niche, null);
+                    niche, null, false);
         }
         CapturedCompanyDetails details = company.details();
         return new CompanyProfile(null, company.page().linkedinSlug(), company.name(),
                 details == null ? null : details.industry(), company.country(),
                 details == null ? null : details.companyCity(), company.employees(),
-                shortened(company.page().about()), niche, null);
+                shortened(company.page().about()), niche, null, false);
     }
 
     private Set<String> offLimits(UniverseToolContext context) {

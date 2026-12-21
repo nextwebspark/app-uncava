@@ -5,6 +5,7 @@ import app.lightmove.api.enrichment.company.model.VendorCompanyRecord;
 import app.lightmove.api.enrichment.company.service.CompanyResearch;
 import app.lightmove.api.strategy.model.CompanyRow;
 import app.lightmove.api.strategy.service.ApolloCompanyQueryService;
+import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.dto.TriageCompaniesResponse;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
@@ -45,6 +46,7 @@ public class CompanyDetailToolkit {
 
     private final ApolloCompanyQueryService market;
     private final CompanyResearch research;
+    private final StrategyService strategies;
     private final TriageCompanyReadService triaged;
 
     public CompanyDetails readCompanyDetails(UniverseToolContext context, List<String> keys,
@@ -79,9 +81,10 @@ public class CompanyDetailToolkit {
             detail.ifPresentOrElse(companies::add, () -> notFound.add(key));
         }
 
-        List<CompanyDetail> staged = withStages(context, companies);
+        List<CompanyDetail> staged = markedOffLimits(context, withStages(context, companies));
         listener.finishStep(step, staged.size() + " read"
-                + (notFound.isEmpty() ? "" : " · " + notFound.size() + " not found"));
+                + (notFound.isEmpty() ? "" : " · " + notFound.size() + " not found")
+                + offLimitsNoted(staged));
         return new CompanyDetails(staged, List.copyOf(notFound));
     }
 
@@ -95,17 +98,17 @@ public class CompanyDetailToolkit {
         Map<String, CompanyRow> rows = byAccountId(filed.companies().stream()
                 .map(TriageCompanyResponse::apolloAccountId).filter(Objects::nonNull).toList());
         Map<String, Long> nicheCounts = nicheCountsOf(rows.values());
-        List<CompanyDetail> companies = filed.companies().stream()
+        List<CompanyDetail> companies = markedOffLimits(context, filed.companies().stream()
                 .map(company -> {
                     CompanyRow row = rows.get(company.apolloAccountId());
                     return CompanyDetail.ofFiled(company, row == null ? List.of() : nicheOf(row, nicheCounts),
                             status.value());
                 })
-                .toList();
+                .toList());
 
-        listener.finishStep(step, filed.totalCount() > companies.size()
+        listener.finishStep(step, (filed.totalCount() > companies.size()
                 ? "The first " + companies.size() + " of " + filed.totalCount()
-                : companies(companies.size()));
+                : companies(companies.size())) + offLimitsNoted(companies));
         return new MandateCompanies(status.value(), filed.totalCount(), companies);
     }
 
@@ -120,6 +123,16 @@ public class CompanyDetailToolkit {
 
     private static List<String> nicheOf(CompanyRow row, Map<String, Long> nicheCounts) {
         return ApolloCompanyQueryService.distinctiveOf(row.keywords(), nicheCounts, CompanyDetail.NICHE_SHOWN);
+    }
+
+    private List<CompanyDetail> markedOffLimits(UniverseToolContext context, List<CompanyDetail> companies) {
+        return MandateView.markedOffLimits(strategies, context, companies, CompanyDetail::apolloAccountId,
+                CompanyDetail::asOffLimits);
+    }
+
+    private static String offLimitsNoted(List<CompanyDetail> companies) {
+        long barred = companies.stream().filter(CompanyDetail::offLimits).count();
+        return barred == 0 ? "" : " · " + barred + " off limits";
     }
 
     private List<CompanyDetail> withStages(UniverseToolContext context, List<CompanyDetail> companies) {
