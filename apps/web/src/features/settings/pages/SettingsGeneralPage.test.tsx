@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "../../../components/ui";
 import { languagePage, showTranslations } from "../../../lib/language/languageStore";
 import { ENGLISH, languageOf } from "../../../lib/language/languages";
+import type { ShownLanguage } from "../../../lib/language/useShownLanguages";
 import * as companiesApi from "../../strategy/api/companiesApi";
 import type { CompanySuggestion } from "../../strategy/api/types";
 import * as workspaceApi from "../../workspace/api/workspaceApi";
@@ -22,13 +23,13 @@ vi.mock("../../workspace/api/workspaceApi", async (importOriginal) => ({
   updateLanguage: vi.fn(),
 }));
 
-vi.mock("../../../lib/language/useShownLanguages", () => ({
-  useShownLanguages: () => [
-    { code: "en", name: "English", status: "OFFERED" },
-    { code: "de", name: "Deutsch", status: "OFFERED" },
-    { code: "es", name: "Español", status: "BETA" },
-  ],
-}));
+const ENGLISH_DEUTSCH_ESPANOL: ShownLanguage[] = [
+  { code: "en", name: "English", status: "OFFERED" },
+  { code: "de", name: "Deutsch", status: "OFFERED" },
+  { code: "es", name: "Español", status: "BETA" },
+];
+const languages = vi.hoisted(() => ({ shown: [] as ShownLanguage[] }));
+vi.mock("../../../lib/language/useShownLanguages", () => ({ useShownLanguages: () => languages.shown }));
 
 vi.mock("../../strategy/api/companiesApi", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../strategy/api/companiesApi")>()),
@@ -96,6 +97,7 @@ beforeEach(() => {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  languages.shown = ENGLISH_DEUTSCH_ESPANOL;
   vi.mocked(workspaceApi.workspace).mockResolvedValue(typedWorkspace);
   vi.mocked(workspaceApi.updateWorkspace).mockResolvedValue(typedWorkspace);
   vi.mocked(workspaceApi.changeMode).mockResolvedValue({ ...typedWorkspace, mode: "AGENCY" });
@@ -180,6 +182,15 @@ describe("SettingsGeneralPage — the workspace's date and time", () => {
     await user.click(screen.getByRole("option", { name: "Español Beta" }));
 
     expect(screen.getByText(/Español is in beta: it was translated by AI/)).toBeInTheDocument();
+  });
+
+  it("draws no Language card while English is the only language shown", async () => {
+    languages.shown = [{ code: "en", name: "English", status: "OFFERED" }];
+    renderPage();
+
+    expect(await screen.findByRole("heading", { name: "Date & time" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Language" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Workspace language" })).not.toBeInTheDocument();
   });
 
   it("finds a time zone by its city, its country or its offset, and says when nothing matches", async () => {

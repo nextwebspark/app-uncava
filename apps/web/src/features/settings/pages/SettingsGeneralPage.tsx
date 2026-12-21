@@ -9,6 +9,8 @@ import { CurrencySelect } from "../../../components/ui/CurrencySelect";
 import { ListboxSelect } from "../../../components/ui/ListboxSelect";
 import { DEFAULT_CURRENCY } from "../../../lib/currencies";
 import { messageFor } from "../../../lib/errorCodes";
+import { offersLanguageChoice } from "../../../lib/language/languageOptions";
+import { useShownLanguages } from "../../../lib/language/useShownLanguages";
 import { useAuth } from "../../auth/AuthProvider";
 import type { WorkspaceCompany } from "../../auth/api/types";
 import { CompanyPicker } from "../../clients/components/CompanyPicker";
@@ -38,6 +40,7 @@ const REGION_OPTIONS = [
 export function SettingsGeneralPage() {
   const { reload } = useAuth();
   const queryClient = useQueryClient();
+  const languageChoice = offersLanguageChoice(useShownLanguages());
   const toast = useToast();
 
   const { data: workspace } = useQuery({
@@ -154,7 +157,9 @@ export function SettingsGeneralPage() {
         </div>
       </div>
 
-      <WorkspaceLanguageCard key={workspace.language} workspaceName={workspace.name} language={workspace.language} />
+      {languageChoice && (
+        <WorkspaceLanguageCard key={workspace.language} workspaceName={workspace.name} language={workspace.language} />
+      )}
 
       {/* Keyed on what was saved, so a save or another tab's change starts the card from the stored choice. */}
       <WorkspaceDateTimeCard

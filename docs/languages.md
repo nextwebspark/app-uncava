@@ -44,6 +44,10 @@ deployment, English first.
 A stored code naming no language shown in the deployment reads as not chosen, so a language can be hidden again without
 anyone being stranded in it. Language and formats are separate settings: dates and times follow Date and time.
 
+Settings → General's Language card and Settings → Profile's Language row are drawn only once a language besides
+English is shown (`offersLanguageChoice`). The sign-in switcher is drawn only with two languages to choose between,
+counting the one a page reads in that is no longer shown, so a reader can always leave it.
+
 ## Texts are ICU messages
 
 A text with nothing but `{name}` placeholders is filled exactly as it always was. A text that needs more is an ICU
