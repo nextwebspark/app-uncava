@@ -48,9 +48,11 @@ public class AssistantChangeService {
     private final CompanyCapabilities companies;
     private final ClientIpResolver clientIps;
     private final TransactionTemplate transactions;
+    private final AssistantSwitch assistantSwitch;
 
     public ChangesOutcome confirm(UUID turnId, UUID userId, UUID workspaceId, ConfirmChangesRequest request,
                                   HttpServletRequest httpRequest) {
+        assistantSwitch.requireOn();
         Map<Integer, ConfirmedChange> asked = new LinkedHashMap<>();
         request.changes().forEach(change -> asked.putIfAbsent(change.index(), change));
         Claimed claimed = transactions.execute(status -> claim(turnId, userId, workspaceId, asked.keySet()));
@@ -65,10 +67,12 @@ public class AssistantChangeService {
         } finally {
             // Whatever escaped, the turn never stays claimed: what ran is recorded, and the card shows it.
             ChangesOutcome recorded = new ChangesOutcome(List.copyOf(results), results.size() == asked.size());
-            transactions.executeWithoutResult(status -> turns.findById(turnId).ifPresent(turn -> {
-                turn.recordChanges(recorded);
-                turns.save(turn);
-            }));
+            transactions.executeWithoutResult(status -> turns
+                    .findForUpdateByIdAndWorkspaceIdAndActorUserId(turnId, workspaceId, userId)
+                    .ifPresent(turn -> {
+                        turn.recordChanges(recorded);
+                        turns.save(turn);
+                    }));
         }
         return new ChangesOutcome(List.copyOf(results), true);
     }
