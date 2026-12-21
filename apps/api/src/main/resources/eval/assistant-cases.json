@@ -35,22 +35,44 @@
   "fillers": {"count": 200, "industry": "food & beverages", "country": "Egypt", "city": "Cairo", "employees": 80, "keywords": ["food", "catering"]},
   "declined": ["rivoli"],
   "conversations": [
-    {"id": "uae-retail-role", "turns": ["map 50 companies in the UAE retail sector for this role"]},
-    {"id": "gcc-retail-role", "turns": ["map 50 companies in the GCC retail sector for this role"]},
-    {"id": "gcc-role", "turns": ["map 50 companies in the GCC region for this role"]},
-    {"id": "uae-retail-500", "turns": ["map 50 retail companies in the UAE with 500+ employees"]},
-    {"id": "relevant-candidates", "turns": ["map 50 target companies where I can find relevant candidates"]},
-    {"id": "similar-to-mine", "turns": ["map 50 companies similar to my company"]},
-    {"id": "my-competitors", "turns": ["map 50 companies that are my competitors"]},
-    {"id": "seddiqi-competitors", "turns": ["map 10 companies that are Seddiqi Holdings competitors", "Company: Ahmed Seddiqi & Sons", "what are these companies?"], "listsEarlier": [2]},
-    {"id": "binhendi-competitors", "turns": ["find companies like BinHendi Enterprises"]},
-    {"id": "watch-distributors", "turns": ["list watches distributors in the uae", "which of these are already in universe?"]},
-    {"id": "tier-earlier-list", "turns": ["map 20 companies in the UAE retail sector for this role", "Split the list into tier 1, tier 2 and tier 3, where tier 1 is the best fit"], "listsEarlier": [1]},
-    {"id": "rank-earlier-list", "turns": ["map 20 companies in the UAE retail sector for this role", "Rank these companies by relevance to the job description and explain the ranking"], "listsEarlier": [1]},
-    {"id": "sectors-for-role", "turns": ["which sectors should I target for this role?"]},
-    {"id": "who-is-mapped", "turns": ["who have we mapped so far?"]},
-    {"id": "vague-should-ask", "turns": ["find me some companies", "Sector: Luxury retail · Size: Any size"]},
-    {"id": "precise-should-not-ask", "turns": ["list 20 luxury watch retailers in the UAE"]}
+    {"id": "uae-retail-role", "turns": [
+      {"ask": "map 50 companies in the UAE retail sector for this role", "expect": {"playbook": "find-companies", "asks": false, "minSuggested": 8, "include": ["altayer", "majidalfuttaim", "landmark", "alfuttaim"], "exclude": ["alshaya", "alhokair", "lamasat"]}}]},
+    {"id": "gcc-retail-role", "turns": [
+      {"ask": "map 50 companies in the GCC retail sector for this role", "expect": {"playbook": "find-companies", "asks": false, "minSuggested": 8, "include": ["alshaya", "alhokair"]}}]},
+    {"id": "gcc-role", "turns": [
+      {"ask": "map 50 companies in the GCC region for this role", "expect": {"playbook": "find-companies", "minSuggested": 8, "include": ["alshaya"]}}]},
+    {"id": "uae-retail-500", "turns": [
+      {"ask": "map 50 retail companies in the UAE with 500+ employees", "expect": {"playbook": "find-companies", "asks": false, "minSuggested": 6, "exclude": ["timehouse", "lamasat", "alshaya", "alhokair"]}}]},
+    {"id": "relevant-candidates", "turns": [
+      {"ask": "map 50 target companies where I can find relevant candidates", "expect": {"playbook": "find-companies", "minSuggested": 8}}]},
+    {"id": "similar-to-mine", "turns": [
+      {"ask": "map 50 companies similar to my company", "expect": {"playbook": "similar-companies", "minSuggested": 5}}]},
+    {"id": "my-competitors", "turns": [
+      {"ask": "map 50 companies that are my competitors", "expect": {"playbook": "similar-companies", "minSuggested": 5}}]},
+    {"id": "seddiqi-competitors", "turns": [
+      {"ask": "map 10 companies that are Seddiqi Holdings competitors", "expect": {"playbook": "similar-companies"}},
+      {"ask": "Company: Ahmed Seddiqi & Sons", "expect": {"minSuggested": 5, "include": ["timehouse", "binhendi"], "exclude": ["seddiqi"]}},
+      {"ask": "what are these companies?", "expect": {"playbook": "earlier-list", "listsEarlier": true}}]},
+    {"id": "binhendi-competitors", "turns": [
+      {"ask": "find companies like BinHendi Enterprises", "expect": {"playbook": "similar-companies", "minSuggested": 5, "include": ["seddiqi", "parisgallery"], "exclude": ["binhendi"]}}]},
+    {"id": "watch-distributors", "turns": [
+      {"ask": "list watches distributors in the uae", "expect": {"asks": false, "minSuggested": 3, "include": ["seddiqi"], "exclude": ["lamasat"]}},
+      {"ask": "which of these are already in universe?", "expect": {"playbook": "earlier-list"}}]},
+    {"id": "tier-earlier-list", "turns": [
+      {"ask": "map 20 companies in the UAE retail sector for this role", "expect": {"playbook": "find-companies", "minSuggested": 8}},
+      {"ask": "Split the list into tier 1, tier 2 and tier 3, where tier 1 is the best fit", "expect": {"playbook": "rank-companies", "listsEarlier": true, "mentions": ["tier 1", "tier 2", "tier 3"]}}]},
+    {"id": "rank-earlier-list", "turns": [
+      {"ask": "map 20 companies in the UAE retail sector for this role", "expect": {"playbook": "find-companies", "minSuggested": 8}},
+      {"ask": "Rank these companies by relevance to the job description and explain the ranking", "expect": {"playbook": "rank-companies", "listsEarlier": true}}]},
+    {"id": "sectors-for-role", "turns": [
+      {"ask": "which sectors should I target for this role?", "expect": {"playbook": "recommend-sectors", "asks": false, "mentions": ["retail"]}}]},
+    {"id": "who-is-mapped", "turns": [
+      {"ask": "who have we mapped so far?", "expect": {"playbook": "mapped-executives", "asks": false}}]},
+    {"id": "vague-should-ask", "turns": [
+      {"ask": "find me some companies", "expect": {"asks": true}},
+      {"ask": "Sector: Luxury retail · Size: Any size", "expect": {"asks": false, "minSuggested": 4}}]},
+    {"id": "precise-should-not-ask", "turns": [
+      {"ask": "list 20 luxury watch retailers in the UAE", "expect": {"asks": false, "minSuggested": 5, "include": ["seddiqi", "timehouse", "binhendi"]}}]}
   ],
   "overlaps": [["seddiqi-competitors", "watch-distributors"], ["uae-retail-role", "uae-retail-500"]]
 }
