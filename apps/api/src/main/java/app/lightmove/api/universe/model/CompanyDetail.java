@@ -4,12 +4,14 @@ import app.lightmove.api.common.industry.model.ResolvedIndustry;
 import app.lightmove.api.common.industry.service.Industries;
 import app.lightmove.api.core.text.service.LinkedInUrls;
 import app.lightmove.api.enrichment.company.model.VendorCompanyRecord;
-import app.lightmove.api.strategy.model.CompanyRow;
+import app.lightmove.api.companyuniverse.model.CompanyRow;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
 import app.lightmove.api.triagecompany.model.CapturedCompanyDetails;
 import java.util.List;
+import org.springframework.modulith.NamedInterface;
 
 /** One company as a ranking reads it: what it does, where, how big, and where the mandate already has it. */
+@NamedInterface(name = "api", propagate = false)
 public record CompanyDetail(String apolloAccountId, String linkedinSlug, String companyName, String industry,
                             String sectorGroup, String country, String city, Integer employees,
                             Integer foundedYear, String about, List<String> niche, String mandateStage) {

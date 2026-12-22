@@ -1,11 +1,11 @@
 package app.lightmove.api.universe.service;
 
 import app.lightmove.api.core.config.LightMoveProperties;
-import app.lightmove.api.strategy.constant.CompanySortField;
-import app.lightmove.api.strategy.constant.SortDirection;
-import app.lightmove.api.strategy.model.CompanyScope;
-import app.lightmove.api.strategy.service.ApolloCompanyQueryService;
-import app.lightmove.api.strategy.service.UniverseFacets;
+import app.lightmove.api.companyuniverse.constant.CompanySortField;
+import app.lightmove.api.core.constant.SortDirection;
+import app.lightmove.api.companyuniverse.model.CompanyScope;
+import app.lightmove.api.companyuniverse.service.ApolloCompanyQueryService;
+import app.lightmove.api.companyuniverse.service.UniverseFacets;
 import app.lightmove.api.universe.model.CompanyMatches;
 import app.lightmove.api.universe.model.MarketShape;
 import org.springframework.stereotype.Component;

@@ -2,12 +2,14 @@ package app.lightmove.api.universe.model;
 
 import app.lightmove.api.candidate.dto.CandidateResponse;
 import java.util.UUID;
+import org.springframework.modulith.NamedInterface;
 
 /**
  * One mapped executive as the model may read them — an allowlist, like {@code CandidateDossier}:
  * contacts, compensation and custom fields never reach a prompt, and nationality and gender stay out
  * of anything the model ranks people with.
  */
+@NamedInterface(name = "api", propagate = false)
 public record MappedExecutiveSummary(UUID candidateId, String fullName, String title, String companyName,
                                      String seniority, String status, String locationCity,
                                      String locationCountry, Integer yearsExperience) {

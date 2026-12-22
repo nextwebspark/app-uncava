@@ -10,12 +10,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import app.lightmove.api.core.config.LightMoveProperties;
-import app.lightmove.api.strategy.constant.CompanySortField;
-import app.lightmove.api.strategy.constant.SortDirection;
-import app.lightmove.api.strategy.model.CompanyRow;
-import app.lightmove.api.strategy.model.CompanyScope;
-import app.lightmove.api.strategy.service.ApolloCompanyQueryService;
-import app.lightmove.api.strategy.service.UniverseFacets;
+import app.lightmove.api.companyuniverse.constant.CompanySortField;
+import app.lightmove.api.core.constant.SortDirection;
+import app.lightmove.api.companyuniverse.model.CompanyRow;
+import app.lightmove.api.companyuniverse.model.CompanyScope;
+import app.lightmove.api.companyuniverse.service.ApolloCompanyQueryService;
+import app.lightmove.api.companyuniverse.service.UniverseFacets;
 import app.lightmove.api.universe.model.CompanyMatches;
 import java.util.List;
 import java.util.stream.IntStream;

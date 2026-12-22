@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import app.lightmove.api.strategy.service.IndustryAdjacency;
+import app.lightmove.api.companyuniverse.service.IndustryAdjacency;
 import app.lightmove.api.universe.model.AdjacentIndustries;
 import app.lightmove.api.universe.model.UniverseToolContext;
 import app.lightmove.api.universe.service.CompanyDetailToolkit;

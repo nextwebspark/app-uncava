@@ -3,8 +3,8 @@ package app.lightmove.api.universe.service;
 import app.lightmove.api.core.text.service.LinkedInUrls;
 import app.lightmove.api.enrichment.company.model.VendorCompanyRecord;
 import app.lightmove.api.enrichment.company.service.CompanyResearch;
-import app.lightmove.api.strategy.model.CompanyRow;
-import app.lightmove.api.strategy.service.ApolloCompanyQueryService;
+import app.lightmove.api.companyuniverse.model.CompanyRow;
+import app.lightmove.api.companyuniverse.service.ApolloCompanyQueryService;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.dto.TriageCompaniesResponse;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
@@ -27,6 +27,7 @@ import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 
 /**
@@ -36,6 +37,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class CompanyDetailToolkit {
 
     static final int MAX_KEYS = 50;

@@ -4,8 +4,10 @@ import app.lightmove.api.core.capability.CapabilitySurface;
 import app.lightmove.api.core.security.rbac.ProjectAudience;
 import java.util.Objects;
 import java.util.UUID;
+import org.springframework.modulith.NamedInterface;
 
 /** Whom a universe operation runs for, set by the door that authorised the position, never by a model. */
+@NamedInterface(name = "api", propagate = false)
 public final class UniverseToolContext {
 
     private final UUID workspaceId;

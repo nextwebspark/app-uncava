@@ -1,11 +1,13 @@
 package app.lightmove.api.universe.model;
 
-import app.lightmove.api.strategy.model.CompanyRow;
+import app.lightmove.api.companyuniverse.model.CompanyRow;
+import org.springframework.modulith.NamedInterface;
 
 /**
  * One market company as the model sees it — narrower than {@code CompanyRow}, since every field costs context and money.
  * The account id is the key a later proposal files by; {@code mandateStage} is null when this mandate has not filed it.
  */
+@NamedInterface(name = "api", propagate = false)
 public record MarketCompanySummary(String apolloAccountId, String companyName, String industry,
                                    String country, String city, Integer employees,
                                    Integer foundedYear, String website, String mandateStage) {

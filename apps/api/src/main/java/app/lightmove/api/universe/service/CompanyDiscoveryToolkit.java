@@ -2,7 +2,7 @@ package app.lightmove.api.universe.service;
 
 import app.lightmove.api.core.config.AssistantSettings;
 import app.lightmove.api.core.config.LightMoveProperties;
-import app.lightmove.api.strategy.model.CompanyRow;
+import app.lightmove.api.companyuniverse.model.CompanyRow;
 import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.model.CapturedCompanyDetails;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 
 /**
@@ -23,6 +24,7 @@ import org.springframework.stereotype.Service;
  * each step, tells the listener what was found so it can be proposed, and marks what the mandate already holds.
  */
 @Service
+@NamedInterface(name = "api", propagate = false)
 public class CompanyDiscoveryToolkit {
 
     private static final int DEFAULT_COUNT = 10;

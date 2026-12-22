@@ -24,6 +24,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 
 /**
@@ -32,6 +33,7 @@ import org.springframework.stereotype.Service;
  * it can be proposed, and marks what the mandate already holds.
  */
 @Service
+@NamedInterface(name = "api", propagate = false)
 public class NamedCompanyToolkit {
 
     private final NamedCompanyResolver resolver;

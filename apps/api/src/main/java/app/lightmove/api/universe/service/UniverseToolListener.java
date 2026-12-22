@@ -3,11 +3,13 @@ package app.lightmove.api.universe.service;
 import app.lightmove.api.triagecompany.model.CapturedCompanyDetails;
 import java.util.Collection;
 import org.jspecify.annotations.Nullable;
+import org.springframework.modulith.NamedInterface;
 
 /**
  * Hears a universe operation as it runs. Operations of one round run side by side, so implementations are
  * thread-safe.
  */
+@NamedInterface(name = "api", propagate = false)
 public interface UniverseToolListener {
 
     UniverseToolListener NONE = new UniverseToolListener() {

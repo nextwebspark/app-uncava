@@ -5,7 +5,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import app.lightmove.api.assistant.model.AssistantStepEvent;
-import app.lightmove.api.strategy.service.IndustryAdjacency;
+import app.lightmove.api.companyuniverse.service.IndustryAdjacency;
 import app.lightmove.api.universe.model.AdjacentIndustries;
 import app.lightmove.api.universe.service.SectorToolkit;
 import java.util.ArrayList;

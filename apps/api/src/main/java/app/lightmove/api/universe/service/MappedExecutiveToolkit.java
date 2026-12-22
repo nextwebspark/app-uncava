@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -29,6 +30,7 @@ import org.springframework.util.StringUtils;
  * allowlists of what a model may see about a person.
  */
 @Service
+@NamedInterface(name = "api", propagate = false)
 public class MappedExecutiveToolkit {
 
     /** Companies one name filter may resolve to — the candidate list refuses more ids than a page holds. */

@@ -5,4 +5,13 @@
  * operation the same way and none can skip the authorisation — reports through an optional
  * {@code UniverseToolListener} and answers plain records. It composes and owns nothing, and imports neither door.
  */
+@ApplicationModule(allowedDependencies = {
+        "candidate :: api",
+        "companyuniverse :: api",
+        "enrichment :: api",
+        "strategy :: api",
+        "triagecompany :: api"
+})
 package app.lightmove.api.universe;
+
+import org.springframework.modulith.ApplicationModule;

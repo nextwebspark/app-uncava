@@ -13,9 +13,9 @@ import static org.mockito.Mockito.when;
 
 import app.lightmove.api.core.config.LightMoveProperties;
 import app.lightmove.api.enrichment.company.model.VendorCompanyRecord;
-import app.lightmove.api.strategy.model.CompanyExclusion;
-import app.lightmove.api.strategy.model.CompanyRow;
-import app.lightmove.api.strategy.model.CompanyScope;
+import app.lightmove.api.companyuniverse.model.CompanyExclusion;
+import app.lightmove.api.companyuniverse.model.CompanyRow;
+import app.lightmove.api.companyuniverse.model.CompanyScope;
 import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.model.MandateStages;

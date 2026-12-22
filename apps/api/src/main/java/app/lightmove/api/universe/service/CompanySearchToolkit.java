@@ -1,6 +1,6 @@
 package app.lightmove.api.universe.service;
 
-import app.lightmove.api.strategy.service.IndustryAdjacency;
+import app.lightmove.api.companyuniverse.service.IndustryAdjacency;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
 import app.lightmove.api.universe.model.CompanyMatches;
 import app.lightmove.api.universe.model.MarketCompanySummary;
@@ -11,12 +11,14 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 /** Reads the company universe: companies matching a filter, and how its countries and industries are spelled. */
 @Service
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class CompanySearchToolkit {
 
     private final MarketSearch market;

@@ -1,15 +1,17 @@
 package app.lightmove.api.universe.service;
 
-import app.lightmove.api.strategy.service.IndustryAdjacency;
+import app.lightmove.api.companyuniverse.service.IndustryAdjacency;
 import app.lightmove.api.universe.model.AdjacentIndustries;
 import app.lightmove.api.universe.model.UniverseToolContext;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 
 /** Which sectors sit beside the one a search is looking at — the Strategy panel's adjacency list. */
 @Service
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class SectorToolkit {
 
     private final IndustryAdjacency adjacency;
