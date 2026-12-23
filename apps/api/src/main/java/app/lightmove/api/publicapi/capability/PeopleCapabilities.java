@@ -10,8 +10,6 @@ import app.lightmove.api.core.capability.Capabilities;
 import app.lightmove.api.core.capability.Capability;
 import app.lightmove.api.core.capability.CapabilityCaller;
 import app.lightmove.api.core.capability.CapabilityRisk;
-import app.lightmove.api.core.error.constant.ErrorCode;
-import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.security.apikey.ApiKeyScope;
 import app.lightmove.api.core.security.rbac.ProjectAction;
 import app.lightmove.api.core.security.rbac.WorkspaceAccess;
@@ -32,8 +30,9 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.modulith.NamedInterface;
 
 /**
- * The talent pool's tags, through the services the Candidates page uses: the workspace's people are worked under
- * {@code CANDIDATE_POOL_MANAGE}, a workspace action, so a workspace key names the member it acts for.
+ * The talent pool's people: their tags, owner and do not contact mark, and putting them on a position, through the
+ * services the Candidates page uses. They are worked under {@code CANDIDATE_POOL_MANAGE}, a workspace action, so a
+ * workspace key names the member it acts for.
  */
 @Capabilities
 @RequiredArgsConstructor
@@ -103,9 +102,7 @@ public class PeopleCapabilities {
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.ADDITIVE, surfaces = {PUBLIC_API, MCP})
     public PublicPeopleAdded addToPosition(CapabilityCaller caller, UUID projectId, PublicPeopleToPosition people,
                                            @Nullable HttpServletRequest origin) {
-        if (caller.actsForWorkspace()) {
-            throw ApiException.of(ErrorCode.API_KEY_ON_BEHALF_OF_REQUIRED);
-        }
+        caller.requirePerson();
         workspaceAccess.requireAction(caller.actorUserId(), caller.workspaceId(),
                 WorkspaceAction.CANDIDATE_POOL_MANAGE);
         return PublicPeopleAdded.of(pool.mapToPosition(caller.actorUserId(), caller.workspaceId(), projectId,

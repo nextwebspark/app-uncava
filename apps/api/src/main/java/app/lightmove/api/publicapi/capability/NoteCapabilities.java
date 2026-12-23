@@ -20,7 +20,6 @@ import app.lightmove.api.publicapi.dto.PublicNote;
 import app.lightmove.api.publicapi.dto.PublicNotePin;
 import app.lightmove.api.publicapi.dto.PublicNoteRevision;
 import app.lightmove.api.publicapi.dto.PublicNotes;
-import app.lightmove.api.triagecompany.dto.CompanyNoteResponse;
 import app.lightmove.api.triagecompany.dto.WriteCompanyNoteRequest;
 import app.lightmove.api.triagecompany.service.CompanyNoteService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -32,7 +31,7 @@ import org.springframework.modulith.NamedInterface;
 /**
  * The notes on a position's companies and executives, through the services the drawers use. Notes are staff work, so
  * each needs {@code WORK_EXECUTE}, as the drawers' routes do. A note is a person's words: a workspace key reads them,
- * and adds one only for a member it names with {@code Uncava-On-Behalf-Of}.
+ * and adds, rewrites or pins one only for a member it names with {@code Uncava-On-Behalf-Of}.
  */
 @Capabilities
 @RequiredArgsConstructor
@@ -66,7 +65,7 @@ public class NoteCapabilities {
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.ADDITIVE, surfaces = {PUBLIC_API, MCP})
     public PublicNote addCompanyNote(CapabilityCaller caller, UUID projectId, UUID companyId, PublicNewNote note,
                                      @Nullable HttpServletRequest origin) {
-        requireAPerson(caller);
+        caller.requirePerson();
         if (note.forAllPositions() != null) {
             throw ApiException.withField(ErrorCode.VALIDATION_FAILED, "forAllPositions",
                     "A company's note is about this position");
@@ -87,7 +86,7 @@ public class NoteCapabilities {
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.ADDITIVE, surfaces = {PUBLIC_API, MCP})
     public PublicNote addCandidateNote(CapabilityCaller caller, UUID projectId, UUID candidateId, PublicNewNote note,
                                        @Nullable HttpServletRequest origin) {
-        requireAPerson(caller);
+        caller.requirePerson();
         UUID personId = records.personOf(caller.workspaceId(), projectId, candidateId);
         boolean everyPosition = Boolean.TRUE.equals(note.forAllPositions());
         return PublicNote.of(personNotes.write(caller.actorUserId(), caller.workspaceId(), personId,
@@ -100,18 +99,16 @@ public class NoteCapabilities {
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public PublicNote reviseCompanyNote(CapabilityCaller caller, UUID projectId, UUID companyId, UUID noteId,
                                         PublicNoteRevision revision, @Nullable HttpServletRequest origin) {
-        requireAPerson(caller);
-        String kind = revision.kind() != null ? revision.kind()
-                : companyNoteOf(caller, projectId, companyId, noteId).kind();
+        caller.requirePerson();
         return PublicNote.of(companyNotes.revise(caller.actorUserId(), caller.workspaceId(), projectId, companyId,
-                noteId, new WriteCompanyNoteRequest(kind, revision.body(), PLAIN), origin));
+                noteId, new WriteCompanyNoteRequest(revision.kind(), revision.body(), PLAIN), origin));
     }
 
     @Capability(name = COMPANY_PIN, scope = ApiKeyScope.NOTES_WRITE,
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public PublicNote pinCompanyNote(CapabilityCaller caller, UUID projectId, UUID companyId, UUID noteId,
                                      PublicNotePin pin, @Nullable HttpServletRequest origin) {
-        requireAPerson(caller);
+        caller.requirePerson();
         return PublicNote.of(companyNotes.pin(caller.actorUserId(), caller.workspaceId(), projectId, companyId, noteId,
                 pin.pinned(), origin));
     }
@@ -121,7 +118,7 @@ public class NoteCapabilities {
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public PublicNote reviseCandidateNote(CapabilityCaller caller, UUID projectId, UUID candidateId, UUID noteId,
                                           PublicNoteRevision revision, @Nullable HttpServletRequest origin) {
-        requireAPerson(caller);
+        caller.requirePerson();
         UUID personId = records.personOf(caller.workspaceId(), projectId, candidateId);
         return PublicNote.of(personNotes.revise(caller.actorUserId(), caller.workspaceId(), personId,
                 NoteViewpoint.position(projectId), noteId, new WritePersonNoteRequest(revision.kind(),
@@ -132,23 +129,9 @@ public class NoteCapabilities {
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public PublicNote pinCandidateNote(CapabilityCaller caller, UUID projectId, UUID candidateId, UUID noteId,
                                        PublicNotePin pin, @Nullable HttpServletRequest origin) {
-        requireAPerson(caller);
+        caller.requirePerson();
         UUID personId = records.personOf(caller.workspaceId(), projectId, candidateId);
         return PublicNote.of(personNotes.pin(caller.actorUserId(), caller.workspaceId(), personId,
                 NoteViewpoint.position(projectId), noteId, pin.pinned(), origin));
-    }
-
-    private CompanyNoteResponse companyNoteOf(CapabilityCaller caller, UUID projectId, UUID companyId, UUID noteId) {
-        return companyNotes.list(caller.actorUserId(), caller.workspaceId(), projectId, companyId).stream()
-                .filter(note -> note.id().equals(noteId))
-                .findFirst()
-                .orElseThrow(() -> ApiException.of(ErrorCode.NOT_FOUND));
-    }
-
-    /** A note is someone's words; a workspace key acting as itself has nobody to write them as. */
-    private static void requireAPerson(CapabilityCaller caller) {
-        if (caller.actsForWorkspace()) {
-            throw ApiException.of(ErrorCode.API_KEY_ON_BEHALF_OF_REQUIRED);
-        }
     }
 }

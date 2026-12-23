@@ -61,12 +61,11 @@ public class TaskCapabilities {
                         null, null), origin));
     }
 
-    /** The task must be this position's: a route naming one position never changes another's task. */
     @Capability(name = CHANGE_STATUS, scope = ApiKeyScope.TASKS_WRITE, action = ProjectAction.WORK_EXECUTE,
             risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public PublicTask changeStatus(CapabilityCaller caller, UUID projectId, UUID taskId, PublicTaskStatusChange change,
                                    @Nullable HttpServletRequest origin) {
-        requireTaskOf(caller, projectId, taskId);
+        requireChangeableTask(caller, projectId, taskId);
         return PublicTask.of(tasks.update(caller.actorUserId(), caller.workspaceId(), taskId,
                 new UpdateTaskRequest(null, null, null, null, null, change.status()), origin));
     }
@@ -76,7 +75,7 @@ public class TaskCapabilities {
             risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public PublicTask update(CapabilityCaller caller, UUID projectId, UUID taskId, PublicTaskChange change,
                              @Nullable HttpServletRequest origin) {
-        requireTaskOf(caller, projectId, taskId);
+        requireChangeableTask(caller, projectId, taskId);
         return PublicTask.of(tasks.update(caller.actorUserId(), caller.workspaceId(), taskId,
                 new UpdateTaskRequest(change.title(), change.kind(), change.assigneeUserId(), change.dueAt(),
                         change.detail(), null), origin));
@@ -86,17 +85,18 @@ public class TaskCapabilities {
     @Capability(name = CANCEL, scope = ApiKeyScope.TASKS_WRITE, action = ProjectAction.WORK_EXECUTE,
             risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public void cancel(CapabilityCaller caller, UUID projectId, UUID taskId, @Nullable HttpServletRequest origin) {
-        requireTaskOf(caller, projectId, taskId);
+        requireChangeableTask(caller, projectId, taskId);
         tasks.cancel(caller.actorUserId(), caller.workspaceId(), taskId, origin);
     }
 
-    /** A task is its people's to change; a workspace key acting as itself has no place among them. */
-    private void requireTaskOf(CapabilityCaller caller, UUID projectId, UUID taskId) {
+    /**
+     * The task must be this position's: a route naming one position never changes another's task. And a task is its
+     * people's to change, so a workspace key acting as itself has no place among them.
+     */
+    private void requireChangeableTask(CapabilityCaller caller, UUID projectId, UUID taskId) {
         if (!projectId.equals(tasks.projectOf(caller.workspaceId(), taskId))) {
             throw ApiException.of(ErrorCode.NOT_FOUND);
         }
-        if (caller.actsForWorkspace()) {
-            throw ApiException.of(ErrorCode.API_KEY_ON_BEHALF_OF_REQUIRED);
-        }
+        caller.requirePerson();
     }
 }

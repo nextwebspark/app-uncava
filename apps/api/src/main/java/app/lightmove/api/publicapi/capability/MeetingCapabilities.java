@@ -16,7 +16,6 @@ import app.lightmove.api.outreach.dto.BookMeetingRequest;
 import app.lightmove.api.outreach.dto.MeetingCalendarResponse;
 import app.lightmove.api.outreach.dto.PersonMeetingsResponse;
 import app.lightmove.api.outreach.dto.RescheduleMeetingRequest;
-import app.lightmove.api.outreach.dto.TimeSpanResponse;
 import app.lightmove.api.outreach.service.MeetingService;
 import app.lightmove.api.publicapi.dto.PublicBookedMeeting;
 import app.lightmove.api.publicapi.dto.PublicMeeting;
@@ -24,14 +23,9 @@ import app.lightmove.api.publicapi.dto.PublicMeetingMove;
 import app.lightmove.api.publicapi.dto.PublicMeetingSlots;
 import app.lightmove.api.publicapi.dto.PublicMeetings;
 import app.lightmove.api.publicapi.dto.PublicNewMeeting;
-import app.lightmove.api.publicapi.dto.PublicTimeSpan;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Clock;
-import java.time.Instant;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -70,11 +64,11 @@ public class MeetingCapabilities {
             risk = CapabilityRisk.READ, surfaces = {PUBLIC_API, MCP})
     public PublicMeetingSlots slots(CapabilityCaller caller, UUID projectId, UUID candidateId,
                                     @Nullable LocalDate from, int days) {
-        requirePerson(caller);
+        caller.requirePerson();
         MeetingCalendarResponse calendar = meetings.calendar(caller.actorUserId(), caller.workspaceId(), projectId,
                 candidateId, from, days, null);
         return new PublicMeetingSlots(calendar.timeZone(), calendar.from(), calendar.days(), calendar.latestDate(),
-                freeWithin(calendar.workingHours(), calendar.busy(), clock.instant()), calendar.minMinutes(),
+                FreeTimes.within(calendar.workingHours(), calendar.busy(), clock.instant()), calendar.minMinutes(),
                 calendar.maxMinutes(), calendar.zoomOffered());
     }
 
@@ -82,7 +76,7 @@ public class MeetingCapabilities {
             risk = CapabilityRisk.ADDITIVE, surfaces = {PUBLIC_API, MCP})
     public PublicBookedMeeting book(CapabilityCaller caller, UUID projectId, UUID candidateId, PublicNewMeeting meeting,
                                     @Nullable HttpServletRequest origin) {
-        requirePerson(caller);
+        caller.requirePerson();
         String inviteAddress = meeting.inviteAddress() != null && !meeting.inviteAddress().isBlank()
                 ? meeting.inviteAddress()
                 : meetings.defaultInviteAddressOf(caller.workspaceId(), projectId, candidateId)
@@ -97,7 +91,7 @@ public class MeetingCapabilities {
             risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public void reschedule(CapabilityCaller caller, UUID projectId, UUID candidateId, UUID meetingId,
                            PublicMeetingMove move, @Nullable HttpServletRequest origin) {
-        requirePerson(caller);
+        caller.requirePerson();
         meetings.reschedule(caller.actorUserId(), caller.workspaceId(), projectId, candidateId, meetingId,
                 new RescheduleMeetingRequest(move.startsAt(), move.minutes()), origin);
     }
@@ -106,39 +100,7 @@ public class MeetingCapabilities {
             risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public void cancel(CapabilityCaller caller, UUID projectId, UUID candidateId, UUID meetingId,
                        @Nullable HttpServletRequest origin) {
-        requirePerson(caller);
+        caller.requirePerson();
         meetings.cancel(caller.actorUserId(), caller.workspaceId(), projectId, candidateId, meetingId, origin);
-    }
-
-    /** A workspace key's service account holds no calendar: the call is made from a person's, or not at all. */
-    private static void requirePerson(CapabilityCaller caller) {
-        if (caller.actsForWorkspace()) {
-            throw ApiException.of(ErrorCode.API_KEY_ON_BEHALF_OF_REQUIRED);
-        }
-    }
-
-    static List<PublicTimeSpan> freeWithin(List<TimeSpanResponse> workingHours, List<TimeSpanResponse> busy,
-                                           Instant now) {
-        List<TimeSpanResponse> busySorted = busy.stream().sorted(Comparator.comparing(TimeSpanResponse::start)).toList();
-        List<PublicTimeSpan> free = new ArrayList<>();
-        workingHours.stream().sorted(Comparator.comparing(TimeSpanResponse::start)).forEach(working -> {
-            Instant cursor = working.start().isBefore(now) ? now : working.start();
-            for (TimeSpanResponse taken : busySorted) {
-                if (!cursor.isBefore(working.end())) {
-                    break;
-                }
-                if (!taken.end().isAfter(cursor) || !taken.start().isBefore(working.end())) {
-                    continue;
-                }
-                if (taken.start().isAfter(cursor)) {
-                    free.add(new PublicTimeSpan(cursor, taken.start()));
-                }
-                cursor = taken.end();
-            }
-            if (cursor.isBefore(working.end())) {
-                free.add(new PublicTimeSpan(cursor, working.end()));
-            }
-        });
-        return free;
     }
 }
