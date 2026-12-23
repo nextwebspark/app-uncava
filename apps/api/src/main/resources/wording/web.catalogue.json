@@ -3981,7 +3981,7 @@
       "page": "Connect an app",
       "area": "What it can read and change",
       "kind": "help",
-      "text": "Each position's companies: in universe, shortlisted, declined."
+      "text": "Each position's companies: in universe, shortlisted, declined, off limits."
     },
     {
       "key": "connectApp.consentRows.companiesChange",
@@ -3995,7 +3995,7 @@
       "page": "Connect an app",
       "area": "What it can read and change",
       "kind": "help",
-      "text": "Their salary, bonus, allowances and incentives."
+      "text": "Their salary, bonus, allowances and incentives, and the position's pay."
     },
     {
       "key": "connectApp.consentRows.contactDetails",
@@ -4065,7 +4065,7 @@
       "page": "Connect an app",
       "area": "What it can read and change",
       "kind": "help",
-      "text": "Title, stage, type, dates and counts."
+      "text": "Title, brief, hiring company, stage, type, dates and counts."
     },
     {
       "key": "connectApp.consentRows.positionsChange",
@@ -10092,7 +10092,7 @@
       "page": "Settings",
       "area": "API key scopes",
       "kind": "help",
-      "text": "Their salary, bonus, allowances and incentives."
+      "text": "Their salary, bonus, allowances and incentives, and the position's pay."
     },
     {
       "key": "settings.apiKeyScopes.candidates.contacts:read",
@@ -10113,7 +10113,7 @@
       "page": "Settings",
       "area": "API key scopes",
       "kind": "help",
-      "text": "Each position's companies — in universe, shortlisted and declined."
+      "text": "Each position's companies — in universe, shortlisted, declined and off limits."
     },
     {
       "key": "settings.apiKeyScopes.companies:write",
@@ -10190,7 +10190,7 @@
       "page": "Settings",
       "area": "API key scopes",
       "kind": "help",
-      "text": "Positions: title, stage, type, dates and counts."
+      "text": "Positions: title, brief, hiring company, stage, type, dates and counts."
     },
     {
       "key": "settings.apiKeyScopes.projects:write",

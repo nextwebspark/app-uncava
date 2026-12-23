@@ -37,7 +37,7 @@ export const connectAppWording = defineWording(
     "consentRows.positions": {
       kind: "help",
       area: "What it can read and change",
-      text: "Title, stage, type, dates and counts.",
+      text: "Title, brief, hiring company, stage, type, dates and counts.",
     },
     "consentRows.positionsChange": {
       kind: "help",
@@ -47,7 +47,7 @@ export const connectAppWording = defineWording(
     "consentRows.companies": {
       kind: "help",
       area: "What it can read and change",
-      text: "Each position's companies: in universe, shortlisted, declined.",
+      text: "Each position's companies: in universe, shortlisted, declined, off limits.",
     },
     "consentRows.companiesChange": {
       kind: "help",
@@ -117,7 +117,7 @@ export const connectAppWording = defineWording(
     "consentRows.compensation": {
       kind: "help",
       area: "What it can read and change",
-      text: "Their salary, bonus, allowances and incentives.",
+      text: "Their salary, bonus, allowances and incentives, and the position's pay.",
     },
     "consentRows.demographics": {
       kind: "help",

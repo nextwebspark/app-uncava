@@ -13,6 +13,7 @@ import app.lightmove.api.common.persona.model.HiringPersona;
 import app.lightmove.api.project.service.ClientService;
 import app.lightmove.api.companyuniverse.service.IndustryAdjacency;
 import app.lightmove.api.core.tenant.WorkspaceMode;
+import app.lightmove.api.universe.service.HiringSideResolver;
 import app.lightmove.api.workspace.model.Firm;
 import app.lightmove.api.workspace.service.FirmService;
 import java.util.List;

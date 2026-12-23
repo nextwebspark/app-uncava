@@ -67,11 +67,12 @@ class McpEndpointIntegrationTest extends McpFlowSupport {
                         "uncava_cancel_meeting", "uncava_update_task", "uncava_cancel_task",
                         "uncava_revise_company_note", "uncava_pin_company_note", "uncava_revise_executive_note",
                         "uncava_pin_executive_note", "uncava_assign_person_owner", "uncava_mark_do_not_contact",
-                        "uncava_add_people_to_position");
+                        "uncava_add_people_to_position", "uncava_get_brief", "uncava_get_hiring_context",
+                        "uncava_get_exclusions");
         assertThat(tools.valueStream().filter(tool -> tool.at("/annotations/readOnlyHint").asBoolean())
                 .map(tool -> tool.get("name").asText()))
                 .as("every tool but the writes reads and changes nothing")
-                .hasSize(20).noneMatch(name -> name.startsWith("uncava_change_") || name.startsWith("uncava_move_")
+                .hasSize(23).noneMatch(name -> name.startsWith("uncava_change_") || name.startsWith("uncava_move_")
                         || name.startsWith("uncava_add_") || name.startsWith("uncava_create_")
                         || name.startsWith("uncava_set_") || name.startsWith("uncava_book_")
                         || name.startsWith("uncava_reschedule_") || name.startsWith("uncava_cancel_")

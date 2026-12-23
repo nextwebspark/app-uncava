@@ -127,6 +127,17 @@ public class StrategyService {
         return toResponse(strategy, userId, workspaceId, projectId);
     }
 
+    /** The companies ruled out of the mandate, as its off-limits list names them; empty where none was saved. */
+    @Transactional(readOnly = true)
+    public List<CompanyRefDto> offLimitsOf(UUID workspaceId, UUID projectId) {
+        projects.requireInWorkspace(projectId, workspaceId);
+        return strategies.findByProjectId(projectId)
+                .map(Strategy::getOffLimitsCompanies)
+                .orElseGet(List::of).stream()
+                .map(StrategyService::toDto)
+                .toList();
+    }
+
     /** The stored people filter, empty for a mandate that never saved one; a search is asked from this alone. */
     @Transactional(readOnly = true)
     public PeopleFilter peopleFilterOf(UUID workspaceId, UUID projectId) {

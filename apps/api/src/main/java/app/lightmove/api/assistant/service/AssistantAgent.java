@@ -9,6 +9,7 @@ import app.lightmove.api.assistant.tool.ProposalTools;
 import app.lightmove.api.assistant.tool.TurnRecorder;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
+import app.lightmove.api.universe.service.HiringSideResolver;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -85,6 +86,6 @@ public class AssistantAgent {
     private Map<String, Object> systemParams(AssistantToolContext context) {
         return Map.of(
                 "hiring", HiringContext.render(hiringSides.resolve(context.workspaceId(), context.projectId())),
-                "brief", BriefContext.render(mandateTools.briefOf(context.workspaceId(), context.projectId())));
+                "brief", BriefContext.render(mandateTools.briefOf(context)));
     }
 }

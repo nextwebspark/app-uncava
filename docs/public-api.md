@@ -79,6 +79,8 @@ curl -s "$BASE/projects/$PROJECT_ID/universe?stage=inUniverse" -H "Authorization
 | `GET /projects?title=&page=&size=` | `projects:read` | Positions, paged; `title` filters by a case-insensitive substring |
 | `GET /projects/{projectId}` | `projects:read` | One position |
 | `GET /projects/{projectId}/summary` | `projects:read` | `{ position, companies: { inUniverse, shortlisted, declined }, executives: { <status>: n }, mappedCompanies, timeline }` |
+| `GET /projects/{projectId}/brief` | `projects:read` (`compensation` needs `candidates.compensation:read`) | What the position is for: the role, its level, place, reporting line and responsibilities, the criteria and the competencies executives are assessed on. The position's team only, never a client seat |
+| `GET /projects/{projectId}/exclusions` | `companies:read` | The companies to leave out: `{ offLimits, declined, declinedTotal }`, the declined in name order and at most 500. The position's team only, never a client seat |
 | `GET /projects/{projectId}/companies?stage=&page=&size=` | `companies:read` | One stage's companies, paged |
 | `GET /projects/{projectId}/companies/{companyId}?page=&size=` | `companies:read` (executives need `candidates:read`) | `{ company, executives }`, the executives paged and `null` without `candidates:read` |
 | `GET /projects/{projectId}/candidates?status=&companyId=&q=&stage=&page=&size=` | `candidates:read` | Executives, paged, first mapped first |
@@ -104,11 +106,11 @@ curl -s "$BASE/projects/$PROJECT_ID/universe?stage=inUniverse" -H "Authorization
 
 | Scope | Allows |
 |---|---|
-| `projects:read` | Positions: title, client, stage, type, dates and counts |
-| `companies:read` | Each position's companies |
+| `projects:read` | Positions: title, brief, client, stage, type, dates and counts |
+| `companies:read` | Each position's companies, and those to leave out |
 | `candidates:read` | Each position's executives: profile, company and status |
 | `candidates.contacts:read` | Fills an executive's `contacts` (emails and phones). Personal data |
-| `candidates.compensation:read` | Fills an executive's `compensation` (the package). Personal data |
+| `candidates.compensation:read` | Fills an executive's `compensation` (the package), and a brief's (the pay the position offers). Personal data |
 | `candidates.demographics:read` | Fills an executive's `localNational`, `nationality` (citizenship, an ISO 3166-1 alpha-2 code) and `gender`, as the team recorded them. Personal data; nationality can reveal ethnic origin (#922, #1468) |
 | `projects:write` | Opens positions and sets their target date. Brings `projects:read` |
 | `candidates:write` | Changes an executive's status and stage, and removes them from a position. Brings `candidates:read` |
@@ -130,7 +132,8 @@ curl -s "$BASE/projects/$PROJECT_ID/universe?stage=inUniverse" -H "Authorization
   that nobody has confirmed; no model writes background, and a gender or nationality still flagged as one is `null`.
 - **Notes only under `notes:read`.** Until November 2026 no key could read a note. A note now leaves only for a key
   that holds `notes:read`, which nobody is given by another scope; a key made before keeps sending none.
-- **Never sent:** AI assessments, who added a row, and custom columns.
+- **Never sent:** AI assessments, who added a row, custom columns, a brief's internal notes, and the names in its org
+  chart (its seats are sent by title alone).
 
 ## Changing data
 

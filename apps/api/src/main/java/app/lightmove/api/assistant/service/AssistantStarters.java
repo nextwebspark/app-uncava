@@ -7,6 +7,7 @@ import app.lightmove.api.common.industry.service.Industries;
 import app.lightmove.api.common.persona.model.HiringCompanyProfile;
 import app.lightmove.api.common.persona.model.HiringPersona;
 import app.lightmove.api.companyuniverse.service.IndustryAdjacency;
+import app.lightmove.api.universe.service.HiringSideResolver;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;

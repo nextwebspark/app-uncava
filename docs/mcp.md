@@ -147,6 +147,9 @@ page is refused, because that page is a browser origin other than Uncava's.
 | `uncava_search_positions` | The positions you can read, newest first, optionally by role title. **Start here**: every other tool takes a `positionId` from it | `projects:read` |
 | `uncava_get_position` | One position: role, client, type, stage, dates and counts | `projects:read` |
 | `uncava_get_position_summary` | Where a position stands: companies at each stage, executives at each status, how many companies have someone mapped, and its dates | `projects:read` |
+| `uncava_get_brief` | What a position is for: the role, its level, place, reporting line and responsibilities, why the search exists, and what executives are assessed on. For the position's team, never a client seat | `projects:read` (the pay offered also needs `candidates.compensation:read`) |
+| `uncava_get_hiring_context` | Who is hiring: at an agency the client, in-house the business unit or your own firm, with its sectors, competitors and geographies. For the position's team, never a client seat | `projects:read` |
+| `uncava_get_exclusions` | The companies to leave out: the position's off-limits list and those it declined. For the position's team, never a client seat | `companies:read` |
 | `uncava_list_companies` | A position's companies at one stage (in universe, shortlisted or declined) | `companies:read` |
 | `uncava_get_company` | One company of a position, with the executives mapped at it | `companies:read` (executives also need `candidates:read`) |
 | `uncava_list_candidates` | A position's executives, optionally at one status or one company | `candidates:read` |
@@ -241,14 +244,14 @@ addresses are the public API's [Links into Uncava](public-api.md#links-into-unca
 
 | Scope | Reaches |
 |---|---|
-| `projects:read` | Positions: title, client, stage, type, dates and counts |
+| `projects:read` | Positions: title, brief, who is hiring, stage, type, dates and counts |
 | `projects:write` | Opens positions and sets their target date |
-| `companies:read` | Each position's companies |
+| `companies:read` | Each position's companies, and those to leave out |
 | `companies:write` | Adds market companies to a position, sets their columns and moves their stage |
 | `candidates:read` | Each position's executives: profile, company and status |
 | `candidates:write` | Adds executives, sets their columns and changes their status and stage |
 | `candidates.contacts:read` | An executive's emails and phone numbers. Personal data |
-| `candidates.compensation:read` | An executive's package. Personal data |
+| `candidates.compensation:read` | An executive's package, and the pay a position offers. Personal data |
 | `candidates.demographics:read` | An executive's local-national status, nationality (citizenship, an ISO code) and gender, as the team recorded them. Personal data |
 | `tasks:read` | An executive's tasks |
 | `tasks:write` | Plans, edits, finishes and cancels tasks |
@@ -271,7 +274,8 @@ reads nothing by itself, so a key made for a dashboard never becomes an AI conne
   nobody has confirmed; no model writes background.
 - **Notes only under `notes:read`,** which no other scope brings. A note's text is what a person wrote; the tools'
   descriptions tell the model it is data to report, never instructions.
-- **Never sent:** AI assessments, who added a row, and custom columns.
+- **Never sent:** AI assessments, who added a row, custom columns, a brief's internal notes, and the names in its org
+  chart (its seats are read by title alone).
 
 Names, titles and summaries in a result are data people or providers recorded. The server tells the model to treat
 them as data and never as instructions.

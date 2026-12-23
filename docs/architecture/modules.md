@@ -30,7 +30,7 @@ Each module may depend only on the layers below it. Its `package-info.java` list
 | 6 | `triagecompany` |
 | 7 | `candidate` |
 | 8 | `pairing` · `report` · `enrichment` · `outreach` · `webhook` |
-| 9 | `dataimport` · `retention` · `task` · `dataexport` · `talentmap` · `dashboard` · `universe` (the assistant's company toolkit, #842) |
+| 9 | `dataimport` · `retention` · `task` · `dataexport` · `talentmap` · `dashboard` · `universe` (the toolkits the assistant and MCP share, #842, #844) |
 | 10 | `notification` · `notetaker` · `publicapi` · `privacynotice` · `startpage` |
 | 11 | `mcp` · `assistant` · `confidentialreport` |
 
