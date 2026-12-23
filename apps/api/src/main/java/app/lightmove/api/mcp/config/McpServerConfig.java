@@ -1,6 +1,7 @@
 package app.lightmove.api.mcp.config;
 
 import app.lightmove.api.core.audit.service.AuditService;
+import app.lightmove.api.core.capability.ExternalWritePolicy;
 import app.lightmove.api.core.config.LightMoveProperties;
 import app.lightmove.api.core.config.McpSettings;
 import app.lightmove.api.core.error.constant.ErrorCode;
@@ -96,8 +97,9 @@ public class McpServerConfig {
 
     /** In place of Spring AI's own list (excluded on the application): the same tools, each behind the guard. */
     @Bean
-    List<SyncToolSpecification> mcpToolSpecifications(McpToolRegistry tools, McpPaging paging) {
-        return tools.specificationsGuardedBy(new McpToolGuard(paging));
+    List<SyncToolSpecification> mcpToolSpecifications(McpToolRegistry tools, McpPaging paging,
+                                                      ExternalWritePolicy writePolicy) {
+        return tools.specificationsGuardedBy(new McpToolGuard(paging, writePolicy));
     }
 
     @Bean
@@ -106,6 +108,7 @@ public class McpServerConfig {
                                  McpCredentials credentials, McpServerIdentity identity,
                                  PublicApiProblemWriter problems, LightMoveProperties properties, RateLimiter limiter,
                                  ClientIpResolver clientIps, AuditService audit, McpToolRegistry tools,
+                                 ExternalWritePolicy writePolicy,
                                  @Qualifier("mcpServerJsonMapper") JsonMapper json,
                                  @Qualifier("corsConfigurationSource") CorsConfigurationSource cors) throws Exception {
         String metadataUrl = identity.issuer() + RESOURCE_METADATA + URI.create(identity.resourceUrl()).getRawPath();
@@ -147,14 +150,16 @@ public class McpServerConfig {
                                 builder.resource(identity.resourceUrl())
                                         .resourceName("Uncava")
                                         .authorizationServer(identity.issuer())
-                                        .scopes(scopes -> scopes.addAll(ApiKeyScope.oauthScopes().stream()
+                                        .scopes(scopes -> scopes.addAll(ApiKeyScope
+                                                .oauthScopes(properties.mcp().writesEnabled()).stream()
                                                 .map(ApiKeyScope::value).toList()))
                                         .claims(claims -> claims.remove("tls_client_certificate_bound_access_tokens")))))
                 .addFilterBefore(new McpRequestLimitFilter(properties.mcp().maxRequestBytes(), problems),
                         BearerTokenAuthenticationFilter.class)
                 .addFilterAfter(new McpRateLimitFilter(properties.mcp(), properties.auth().rateLimit(), limiter,
                         problems, audit), BearerTokenAuthenticationFilter.class)
-                .addFilterAfter(new McpScopeStepUpFilter(tools, json, metadataUrl, problems), McpRateLimitFilter.class)
+                .addFilterAfter(new McpScopeStepUpFilter(tools, json, metadataUrl, problems, writePolicy),
+                        McpRateLimitFilter.class)
                 .build();
     }
 

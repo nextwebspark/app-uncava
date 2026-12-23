@@ -8,16 +8,16 @@ mapping stands."
 - **Server URL:** your Uncava address followed by `/api/v1/mcp`, which is `https://beta.uncava.com/api/v1/mcp`.
   You can copy it from **Settings → Connected AI apps**.
 - **Transport:** Streamable HTTP. The server is stateless and never streams.
-- **Reads, and a few changes:** an app connected with an API key can also change where an executive or a company
-  stands, and book a call from your own calendar, once your workspace allows it (see **What it can change**). Nothing
-  is ever removed through MCP.
+- **Reads, and a few changes:** an app can also change where an executive or a company stands, plan tasks, write
+  notes and book a call from your own calendar, once your workspace allows it and you ticked the change (see **What it
+  can change**). Nothing is ever removed through MCP.
 
 ## Two ways to sign an app in
 
 | | OAuth (recommended) | API key with MCP access |
 |---|---|---|
 | **For** | Claude.ai, Claude Desktop, Claude Code, ChatGPT and any app that signs in by itself | Cursor, scripts, the Claude and OpenAI APIs, and anything that sends a fixed header |
-| **How** | Give the app the server URL. It opens Uncava, where you sign in, pick the workspace and tick what it may read | Make a key under **Settings → API keys** with `mcp:use` (**AI access**) ticked, and give the app the key as a bearer token |
+| **How** | Give the app the server URL. It opens Uncava, where you sign in, pick the workspace and tick what it may read and change | Make a key under **Settings → API keys** with `mcp:use` (**AI access**) ticked, and give the app the key as a bearer token |
 | **Reaches** | One workspace, the one you picked. It sees only the positions you can open | A personal key sees the positions you can open. A workspace key sees every position in the workspace |
 | **Ends** | When you press **Disconnect** in Settings → Connected AI apps, leave the workspace or change your password | When you revoke the key or it expires; a personal key also ends when you leave the workspace |
 
@@ -32,7 +32,7 @@ Both kinds re-check your access on every call, so a seat you lose today is gone 
 1. Open **Settings → Connectors → Add custom connector**.
 2. Name it "Uncava" and paste the server URL.
 3. Press **Connect**. Uncava opens.
-4. Sign in, pick the workspace and choose what Claude may read.
+4. Sign in, pick the workspace and choose what Claude may read and change.
 
 The consent screen shows Claude as **Verified**: Uncava has fetched Claude's own description from `claude.ai`. On a
 Team or Enterprise plan, an owner may have to add the connector for the organisation first.
@@ -198,16 +198,24 @@ schema, with the same JSON as text for clients that read only text.
 | `uncava_reschedule_meeting` | Moves a call booked in Uncava on your own calendar; the executive receives the update | `meetings:write` |
 | `uncava_cancel_meeting` | Cancels a call booked in Uncava on your own calendar; the executive is told | `meetings:write` |
 
-- **Keys only, for now.** The consent screen offers reads alone, so an OAuth connection is told it cannot make the
-  change. Make a key with `mcp:use` and the write scope instead. A personal key changes as you; a workspace key changes
-  any position as its own service account, named after the key.
+- **You tick each change.** The consent screen draws a **Change** box beside each subject's **Read**, every one
+  unticked; ticking a change ticks its read. A connection changes as the person who connected it. A key needs
+  `mcp:use` and the write scope: a personal key changes as you, a workspace key any position as its own service
+  account, named after the key.
+- **Asked for later.** A connection calling a tool it was not granted is answered `403 insufficient_scope`, naming the
+  scope, so the app can ask you for it. While the workspace takes no changes from AI apps, a change is refused in the
+  tool's result instead, since connecting again would not grant it.
+- **A change brings its read.** A connection allowed to change tasks can also read them, so it can see what it
+  changed.
 - **A workspace key makes no person's change over MCP.** Opening a position, changing or cancelling a task,
   adding, rewriting or pinning a note, tagging people, giving them an owner, marking them do not contact, putting them on
   a position, and booking, moving or cancelling a call are a person's to do. Over REST a workspace key names the member
   with `Uncava-On-Behalf-Of`; MCP has no such header, so these tools refuse a workspace key and say so. Use a personal
   key for them.
 - **The workspace decides.** An admin allows changes through AI apps apart from changes through API keys
-  (`PUT /api/v1/workspace/external-writes`, `{"publicApi": false, "mcp": true}`). Both are off until then.
+  (`PUT /api/v1/workspace/external-writes`, `{"publicApi": false, "mcp": true}`). Both are off until then. While
+  changes from AI apps are off, the consent screen offers none and says an admin can allow them; connect again after
+  that. Turning them off stops every connection's changes at once, its reads untouched.
 - **Never more than you could do.** The change is checked against your access to the position on every call, as
   the screens check it, and lands in the executive's history as yours.
 - **Calls reach someone outside Uncava.** The three meeting tools send the executive an invite or its update, so
@@ -231,24 +239,29 @@ addresses are the public API's [Links into Uncava](public-api.md#links-into-unca
 
 ### Scopes
 
-| Scope | Reads |
+| Scope | Reaches |
 |---|---|
 | `projects:read` | Positions: title, client, stage, type, dates and counts |
+| `projects:write` | Opens positions and sets their target date |
 | `companies:read` | Each position's companies |
+| `companies:write` | Adds market companies to a position, sets their columns and moves their stage |
 | `candidates:read` | Each position's executives: profile, company and status |
+| `candidates:write` | Adds executives, sets their columns and changes their status and stage |
 | `candidates.contacts:read` | An executive's emails and phone numbers. Personal data |
 | `candidates.compensation:read` | An executive's package. Personal data |
 | `candidates.demographics:read` | An executive's local-national status, nationality (citizenship, an ISO code) and gender, as the team recorded them. Personal data |
-| `candidates:write` | Changes an executive's status and stage. On a key only, for now |
-| `companies:write` | Changes a company's stage. On a key only, for now |
-| `notes:read` | The notes on a position's companies and executives. Personal data. On a key only, for now |
-| `notes:write` | Adds, rewrites and pins notes. On a key only, for now |
-| `people:read` | The workspace's tags. On a key only, for now |
-| `people:write` | Tags the talent pool's people, gives them an owner and marks them do not contact; with `candidates:write`, puts them on a position. On a key only, for now |
-| `meetings:read` | An executive's meetings, and the free times on your own calendar. On a key only, for now |
-| `meetings:write` | Books, moves and cancels calls from your own calendar. On a key only, for now |
+| `tasks:read` | An executive's tasks |
+| `tasks:write` | Plans, edits, finishes and cancels tasks |
+| `meetings:read` | An executive's meetings, and the free times on your own calendar |
+| `meetings:write` | Books, moves and cancels calls from your own calendar |
+| `people:read` | The workspace's tags |
+| `people:write` | Tags the talent pool's people, gives them an owner and marks them do not contact; with `candidates:write`, puts them on a position |
+| `notes:read` | The notes on a position's companies and executives. Personal data |
+| `notes:write` | Adds, rewrites and pins notes |
+| `documents:read` | The documents filed on an executive, never their contents |
 
-You choose these on the consent screen, or on the key. A key also needs `mcp:use`, marked **AI access**, to reach the MCP server. That scope
+You choose these on the consent screen, or on the key. Personal data and every change start unticked there, and a
+connection is never offered a change to documents, contacts, compensation or background. A key also needs `mcp:use`, marked **AI access**, to reach the MCP server. That scope
 reads nothing by itself, so a key made for a dashboard never becomes an AI connection unless you say so.
 
 ### What never leaves Uncava
@@ -307,7 +320,7 @@ A tool never answers with an internal error message. A failure is always one pla
   authorization server. Off, every MCP and OAuth route answers 404. Existing grants are kept and work again once it
   is turned back on.
 - **Writes switch:** `MCP_WRITES_ENABLED` (`deploy.yml`, default `false`). Off, the write tools are not beans at all,
-  so they are neither listed nor callable. The test profile turns it on, so `docs/mcp/tools.json` lists them.
+  so they are neither listed nor callable, and the authorization server neither advertises nor grants a write scope. The test profile turns it on, so `docs/mcp/tools.json` lists them.
 - **Signing key:** MCP access tokens are signed by their own RSA key, separate from the session's. It lives in Secret
   Manager as `lightmove-mcp-jwt-private-key` and `lightmove-mcp-jwt-public-key`, and is made once, by hand, as
   `ops/gcp/bootstrap.sh` describes. Replacing it refuses every access token already issued at once. Apps then

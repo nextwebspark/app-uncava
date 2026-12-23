@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import app.lightmove.api.FixtureJdbc;
@@ -274,6 +275,28 @@ class OAuthAuthorizationServerIntegrationTest extends OAuthFlowSupport {
     }
 
     @Test
+    @DisplayName("a change is granted only where the workspace lets AI apps make changes, whatever the screen sent")
+    void changesFollowTheWorkspace() throws Exception {
+        String user = adminOf(domain);
+        String clientId = registerClient();
+
+        assertThat(consentWorkspace(clientId, user).get("changesAllowed").asBoolean()).isFalse();
+        assertThat(grantedScopes(clientId, user, "projects:read", "tasks:write"))
+                .as("the screen's tick is not enough while the admin has not allowed changes")
+                .containsExactly("projects:read");
+        String onlyChange = storeRequest(request(clientId, Tokens.generate(), "projects:read tasks:write"), user,
+                workspaceOf(user));
+        assertThat(queryParam(body(consent(clientId, onlyChange, user, "tasks:write")).get("redirectUri").asText(),
+                "error")).isEqualTo("access_denied");
+
+        mvc.perform(put("/api/v1/workspace/external-writes").header("Authorization", "Bearer " + user)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"publicApi\":false,\"mcp\":true}"))
+                .andExpect(status().isOk());
+        assertThat(consentWorkspace(clientId, user).get("changesAllowed").asBoolean()).isTrue();
+        assertThat(grantedScopes(clientId, user, "tasks:write")).containsExactly("tasks:write");
+    }
+
+    @Test
     @DisplayName("a code is spent only with its verifier and only on a token for the MCP resource")
     void tokenRequestBound() throws Exception {
         String user = adminOf(domain);
@@ -374,7 +397,8 @@ class OAuthAuthorizationServerIntegrationTest extends OAuthFlowSupport {
                 .isEqualTo("[\"authorization_code\",\"refresh_token\"]");
         assertThat(metadata.get("token_endpoint_auth_methods_supported").toString()).isEqualTo("[\"none\"]");
         assertThat(metadata.get("code_challenge_methods_supported").toString()).isEqualTo("[\"S256\"]");
-        assertThat(metadata.get("scopes_supported").toString()).contains("candidates.contacts:read");
+        assertThat(metadata.get("scopes_supported").toString()).contains("candidates.contacts:read", "tasks:write")
+                .doesNotContain("documents:write", "mcp:use");
         assertThat(metadata.get("authorization_response_iss_parameter_supported").asBoolean()).isTrue();
         assertThat(metadata.has("device_authorization_endpoint")).isFalse();
         assertThat(metadata.toString()).doesNotContain("/oauth2/");
@@ -422,6 +446,24 @@ class OAuthAuthorizationServerIntegrationTest extends OAuthFlowSupport {
         String alok = "alok@" + emailDomain;
         createWorkspace(verifiedUser("Alok Kumar", alok), "Keys Firm");
         return login(alok);
+    }
+
+    private JsonNode consentWorkspace(String clientId, String user) throws Exception {
+        JsonNode context = body(mvc.perform(get("/api/v1/oauth/consent-context").param("client_id", clientId)
+                        .param("scope", "projects:read tasks:write").header("Authorization", "Bearer " + user))
+                .andExpect(status().isOk()).andReturn());
+        assertThat(context.get("requestedScopes").toString()).isEqualTo("[\"projects:read\",\"tasks:write\"]");
+        return context.get("workspaces").get(0);
+    }
+
+    /** The scopes a token carries once the request asked for a read and a change, and the person ticked these. */
+    private List<String> grantedScopes(String clientId, String user, String... ticked) throws Exception {
+        String verifier = Tokens.generate();
+        String state = storeRequest(request(clientId, verifier, "projects:read tasks:write"), user, workspaceOf(user));
+        String code = queryParam(body(consent(clientId, state, user, ticked)).get("redirectUri").asText(), "code");
+        MvcResult tokens = exchange(clientId, code, verifier, identity.resourceUrl());
+        assertThat(tokens.getResponse().getStatus()).as(tokens.getResponse().getContentAsString()).isEqualTo(200);
+        return mcpTokens.decode(body(tokens).get("access_token").asText()).getClaimAsStringList("scope");
     }
 
     private int auditCount(String eventType, String grantId) {

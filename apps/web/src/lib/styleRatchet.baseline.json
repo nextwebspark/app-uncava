@@ -225,9 +225,6 @@
     "arbitraryRadius": 1,
     "arbitraryText": 1
   },
-  "features/oauth/components/ScopeChoices.tsx": {
-    "arbitraryText": 3
-  },
   "features/oauth/components/WorkspacePicker.tsx": {
     "arbitraryText": 4,
     "arbitraryRadius": 1

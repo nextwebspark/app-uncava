@@ -2,6 +2,7 @@ package app.lightmove.api.core.security.oauth;
 
 import app.lightmove.api.core.audit.constant.WorkspaceEventType;
 import app.lightmove.api.core.audit.service.AuditService;
+import app.lightmove.api.core.capability.ExternalWritePolicy;
 import app.lightmove.api.core.config.LightMoveProperties;
 import app.lightmove.api.core.ratelimit.service.RateLimiter;
 import app.lightmove.api.core.security.apikey.ApiKeyScope;
@@ -102,6 +103,7 @@ public class OAuthAuthorizationServerConfig {
                                                  RateLimiter limiter,
                                                  ClientIpResolver clientIps,
                                                  LightMoveProperties properties,
+                                                 ExternalWritePolicy writePolicy,
                                                  Clock clock) throws Exception {
         McpAuthorizationRules rules = new McpAuthorizationRules(identity, access, authorizations);
         AuthorizationEndpointReplies replies = new AuthorizationEndpointReplies(identity, json);
@@ -145,7 +147,7 @@ public class OAuthAuthorizationServerConfig {
                                 .consentPage(identity.issuer() + CONSENT)
                                 .authorizationResponseHandler(replies)
                                 .errorResponseHandler(replies)
-                                .authenticationProviders(providers -> providers.forEach(provider -> {
+                                .authenticationProviders(providers -> providers.replaceAll(provider -> {
                                     if (provider instanceof OAuth2AuthorizationCodeRequestAuthenticationProvider request) {
                                         request.setAuthenticationValidator(rules.requestValidator());
                                         // The workspace is chosen per grant, so every grant is asked for.
@@ -153,7 +155,10 @@ public class OAuthAuthorizationServerConfig {
                                     }
                                     if (provider instanceof OAuth2AuthorizationConsentAuthenticationProvider consent) {
                                         consent.setAuthorizationConsentCustomizer(rules::validateConsent);
+                                        return new WorkspaceBoundConsentProvider(consent, authorizations, writePolicy,
+                                                properties.mcp().writesEnabled());
                                     }
+                                    return provider;
                                 })))
                         .tokenEndpoint(token -> token
                                 .accessTokenRequestConverters(converters ->
@@ -174,8 +179,9 @@ public class OAuthAuthorizationServerConfig {
                                             methods.clear();
                                             methods.add("S256");
                                         })
-                                        .scopes(scopes -> scopes.addAll(
-                                                ApiKeyScope.oauthScopes().stream().map(ApiKeyScope::value).toList()))
+                                        .scopes(scopes -> scopes.addAll(ApiKeyScope
+                                                .oauthScopes(properties.mcp().writesEnabled()).stream()
+                                                .map(ApiKeyScope::value).toList()))
                                         .tokenRevocationEndpointAuthenticationMethods(methods -> {
                                             methods.clear();
                                             methods.add(ClientAuthenticationMethod.NONE.getValue());

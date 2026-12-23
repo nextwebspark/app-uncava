@@ -1,5 +1,8 @@
 package app.lightmove.api.core.security.oauth;
 
+import app.lightmove.api.core.capability.CapabilitySurface;
+import app.lightmove.api.core.capability.ExternalWritePolicy;
+import app.lightmove.api.core.config.LightMoveProperties;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.security.apikey.ApiKeyScope;
@@ -43,12 +46,15 @@ public class OAuthConsentService {
     private final WorkspaceAccess access;
     private final RegisteredClientRepository registeredClients;
     private final ClientVerification verification;
+    private final ExternalWritePolicy writePolicy;
+    private final boolean writesOffered;
     private final TransactionTemplate readOnly;
     private final Clock clock;
 
     public OAuthConsentService(OAuthClientJpaRepository clients, HashingAuthorizationService authorizations,
                                WorkspaceSelection selection, WorkspaceNames workspaces, WorkspaceAccess access,
                                RegisteredClientRepository registeredClients, ClientVerification verification,
+                               ExternalWritePolicy writePolicy, LightMoveProperties properties,
                                PlatformTransactionManager transactions, Clock clock) {
         this.clients = clients;
         this.authorizations = authorizations;
@@ -57,6 +63,8 @@ public class OAuthConsentService {
         this.access = access;
         this.registeredClients = registeredClients;
         this.verification = verification;
+        this.writePolicy = writePolicy;
+        this.writesOffered = properties.mcp().writesEnabled();
         this.readOnly = new TransactionTemplate(transactions);
         this.readOnly.setReadOnly(true);
         this.clock = clock;
@@ -91,7 +99,7 @@ public class OAuthConsentService {
 
         // Set.copyOf, not Set.of: a repeated scope is a legal request, and Set.of throws on it.
         Set<String> asked = scope == null ? Set.of() : Set.copyOf(Arrays.asList(scope.trim().split("\\s+")));
-        List<String> requested = ApiKeyScope.oauthScopes().stream().map(ApiKeyScope::value)
+        List<String> requested = ApiKeyScope.oauthScopes(writesOffered).stream().map(ApiKeyScope::value)
                 .filter(asked::contains)
                 .filter(client.getScopes()::contains)
                 .toList();
@@ -101,15 +109,21 @@ public class OAuthConsentService {
                 .namesOf(memberships.stream().map(WorkspaceMember::getWorkspaceId).toList());
         List<OAuthConsentWorkspace> offered = memberships.stream()
                 .filter(member -> namesById.containsKey(member.getWorkspaceId()))
-                .map(member -> new OAuthConsentWorkspace(member.getWorkspaceId(),
-                        namesById.get(member.getWorkspaceId()),
-                        access.holdsAction(userId, member.getWorkspaceId(), WorkspaceAction.API_KEY_MANAGE)))
+                .map(member -> workspaceOffered(userId, member.getWorkspaceId(),
+                        namesById.get(member.getWorkspaceId())))
                 .toList();
 
         return new OAuthConsentContextResponse(client.getClientId(), client.getClientName(), client.getSource(),
                 ClientVerification.documentHostOf(client.getSource(), client.getClientId()),
                 verification.isVerified(client.getSource(), client.getClientId()), client.getClientUri(),
                 client.getLogoUri(), OAuthUris.hostOf(redirect), requested, offered);
+    }
+
+    /** Changes are offered only into a workspace the caller can connect, and where its admin lets AI apps make them. */
+    private OAuthConsentWorkspace workspaceOffered(UUID userId, UUID workspaceId, String name) {
+        boolean eligible = access.holdsAction(userId, workspaceId, WorkspaceAction.API_KEY_MANAGE);
+        return new OAuthConsentWorkspace(workspaceId, name, eligible,
+                eligible && writesOffered && writePolicy.allowsWrites(workspaceId, CapabilitySurface.MCP));
     }
 
     /** Only the caller's own request, for the client it names: a state is not a capability to read another's. */
@@ -123,7 +137,7 @@ public class OAuthConsentService {
             throw ApiException.of(ErrorCode.OAUTH_REQUEST_NOT_FOUND);
         }
         OAuth2AuthorizationRequest request = authorization.getAttribute(OAuth2AuthorizationRequest.class.getName());
-        List<String> requested = ApiKeyScope.oauthScopes().stream().map(ApiKeyScope::value)
+        List<String> requested = ApiKeyScope.oauthScopes(writesOffered).stream().map(ApiKeyScope::value)
                 .filter(request.getScopes()::contains)
                 .toList();
         return new OAuthPendingConsentResponse(client.getClientId(), state, requested,

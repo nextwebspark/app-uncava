@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { grantedSummary, refusalMessage, type ConsentOutcome } from "../lib/consentRequest";
+import { changeSummary, readSummary, refusalMessage, type ConsentOutcome } from "../lib/consentRequest";
 import { connectAppWording } from "../wording";
 
 /** What the screen says once the server has answered. */
 export function OutcomeView({ outcome, clientName }: { outcome: ConsentOutcome; clientName: string }) {
   switch (outcome.kind) {
-    case "allowed":
+    case "allowed": {
+      const changed = changeSummary(outcome.scopes);
       return (
         <div className="text-center">
           <span className="mx-auto grid size-10 place-items-center rounded-full bg-u-direct-tint text-u-direct">
@@ -15,13 +16,15 @@ export function OutcomeView({ outcome, clientName }: { outcome: ConsentOutcome; 
           </span>
           <h1 className="mt-4 text-lg font-semibold text-u-text">{clientName} is connected</h1>
           <p className="mt-2 text-sm leading-relaxed text-u-text2">
-            It can now read {grantedSummary(outcome.scopes)} in {outcome.workspaceName}. You can close this window.
+            It can now read {readSummary(outcome.scopes)}
+            {changed && <>, and change {changed},</>} in {outcome.workspaceName}. You can close this window.
           </p>
           <p className="mt-3.5 text-xs text-u-text3">
             It appears in Settings → Connected AI apps, where you can disconnect it at any time.
           </p>
         </div>
       );
+    }
     case "denied":
       return (
         <div className="text-center">

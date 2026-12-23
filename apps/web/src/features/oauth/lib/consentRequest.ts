@@ -2,40 +2,51 @@ import type { ApiKeyScope } from "../../settings/api/types";
 import type { ClientIdentity, ConsentContext } from "../api/types";
 import { connectAppWording } from "../wording";
 
-/** What each scope reads, in the API's order; the last two are personal data and say so. */
-export const CONSENT_SCOPES: readonly { scope: ApiKeyScope; label: string; note: string; personalData: boolean }[] = [
-  { scope: "projects:read", label: "Positions", note: "Title, stage, type, dates and counts.", personalData: false },
+type ConsentRowNote = Parameters<typeof connectAppWording.text>[0];
+
+/** One subject on the consent screen: what reading it covers, and what changing it allows where changes are offered. */
+export interface ConsentRow {
+  label: string;
+  read: ApiKeyScope;
+  change: ApiKeyScope | null;
+  note: ConsentRowNote;
+  changeNote: ConsentRowNote | null;
+  personalData: boolean;
+  /** Its change reaches someone outside Uncava: the executive gets the calendar invite. */
+  sendsInvites: boolean;
+}
+
+/** In the API's order. No row offers a removal, and none changes documents: no MCP tool files one. */
+export const CONSENT_ROWS: readonly ConsentRow[] = [
+  row("Positions", "projects:read", "projects:write", "consentRows.positions", "consentRows.positionsChange"),
+  row("Companies", "companies:read", "companies:write", "consentRows.companies", "consentRows.companiesChange"),
+  row("Executives", "candidates:read", "candidates:write", "consentRows.executives", "consentRows.executivesChange"),
+  row("Tasks", "tasks:read", "tasks:write", "consentRows.tasks", "consentRows.tasksChange"),
   {
-    scope: "companies:read",
-    label: "Companies",
-    note: "Each position's companies: in universe, shortlisted and declined.",
-    personalData: false,
+    ...row("Meetings", "meetings:read", "meetings:write", "consentRows.meetings", "consentRows.meetingsChange"),
+    sendsInvites: true,
   },
-  {
-    scope: "candidates:read",
-    label: "Executives",
-    note: "Each position's executives: profile, company and status.",
-    personalData: false,
-  },
-  {
-    scope: "candidates.contacts:read",
-    label: "Contact details",
-    note: "Their emails and phone numbers.",
-    personalData: true,
-  },
-  {
-    scope: "candidates.compensation:read",
-    label: "Compensation",
-    note: "Their salary, bonus, allowances and incentives.",
-    personalData: true,
-  },
-  {
-    scope: "candidates.demographics:read",
-    label: "Gender, nationality and local-national status",
-    note: "Gender, nationality and local-national status your team recorded.",
-    personalData: true,
-  },
+  row("Talent pool", "people:read", "people:write", "consentRows.talentPool", "consentRows.talentPoolChange"),
+  personal(row("Notes", "notes:read", "notes:write", "consentRows.notes", "consentRows.notesChange")),
+  personal(row("Documents", "documents:read", null, "consentRows.documents", null)),
+  personal(row("Contact details", "candidates.contacts:read", null, "consentRows.contactDetails", null)),
+  personal(row("Compensation", "candidates.compensation:read", null, "consentRows.compensation", null)),
+  personal(row("Gender and nationality", "candidates.demographics:read", null, "consentRows.demographics", null)),
 ];
+
+function row(
+  label: string,
+  read: ApiKeyScope,
+  change: ApiKeyScope | null,
+  note: ConsentRowNote,
+  changeNote: ConsentRowNote | null,
+): ConsentRow {
+  return { label, read, change, note, changeNote, personalData: false, sendsInvites: false };
+}
+
+function personal(consentRow: ConsentRow): ConsentRow {
+  return { ...consentRow, personalData: true };
+}
 
 /** The AI client's request as it arrived, or the error the authorization server sent the browser here with. */
 export type ClientRequest =
@@ -53,11 +64,53 @@ export function readClientRequest(search: string): ClientRequest {
   return { kind: "request", params, clientId, redirectUri: params.get("redirect_uri"), scope: params.get("scope") };
 }
 
-/** What the screen offers, ticked: everything asked for but personal data, which the person opts into. */
-export function initialScopes(requested: readonly ApiKeyScope[]): ApiKeyScope[] {
-  return CONSENT_SCOPES.filter(({ scope, personalData }) => !personalData && requested.includes(scope)).map(
-    ({ scope }) => scope,
+/** The rows the app asked for: their read, their change, or both. */
+export function offeredRows(requested: readonly ApiKeyScope[]): ConsentRow[] {
+  return CONSENT_ROWS.filter(
+    ({ read, change }) => requested.includes(read) || (change !== null && requested.includes(change)),
   );
+}
+
+/** Whether the app asked to change anything, whatever the workspace then allows. */
+export function asksForChanges(requested: readonly ApiKeyScope[]): boolean {
+  return CONSENT_ROWS.some(({ change }) => change !== null && requested.includes(change));
+}
+
+/** What the screen ticks first: every read asked for but personal data, which the person opts into, and no change. */
+export function initialScopes(requested: readonly ApiKeyScope[]): ApiKeyScope[] {
+  return CONSENT_ROWS.filter(({ read, personalData }) => !personalData && requested.includes(read)).map(
+    ({ read }) => read,
+  );
+}
+
+/** Unticking a read clears its change: the app never changes what it cannot read back. */
+export function toggleRead(ticked: readonly ApiKeyScope[], consentRow: ConsentRow): ApiKeyScope[] {
+  if (!ticked.includes(consentRow.read)) return [...ticked, consentRow.read];
+  return ticked.filter((scope) => scope !== consentRow.read && scope !== consentRow.change);
+}
+
+/** Ticking a change ticks its read. */
+export function toggleChange(ticked: readonly ApiKeyScope[], consentRow: ConsentRow): ApiKeyScope[] {
+  const { read, change } = consentRow;
+  if (change === null) return [...ticked];
+  if (ticked.includes(change)) return ticked.filter((scope) => scope !== change);
+  return [...ticked.filter((scope) => scope !== read), read, change];
+}
+
+/**
+ * What Allow sends: the reads ticked, then the changes where the workspace lets AI apps make them, each only if the app
+ * asked for it. A change whose read the app did not ask for still brings it: the server adds it.
+ */
+export function grantedScopes(
+  ticked: readonly ApiKeyScope[],
+  requested: readonly ApiKeyScope[],
+  changesAllowed: boolean,
+): ApiKeyScope[] {
+  const sent = (scope: ApiKeyScope | null): scope is ApiKeyScope =>
+    scope !== null && ticked.includes(scope) && requested.includes(scope);
+  const reads = CONSENT_ROWS.map(({ read }) => read).filter(sent);
+  const changes = changesAllowed ? CONSENT_ROWS.map(({ change }) => change).filter(sent) : [];
+  return [...reads, ...changes];
 }
 
 /** How a redirect back to the client reads: a code, the person's own no, or a refusal by the server. */
@@ -67,7 +120,7 @@ export function outcomeOf(redirectUri: string): "granted" | "denied" | "failed" 
   return params.get("error") === "access_denied" ? "denied" : "failed";
 }
 
-/** What the screen says once the server has answered. */
+/** What the screen says once the server has answered; `scopes` is what was sent. */
 export type ConsentOutcome =
   | { kind: "allowed"; workspaceName: string; scopes: ApiKeyScope[] }
   | { kind: "denied" }
@@ -90,12 +143,24 @@ export function consentOutcomeOf(
   return { kind: "notConnected" };
 }
 
-/** "positions, companies and executives". */
-export function grantedSummary(scopes: readonly ApiKeyScope[]): string {
-  const labels = CONSENT_SCOPES.filter(({ scope }) => scopes.includes(scope)).map(({ label }) => label.toLowerCase());
-  if (labels.length === 0) return "nothing";
-  if (labels.length === 1) return labels[0];
-  return `${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}`;
+/** "positions, companies and executives": what was granted to read, a change reading what it changes too. */
+export function readSummary(scopes: readonly ApiKeyScope[]): string {
+  const read = CONSENT_ROWS.filter(
+    ({ read, change }) => scopes.includes(read) || (change !== null && scopes.includes(change)),
+  );
+  return listOf(read.map(({ label }) => label.toLowerCase()));
+}
+
+/** "tasks and notes", or null when nothing was granted to change. */
+export function changeSummary(scopes: readonly ApiKeyScope[]): string | null {
+  const changed = CONSENT_ROWS.filter(({ change }) => change !== null && scopes.includes(change));
+  return changed.length === 0 ? null : listOf(changed.map(({ label }) => label.toLowerCase()));
+}
+
+function listOf(words: string[]): string {
+  if (words.length === 0) return "nothing";
+  if (words.length === 1) return words[0];
+  return `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
 }
 
 /** The one line under the app's name that says how Uncava knows it. */

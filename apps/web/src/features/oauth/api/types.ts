@@ -3,11 +3,15 @@ import type { ApiKeyScope } from "../../settings/api/types";
 /** Mirrors the API's `OAuthClientSource`: a metadata document, a dynamic registration, or one we seeded. */
 export type OAuthClientKind = "CIMD" | "DCR" | "SEEDED";
 
-/** A workspace the consent screen offers; `eligible` is false where the caller is a client representative only. */
+/**
+ * A workspace the consent screen offers; `eligible` is false where the caller is a client representative only, and
+ * `changesAllowed` false where its admin has not let AI apps make changes.
+ */
 export interface ConsentWorkspace {
   id: string;
   name: string;
   eligible: boolean;
+  changesAllowed: boolean;
 }
 
 /** `GET /oauth/consent-context`: who is asking, for what, and into which workspace. */
