@@ -9,7 +9,8 @@ mapping stands."
   You can copy it from **Settings → Connected AI apps**.
 - **Transport:** Streamable HTTP. The server is stateless and never streams.
 - **Reads, and a few changes:** an app connected with an API key can also change where an executive or a company
-  stands, once your workspace allows it (see **What it can change**). Nothing is ever removed through MCP.
+  stands, and book a call from your own calendar, once your workspace allows it (see **What it can change**). Nothing
+  is ever removed through MCP.
 
 ## Two ways to sign an app in
 
@@ -159,6 +160,8 @@ page is refused, because that page is a browser origin other than Uncava's.
 | `uncava_list_company_notes` | The notes the team keeps on a company, pinned first | `notes:read` and `companies:read` |
 | `uncava_list_executive_notes` | The notes on an executive, about this position and about them on every position | `notes:read` and `candidates:read` |
 | `uncava_get_universe` | A whole stage in one call: every company with its executives | `companies:read` and `candidates:read` |
+| `uncava_list_meetings` | An executive's meetings on the team's calendars, coming then past, and whether you may move each | `meetings:read` |
+| `uncava_find_meeting_slots` | The free times inside your working hours on your own connected calendar, over 1 to 7 days | `meetings:read` |
 
 Every tool above is marked read-only and idempotent. Each one returns structured content matching its declared output
 schema, with the same JSON as text for clients that read only text.
@@ -172,6 +175,8 @@ schema, with the same JSON as text for clients that read only text.
 | `uncava_set_position_target_date` | Sets or clears a position's target date | `projects:write` |
 | `uncava_create_task` | Plans a task on an executive for someone on the team, due when the user says. Takes an `idempotency_key` | `tasks:write` |
 | `uncava_change_task_status` | Marks a task done, or open again | `tasks:write` |
+| `uncava_update_task` | Changes a task's title, kind, assignee, due time or detail; what is not sent is kept | `tasks:write` |
+| `uncava_cancel_task` | Cancels a task; it stays in the executive's history, marked cancelled | `tasks:write` |
 | `uncava_add_candidate` | Adds an executive to a position, as the Add form does. Pass an `idempotency_key` and reuse it on a retry, so nobody is added twice | `candidates:write` |
 | `uncava_change_candidate_status` | An executive's status on a position, with a reason and note where the status asks for them | `candidates:write` |
 | `uncava_move_candidate_stage` | One executive's stage, on their own | `candidates:write` |
@@ -180,29 +185,45 @@ schema, with the same JSON as text for clients that read only text.
 | `uncava_set_company_fields` | The same, for a company | `companies:write` |
 | `uncava_tag_person` | Gives a person of the talent pool one of the workspace's tags | `people:write` |
 | `uncava_untag_person` | Takes a tag off a person | `people:write` |
+| `uncava_assign_person_owner` | Makes a staff member a person's owner, or leaves them unowned | `people:write` |
+| `uncava_mark_do_not_contact` | Marks a person do not contact on every position; with data protection on, that records their objection, as on screen. It never clears the mark: that stays on screen | `people:write` |
+| `uncava_add_people_to_position` | Puts up to 100 people of the talent pool on a position, by `personId`; those already on it, suppressed or restricted are counted, not added | `people:write`, `candidates:write` |
 | `uncava_add_company_note` | Adds a note on a company, as you. Takes an `idempotency_key` | `notes:write` |
 | `uncava_add_executive_note` | Adds a note on an executive, about this position or about them on every position, as you. Takes an `idempotency_key` | `notes:write` |
+| `uncava_revise_company_note` | Replaces a company note's text, as plain text; its kind is kept unless named. Its author, or whoever may change anyone's notes | `notes:write` |
+| `uncava_revise_executive_note` | The same, for an executive's note; when it happened and the meeting it records are kept | `notes:write` |
+| `uncava_pin_company_note` | Pins a company note to the top of its notes, or unpins it | `notes:write` |
+| `uncava_pin_executive_note` | The same, for an executive's note | `notes:write` |
+| `uncava_book_meeting` | Books a call with an executive from your own calendar, as Book a call does: the invite goes to an address on file (the first one unless you name another) and they move to Engaged. Takes an `idempotency_key` | `meetings:write` |
+| `uncava_reschedule_meeting` | Moves a call booked in Uncava on your own calendar; the executive receives the update | `meetings:write` |
+| `uncava_cancel_meeting` | Cancels a call booked in Uncava on your own calendar; the executive is told | `meetings:write` |
 
 - **Keys only, for now.** The consent screen offers reads alone, so an OAuth connection is told it cannot make the
   change. Make a key with `mcp:use` and the write scope instead. A personal key changes as you; a workspace key changes
   any position as its own service account, named after the key.
-- **A workspace key makes no person's change over MCP.** Opening a position, changing a task, adding a note and
-  tagging people are a person's to do. Over REST a workspace key names the member with `Uncava-On-Behalf-Of`; MCP has
-  no such header, so these tools refuse a workspace key and say so. Use a personal key for them.
+- **A workspace key makes no person's change over MCP.** Opening a position, changing or cancelling a task,
+  adding, rewriting or pinning a note, tagging people, giving them an owner, marking them do not contact, putting them on
+  a position, and booking, moving or cancelling a call are a person's to do. Over REST a workspace key names the member
+  with `Uncava-On-Behalf-Of`; MCP has no such header, so these tools refuse a workspace key and say so. Use a personal
+  key for them.
 - **The workspace decides.** An admin allows changes through AI apps apart from changes through API keys
   (`PUT /api/v1/workspace/external-writes`, `{"publicApi": false, "mcp": true}`). Both are off until then.
 - **Never more than you could do.** The change is checked against your access to the position on every call, as
   the screens check it, and lands in the executive's history as yours.
+- **Calls reach someone outside Uncava.** The three meeting tools send the executive an invite or its update, so
+  they are `openWorldHint: true`. The call is booked from your own connected calendar, at a time no other meeting
+  holds, to an address on file for the executive; one marked do not contact is refused.
 - **Marked as changes.** These tools are `readOnlyHint: false`, so a client that asks before a change asks before
-  these. The three that set a value are `destructiveHint: true` and `idempotentHint: true`: asking twice leaves the
-  same result. `uncava_add_candidate` only adds (`destructiveHint: false`), and is safe to retry only with its
-  `idempotency_key`.
+  these. Those that replace a value (a status, a stage, a task, a note's text, an owner, the do not contact mark) are
+  `destructiveHint: true` and `idempotentHint: true`: asking twice leaves the same result. Pinning and putting
+  people on a position change nothing a second time either, and take nothing away (`destructiveHint: false`).
+  `uncava_add_candidate` only adds (`destructiveHint: false`), and is safe to retry only with its `idempotency_key`.
 - **No removals.** Removing an executive needs a confirmation you give Uncava, never one the model can give itself,
   and that is not built yet. Use the public API's `DELETE`, which names the version it read.
 
 ### What it hands back to you
 
-For what no tool does (sending an email, booking a call, finding an email or phone, removing an executive, enrolling
+For what no tool does (sending an email, finding an email or phone, removing an executive, enrolling
 executives in a sequence, importing a spreadsheet), `uncava_link_to_screen` answers a link to the screen in Uncava
 where you do it (`projects:read`). The server instructions tell the model to use it rather than say it cannot help.
 The link carries no token: it opens in your own signed-in Uncava, under your own permissions. Its actions and
@@ -221,9 +242,11 @@ addresses are the public API's [Links into Uncava](public-api.md#links-into-unca
 | `candidates:write` | Changes an executive's status and stage. On a key only, for now |
 | `companies:write` | Changes a company's stage. On a key only, for now |
 | `notes:read` | The notes on a position's companies and executives. Personal data. On a key only, for now |
-| `notes:write` | Adds notes. On a key only, for now |
+| `notes:write` | Adds, rewrites and pins notes. On a key only, for now |
 | `people:read` | The workspace's tags. On a key only, for now |
-| `people:write` | Tags and untags the talent pool's people. On a key only, for now |
+| `people:write` | Tags the talent pool's people, gives them an owner and marks them do not contact; with `candidates:write`, puts them on a position. On a key only, for now |
+| `meetings:read` | An executive's meetings, and the free times on your own calendar. On a key only, for now |
+| `meetings:write` | Books, moves and cancels calls from your own calendar. On a key only, for now |
 
 You choose these on the consent screen, or on the key. A key also needs `mcp:use`, marked **AI access**, to reach the MCP server. That scope
 reads nothing by itself, so a key made for a dashboard never becomes an AI connection unless you say so.

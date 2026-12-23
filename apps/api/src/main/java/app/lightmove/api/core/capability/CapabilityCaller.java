@@ -1,5 +1,7 @@
 package app.lightmove.api.core.capability;
 
+import app.lightmove.api.core.error.constant.ErrorCode;
+import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.security.apikey.ApiKeyScope;
 import app.lightmove.api.core.tenant.TenantPrincipal;
 import java.util.Set;
@@ -33,6 +35,13 @@ public record CapabilityCaller(
 
     public boolean holds(ApiKeyScope scope) {
         return scopes.contains(scope);
+    }
+
+    /** For what only a person may do: a workspace key acting as itself is refused until it names one to act for. */
+    public void requirePerson() {
+        if (actsForWorkspace) {
+            throw ApiException.of(ErrorCode.API_KEY_ON_BEHALF_OF_REQUIRED);
+        }
     }
 
     /**

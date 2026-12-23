@@ -114,13 +114,15 @@ curl -s "$BASE/projects/$PROJECT_ID/universe?stage=inUniverse" -H "Authorization
 | `candidates:write` | Changes an executive's status and stage, and removes them from a position. Brings `candidates:read` |
 | `companies:write` | Adds market companies to a position and changes a company's stage. Brings `companies:read` |
 | `tasks:read` | The tasks on a position's executives: title, kind, due time, status, assignee. Never the note one came from |
-| `tasks:write` | Plans tasks and marks them done or open. Brings `tasks:read` |
+| `tasks:write` | Plans tasks, changes or cancels them, and marks them done or open. Brings `tasks:read` |
 | `documents:read` | The documents on a position's executives and their files: CVs, so personal data, never implied by `candidates:read` |
 | `documents:write` | Files documents on executives. Brings `documents:read` |
 | `notes:read` | The notes the team keeps on a position's companies and executives. Personal data, never implied by another scope; read beside `companies:read` or `candidates:read` |
-| `notes:write` | Adds notes on companies and executives. Brings `notes:read` |
+| `notes:write` | Adds, rewrites and pins notes on companies and executives. Brings `notes:read` |
 | `people:read` | The workspace's tags for its talent pool |
-| `people:write` | Tags and untags the talent pool's people. Brings `people:read` |
+| `people:write` | Tags and untags the talent pool's people, gives them an owner, marks them do not contact, and (with `candidates:write`) puts them on a position. Brings `people:read` |
+| `meetings:read` | An executive's meetings on the team's calendars, and the free times on your own calendar |
+| `meetings:write` | Books, moves and cancels calls from your own connected calendar; the executive receives the invite. Brings `meetings:read` |
 
 - **Personal data:** without its scope, `contacts`, `compensation`, `localNational`, `gender` or `nationality` is `null`. It is never left out of the
   response, so a client can tell "not allowed" from "a field that does not exist".
@@ -156,6 +158,13 @@ custom column values.
 **The talent pool is the workspace's.** Its tags need someone who may manage the pool, so a workspace key names the
 member it acts for with `Uncava-On-Behalf-Of`, reading the tags included.
 
+**A call is booked from a person's calendar.** The meetings routes use the connected mailbox of whoever the key acts
+as, so a workspace key names the member with `Uncava-On-Behalf-Of` to find free times or book, move or cancel a call;
+listing an executive's meetings needs no one. A booked call sends the executive an invite at once, as Book a call does:
+the time must be free on that calendar, the address on file for the executive, and nobody marked do not contact. Only
+the person whose calendar holds a call booked in Uncava may move or cancel it (`403 MEETING_NOT_YOURS`). After
+`502 MEETING_BOOK_UNCONFIRMED` the invite may have gone: list the meetings before booking again.
+
 **A note is a person's words.** A workspace key reads notes, but adds one only as the member it names with
 `Uncava-On-Behalf-Of` (`400 API_KEY_ON_BEHALF_OF_REQUIRED` without). A mention written as the composer writes it,
 `@[Name](user:<id>)`, tells that teammate, as on screen. A logged email is the mailbox's to file, so `kind: "email"`
@@ -174,20 +183,34 @@ is refused.
 | `GET /projects/{projectId}/candidates/{candidateId}/tasks` | `tasks:read` | The executive's tasks: open ones soonest due first, then the latest done |
 | `POST /projects/{projectId}/candidates/{candidateId}/tasks` | `tasks:write` | `{ "title", "kind", "assigneeUserId", "dueAt", "detail"? }`: plans a task for someone on the position's team. Send `Idempotency-Key` |
 | `PUT /projects/{projectId}/tasks/{taskId}/status` | `tasks:write` | `{ "status": "done" \| "open" }`, by the task's own people or whoever manages the team. A workspace key sends `Uncava-On-Behalf-Of` |
+| `PUT /projects/{projectId}/tasks/{taskId}` | `tasks:write` | `{ "title"?, "kind"?, "assigneeUserId"?, "dueAt"?, "detail"? }`: changes each field sent and keeps the rest; an empty `detail` clears it, and at least one field is required. A done or cancelled task is refused (`409 TASK_CLOSED`); mark a done one open first. The same people, and the same header |
+| `DELETE /projects/{projectId}/tasks/{taskId}` | `tasks:write` | Cancels the task; it stays in the executive's history and leaves the list. Twice changes nothing. The same people, and the same header |
 | `GET /projects/{projectId}/candidates/{candidateId}/documents` | `documents:read` | The executive's documents, each with its files |
 | `GET /projects/{projectId}/candidates/{candidateId}/documents/{documentId}/versions/{versionId}/content` | `documents:read` | One file, always as an attachment; each download is audited |
 | `POST /projects/{projectId}/candidates/{candidateId}/documents` | `documents:write` | Multipart `file` (and `category`?), under the drawer's size and type rules; a file named like one already filed becomes its next version. Send `Idempotency-Key` |
 | `PUT /projects/{projectId}/companies/{companyId}/stage` | `companies:write` | `{ "stage" }`: moves the company, with its executives still at its old stage |
 | `GET /projects/{projectId}/companies/{companyId}/notes` | `notes:read` and `companies:read` | The company's notes, pinned first, then newest first |
 | `POST /projects/{projectId}/companies/{companyId}/notes` | `notes:write` | `{ "body", "kind"? }`: adds a note; `kind` is `general` (the default), `call`, `meeting`, `linkedin` or `whatsapp`. Send `Idempotency-Key` |
+| `PUT /projects/{projectId}/companies/{companyId}/notes/{noteId}` | `notes:write` | `{ "body", "kind"? }`: replaces the note's text, as plain text; the kind is kept unless named. Its author, or whoever may change anyone's notes |
+| `PUT /projects/{projectId}/companies/{companyId}/notes/{noteId}/pin` | `notes:write` | `{ "pinned": true \| false }` |
 | `GET /projects/{projectId}/candidates/{candidateId}/notes` | `notes:read` and `candidates:read` | The executive's notes about this position and about them on every position |
+| `PUT /projects/{projectId}/candidates/{candidateId}/notes/{noteId}` | `notes:write` | The same as a company note's; when it happened and the meeting it records are kept |
+| `PUT /projects/{projectId}/candidates/{candidateId}/notes/{noteId}/pin` | `notes:write` | `{ "pinned": true \| false }` |
 | `GET /projects/{projectId}/columns` | `projects:read` | The position's own columns: each one's `key`, `label`, `target` (`company` or `candidate`) and `type` |
 | `PUT /projects/{projectId}/candidates/{candidateId}/fields` | `candidates:write` | `{ "values": { "<key>": "<value>" } }`: sets the named columns, keeps every other, and clears one sent empty or null. Answers the keys set and cleared, never the values |
 | `PUT /projects/{projectId}/companies/{companyId}/fields` | `companies:write` | The same, for a company |
 | `GET /people/tags` | `people:read` | The workspace's tags, retired ones marked |
 | `PUT /people/{personId}/tags/{tagId}` | `people:write` | Tags a person, an executive's `personId`; twice leaves one tag |
 | `DELETE /people/{personId}/tags/{tagId}` | `people:write` | Takes the tag off |
+| `PUT /people/{personId}/owner` | `people:write` | `{ "ownerUserId" }`: a staff member, or `null` for nobody. Answers the person's owner, mark and tags |
+| `PUT /people/{personId}/do-not-contact` | `people:write` | `{ "reason"? }`: marks them do not contact on every position. Where the workspace has data protection on, it records their objection, as the screen does, and `reason` is the fixed one. The API never clears the mark: clearing it reopens contact, so it is done on screen |
+| `POST /projects/{projectId}/candidates/from-people` | `people:write` and `candidates:write` | `{ "personIds": [...] }`: puts up to 100 talent-pool people on the position, as the Candidates page does. Answers how many were `added`, `alreadyIn`, `suppressed` and `restricted`; again adds nobody. Needs both the pool and the position's work, so a workspace key sends `Uncava-On-Behalf-Of` |
 | `POST /projects/{projectId}/candidates/{candidateId}/notes` | `notes:write` | `{ "body", "kind"?, "forAllPositions"? }`: adds a note about this position, or about them on every position. Send `Idempotency-Key` |
+| `GET /projects/{projectId}/candidates/{candidateId}/meetings` | `meetings:read` | The executive's meetings: `upcoming` soonest first, then the latest 20 `past`; never the attendees' addresses |
+| `GET /projects/{projectId}/candidates/{candidateId}/meetings/slots?from=&days=` | `meetings:read` | The `free` stretches inside your working hours on your own calendar, over 1 to 7 days (7 by default). A workspace key sends `Uncava-On-Behalf-Of` |
+| `POST /projects/{projectId}/candidates/{candidateId}/meetings` | `meetings:write` | `{ "startsAt", "minutes", "video", "title", "inviteAddress"? }`: books the call from your own calendar, as Book a call does. `video` is `google_meet`, `microsoft_teams`, `zoom` or `none`; the invite goes to `inviteAddress`, which must be on file, or the first address on file. Send `Idempotency-Key`. A workspace key sends `Uncava-On-Behalf-Of` |
+| `PUT /projects/{projectId}/candidates/{candidateId}/meetings/{meetingId}` | `meetings:write` | `{ "startsAt", "minutes" }`: moves a call booked in Uncava on your own calendar |
+| `DELETE /projects/{projectId}/candidates/{candidateId}/meetings/{meetingId}` | `meetings:write` | Cancels a call booked in Uncava on your own calendar; the executive is told |
 
 ```bash
 # Mark an executive contacted
@@ -226,7 +249,7 @@ curl -s -X DELETE "$BASE/projects/$PROJECT_ID/candidates/$CANDIDATE_ID" \
 
 ## Links into Uncava
 
-Some things the API does not do: sending an email, booking a call, finding an email or phone, enrolling executives in
+Some things the API does not do: sending an email, finding an email or phone, enrolling executives in
 a sequence, and an import that enriches profiles. For each, `GET /projects/{projectId}/links` answers the address of the
 screen where a person does it, so an integration or an agent can hand the person straight to it.
 

@@ -1445,5 +1445,105 @@ export const settingsWording = defineWording(
       area: "Integration connections",
       text: "{accounts} are connected through your app.",
     },
+    "apiKeyScopes.projects:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Positions: title, stage, type, dates and counts.",
+    },
+    "apiKeyScopes.companies:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Each position's companies — in universe, shortlisted and declined.",
+    },
+    "apiKeyScopes.candidates:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Each position's executives: profile, company and status.",
+    },
+    "apiKeyScopes.candidates.contacts:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Their emails and phone numbers.",
+    },
+    "apiKeyScopes.candidates.compensation:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Their salary, bonus, allowances and incentives.",
+    },
+    "apiKeyScopes.candidates.demographics:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Gender, nationality and local-national status your team recorded.",
+    },
+    "apiKeyScopes.tasks:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "The tasks on each position's executives: what is due, and for whom.",
+    },
+    "apiKeyScopes.documents:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "The documents on each position's executives, CVs included, and their files.",
+    },
+    "apiKeyScopes.notes:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "The notes your team keeps on each position's companies and executives.",
+    },
+    "apiKeyScopes.people:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "The people in your talent pool and the tags on them.",
+    },
+    "apiKeyScopes.meetings:read": {
+      kind: "help",
+      area: "API key scopes",
+      text: "The meetings with each position's executives, and the free times on your own calendar.",
+    },
+    "apiKeyScopes.projects:write": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Opens positions and sets their target date. Ticks projects:read too.",
+    },
+    "apiKeyScopes.companies:write": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Adds companies from the market to a position, sets their custom columns and moves their stage. Ticks companies:read too.",
+    },
+    "apiKeyScopes.candidates:write": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Adds executives, sets their custom columns, changes their status and stage, and removes them. Ticks candidates:read too.",
+    },
+    "apiKeyScopes.tasks:write": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Plans, changes and cancels tasks on executives, and marks them done. Ticks tasks:read too.",
+    },
+    "apiKeyScopes.documents:write": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Files documents on executives. Ticks documents:read too.",
+    },
+    "apiKeyScopes.notes:write": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Adds, rewrites and pins notes on companies and executives, as you; a workspace key names the member it writes as. Ticks notes:read too.",
+    },
+    "apiKeyScopes.people:write": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Tags people in your talent pool, gives them an owner and marks them do not contact; with candidates:write, puts them on a position. Ticks people:read too.",
+    },
+    "apiKeyScopes.meetings:write": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Books, moves and cancels calls from your own calendar; the executive receives the invite. Ticks meetings:read too.",
+    },
+    "apiKeyScopes.mcp:use": {
+      kind: "help",
+      area: "API key scopes",
+      text: "Lets an AI agent use this key over MCP. Reads nothing by itself — tick what it may read too.",
+    },
   },
 );

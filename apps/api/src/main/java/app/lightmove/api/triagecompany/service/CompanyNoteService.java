@@ -76,12 +76,13 @@ public class CompanyNoteService {
         return toDto(note, usersOf(List.of(note)), true);
     }
 
+    /** A revision naming no kind keeps the note's own, as a person's note does. */
     @Transactional
     public CompanyNoteResponse revise(UUID userId, UUID workspaceId, UUID projectId, UUID triageCompanyId,
                                       UUID noteId, WriteCompanyNoteRequest request, HttpServletRequest httpRequest) {
         requireCompany(workspaceId, projectId, triageCompanyId);
-        CompanyNoteKind kind = kindOf(request);
         CompanyNote note = requireEditable(userId, workspaceId, projectId, triageCompanyId, noteId);
+        CompanyNoteKind kind = ApiValueEnum.parse(CompanyNoteKind.class, request.kind(), note.getKind(), "note kind");
         note.revise(kind, request.body().strip(), formatOf(request), userId);
         record(ProjectEventType.COMPANY_NOTE_EDITED, userId, workspaceId, note, httpRequest);
         return toDto(note, usersOf(List.of(note)), true);

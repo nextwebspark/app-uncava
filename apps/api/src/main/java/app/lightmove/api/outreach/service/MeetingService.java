@@ -2,6 +2,7 @@ package app.lightmove.api.outreach.service;
 
 import app.lightmove.api.candidate.model.OutreachRecipient;
 import app.lightmove.api.candidate.model.PersonLatestAtRow;
+import app.lightmove.api.candidate.model.RecipientEmail;
 import app.lightmove.api.candidate.service.CandidateOutreachService;
 import app.lightmove.api.core.audit.constant.ProjectEventType;
 import app.lightmove.api.core.audit.service.AuditService;
@@ -48,12 +49,14 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -67,6 +70,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Service
 @RequiredArgsConstructor
 @Slf4j
+@NamedInterface(name = "api", propagate = false)
 public class MeetingService {
 
     /** The past is context, not a log: the newest of it is enough. */
@@ -118,6 +122,14 @@ public class MeetingService {
                 .map(row -> responseOf(row, owners, false, false))
                 .toList();
         return new PersonMeetingsResponse(upcoming, past);
+    }
+
+    /** Where an invite goes when the caller names no address: the first on file, as Book a call starts from. */
+    @Transactional(readOnly = true)
+    public Optional<String> defaultInviteAddressOf(UUID workspaceId, UUID projectId, UUID candidateId) {
+        return requireRecipient(workspaceId, projectId, candidateId).emails().stream()
+                .map(RecipientEmail::address)
+                .findFirst();
     }
 
     /**

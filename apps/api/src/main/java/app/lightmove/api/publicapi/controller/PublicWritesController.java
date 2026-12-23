@@ -5,6 +5,7 @@ import app.lightmove.api.publicapi.capability.CandidateCapabilities;
 import app.lightmove.api.publicapi.capability.CapabilityCallers;
 import app.lightmove.api.publicapi.capability.CompanyCapabilities;
 import app.lightmove.api.publicapi.capability.IfMatch;
+import app.lightmove.api.publicapi.capability.PeopleCapabilities;
 import app.lightmove.api.publicapi.capability.ProjectCapabilities;
 import app.lightmove.api.publicapi.capability.Versioned;
 import app.lightmove.api.publicapi.dto.PublicCandidate;
@@ -12,6 +13,8 @@ import app.lightmove.api.publicapi.dto.PublicCompany;
 import app.lightmove.api.publicapi.dto.PublicNewCandidate;
 import app.lightmove.api.publicapi.dto.PublicNewCompanies;
 import app.lightmove.api.publicapi.dto.PublicNewProject;
+import app.lightmove.api.publicapi.dto.PublicPeopleAdded;
+import app.lightmove.api.publicapi.dto.PublicPeopleToPosition;
 import app.lightmove.api.publicapi.dto.PublicProblem;
 import app.lightmove.api.publicapi.dto.PublicProject;
 import app.lightmove.api.publicapi.dto.PublicStageChange;
@@ -74,6 +77,7 @@ public class PublicWritesController {
     private final PublicIdempotency idempotency;
     private final CompanyCapabilities companies;
     private final CapabilityCallers callers;
+    private final PeopleCapabilities people;
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @Tag(name = "Projects")
@@ -254,6 +258,26 @@ public class PublicWritesController {
             @RequestBody PublicStageChange change,
             HttpServletRequest request) {
         return companies.moveStage(callers.of(key, request), projectId, companyId, change, request);
+    }
+
+    @PostMapping(path = "/{projectId}/candidates/from-people", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Tag(name = "Candidates")
+    @Operation(operationId = "addPeopleToPosition", summary = "Put people of the talent pool on a position",
+            description = "Needs `people:write` and `candidates:write`, and someone who may both manage the talent "
+                    + "pool and work the position. Each becomes one of its executives; those already on it are kept "
+                    + "as they are, and the workspace's suppression list and restricted processing leave some out. "
+                    + "Adding the same people again adds nobody. A workspace key names who it acts for with "
+                    + "`Uncava-On-Behalf-Of`.")
+    @ApiResponse(responseCode = "200", description = "How many were added, and why any were not")
+    @ApiResponse(responseCode = "400", description = "A field is missing or out of range (VALIDATION_FAILED), or a "
+            + "workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED)",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
+    @OnBehalfOfHeader
+    public PublicPeopleAdded addToPosition(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                                           @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                                           @RequestBody PublicPeopleToPosition toAdd,
+                                           HttpServletRequest request) {
+        return people.addToPosition(callers.of(key, request), projectId, toAdd, request);
     }
 
     private static <T> ResponseEntity<T> versioned(Versioned<T> changed) {

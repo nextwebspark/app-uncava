@@ -2,6 +2,7 @@
         "candidate :: api",
         "companyuniverse :: api",
         "customcolumn :: api",
+        "outreach :: api",
         "pairing :: api",
         "project :: api",
         "task :: api",

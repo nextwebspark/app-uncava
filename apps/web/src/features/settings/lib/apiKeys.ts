@@ -1,66 +1,61 @@
 import { formatInstantDate, formatTimeAgo } from "../../../lib/format";
 import type { ApiKey, ApiKeyKind, ApiKeyScope } from "../api/types";
+import { settingsWording } from "../wording";
 
 /** Lets a key reach the MCP server; it reads nothing by itself. */
 export const MCP_SCOPE: ApiKeyScope = "mcp:use";
 
 export interface ApiKeyScopeChoice {
   scope: ApiKeyScope;
-  note: string;
   personalData: boolean;
   /** Changes data: offered only where an admin allows changes through keys, and ticks its read with it. */
   writes: boolean;
 }
 
-const read = (scope: ApiKeyScope, note: string, personalData = false): ApiKeyScopeChoice => ({
+const read = (scope: ApiKeyScope, personalData = false): ApiKeyScopeChoice => ({
   scope,
-  note,
   personalData,
   writes: false,
 });
-const write = (scope: ApiKeyScope, note: string, personalData = false): ApiKeyScopeChoice => ({
+
+const write = (scope: ApiKeyScope, personalData = false): ApiKeyScopeChoice => ({
   scope,
-  note,
   personalData,
   writes: true,
 });
 
 /** Every scope in the API's own order: the reads, then the writes, and `mcp:use` last. */
 export const API_KEY_SCOPES: readonly ApiKeyScopeChoice[] = [
-  read("projects:read", "Positions: title, stage, type, dates and counts."),
-  read("companies:read", "Each position's companies — in universe, shortlisted and declined."),
-  read("candidates:read", "Each position's executives: profile, company and status."),
-  read("candidates.contacts:read", "Their emails and phone numbers.", true),
-  read("candidates.compensation:read", "Their salary, bonus, allowances and incentives.", true),
-  read("candidates.demographics:read", "Gender, nationality and local-national status your team recorded.", true),
-  read("tasks:read", "The tasks on each position's executives: what is due, and for whom."),
-  read("documents:read", "The documents on each position's executives, CVs included, and their files.", true),
-  read("notes:read", "The notes your team keeps on each position's companies and executives.", true),
-  read("people:read", "The people in your talent pool and the tags on them.", true),
-  write("projects:write", "Opens positions and sets their target date. Ticks projects:read too."),
-  write(
-    "companies:write",
-    "Adds companies from the market to a position, sets their custom columns and moves their stage. Ticks companies:read too.",
-  ),
-  write(
-    "candidates:write",
-    "Adds executives, sets their custom columns, changes their status and stage, and removes them. Ticks candidates:read too.",
-  ),
-  write("tasks:write", "Plans tasks on executives and marks them done. Ticks tasks:read too."),
-  write("documents:write", "Files documents on executives. Ticks documents:read too.", true),
-  write(
-    "notes:write",
-    "Adds notes on companies and executives, as you; a workspace key names the member it writes as. Ticks notes:read too.",
-    true,
-  ),
-  write("people:write", "Tags and untags people in your talent pool. Ticks people:read too."),
+  read("projects:read"),
+  read("companies:read"),
+  read("candidates:read"),
+  read("candidates.contacts:read", true),
+  read("candidates.compensation:read", true),
+  read("candidates.demographics:read", true),
+  read("tasks:read"),
+  read("documents:read", true),
+  read("notes:read", true),
+  read("people:read", true),
+  read("meetings:read"),
+  write("projects:write"),
+  write("companies:write"),
+  write("candidates:write"),
+  write("tasks:write"),
+  write("documents:write", true),
+  write("notes:write", true),
+  write("people:write"),
+  write("meetings:write"),
   {
     scope: MCP_SCOPE,
-    note: "Lets an AI agent use this key over MCP. Reads nothing by itself — tick what it may read too.",
     personalData: false,
     writes: false,
   },
 ];
+
+/** What a key with this scope may do, in the words the form explains it with. */
+export function scopeNoteOf(scope: ApiKeyScope): string {
+  return settingsWording.text(`apiKeyScopes.${scope}`);
+}
 
 /** The wire's `SERVICE` is a "Workspace" key on screen. */
 export const KIND_LABEL: Record<ApiKeyKind, string> = { PERSONAL: "Personal", SERVICE: "Workspace" };

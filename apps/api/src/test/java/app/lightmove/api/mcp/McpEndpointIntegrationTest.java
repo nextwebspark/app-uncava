@@ -62,13 +62,22 @@ class McpEndpointIntegrationTest extends McpFlowSupport {
                         "uncava_link_to_screen", "uncava_list_columns", "uncava_list_tags",
                         "uncava_list_company_notes", "uncava_list_executive_notes", "uncava_add_company_note",
                         "uncava_add_executive_note", "uncava_set_executive_fields", "uncava_set_company_fields",
-                        "uncava_tag_person", "uncava_untag_person");
+                        "uncava_tag_person", "uncava_untag_person", "uncava_list_meetings",
+                        "uncava_find_meeting_slots", "uncava_book_meeting", "uncava_reschedule_meeting",
+                        "uncava_cancel_meeting", "uncava_update_task", "uncava_cancel_task",
+                        "uncava_revise_company_note", "uncava_pin_company_note", "uncava_revise_executive_note",
+                        "uncava_pin_executive_note", "uncava_assign_person_owner", "uncava_mark_do_not_contact",
+                        "uncava_add_people_to_position");
         assertThat(tools.valueStream().filter(tool -> tool.at("/annotations/readOnlyHint").asBoolean())
                 .map(tool -> tool.get("name").asText()))
                 .as("every tool but the writes reads and changes nothing")
-                .hasSize(18).noneMatch(name -> name.startsWith("uncava_change_") || name.startsWith("uncava_move_")
+                .hasSize(20).noneMatch(name -> name.startsWith("uncava_change_") || name.startsWith("uncava_move_")
                         || name.startsWith("uncava_add_") || name.startsWith("uncava_create_")
-                        || name.startsWith("uncava_set_"));
+                        || name.startsWith("uncava_set_") || name.startsWith("uncava_book_")
+                        || name.startsWith("uncava_reschedule_") || name.startsWith("uncava_cancel_")
+                        || name.startsWith("uncava_update_") || name.startsWith("uncava_revise_")
+                        || name.startsWith("uncava_pin_") || name.startsWith("uncava_assign_")
+                        || name.startsWith("uncava_mark_"));
         assertThat(context.getBeanNamesForType(StatelessToolCallbackConverterAutoConfiguration.class))
                 .as("no ToolCallback bean is ever converted into a tool").isEmpty();
 

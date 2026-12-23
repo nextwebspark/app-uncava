@@ -9934,6 +9934,146 @@
       "text": "What the AI may do with the people you hold. A consultant reviews every suggestion."
     },
     {
+      "key": "settings.apiKeyScopes.candidates:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Each position's executives: profile, company and status."
+    },
+    {
+      "key": "settings.apiKeyScopes.candidates:write",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Adds executives, sets their custom columns, changes their status and stage, and removes them. Ticks candidates:read too."
+    },
+    {
+      "key": "settings.apiKeyScopes.candidates.compensation:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Their salary, bonus, allowances and incentives."
+    },
+    {
+      "key": "settings.apiKeyScopes.candidates.contacts:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Their emails and phone numbers."
+    },
+    {
+      "key": "settings.apiKeyScopes.candidates.demographics:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Gender, nationality and local-national status your team recorded."
+    },
+    {
+      "key": "settings.apiKeyScopes.companies:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Each position's companies — in universe, shortlisted and declined."
+    },
+    {
+      "key": "settings.apiKeyScopes.companies:write",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Adds companies from the market to a position, sets their custom columns and moves their stage. Ticks companies:read too."
+    },
+    {
+      "key": "settings.apiKeyScopes.documents:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "The documents on each position's executives, CVs included, and their files."
+    },
+    {
+      "key": "settings.apiKeyScopes.documents:write",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Files documents on executives. Ticks documents:read too."
+    },
+    {
+      "key": "settings.apiKeyScopes.mcp:use",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Lets an AI agent use this key over MCP. Reads nothing by itself — tick what it may read too."
+    },
+    {
+      "key": "settings.apiKeyScopes.meetings:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "The meetings with each position's executives, and the free times on your own calendar."
+    },
+    {
+      "key": "settings.apiKeyScopes.meetings:write",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Books, moves and cancels calls from your own calendar; the executive receives the invite. Ticks meetings:read too."
+    },
+    {
+      "key": "settings.apiKeyScopes.notes:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "The notes your team keeps on each position's companies and executives."
+    },
+    {
+      "key": "settings.apiKeyScopes.notes:write",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Adds, rewrites and pins notes on companies and executives, as you; a workspace key names the member it writes as. Ticks notes:read too."
+    },
+    {
+      "key": "settings.apiKeyScopes.people:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "The people in your talent pool and the tags on them."
+    },
+    {
+      "key": "settings.apiKeyScopes.people:write",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Tags people in your talent pool, gives them an owner and marks them do not contact; with candidates:write, puts them on a position. Ticks people:read too."
+    },
+    {
+      "key": "settings.apiKeyScopes.projects:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Positions: title, stage, type, dates and counts."
+    },
+    {
+      "key": "settings.apiKeyScopes.projects:write",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Opens positions and sets their target date. Ticks projects:read too."
+    },
+    {
+      "key": "settings.apiKeyScopes.tasks:read",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "The tasks on each position's executives: what is due, and for whom."
+    },
+    {
+      "key": "settings.apiKeyScopes.tasks:write",
+      "page": "Settings",
+      "area": "API key scopes",
+      "kind": "help",
+      "text": "Plans, changes and cancels tasks on executives, and marks them done. Ticks tasks:read too."
+    },
+    {
       "key": "settings.auditLogPanel.exportedAsACsvRecordedToast",
       "page": "Settings",
       "area": "Audit log panel",

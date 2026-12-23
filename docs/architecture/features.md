@@ -1649,7 +1649,7 @@ audited (`PUBLIC_API_READ`), budgets are per key and per IP, spent before the da
 contract is held by `docs/public-api/openapi.json`, which `PublicApiContractTest` regenerates and diffs, so a
 change to what integrations see is reviewed in its PR. **Writes** (V250, `docs/architecture/api-mcp-write-access-plan.md`)
 are `@Capability` methods in `publicapi/capability`, each calling the service the screens call, shared by the public
-routes (`PublicWritesController`) and the MCP write tools (`McpWriteTools`) alike, and each behind `CapabilityGate`
+routes (`PublicWritesController`) and the MCP write tools (`McpWriteTools`, `McpMeetingWriteTools` and the `Mcp*EditTools`) alike, and each behind `CapabilityGate`
 (`core/capability`): the deployment's switch for that door, the key's write scope (`candidates:write`,
 `companies:write`, a write bringing its read; a workspace key writes as its own service account, V251, and
 `Uncava-On-Behalf-Of` narrows it to a member), the workspace admin's own switch for keys and for

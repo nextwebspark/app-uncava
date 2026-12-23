@@ -830,6 +830,54 @@ OAuth stays read-only, so the consent screen needs no new drawing.
   - The scope notes describe only what is built: no company edit or removal, no executive profile edit.
   - Dates use the app's own format.
 
+### Increment 18 (built): meetings, the first effect outside
+
+- **Five capabilities** (`MeetingCapabilities`, over `MeetingService`, the service Book a call uses):
+  `meetings.list`, `meetings.slots`, `meetings.book`, `meetings.reschedule` and `meetings.cancel`. They are offered
+  on REST (`PublicMeetingsController`) and MCP: `McpMeetingTools` for the reads, and `McpMeetingWriteTools` for the
+  writes, behind `MCP_WRITES_ENABLED`.
+- **The drawer's rules hold.** The call is made from the caller's own connected mailbox, at a time that is free. It
+  goes to an address on file: the first one, unless another on file is named. Do not contact and restricted
+  processing are refused. Only the holder of a call booked in Uncava may move or cancel it. A booking takes an
+  `Idempotency-Key`, so a retry sends no second invite.
+- **A person's calendar.** A workspace key holds none, so the slots read and every write need
+  `Uncava-On-Behalf-Of` on REST. Over MCP they are refused.
+- **Departures from §5.4 and §5.5:**
+  - The scopes are `meetings:read` and `meetings:write` (V290), not `outreach:read` and `outreach:send`. A key
+    granted for calls must never gain email sending when that scope is built.
+  - Over MCP, a booking runs at once instead of waiting as a pending action for approval in Uncava. It is still
+    behind the deployment switch, the workspace's AI-apps switch, a key-only scope and a personal key. The three
+    write tools are `openWorldHint: true`, so a client that asks before an outside effect asks. Sending email keeps
+    the pending-action design.
+- **The assistant** gets these through proposals with the confirm card, never directly; not yet built.
+
+### Increment 19 (built): changing what is already there
+
+- **Nine capabilities**, each over the service its screen uses, on REST and over MCP (`McpTaskEditTools`,
+  `McpNoteEditTools` and `McpPersonEditTools`, behind `MCP_WRITES_ENABLED`):
+  - `tasks.update` and `tasks.cancel` (`tasks:write`): the drawer's edit and Cancel.
+  - `companies.notes.revise`, `companies.notes.pin`, `candidates.notes.revise` and `candidates.notes.pin`
+    (`notes:write`).
+  - `people.assign_owner`, `people.mark_do_not_contact` (`people:write`, `CANDIDATE_POOL_MANAGE`).
+  - `people.add_to_position` (`people:write` with `candidates:write`, and the position's `WORK_EXECUTE`).
+- **A change sends only what changes.** A task keeps every field not sent; at least one is required. A note's
+  revision replaces its text as plain text, and keeps its kind unless named. An executive's note also keeps when it
+  happened and the meeting it records.
+- **A person's act stays a person's.** Tasks, notes and putting people on a position refuse a workspace key acting
+  as itself (`API_KEY_ON_BEHALF_OF_REQUIRED`). REST names the member with `Uncava-On-Behalf-Of`; MCP refuses.
+- **One way only for do not contact.** The API sets the mark and never clears it. With data protection on, setting it
+  records the person's objection (B16), exactly as the screen does. Clearing reopens contact, and may
+  be refused while an objection is on file, so it stays on screen.
+- **Not built, and why:**
+  - `candidates.update` (title, employer, location): the screen's save replaces the whole record, contacts and
+    career included. A merge over it from a partial body risks wiping what the caller never read. It needs a narrow
+    service method first.
+  - `candidates.set_exit_reason`: the workspace's exit reasons cannot be read through the API or MCP yet, so a
+    caller has no reason id to send. An exit-reason read comes first. `uncava_change_candidate_status` has the same
+    gap for statuses that ask for a reason.
+  - `projects.update`: the only field the position's own update takes is the target date, which is already
+    `projects.set_target_date`. Title, client and stage live in the position brief.
+
 ### Next increments, in order
 
 1. **Screens.** Write scopes in Settings → API keys, the workspace switches, write scopes on the consent screen, and

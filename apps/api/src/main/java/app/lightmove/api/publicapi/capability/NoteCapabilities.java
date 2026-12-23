@@ -17,6 +17,8 @@ import app.lightmove.api.core.security.apikey.ApiKeyScope;
 import app.lightmove.api.core.security.rbac.ProjectAction;
 import app.lightmove.api.publicapi.dto.PublicNewNote;
 import app.lightmove.api.publicapi.dto.PublicNote;
+import app.lightmove.api.publicapi.dto.PublicNotePin;
+import app.lightmove.api.publicapi.dto.PublicNoteRevision;
 import app.lightmove.api.publicapi.dto.PublicNotes;
 import app.lightmove.api.triagecompany.dto.WriteCompanyNoteRequest;
 import app.lightmove.api.triagecompany.service.CompanyNoteService;
@@ -29,7 +31,7 @@ import org.springframework.modulith.NamedInterface;
 /**
  * The notes on a position's companies and executives, through the services the drawers use. Notes are staff work, so
  * each needs {@code WORK_EXECUTE}, as the drawers' routes do. A note is a person's words: a workspace key reads them,
- * and adds one only for a member it names with {@code Uncava-On-Behalf-Of}.
+ * and adds, rewrites or pins one only for a member it names with {@code Uncava-On-Behalf-Of}.
  */
 @Capabilities
 @RequiredArgsConstructor
@@ -40,6 +42,13 @@ public class NoteCapabilities {
     public static final String COMPANY_ADD = "companies.notes.add";
     public static final String CANDIDATE_LIST = "candidates.notes.list";
     public static final String CANDIDATE_ADD = "candidates.notes.add";
+    public static final String COMPANY_REVISE = "companies.notes.revise";
+    public static final String COMPANY_PIN = "companies.notes.pin";
+    public static final String CANDIDATE_REVISE = "candidates.notes.revise";
+    public static final String CANDIDATE_PIN = "candidates.notes.pin";
+
+    /** The API writes plain text: a revision through it never leaves markdown markers to be read as formatting. */
+    private static final String PLAIN = "plain";
 
     private final CompanyNoteService companyNotes;
     private final PersonNoteService personNotes;
@@ -56,7 +65,7 @@ public class NoteCapabilities {
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.ADDITIVE, surfaces = {PUBLIC_API, MCP})
     public PublicNote addCompanyNote(CapabilityCaller caller, UUID projectId, UUID companyId, PublicNewNote note,
                                      @Nullable HttpServletRequest origin) {
-        requireAPerson(caller);
+        caller.requirePerson();
         if (note.forAllPositions() != null) {
             throw ApiException.withField(ErrorCode.VALIDATION_FAILED, "forAllPositions",
                     "A company's note is about this position");
@@ -77,7 +86,7 @@ public class NoteCapabilities {
             action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.ADDITIVE, surfaces = {PUBLIC_API, MCP})
     public PublicNote addCandidateNote(CapabilityCaller caller, UUID projectId, UUID candidateId, PublicNewNote note,
                                        @Nullable HttpServletRequest origin) {
-        requireAPerson(caller);
+        caller.requirePerson();
         UUID personId = records.personOf(caller.workspaceId(), projectId, candidateId);
         boolean everyPosition = Boolean.TRUE.equals(note.forAllPositions());
         return PublicNote.of(personNotes.write(caller.actorUserId(), caller.workspaceId(), personId,
@@ -85,10 +94,44 @@ public class NoteCapabilities {
                         everyPosition, null, null, null, null, null, null), origin));
     }
 
-    /** A note is someone's words; a workspace key acting as itself has nobody to write them as. */
-    private static void requireAPerson(CapabilityCaller caller) {
-        if (caller.actsForWorkspace()) {
-            throw ApiException.of(ErrorCode.API_KEY_ON_BEHALF_OF_REQUIRED);
-        }
+    /** Its author, or whoever may change anyone's notes, rewrites it; its kind is kept unless named. */
+    @Capability(name = COMPANY_REVISE, scope = ApiKeyScope.NOTES_WRITE,
+            action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
+    public PublicNote reviseCompanyNote(CapabilityCaller caller, UUID projectId, UUID companyId, UUID noteId,
+                                        PublicNoteRevision revision, @Nullable HttpServletRequest origin) {
+        caller.requirePerson();
+        return PublicNote.of(companyNotes.revise(caller.actorUserId(), caller.workspaceId(), projectId, companyId,
+                noteId, new WriteCompanyNoteRequest(revision.kind(), revision.body(), PLAIN), origin));
+    }
+
+    @Capability(name = COMPANY_PIN, scope = ApiKeyScope.NOTES_WRITE,
+            action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
+    public PublicNote pinCompanyNote(CapabilityCaller caller, UUID projectId, UUID companyId, UUID noteId,
+                                     PublicNotePin pin, @Nullable HttpServletRequest origin) {
+        caller.requirePerson();
+        return PublicNote.of(companyNotes.pin(caller.actorUserId(), caller.workspaceId(), projectId, companyId, noteId,
+                pin.pinned(), origin));
+    }
+
+    /** Only the words, and the kind where named: when it happened, and which meeting it records, are kept. */
+    @Capability(name = CANDIDATE_REVISE, scope = ApiKeyScope.NOTES_WRITE,
+            action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
+    public PublicNote reviseCandidateNote(CapabilityCaller caller, UUID projectId, UUID candidateId, UUID noteId,
+                                          PublicNoteRevision revision, @Nullable HttpServletRequest origin) {
+        caller.requirePerson();
+        UUID personId = records.personOf(caller.workspaceId(), projectId, candidateId);
+        return PublicNote.of(personNotes.revise(caller.actorUserId(), caller.workspaceId(), personId,
+                NoteViewpoint.position(projectId), noteId, new WritePersonNoteRequest(revision.kind(),
+                        revision.body(), null, null, PLAIN, null, null, null, null, null), origin));
+    }
+
+    @Capability(name = CANDIDATE_PIN, scope = ApiKeyScope.NOTES_WRITE,
+            action = ProjectAction.WORK_EXECUTE, risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
+    public PublicNote pinCandidateNote(CapabilityCaller caller, UUID projectId, UUID candidateId, UUID noteId,
+                                       PublicNotePin pin, @Nullable HttpServletRequest origin) {
+        caller.requirePerson();
+        UUID personId = records.personOf(caller.workspaceId(), projectId, candidateId);
+        return PublicNote.of(personNotes.pin(caller.actorUserId(), caller.workspaceId(), personId,
+                NoteViewpoint.position(projectId), noteId, pin.pinned(), origin));
     }
 }

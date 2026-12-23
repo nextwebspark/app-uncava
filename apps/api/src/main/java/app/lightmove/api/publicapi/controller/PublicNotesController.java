@@ -4,6 +4,9 @@ import app.lightmove.api.core.security.apikey.ApiKeyPrincipal;
 import app.lightmove.api.publicapi.capability.CapabilityCallers;
 import app.lightmove.api.publicapi.capability.NoteCapabilities;
 import app.lightmove.api.publicapi.dto.PublicNewNote;
+import app.lightmove.api.publicapi.dto.PublicNote;
+import app.lightmove.api.publicapi.dto.PublicNotePin;
+import app.lightmove.api.publicapi.dto.PublicNoteRevision;
 import app.lightmove.api.publicapi.dto.PublicNotes;
 import app.lightmove.api.publicapi.dto.PublicProblem;
 import app.lightmove.api.publicapi.service.PublicApiReadAudit;
@@ -25,6 +28,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -43,8 +47,8 @@ import tools.jackson.databind.JsonNode;
 @ApiResponse(responseCode = "401", description = "The key is missing, invalid, revoked or expired (API_KEY_INVALID)",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
 @ApiResponse(responseCode = "403", description = "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does "
-        + "not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position "
-        + "(FORBIDDEN)",
+        + "not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position "
+        + "(FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
 @ApiResponse(responseCode = "404", description = "No such position, company or executive in the key's workspace "
         + "(NOT_FOUND)",
@@ -135,5 +139,77 @@ public class PublicNotesController {
         return ResponseEntity.status(answer.status())
                 .header(PublicWritesController.REPLAYED, String.valueOf(answer.replayed()))
                 .body(answer.body());
+    }
+
+    @PutMapping(path = "/{projectId}/companies/{companyId}/notes/{noteId}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(operationId = "reviseCompanyNote", summary = "Rewrite a note on a company",
+            description = "Needs `notes:write`. Its author may rewrite it, or whoever may change anyone's notes. The "
+                    + "new text replaces the old, as plain text; the kind is kept unless named. A workspace key names "
+                    + "who it writes as with `Uncava-On-Behalf-Of`.")
+    @ApiResponse(responseCode = "200", description = "The note as it now reads")
+    @OnBehalfOfHeader
+    public PublicNote reviseCompanyNote(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                                        @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                                        @Parameter(description = "The company's id within the position")
+                                        @PathVariable UUID companyId,
+                                        @Parameter(description = "The note's id") @PathVariable UUID noteId,
+                                        @RequestBody PublicNoteRevision revision,
+                                        HttpServletRequest request) {
+        return notes.reviseCompanyNote(callers.of(key, request), projectId, companyId, noteId, revision, request);
+    }
+
+    @PutMapping(path = "/{projectId}/companies/{companyId}/notes/{noteId}/pin",
+            consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(operationId = "pinCompanyNote", summary = "Pin or unpin a note on a company",
+            description = "Needs `notes:write`. A pinned note leads the company's notes for everyone on the "
+                    + "position. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.")
+    @ApiResponse(responseCode = "200", description = "The note as it now stands")
+    @OnBehalfOfHeader
+    public PublicNote pinCompanyNote(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                                     @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                                     @Parameter(description = "The company's id within the position")
+                                     @PathVariable UUID companyId,
+                                     @Parameter(description = "The note's id") @PathVariable UUID noteId,
+                                     @RequestBody PublicNotePin pin,
+                                     HttpServletRequest request) {
+        return notes.pinCompanyNote(callers.of(key, request), projectId, companyId, noteId, pin, request);
+    }
+
+    @PutMapping(path = "/{projectId}/candidates/{candidateId}/notes/{noteId}",
+            consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(operationId = "reviseCandidateNote", summary = "Rewrite a note on an executive",
+            description = "Needs `notes:write`. Its author may rewrite it, or whoever may change anyone's notes. The "
+                    + "new text replaces the old, as plain text; its kind is kept unless named, and when it happened, "
+                    + "and which meeting it records, are kept. A workspace key names who it writes as with "
+                    + "`Uncava-On-Behalf-Of`.")
+    @ApiResponse(responseCode = "200", description = "The note as it now reads")
+    @ApiResponse(responseCode = "409", description = "The note proves a consent answer (CONSENT_PROOF_LOCKED)",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
+    @OnBehalfOfHeader
+    public PublicNote reviseCandidateNote(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                                          @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                                          @Parameter(description = "The executive's id within the position")
+                                          @PathVariable UUID candidateId,
+                                          @Parameter(description = "The note's id") @PathVariable UUID noteId,
+                                          @RequestBody PublicNoteRevision revision,
+                                          HttpServletRequest request) {
+        return notes.reviseCandidateNote(callers.of(key, request), projectId, candidateId, noteId, revision, request);
+    }
+
+    @PutMapping(path = "/{projectId}/candidates/{candidateId}/notes/{noteId}/pin",
+            consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(operationId = "pinCandidateNote", summary = "Pin or unpin a note on an executive",
+            description = "Needs `notes:write`. A pinned note leads the person's notes. A workspace key names who it "
+                    + "acts for with `Uncava-On-Behalf-Of`.")
+    @ApiResponse(responseCode = "200", description = "The note as it now stands")
+    @OnBehalfOfHeader
+    public PublicNote pinCandidateNote(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                                       @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                                       @Parameter(description = "The executive's id within the position")
+                                       @PathVariable UUID candidateId,
+                                       @Parameter(description = "The note's id") @PathVariable UUID noteId,
+                                       @RequestBody PublicNotePin pin,
+                                       HttpServletRequest request) {
+        return notes.pinCandidateNote(callers.of(key, request), projectId, candidateId, noteId, pin, request);
     }
 }
