@@ -64,5 +64,24 @@
       "uncava_search_candidates"
     ],
     "maxCalls": 5
+  },
+  {
+    "id": "role-and-hiring",
+    "prompt": "What is the {position} role, and who is hiring for it?",
+    "first": "uncava_search_positions",
+    "uses": [
+      "uncava_get_brief",
+      "uncava_get_hiring_context"
+    ],
+    "maxCalls": 4
+  },
+  {
+    "id": "leave-out",
+    "prompt": "Which companies must I leave out of the {position} search?",
+    "first": "uncava_search_positions",
+    "uses": [
+      "uncava_get_exclusions"
+    ],
+    "maxCalls": 3
   }
 ]

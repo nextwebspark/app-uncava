@@ -11,6 +11,7 @@ import app.lightmove.api.universe.service.CompanyDetailToolkit;
 import app.lightmove.api.universe.service.CompanyDiscoveryToolkit;
 import app.lightmove.api.universe.service.CompanyProposalToolkit;
 import app.lightmove.api.universe.service.CompanySearchToolkit;
+import app.lightmove.api.universe.service.MandateContextToolkit;
 import app.lightmove.api.universe.service.MappedExecutiveToolkit;
 import app.lightmove.api.universe.service.NamedCompanyToolkit;
 import app.lightmove.api.universe.service.SectorToolkit;
@@ -46,7 +47,7 @@ class UniverseToolkitShapeTest {
 
     private static final List<Class<?>> TOOLKITS = List.of(CompanySearchToolkit.class, SectorToolkit.class,
             NamedCompanyToolkit.class, CompanyDiscoveryToolkit.class, CompanyDetailToolkit.class,
-            MappedExecutiveToolkit.class, CompanyProposalToolkit.class);
+            MappedExecutiveToolkit.class, CompanyProposalToolkit.class, MandateContextToolkit.class);
 
     private static final List<String> FORBIDDEN_REFERENCES = List.of(
             "app.lightmove.api.assistant", "app.lightmove.api.mcp", "app.lightmove.api.publicapi",
@@ -57,6 +58,8 @@ class UniverseToolkitShapeTest {
             List.of(UniverseToolContext.class, UniverseToolListener.class, Collection.class, Map.class);
 
     private static final String ASSISTANT_CONTEXT = "app/lightmove/api/assistant/tool/AssistantToolContext.java";
+    private static final String MANDATE_CAPABILITIES =
+            "app/lightmove/api/publicapi/capability/MandateCapabilities.java";
     private static final String UNIVERSE_CONTEXT = "app/lightmove/api/universe/model/UniverseToolContext.java";
 
     @Test
@@ -163,20 +166,24 @@ class UniverseToolkitShapeTest {
     }
 
     @Test
-    @DisplayName("only the assistant's own context builds the context of an assistant ask")
-    void onlyTheAssistantMakesAnAssistantContext() throws IOException {
+    @DisplayName("each door's context is built in one place, behind that door's own authorisation")
+    void eachDoorBuildsItsOwnContext() throws IOException {
+        assertThat(sourcesNaming("forAssistantAsk")).as("main sources building an assistant ask's UniverseToolContext")
+                .containsExactly(ASSISTANT_CONTEXT);
+        assertThat(sourcesNaming("UniverseToolContext.forCapability"))
+                .as("main sources building a capability's UniverseToolContext: a @Capability method alone, past the gate")
+                .containsExactly(MANDATE_CAPABILITIES);
+    }
+
+    private static List<String> sourcesNaming(String factory) throws IOException {
         Path main = mainSources();
-        List<String> builders;
         try (Stream<Path> sources = Files.walk(main)) {
-            builders = sources.filter(path -> path.toString().endsWith(".java"))
-                    .filter(source -> read(source).contains("forAssistantAsk"))
+            return sources.filter(path -> path.toString().endsWith(".java"))
+                    .filter(source -> read(source).contains(factory))
                     .map(source -> main.relativize(source).toString().replace('\\', '/'))
                     .filter(source -> !source.equals(UNIVERSE_CONTEXT))
                     .toList();
         }
-
-        assertThat(builders).as("main sources building an assistant ask's UniverseToolContext")
-                .containsExactly(ASSISTANT_CONTEXT);
     }
 
     @Test

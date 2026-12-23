@@ -38,6 +38,7 @@ import app.lightmove.api.enrichment.company.model.VendorCompanyRecord;
 import app.lightmove.api.enrichment.company.model.VendorSearchAllowance;
 import app.lightmove.api.enrichment.company.service.CompanyResearch;
 import app.lightmove.api.position.service.PositionService;
+import app.lightmove.api.project.service.ClientService;
 import app.lightmove.api.companyuniverse.constant.CompanySortField;
 import app.lightmove.api.core.constant.SortDirection;
 import app.lightmove.api.companyuniverse.dto.FacetCount;
@@ -62,6 +63,7 @@ import app.lightmove.api.triagecompany.model.MandateStages;
 import app.lightmove.api.triagecompany.model.TriageCompanyFilters;
 import app.lightmove.api.triagecompany.model.TriageCompanyMatches;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
+import app.lightmove.api.workspace.service.FirmService;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -673,6 +675,16 @@ class AssistantToolBehaviourTest {
         @Bean
         PositionService positionService() {
             return mock(PositionService.class);
+        }
+
+        @Bean
+        FirmService firmService() {
+            return mock(FirmService.class);
+        }
+
+        @Bean
+        ClientService clientService() {
+            return mock(ClientService.class);
         }
 
         @Bean

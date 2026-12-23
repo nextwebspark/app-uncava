@@ -1660,8 +1660,12 @@ AI apps (`PUT /workspace/external-writes`, both off by default), then the owner'
 assistant is a third door onto the same capabilities: its model proposes (`ChangeProposalTools`, V252) and the
 person confirms each change, which then runs as them. Its reads — the company universe, the mandate's companies, its
 mapped executives — are **`universe`** (#842): toolkits that take an explicit `UniverseToolContext` (workspace,
-position, acting user, caller) and answer plain records, so the assistant's `@Tool`s, and MCP's to come, are thin
-adapters over one layer. It composes `strategy`, `triagecompany`, `candidate` and `enrichment.company` through their
+position, acting user, caller) and answer plain records, so the assistant's `@Tool`s and MCP's tools are thin
+adapters over one layer. MCP's first are the brief, who is hiring and the companies to leave out (#844,
+`MandateContextToolkit` behind `MandateCapabilities`, `WORK_EXECUTE`: a client seat reads none of them); the brief
+leaves by `ReadableMandateBrief`'s allowlist, never its internal notes, and its pay only under
+`candidates.compensation:read`. It composes `position`, `project`, `workspace`,
+`strategy`, `triagecompany`, `candidate` and `enrichment.company` through their
 services, owns no table, and imports neither door.
 `docs/public-api/capabilities.json` is the catalog's reviewed snapshot. `pairing` is the one place a stage's companies are
 paired with their executives — the talent map, the export and the public universe read all go through
@@ -1711,8 +1715,10 @@ with every tool behind `McpToolGuard`. The parity tools (#704) are `uncava_whoam
 `uncava_get_position`, `uncava_list_companies`, `uncava_list_candidates` and `uncava_get_universe`; the task-shaped
 ones (#705) — `uncava_get_position_summary`, `uncava_get_candidate`, `uncava_get_company` and
 `uncava_search_candidates` (a name, title or employer, held to a stage's companies) — each have a public REST twin
-(`…/summary`, `…/candidates/{id}`, `…/companies/{id}`, `…/candidates?q=&stage=`) over the same read. Every one reads through
-`PublicReadService` and the public DTOs — so REST's field rules hold, contacts and compensation with their own scopes —
+(`…/summary`, `…/candidates/{id}`, `…/companies/{id}`, `…/candidates?q=&stage=`) over the same read. What a search
+starts from (#844) is `uncava_get_brief`, `uncava_get_exclusions` (twins `…/brief`, `…/exclusions`) and
+`uncava_get_hiring_context`, MCP's alone; those three read through `MandateContextToolkit` and ask `WORK_EXECUTE`.
+Every other one reads through `PublicReadService` and the public DTOs — so REST's field rules hold, contacts and compensation with their own scopes —
 as a `PublicReader` (`core/security/apikey`, a key or a connection alike; a personal one reads only positions its user
 holds `WORK_VIEW` on, through `PublicApiAuthorizer.requireProjectRead`). A tool's scopes are its `@McpToolScopes`,
 required on every tool (`{}` for none) and read at boot under the name the SDK gives it, so a tool without one, or two

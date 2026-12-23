@@ -895,6 +895,22 @@ OAuth stayed read-only then, so the consent screen needed no new drawing (drawn 
 - **Workspace off at consent.** The Change column is hidden and a note says an admin can allow changes in Settings →
   API keys; the person connects again after that. The gate still reads the switch on every call.
 
+### Increment 21 (built): what a search starts from (#844)
+
+- **Three reads over the assistant's own layer.** `universe`'s `MandateContextToolkit` reads the brief, who is hiring
+  and the companies to leave out; `MandateCapabilities` serves them as `projects.brief`, `projects.hiring_context` and
+  `projects.exclusions`. The assistant's `readMandateBrief` narrows the same `ReadableMandateBrief`, so neither door can
+  read a brief field the other's allowlist refuses.
+- **Staff only.** All three ask `WORK_EXECUTE`, though they only read: a client seat holds `WORK_VIEW`, and the brief's
+  business context and the persona the firm keeps on its client are not that client's to read.
+- **No new scope.** The brief and the hiring side ride `projects:read`, the exclusions `companies:read`, and the pay
+  offered `candidates.compensation:read`. Keys and connections made before gain them without a new consent, so the
+  scopes' on-screen words name them.
+- **A decline has no recorded reason.** The product keeps none, so the tool points to the company's notes
+  (`notes:read`) instead of answering an empty field.
+- **Left out:** the same client's other positions (a position is seen only by the people on it) and the client
+  record's own off-limits note, which the assistant does not read either.
+
 ### Next increments, in order
 
 1. **Notes.** Company and person notes need a decision first. Notes are documented as never leaving through the API

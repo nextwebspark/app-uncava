@@ -1,5 +1,6 @@
 package app.lightmove.api.universe.model;
 
+import app.lightmove.api.core.capability.CapabilityCaller;
 import app.lightmove.api.core.capability.CapabilitySurface;
 import app.lightmove.api.core.security.rbac.ProjectAudience;
 import java.util.Objects;
@@ -25,6 +26,11 @@ public final class UniverseToolContext {
     /** An assistant ask, gated {@code WORK_EXECUTE} on the position once, at its endpoint. */
     public static UniverseToolContext forAssistantAsk(UUID actingUserId, UUID workspaceId, UUID projectId) {
         return new UniverseToolContext(workspaceId, projectId, actingUserId, CapabilitySurface.ASSISTANT);
+    }
+
+    /** A capability's call: its {@code CapabilityGate} re-read the caller's {@code WORK_EXECUTE} on the position. */
+    public static UniverseToolContext forCapability(CapabilityCaller caller, UUID projectId) {
+        return new UniverseToolContext(caller.workspaceId(), projectId, caller.actorUserId(), caller.via().surface());
     }
 
     public UUID workspaceId() {

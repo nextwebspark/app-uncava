@@ -321,11 +321,13 @@ behind the same switch, since the same card draws the links:
     `app_lm_apollo_keywords`: a keyword on more than 3% of the universe distinguishes nothing and is not counted. The
     LinkedIn half is `CompanyResearch.pagesNamed` / `byActivity` over the company dataset's synchronous search, every
     hit cached in `app_lm_vendor_company`.
-- Backend `apps/api/.../universe` (#842), the toolkit the assistant's tools share with MCP's to come:
+- Backend `apps/api/.../universe` (#842), the toolkits the assistant's tools share with MCP and the public API:
   - `service/` holds `CompanySearchToolkit` (over `MarketSearch`, `MarketQuery`), `SectorToolkit`,
     `NamedCompanyToolkit` (over `NamedCompanyResolver`), `CompanyDiscoveryToolkit` (over `CompanyDiscovery`,
-    `LinkedInTopUp`, `NicheWords`), `CompanyDetailToolkit`, `MappedExecutiveToolkit`, `CompanyProposalToolkit` and
-    `UniverseToolListener`.
+    `LinkedInTopUp`, `NicheWords`), `CompanyDetailToolkit`, `MappedExecutiveToolkit`, `CompanyProposalToolkit`,
+    `MandateContextToolkit` (the brief, over `ReadableMandateBrief`'s allowlist; who is hiring, over
+    `HiringSideResolver`; and the companies to leave out, #844) and `UniverseToolListener`. The last toolkit is the first another door calls:
+    `MandateCapabilities` serves it as `uncava_get_brief`, `uncava_get_hiring_context` and `uncava_get_exclusions`.
   - `model/` holds the records they answer and `UniverseToolContext`.
   - `constant/UniverseToolDescriptions` holds the descriptions the doors share.
   - `UniverseToolkitShapeTest` holds the boundary.

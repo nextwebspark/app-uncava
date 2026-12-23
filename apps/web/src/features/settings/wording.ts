@@ -1448,12 +1448,12 @@ export const settingsWording = defineWording(
     "apiKeyScopes.projects:read": {
       kind: "help",
       area: "API key scopes",
-      text: "Positions: title, stage, type, dates and counts.",
+      text: "Positions: title, brief, hiring company, stage, type, dates and counts.",
     },
     "apiKeyScopes.companies:read": {
       kind: "help",
       area: "API key scopes",
-      text: "Each position's companies — in universe, shortlisted and declined.",
+      text: "Each position's companies — in universe, shortlisted, declined and off limits.",
     },
     "apiKeyScopes.candidates:read": {
       kind: "help",
@@ -1468,7 +1468,7 @@ export const settingsWording = defineWording(
     "apiKeyScopes.candidates.compensation:read": {
       kind: "help",
       area: "API key scopes",
-      text: "Their salary, bonus, allowances and incentives.",
+      text: "Their salary, bonus, allowances and incentives, and the position's pay.",
     },
     "apiKeyScopes.candidates.demographics:read": {
       kind: "help",

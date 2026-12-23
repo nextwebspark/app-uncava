@@ -15,7 +15,6 @@ import static org.mockito.Mockito.when;
 import app.lightmove.api.assistant.model.AssistantProposal;
 import app.lightmove.api.assistant.constant.AnswerOutcome;
 import app.lightmove.api.assistant.model.AssistantRoundFailed;
-import app.lightmove.api.assistant.model.HiringSide;
 import app.lightmove.api.assistant.model.ProposedCompany;
 import app.lightmove.api.assistant.tool.AssistantToolContext;
 import app.lightmove.api.assistant.tool.CandidateTools;
@@ -35,6 +34,8 @@ import app.lightmove.api.common.persona.model.HiringPersona;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.tenant.WorkspaceMode;
+import app.lightmove.api.universe.model.HiringSide;
+import app.lightmove.api.universe.service.HiringSideResolver;
 import app.lightmove.api.workspace.model.Firm;
 import java.util.List;
 import java.util.Map;
@@ -89,7 +90,7 @@ class AssistantAgentTest {
                 HiringPersona.empty());
         when(hiringSides.resolve(context.workspaceId(), context.projectId()))
                 .thenReturn(new HiringSide(new Firm(WorkspaceMode.COMPANY, firm), firm, null));
-        when(mandateTools.briefOf(context.workspaceId(), context.projectId())).thenReturn(new MandateBrief(
+        when(mandateTools.briefOf(context)).thenReturn(new MandateBrief(
                 "Head of Retail", null, null, null, null, List.of(), null, null, null, List.of()));
     }
 

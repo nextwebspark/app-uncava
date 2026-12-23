@@ -1,21 +1,23 @@
-package app.lightmove.api.assistant.service;
+package app.lightmove.api.universe.service;
 
-import app.lightmove.api.assistant.model.HiringSide;
 import app.lightmove.api.common.persona.model.HiringCompanyProfile;
-import app.lightmove.api.project.service.ClientService;
 import app.lightmove.api.core.tenant.WorkspaceMode;
+import app.lightmove.api.project.service.ClientService;
+import app.lightmove.api.universe.model.HiringSide;
 import app.lightmove.api.workspace.model.Firm;
 import app.lightmove.api.workspace.service.FirmService;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 
 /**
- * Settles whose profile the assistant reads for a mandate: the client's at an agency; in-house, the business unit's
+ * Settles whose profile a model reads for a mandate: the client's at an agency; in-house, the business unit's
  * read against the firm's, or the firm's alone while the unit has recorded nothing.
  */
 @Service
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class HiringSideResolver {
 
     private final FirmService firms;
