@@ -41,8 +41,8 @@ export default function WordingPage({ tab }: { tab: WordingTab }) {
     liveVersion: data?.liveVersion,
     draftCount: drafts.length,
     canPublish,
-    // Held until the releases are read: the dialog names the release it will publish.
-    onPublish: releases.isSuccess ? () => setPublishing(true) : undefined,
+    // Held until the releases are read, which the dialog names, and while the drafts it lists could not be read again.
+    onPublish: releases.isSuccess && !error ? () => setPublishing(true) : undefined,
   };
   const readFailed = !!error && !data && (
     <div role="alert" className="mx-auto max-w-[420px] font-sans">

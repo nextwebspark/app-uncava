@@ -95,7 +95,7 @@ export function WordingTexts({
   const [query, setQuery] = useState("");
   const [phrases, setPhrases] = useState<Record<string, string>>({});
   const [sort, setSort] = useGridSort<WordingSortField>(NAMESPACE, WORKSPACE_SCOPE, WORDING_SORT_FIELDS, DEFAULT_SORT);
-  // A sort picked while searching holds for that search; the next one starts at its best match again.
+  // A sort picked while searching holds while that search is typed on; another one starts at its best match again.
   const [searchSort, setSearchSort] = useState<GridSort<WordingSortField> | null>(null);
   const [columnVisibility, setColumnVisibility] = useColumnVisibility(NAMESPACE, WORKSPACE_SCOPE, WORDING_COLUMN_VISIBILITY);
   const [layout, setLayout] = useGridLayout(NAMESPACE, LAYOUT_COLUMNS);
@@ -143,7 +143,8 @@ export function WordingTexts({
   const handleOpen = (entry: WordingEntry) => panel.open(entry.key);
   const handleSearch = (next: string) => {
     setQuery(next);
-    if (next.trim() === "") setSearchSort(null);
+    const isTypedOn = next.trim() !== "" && (next.startsWith(query) || query.startsWith(next));
+    if (!isTypedOn) setSearchSort(null);
   };
   const handleSort = (next: GridSort<WordingSortField | typeof BEST_MATCH>) => {
     const { field, direction } = next;

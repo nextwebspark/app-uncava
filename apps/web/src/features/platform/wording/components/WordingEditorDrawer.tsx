@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { LeaveGuard } from "../../../../components/layout/LeaveGuard";
 import { Button, Field, FormError, LinesSkeleton, TextArea, useToast } from "../../../../components/ui";
 import { ConfirmDialog } from "../../../../components/ui/ConfirmDialog";
 import { Drawer, DrawerFooter } from "../../../../components/ui/Drawer";
@@ -77,10 +78,20 @@ export function WordingEditorDrawer({
     queryFn: ({ signal }) => wordingApi.getHistory(entry.key, signal),
   });
 
+  // Closing pops the history entry that opened the drawer. A save that landed after Back had already closed it popped a
+  // second one, which left the Wording page.
+  const isOpen = useRef(false);
+  useEffect(() => {
+    isOpen.current = true;
+    return () => {
+      isOpen.current = false;
+    };
+  }, []);
+
   const settled = (message: string) => {
     void queryClient.invalidateQueries({ queryKey: wordingApi.WORDING_KEY });
     toast.success(message);
-    onClose();
+    if (isOpen.current) onClose();
   };
   const refused = (error: unknown) => {
     const { fields, formMessage } = fieldErrorsFrom<"text">(error, { text: "text" });
@@ -97,8 +108,18 @@ export function WordingEditorDrawer({
         settled(words.draftSaved());
         return;
       }
-      // Awaited, or the review would open on the drafts read before this one was saved.
-      await queryClient.invalidateQueries({ queryKey: wordingApi.WORDING_KEY });
+      // Publishing sends every draft, so the review opens only on lists read after this save, never on older ones.
+      try {
+        await Promise.all(
+          [wordingApi.WORDING_ENTRIES_KEY, wordingApi.WORDING_RELEASES_KEY].map((queryKey) =>
+            queryClient.invalidateQueries({ queryKey }, { throwOnError: true }),
+          ),
+        );
+      } catch {
+        settled(words.draftSaved());
+        return;
+      }
+      if (!isOpen.current) return;
       onClose();
       onReview?.();
     },
@@ -133,8 +154,19 @@ export function WordingEditorDrawer({
   const bothModes = previewsOf(text);
   const previews = bothModes[0].text === bothModes[1].text ? bothModes.slice(0, 1) : bothModes;
   const isDirty = text !== current || note !== (entry.draft?.note ?? "");
-  const leave = (go: () => void) => (isDirty ? setLeaving({ go }) : go());
+  const isWriting = save.isPending || discard.isPending;
+  const leave = (go: () => void) => {
+    if (isWriting) return;
+    if (isDirty) setLeaving({ go });
+    else go();
+  };
   const handleClose = () => leave(onClose);
+  const handleReset = () => {
+    setText(entry.shippedText);
+    setFieldError(null);
+    // The cursor's place was in the text just replaced.
+    selection.current = null;
+  };
   const handleInsert = (name: string) => {
     const at = selection.current ?? { start: text.length, end: text.length };
     const inserted = insertPlaceholder(text, name, at.start, at.end);
@@ -146,6 +178,7 @@ export function WordingEditorDrawer({
 
   return (
     <Drawer open onClose={handleClose} label={`${entry.page}, ${entry.area}`} wide>
+      <LeaveGuard hasUnsavedChanges={isDirty} />
       <PanelCloseButton onClose={handleClose} />
       <div className="flex-none border-b border-u-border px-5 py-4 pr-12">
         <div className="flex flex-wrap items-center gap-2">
@@ -183,6 +216,7 @@ export function WordingEditorDrawer({
             ref={field}
             rows={entry.kind === "email" ? 5 : 3}
             value={text}
+            readOnly={isWriting}
             invalid={!!fieldError || !!placeholderLine || tooLong}
             onChange={(event) => {
               setText(event.target.value);
@@ -200,6 +234,7 @@ export function WordingEditorDrawer({
               key={name}
               type="button"
               title={placeholderHint(name)}
+              disabled={isWriting}
               onClick={() => handleInsert(name)}
               className="rounded-full border border-u-border-strong px-2 py-0.5 font-u-num text-xs text-u-accent hover:border-u-accent"
             >
@@ -243,6 +278,7 @@ export function WordingEditorDrawer({
             rows={2}
             maxLength={DRAFT_NOTE_LIMIT}
             value={note}
+            readOnly={isWriting}
             placeholder="Why this wording, for whoever reads the history later"
             onChange={(event) => setNote(event.target.value)}
           />
@@ -293,13 +329,13 @@ export function WordingEditorDrawer({
       </div>
       <DrawerFooter>
         {text.trim() !== entry.shippedText && (
-          <button type="button" onClick={() => setText(entry.shippedText)} className="text-body font-medium text-u-accent">
+          <button type="button" disabled={isWriting} onClick={handleReset} className="text-body font-medium text-u-accent">
             Reset to shipped
           </button>
         )}
         <span className="flex-1" />
         {entry.draft && (
-          <Button type="button" variant="secondary" loading={discard.isPending} onClick={() => discard.mutate()}>
+          <Button type="button" variant="secondary" loading={discard.isPending} disabled={isWriting} onClick={() => discard.mutate()}>
             Discard draft
           </Button>
         )}
@@ -307,7 +343,7 @@ export function WordingEditorDrawer({
           type="button"
           variant={onReview ? "secondary" : "primary"}
           loading={save.isPending && !save.variables.thenReview}
-          disabled={saveHeld || save.isPending}
+          disabled={saveHeld || isWriting}
           onClick={() => save.mutate({ thenReview: false })}
         >
           Save draft
@@ -316,7 +352,7 @@ export function WordingEditorDrawer({
           <Button
             type="button"
             loading={save.isPending && save.variables.thenReview}
-            disabled={saveHeld || save.isPending}
+            disabled={saveHeld || isWriting}
             onClick={() => save.mutate({ thenReview: true })}
           >
             Save and review

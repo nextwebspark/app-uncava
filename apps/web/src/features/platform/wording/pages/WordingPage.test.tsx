@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
+import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "../../../../components/ui";
 import { ApiRequestError } from "../../../../lib/apiClient";
@@ -57,12 +58,13 @@ const drafted = entry({
   draft: { text: "No {units} here yet.", note: "Softer", updatedBy: "Noor Rahman", updatedAt: "2026-12-05T10:00:00Z", outdated: false },
 });
 
-const renderPage = (tab: "texts" | "releases" = "texts", actions: PlatformAction[] = ["WORDING_MANAGE", "WORDING_PUBLISH"]) => {
+const renderPage = (tab: "texts" | "releases" = "texts", actions: PlatformAction[] = ["WORDING_MANAGE", "WORDING_PUBLISH"], beside?: ReactNode) => {
   held.actions = actions;
   return render(
-    <MemoryRouter initialEntries={[tab === "texts" ? "/platform/wording" : "/platform/wording/releases"]}>
+    <MemoryRouter initialEntries={["/", tab === "texts" ? "/platform/wording" : "/platform/wording/releases"]}>
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
         <ToastProvider>
+          {beside}
           <Routes>
             <Route path="/platform/wording" element={<WordingPage tab="texts" />} />
             <Route path="/platform/wording/releases" element={<WordingPage tab="releases" />} />
@@ -383,6 +385,73 @@ describe("WordingPage", () => {
 
     const dialog = await screen.findByRole("dialog", { name: /Publish 1 change as release 15/ });
     expect(within(dialog).getByRole("textbox", { name: "What this release changes" })).toHaveValue("Clearer");
+  });
+
+  it("opens no review on lists it could not read again after saving: it says the draft is saved", async () => {
+    const user = userEvent.setup();
+    vi.mocked(wordingApi.listEntries).mockResolvedValueOnce({ liveVersion: 14, entries: [entry(), drafted] });
+    vi.mocked(wordingApi.listEntries).mockRejectedValue(new ApiRequestError({ code: "INTERNAL_ERROR", detail: "", status: 500, correlationId: "c" }));
+    vi.mocked(wordingApi.saveDraft).mockResolvedValue(entry());
+    renderPage();
+    await user.click(await screen.findByRole("button", { name: "Edit Positions, Archive" }));
+    await user.type(await screen.findByRole("textbox", { name: "Your wording" }), " Fine.");
+    await user.click(screen.getByRole("button", { name: "Save and review" }));
+
+    expect(await screen.findByText(/^Draft saved\./)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Review and publish/ })).toBeDisabled();
+  });
+
+  it("stays on the page when the drawer was closed with Back before its save landed", async () => {
+    const user = userEvent.setup();
+    let land = (_: WordingEntry) => {};
+    vi.mocked(wordingApi.saveDraft).mockReturnValue(new Promise((resolve) => (land = resolve)));
+    const Back = () => {
+      const navigate = useNavigate();
+      return <button onClick={() => navigate(-1)}>Browser back</button>;
+    };
+    renderPage("texts", undefined, <Back />);
+    await user.click(await screen.findByRole("button", { name: "Edit Positions, Archive" }));
+    await user.type(await screen.findByRole("textbox", { name: "Your wording" }), " Fine.");
+    await user.click(screen.getByRole("button", { name: "Save draft" }));
+
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.getByRole("textbox", { name: "Your wording" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Browser back" }));
+    expect(screen.queryByRole("textbox", { name: "Your wording" })).not.toBeInTheDocument();
+    land(entry());
+
+    expect(await screen.findByText(/^Draft saved\./)).toBeInTheDocument();
+    expect(screen.getByRole("table", { name: "Wording" })).toBeInTheDocument();
+  });
+
+  it("puts a word in braces at the end after a reset, not where the cursor stood in the old text", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(await screen.findByRole("button", { name: "Edit Positions, Archive" }));
+    const field = await screen.findByRole("textbox", { name: "Your wording" });
+    await user.type(field, "x", { initialSelectionStart: 3, initialSelectionEnd: 3 });
+    await user.click(screen.getByRole("button", { name: "Reset to shipped" }));
+    await user.click(screen.getByRole("button", { name: "{name}" }));
+
+    expect(field).toHaveValue("{name} archived. It stays in Reports. {name}");
+  });
+
+  it("starts another search at its best match, whatever the last one was sorted by", async () => {
+    const user = userEvent.setup();
+    const near = entry({ key: "a.near", page: "Assistant", placeholders: [], shippedText: "It stays archived in Reports", servedText: "It stays archived in Reports" });
+    vi.mocked(wordingApi.listEntries).mockResolvedValue({ liveVersion: 14, entries: [near, entry()] });
+    renderPage();
+    const pages = () => grid().getAllByRole("button", { name: /^Edit / }).map((button) => button.getAttribute("aria-label"));
+    const search = screen.getByRole("searchbox", { name: "Search wording" });
+    await waitFor(() => expect(pages()).toHaveLength(2));
+    await user.type(search, "stays");
+    await user.click(screen.getByRole("button", { name: "Page column menu" }));
+    await user.click(await screen.findByRole("button", { name: /Sort ascending/ }));
+
+    await user.tripleClick(search);
+    await user.paste("archived. it stays");
+    expect(pages()).toEqual(["Edit Positions, Archive", "Edit Assistant, Archive"]);
   });
 
   it("without the publish action, drafts are saved but nothing publishes or moves", async () => {

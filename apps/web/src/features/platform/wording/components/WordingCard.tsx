@@ -9,7 +9,6 @@ export function WordingCard({ entry, query, onOpen }: { entry: WordingEntry; que
   return (
     <button
       type="button"
-      aria-label={`Edit ${entry.page}, ${entry.area}`}
       onClick={() => onOpen(entry)}
       className="block w-full rounded-lg border border-u-border-strong bg-u-surface p-3.5 text-left"
     >

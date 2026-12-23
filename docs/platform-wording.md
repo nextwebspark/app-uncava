@@ -137,7 +137,8 @@ none. Mockup: `../uncava-design/PlatformWording.dc.html`.
 - **An empty result says why**: the filters are hiding matches (clearing them keeps the search), or no text says it, since
   buttons, tabs, menus, field labels and column headings stay in code.
 - **The editor** inserts a word in braces at the cursor, draws one with no sample as what it holds (`[reset date]`), lists
-  the other texts that say exactly the same (each is edited on its own), and asks before dropping what was typed.
+  the other texts that say exactly the same (each is edited on its own), and asks before closing or leaving
+  the page drops what was typed (the browser's Back is not caught, as everywhere in the app).
 
 ## The reports' side (`confidentialreport`)
 
