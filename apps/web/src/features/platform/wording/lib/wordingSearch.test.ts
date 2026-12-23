@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
-import webCatalogue from "../../../../../../api/src/main/resources/wording/web.catalogue.json";
+// Raw, not a typed JSON import: the image's web stage type-checks the tests without apps/api beside it.
+import writtenCatalogue from "../../../../../../api/src/main/resources/wording/web.catalogue.json?raw";
 import { fillPlaceholders, placeholdersOf } from "../../../../lib/wording/wording";
 import type { WordingEntry, WordingKind } from "../api/types";
 import { highlightParts, indexWording, searchWording } from "./wordingSearch";
+
+const webCatalogue = JSON.parse(writtenCatalogue) as {
+  entries: { key: string; page: string; area: string; kind: WordingKind; text: string }[];
+};
 
 const entry = (key: string, text: string, overrides: Partial<WordingEntry> = {}): WordingEntry => ({
   key,
@@ -82,7 +87,7 @@ describe("searchWording", () => {
 
   it("finds every shipped screen text with words filled in, pasted as a reader sees it, among the first ten", () => {
     const catalogue = webCatalogue.entries.map((shipped) =>
-      entry(shipped.key, shipped.text, { page: shipped.page, area: shipped.area, kind: shipped.kind as WordingKind }),
+      entry(shipped.key, shipped.text, { page: shipped.page, area: shipped.area, kind: shipped.kind }),
     );
     const index = indexWording(catalogue);
     const missed = catalogue
