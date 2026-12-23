@@ -325,8 +325,8 @@ behind the same switch, since the same card draws the links:
   - `service/` holds `CompanySearchToolkit` (over `MarketSearch`, `MarketQuery`), `SectorToolkit`,
     `NamedCompanyToolkit` (over `NamedCompanyResolver`), `CompanyDiscoveryToolkit` (over `CompanyDiscovery`,
     `LinkedInTopUp`, `NicheWords`), `CompanyDetailToolkit`, `MappedExecutiveToolkit`, `CompanyProposalToolkit`,
-    `MandateContextToolkit` (the brief, over `MandateBriefing`'s allowlist; who is hiring, over `HiringSideResolver`; and
-    the companies to leave out, #844) and `UniverseToolListener`. The last toolkit is the first another door calls:
+    `MandateContextToolkit` (the brief, over `ReadableMandateBrief`'s allowlist; who is hiring, over
+    `HiringSideResolver`; and the companies to leave out, #844) and `UniverseToolListener`. The last toolkit is the first another door calls:
     `MandateCapabilities` serves it as `uncava_get_brief`, `uncava_get_hiring_context` and `uncava_get_exclusions`.
   - `model/` holds the records they answer and `UniverseToolContext`.
   - `constant/UniverseToolDescriptions` holds the descriptions the doors share.

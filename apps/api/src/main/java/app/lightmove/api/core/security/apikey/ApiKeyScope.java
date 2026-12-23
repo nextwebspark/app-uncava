@@ -19,7 +19,10 @@ public enum ApiKeyScope implements ApiValueEnum {
     /** Executives' emails and phone numbers — personal data, so never implied by {@link #CANDIDATES_READ}. */
     CANDIDATE_CONTACTS_READ("candidates.contacts:read"),
 
-    /** Executives' packages and the pay a position offers — personal data, so never implied by another scope. */
+    /**
+     * Executives' packages — personal data, so never implied by {@link #CANDIDATES_READ} — and the pay a position
+     * offers.
+     */
     CANDIDATE_COMPENSATION_READ("candidates.compensation:read"),
 
     /**

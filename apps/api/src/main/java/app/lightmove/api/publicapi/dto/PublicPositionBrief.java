@@ -2,7 +2,7 @@ package app.lightmove.api.publicapi.dto;
 
 import app.lightmove.api.common.constant.EmploymentType;
 import app.lightmove.api.position.constant.MandateReason;
-import app.lightmove.api.universe.model.MandateBriefing;
+import app.lightmove.api.universe.model.ReadableMandateBrief;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
@@ -40,7 +40,7 @@ public record PublicPositionBrief(
 ) {
 
     /** {@code pay} is null for a caller not allowed it. */
-    public static PublicPositionBrief of(MandateBriefing brief, @Nullable PublicPositionPay pay) {
+    public static PublicPositionBrief of(ReadableMandateBrief brief, @Nullable PublicPositionPay pay) {
         return new PublicPositionBrief(brief.roleTitle(),
                 brief.seniority() == null ? null : brief.seniority().value(),
                 brief.department(), brief.locationCity(), brief.locationCountry(), brief.employmentType(),

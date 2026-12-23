@@ -80,7 +80,7 @@ curl -s "$BASE/projects/$PROJECT_ID/universe?stage=inUniverse" -H "Authorization
 | `GET /projects/{projectId}` | `projects:read` | One position |
 | `GET /projects/{projectId}/summary` | `projects:read` | `{ position, companies: { inUniverse, shortlisted, declined }, executives: { <status>: n }, mappedCompanies, timeline }` |
 | `GET /projects/{projectId}/brief` | `projects:read` (`compensation` needs `candidates.compensation:read`) | What the position is for: the role, its level, place, reporting line and responsibilities, the criteria and the competencies executives are assessed on. The position's team only, never a client seat |
-| `GET /projects/{projectId}/exclusions` | `companies:read` | The companies to leave out: `{ offLimits, declined, declinedTotal }`, the declined in name order and at most 500. The position's team only, never a client seat |
+| `GET /projects/{projectId}/exclusions` | `companies:read` | The companies to leave out: `{ offLimits, declined, declinedTotal }`, the declined in name order and at most 500. For more, page the companies route at stage `declined` and keep the rows whose own `stage` is `declined`. The position's team only, never a client seat |
 | `GET /projects/{projectId}/companies?stage=&page=&size=` | `companies:read` | One stage's companies, paged |
 | `GET /projects/{projectId}/companies/{companyId}?page=&size=` | `companies:read` (executives need `candidates:read`) | `{ company, executives }`, the executives paged and `null` without `candidates:read` |
 | `GET /projects/{projectId}/candidates?status=&companyId=&q=&stage=&page=&size=` | `candidates:read` | Executives, paged, first mapped first |
@@ -110,7 +110,7 @@ curl -s "$BASE/projects/$PROJECT_ID/universe?stage=inUniverse" -H "Authorization
 | `companies:read` | Each position's companies, and those to leave out |
 | `candidates:read` | Each position's executives: profile, company and status |
 | `candidates.contacts:read` | Fills an executive's `contacts` (emails and phones). Personal data |
-| `candidates.compensation:read` | Fills an executive's `compensation` (the package), and a brief's (the pay the position offers). Personal data |
+| `candidates.compensation:read` | Fills an executive's `compensation` (the package, personal data), and a brief's (the pay the position offers) |
 | `candidates.demographics:read` | Fills an executive's `localNational`, `nationality` (citizenship, an ISO 3166-1 alpha-2 code) and `gender`, as the team recorded them. Personal data; nationality can reveal ethnic origin (#922, #1468) |
 | `projects:write` | Opens positions and sets their target date. Brings `projects:read` |
 | `candidates:write` | Changes an executive's status and stage, and removes them from a position. Brings `candidates:read` |

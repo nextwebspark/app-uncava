@@ -4532,7 +4532,7 @@
     },
     "/api/v1/public/projects/{projectId}/exclusions" : {
       "get" : {
-        "description" : "Needs `companies:read`, and for a personal key a seat that works the position. Its off-limits list, and the companies it declined, up to 500 in name order; page through the companies route at stage `declined` for more.",
+        "description" : "Needs `companies:read`, and for a personal key a seat that works the position. Its off-limits list, and the companies it declined, up to 500 in name order. For more, page through the companies route at stage `declined` and keep the rows whose own `stage` is `declined`: it also lists companies still in play that have a declined executive.",
         "operationId" : "getExclusions",
         "parameters" : [ {
           "description" : "The position's id",

@@ -899,7 +899,7 @@ OAuth stayed read-only then, so the consent screen needed no new drawing (drawn 
 
 - **Three reads over the assistant's own layer.** `universe`'s `MandateContextToolkit` reads the brief, who is hiring
   and the companies to leave out; `MandateCapabilities` serves them as `projects.brief`, `projects.hiring_context` and
-  `projects.exclusions`. The assistant's `readMandateBrief` narrows the same `MandateBriefing`, so neither door can
+  `projects.exclusions`. The assistant's `readMandateBrief` narrows the same `ReadableMandateBrief`, so neither door can
   read a brief field the other's allowlist refuses.
 - **Staff only.** All three ask `WORK_EXECUTE`, though they only read: a client seat holds `WORK_VIEW`, and the brief's
   business context and the persona the firm keeps on its client are not that client's to read.

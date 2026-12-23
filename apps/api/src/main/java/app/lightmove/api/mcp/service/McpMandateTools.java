@@ -53,7 +53,8 @@ public class McpMandateTools {
                     + "workspace's own firm, or the firm itself (hiringFor says which), with its industry, size, "
                     + "sectors, competitors and geographies. Those are the market to search first; firm is only who "
                     + "stands behind the hiring company. An empty list means nothing is recorded: ask the user rather "
-                    + "than guess." + UNTRUSTED,
+                    + "than guess. Check confidential in uncava_get_brief before naming the hiring company in a text "
+                    + "meant for anyone outside the team." + UNTRUSTED,
             annotations = @McpTool.McpAnnotations(readOnlyHint = true, destructiveHint = false, idempotentHint = true,
                     openWorldHint = false))
     @McpToolScopes(ApiKeyScope.PROJECTS_READ)
@@ -93,7 +94,9 @@ public class McpMandateTools {
         }
         if (declined.size() < found.declinedTotal()) {
             cuts.add("Cut to " + declined.size() + " of " + found.declinedTotal() + " declined companies. Read them a "
-                    + "page at a time with uncava_list_companies at stage declined.");
+                    + "page at a time with uncava_list_companies at stage declined, keeping only the rows whose own "
+                    + "stage is declined: that list also carries companies still in play that have a declined "
+                    + "executive.");
         }
         return new McpExclusions(offLimits, found.offLimits().size(), declined, found.declinedTotal(),
                 cuts.isEmpty() ? null : String.join(" ", cuts));

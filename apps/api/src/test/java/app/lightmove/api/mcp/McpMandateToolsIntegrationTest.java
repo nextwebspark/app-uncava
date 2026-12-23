@@ -81,9 +81,7 @@ class McpMandateToolsIntegrationTest extends McpFlowSupport {
         assertThat(textsOf(firm.at("/hiringCompany/competitors"))).containsExactly("Majid Al Futtaim");
         assertThat(firm.get("firm").isNull()).isTrue();
 
-        String unit = db.queryForObject("select client_id::text from app_lm_project where id = ?::uuid", String.class,
-                position);
-        persona(admin, "/api/v1/clients/" + unit + "/persona", """
+        persona(admin, "/api/v1/clients/" + clientOf(position) + "/persona", """
                 {"summary":"The group's hospitals","sectors":["Hospitals"]}""");
 
         JsonNode businessUnit = resultOf(tool(key, HIRING_CONTEXT, on(position)));
@@ -100,9 +98,7 @@ class McpMandateToolsIntegrationTest extends McpFlowSupport {
         createWorkspace(verifiedUser("Alok Kumar", alok), "Gulf Search Partners", "AGENCY");
         String admin = login(alok);
         String position = project(admin, "Chief Medical Officer");
-        String client = db.queryForObject("select client_id::text from app_lm_project where id = ?::uuid",
-                String.class, position);
-        persona(admin, "/api/v1/clients/" + client + "/persona", """
+        persona(admin, "/api/v1/clients/" + clientOf(position) + "/persona", """
                 {"summary":"Private hospital operator","sectors":["Hospitals"],"competitors":["Dallah Health"]}""");
         persona(admin, "/api/v1/workspace/persona", """
                 {"summary":"Executive search in the Gulf","competitors":["Rival Search"],"notes":"Our own plans"}""");
@@ -149,6 +145,28 @@ class McpMandateToolsIntegrationTest extends McpFlowSupport {
     }
 
     @Test
+    @DisplayName("a colleague seated only as the client reads the position, and none of what the team keeps on it")
+    void clientSeatIsRefused() throws Exception {
+        String admin = adminOf(domain);
+        String position = project(admin, "Chief Financial Officer");
+        String sara = seatedAsClient(admin, position);
+
+        String key = keyOf(sara, "projects:read", "companies:read", "mcp:use");
+        assertThat(resultOf(tool(key, "uncava_get_position", on(position))).get("title").asText())
+                .isEqualTo("Chief Financial Officer");
+        for (String name : List.of(BRIEF, HIRING_CONTEXT, EXCLUSIONS)) {
+            assertThat(refusalOf(tool(key, name, on(position)))).as(name)
+                    .startsWith("No position " + position + " is readable through this connection.");
+        }
+
+        String restKey = keyOf(sara, "projects:read", "companies:read");
+        for (String read : List.of("brief", "exclusions")) {
+            mvc.perform(get("/api/v1/public/projects/" + position + "/" + read)
+                    .header("Authorization", "Bearer " + restKey)).andExpect(status().isForbidden());
+        }
+    }
+
+    @Test
     @DisplayName("a position with nothing written answers each tool within its published schema")
     void blankPositionMatchesTheSchemas() throws Exception {
         String admin = adminOf(domain);
@@ -167,6 +185,23 @@ class McpMandateToolsIntegrationTest extends McpFlowSupport {
         }
         assertThat(db.queryForObject("select count(*) from app_lm_position where project_id = ?::uuid", Integer.class,
                 position)).as("reading a brief never drafts one").isZero();
+    }
+
+    private String seatedAsClient(String admin, String position) throws Exception {
+        String sara = "sara@" + domain;
+        inviteAndAccept(admin, "Sara Al-Mansour", sara, "MEMBER");
+        String representative = body(mvc.perform(as(admin, post("/api/v1/clients/" + clientOf(position)
+                + "/representatives")).content("""
+                {"fullName":"Sara Al-Mansour","position":"Sponsor","email":"%s"}""".formatted(sara)))
+                .andExpect(status().isCreated()).andReturn()).get("id").asText();
+        mvc.perform(as(admin, post("/api/v1/projects/" + position + "/representatives")).content("""
+                {"representativeId":"%s"}""".formatted(representative))).andExpect(status().isOk());
+        return login(sara);
+    }
+
+    private String clientOf(String position) {
+        return db.queryForObject("select client_id::text from app_lm_project where id = ?::uuid", String.class,
+                position);
     }
 
     private void writeBrief(String admin, String position) throws Exception {

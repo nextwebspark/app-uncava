@@ -251,7 +251,7 @@ addresses are the public API's [Links into Uncava](public-api.md#links-into-unca
 | `candidates:read` | Each position's executives: profile, company and status |
 | `candidates:write` | Adds executives, sets their columns and changes their status and stage |
 | `candidates.contacts:read` | An executive's emails and phone numbers. Personal data |
-| `candidates.compensation:read` | An executive's package, and the pay a position offers. Personal data |
+| `candidates.compensation:read` | An executive's package, which is personal data, and the pay a position offers |
 | `candidates.demographics:read` | An executive's local-national status, nationality (citizenship, an ISO code) and gender, as the team recorded them. Personal data |
 | `tasks:read` | An executive's tasks |
 | `tasks:write` | Plans, edits, finishes and cancels tasks |

@@ -25,7 +25,7 @@ import org.springframework.modulith.NamedInterface;
  * titles alone, never the names of the people in its seats.
  */
 @NamedInterface(name = "api", propagate = false)
-public record MandateBriefing(
+public record ReadableMandateBrief(
         String roleTitle,
         @Nullable Seniority seniority,
         @Nullable String department,
@@ -46,12 +46,12 @@ public record MandateBriefing(
         int technicalShare
 ) {
 
-    public static MandateBriefing of(PositionResponse brief) {
+    public static ReadableMandateBrief of(PositionResponse brief) {
         PositionDetailsDto details = brief.details();
         MandateContextDto context = brief.context();
         List<OrgNodeDto> chart = brief.reporting().orgChart();
         OrgNodeDto seat = chart.stream().filter(OrgNodeDto::mandateSeat).findFirst().orElse(null);
-        return new MandateBriefing(
+        return new ReadableMandateBrief(
                 details.roleTitle(),
                 details.seniority(),
                 details.department(),

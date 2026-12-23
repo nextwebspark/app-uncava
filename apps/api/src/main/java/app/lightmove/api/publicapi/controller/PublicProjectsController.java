@@ -193,8 +193,9 @@ public class PublicProjectsController {
     @Tag(name = "Companies")
     @Operation(operationId = "getExclusions", summary = "Read the companies to leave out of a position",
             description = "Needs `companies:read`, and for a personal key a seat that works the position. Its "
-                    + "off-limits list, and the companies it declined, up to 500 in name order; page through the "
-                    + "companies route at stage `declined` for more.")
+                    + "off-limits list, and the companies it declined, up to 500 in name order. For more, page through "
+                    + "the companies route at stage `declined` and keep the rows whose own `stage` is `declined`: it "
+                    + "also lists companies still in play that have a declined executive.")
     @ApiResponse(responseCode = "200", description = "The companies to leave out")
     @ApiResponse(responseCode = "404", description = NOT_FOUND,
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))

@@ -18,7 +18,7 @@ public record HiringSide(Firm firm, HiringCompanyProfile hiringCompany, @Nullabl
         return firm.mode() == WorkspaceMode.AGENCY;
     }
 
-    /** The agency's own profile, never the client's: what a door says of whoever runs the search. */
+    /** The profile of the workspace's own firm; at an agency, never the client's. */
     public HiringCompanyProfile firmProfile() {
         return firm.profile();
     }

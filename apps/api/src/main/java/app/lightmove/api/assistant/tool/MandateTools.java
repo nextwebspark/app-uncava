@@ -1,6 +1,6 @@
 package app.lightmove.api.assistant.tool;
 
-import app.lightmove.api.universe.model.MandateBriefing;
+import app.lightmove.api.universe.model.ReadableMandateBrief;
 import app.lightmove.api.universe.service.MandateContextToolkit;
 import app.lightmove.api.universe.service.UniverseToolListener;
 import lombok.RequiredArgsConstructor;
@@ -32,7 +32,7 @@ public class MandateTools {
         return summarise(mandates.readBrief(context.universe(), UniverseToolListener.NONE));
     }
 
-    private static MandateBrief summarise(MandateBriefing brief) {
+    private static MandateBrief summarise(ReadableMandateBrief brief) {
         return new MandateBrief(
                 brief.roleTitle(),
                 brief.seniority() == null ? null : brief.seniority().name(),

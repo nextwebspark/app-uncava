@@ -8,8 +8,8 @@ import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.model.TriageCompanyMatches;
 import app.lightmove.api.triagecompany.service.TriageCompanyReadService;
 import app.lightmove.api.universe.model.HiringSide;
-import app.lightmove.api.universe.model.MandateBriefing;
 import app.lightmove.api.universe.model.MandateExclusions;
+import app.lightmove.api.universe.model.ReadableMandateBrief;
 import app.lightmove.api.universe.model.UniverseToolContext;
 import java.util.List;
 import java.util.Set;
@@ -32,9 +32,10 @@ public class MandateContextToolkit {
     private final StrategyService strategies;
     private final TriageCompanyReadService triaged;
 
-    public MandateBriefing readBrief(UniverseToolContext context, UniverseToolListener listener) {
+    public ReadableMandateBrief readBrief(UniverseToolContext context, UniverseToolListener listener) {
         int step = listener.startStep("Reading the position brief");
-        MandateBriefing brief = MandateBriefing.of(positions.briefOf(context.workspaceId(), context.projectId()));
+        ReadableMandateBrief brief = ReadableMandateBrief.of(
+                positions.briefOf(context.workspaceId(), context.projectId()));
         listener.finishStep(step, describe(brief));
         return brief;
     }
@@ -68,7 +69,7 @@ public class MandateContextToolkit {
     }
 
     /** "Chief Financial Officer · Group Finance · Dubai, United Arab Emirates". */
-    private static String describe(MandateBriefing brief) {
+    private static String describe(ReadableMandateBrief brief) {
         String location = joined(", ", brief.locationCity(), brief.locationCountry());
         String described = joined(" · ", brief.roleTitle(), brief.department(), location);
         boolean drafted = !brief.responsibilities().isEmpty() || hasText(brief.narrative())
