@@ -13,7 +13,7 @@ const SWITCHES: readonly { key: keyof ExternalWrites; label: string; note: strin
   {
     key: "mcp",
     label: "Changes through AI apps",
-    note: "AI apps connected over MCP may make the same changes. Removing an executive is never offered to an AI app.",
+    note: "AI apps connected over MCP may make the same changes, as the person who connected them and only what they ticked when they did. Removing anything is never offered to an AI app.",
   },
 ];
 

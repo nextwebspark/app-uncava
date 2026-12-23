@@ -45,7 +45,7 @@ const context = (overrides: Partial<ConsentContext> = {}): ConsentContext => ({
   logoUri: null,
   redirectHost: "claude.ai",
   requestedScopes: ["projects:read", "companies:read", "candidates:read", "candidates.contacts:read"],
-  workspaces: [{ id: "ws-af", name: "Al-Futtaim", eligible: true }],
+  workspaces: [{ id: "ws-af", name: "Al-Futtaim", eligible: true, changesAllowed: false }],
   ...overrides,
 });
 
@@ -118,11 +118,13 @@ describe("OAuthConsentPage", () => {
     const user = userEvent.setup();
     renderAt(REQUEST);
 
-    expect(await screen.findByRole("checkbox", { name: /Positions/ })).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByRole("checkbox", { name: /Contact details/ })).toHaveAttribute("aria-checked", "false");
-    expect(screen.queryByRole("checkbox", { name: /Compensation/ })).not.toBeInTheDocument();
+    expect(await screen.findByRole("checkbox", { name: "Read positions" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("checkbox", { name: "Read contact details" })).toHaveAttribute("aria-checked", "false");
+    expect(screen.queryByRole("checkbox", { name: "Read compensation" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /^Change/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/^Read-only: it can't add, change or delete anything/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("checkbox", { name: /Companies/ }));
+    await user.click(screen.getByRole("checkbox", { name: "Read companies" }));
     await user.click(screen.getByRole("button", { name: "Allow" }));
 
     expect(await screen.findByText("Claude is connected")).toBeInTheDocument();
@@ -142,9 +144,9 @@ describe("OAuthConsentPage", () => {
     vi.mocked(consentApi.getConsentContext).mockResolvedValue(
       context({
         workspaces: [
-          { id: "ws-af", name: "Al-Futtaim", eligible: true },
-          { id: "ws-meridian", name: "Meridian Search Partners", eligible: true },
-          { id: "ws-portal", name: "Client portal", eligible: false },
+          { id: "ws-af", name: "Al-Futtaim", eligible: true, changesAllowed: false },
+          { id: "ws-meridian", name: "Meridian Search Partners", eligible: true, changesAllowed: false },
+          { id: "ws-portal", name: "Client portal", eligible: false, changesAllowed: false },
         ],
       }),
     );
@@ -167,6 +169,113 @@ describe("OAuthConsentPage", () => {
     expect(vi.mocked(consentApi.storeAuthorizationRequest).mock.calls[0][1]).toBe("ws-meridian");
   });
 
+  it("offers each change unticked where the workspace allows it, and sends a ticked change with its read", async () => {
+    vi.mocked(consentApi.getConsentContext).mockResolvedValue(
+      context({
+        requestedScopes: ["projects:read", "tasks:read", "meetings:read", "tasks:write", "meetings:write"],
+        workspaces: [{ id: "ws-af", name: "Al-Futtaim", eligible: true, changesAllowed: true }],
+      }),
+    );
+    vi.mocked(consentApi.storeAuthorizationRequest).mockResolvedValue({
+      clientId: "claude",
+      state: "s4",
+      requestedScopes: [],
+      workspaceId: "ws-af",
+    });
+    vi.mocked(consentApi.answerConsent).mockResolvedValue({ redirectUri: "https://claude.ai/cb?code=c4" });
+    const user = userEvent.setup();
+    renderAt(REQUEST);
+
+    expect(await screen.findByText("Claude wants to read and change your Uncava data")).toBeInTheDocument();
+    expect(screen.getByText("What it can read and change")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Change tasks" })).toHaveAttribute("aria-checked", "false");
+    expect(screen.queryByRole("checkbox", { name: "Change positions" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("checkbox", { name: "Read tasks" }));
+    await user.click(screen.getByRole("checkbox", { name: "Change tasks" }));
+    await user.click(screen.getByRole("checkbox", { name: "Change meetings" }));
+    expect(screen.getByRole("checkbox", { name: "Read tasks" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByText("Can plan, edit, finish and cancel tasks, as you.")).toBeInTheDocument();
+    expect(screen.getByText("Sends invites")).toBeInTheDocument();
+    expect(screen.getByText(/^It changes only what you ticked, as you/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("checkbox", { name: "Read meetings" }));
+    expect(screen.getByRole("checkbox", { name: "Change meetings" })).toHaveAttribute("aria-checked", "false");
+    await user.click(screen.getByRole("button", { name: "Allow" }));
+
+    expect(await screen.findByText(/read positions and tasks, and change tasks, in Al-Futtaim/)).toBeInTheDocument();
+    expect(consentApi.answerConsent).toHaveBeenCalledWith("claude", "s4", ["projects:read", "tasks:read", "tasks:write"]);
+  });
+
+  it("offers no change where the workspace has not allowed them, says who can, and never sends one", async () => {
+    auth.user = staff("ws-af");
+    vi.mocked(consentApi.getConsentContext).mockResolvedValue(
+      context({
+        requestedScopes: ["projects:read", "tasks:read", "tasks:write"],
+        workspaces: [
+          { id: "ws-af", name: "Al-Futtaim", eligible: true, changesAllowed: true },
+          { id: "ws-meridian", name: "Meridian Search Partners", eligible: true, changesAllowed: false },
+        ],
+      }),
+    );
+    vi.mocked(consentApi.storeAuthorizationRequest).mockResolvedValue({
+      clientId: "claude",
+      state: "s5",
+      requestedScopes: [],
+      workspaceId: "ws-meridian",
+    });
+    vi.mocked(consentApi.answerConsent).mockResolvedValue({ redirectUri: "https://claude.ai/cb?code=c5" });
+    const user = userEvent.setup();
+    renderAt(REQUEST);
+
+    await user.click(await screen.findByRole("checkbox", { name: "Change tasks" }));
+    await user.click(screen.getByRole("radio", { name: /Meridian Search Partners/ }));
+
+    expect(screen.getByRole("radio", { name: /Meridian Search Partners/ })).toHaveTextContent("AI changes off");
+    expect(screen.queryByRole("checkbox", { name: "Change tasks" })).not.toBeInTheDocument();
+    expect(screen.getByText("What it can read")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Claude also asked to make changes. Changes from AI apps are off in Meridian Search Partners/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^Read-only/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Allow" }));
+
+    await waitFor(() =>
+      expect(consentApi.answerConsent).toHaveBeenCalledWith("claude", "s5", ["projects:read", "tasks:read"]),
+    );
+  });
+
+  it("lets a change asked for without its read bring the read, which is not the person's to tick", async () => {
+    vi.mocked(consentApi.getConsentContext).mockResolvedValue(
+      context({
+        requestedScopes: ["candidates:write"],
+        workspaces: [{ id: "ws-af", name: "Al-Futtaim", eligible: true, changesAllowed: true }],
+      }),
+    );
+    vi.mocked(consentApi.storeAuthorizationRequest).mockResolvedValue({
+      clientId: "claude",
+      state: "s6",
+      requestedScopes: [],
+      workspaceId: "ws-af",
+    });
+    vi.mocked(consentApi.answerConsent).mockResolvedValue({ redirectUri: "https://claude.ai/cb?code=c6" });
+    const user = userEvent.setup();
+    renderAt(REQUEST);
+
+    const read = await screen.findByRole("checkbox", { name: "Read executives" });
+    expect(read).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "Allow" })).toBeDisabled();
+
+    await user.click(read);
+    expect(read).toHaveAttribute("aria-checked", "false");
+    await user.click(screen.getByRole("checkbox", { name: "Change executives" }));
+    expect(read).toHaveAttribute("aria-checked", "true");
+    await user.click(screen.getByRole("button", { name: "Allow" }));
+
+    expect(await screen.findByText(/read executives, and change executives, in Al-Futtaim/)).toBeInTheDocument();
+    expect(consentApi.answerConsent).toHaveBeenCalledWith("claude", "s6", ["candidates:write"]);
+  });
+
   it("denies with no scope, and the client is sent its access_denied", async () => {
     vi.mocked(consentApi.storeAuthorizationRequest).mockResolvedValue({
       clientId: "claude",
@@ -182,14 +291,14 @@ describe("OAuthConsentPage", () => {
 
     await user.click(await screen.findByRole("button", { name: "Deny" }));
 
-    expect(await screen.findByText(/was told no and can read nothing/)).toBeInTheDocument();
+    expect(await screen.findByText(/was told no and can neither read nor change anything/)).toBeInTheDocument();
     expect(consentApi.answerConsent).toHaveBeenCalledWith("claude", "s3", []);
     expect(returnToClient).toHaveBeenCalledWith("https://claude.ai/cb?error=access_denied&state=s");
   });
 
   it("shows a pure client representative the refused state and asks nothing", async () => {
     vi.mocked(consentApi.getConsentContext).mockResolvedValue(
-      context({ workspaces: [{ id: "ws-af", name: "Al-Futtaim", eligible: false }] }),
+      context({ workspaces: [{ id: "ws-af", name: "Al-Futtaim", eligible: false, changesAllowed: false }] }),
     );
     renderAt(REQUEST);
 
@@ -285,8 +394,8 @@ describe("OAuthConsentPage", () => {
     vi.mocked(consentApi.getConsentContext).mockResolvedValue(
       context({
         workspaces: [
-          { id: "ws-a", name: "First Firm", eligible: false },
-          { id: "ws-b", name: "Second Firm", eligible: false },
+          { id: "ws-a", name: "First Firm", eligible: false, changesAllowed: false },
+          { id: "ws-b", name: "Second Firm", eligible: false, changesAllowed: false },
         ],
       }),
     );

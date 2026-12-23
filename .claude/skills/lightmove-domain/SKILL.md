@@ -283,8 +283,14 @@ kind `SERVICE`, named after the key, with no password, an address under `.invali
 `created_by` and activity line has someone to name, and nothing signs in as it or reaches a roster, a seat count or a
 picker (a password reset skips it). It works every position of its workspace and runs none of them: the gate grants it
 `WORK_VIEW`/`WORK_EXECUTE` alone. `Uncava-On-Behalf-Of` narrows it to an active staff member's own reach and puts the
-change in their name; it never widens, and a personal key may not send it. An **OAuth grant holds no write** still (the consent screen offers reads only, so the step-up filter never sends a client to ask for a
-scope no consent grants — the tool guard answers in a result instead). The **assistant is a third door** onto the same capabilities (`CallerVia.ASSISTANT`, V252): its model only
+change in their name; it never widens, and a personal key may not send it. An **OAuth grant writes only what its person ticked** (V291): the consent screen draws a change beside each read,
+unticked, and `WorkspaceBoundConsentProvider` takes every write the deployment or the workspace refuses off the consent
+before the framework's provider fixes the grant's scopes — the screen is never the control, and the framework's consent
+customizer runs too late to narrow them. A granted change brings its read when the token is read (`McpCredentials`), as
+a key's does. With `MCP_WRITES_ENABLED` off no write is advertised, asked or granted; on, a missing write is stepped up
+like a missing read, except in a workspace taking no changes from AI apps: no consent would grant it, so the tool says
+why in a result rather than send the client round again. The workspace's switch is still read on every call, so a grant
+made before an admin turned AI changes off writes nothing. The **assistant is a third door** onto the same capabilities (`CallerVia.ASSISTANT`, V252): its model only
 *proposes* (`ChangeProposalTools` stores a `ProposedChange` on the turn, its target found in the authorised mandate),
 and the turn's own person confirms, once, each change then running as them through the gate — so the model never
 holds a change it can make by itself, and the workspace's switches for keys and AI apps do not apply. MCP offers **no removal**: a destructive tool

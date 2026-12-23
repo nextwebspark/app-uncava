@@ -7,12 +7,12 @@ export const connectAppWording = defineWording(
     "consentOutcomes.wasToldNoAndCan": {
       kind: "description",
       area: "Consent outcomes",
-      text: "{clientName} was told no and can read nothing. You can close this window.",
+      text: "{clientName} was told no and can neither read nor change anything. You can close this window.",
     },
     "consentOutcomes.uncavaCouldntConnectAndIt": {
       kind: "description",
       area: "Consent outcomes",
-      text: "Uncava couldn't connect {clientName}, and it can read nothing. Start the connection again from the app.",
+      text: "Uncava couldn't connect {clientName}, and it can neither read nor change anything. Start the connection again from the app.",
     },
     "consentOutcomes.youreSignedInAsA": {
       kind: "description",
@@ -33,6 +33,96 @@ export const connectAppWording = defineWording(
       kind: "description",
       area: "Workspace picker",
       text: "One workspace per connection. Connect again to add another.",
+    },
+    "consentRows.positions": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Title, stage, type, dates and counts.",
+    },
+    "consentRows.positionsChange": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Can open positions and set their target date.",
+    },
+    "consentRows.companies": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Each position's companies: in universe, shortlisted, declined.",
+    },
+    "consentRows.companiesChange": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Can add companies from the market, edit them and move their stage.",
+    },
+    "consentRows.executives": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Profile, company and status on each position.",
+    },
+    "consentRows.executivesChange": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Can add executives, edit them and change their status and stage.",
+    },
+    "consentRows.tasks": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "What is due on each executive, and for whom.",
+    },
+    "consentRows.tasksChange": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Can plan, edit, finish and cancel tasks, as you.",
+    },
+    "consentRows.meetings": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Calls with executives, and your free times.",
+    },
+    "consentRows.meetingsChange": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Can book, move and cancel calls on your calendar. The executive gets the invite.",
+    },
+    "consentRows.talentPool": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "The tags your team puts on people.",
+    },
+    "consentRows.talentPoolChange": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Can tag people, set their owner, mark them do not contact and add them to a position.",
+    },
+    "consentRows.notes": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "What your team wrote on companies and executives.",
+    },
+    "consentRows.notesChange": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Can add, revise and pin notes, as you.",
+    },
+    "consentRows.documents": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "CVs and other files on executives.",
+    },
+    "consentRows.contactDetails": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Their emails and phone numbers.",
+    },
+    "consentRows.compensation": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Their salary, bonus, allowances and incentives.",
+    },
+    "consentRows.demographics": {
+      kind: "help",
+      area: "What it can read and change",
+      text: "Local-national status too, as your team recorded them.",
     },
     "consentRequest.theAppIsntOneUncava": {
       kind: "description",
@@ -63,6 +153,16 @@ export const connectAppWording = defineWording(
       kind: "description",
       area: "OAuth consent page",
       text: "Read-only: it can't add, change or delete anything. It reaches only the positions you can open today, and loses them when you do. Disconnect it any time in Settings → Connected AI apps.",
+    },
+    "oAuthConsentPage.itChangesOnlyWhatYou": {
+      kind: "description",
+      area: "OAuth consent page",
+      text: "It changes only what you ticked, as you, and never removes or deletes anything; each change shows in the record's history. It reaches only the positions you can open today, and loses them when you do. Disconnect it any time in Settings → Connected AI apps.",
+    },
+    "oAuthConsentPage.alsoAskedToMakeChanges": {
+      kind: "description",
+      area: "OAuth consent page",
+      text: "{clientName} also asked to make changes. Changes from AI apps are off in {workspaceName}. An admin can allow them in Settings → API keys; connect again after that.",
     },
     "oAuthConsentPage.eitherWayYouGoBack": {
       kind: "description",

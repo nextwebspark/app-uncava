@@ -3,14 +3,19 @@ import { cn } from "../../../lib/cn";
 import type { ConsentWorkspace } from "../api/types";
 import { connectAppWording } from "../wording";
 
-/** The workspace the grant is for: named alone when there is one, a radio group when there are several. */
+/**
+ * The workspace the grant is for: named alone when there is one, a radio group when there are several, each saying
+ * whether it lets AI apps make changes when the app asked to.
+ */
 export function WorkspacePicker({
   workspaces,
   value,
+  showChanges,
   onChange,
 }: {
   workspaces: ConsentWorkspace[];
   value: string;
+  showChanges: boolean;
   onChange: (workspaceId: string) => void;
 }) {
   const radioKeys = useRadioGroupKeys(
@@ -59,7 +64,14 @@ export function WorkspacePicker({
                 )}
               />
               <WorkspaceMark name={option.name} />
-              <span className="min-w-0 flex-1 text-[13px] font-medium text-u-text">{option.name}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-medium text-u-text">{option.name}</span>
+                {showChanges && (
+                  <span className="block font-mono text-meta text-u-text3">
+                    {option.changesAllowed ? "AI changes allowed" : "AI changes off"}
+                  </span>
+                )}
+              </span>
             </button>
           );
         })}

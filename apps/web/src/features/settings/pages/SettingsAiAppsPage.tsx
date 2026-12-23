@@ -57,7 +57,7 @@ export function SettingsAiAppsPage() {
       <div className="mb-4 rounded-[10px] border border-u-border bg-u-raised px-3.5 py-3">
         <CopyableValue label="MCP server URL" value={mcpServerUrl()} />
         <span className="mt-1.5 block font-mono text-[11px]/[1.5] text-u-text3">
-          Add it as a connector in your AI app. It sends you to Uncava to sign in and choose what it may read.{" "}
+          Add it as a connector in your AI app. It sends you to Uncava to sign in and choose what it may read and change.{" "}
           <GuideLink>How to connect each app</GuideLink>
         </span>
       </div>

@@ -1118,3 +1118,10 @@ the turn's own.
 
 V290 widens the key scope CHECK to `meetings:read` and `meetings:write` (keys only): an executive's meetings, and
 booking, moving and cancelling a call from the caller's own calendar (`MeetingCapabilities`).
+
+V291 widens `app_lm_oauth_client`'s scope CHECK from V217's reads to every scope the consent screen draws: the reads
+of tasks, meetings, people, notes and documents, and the writes of positions, companies, executives, tasks, meetings,
+people and notes (no `documents:write`: no MCP tool files a document). A client on file holding V115's five reads is
+given the new list, so stepping up to a write is not refused as a scope it never registered for. A grant still holds
+only what its person ticks, and no write the deployment's or the workspace's switch refuses
+(`WorkspaceBoundConsentProvider`).

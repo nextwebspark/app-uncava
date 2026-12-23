@@ -31,7 +31,9 @@ public abstract class OAuthFlowSupport extends FlowTestSupport {
     protected static final String REDIRECT = "https://claude.ai/api/mcp/auth_callback";
     protected static final String CLIENT_STATE = "client-state-1";
     protected static final List<String> EVERY_SCOPE = List.of("projects:read", "companies:read", "candidates:read",
-            "candidates.contacts:read", "candidates.compensation:read", "candidates.demographics:read");
+            "candidates.contacts:read", "candidates.compensation:read", "candidates.demographics:read", "tasks:read",
+            "meetings:read", "people:read", "notes:read", "documents:read", "projects:write", "companies:write",
+            "candidates:write", "tasks:write", "meetings:write", "people:write", "notes:write");
 
     @Autowired protected OAuthClientJpaRepository clients;
     @Autowired protected McpServerIdentity identity;

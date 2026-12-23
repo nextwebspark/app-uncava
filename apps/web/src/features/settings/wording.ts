@@ -1120,7 +1120,7 @@ export const settingsWording = defineWording(
     "settingsAiAppsPage.claudeChatgptAndOtherAi": {
       kind: "description",
       area: "Settings AI apps page",
-      text: "Claude, ChatGPT and other AI apps that read Uncava over MCP. Each one asked you first, reads only what you ticked, and never changes anything.",
+      text: "Claude, ChatGPT and other AI apps that work in Uncava over MCP. Each one asked you first and reaches only what you ticked; it changes something only where you allowed it, and never removes anything.",
     },
     "settingsAiAppsPage.noAiAppsConnected": {
       kind: "empty-state",
@@ -1135,7 +1135,7 @@ export const settingsWording = defineWording(
     "settingsAiAppsPage.addTheMcpServerUrl": {
       kind: "description",
       area: "Settings AI apps page",
-      text: "Add the MCP server URL above as a connector in Claude or ChatGPT. The app sends you here to sign in and choose what it may read; whatever you allow is listed on this page.",
+      text: "Add the MCP server URL above as a connector in Claude or ChatGPT. The app sends you here to sign in and choose what it may read and change; whatever you allow is listed on this page.",
     },
     "settingsAiAppsPage.addTheMcpServerUrlAbove": {
       kind: "description",
@@ -1145,12 +1145,12 @@ export const settingsWording = defineWording(
     "settingsAiAppsPage.anAiAppReadsOnly": {
       kind: "description",
       area: "Settings AI apps page",
-      text: "An AI app reads only what its person can open today, in this workspace, and only what they ticked. It stops the moment they leave. As an admin you can see and disconnect every connection here.",
+      text: "An AI app reaches only what its person can open today, in this workspace, and only what they ticked; its changes are made as them. It stops the moment they leave. As an admin you can see and disconnect every connection here.",
     },
     "settingsAiAppsPage.anAiAppReadsOnlyWhat": {
       kind: "description",
       area: "Settings AI apps page",
-      text: "An AI app reads only what you can open today, in this workspace, and only what you ticked. It stops if you leave. An admin can see and disconnect every connection here.",
+      text: "An AI app reaches only what you can open today, in this workspace, and only what you ticked; its changes are made as you. It stops if you leave. An admin can see and disconnect every connection here.",
     },
     "settingsApiKeysPage.revokedToast": { kind: "toast", area: "Settings API keys page", text: "{name} revoked" },
     "settingsApiKeysPage.connectAnAtsABi": {

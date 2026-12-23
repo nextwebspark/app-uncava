@@ -3925,14 +3925,14 @@
       "page": "Connect an app",
       "area": "Consent outcomes",
       "kind": "description",
-      "text": "Uncava couldn't connect {clientName}, and it can read nothing. Start the connection again from the app."
+      "text": "Uncava couldn't connect {clientName}, and it can neither read nor change anything. Start the connection again from the app."
     },
     {
       "key": "connectApp.consentOutcomes.wasToldNoAndCan",
       "page": "Connect an app",
       "area": "Consent outcomes",
       "kind": "description",
-      "text": "{clientName} was told no and can read nothing. You can close this window."
+      "text": "{clientName} was told no and can neither read nor change anything. You can close this window."
     },
     {
       "key": "connectApp.consentOutcomes.youreSignedInAsA",
@@ -3977,11 +3977,151 @@
       "text": "Uncava couldn't complete the connection. Try again in a moment."
     },
     {
+      "key": "connectApp.consentRows.companies",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Each position's companies: in universe, shortlisted, declined."
+    },
+    {
+      "key": "connectApp.consentRows.companiesChange",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Can add companies from the market, edit them and move their stage."
+    },
+    {
+      "key": "connectApp.consentRows.compensation",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Their salary, bonus, allowances and incentives."
+    },
+    {
+      "key": "connectApp.consentRows.contactDetails",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Their emails and phone numbers."
+    },
+    {
+      "key": "connectApp.consentRows.demographics",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Local-national status too, as your team recorded them."
+    },
+    {
+      "key": "connectApp.consentRows.documents",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "CVs and other files on executives."
+    },
+    {
+      "key": "connectApp.consentRows.executives",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Profile, company and status on each position."
+    },
+    {
+      "key": "connectApp.consentRows.executivesChange",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Can add executives, edit them and change their status and stage."
+    },
+    {
+      "key": "connectApp.consentRows.meetings",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Calls with executives, and your free times."
+    },
+    {
+      "key": "connectApp.consentRows.meetingsChange",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Can book, move and cancel calls on your calendar. The executive gets the invite."
+    },
+    {
+      "key": "connectApp.consentRows.notes",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "What your team wrote on companies and executives."
+    },
+    {
+      "key": "connectApp.consentRows.notesChange",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Can add, revise and pin notes, as you."
+    },
+    {
+      "key": "connectApp.consentRows.positions",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Title, stage, type, dates and counts."
+    },
+    {
+      "key": "connectApp.consentRows.positionsChange",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Can open positions and set their target date."
+    },
+    {
+      "key": "connectApp.consentRows.talentPool",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "The tags your team puts on people."
+    },
+    {
+      "key": "connectApp.consentRows.talentPoolChange",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Can tag people, set their owner, mark them do not contact and add them to a position."
+    },
+    {
+      "key": "connectApp.consentRows.tasks",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "What is due on each executive, and for whom."
+    },
+    {
+      "key": "connectApp.consentRows.tasksChange",
+      "page": "Connect an app",
+      "area": "What it can read and change",
+      "kind": "help",
+      "text": "Can plan, edit, finish and cancel tasks, as you."
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.alsoAskedToMakeChanges",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "description",
+      "text": "{clientName} also asked to make changes. Changes from AI apps are off in {workspaceName}. An admin can allow them in Settings → API keys; connect again after that."
+    },
+    {
       "key": "connectApp.oAuthConsentPage.eitherWayYouGoBack",
       "page": "Connect an app",
       "area": "OAuth consent page",
       "kind": "description",
       "text": "Either way you go back to {redirectHost}."
+    },
+    {
+      "key": "connectApp.oAuthConsentPage.itChangesOnlyWhatYou",
+      "page": "Connect an app",
+      "area": "OAuth consent page",
+      "kind": "description",
+      "text": "It changes only what you ticked, as you, and never removes or deletes anything; each change shows in the record's history. It reaches only the positions you can open today, and loses them when you do. Disconnect it any time in Settings → Connected AI apps."
     },
     {
       "key": "connectApp.oAuthConsentPage.readOnlyItCantAdd",
@@ -11429,7 +11569,7 @@
       "page": "Settings",
       "area": "Settings AI apps page",
       "kind": "description",
-      "text": "Add the MCP server URL above as a connector in Claude or ChatGPT. The app sends you here to sign in and choose what it may read; whatever you allow is listed on this page."
+      "text": "Add the MCP server URL above as a connector in Claude or ChatGPT. The app sends you here to sign in and choose what it may read and change; whatever you allow is listed on this page."
     },
     {
       "key": "settings.settingsAiAppsPage.addTheMcpServerUrlAbove",
@@ -11443,21 +11583,21 @@
       "page": "Settings",
       "area": "Settings AI apps page",
       "kind": "description",
-      "text": "An AI app reads only what its person can open today, in this workspace, and only what they ticked. It stops the moment they leave. As an admin you can see and disconnect every connection here."
+      "text": "An AI app reaches only what its person can open today, in this workspace, and only what they ticked; its changes are made as them. It stops the moment they leave. As an admin you can see and disconnect every connection here."
     },
     {
       "key": "settings.settingsAiAppsPage.anAiAppReadsOnlyWhat",
       "page": "Settings",
       "area": "Settings AI apps page",
       "kind": "description",
-      "text": "An AI app reads only what you can open today, in this workspace, and only what you ticked. It stops if you leave. An admin can see and disconnect every connection here."
+      "text": "An AI app reaches only what you can open today, in this workspace, and only what you ticked; its changes are made as you. It stops if you leave. An admin can see and disconnect every connection here."
     },
     {
       "key": "settings.settingsAiAppsPage.claudeChatgptAndOtherAi",
       "page": "Settings",
       "area": "Settings AI apps page",
       "kind": "description",
-      "text": "Claude, ChatGPT and other AI apps that read Uncava over MCP. Each one asked you first, reads only what you ticked, and never changes anything."
+      "text": "Claude, ChatGPT and other AI apps that work in Uncava over MCP. Each one asked you first and reaches only what you ticked; it changes something only where you allowed it, and never removes anything."
     },
     {
       "key": "settings.settingsAiAppsPage.disconnectedToast",

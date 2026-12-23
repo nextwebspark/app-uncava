@@ -755,7 +755,7 @@ Drawn in `uncava-design` (#27), for approval before any screen is built:
 - Settings → Webhooks, admin only.
 - The assistant's confirm card for proposed changes, what was made and refused, and the handoff link.
 
-OAuth stays read-only, so the consent screen needs no new drawing.
+OAuth stayed read-only then, so the consent screen needed no new drawing (drawn later, increment 20).
 
 ### Increment 12 (built): links into Uncava for what a key or an agent may not do
 
@@ -878,12 +878,27 @@ OAuth stays read-only, so the consent screen needs no new drawing.
   - `projects.update`: the only field the position's own update takes is the target date, which is already
     `projects.set_target_date`. Title, client and stage live in the position brief.
 
+### Increment 20 (built): AI apps connected through OAuth make changes (uncava-design #43)
+
+- **The consent screen draws a Read and a Change box per subject.** Personal data and every change start unticked; a
+  ticked change ticks its read. No change is offered for documents, contacts, compensation or background, and
+  Meetings carries a "Sends invites" mark once its change is ticked.
+- **The server decides, not the screen.** `ApiKeyScope.oauthScopes()` now holds the writes MCP has tools for (V291
+  widens the client CHECK and the clients holding V115's reads). At consent, `WorkspaceBoundConsentProvider` takes every
+  write off unless `MCP_WRITES_ENABLED` is on and the workspace allows changes through AI apps; the framework's consent
+  customizer cannot, since the grant's scopes are fixed before it runs. A granted change brings its read when the token
+  is read (`McpCredentials`), as a key's does. With the deployment switch off, no write is advertised in
+  `scopes_supported` or asked for.
+- **Step-up covers writes.** A connection calling a write it was not granted is answered `403 insufficient_scope`
+  naming the scope, as a missing read is, except where the workspace takes no changes from AI apps: no consent would
+  grant it, so the tool answers why in a result instead of sending the client round a loop.
+- **Workspace off at consent.** The Change column is hidden and a note says an admin can allow changes in Settings →
+  API keys; the person connects again after that. The gate still reads the switch on every call.
+
 ### Next increments, in order
 
-1. **Screens.** Write scopes in Settings → API keys, the workspace switches, write scopes on the consent screen, and
-   OAuth writes with step-up. All need mockups first.
-2. **Notes.** Company and person notes need a decision first. Notes are documented as never leaving through the API
+1. **Notes.** Company and person notes need a decision first. Notes are documented as never leaving through the API
    today (`docs/public-api.md`), so a `notes:read` scope changes a promise customers were given. `notes:write` alone is
    the smaller step. Move scopes onto the catalog table at the same time.
-3. **The assistant's card** (with its mockup), its playbook and eval cases; then more capabilities on its surface.
-4. **Phases 2–6** as written in §7.
+2. **The assistant's card** (with its mockup), its playbook and eval cases; then more capabilities on its surface.
+3. **Phases 2–6** as written in §7.

@@ -139,7 +139,8 @@ class McpEndpointIntegrationTest extends McpFlowSupport {
             assertThat(metadata.get("resource").asText()).as(path).isEqualTo(identity.resourceUrl());
             assertThat(metadata.get("authorization_servers").toString()).isEqualTo("[\"" + identity.issuer() + "\"]");
             assertThat(metadata.get("scopes_supported").toString())
-                    .contains("projects:read", "candidates.contacts:read").doesNotContain("mcp:use");
+                    .contains("projects:read", "candidates.contacts:read", "candidates:write")
+                    .doesNotContain("mcp:use");
             assertThat(metadata.get("bearer_methods_supported").toString()).isEqualTo("[\"header\"]");
             assertThat(metadata.has("tls_client_certificate_bound_access_tokens")).isFalse();
         }

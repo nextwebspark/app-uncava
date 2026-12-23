@@ -1652,7 +1652,8 @@ are `@Capability` methods in `publicapi/capability`, each calling the service th
 routes (`PublicWritesController`) and the MCP write tools (`McpWriteTools`, `McpMeetingWriteTools` and the `Mcp*EditTools`) alike, and each behind `CapabilityGate`
 (`core/capability`): the deployment's switch for that door, the key's write scope (`candidates:write`,
 `companies:write`, a write bringing its read; a workspace key writes as its own service account, V251, and
-`Uncava-On-Behalf-Of` narrows it to a member), the workspace admin's own switch for keys and for
+`Uncava-On-Behalf-Of` narrows it to a member; an AI app's grant holds the writes its person ticked at consent, V291,
+never one the deployment or workspace refused then), the workspace admin's own switch for keys and for
 AI apps (`PUT /workspace/external-writes`, both off by default), then the owner's live `ProjectAction`. Each call is a
 `CAPABILITY_CALL` audit line; an executive answers an `ETag` of its version, a removal needs `If-Match`, and an add
 (`POST …/candidates`, `uncava_add_candidate`) runs once per `Idempotency-Key` (V253, `PublicIdempotency`). The
