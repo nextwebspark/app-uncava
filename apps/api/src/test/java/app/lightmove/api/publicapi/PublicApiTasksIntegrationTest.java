@@ -72,6 +72,8 @@ class PublicApiTasksIntegrationTest extends McpFlowSupport {
         String second = keyOf(firm.admin, "tasks:write");
         assertThat(expect(get(tasks), second, null, 200).get("tasks")).isEmpty();
         expect(delete(task), second, null, 204);
+        assertThat(expect(put(task), second, "{\"title\":\"Call the chair\"}", 409).get("code").asText())
+                .isEqualTo("TASK_CLOSED");
     }
 
     @Test

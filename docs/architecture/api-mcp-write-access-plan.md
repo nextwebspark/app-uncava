@@ -853,8 +853,8 @@ OAuth stays read-only, so the consent screen needs no new drawing.
 
 ### Increment 19 (built): changing what is already there
 
-- **Nine capabilities**, each over the service its screen uses, on REST and over MCP (`McpRecordEditTools`, behind
-  `MCP_WRITES_ENABLED`):
+- **Nine capabilities**, each over the service its screen uses, on REST and over MCP (`McpTaskEditTools`,
+  `McpNoteEditTools` and `McpPersonEditTools`, behind `MCP_WRITES_ENABLED`):
   - `tasks.update` and `tasks.cancel` (`tasks:write`): the drawer's edit and Cancel.
   - `companies.notes.revise`, `companies.notes.pin`, `candidates.notes.revise` and `candidates.notes.pin`
     (`notes:write`).

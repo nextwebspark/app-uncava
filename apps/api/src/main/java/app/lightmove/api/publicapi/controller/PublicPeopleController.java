@@ -2,7 +2,13 @@ package app.lightmove.api.publicapi.controller;
 
 import app.lightmove.api.core.security.apikey.ApiKeyPrincipal;
 import app.lightmove.api.publicapi.capability.CapabilityCallers;
+import app.lightmove.api.publicapi.capability.PeopleCapabilities;
+import app.lightmove.api.publicapi.dto.PublicDoNotContact;
+import app.lightmove.api.publicapi.dto.PublicPersonOwner;
+import app.lightmove.api.publicapi.dto.PublicPersonStanding;
+import app.lightmove.api.publicapi.dto.PublicPersonTags;
 import app.lightmove.api.publicapi.dto.PublicProblem;
+import app.lightmove.api.publicapi.dto.PublicTags;
 import app.lightmove.api.publicapi.service.PublicApiReadAudit;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -15,19 +21,13 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import app.lightmove.api.publicapi.capability.PeopleCapabilities;
-import app.lightmove.api.publicapi.dto.PublicDoNotContact;
-import app.lightmove.api.publicapi.dto.PublicPersonOwner;
-import app.lightmove.api.publicapi.dto.PublicPersonStanding;
-import app.lightmove.api.publicapi.dto.PublicPersonTags;
-import app.lightmove.api.publicapi.dto.PublicTags;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /** The talent pool's tags, owners and marks: thin over {@link PeopleCapabilities}, which holds every check. */
 @RestController
@@ -35,8 +35,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RequiredArgsConstructor
 @Tag(name = "People", description = "The workspace's talent pool: the people behind every position's executives")
 @ApiResponse(responseCode = "400", description = "A workspace key named no member to act for "
-        + "(API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or "
-        + "the body names a field this route does not take",
+        + "(API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff "
+        + "(PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
 @ApiResponse(responseCode = "401", description = "The key is missing, invalid, revoked or expired (API_KEY_INVALID)",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))

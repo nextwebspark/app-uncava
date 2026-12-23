@@ -47,8 +47,8 @@ import tools.jackson.databind.JsonNode;
 @ApiResponse(responseCode = "401", description = "The key is missing, invalid, revoked or expired (API_KEY_INVALID)",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
 @ApiResponse(responseCode = "403", description = "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does "
-        + "not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position "
-        + "(FORBIDDEN)",
+        + "not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position "
+        + "(FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
 @ApiResponse(responseCode = "404", description = "No such position, company or executive in the key's workspace "
         + "(NOT_FOUND)",
@@ -183,6 +183,8 @@ public class PublicNotesController {
                     + "and which meeting it records, are kept. A workspace key names who it writes as with "
                     + "`Uncava-On-Behalf-Of`.")
     @ApiResponse(responseCode = "200", description = "The note as it now reads")
+    @ApiResponse(responseCode = "409", description = "The note proves a consent answer (CONSENT_PROOF_LOCKED)",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
     @OnBehalfOfHeader
     public PublicNote reviseCandidateNote(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
                                           @Parameter(description = "The position's id") @PathVariable UUID projectId,

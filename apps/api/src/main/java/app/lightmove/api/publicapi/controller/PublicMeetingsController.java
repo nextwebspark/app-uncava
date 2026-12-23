@@ -57,9 +57,12 @@ import tools.jackson.databind.JsonNode;
 @ApiResponse(responseCode = "404", description = "No such position, executive or meeting in the key's workspace "
         + "(NOT_FOUND)",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
-@ApiResponse(responseCode = "409", description = "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no "
-        + "longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the "
-        + "call is no longer on the calendar (MEETING_GONE)",
+@ApiResponse(responseCode = "409", description = "No mailbox is connected, or it needs reconnecting "
+        + "(MAILBOX_UNAVAILABLE, MAILBOX_NOT_CONNECTED, MAILBOX_RECONNECT_NEEDED), nor is Zoom for a Zoom call "
+        + "(ZOOM_UNAVAILABLE, ZOOM_NOT_CONNECTED, ZOOM_RECONNECT_NEEDED), the time is no longer free "
+        + "(MEETING_SLOT_TAKEN), the executive is marked do not contact or their processing is restricted "
+        + "(MEETING_DO_NOT_CONTACT, PERSON_PROCESSING_RESTRICTED), or the call was not booked in Uncava, has begun or "
+        + "has left the calendar (MEETING_NOT_EDITABLE, MEETING_GONE)",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
 @ApiResponse(responseCode = "429", description = "Too many requests (RATE_LIMITED); wait for Retry-After seconds",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))

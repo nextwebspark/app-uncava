@@ -183,7 +183,7 @@ is refused.
 | `GET /projects/{projectId}/candidates/{candidateId}/tasks` | `tasks:read` | The executive's tasks: open ones soonest due first, then the latest done |
 | `POST /projects/{projectId}/candidates/{candidateId}/tasks` | `tasks:write` | `{ "title", "kind", "assigneeUserId", "dueAt", "detail"? }`: plans a task for someone on the position's team. Send `Idempotency-Key` |
 | `PUT /projects/{projectId}/tasks/{taskId}/status` | `tasks:write` | `{ "status": "done" \| "open" }`, by the task's own people or whoever manages the team. A workspace key sends `Uncava-On-Behalf-Of` |
-| `PUT /projects/{projectId}/tasks/{taskId}` | `tasks:write` | `{ "title"?, "kind"?, "assigneeUserId"?, "dueAt"?, "detail"? }`: changes each field sent and keeps the rest; an empty `detail` clears it, and at least one field is required. The same people, and the same header |
+| `PUT /projects/{projectId}/tasks/{taskId}` | `tasks:write` | `{ "title"?, "kind"?, "assigneeUserId"?, "dueAt"?, "detail"? }`: changes each field sent and keeps the rest; an empty `detail` clears it, and at least one field is required. A done or cancelled task is refused (`409 TASK_CLOSED`); mark a done one open first. The same people, and the same header |
 | `DELETE /projects/{projectId}/tasks/{taskId}` | `tasks:write` | Cancels the task; it stays in the executive's history and leaves the list. Twice changes nothing. The same people, and the same header |
 | `GET /projects/{projectId}/candidates/{candidateId}/documents` | `documents:read` | The executive's documents, each with its files |
 | `GET /projects/{projectId}/candidates/{candidateId}/documents/{documentId}/versions/{versionId}/content` | `documents:read` | One file, always as an attachment; each download is audited |

@@ -125,7 +125,7 @@
                 }
               }
             },
-            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take"
           },
           "401" : {
             "content" : {
@@ -223,7 +223,7 @@
                 }
               }
             },
-            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take"
           },
           "401" : {
             "content" : {
@@ -321,7 +321,7 @@
                 }
               }
             },
-            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take"
           },
           "401" : {
             "content" : {
@@ -418,7 +418,7 @@
                 }
               }
             },
-            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take"
           },
           "401" : {
             "content" : {
@@ -513,7 +513,7 @@
                 }
               }
             },
-            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired (VALIDATION_FAILED), an owner who is not staff (PERSON_OWNER_NOT_STAFF), or the body names a field this route does not take"
           },
           "401" : {
             "content" : {
@@ -1933,7 +1933,7 @@
                 }
               }
             },
-            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+            "description" : "No mailbox is connected, or it needs reconnecting (MAILBOX_UNAVAILABLE, MAILBOX_NOT_CONNECTED, MAILBOX_RECONNECT_NEEDED), nor is Zoom for a Zoom call (ZOOM_UNAVAILABLE, ZOOM_NOT_CONNECTED, ZOOM_RECONNECT_NEEDED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact or their processing is restricted (MEETING_DO_NOT_CONTACT, PERSON_PROCESSING_RESTRICTED), or the call was not booked in Uncava, has begun or has left the calendar (MEETING_NOT_EDITABLE, MEETING_GONE)"
           },
           "429" : {
             "content" : {
@@ -2072,7 +2072,7 @@
                 }
               }
             },
-            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+            "description" : "No mailbox is connected, or it needs reconnecting (MAILBOX_UNAVAILABLE, MAILBOX_NOT_CONNECTED, MAILBOX_RECONNECT_NEEDED), nor is Zoom for a Zoom call (ZOOM_UNAVAILABLE, ZOOM_NOT_CONNECTED, ZOOM_RECONNECT_NEEDED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact or their processing is restricted (MEETING_DO_NOT_CONTACT, PERSON_PROCESSING_RESTRICTED), or the call was not booked in Uncava, has begun or has left the calendar (MEETING_NOT_EDITABLE, MEETING_GONE)"
           },
           "429" : {
             "content" : {
@@ -2208,7 +2208,7 @@
                 }
               }
             },
-            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+            "description" : "No mailbox is connected, or it needs reconnecting (MAILBOX_UNAVAILABLE, MAILBOX_NOT_CONNECTED, MAILBOX_RECONNECT_NEEDED), nor is Zoom for a Zoom call (ZOOM_UNAVAILABLE, ZOOM_NOT_CONNECTED, ZOOM_RECONNECT_NEEDED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact or their processing is restricted (MEETING_DO_NOT_CONTACT, PERSON_PROCESSING_RESTRICTED), or the call was not booked in Uncava, has begun or has left the calendar (MEETING_NOT_EDITABLE, MEETING_GONE)"
           },
           "429" : {
             "content" : {
@@ -2327,7 +2327,7 @@
                 }
               }
             },
-            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+            "description" : "No mailbox is connected, or it needs reconnecting (MAILBOX_UNAVAILABLE, MAILBOX_NOT_CONNECTED, MAILBOX_RECONNECT_NEEDED), nor is Zoom for a Zoom call (ZOOM_UNAVAILABLE, ZOOM_NOT_CONNECTED, ZOOM_RECONNECT_NEEDED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact or their processing is restricted (MEETING_DO_NOT_CONTACT, PERSON_PROCESSING_RESTRICTED), or the call was not booked in Uncava, has begun or has left the calendar (MEETING_NOT_EDITABLE, MEETING_GONE)"
           },
           "429" : {
             "content" : {
@@ -2454,7 +2454,7 @@
                 }
               }
             },
-            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+            "description" : "No mailbox is connected, or it needs reconnecting (MAILBOX_UNAVAILABLE, MAILBOX_NOT_CONNECTED, MAILBOX_RECONNECT_NEEDED), nor is Zoom for a Zoom call (ZOOM_UNAVAILABLE, ZOOM_NOT_CONNECTED, ZOOM_RECONNECT_NEEDED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact or their processing is restricted (MEETING_DO_NOT_CONTACT, PERSON_PROCESSING_RESTRICTED), or the call was not booked in Uncava, has begun or has left the calendar (MEETING_NOT_EDITABLE, MEETING_GONE)"
           },
           "429" : {
             "content" : {
@@ -2543,7 +2543,7 @@
                 }
               }
             },
-            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)"
           },
           "404" : {
             "content" : {
@@ -2662,7 +2662,7 @@
                 }
               }
             },
-            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)"
           },
           "404" : {
             "content" : {
@@ -2778,7 +2778,7 @@
                 }
               }
             },
-            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)"
           },
           "404" : {
             "content" : {
@@ -2789,6 +2789,16 @@
               }
             },
             "description" : "No such position, company or executive in the key's workspace (NOT_FOUND)"
+          },
+          "409" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The note proves a consent answer (CONSENT_PROOF_LOCKED)"
           },
           "429" : {
             "content" : {
@@ -2894,7 +2904,7 @@
                 }
               }
             },
-            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)"
           },
           "404" : {
             "content" : {
@@ -3955,7 +3965,7 @@
                 }
               }
             },
-            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)"
           },
           "404" : {
             "content" : {
@@ -4074,7 +4084,7 @@
                 }
               }
             },
-            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)"
           },
           "404" : {
             "content" : {
@@ -4190,7 +4200,7 @@
                 }
               }
             },
-            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)"
           },
           "404" : {
             "content" : {
@@ -4306,7 +4316,7 @@
                 }
               }
             },
-            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the note is someone else's (COMPANY_NOTE_NOT_YOURS, PERSON_NOTE_NOT_YOURS)"
           },
           "404" : {
             "content" : {
@@ -4915,7 +4925,7 @@
         "tags" : [ "Tasks" ]
       },
       "put" : {
-        "description" : "Needs `tasks:write`. Each field sent is changed and each left out is kept; an empty detail clears it. A done or cancelled task is opened again first. The task's own people, or whoever manages the position's team, may change it; a new assignee is told, as on screen. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
+        "description" : "Needs `tasks:write`. Each field sent is changed and each left out is kept; an empty detail clears it. Mark a done task open before changing it; a cancelled one stays as it is (409 TASK_CLOSED). The task's own people, or whoever manages the position's team, may change it; a new assignee is told, as on screen. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
         "operationId" : "updateTask",
         "parameters" : [ {
           "description" : "The position's id",
@@ -5004,6 +5014,16 @@
               }
             },
             "description" : "No such position, executive or task in the key's workspace (NOT_FOUND)"
+          },
+          "409" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The task is done or cancelled (TASK_CLOSED)"
           },
           "429" : {
             "content" : {

@@ -3,11 +3,9 @@ package app.lightmove.api.publicapi.controller;
 import app.lightmove.api.core.security.apikey.ApiKeyPrincipal;
 import app.lightmove.api.publicapi.capability.CandidateCapabilities;
 import app.lightmove.api.publicapi.capability.CapabilityCallers;
-import app.lightmove.api.publicapi.dto.PublicPeopleToPosition;
-import app.lightmove.api.publicapi.dto.PublicPeopleAdded;
-import app.lightmove.api.publicapi.capability.PeopleCapabilities;
 import app.lightmove.api.publicapi.capability.CompanyCapabilities;
 import app.lightmove.api.publicapi.capability.IfMatch;
+import app.lightmove.api.publicapi.capability.PeopleCapabilities;
 import app.lightmove.api.publicapi.capability.ProjectCapabilities;
 import app.lightmove.api.publicapi.capability.Versioned;
 import app.lightmove.api.publicapi.dto.PublicCandidate;
@@ -15,6 +13,8 @@ import app.lightmove.api.publicapi.dto.PublicCompany;
 import app.lightmove.api.publicapi.dto.PublicNewCandidate;
 import app.lightmove.api.publicapi.dto.PublicNewCompanies;
 import app.lightmove.api.publicapi.dto.PublicNewProject;
+import app.lightmove.api.publicapi.dto.PublicPeopleAdded;
+import app.lightmove.api.publicapi.dto.PublicPeopleToPosition;
 import app.lightmove.api.publicapi.dto.PublicProblem;
 import app.lightmove.api.publicapi.dto.PublicProject;
 import app.lightmove.api.publicapi.dto.PublicStageChange;
@@ -269,6 +269,9 @@ public class PublicWritesController {
                     + "Adding the same people again adds nobody. A workspace key names who it acts for with "
                     + "`Uncava-On-Behalf-Of`.")
     @ApiResponse(responseCode = "200", description = "How many were added, and why any were not")
+    @ApiResponse(responseCode = "400", description = "A field is missing or out of range (VALIDATION_FAILED), or a "
+            + "workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED)",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
     @OnBehalfOfHeader
     public PublicPeopleAdded addToPosition(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
                                            @Parameter(description = "The position's id") @PathVariable UUID projectId,

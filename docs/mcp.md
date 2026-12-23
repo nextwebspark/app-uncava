@@ -202,8 +202,10 @@ schema, with the same JSON as text for clients that read only text.
   change. Make a key with `mcp:use` and the write scope instead. A personal key changes as you; a workspace key changes
   any position as its own service account, named after the key.
 - **A workspace key makes no person's change over MCP.** Opening a position, changing or cancelling a task,
-  adding, rewriting or pinning a note, putting people on a position and booking a call are a person's to do. Over REST a workspace key names the member with `Uncava-On-Behalf-Of`; MCP has
-  no such header, so these tools refuse a workspace key and say so. Use a personal key for them.
+  adding, rewriting or pinning a note, tagging people, giving them an owner, marking them do not contact, putting them on
+  a position, and booking, moving or cancelling a call are a person's to do. Over REST a workspace key names the member
+  with `Uncava-On-Behalf-Of`; MCP has no such header, so these tools refuse a workspace key and say so. Use a personal
+  key for them.
 - **The workspace decides.** An admin allows changes through AI apps apart from changes through API keys
   (`PUT /api/v1/workspace/external-writes`, `{"publicApi": false, "mcp": true}`). Both are off until then.
 - **Never more than you could do.** The change is checked against your access to the position on every call, as
@@ -214,8 +216,8 @@ schema, with the same JSON as text for clients that read only text.
 - **Marked as changes.** These tools are `readOnlyHint: false`, so a client that asks before a change asks before
   these. Those that replace a value (a status, a stage, a task, a note's text, an owner, the do not contact mark) are
   `destructiveHint: true` and `idempotentHint: true`: asking twice leaves the same result. Pinning and putting
-  people on a position change nothing a second time either, and take nothing away (`destructiveHint: false`). `uncava_add_candidate` only adds (`destructiveHint: false`), and is safe to retry only with its
-  `idempotency_key`.
+  people on a position change nothing a second time either, and take nothing away (`destructiveHint: false`).
+  `uncava_add_candidate` only adds (`destructiveHint: false`), and is safe to retry only with its `idempotency_key`.
 - **No removals.** Removing an executive needs a confirmation you give Uncava, never one the model can give itself,
   and that is not built yet. Use the public API's `DELETE`, which names the version it read.
 
