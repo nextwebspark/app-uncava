@@ -73,7 +73,11 @@ const renderPage = (tab: "texts" | "releases" = "texts", actions: PlatformAction
   );
 };
 
+const ARCHIVED = "Archive";
+const grid = () => within(screen.getByRole("table", { name: "Wording" }));
+
 beforeEach(() => {
+  localStorage.clear();
   vi.mocked(wordingApi.listEntries).mockResolvedValue({ liveVersion: 14, entries: [entry(), drafted] });
   vi.mocked(wordingApi.getHistory).mockResolvedValue([]);
   vi.mocked(wordingApi.listReleases).mockResolvedValue([
@@ -91,26 +95,128 @@ beforeEach(() => {
 });
 
 describe("WordingPage", () => {
-  it("lists every text with its status, and counts the unpublished drafts", async () => {
+  it("lists every text with its status, and counts the drafts to publish", async () => {
     renderPage();
 
-    expect(await screen.findByText("1 unpublished change")).toBeInTheDocument();
-    const table = screen.getByRole("table", { name: "Wording" });
-    expect(within(table).getByText("Positions")).toBeInTheDocument();
-    expect(within(table).getByText("Draft: No {units} here yet.")).toBeInTheDocument();
-    expect(within(table).getAllByText("Shipped").length).toBeGreaterThan(0);
+    expect(await screen.findByRole("button", { name: "Review and publish 1" })).toBeInTheDocument();
+    expect(grid().getByText("Positions")).toBeInTheDocument();
+    expect(grid().getByText("Draft: No {units} here yet.")).toBeInTheDocument();
+    expect(grid().getByText("Shipped")).toBeInTheDocument();
   });
 
-  it("filters to the drafts and by search", async () => {
+  it("filters by a column, and says what a search that finds nothing can't reword", async () => {
     const user = userEvent.setup();
     renderPage();
-    await screen.findByText("1 unpublished change");
+    await screen.findByRole("button", { name: "Review and publish 1" });
 
-    await user.click(screen.getByRole("radio", { name: "Drafts · 1" }));
-    expect(screen.queryByText("positions.archive.archivedToast")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("radio", { name: "All" }));
+    await user.click(screen.getByRole("button", { name: "Status column menu" }));
+    await user.click(await screen.findByRole("checkbox", { name: "Draft" }));
+    expect(grid().queryByText(ARCHIVED)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: "Draft" }));
     await user.type(screen.getByRole("searchbox", { name: "Search wording" }), "nothing like this");
-    expect(await screen.findByText(/No wording matches/)).toBeInTheDocument();
+    expect(await screen.findByText(/No text here says that\. Buttons, tabs/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Show all texts" }));
+    expect(grid().getByText(ARCHIVED)).toBeInTheDocument();
+  });
+
+  it("sorts by any column, and puts the best match first while searching", async () => {
+    const user = userEvent.setup();
+    const near = entry({ key: "a.near", page: "Assistant", placeholders: [], shippedText: "It stays archived in Reports", servedText: "It stays archived in Reports" });
+    vi.mocked(wordingApi.listEntries).mockResolvedValue({ liveVersion: 14, entries: [near, entry()] });
+    renderPage();
+    const pages = () => grid().getAllByRole("button", { name: /^Edit / }).map((button) => button.getAttribute("aria-label"));
+    await waitFor(() => expect(pages()).toEqual(["Edit Assistant, Archive", "Edit Positions, Archive"]));
+
+    await user.click(screen.getByRole("button", { name: "Page column menu" }));
+    await user.click(await screen.findByRole("button", { name: /Sort descending/ }));
+    expect(pages()).toEqual(["Edit Positions, Archive", "Edit Assistant, Archive"]);
+    await user.click(screen.getByRole("button", { name: "Page column menu" }));
+    await user.click(await screen.findByRole("button", { name: /Sort ascending/ }));
+
+    // Only the second says the phrase; the first merely holds its words, and its page sorts first.
+    await user.type(screen.getByRole("searchbox", { name: "Search wording" }), "archived. it stays");
+    expect(pages()).toEqual(["Edit Positions, Archive", "Edit Assistant, Archive"]);
+  });
+
+  it("finds a text pasted as a reader saw it, and opens it on Enter", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await screen.findByRole("button", { name: "Review and publish 1" });
+
+    await user.click(screen.getByRole("searchbox", { name: "Search wording" }));
+    await user.paste("VP Finance, EMEA archived. It stays in Reports.");
+    expect(grid().getByText(ARCHIVED)).toBeInTheDocument();
+    expect(grid().queryByText(/Draft:/)).not.toBeInTheDocument();
+    await user.keyboard("{Enter}");
+
+    expect(await screen.findByRole("dialog", { name: "Positions, Archive" })).toBeInTheDocument();
+  });
+
+  it("says when nothing says it, and offers the closest", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await screen.findByRole("button", { name: "Review and publish 1" });
+    await user.type(screen.getByRole("searchbox", { name: "Search wording" }), "archved");
+
+    expect(screen.getByText(/these are the closest/)).toBeInTheDocument();
+    expect(grid().getByText(ARCHIVED)).toBeInTheDocument();
+  });
+
+  it("says a filter is hiding the matches, and keeps the search when it is cleared", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await screen.findByRole("button", { name: "Review and publish 1" });
+    await user.click(screen.getByRole("button", { name: "Page column menu" }));
+    await user.click(await screen.findByRole("checkbox", { name: "Clients" }));
+    await user.type(screen.getByRole("searchbox", { name: "Search wording" }), "archived");
+
+    expect(screen.getByText("Nothing matches with these filters. Clearing them shows 1 text.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(grid().getByText(ARCHIVED)).toBeInTheDocument();
+    expect(screen.getByRole("searchbox", { name: "Search wording" })).toHaveValue("archived");
+  });
+
+  it("asks before dropping what was typed, and closes at once when nothing was", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(await screen.findByRole("button", { name: "Edit Positions, Archive" }));
+    await user.type(await screen.findByRole("textbox", { name: "Your wording" }), " Fine.");
+    await user.click(screen.getByRole("button", { name: "Close" }));
+
+    await user.click(await screen.findByRole("button", { name: "Keep editing" }));
+    expect(screen.getByRole("textbox", { name: "Your wording" })).toHaveValue("{name} archived. It stays in Reports. Fine.");
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    await user.click(await screen.findByRole("button", { name: "Discard" }));
+    expect(screen.queryByRole("textbox", { name: "Your wording" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Edit Positions, Archive" }));
+    await user.click(await screen.findByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("textbox", { name: "Your wording" })).not.toBeInTheDocument();
+  });
+
+  it("inserts a word in braces where the cursor stands", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(await screen.findByRole("button", { name: "Edit Positions, Archive" }));
+    const field = await screen.findByRole("textbox", { name: "Your wording" });
+    await user.clear(field);
+    await user.type(field, "Position is archived.", { initialSelectionStart: 0 });
+    await user.type(field, " ", { initialSelectionStart: 8, initialSelectionEnd: 9 });
+    await user.click(screen.getByRole("button", { name: "{name}" }));
+
+    expect(field).toHaveValue("Position {name} is archived.");
+    expect(field).toHaveFocus();
+  });
+
+  it("names the other places that say the same, and opens one", async () => {
+    const user = userEvent.setup();
+    const twin = entry({ key: "positions.drawer.archivedToast", area: "Position drawer" });
+    vi.mocked(wordingApi.listEntries).mockResolvedValue({ liveVersion: 14, entries: [entry(), twin] });
+    renderPage();
+    await user.click(await screen.findByRole("button", { name: "Edit Positions, Archive" }));
+    await user.click(await screen.findByRole("button", { name: "Positions › Position drawer" }));
+
+    expect(await screen.findByRole("dialog", { name: "Positions, Position drawer" })).toBeInTheDocument();
   });
 
   it("holds Save draft while a placeholder is missing, then saves the edit", async () => {
@@ -214,7 +320,7 @@ describe("WordingPage", () => {
     expect(await screen.findByText("Wording couldn't be read just now")).toBeInTheDocument();
     expect(screen.queryByText(/No wording matches/)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Try again" }));
-    expect(await screen.findByText("1 unpublished change")).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Review and publish 1" })).toBeInTheDocument();
   });
 
   it("shows the server's refusal under the field", async () => {
@@ -248,10 +354,11 @@ describe("WordingPage", () => {
       changes: [],
     });
     renderPage();
-    await user.click(await screen.findByRole("button", { name: "Review and publish" }));
+    await user.click(await screen.findByRole("button", { name: /^Review and publish/ }));
 
     const dialog = await screen.findByRole("dialog", { name: /Publish 1 change as release 15/ });
     const publish = within(dialog).getByRole("button", { name: "Publish release 15" });
+    await user.clear(within(dialog).getByRole("textbox", { name: "What this release changes" }));
     expect(publish).toBeDisabled();
     await user.type(within(dialog).getByRole("textbox", { name: "What this release changes" }), "Softer empty state");
     await user.click(publish);
@@ -259,11 +366,30 @@ describe("WordingPage", () => {
     await waitFor(() => expect(wordingApi.publish).toHaveBeenCalledWith("Softer empty state"));
   });
 
+  it("saves and goes straight to the review, the one change's note carried into the release", async () => {
+    const user = userEvent.setup();
+    const saved = entry({
+      draft: { text: "{name} is archived.", note: "Clearer", updatedBy: "Noor Rahman", updatedAt: "2026-12-05T10:00:00Z", outdated: false },
+    });
+    vi.mocked(wordingApi.listEntries).mockResolvedValueOnce({ liveVersion: 14, entries: [entry()] });
+    vi.mocked(wordingApi.listEntries).mockResolvedValue({ liveVersion: 14, entries: [saved] });
+    vi.mocked(wordingApi.saveDraft).mockResolvedValue(saved);
+    renderPage();
+    await user.click(await screen.findByRole("button", { name: "Edit Positions, Archive" }));
+    const field = await screen.findByRole("textbox", { name: "Your wording" });
+    await user.clear(field);
+    await user.type(field, "{{name} is archived.");
+    await user.click(screen.getByRole("button", { name: "Save and review" }));
+
+    const dialog = await screen.findByRole("dialog", { name: /Publish 1 change as release 15/ });
+    expect(within(dialog).getByRole("textbox", { name: "What this release changes" })).toHaveValue("Clearer");
+  });
+
   it("without the publish action, drafts are saved but nothing publishes or moves", async () => {
     renderPage("texts", ["WORDING_MANAGE"]);
 
     expect(await screen.findByText("You can save drafts, not publish them.")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Review and publish" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Review and publish/ })).not.toBeInTheDocument();
   });
 
   it("lists the releases with their changes, and rolls back with a reason", async () => {
