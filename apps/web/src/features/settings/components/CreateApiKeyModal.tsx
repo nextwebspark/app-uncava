@@ -13,6 +13,7 @@ import {
   MCP_SCOPE,
   readOf,
   readsSomething,
+  scopeNoteOf,
 } from "../lib/apiKeys";
 import { settingsWording } from "../wording";
 
@@ -150,14 +151,12 @@ export function CreateApiKeyModal({
 
 function ScopeCheckRow({
   scope,
-  note,
   personalData,
   writes,
   checked,
   onToggle,
 }: {
   scope: ApiKeyScope;
-  note: string;
   personalData: boolean;
   writes: boolean;
   checked: boolean;
@@ -193,7 +192,7 @@ function ScopeCheckRow({
             </span>
           )}
         </span>
-        <span className="mt-0.5 block font-mono text-[11px]/[1.5] text-u-text3">{note}</span>
+        <span className="mt-0.5 block font-mono text-[11px]/[1.5] text-u-text3">{scopeNoteOf(scope)}</span>
       </span>
     </button>
   );
