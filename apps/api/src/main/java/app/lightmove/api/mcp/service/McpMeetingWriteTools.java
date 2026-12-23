@@ -34,7 +34,7 @@ public class McpMeetingWriteTools {
     static final String CANCEL_MEETING = "uncava_cancel_meeting";
 
     private static final String NO_SUCH_EXECUTIVE = "No executive %s is on this position.";
-    private static final String NO_SUCH_MEETING = "No meeting %s is on this executive's calendar. Find it with "
+    private static final String NO_SUCH_MEETING = "This executive has no meeting %s. Find it with "
             + "uncava_list_meetings.";
 
     private final McpToolCalls calls;
@@ -92,12 +92,11 @@ public class McpMeetingWriteTools {
             @McpToolParam(description = "How long it now is, in minutes, 5 to 480") Integer minutes) {
         return calls.call(context, RESCHEDULE_MEETING, positionId, caller -> {
             authorizer.requireProjectRead(caller.reader(), positionId);
-            McpToolCalls.foundOr(() -> {
+            return McpToolCalls.foundOr(() -> {
                 meetings.reschedule(McpToolCalls.capabilityCallerOf(context), positionId, candidateId, meetingId,
                         new PublicMeetingMove(startsAt, minutes), null);
-                return meetingId;
+                return McpMeetingChange.moved(meetingId);
             }, NO_SUCH_MEETING.formatted(meetingId));
-            return McpMeetingChange.moved(meetingId);
         }, moved -> 1);
     }
 
@@ -114,11 +113,10 @@ public class McpMeetingWriteTools {
             @McpToolParam(description = "The meeting's id, from uncava_list_meetings") UUID meetingId) {
         return calls.call(context, CANCEL_MEETING, positionId, caller -> {
             authorizer.requireProjectRead(caller.reader(), positionId);
-            McpToolCalls.foundOr(() -> {
+            return McpToolCalls.foundOr(() -> {
                 meetings.cancel(McpToolCalls.capabilityCallerOf(context), positionId, candidateId, meetingId, null);
-                return meetingId;
+                return McpMeetingChange.cancelled(meetingId);
             }, NO_SUCH_MEETING.formatted(meetingId));
-            return McpMeetingChange.cancelled(meetingId);
         }, cancelled -> 1);
     }
 }

@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import app.lightmove.api.FixtureJdbc;
 import app.lightmove.api.IntegrationTest;
 import app.lightmove.api.mcp.McpFlowSupport;
+import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -127,6 +128,9 @@ class PublicApiFieldsAndTagsIntegrationTest extends McpFlowSupport {
         assertThat(resultOf(tool(key, "uncava_add_people_to_position", """
                 {"positionId":"%s","personIds":["%s"]}""".formatted(other, firm.personId))).get("added").asInt())
                 .isEqualTo(1);
+        assertThat(refusalOf(tool(key, "uncava_add_people_to_position", """
+                {"positionId":"%s","personIds":["%s"]}""".formatted(other, UUID.randomUUID()))))
+                .as("the person is what is missing, not the position").contains("One of these people");
         assertThat(resultOf(tool(key, "uncava_assign_person_owner", """
                 {"personId":"%s","ownerUserId":"%s"}""".formatted(firm.personId, firm.adminUserId)))
                 .get("ownerUserId").asText()).isEqualTo(firm.adminUserId);

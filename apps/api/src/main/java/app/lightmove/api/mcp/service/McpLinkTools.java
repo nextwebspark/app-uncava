@@ -25,9 +25,9 @@ public class McpLinkTools {
     @McpTool(name = LINK_TO_SCREEN, generateOutputSchema = true, title = "Link to a screen in Uncava",
             description = "When the person asks for something no tool here does - sending an email, booking a "
                     + "call when uncava_book_meeting is not offered or refuses, finding an email or phone, removing an "
-                    + "executive, enrolling executives in a sequence, importing a spreadsheet - get the link to the screen in Uncava where they do it, and give it "
-                    + "to them. Never say it is done. The link opens in their own signed-in Uncava, so it works "
-                    + "only for someone who may open the position.",
+                    + "executive, enrolling executives in a sequence, importing a spreadsheet - get the link to the "
+                    + "screen in Uncava where they do it, and give it to them. Never say it is done. The link opens in "
+                    + "their own signed-in Uncava, so it works only for someone who may open the position.",
             annotations = @McpTool.McpAnnotations(readOnlyHint = true, destructiveHint = false, idempotentHint = true,
                     openWorldHint = false))
     @McpToolScopes(ApiKeyScope.PROJECTS_READ)
