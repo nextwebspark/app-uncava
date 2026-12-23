@@ -87,6 +87,55 @@ class PublicApiFieldsAndTagsIntegrationTest extends McpFlowSupport {
     }
 
     @Test
+    @DisplayName("a person is given an owner or none, put on another position once, and marked do not contact")
+    void ownsAddsAndMarksPeople() throws Exception {
+        Firm firm = firm();
+        String key = keyOf(firm.admin, "people:write", "candidates:write");
+        String person = "/api/v1/public/people/" + firm.personId;
+
+        assertThat(expect(put(person + "/owner"), key, "{\"ownerUserId\":\"" + firm.adminUserId + "\"}", 200)
+                .get("ownerUserId").asText()).isEqualTo(firm.adminUserId);
+        assertThat(expect(put(person + "/owner"), key, "{\"ownerUserId\":null}", 200).get("ownerUserId").isNull())
+                .isTrue();
+
+        String other = project(firm.admin, "Head of Treasury");
+        String fromPeople = "/api/v1/public/projects/" + other + "/candidates/from-people";
+        String people = "{\"personIds\":[\"" + firm.personId + "\"]}";
+        assertThat(expect(post(fromPeople), key, people, 200).get("added").asInt()).isEqualTo(1);
+        JsonNode again = expect(post(fromPeople), key, people, 200);
+        assertThat(again.get("added").asInt()).as("adding again adds nobody").isZero();
+        assertThat(again.get("alreadyIn").asInt()).isEqualTo(1);
+
+        assertThat(expect(put(person + "/do-not-contact"), key, "{\"reason\":\"Asked not to be approached\"}", 200)
+                .get("doNotContact").asBoolean()).isTrue();
+
+        String workspaceKey = serviceKeyOf(firm.admin, "people:write", "candidates:write");
+        assertThat(expect(post(fromPeople), workspaceKey, people, 400).get("code").asText())
+                .isEqualTo("API_KEY_ON_BEHALF_OF_REQUIRED");
+        assertThat(expect(post(fromPeople), keyOf(firm.admin, "people:write"), people, 403).get("requiredScope")
+                .asText()).isEqualTo("candidates:write");
+    }
+
+    @Test
+    @DisplayName("an AI app puts a person on a position, gives them an owner and marks them do not contact")
+    void ownsAddsAndMarksOverMcp() throws Exception {
+        Firm firm = firm();
+        allowWrites(firm.admin, false, true);
+        String key = keyOf(firm.admin, "people:write", "candidates:write", "mcp:use");
+        String other = project(firm.admin, "Head of Treasury");
+
+        assertThat(resultOf(tool(key, "uncava_add_people_to_position", """
+                {"positionId":"%s","personIds":["%s"]}""".formatted(other, firm.personId))).get("added").asInt())
+                .isEqualTo(1);
+        assertThat(resultOf(tool(key, "uncava_assign_person_owner", """
+                {"personId":"%s","ownerUserId":"%s"}""".formatted(firm.personId, firm.adminUserId)))
+                .get("ownerUserId").asText()).isEqualTo(firm.adminUserId);
+        assertThat(resultOf(tool(key, "uncava_mark_do_not_contact", """
+                {"personId":"%s","reason":"Asked not to be approached"}""".formatted(firm.personId)))
+                .get("doNotContact").asBoolean()).isTrue();
+    }
+
+    @Test
     @DisplayName("an AI app reads the columns, sets a company's value and tags a person through the same capabilities")
     void overMcp() throws Exception {
         Firm firm = firm();

@@ -37,6 +37,7 @@ export const API_KEY_SCOPES: readonly ApiKeyScopeChoice[] = [
   read("documents:read", "The documents on each position's executives, CVs included, and their files.", true),
   read("notes:read", "The notes your team keeps on each position's companies and executives.", true),
   read("people:read", "The people in your talent pool and the tags on them.", true),
+  read("meetings:read", "The meetings with each position's executives, and the free times on your own calendar."),
   write("projects:write", "Opens positions and sets their target date. Ticks projects:read too."),
   write(
     "companies:write",
@@ -46,14 +47,21 @@ export const API_KEY_SCOPES: readonly ApiKeyScopeChoice[] = [
     "candidates:write",
     "Adds executives, sets their custom columns, changes their status and stage, and removes them. Ticks candidates:read too.",
   ),
-  write("tasks:write", "Plans tasks on executives and marks them done. Ticks tasks:read too."),
+  write("tasks:write", "Plans, changes and cancels tasks on executives, and marks them done. Ticks tasks:read too."),
   write("documents:write", "Files documents on executives. Ticks documents:read too.", true),
   write(
     "notes:write",
-    "Adds notes on companies and executives, as you; a workspace key names the member it writes as. Ticks notes:read too.",
+    "Adds, rewrites and pins notes on companies and executives, as you; a workspace key names the member it writes as. Ticks notes:read too.",
     true,
   ),
-  write("people:write", "Tags and untags people in your talent pool. Ticks people:read too."),
+  write(
+    "people:write",
+    "Tags people in your talent pool, gives them an owner and marks them do not contact; with candidates:write, puts them on a position. Ticks people:read too.",
+  ),
+  write(
+    "meetings:write",
+    "Books, moves and cancels calls from your own calendar; the executive receives the invite. Ticks meetings:read too.",
+  ),
   {
     scope: MCP_SCOPE,
     note: "Lets an AI agent use this key over MCP. Reads nothing by itself — tick what it may read too.",

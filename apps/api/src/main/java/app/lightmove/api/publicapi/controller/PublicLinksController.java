@@ -51,8 +51,8 @@ public class PublicLinksController {
 
     @GetMapping("/{projectId}/links")
     @Operation(operationId = "getLink", summary = "Get a link to do something in Uncava",
-            description = "Needs `projects:read`. For what the API does not do (sending an email, booking a call, "
-                    + "finding contact details, removing an executive over MCP, an import that enriches), the "
+            description = "Needs `projects:read`. For what the API does not do (sending an email, finding contact "
+                    + "details, removing an executive over MCP, an import that enriches), the "
                     + "address of the screen where a person does it. The link carries no token: whoever opens it "
                     + "signs in as themselves, and the screen's own permissions apply.")
     @ApiResponse(responseCode = "200", description = "The link")

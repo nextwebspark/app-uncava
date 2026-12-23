@@ -1,6 +1,7 @@
 package app.lightmove.api.publicapi;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -49,6 +50,28 @@ class PublicApiTasksIntegrationTest extends McpFlowSupport {
                 + "/status"), key, "{\"status\":\"done\"}", 200);
         assertThat(done.get("status").asText()).isEqualTo("done");
         assertThat(done.get("completedAt").isNull()).isFalse();
+    }
+
+    @Test
+    @DisplayName("a task changes only in what is sent, needs something sent, and once cancelled leaves the list")
+    void updatesAndCancels() throws Exception {
+        Firm firm = firm();
+        String key = keyOf(firm.admin, "tasks:write");
+        String tasks = "/api/v1/public/projects/" + firm.projectId + "/candidates/" + firm.candidateId + "/tasks";
+        String taskId = expect(post(tasks), key, newTask(firm.adminUserId), 201).get("id").asText();
+        String task = "/api/v1/public/projects/" + firm.projectId + "/tasks/" + taskId;
+
+        JsonNode changed = expect(put(task), key, "{\"title\":\"Email the chair\",\"kind\":\"email\"}", 200);
+        assertThat(changed.get("title").asText()).isEqualTo("Email the chair");
+        assertThat(changed.get("kind").asText()).isEqualTo("email");
+        assertThat(changed.get("assigneeUserId").asText()).as("what was not sent is kept")
+                .isEqualTo(firm.adminUserId);
+        assertThat(expect(put(task), key, "{}", 400).get("code").asText()).isEqualTo("VALIDATION_FAILED");
+
+        expect(delete(task), key, null, 204);
+        String second = keyOf(firm.admin, "tasks:write");
+        assertThat(expect(get(tasks), second, null, 200).get("tasks")).isEmpty();
+        expect(delete(task), second, null, 204);
     }
 
     @Test
@@ -103,6 +126,30 @@ class PublicApiTasksIntegrationTest extends McpFlowSupport {
         assertThat(resultOf(tool(key, "uncava_change_task_status", """
                 {"positionId":"%s","taskId":"%s","status":"done"}"""
                 .formatted(firm.projectId, planned.get("id").asText()))).get("status").asText()).isEqualTo("done");
+    }
+
+    @Test
+    @DisplayName("an AI app reschedules and cancels a task, and a workspace key is told to connect as a person")
+    void changesAndCancelsOverMcp() throws Exception {
+        Firm firm = firm();
+        allowWrites(firm.admin, false, true);
+        String key = keyOf(firm.admin, "tasks:write", "mcp:use");
+        String taskId = resultOf(tool(key, "uncava_create_task", """
+                {"positionId":"%s","candidateId":"%s","title":"Call about the board role","kind":"call",
+                 "assigneeUserId":"%s","dueAt":"%s"}"""
+                .formatted(firm.projectId, firm.candidateId, firm.adminUserId, tomorrow()))).get("id").asText();
+        String later = Instant.now().plus(3, ChronoUnit.DAYS).truncatedTo(ChronoUnit.SECONDS).toString();
+
+        assertThat(resultOf(tool(key, "uncava_update_task", """
+                {"positionId":"%s","taskId":"%s","dueAt":"%s"}""".formatted(firm.projectId, taskId, later)))
+                .get("dueAt").asText()).isEqualTo(later);
+        assertThat(resultOf(tool(key, "uncava_cancel_task", """
+                {"positionId":"%s","taskId":"%s"}""".formatted(firm.projectId, taskId))).get("status").asText())
+                .isEqualTo("cancelled");
+
+        String workspaceKey = serviceKeyOf(firm.admin, "tasks:write", "mcp:use");
+        assertThat(refusalOf(tool(workspaceKey, "uncava_cancel_task", """
+                {"positionId":"%s","taskId":"%s"}""".formatted(firm.projectId, taskId)))).contains("personal key");
     }
 
     private record Firm(String admin, String adminUserId, String projectId, String candidateId) {}

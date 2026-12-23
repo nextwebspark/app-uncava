@@ -67,6 +67,15 @@ public enum ApiKeyScope implements ApiValueEnum {
     /** Tags and untags the talent pool's people. Implies {@link #PEOPLE_READ}. */
     PEOPLE_WRITE("people:write"),
 
+    /** An executive's meetings on the team's calendars, and the free times on the caller's own calendar. */
+    MEETINGS_READ("meetings:read"),
+
+    /**
+     * Books, moves and cancels a call on the caller's own calendar: the executive receives the invite, so it reaches
+     * someone outside Uncava. A person's, never a workspace key's own. Implies {@link #MEETINGS_READ}.
+     */
+    MEETINGS_WRITE("meetings:write"),
+
     /**
      * Opens the MCP server to a key, opt-in, and reads nothing by itself. Never an OAuth scope: an MCP client's token is
      * for the MCP server already.
@@ -107,6 +116,7 @@ public enum ApiKeyScope implements ApiValueEnum {
             case DOCUMENTS_WRITE -> Optional.of(DOCUMENTS_READ);
             case NOTES_WRITE -> Optional.of(NOTES_READ);
             case PEOPLE_WRITE -> Optional.of(PEOPLE_READ);
+            case MEETINGS_WRITE -> Optional.of(MEETINGS_READ);
             default -> Optional.empty();
         };
     }

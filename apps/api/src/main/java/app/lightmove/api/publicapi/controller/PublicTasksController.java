@@ -7,6 +7,7 @@ import app.lightmove.api.publicapi.dto.PublicNewTask;
 import app.lightmove.api.publicapi.dto.PublicProblem;
 import app.lightmove.api.publicapi.service.PublicApiReadAudit;
 import app.lightmove.api.publicapi.dto.PublicTask;
+import app.lightmove.api.publicapi.dto.PublicTaskChange;
 import app.lightmove.api.publicapi.dto.PublicTaskStatusChange;
 import app.lightmove.api.publicapi.dto.PublicTasks;
 import app.lightmove.api.publicapi.service.PublicIdempotency;
@@ -21,6 +22,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -111,5 +114,36 @@ public class PublicTasksController {
                                    @RequestBody PublicTaskStatusChange change,
                                    HttpServletRequest request) {
         return tasks.changeStatus(callers.of(key, request), projectId, taskId, change, request);
+    }
+
+    @PutMapping(path = "/{projectId}/tasks/{taskId}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(operationId = "updateTask", summary = "Change a task's title, kind, assignee, due time or detail",
+            description = "Needs `tasks:write`. Each field sent is changed and each left out is kept; an empty "
+                    + "detail clears it. A done or cancelled task is opened again first. The task's own people, or "
+                    + "whoever manages the position's team, may change it; a new assignee is told, as on screen. A "
+                    + "workspace key names who it acts for with `Uncava-On-Behalf-Of`.")
+    @ApiResponse(responseCode = "200", description = "The task as it now stands")
+    @OnBehalfOfHeader
+    public PublicTask update(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                             @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                             @Parameter(description = "The task's id") @PathVariable UUID taskId,
+                             @RequestBody PublicTaskChange change,
+                             HttpServletRequest request) {
+        return tasks.update(callers.of(key, request), projectId, taskId, change, request);
+    }
+
+    @DeleteMapping("/{projectId}/tasks/{taskId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(operationId = "cancelTask", summary = "Cancel a task",
+            description = "Needs `tasks:write`. The task stays in the executive's history, marked cancelled; "
+                    + "cancelling one already cancelled changes nothing. A workspace key names who it acts for with "
+                    + "`Uncava-On-Behalf-Of`.")
+    @ApiResponse(responseCode = "204", description = "Cancelled")
+    @OnBehalfOfHeader
+    public void cancel(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                       @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                       @Parameter(description = "The task's id") @PathVariable UUID taskId,
+                       HttpServletRequest request) {
+        tasks.cancel(callers.of(key, request), projectId, taskId, request);
     }
 }

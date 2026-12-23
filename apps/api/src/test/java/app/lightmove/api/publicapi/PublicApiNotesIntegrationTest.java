@@ -17,6 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import tools.jackson.databind.JsonNode;
+import java.util.UUID;
 
 /**
  * Notes over the public API and MCP: read under notes:read beside the record's own read scope, added once per
@@ -112,6 +113,66 @@ class PublicApiNotesIntegrationTest extends McpFlowSupport {
                 {"positionId":"%s","candidateId":"%s"}""".formatted(firm.projectId, firm.candidateId)));
         assertThat(listed.get("notes")).hasSize(1);
         assertThat(listed.at("/notes/0/body").asText()).isEqualTo("Asked for the board pack.");
+    }
+
+    @Test
+    @DisplayName("a note is rewritten as plain text, its kind kept unless named, and pinned or unpinned")
+    void revisesAndPins() throws Exception {
+        Firm firm = firm();
+        String key = keyOf(firm.admin, "notes:write", "companies:read", "candidates:read");
+        String companyNotes = "/api/v1/public/projects/" + firm.projectId + "/companies/" + firm.companyId + "/notes";
+        String noteId = expect(post(companyNotes), key, "{\"body\":\"Board approved.\",\"kind\":\"call\"}", 201)
+                .get("id").asText();
+
+        JsonNode revised = expect(put(companyNotes + "/" + noteId), key,
+                "{\"body\":\"Board approved the **CFO** search.\"}", 200);
+        assertThat(revised.get("body").asText()).isEqualTo("Board approved the **CFO** search.");
+        assertThat(revised.get("kind").asText()).as("kept when not named").isEqualTo("call");
+        assertThat(revised.get("format").asText()).isEqualTo("plain");
+        assertThat(expect(put(companyNotes + "/" + noteId + "/pin"), key, "{\"pinned\":true}", 200)
+                .get("pinned").asBoolean()).isTrue();
+
+        String executiveNotes = "/api/v1/public/projects/" + firm.projectId + "/candidates/" + firm.candidateId
+                + "/notes";
+        String second = keyOf(firm.admin, "notes:write", "candidates:read");
+        String executiveNoteId = expect(post(executiveNotes), second, "{\"body\":\"Prefers Riyadh.\"}", 201)
+                .get("id").asText();
+        JsonNode rewritten = expect(put(executiveNotes + "/" + executiveNoteId), second,
+                "{\"body\":\"Prefers Jeddah.\",\"kind\":\"meeting\"}", 200);
+        assertThat(rewritten.get("body").asText()).isEqualTo("Prefers Jeddah.");
+        assertThat(rewritten.get("kind").asText()).isEqualTo("meeting");
+        assertThat(expect(put(executiveNotes + "/" + executiveNoteId + "/pin"), second, "{\"pinned\":false}", 200)
+                .get("pinned").asBoolean()).isFalse();
+        assertThat(expect(put(executiveNotes + "/" + executiveNoteId), second, "{\"body\":\" \"}", 400)
+                .get("code").asText()).isEqualTo("VALIDATION_FAILED");
+    }
+
+    @Test
+    @DisplayName("an AI app rewrites and pins a note, and a workspace key is told to connect as a person")
+    void revisesOverMcp() throws Exception {
+        Firm firm = firm();
+        allowWrites(firm.admin, false, true);
+        String key = keyOf(firm.admin, "notes:write", "candidates:read", "mcp:use");
+        String noteId = resultOf(tool(key, "uncava_add_executive_note", """
+                {"positionId":"%s","candidateId":"%s","body":"Asked for the board pack."}"""
+                .formatted(firm.projectId, firm.candidateId))).get("id").asText();
+
+        assertThat(resultOf(tool(key, "uncava_revise_executive_note", """
+                {"positionId":"%s","candidateId":"%s","noteId":"%s","body":"Asked for the board pack and the audit."}"""
+                .formatted(firm.projectId, firm.candidateId, noteId))).get("body").asText())
+                .isEqualTo("Asked for the board pack and the audit.");
+        assertThat(resultOf(tool(key, "uncava_pin_executive_note", """
+                {"positionId":"%s","candidateId":"%s","noteId":"%s","pinned":true}"""
+                .formatted(firm.projectId, firm.candidateId, noteId))).get("pinned").asBoolean()).isTrue();
+        assertThat(refusalOf(tool(key, "uncava_pin_executive_note", """
+                {"positionId":"%s","candidateId":"%s","noteId":"%s","pinned":true}"""
+                .formatted(firm.projectId, firm.candidateId, UUID.randomUUID()))))
+                .contains("uncava_list_executive_notes");
+
+        String workspaceKey = serviceKeyOf(firm.admin, "notes:write", "candidates:read", "mcp:use");
+        assertThat(refusalOf(tool(workspaceKey, "uncava_revise_executive_note", """
+                {"positionId":"%s","candidateId":"%s","noteId":"%s","body":"Overwritten."}"""
+                .formatted(firm.projectId, firm.candidateId, noteId)))).contains("personal key");
     }
 
     private record Firm(String admin, String adminUserId, String projectId, String companyId, String candidateId) {}

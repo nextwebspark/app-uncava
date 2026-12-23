@@ -19,19 +19,24 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import app.lightmove.api.publicapi.capability.PeopleCapabilities;
+import app.lightmove.api.publicapi.dto.PublicDoNotContact;
+import app.lightmove.api.publicapi.dto.PublicPersonOwner;
+import app.lightmove.api.publicapi.dto.PublicPersonStanding;
 import app.lightmove.api.publicapi.dto.PublicPersonTags;
 import app.lightmove.api.publicapi.dto.PublicTags;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
-/** The talent pool's tags: thin over {@link PeopleCapabilities}, which holds every check. */
+/** The talent pool's tags, owners and marks: thin over {@link PeopleCapabilities}, which holds every check. */
 @RestController
 @RequestMapping(path = "/api/v1/public/people", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @Tag(name = "People", description = "The workspace's talent pool: the people behind every position's executives")
 @ApiResponse(responseCode = "400", description = "A workspace key named no member to act for "
-        + "(API_KEY_ON_BEHALF_OF_REQUIRED), or a tag that is retired (VALIDATION_FAILED)",
+        + "(API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or "
+        + "the body names a field this route does not take",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
 @ApiResponse(responseCode = "401", description = "The key is missing, invalid, revoked or expired (API_KEY_INVALID)",
         content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
@@ -85,5 +90,32 @@ public class PublicPeopleController {
                                   @Parameter(description = "The tag's id") @PathVariable UUID tagId,
                                   HttpServletRequest request) {
         return people.untag(callers.of(key, request), personId, tagId, request);
+    }
+
+    @PutMapping(path = "/{personId}/owner", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(operationId = "assignPersonOwner", summary = "Give a person an owner",
+            description = "Needs `people:write`. The owner is a staff member of the workspace; `null` leaves the "
+                    + "person unowned.")
+    @ApiResponse(responseCode = "200", description = "The person's standing now")
+    @OnBehalfOfHeader
+    public PublicPersonStanding assignOwner(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                                            @Parameter(description = "The person's id") @PathVariable UUID personId,
+                                            @RequestBody PublicPersonOwner owner,
+                                            HttpServletRequest request) {
+        return people.assignOwner(callers.of(key, request), personId, owner, request);
+    }
+
+    @PutMapping(path = "/{personId}/do-not-contact", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(operationId = "markDoNotContact", summary = "Mark a person do not contact",
+            description = "Needs `people:write`. Nobody in the workspace may then approach them, on any position. "
+                    + "The mark is set here and never cleared: clearing it reopens contact, so it is done on screen.")
+    @ApiResponse(responseCode = "200", description = "The person's standing now")
+    @OnBehalfOfHeader
+    public PublicPersonStanding markDoNotContact(
+            @Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+            @Parameter(description = "The person's id") @PathVariable UUID personId,
+            @RequestBody PublicDoNotContact mark,
+            HttpServletRequest request) {
+        return people.markDoNotContact(callers.of(key, request), personId, mark, request);
     }
 }

@@ -43,6 +43,9 @@
     "description" : "Positions: the search and mapping mandates",
     "name" : "Projects"
   }, {
+    "description" : "Calls with a position's executives, booked from your own calendar",
+    "name" : "Meetings"
+  }, {
     "description" : "A position's own columns, and setting their values",
     "name" : "Columns"
   }, {
@@ -122,7 +125,7 @@
                 }
               }
             },
-            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), or a tag that is retired (VALIDATION_FAILED)"
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
           },
           "401" : {
             "content" : {
@@ -166,6 +169,202 @@
           }
         },
         "summary" : "List the workspace's tags",
+        "tags" : [ "People" ]
+      }
+    },
+    "/api/v1/public/people/{personId}/do-not-contact" : {
+      "put" : {
+        "description" : "Needs `people:write`. Nobody in the workspace may then approach them, on any position. The mark is set here and never cleared: clearing it reopens contact, so it is done on screen.",
+        "operationId" : "markDoNotContact",
+        "parameters" : [ {
+          "description" : "The person's id",
+          "in" : "path",
+          "name" : "personId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DoNotContact"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PersonStanding"
+                }
+              }
+            },
+            "description" : "The person's standing now"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such person or tag in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Mark a person do not contact",
+        "tags" : [ "People" ]
+      }
+    },
+    "/api/v1/public/people/{personId}/owner" : {
+      "put" : {
+        "description" : "Needs `people:write`. The owner is a staff member of the workspace; `null` leaves the person unowned.",
+        "operationId" : "assignPersonOwner",
+        "parameters" : [ {
+          "description" : "The person's id",
+          "in" : "path",
+          "name" : "personId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PersonOwner"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PersonStanding"
+                }
+              }
+            },
+            "description" : "The person's standing now"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not manage the talent pool (FORBIDDEN)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such person or tag in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Give a person an owner",
         "tags" : [ "People" ]
       }
     },
@@ -219,7 +418,7 @@
                 }
               }
             },
-            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), or a tag that is retired (VALIDATION_FAILED)"
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
           },
           "401" : {
             "content" : {
@@ -314,7 +513,7 @@
                 }
               }
             },
-            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), or a tag that is retired (VALIDATION_FAILED)"
+            "description" : "A workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED), a tag that is retired or an owner who is not staff (VALIDATION_FAILED), or the body names a field this route does not take"
           },
           "401" : {
             "content" : {
@@ -908,6 +1107,104 @@
           }
         },
         "summary" : "Add an executive to a position",
+        "tags" : [ "Candidates" ]
+      }
+    },
+    "/api/v1/public/projects/{projectId}/candidates/from-people" : {
+      "post" : {
+        "description" : "Needs `people:write` and `candidates:write`, and someone who may both manage the talent pool and work the position. Each becomes one of its executives; those already on it are kept as they are, and the workspace's suppression list and restricted processing leave some out. Adding the same people again adds nobody. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
+        "operationId" : "addPeopleToPosition",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PeopleToPosition"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PeopleAdded"
+                }
+              }
+            },
+            "description" : "How many were added, and why any were not"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing, out of range or not one of its values (VALIDATION_FAILED), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the write scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the key's owner may not change this position (FORBIDDEN)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position or record in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Put people of the talent pool on a position",
         "tags" : [ "Candidates" ]
       }
     },
@@ -1554,6 +1851,636 @@
         "tags" : [ "Columns" ]
       }
     },
+    "/api/v1/public/projects/{projectId}/candidates/{candidateId}/meetings" : {
+      "get" : {
+        "description" : "Needs `meetings:read`. The meetings on the team's calendars with this executive: the coming ones soonest first, then the latest past ones. Never the attendees' addresses.",
+        "operationId" : "listMeetings",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The executive's id within the position",
+          "in" : "path",
+          "name" : "candidateId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Meetings"
+                }
+              }
+            },
+            "description" : "The executive's meetings"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing or out of range (VALIDATION_FAILED), the address is not on file for the executive (OUTREACH_ADDRESS_NOT_ON_FILE), the time cannot be booked (MEETING_SLOT_INVALID), or a workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the call is on someone else's calendar (MEETING_NOT_YOURS)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, executive or meeting in the key's workspace (NOT_FOUND)"
+          },
+          "409" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          },
+          "502" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The calendar could not be read or would not take the change (MEETING_CALENDAR_UNAVAILABLE, MEETING_BOOK_FAILED, MEETING_BOOK_UNCONFIRMED, MEETING_UPDATE_FAILED). After MEETING_BOOK_UNCONFIRMED the invite may have gone: check the calendar before booking again"
+          }
+        },
+        "summary" : "List an executive's meetings",
+        "tags" : [ "Meetings" ]
+      },
+      "post" : {
+        "description" : "Needs `meetings:write`. Sends the invite from your own calendar to an address on file for the executive, as Book a call does, and moves them to Engaged. Send an `Idempotency-Key` so a retry sends no second invite. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
+        "operationId" : "bookMeeting",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The executive's id within the position",
+          "in" : "path",
+          "name" : "candidateId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "1 to 255 printable characters naming this booking, such as a UUID",
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NewMeeting"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/JsonNode"
+                }
+              }
+            },
+            "description" : "The call as booked",
+            "headers" : {
+              "Idempotent-Replayed" : {
+                "description" : "true when answered from an earlier request's key",
+                "style" : "simple"
+              }
+            }
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing or out of range (VALIDATION_FAILED), the address is not on file for the executive (OUTREACH_ADDRESS_NOT_ON_FILE), the time cannot be booked (MEETING_SLOT_INVALID), or a workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the call is on someone else's calendar (MEETING_NOT_YOURS)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, executive or meeting in the key's workspace (NOT_FOUND)"
+          },
+          "409" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          },
+          "502" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The calendar could not be read or would not take the change (MEETING_CALENDAR_UNAVAILABLE, MEETING_BOOK_FAILED, MEETING_BOOK_UNCONFIRMED, MEETING_UPDATE_FAILED). After MEETING_BOOK_UNCONFIRMED the invite may have gone: check the calendar before booking again"
+          }
+        },
+        "summary" : "Book a call with an executive",
+        "tags" : [ "Meetings" ]
+      }
+    },
+    "/api/v1/public/projects/{projectId}/candidates/{candidateId}/meetings/slots" : {
+      "get" : {
+        "description" : "Needs `meetings:read`. The free stretches inside your working hours, read from your own connected calendar, over 1 to 7 days. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
+        "operationId" : "findMeetingSlots",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The executive's id within the position",
+          "in" : "path",
+          "name" : "candidateId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The first day, as YYYY-MM-DD; today when absent",
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "description" : "How many days, 1 to 7",
+          "in" : "query",
+          "name" : "days",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 7
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MeetingSlots"
+                }
+              }
+            },
+            "description" : "The free times"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing or out of range (VALIDATION_FAILED), the address is not on file for the executive (OUTREACH_ADDRESS_NOT_ON_FILE), the time cannot be booked (MEETING_SLOT_INVALID), or a workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the call is on someone else's calendar (MEETING_NOT_YOURS)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, executive or meeting in the key's workspace (NOT_FOUND)"
+          },
+          "409" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          },
+          "502" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The calendar could not be read or would not take the change (MEETING_CALENDAR_UNAVAILABLE, MEETING_BOOK_FAILED, MEETING_BOOK_UNCONFIRMED, MEETING_UPDATE_FAILED). After MEETING_BOOK_UNCONFIRMED the invite may have gone: check the calendar before booking again"
+          }
+        },
+        "summary" : "Find free times on your calendar",
+        "tags" : [ "Meetings" ]
+      }
+    },
+    "/api/v1/public/projects/{projectId}/candidates/{candidateId}/meetings/{meetingId}" : {
+      "delete" : {
+        "description" : "Needs `meetings:write`. Only a call booked in Uncava, on your own calendar; the executive is told it is cancelled.",
+        "operationId" : "cancelMeeting",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The executive's id within the position",
+          "in" : "path",
+          "name" : "candidateId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The meeting's id",
+          "in" : "path",
+          "name" : "meetingId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "The call was cancelled"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing or out of range (VALIDATION_FAILED), the address is not on file for the executive (OUTREACH_ADDRESS_NOT_ON_FILE), the time cannot be booked (MEETING_SLOT_INVALID), or a workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the call is on someone else's calendar (MEETING_NOT_YOURS)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, executive or meeting in the key's workspace (NOT_FOUND)"
+          },
+          "409" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          },
+          "502" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The calendar could not be read or would not take the change (MEETING_CALENDAR_UNAVAILABLE, MEETING_BOOK_FAILED, MEETING_BOOK_UNCONFIRMED, MEETING_UPDATE_FAILED). After MEETING_BOOK_UNCONFIRMED the invite may have gone: check the calendar before booking again"
+          }
+        },
+        "summary" : "Cancel a booked call",
+        "tags" : [ "Meetings" ]
+      },
+      "put" : {
+        "description" : "Needs `meetings:write`. Only a call booked in Uncava, on your own calendar; the executive receives the updated invite.",
+        "operationId" : "rescheduleMeeting",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The executive's id within the position",
+          "in" : "path",
+          "name" : "candidateId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The meeting's id",
+          "in" : "path",
+          "name" : "meetingId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MeetingMove"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "The call was moved"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing or out of range (VALIDATION_FAILED), the address is not on file for the executive (OUTREACH_ADDRESS_NOT_ON_FILE), the time cannot be booked (MEETING_SLOT_INVALID), or a workspace key named no member to act for (API_KEY_ON_BEHALF_OF_REQUIRED)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), the caller may not work the position (FORBIDDEN), or the call is on someone else's calendar (MEETING_NOT_YOURS)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, executive or meeting in the key's workspace (NOT_FOUND)"
+          },
+          "409" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No mailbox is connected (MAILBOX_NOT_CONNECTED), the time is no longer free (MEETING_SLOT_TAKEN), the executive is marked do not contact (MEETING_DO_NOT_CONTACT), or the call is no longer on the calendar (MEETING_GONE)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          },
+          "502" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The calendar could not be read or would not take the change (MEETING_CALENDAR_UNAVAILABLE, MEETING_BOOK_FAILED, MEETING_BOOK_UNCONFIRMED, MEETING_UPDATE_FAILED). After MEETING_BOOK_UNCONFIRMED the invite may have gone: check the calendar before booking again"
+          }
+        },
+        "summary" : "Move a booked call",
+        "tags" : [ "Meetings" ]
+      }
+    },
     "/api/v1/public/projects/{projectId}/candidates/{candidateId}/notes" : {
       "get" : {
         "description" : "Needs `notes:read` and `candidates:read`. The notes about them on this position and on every position, pinned first, then newest first.",
@@ -1759,6 +2686,238 @@
           }
         },
         "summary" : "Add a note on an executive",
+        "tags" : [ "Notes" ]
+      }
+    },
+    "/api/v1/public/projects/{projectId}/candidates/{candidateId}/notes/{noteId}" : {
+      "put" : {
+        "description" : "Needs `notes:write`. Its author may rewrite it, or whoever may change anyone's notes. The new text replaces the old, as plain text; its kind is kept unless named, and when it happened, and which meeting it records, are kept. A workspace key names who it writes as with `Uncava-On-Behalf-Of`.",
+        "operationId" : "reviseCandidateNote",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The executive's id within the position",
+          "in" : "path",
+          "name" : "candidateId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The note's id",
+          "in" : "path",
+          "name" : "noteId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NoteRevision"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Note"
+                }
+              }
+            },
+            "description" : "The note as it now reads"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, company or executive in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Rewrite a note on an executive",
+        "tags" : [ "Notes" ]
+      }
+    },
+    "/api/v1/public/projects/{projectId}/candidates/{candidateId}/notes/{noteId}/pin" : {
+      "put" : {
+        "description" : "Needs `notes:write`. A pinned note leads the person's notes. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
+        "operationId" : "pinCandidateNote",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The executive's id within the position",
+          "in" : "path",
+          "name" : "candidateId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The note's id",
+          "in" : "path",
+          "name" : "noteId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NotePin"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Note"
+                }
+              }
+            },
+            "description" : "The note as it now stands"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, company or executive in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Pin or unpin a note on an executive",
         "tags" : [ "Notes" ]
       }
     },
@@ -2942,6 +4101,238 @@
         "tags" : [ "Notes" ]
       }
     },
+    "/api/v1/public/projects/{projectId}/companies/{companyId}/notes/{noteId}" : {
+      "put" : {
+        "description" : "Needs `notes:write`. Its author may rewrite it, or whoever may change anyone's notes. The new text replaces the old, as plain text; the kind is kept unless named. A workspace key names who it writes as with `Uncava-On-Behalf-Of`.",
+        "operationId" : "reviseCompanyNote",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The company's id within the position",
+          "in" : "path",
+          "name" : "companyId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The note's id",
+          "in" : "path",
+          "name" : "noteId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NoteRevision"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Note"
+                }
+              }
+            },
+            "description" : "The note as it now reads"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, company or executive in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Rewrite a note on a company",
+        "tags" : [ "Notes" ]
+      }
+    },
+    "/api/v1/public/projects/{projectId}/companies/{companyId}/notes/{noteId}/pin" : {
+      "put" : {
+        "description" : "Needs `notes:write`. A pinned note leads the company's notes for everyone on the position. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
+        "operationId" : "pinCompanyNote",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The company's id within the position",
+          "in" : "path",
+          "name" : "companyId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The note's id",
+          "in" : "path",
+          "name" : "noteId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NotePin"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Note"
+                }
+              }
+            },
+            "description" : "The note as it now stands"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing, too long or not one of its values (VALIDATION_FAILED), a workspace key named no member to write as (API_KEY_ON_BEHALF_OF_REQUIRED), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks a scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position (FORBIDDEN)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, company or executive in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Pin or unpin a note on a company",
+        "tags" : [ "Notes" ]
+      }
+    },
     "/api/v1/public/projects/{projectId}/companies/{companyId}/stage" : {
       "put" : {
         "description" : "Needs `companies:write`. The executives still at the company's old stage move with it, as a drag on the Companies board does; anyone moved on their own stays put.",
@@ -3051,7 +4442,7 @@
     },
     "/api/v1/public/projects/{projectId}/links" : {
       "get" : {
-        "description" : "Needs `projects:read`. For what the API does not do (sending an email, booking a call, finding contact details, removing an executive over MCP, an import that enriches), the address of the screen where a person does it. The link carries no token: whoever opens it signs in as themselves, and the screen's own permissions apply.",
+        "description" : "Needs `projects:read`. For what the API does not do (sending an email, finding contact details, removing an executive over MCP, an import that enriches), the address of the screen where a person does it. The link carries no token: whoever opens it signs in as themselves, and the screen's own permissions apply.",
         "operationId" : "getLink",
         "parameters" : [ {
           "description" : "The position's id",
@@ -3434,6 +4825,201 @@
         "tags" : [ "Projects" ]
       }
     },
+    "/api/v1/public/projects/{projectId}/tasks/{taskId}" : {
+      "delete" : {
+        "description" : "Needs `tasks:write`. The task stays in the executive's history, marked cancelled; cancelling one already cancelled changes nothing. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
+        "operationId" : "cancelTask",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The task's id",
+          "in" : "path",
+          "name" : "taskId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Cancelled"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing, out of range or not one of its values (VALIDATION_FAILED), the assignee is not on the position's team (TASK_ASSIGNEE_NOT_ON_TEAM), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position or change the task (FORBIDDEN, TASK_NOT_YOURS)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, executive or task in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Cancel a task",
+        "tags" : [ "Tasks" ]
+      },
+      "put" : {
+        "description" : "Needs `tasks:write`. Each field sent is changed and each left out is kept; an empty detail clears it. A done or cancelled task is opened again first. The task's own people, or whoever manages the position's team, may change it; a new assignee is told, as on screen. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
+        "operationId" : "updateTask",
+        "parameters" : [ {
+          "description" : "The position's id",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "The task's id",
+          "in" : "path",
+          "name" : "taskId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "description" : "A workspace key only: the user id of an active staff member this change is made for. It is checked against their own access and recorded as theirs; it never widens the key's. Required where the change is a person's: opening a position, changing a task, a note, the talent pool.",
+          "in" : "header",
+          "name" : "Uncava-On-Behalf-Of",
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TaskChange"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Task"
+                }
+              }
+            },
+            "description" : "The task as it now stands"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "A field is missing, out of range or not one of its values (VALIDATION_FAILED), the assignee is not on the position's team (TASK_ASSIGNEE_NOT_ON_TEAM), or the body names a field this route does not take"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key is missing, invalid, revoked or expired (API_KEY_INVALID)"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "The key lacks the scope (API_KEY_SCOPE_MISSING), the workspace does not allow changes through keys (EXTERNAL_WRITES_DISABLED), or the caller may not work the position or change the task (FORBIDDEN, TASK_NOT_YOURS)"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "No such position, executive or task in the key's workspace (NOT_FOUND)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Too many requests (RATE_LIMITED); wait for Retry-After seconds"
+          }
+        },
+        "summary" : "Change a task's title, kind, assignee, due time or detail",
+        "tags" : [ "Tasks" ]
+      }
+    },
     "/api/v1/public/projects/{projectId}/tasks/{taskId}/status" : {
       "put" : {
         "description" : "Needs `tasks:write`. The task's own people, or whoever manages the position's team, may change it. A workspace key names who it acts for with `Uncava-On-Behalf-Of`.",
@@ -3663,7 +5249,7 @@
             "description" : "What the key may read",
             "items" : {
               "type" : "string",
-              "enum" : [ "projects:read", "companies:read", "candidates:read", "candidates.contacts:read", "candidates.compensation:read", "candidates.demographics:read", "projects:write", "candidates:write", "companies:write", "tasks:read", "tasks:write", "documents:read", "documents:write", "notes:read", "notes:write", "people:read", "people:write", "mcp:use" ]
+              "enum" : [ "projects:read", "companies:read", "candidates:read", "candidates.contacts:read", "candidates.compensation:read", "candidates.demographics:read", "projects:write", "candidates:write", "companies:write", "tasks:read", "tasks:write", "documents:read", "documents:write", "notes:read", "notes:write", "people:read", "people:write", "meetings:read", "meetings:write", "mcp:use" ]
             }
           },
           "workspaceId" : {
@@ -4103,6 +5689,17 @@
           }
         }
       },
+      "DoNotContact" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : [ "string", "null" ],
+            "description" : "Why, such as Asked not to be approached",
+            "maxLength" : 500,
+            "minLength" : 0
+          }
+        }
+      },
       "Document" : {
         "type" : "object",
         "properties" : {
@@ -4420,6 +6017,137 @@
           }
         }
       },
+      "Meeting" : {
+        "type" : "object",
+        "properties" : {
+          "bookedInUncava" : {
+            "type" : "boolean",
+            "description" : "true when it was booked in Uncava"
+          },
+          "changeable" : {
+            "type" : "boolean",
+            "description" : "true when this caller may move or cancel it: booked in Uncava on their own calendar, and not yet begun"
+          },
+          "endsAt" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "When it ends"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid",
+            "description" : "The meeting's id"
+          },
+          "joinUrl" : {
+            "type" : [ "string", "null" ],
+            "description" : "The link to join it"
+          },
+          "ownerName" : {
+            "type" : "string",
+            "description" : "Their name"
+          },
+          "ownerUserId" : {
+            "type" : "string",
+            "format" : "uuid",
+            "description" : "Whose calendar holds it: a staff member's user id"
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "When it starts"
+          },
+          "title" : {
+            "type" : "string",
+            "description" : "Its title on the calendar"
+          },
+          "videoProvider" : {
+            "type" : [ "string", "null" ],
+            "description" : "The video service it is on, such as google_meet"
+          }
+        }
+      },
+      "MeetingMove" : {
+        "type" : "object",
+        "properties" : {
+          "minutes" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "How long it now is, in minutes",
+            "maximum" : 480,
+            "minimum" : 5
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "When it now starts"
+          }
+        },
+        "required" : [ "minutes", "startsAt" ]
+      },
+      "MeetingSlots" : {
+        "type" : "object",
+        "properties" : {
+          "days" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "How many days are shown"
+          },
+          "free" : {
+            "type" : "array",
+            "description" : "Free stretches inside working hours, soonest first",
+            "items" : {
+              "$ref" : "#/components/schemas/TimeSpan"
+            }
+          },
+          "from" : {
+            "type" : "string",
+            "format" : "date",
+            "description" : "The first day shown"
+          },
+          "latestDate" : {
+            "type" : "string",
+            "format" : "date",
+            "description" : "The last day a call may be booked on"
+          },
+          "maxMinutes" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "The longest call, in minutes"
+          },
+          "minMinutes" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "The shortest call, in minutes"
+          },
+          "timeZone" : {
+            "type" : "string",
+            "description" : "The calendar's time zone, such as Asia/Dubai"
+          },
+          "zoomOffered" : {
+            "type" : "boolean",
+            "description" : "true when the caller's Zoom account can carry the call"
+          }
+        }
+      },
+      "Meetings" : {
+        "type" : "object",
+        "properties" : {
+          "past" : {
+            "type" : "array",
+            "description" : "The latest 20 past meetings, newest first",
+            "items" : {
+              "$ref" : "#/components/schemas/Meeting"
+            }
+          },
+          "upcoming" : {
+            "type" : "array",
+            "description" : "Meetings not yet over, soonest first",
+            "items" : {
+              "$ref" : "#/components/schemas/Meeting"
+            }
+          }
+        }
+      },
       "NewCandidate" : {
         "type" : "object",
         "properties" : {
@@ -4495,6 +6223,41 @@
           }
         },
         "required" : [ "apolloAccountIds" ]
+      },
+      "NewMeeting" : {
+        "type" : "object",
+        "properties" : {
+          "inviteAddress" : {
+            "type" : "string",
+            "description" : "Which of the executive's addresses on file the invite goes to; the first on file when absent",
+            "maxLength" : 320,
+            "minLength" : 0
+          },
+          "minutes" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "How long it is, in minutes",
+            "maximum" : 480,
+            "minimum" : 5
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "When it starts"
+          },
+          "title" : {
+            "type" : "string",
+            "description" : "The invite's title",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "video" : {
+            "type" : "string",
+            "description" : "google_meet, microsoft_teams, zoom or none",
+            "pattern" : "google_meet|microsoft_teams|zoom|none"
+          }
+        },
+        "required" : [ "minutes", "startsAt", "title", "video" ]
       },
       "NewNote" : {
         "type" : "object",
@@ -4638,6 +6401,34 @@
           }
         }
       },
+      "NotePin" : {
+        "type" : "object",
+        "properties" : {
+          "pinned" : {
+            "type" : "boolean",
+            "description" : "true pins it, false unpins it"
+          }
+        },
+        "required" : [ "pinned" ]
+      },
+      "NoteRevision" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string",
+            "description" : "The note's new text, replacing the old",
+            "maxLength" : 10000,
+            "minLength" : 0
+          },
+          "kind" : {
+            "type" : [ "string", "null" ],
+            "description" : "What it records; kept when absent",
+            "enum" : [ "general", "call", "meeting", "linkedin", "whatsapp" ],
+            "pattern" : "general|call|meeting|linkedin|whatsapp"
+          }
+        },
+        "required" : [ "body" ]
+      },
       "Notes" : {
         "type" : "object",
         "description" : "A company's or an executive's notes, pinned first, then newest first",
@@ -4647,6 +6438,84 @@
             "description" : "The notes",
             "items" : {
               "$ref" : "#/components/schemas/Note"
+            }
+          }
+        }
+      },
+      "PeopleAdded" : {
+        "type" : "object",
+        "properties" : {
+          "added" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "How many were added"
+          },
+          "alreadyIn" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "How many the position already held, kept as they were"
+          },
+          "restricted" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "How many were left out because their processing is restricted"
+          },
+          "suppressed" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "How many the workspace's suppression list left out"
+          }
+        }
+      },
+      "PeopleToPosition" : {
+        "type" : "object",
+        "properties" : {
+          "personIds" : {
+            "type" : "array",
+            "description" : "1 to 100 people's ids",
+            "items" : {
+              "type" : "string",
+              "format" : "uuid"
+            },
+            "maxItems" : 100,
+            "minItems" : 0
+          }
+        },
+        "required" : [ "personIds" ]
+      },
+      "PersonOwner" : {
+        "type" : "object",
+        "properties" : {
+          "ownerUserId" : {
+            "type" : [ "string", "null" ],
+            "format" : "uuid",
+            "description" : "A staff member's user id; null leaves them unowned"
+          }
+        }
+      },
+      "PersonStanding" : {
+        "type" : "object",
+        "properties" : {
+          "doNotContact" : {
+            "type" : "boolean",
+            "description" : "true when they are marked do not contact"
+          },
+          "ownerUserId" : {
+            "type" : [ "string", "null" ],
+            "format" : "uuid",
+            "description" : "The staff member who owns them"
+          },
+          "personId" : {
+            "type" : "string",
+            "format" : "uuid",
+            "description" : "The person's id, an executive's personId"
+          },
+          "tagIds" : {
+            "type" : "array",
+            "description" : "The ids of the tags they hold",
+            "items" : {
+              "type" : "string",
+              "format" : "uuid"
             }
           }
         }
@@ -5075,6 +6944,39 @@
           }
         }
       },
+      "TaskChange" : {
+        "type" : "object",
+        "properties" : {
+          "assigneeUserId" : {
+            "type" : [ "string", "null" ],
+            "format" : "uuid",
+            "description" : "Whose task it is now: a user id of someone on the position's team"
+          },
+          "detail" : {
+            "type" : [ "string", "null" ],
+            "description" : "More about it; an empty one clears it",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "dueAt" : {
+            "type" : [ "string", "null" ],
+            "format" : "date-time",
+            "description" : "When it is now due"
+          },
+          "kind" : {
+            "type" : [ "string", "null" ],
+            "description" : "call, email, meeting, follow_up or todo",
+            "pattern" : "call|email|meeting|follow_up|todo"
+          },
+          "title" : {
+            "type" : [ "string", "null" ],
+            "description" : "What is to be done, on one line",
+            "maxLength" : 200,
+            "minLength" : 0,
+            "pattern" : "[^\\r\\n]*"
+          }
+        }
+      },
       "TaskStatusChange" : {
         "type" : "object",
         "properties" : {
@@ -5095,6 +6997,21 @@
             "items" : {
               "$ref" : "#/components/schemas/Task"
             }
+          }
+        }
+      },
+      "TimeSpan" : {
+        "type" : "object",
+        "properties" : {
+          "end" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "When it ends"
+          },
+          "start" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "When it starts"
           }
         }
       },

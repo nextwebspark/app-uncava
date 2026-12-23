@@ -1115,3 +1115,6 @@ null only on a turn answered before V289; the three token columns are also null 
 (`context_tokens` where the first round reported none); and `feedback` (`HELPFUL`/`UNHELPFUL`, checked),
 `feedback_reason` (≤ 500) and `feedback_at`, set together by the asker alone. No new table, so row-level security is
 the turn's own.
+
+V290 widens the key scope CHECK to `meetings:read` and `meetings:write` (keys only): an executive's meetings, and
+booking, moving and cancelling a call from the caller's own calendar (`MeetingCapabilities`).
