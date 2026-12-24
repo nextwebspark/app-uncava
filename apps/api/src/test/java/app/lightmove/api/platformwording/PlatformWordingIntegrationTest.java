@@ -542,7 +542,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
     private String approver() throws Exception {
         if (approverToken == null) {
             String address = "approver@" + domain;
-            createWorkspace(verifiedUser("Dana Aboud", address), "Platform Approver Firm");
+            createWorkspace(verifiedUser("Dana Aboud", address), "Platform Approver " + domain);
             grantSuperAdmin(address);
             approverToken = login(address);
         }

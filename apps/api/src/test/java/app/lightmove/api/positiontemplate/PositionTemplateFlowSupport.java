@@ -56,7 +56,8 @@ public abstract class PositionTemplateFlowSupport extends FlowTestSupport {
     }
 
     protected String superAdmin() throws Exception {
-        Firm owner = firm("Platform Owner Firm", "owner");
+        // Named after the test's own domain: a workspace name has 99 slugs, and the suites share one database.
+        Firm owner = firm("Platform Owner " + domain, "owner");
         grantSuperAdmin(owner.email());
         return owner.token();
     }
