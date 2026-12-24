@@ -138,8 +138,14 @@ public enum ErrorCode {
     /** A wording edit naming a vendor, an internal word or the old product name. Carried on {@code text}. */
     WORDING_FORBIDDEN_WORD(HttpStatus.BAD_REQUEST, "That word can't appear on screen"),
 
-    /** Publishing with no draft saved. */
+    /** Publishing drafts of texts the release no longer ships, and nothing else. */
     WORDING_NOTHING_TO_PUBLISH(HttpStatus.CONFLICT, "There are no drafts to publish"),
+
+    /** Publishing a draft its approver wrote themselves; carries those {@code keys}. */
+    WORDING_NEEDS_ANOTHER_APPROVER(HttpStatus.FORBIDDEN, "Another super admin has to approve wording you wrote"),
+
+    /** Publishing a draft saved again, discarded or published since its approver read it; carries the {@code keys}. */
+    WORDING_DRAFTS_MOVED_ON(HttpStatus.CONFLICT, "Some of these drafts have changed since you read them"),
 
     /** A draft written against shipped text a release has since changed, or a text the release no longer has. */
     WORDING_DRAFT_OUTDATED(HttpStatus.CONFLICT, "Some drafts were written against wording that has since changed"),

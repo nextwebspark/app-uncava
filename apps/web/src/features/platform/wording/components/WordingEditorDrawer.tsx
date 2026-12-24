@@ -34,22 +34,27 @@ const TEXTS = [
   "draftDiscarded",
   "sameTextElsewhere",
   "unsavedEdit",
+  "waitingForApproval",
+  "toApprove",
+  "noOtherApprover",
 ] as const;
 
 /** One text: what shipped, what serves, and the draft a super admin is writing, with its preview and history. */
 export function WordingEditorDrawer({
   entry,
   sameText,
+  otherApprovers,
   onOpen,
-  onReview,
+  onApprove,
   onClose,
 }: {
   entry: WordingEntry;
   /** The other texts that say exactly this now: rewording one leaves them as they are. */
   sameText: WordingEntry[];
+  otherApprovers: number;
   onOpen: (key: string) => void;
-  /** Opens Review and publish once the draft is saved; absent for someone who may not publish. */
-  onReview?: () => void;
+  /** Opens the review on this draft; absent for someone who may not publish. */
+  onApprove?: (key: string) => void;
   onClose: () => void;
 }) {
   const queryClient = useQueryClient();
@@ -99,30 +104,11 @@ export function WordingEditorDrawer({
     setFormError(codeOf(error) === "PLATFORM_STEP_UP_REQUIRED" ? null : fields.text ? null : formMessage);
   };
   const save = useMutation({
-    mutationFn: (_: { thenReview: boolean }) => {
+    mutationFn: () => {
       const trimmed = text.trim();
       return wordingApi.saveDraft(entry.key, trimmed === entry.shippedText ? null : trimmed, note.trim());
     },
-    onSuccess: async (_, { thenReview }) => {
-      if (!thenReview) {
-        settled(words.draftSaved());
-        return;
-      }
-      // Publishing sends every draft, so the review opens only on lists read after this save, never on older ones.
-      try {
-        await Promise.all(
-          [wordingApi.WORDING_ENTRIES_KEY, wordingApi.WORDING_RELEASES_KEY].map((queryKey) =>
-            queryClient.invalidateQueries({ queryKey }, { throwOnError: true }),
-          ),
-        );
-      } catch {
-        settled(words.draftSaved());
-        return;
-      }
-      if (!isOpen.current) return;
-      onClose();
-      onReview?.();
-    },
+    onSuccess: () => settled(words.draftSaved()),
     onError: refused,
   });
   const discard = useMutation({
@@ -154,6 +140,7 @@ export function WordingEditorDrawer({
   const bothModes = previewsOf(text);
   const previews = bothModes[0].text === bothModes[1].text ? bothModes.slice(0, 1) : bothModes;
   const isDirty = text !== current || note !== (entry.draft?.note ?? "");
+  const canApprove = !!onApprove && !!entry.draft && !entry.draft.mine && !entry.draft.outdated && !isDirty;
   const isWriting = save.isPending || discard.isPending;
   const leave = (go: () => void) => {
     if (isWriting) return;
@@ -195,6 +182,18 @@ export function WordingEditorDrawer({
         {entry.status === "SHIPPED_TEXT_CHANGED" && <Banner>{words.shippedChanged()}</Banner>}
         {entry.status === "EDIT_SET_ASIDE" && <Banner>{words.setAside()}</Banner>}
         {entry.draft?.outdated && <Banner>{words.outdatedDraft()}</Banner>}
+        {otherApprovers === 0 ? (
+          <Banner>{words.noOtherApprover()}</Banner>
+        ) : (
+          entry.draft &&
+          !entry.draft.outdated && (
+            <Banner>
+              {entry.draft.mine
+                ? words.waitingForApproval()
+                : words.toApprove({ writer: entry.draft.updatedBy ?? "A former member" })}
+            </Banner>
+          )
+        )}
         <FormError message={formError} />
 
         <Label>Shipped text</Label>
@@ -316,7 +315,9 @@ export function WordingEditorDrawer({
               <li key={line.version} className="border-t border-u-border py-2.5">
                 <p className="text-body text-u-text">{line.to}</p>
                 <p className="mt-0.5 text-xs text-u-text3">
-                  Release {line.version} · {line.publishedBy ?? "Former member"} · {formatInstantDateTime(line.publishedAt)} · “{line.note}”
+                  Release {line.version}
+                  {line.writtenBy && ` · Written by ${line.writtenBy}`} · Published by {line.publishedBy ?? "Former member"} ·{" "}
+                  {formatInstantDateTime(line.publishedAt)} · “{line.note}”
                 </p>
               </li>
             ))}
@@ -339,23 +340,19 @@ export function WordingEditorDrawer({
             Discard draft
           </Button>
         )}
-        <Button
-          type="button"
-          variant={onReview ? "secondary" : "primary"}
-          loading={save.isPending && !save.variables.thenReview}
-          disabled={saveHeld || isWriting}
-          onClick={() => save.mutate({ thenReview: false })}
-        >
-          Save draft
-        </Button>
-        {onReview && (
+        {canApprove ? (
           <Button
             type="button"
-            loading={save.isPending && save.variables.thenReview}
-            disabled={saveHeld || isWriting}
-            onClick={() => save.mutate({ thenReview: true })}
+            onClick={() => {
+              onClose();
+              onApprove(entry.key);
+            }}
           >
-            Save and review
+            Review and approve
+          </Button>
+        ) : (
+          <Button type="button" loading={save.isPending} disabled={saveHeld || isWriting} onClick={() => save.mutate()}>
+            Save for approval
           </Button>
         )}
       </DrawerFooter>

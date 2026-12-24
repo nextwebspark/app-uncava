@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export function ChangeLines({
   where,
   textKey,
@@ -5,6 +7,7 @@ export function ChangeLines({
   to,
   meta,
   warning,
+  tick,
 }: {
   where: string;
   textKey: string;
@@ -12,11 +15,16 @@ export function ChangeLines({
   to: string;
   meta?: string;
   warning?: string;
+  /** The checkbox that picks this change, where there is a choice. */
+  tick?: ReactNode;
 }) {
   return (
     <div className="mb-2.5 rounded-lg border border-u-border bg-u-sunken p-3">
-      <div className="text-body font-medium text-u-text2">
-        {where} <span className="font-u-num text-xs text-u-text3">{textKey}</span>
+      <div className="flex items-start gap-2.5 text-body font-medium text-u-text2">
+        {tick}
+        <span className="min-w-0 break-words">
+          {where} <span className="font-u-num text-xs text-u-text3">{textKey}</span>
+        </span>
       </div>
       <div className="mt-2 rounded-md bg-u-offlimits-tint px-2.5 py-1.5 text-body text-u-text">
         <span className="font-u-num text-u-offlimits" aria-hidden="true">

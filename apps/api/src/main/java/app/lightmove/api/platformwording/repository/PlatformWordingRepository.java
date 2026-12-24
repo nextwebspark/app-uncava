@@ -8,7 +8,9 @@ import app.lightmove.api.platformwording.model.WordingRelease;
 import app.lightmove.api.platformwording.model.WordingReleaseLine;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,7 +35,8 @@ public class PlatformWordingRepository {
     };
 
     private static final String DRAFT_COLUMNS = """
-            SELECT d.key, d.text, d.shipped_sha256, d.note, d.updated_at, author.full_name AS updated_by
+            SELECT d.key, d.text, d.shipped_sha256, d.note, d.updated_at, d.updated_by AS writer_id,
+                   author.full_name AS updated_by
             FROM app_lm_platform_wording_draft d
             LEFT JOIN app_lm_user author ON author.id = d.updated_by
             """;
@@ -54,8 +57,9 @@ public class PlatformWordingRepository {
      * Locked to the end of the publish: a save of one of them waits, and lands as a new draft once these are gone,
      * rather than being deleted unpublished.
      */
-    public List<WordingDraft> draftsLockedForPublish() {
-        return jdbc.sql(DRAFT_COLUMNS + "ORDER BY d.updated_at, d.key FOR UPDATE OF d")
+    public List<WordingDraft> draftsLockedForPublish(Collection<String> keys) {
+        return jdbc.sql(DRAFT_COLUMNS + "WHERE d.key IN (:keys) ORDER BY d.updated_at, d.key FOR UPDATE OF d")
+                .param("keys", keys)
                 .query(PlatformWordingRepository::draftOf)
                 .list();
     }
@@ -145,6 +149,34 @@ public class PlatformWordingRepository {
                 .update();
     }
 
+    /** {@code writers}: who wrote each text the release changed, by key; a null writer is an erased account. */
+    public void insertWriters(int version, Map<String, UUID> writers) {
+        writers.forEach((key, writer) -> jdbc.sql("""
+                        INSERT INTO app_lm_platform_wording_release_writer (version, key, written_by)
+                        VALUES (:version, :key, :writer)
+                        """)
+                .param("version", version)
+                .param("key", key)
+                .param("writer", writer, Types.OTHER)
+                .update());
+    }
+
+    /** The names of who wrote a release's texts, by key; a text with no name on record is left out. */
+    public Map<String, String> writersOf(int version) {
+        Map<String, String> writers = new HashMap<>();
+        jdbc.sql("""
+                        SELECT w.key, writer.full_name AS written_by
+                        FROM app_lm_platform_wording_release_writer w
+                        JOIN app_lm_user writer ON writer.id = w.written_by
+                        WHERE w.version = :version
+                        """)
+                .param("version", version)
+                .query(row -> {
+                    writers.put(row.getString("key"), row.getString("written_by"));
+                });
+        return writers;
+    }
+
     public void moveLive(int from, int to, UUID userId, String reason) {
         jdbc.sql("""
                         UPDATE app_lm_platform_wording_label SET version = :to, moved_by = :userId, moved_at = now()
@@ -177,9 +209,12 @@ public class PlatformWordingRepository {
     private List<WordingKeyChange> changesOf(String key, int limit) {
         return jdbc.sql("""
                         SELECT r.version, c ->> 'from' AS from_text, c ->> 'to' AS to_text, r.note, r.published_at,
-                               author.full_name AS published_by
+                               writer.full_name AS written_by, author.full_name AS published_by
                         FROM app_lm_platform_wording_release r
                         CROSS JOIN LATERAL jsonb_array_elements(r.changes) c
+                        LEFT JOIN app_lm_platform_wording_release_writer w
+                               ON w.version = r.version AND w.key = c ->> 'key'
+                        LEFT JOIN app_lm_user writer ON writer.id = w.written_by
                         LEFT JOIN app_lm_user author ON author.id = r.published_by
                         WHERE c ->> 'key' = :key
                         ORDER BY r.version DESC
@@ -195,9 +230,13 @@ public class PlatformWordingRepository {
         Map<String, WordingKeyChange> latest = new HashMap<>();
         jdbc.sql("""
                         SELECT DISTINCT ON (c ->> 'key') c ->> 'key' AS key, r.version, c ->> 'from' AS from_text,
-                               c ->> 'to' AS to_text, r.note, r.published_at, author.full_name AS published_by
+                               c ->> 'to' AS to_text, r.note, r.published_at, writer.full_name AS written_by,
+                               author.full_name AS published_by
                         FROM app_lm_platform_wording_release r
                         CROSS JOIN LATERAL jsonb_array_elements(r.changes) c
+                        LEFT JOIN app_lm_platform_wording_release_writer w
+                               ON w.version = r.version AND w.key = c ->> 'key'
+                        LEFT JOIN app_lm_user writer ON writer.id = w.written_by
                         LEFT JOIN app_lm_user author ON author.id = r.published_by
                         ORDER BY c ->> 'key', r.version DESC
                         """)
@@ -209,12 +248,14 @@ public class PlatformWordingRepository {
 
     private static WordingDraft draftOf(ResultSet row, int index) throws SQLException {
         return new WordingDraft(row.getString("key"), row.getString("text"), row.getString("shipped_sha256"),
-                row.getString("note"), row.getString("updated_by"), instantOf(row, "updated_at"));
+                row.getString("note"), row.getObject("writer_id", UUID.class), row.getString("updated_by"),
+                instantOf(row, "updated_at"));
     }
 
     private static WordingKeyChange keyChangeOf(ResultSet row, int index) throws SQLException {
         return new WordingKeyChange(row.getInt("version"), row.getString("from_text"), row.getString("to_text"),
-                row.getString("note"), row.getString("published_by"), instantOf(row, "published_at"));
+                row.getString("note"), row.getString("written_by"), row.getString("published_by"),
+                instantOf(row, "published_at"));
     }
 
     private static Instant instantOf(ResultSet row, String column) throws SQLException {

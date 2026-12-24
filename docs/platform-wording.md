@@ -23,9 +23,20 @@ none. Mockup: `../uncava-design/PlatformWording.dc.html`.
 - **Shipped text is code, and it is the default.** Each editable text is a key in a catalogue the release ships
   (`apps/api/src/main/resources/wording/*.catalogue.json`; the web one is generated from the SPA's wording modules).
   No edit means the shipped text serves. A screen never waits for an edit to draw.
-- **An edit is a draft until it is published.** Drafts are seen only in the console. Publishing turns every draft into
-  the next numbered release, with a note, under `WORDING_PUBLISH` and a fresh two-factor code. A release holds the full
-  set of edited texts, so serving one is one read.
+- **An edit is a draft until a second super admin approves it.** Drafts are seen only in the console. Approving is
+  publishing: the drafts named become the next numbered release, with a note, under `WORDING_PUBLISH` and a fresh
+  two-factor code. A release holds the full set of edited texts, so serving one is one read.
+- **Nobody approves what they wrote** (`WORDING_NEEDS_ANOTHER_APPROVER`, checked on the server under the drafts' lock).
+  Whoever saved a draft last wrote it, so an approver who changes one becomes its writer and someone else approves
+  that. A draft whose writer's account is erased may be approved by anyone. With one super admin nothing can be
+  published: `GET /entries` answers `otherApprovers`, and the console says so at 0. There is no switch for it.
+- **An approval covers exactly what was read.** The request names each draft and the save its approver saw
+  (`updatedAt`); one saved again, discarded or published since is refused (`WORDING_DRAFTS_MOVED_ON`) and nothing is
+  published. A draft not named stays a draft.
+- **A roll back needs no second person**, only the reason and the fresh code: it puts back a release that already
+  served, and bad wording must come down at once.
+- **Both people are on record**: `published_by` approved the release, and `app_lm_platform_wording_release_writer` (V292)
+  names who wrote each text in it. A release published before V292 names no writer.
 - **One label, `live`, names the release that serves.** Publish moves it to the new release; Roll back moves it to an
   earlier one (and Put live back to a later one), with a reason. Release 1 is the shipped wording. A release that would
   bring in an edit today's rules refuse (a word or address banned since it was published) is not put live; one
@@ -41,10 +52,10 @@ none. Mockup: `../uncava-design/PlatformWording.dc.html`.
   against an older shipped text is outdated and must be saved again before it can be published; saving the live
   edit again as it is records that it was checked against the new shipped text. A draft of a text the release no
   longer ships can be discarded, and the next publish discards it.
-- **A publish locks the drafts it reads**, so a save during it waits and lands as a new draft, never deleted
+- **A publish locks the drafts it names**, so a save during it waits and lands as a new draft, never deleted
   unpublished.
-- **Every save, discard, publish and move is a platform audit event**, recording keys, versions and notes, never the
-  text.
+- **Every save, discard, publish and move is a platform audit event**, recording keys, versions, notes and
+  a publish's writers, never the text.
 
 ## How a change reaches readers
 
@@ -121,13 +132,16 @@ none. Mockup: `../uncava-design/PlatformWording.dc.html`.
 ## The console
 
 - **Platform → Wording** (`features/platform/wording`): the texts in the shared `DataGrid`, under the toolbar Strategy
-  and In universe use (`WordingToolbar`: Texts · Releases, search, Filter, Columns, Review and publish with the number
-  of drafts). Every column filters, sorts, resizes, drags to a new place, freezes and hides from its header, and the
+  and In universe use (`WordingToolbar`: Texts · Releases, search, Filter, Columns, and Review and approve with the
+  number of drafts others wrote, or Waiting for approval with the reader's own). Every column filters, sorts, resizes, drags to a new place, freezes and hides from its header, and the
   browser remembers the layout; Shown in, Changed by and Key start hidden (`lib/wordingColumns.tsx`). A phone gets cards.
   A row opens the editor drawer (an email's text previewed in its frame with a sample reader's details).
-- **One person can do all of it.** Whoever holds `WORDING_PUBLISH` publishes their own drafts: the review is a list of
-  every change, a required note and a fresh two-factor code (`PlatformStepUp`), not a second person's approval. Save and
-  review saves the draft and opens that review, which publishes every draft waiting, not only this one.
+- **Save for approval, then someone else's Review and approve.** The editor saves; a row then reads Waiting for approval
+  to its writer and To approve to every other super admin, and Status filters by either. The review
+  (`ApproveWordingDialog`) lists the drafts others wrote, ticked, with the reader's own apart; what is ticked is
+  published with a required note and a fresh two-factor code (`PlatformStepUp`). A draft opened by someone who did not
+  write it offers Review and approve for that one text. The review holds the drafts as it opened them; when one moved on,
+  it is shown as it is now, unticked, to be read again.
 - **The search takes what a person read** (`lib/wordingSearch.ts`, in the browser over the whole list): a sentence copied
   from a screen finds its text with the names and numbers filled in, `{unitLower}` answers to "business unit" and
   "client", curly quotes, ellipses, dashes, case and spacing are levelled, and a longer paste finds each text inside it.
@@ -168,12 +182,12 @@ All under `/api/v1/platform/wording`; `PlatformRouteGate` answers everyone witho
 
 | Method and path | Guard | What |
 |---|---|---|
-| `GET /entries` | `WORDING_MANAGE` | Every catalogued text: shipped, live and served text, status, placeholders, limit, draft, last change |
+| `GET /entries` | `WORDING_MANAGE` | Every catalogued text: shipped, live and served text, status, placeholders, limit, draft (and whether it is the reader's), last change; how many others can approve |
 | `GET /entries/{key}/history` | `WORDING_MANAGE` | Each release that changed the text, newest first |
 | `PUT /drafts/{key}` | `WORDING_MANAGE` | Save a draft (`text` null puts the shipped text back) |
 | `DELETE /drafts/{key}` | `WORDING_MANAGE` | Discard a draft (204 for a text the release no longer ships) |
 | `GET /releases`, `GET /releases/{version}` | `WORDING_MANAGE` | The releases, and one with its changes |
-| `POST /releases` | `WORDING_PUBLISH` + fresh code | Publish every draft as the next release |
+| `POST /releases` | `WORDING_PUBLISH` + fresh code | Approve the named drafts, none the caller's own, as the next release |
 | `PUT /live` | `WORDING_PUBLISH` + fresh code | Serve another release (roll back or forward) |
 
-Tables: `docs/architecture/database.md` (V287). Validation: `docs/validation-matrix.md` (Platform console).
+Tables: `docs/architecture/database.md` (V287, V292). Validation: `docs/validation-matrix.md` (Platform console).

@@ -1125,3 +1125,9 @@ people and notes (no `documents:write`: no MCP tool files a document). A client 
 given the new list, so stepping up to a write is not refused as a scope it never registered for. A grant still holds
 only what its person ticks, and no write the deployment's or the workspace's switch refuses
 (`WorkspaceBoundConsentProvider`).
+
+V292 adds `app_lm_platform_wording_release_writer` (`version`, `key`, `written_by`): who wrote each text a wording release
+changed, beside the release's `published_by`, who approved it and may not be the same person
+(`WordingPublicationService`, `docs/platform-wording.md`). Append-only by V287's trigger function, an UPDATE that empties
+`written_by` alone let through for account erasure, and by `harden.sql` step 2f, so **re-run `harden.sql` after V292
+deploys**. No foreign key to the release, which `harden.sql` gives to `postgres`. A release older than V292 has no rows.

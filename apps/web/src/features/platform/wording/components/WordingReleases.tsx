@@ -55,7 +55,7 @@ export function WordingReleases({ canMove, liveVersion }: { canMove: boolean; li
               </span>
               <span className="mt-1 block text-body text-u-text">{summary.note}</span>
               <span className="mt-0.5 block text-xs text-u-text3">
-                {formatInstantDate(summary.publishedAt)} · {summary.publishedBy ?? "Shipped"}
+                {formatInstantDate(summary.publishedAt)} · {publishedByLine(summary.publishedBy)}
               </span>
             </button>
             {canMove && !summary.live && (
@@ -78,11 +78,19 @@ export function WordingReleases({ canMove, liveVersion }: { canMove: boolean; li
         ) : (
           <>
             <p className="mb-3.5 mt-1 text-xs text-u-text3">
-              {release.data.note} · {formatInstantDate(release.data.publishedAt)} · {release.data.publishedBy ?? "Shipped"}
+              {release.data.note} · {formatInstantDate(release.data.publishedAt)} ·{" "}
+              {publishedByLine(release.data.publishedBy)}
             </p>
             {release.data.changes.length === 0 && <p className="text-body text-u-text3">{words.noReleaseChanges()}</p>}
             {release.data.changes.map((change) => (
-              <ChangeLines key={change.key} where={whereOf(change.key)} textKey={change.key} from={change.from} to={change.to} />
+              <ChangeLines
+                key={change.key}
+                where={whereOf(change.key)}
+                textKey={change.key}
+                from={change.from}
+                to={change.to}
+                meta={change.writtenBy ? `Written by ${change.writtenBy}` : undefined}
+              />
             ))}
           </>
         )}
@@ -90,4 +98,8 @@ export function WordingReleases({ canMove, liveVersion }: { canMove: boolean; li
       {moving !== null && <MoveReleaseDialog version={moving} liveVersion={liveVersion} onClose={() => setMoving(null)} />}
     </div>
   );
+}
+
+function publishedByLine(name: string | null): string {
+  return name ? `Published by ${name}` : "Shipped";
 }
