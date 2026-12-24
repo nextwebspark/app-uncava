@@ -398,7 +398,8 @@ describe("WordingPage", () => {
     await user.click(screen.getByRole("button", { name: "Save and review" }));
 
     expect(await screen.findByText(/^Draft saved\./)).toBeInTheDocument();
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    // The drawer closes on a history step, which lands after the toast.
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(screen.getByRole("button", { name: /^Review and publish/ })).toBeDisabled();
   });
 
