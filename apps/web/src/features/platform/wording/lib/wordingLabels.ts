@@ -21,8 +21,6 @@ export const KIND_LABELS: Record<WordingKind, string> = {
 
 export const SURFACE_LABELS: Record<WordingSurface, string> = { SCREENS: "Screens", EMAILS: "Emails", REPORTS: "Reports" };
 
-export type WordingFilter = "all" | "edited" | "drafts" | "changed";
-
 export type WordingPillTone = "plain" | "edited" | "draft" | "changed" | "danger";
 
 /** What a row says of itself: a draft first, since it is what a super admin is in the middle of. */
@@ -40,19 +38,19 @@ export function statusOf(entry: WordingEntry): { label: string; tone: WordingPil
   }
 }
 
-export function matchesFilter(entry: WordingEntry, filter: WordingFilter): boolean {
-  if (filter === "edited") return entry.liveText !== null;
-  if (filter === "drafts") return entry.draft !== null;
-  if (filter === "changed") return entry.status === "SHIPPED_TEXT_CHANGED" || entry.status === "EDIT_SET_ASIDE";
-  return true;
+/** Every status a row answers to in the filter: a drafted edit is a draft and an edit both. */
+export function statusLabelsOf(entry: WordingEntry): string[] {
+  return [...new Set([statusOf(entry).label, statusOf({ ...entry, draft: null }).label])];
 }
 
-export function matchesSearch(entry: WordingEntry, query: string): boolean {
-  const sought = query.trim().toLowerCase();
-  if (!sought) return true;
-  return [entry.key, entry.page, entry.area, entry.shippedText, entry.servedText, entry.draft?.text ?? ""].some((field) =>
-    field.toLowerCase().includes(sought),
-  );
+/** When its draft was last saved, or its published edit; null for a text only ever shipped. */
+export function changedAtOf(entry: WordingEntry): string | null {
+  return entry.draft?.updatedAt ?? entry.lastChangedAt;
+}
+
+export function changedByOf(entry: WordingEntry): string | null {
+  if (entry.draft) return entry.draft.updatedBy ?? "Former member";
+  return entry.lastChangedAt ? (entry.lastChangedBy ?? "Former member") : null;
 }
 
 /** The text a draft would serve: a reset is the shipped text. */
@@ -123,7 +121,20 @@ const PLACEHOLDER_HINTS: Record<string, string> = {
 };
 
 export function placeholderHint(name: string): string {
-  return PLACEHOLDER_HINTS[name] ?? "Filled in for each reader";
+  return PLACEHOLDER_HINTS[name] ?? `Filled in for each reader: ${inWords(name)}`;
+}
+
+/** `resetDate` as "reset date". */
+function inWords(name: string): string {
+  return name.replace(/([a-z])([A-Z0-9])/g, "$1 $2").toLowerCase();
+}
+
+/** Puts a word in braces where the cursor stands, over anything selected, spaced from the words beside it. */
+export function insertPlaceholder(text: string, name: string, start: number, end: number): { text: string; caret: number } {
+  const before = text.slice(0, start);
+  const after = text.slice(end);
+  const inserted = `${/[\p{L}\p{N}.,;:!?}]$/u.test(before) ? " " : ""}{${name}}`;
+  return { text: `${before}${inserted}${/^[\p{L}\p{N}{]/u.test(after) ? " " : ""}${after}`, caret: before.length + inserted.length };
 }
 
 const SAMPLE_VALUES: Record<string, string> = {
@@ -165,13 +176,19 @@ const SAMPLE_VALUES: Record<string, string> = {
   currency: "GBP",
   share: "60",
   candidateName: "Alex Morgan",
+  fullName: "Sofia Lindqvist",
+  companyName: "Northwind Group",
 };
 
-/** The preview's two readers: the same text in a company workspace and an agency one. */
+/**
+ * The preview's two readers: the same text in a company workspace and an agency one. A word with no sample is drawn
+ * as what it holds, `[reset date]`, rather than as its braces.
+ */
 export function previewsOf(text: string): { mode: string; text: string }[] {
   return (["COMPANY", "AGENCY"] as const).map((mode) => {
     const vocabulary = vocabularyFor(mode);
     const values: Record<string, string> = {
+      ...Object.fromEntries(placeholdersOf(text).map((name) => [name, `[${inWords(name)}]`])),
       ...SAMPLE_VALUES,
       role: /\ban \{role\}/.test(text) ? "admin" : SAMPLE_VALUES.role,
       unit: vocabulary.unit,

@@ -8919,6 +8919,13 @@
       "text": "You can save drafts, not publish them."
     },
     {
+      "key": "platform.wording.closestOnly",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "help",
+      "text": "No text says exactly that, so these are the closest. Buttons, tabs, menus, field labels and column headings can't be reworded here."
+    },
+    {
       "key": "platform.wording.draftDiscarded",
       "page": "Platform",
       "area": "Wording",
@@ -8936,8 +8943,8 @@
       "key": "platform.wording.draftsBanner",
       "page": "Platform",
       "area": "Wording",
-      "kind": "banner",
-      "text": "Only super admins see drafts. Everyone else still reads release {version}."
+      "kind": "help",
+      "text": "Only super admins see drafts. Everyone else reads release {version}."
     },
     {
       "key": "platform.wording.emailFrame",
@@ -8945,6 +8952,13 @@
       "area": "Wording",
       "kind": "help",
       "text": "Only these words are yours to change; the email around them stays as it is."
+    },
+    {
+      "key": "platform.wording.hiddenByFilters",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "empty-state",
+      "text": "Nothing matches with these filters. Clearing them shows {texts}."
     },
     {
       "key": "platform.wording.legend",
@@ -8980,6 +8994,13 @@
       "area": "Wording",
       "kind": "empty-state",
       "text": "The shipped wording: nothing changed yet."
+    },
+    {
+      "key": "platform.wording.notRewordable",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "empty-state",
+      "text": "No text here says that. Buttons, tabs, menus, field labels and column headings are part of the app and can't be reworded here."
     },
     {
       "key": "platform.wording.outdatedDraft",
@@ -9031,6 +9052,20 @@
       "text": "Every screen, email and report is showing its shipped text meanwhile. Nothing you have saved is lost."
     },
     {
+      "key": "platform.wording.sameTextElsewhere",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "help",
+      "text": "The same words are also shown in these places. Each is edited on its own."
+    },
+    {
+      "key": "platform.wording.searchHelp",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "help",
+      "text": "Copy a sentence from any screen, email or report and paste it into the search, names and numbers included. Enter opens the first match."
+    },
+    {
       "key": "platform.wording.setAside",
       "page": "Platform",
       "area": "Wording",
@@ -9050,6 +9085,13 @@
       "area": "Wording",
       "kind": "description",
       "text": "The sentences people read on screens, in emails and in reports. An edit is saved as a draft; nothing changes for anyone until it is published, and an earlier release can be put back at any time."
+    },
+    {
+      "key": "platform.wording.unsavedEdit",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "dialog",
+      "text": "What you typed here hasn't been saved as a draft."
     },
     {
       "key": "positions.addClientContactModal.contactAddedToThisMandateToast",
