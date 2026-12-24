@@ -9,6 +9,7 @@ import app.lightmove.api.core.security.repository.UserRepository;
 import app.lightmove.api.migration.dto.CreateMigrationRequest;
 import app.lightmove.api.migration.dto.MigrationFirmResponse;
 import app.lightmove.api.migration.dto.PlatformMigrationResponse;
+import app.lightmove.api.migration.model.HeldBundle;
 import app.lightmove.api.migration.model.Migration;
 import app.lightmove.api.migration.model.MigrationDraft;
 import app.lightmove.api.migration.repository.MigrationRepository;
@@ -74,5 +75,10 @@ public class MigrationService {
 
     Migration require(UUID migrationId) {
         return migrations.find(migrationId).orElseThrow(() -> ApiException.of(ErrorCode.NOT_FOUND));
+    }
+
+    /** Held until the caller's transaction ends. */
+    HeldBundle lock(UUID migrationId) {
+        return migrations.lockBundle(migrationId).orElseThrow(() -> ApiException.of(ErrorCode.NOT_FOUND));
     }
 }

@@ -10,6 +10,7 @@ import app.lightmove.api.migration.dto.MigrationFirmResponse;
 import app.lightmove.api.migration.dto.PlatformMigrationResponse;
 import app.lightmove.api.migration.dto.StartBundleUploadRequest;
 import app.lightmove.api.migration.service.MigrationBundleUpload;
+import app.lightmove.api.migration.service.MigrationDeletion;
 import app.lightmove.api.migration.service.MigrationService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -19,6 +20,7 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,7 +32,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Platform → Migrations (docs/migration-console.md). Taking a firm's export holds its people's data, so starting an
- * upload asks a fresh two-factor code; its parts and finish belong to that upload, named by its id.
+ * upload asks a fresh two-factor code; its parts and finish belong to that upload, named by its id. Deleting a
+ * migration cannot be taken back, so it asks one too.
  */
 @RestController
 @RequestMapping("/api/v1/platform/migrations")
@@ -39,6 +42,7 @@ public class PlatformMigrationController {
 
     private final MigrationService migrations;
     private final MigrationBundleUpload uploads;
+    private final MigrationDeletion deletion;
 
     @GetMapping
     @RequirePlatformPermission(PlatformAction.MIGRATION_MANAGE)
@@ -67,13 +71,22 @@ public class PlatformMigrationController {
         return migrations.get(migrationId);
     }
 
+    @DeleteMapping("/{migrationId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @RequireRecentTwoFactor(PlatformAction.MIGRATION_MANAGE)
+    public void delete(@AuthenticationPrincipal AuthPrincipal principal, @PathVariable UUID migrationId,
+                       HttpServletRequest httpRequest) {
+        deletion.delete(principal.userId(), migrationId, httpRequest);
+    }
+
     @PostMapping("/{migrationId}/uploads")
     @ResponseStatus(HttpStatus.CREATED)
     @RequireRecentTwoFactor(PlatformAction.MIGRATION_MANAGE)
     public BundleUploadResponse startUpload(@AuthenticationPrincipal AuthPrincipal principal,
                                             @PathVariable UUID migrationId,
-                                            @Valid @RequestBody StartBundleUploadRequest request) {
-        return uploads.start(principal.userId(), migrationId, request.fileName(), request.sizeBytes());
+                                            @Valid @RequestBody StartBundleUploadRequest request,
+                                            HttpServletRequest httpRequest) {
+        return uploads.start(principal.userId(), migrationId, request.fileName(), request.sizeBytes(), httpRequest);
     }
 
     @PutMapping("/{migrationId}/uploads/{uploadId}/parts/{partNumber}")

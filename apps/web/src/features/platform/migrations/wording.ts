@@ -32,3 +32,21 @@ export const migrationWording = defineWording(
     ATTACHMENT_CHECKSUM_MISMATCH: { kind: "error", text: "Its file in attachments/ has a different checksum" },
   } satisfies Record<BundleProblemCode, WordingEntrySpec>,
 );
+
+/** The rest of one migration's page: what is kept of the firm's export, and what deleting takes. */
+export const migrationPageWording = defineWording(
+  "platform.migrationPage",
+  { page: "Platform", area: "Migrations" },
+  {
+    exportKept: {
+      kind: "help",
+      text: "The file is kept encrypted for this migration until another file replaces it or the migration is deleted. Nobody outside Uncava's migration team can open it.",
+    },
+    deleteWhatGoes: {
+      kind: "dialog",
+      text: "The firm's export, everything read from it and the sandbox are deleted. This cannot be undone.",
+    },
+    deleteWhatStays: { kind: "dialog", text: "The firm's own workspace, {firm}, does not change." },
+    deleted: { kind: "toast", text: "{ref} was deleted" },
+  },
+);

@@ -27,8 +27,8 @@ A later step shows on the stepper but cannot be opened until its part ships.
   domain, mode and company, `sandbox_for` set to the firm's, founded by that account. No member, no trial and no
   subscription, so it draws no credits and is refused nothing. The firm's reviewers are invited into it in part 3.
   Nobody from Uncava is ever a member of it, or of the firm's workspace.
-- The operator's id is on the platform audit trail (`MIGRATION_CREATED`, `MIGRATION_BUNDLE_UPLOADED`), never on a
-  tenant row.
+- The operator's id is on the platform audit trail (`MIGRATION_CREATED`, `MIGRATION_BUNDLE_UPLOADED`,
+  `MIGRATION_BUNDLE_DISCARDED`, `MIGRATION_DELETED`), never on a tenant row.
 
 ## Upload, in parts
 
@@ -36,7 +36,7 @@ Cloud Run takes no request over 32 MiB, and an export can be 2 GB, so the browse
 
 1. `POST /api/v1/platform/migrations/{id}/uploads` with the file's name and size, which needs a fresh two-factor code.
    It answers an `uploadId`, the part size (8 MiB) and how many parts to send. It throws away the last upload, its
-   parts and anything it staged, and is refused while a check is running.
+   parts and anything it staged, audited `MIGRATION_BUNDLE_DISCARDED`, and is refused while a check is running.
 2. `PUT …/uploads/{uploadId}/parts/{n}`, the raw bytes. Every part but the last is exactly 8 MiB. Each PUT is stored
    under a key of its own, `ws/{firm}/migrations/{id}/bundle/{uploadId}/{n}-{random}`, under the firm's documents so
    its purge takes it, and then recorded in `app_lm_migration_part` under the migration's row lock. A part sent again
@@ -78,11 +78,34 @@ instance shuts down, as a deploy does, is let go at once for another to take. A 
 
 A bundle with problems is `PROBLEMS`: the page shows the first 500 by file, line, record id, field and code, never a value, and nothing is staged.
 
+## Deleting a migration
+
+`DELETE /api/v1/platform/migrations/{id}`, behind a fresh two-factor code (`MigrationDeletion`): **Delete migration** on
+its page, for a wrong file, a wrong firm or a migration that is not going ahead. It takes the stored export, the staged
+records, the migration's row and its sandbox, which is deleted with nothing to wait for and purged by the next pass. The
+firm's own workspace is not touched.
+
+- **A check in progress does not hold it back.** The upload is closed under the row lock first, so the check stops at
+  its next touch and a part still arriving deletes its own object.
+- **The file goes before the row**, which is all that names it. If the bucket does not answer, the request fails and the
+  migration is left with no export, to be deleted again; the sweep below deletes the file if nobody does.
+- An upload another operator started in between keeps the migration (`CONFLICT`).
+- Audited `MIGRATION_DELETED`, and `MIGRATION_BUNDLE_DISCARDED` where it held an export.
+
+**Abandoned uploads.** `AbandonedUploadSweeper` looks every hour for an upload that was never finished and has had no part
+for `lightmove.migration.abandoned-upload-after` (24 hours), throws it away and leaves the migration waiting for a file.
+An upload cannot be resumed, so nothing is lost that could have been used.
+
+**Every export thrown away is on the platform audit trail** as `MIGRATION_BUNDLE_DISCARDED`: why (`REPLACED`,
+`MIGRATION_DELETED`, `ABANDONED`), the state it was in, its size and how many staged records went. An abandoned one names
+no operator.
+
 ## Data held
 
 The export and its staged records are the firm's people's data, held for the firm as its processor. Both are under
-the firm's workspace: the parts in its documents, the records under forced RLS. A new upload deletes both, and the
-firm's purge takes both (`docs/gdpr/retention-schedule.md`). Deleting them 30 days after go-live ships with part 4.
+the firm's workspace: the parts in its documents, the records under forced RLS. A new upload deletes both,
+as do deleting the migration and the firm's purge (`docs/gdpr/retention-schedule.md`). Deleting them 30 days after go-live
+ships with part 4, and the Upload step says so only then; the mockup already does.
 
 Staged records name no person yet, so a subject access request does not reach them: they are a copy of the source
 system's, which the firm still holds and answers from until go-live. Once loaded, the person's own rows are exported.
@@ -96,8 +119,10 @@ deletion, so a firm restored in its grace period keeps its sandbox.
 
 - Workbooks and LinkedIn Recruiter exports (part 2). Upload takes a bundle `.zip` only.
 - Mapping, the dry run, the review, permission and go-live (parts 2 to 4).
-- Deleting the export and its staging 30 days after go-live (part 4). It must ship before a real firm's export is
-  uploaded; until then a new upload or the firm's purge is what deletes them.
-- The migration's own service account outlives the migration: no membership and no sign-in, but its row stays.
+- Deleting the export and its staging 30 days after go-live (part 4). Until then a new upload, deleting the migration or
+  the firm's purge is what deletes them: a checked export nobody deletes stays.
+- Refusing to delete a migration that is live (part 4): what it loaded names its records and its account.
+- The migration's own service account outlives the migration, deleted or not: no membership and no sign-in, but its row
+  stays, since the sandbox's tombstone names it.
 - What happens to a sandbox once its migration is live, and when it is deleted before the firm is
   (`docs/data-migration.md`, Open questions).

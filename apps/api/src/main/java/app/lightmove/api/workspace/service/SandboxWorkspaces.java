@@ -62,6 +62,14 @@ public class SandboxWorkspaces {
         return live.size();
     }
 
+    /** With its migration, deleted for purging at once as above. One already deleted with its firm is left alone. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void deleteSandbox(UUID sandboxWorkspaceId, Instant now) {
+        workspaces.findById(sandboxWorkspaceId)
+                .filter(sandbox -> sandbox.isSandbox() && !sandbox.isDeleted())
+                .ifPresent(sandbox -> sandbox.delete(sandbox.getCreatedBy(), now, Duration.ZERO, null));
+    }
+
     /** A firm a migration may load into: live, not deleted, and not itself a sandbox. */
     @Transactional(readOnly = true)
     public Workspace requireEligibleFirm(UUID firmWorkspaceId) {
