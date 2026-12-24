@@ -111,6 +111,12 @@ BEGIN
         EXECUTE format('REVOKE ALL ON app_lm_platform_wording_label_move FROM %I', current_setting('harden.app_role'));
         EXECUTE format('GRANT  INSERT, SELECT ON app_lm_platform_wording_label_move TO %I', current_setting('harden.app_role'));
     END IF;
+    -- V292: who wrote each published text, beside the release's approver.
+    IF to_regclass('public.app_lm_platform_wording_release_writer') IS NOT NULL THEN
+        EXECUTE 'ALTER TABLE app_lm_platform_wording_release_writer OWNER TO postgres';
+        EXECUTE format('REVOKE ALL ON app_lm_platform_wording_release_writer FROM %I', current_setting('harden.app_role'));
+        EXECUTE format('GRANT  INSERT, SELECT ON app_lm_platform_wording_release_writer TO %I', current_setting('harden.app_role'));
+    END IF;
 END $$;
 
 -- 2c. Row-level security on the two tables this file owns (V190, #1085). Where they were already postgres's when V190

@@ -1,0 +1,34 @@
+import { defineWording, type WordingEntrySpec } from "../../../lib/wording/wording";
+import type { BundleProblemCode } from "./api/types";
+
+/** Platform → Migrations: what the check says is wrong with a bundle, keyed by the problem's code. */
+export const migrationWording = defineWording(
+  "platform.migrations",
+  { page: "Platform", area: "Migrations" },
+  {
+    NOT_A_BUNDLE: { kind: "error", text: "Not a zip file" },
+    UNSAFE_PATH: { kind: "error", text: "A path that leaves the bundle" },
+    DUPLICATE_ENTRY: { kind: "error", text: "The same file appears twice in the zip" },
+    MISSING_MANIFEST: { kind: "error", text: "No manifest.json" },
+    MANIFEST_TOO_LARGE: { kind: "error", text: "The manifest is larger than 1 MB" },
+    UNKNOWN_ENTITY: { kind: "error", text: "Not a kind of record the format has" },
+    MISSING_FILE: { kind: "error", text: "The manifest names a file the zip does not hold" },
+    UNLISTED_FILE: { kind: "error", text: "The zip holds this file, but the manifest does not name it" },
+    COUNT_MISMATCH: { kind: "error", text: "The manifest's count is not the number of records" },
+    NOT_JSON: { kind: "error", text: "Not a JSON record" },
+    LINE_TOO_LONG: { kind: "error", text: "A record longer than 4 MB" },
+    MISSING_FIELD: { kind: "error", text: "Missing" },
+    UNKNOWN_FIELD: { kind: "error", text: "Not a field this record has; put it in extra" },
+    WRONG_TYPE: { kind: "error", text: "The wrong kind of value" },
+    NOT_ALLOWED_VALUE: { kind: "error", text: "Not one of the values the field takes" },
+    TOO_SHORT: { kind: "error", text: "Shorter than the field takes" },
+    TOO_LONG: { kind: "error", text: "Longer than the field takes" },
+    BAD_FORMAT: { kind: "error", text: "Not in the field's format: a date and time with its offset, or a date" },
+    DUPLICATE_ID: { kind: "error", text: "The same id appears twice" },
+    UNRESOLVED_REFERENCE: { kind: "error", text: "Points at no record in the bundle" },
+    MISSING_ATTACHMENT: { kind: "error", text: "Its file is not in attachments/" },
+    UNUSED_ATTACHMENT: { kind: "error", text: "No record names this file" },
+    ATTACHMENT_SIZE_MISMATCH: { kind: "error", text: "Its file in attachments/ is a different size" },
+    ATTACHMENT_CHECKSUM_MISMATCH: { kind: "error", text: "Its file in attachments/ has a different checksum" },
+  } satisfies Record<BundleProblemCode, WordingEntrySpec>,
+);

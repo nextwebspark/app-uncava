@@ -4,6 +4,8 @@ import app.lightmove.api.core.audit.constant.PlatformEventType;
 import app.lightmove.api.core.audit.service.AuditService;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
+import app.lightmove.api.core.security.rbac.PlatformAccess;
+import app.lightmove.api.core.security.rbac.PlatformAction;
 import app.lightmove.api.core.wording.model.LiveWording;
 import app.lightmove.api.core.wording.model.WordingEntry;
 import app.lightmove.api.core.wording.model.WordingOverride;
@@ -40,17 +42,19 @@ public class PlatformWordingService {
     private final Wording wording;
     private final PlatformWordingRepository repository;
     private final WordingTextRules rules;
+    private final PlatformAccess platformAccess;
     private final AuditService audit;
 
-    public WordingEntriesResponse entries() {
+    public WordingEntriesResponse entries(UUID readerId) {
         LiveWording live = wording.storedLive();
         Map<String, WordingDraft> drafts = repository.drafts().stream()
                 .collect(Collectors.toMap(WordingDraft::key, Function.identity()));
         Map<String, WordingKeyChange> latest = repository.latestChangeByKey();
         List<WordingEntryResponse> entries = catalogue.entries().stream()
-                .map(entry -> responseOf(entry, live, drafts.get(entry.key()), latest.get(entry.key())))
+                .map(entry -> responseOf(entry, live, drafts.get(entry.key()), latest.get(entry.key()), readerId))
                 .toList();
-        return new WordingEntriesResponse(live.version(), entries);
+        int otherApprovers = platformAccess.countOthersHolding(readerId, PlatformAction.WORDING_PUBLISH);
+        return new WordingEntriesResponse(live.version(), otherApprovers, entries);
     }
 
     public List<WordingHistoryLine> history(String key) {
@@ -77,7 +81,7 @@ public class PlatformWordingService {
                 .detailIfPresent("note", note)
                 .from(httpRequest)
                 .record();
-        return entry(entry);
+        return entry(entry, userId);
     }
 
     /**
@@ -93,7 +97,7 @@ public class PlatformWordingService {
                 .target("wording", key)
                 .from(httpRequest)
                 .record();
-        return catalogue.entry(key).map(this::entry);
+        return catalogue.entry(key).map(entry -> entry(entry, userId));
     }
 
     public List<WordingReleaseSummary> releases() {
@@ -104,7 +108,7 @@ public class PlatformWordingService {
     public WordingReleaseResponse release(int version) {
         int live = repository.liveVersion();
         return repository.release(version)
-                .map(release -> WordingReleaseResponse.of(release, live))
+                .map(release -> WordingReleaseResponse.of(release, live, repository.writersOf(version)))
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "No wording release " + version));
     }
 
@@ -125,13 +129,13 @@ public class PlatformWordingService {
         return catalogue.entry(key).orElseThrow(() -> ApiException.of(ErrorCode.NOT_FOUND));
     }
 
-    private WordingEntryResponse entry(WordingEntry entry) {
+    private WordingEntryResponse entry(WordingEntry entry, UUID readerId) {
         return responseOf(entry, wording.storedLive(), repository.draftOf(entry.key()).orElse(null),
-                repository.latestChangeOf(entry.key()).orElse(null));
+                repository.latestChangeOf(entry.key()).orElse(null), readerId);
     }
 
     private static WordingEntryResponse responseOf(WordingEntry entry, LiveWording live, WordingDraft draft,
-                                                   WordingKeyChange lastChange) {
+                                                   WordingKeyChange lastChange, UUID readerId) {
         WordingOverride published = live.overrides().get(entry.key());
         String serving = WordingPlaceholders.servingEdit(entry, published).orElse(null);
         WordingStatus status = published == null ? WordingStatus.SHIPPED
@@ -140,7 +144,7 @@ public class PlatformWordingService {
                 : WordingStatus.SHIPPED_TEXT_CHANGED;
         WordingDraftResponse draftResponse = draft == null ? null
                 : new WordingDraftResponse(draft.text(), draft.note(), draft.updatedBy(), draft.updatedAt(),
-                        !draft.shippedSha256().equals(entry.shippedSha256()));
+                        !draft.shippedSha256().equals(entry.shippedSha256()), readerId.equals(draft.writerId()));
         return new WordingEntryResponse(entry.key(), entry.page(), entry.area(), entry.kind(), entry.surface(),
                 entry.shippedText(), published == null ? null : published.text(),
                 serving != null ? serving : entry.shippedText(), status, List.copyOf(entry.placeholders()),

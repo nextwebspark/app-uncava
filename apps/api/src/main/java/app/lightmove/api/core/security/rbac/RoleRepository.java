@@ -22,4 +22,14 @@ public interface RoleRepository extends JpaRepository<Role, UUID> {
             where held.user_id = :userId
             """, nativeQuery = true)
     List<String> findPlatformActionNames(@Param("userId") UUID userId);
+
+    @Query(value = """
+            select count(distinct held.user_id)
+            from app_lm_user_platform_role held
+            join app_lm_user holder on holder.id = held.user_id and holder.status = 'ACTIVE'
+            join app_lm_role_action grant_row on grant_row.role_id = held.role_id
+            join app_lm_action granted on granted.id = grant_row.action_id
+            where granted.scope = 'PLATFORM' and granted.name = :action and held.user_id <> :userId
+            """, nativeQuery = true)
+    int countOthersHoldingPlatformAction(@Param("userId") UUID userId, @Param("action") String action);
 }

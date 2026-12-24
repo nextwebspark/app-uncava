@@ -12,7 +12,8 @@ public final class WordingFixtures {
         // TRUNCATE, because the append-only trigger refuses a DELETE even from the fixture's superuser.
         db.execute("""
                 TRUNCATE app_lm_platform_wording_draft, app_lm_platform_wording_label_move,
-                         app_lm_platform_wording_label, app_lm_platform_wording_release
+                         app_lm_platform_wording_label, app_lm_platform_wording_release,
+                         app_lm_platform_wording_release_writer
                 """);
         db.update("""
                 INSERT INTO app_lm_platform_wording_release (version, overrides, changes, note)

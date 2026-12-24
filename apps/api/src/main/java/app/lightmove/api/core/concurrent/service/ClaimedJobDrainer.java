@@ -61,10 +61,10 @@ public final class ClaimedJobDrainer<J> {
         boolean lookAgain = true;
         while (lookAgain) {
             try {
-                Optional<J> claimed = claim.get();
+                Optional<J> claimed = claimUnlessStopping();
                 while (claimed.isPresent()) {
                     work.accept(claimed.get());
-                    claimed = claim.get();
+                    claimed = claimUnlessStopping();
                 }
             } catch (RuntimeException failure) {
                 log.error("The {} worker could not look for a job; the timer looks again", name, failure);
@@ -75,7 +75,15 @@ public final class ClaimedJobDrainer<J> {
         }
     }
 
+    /** A job let go as this instance stops is another's to take: claimed again here, it would lose an attempt. */
+    private Optional<J> claimUnlessStopping() {
+        return shuttingDown ? Optional.empty() : claim.get();
+    }
+
     private boolean isAnotherWaiting() {
+        if (shuttingDown) {
+            return false;
+        }
         try {
             return isOneWaiting.getAsBoolean();
         } catch (RuntimeException failure) {

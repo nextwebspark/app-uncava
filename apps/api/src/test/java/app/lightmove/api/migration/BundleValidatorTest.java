@@ -223,6 +223,72 @@ class BundleValidatorTest {
         return files;
     }
 
+    @Test
+    @DisplayName("a file the manifest does not name, and an attachment no record names, are problems, not dropped "
+            + "without a word; what a desktop adds to a zip is passed over")
+    void nothingInTheZipIsDroppedSilently() throws IOException {
+        Map<String, String> files = goodFiles();
+        files.put("company.jsonl", "{\"id\":\"c1\",\"name\":\"Lost Ltd\"}\n");
+        files.put("__MACOSX/._person.jsonl", "litter");
+        files.put(".DS_Store", "litter");
+        assertThat(validator.validate(zip(files, true)).problems()).containsExactly(
+                new BundleProblem("company.jsonl", 0, null, BundleProblemCode.UNLISTED_FILE, null));
+
+        files.remove("company.jsonl");
+        assertThat(validator.validate(zip(files, true)).problems()).isEmpty();
+
+        String unused = BundleValidator.ATTACHMENTS + "a".repeat(64);
+        files.put(unused, "a CV nobody points at");
+        assertThat(validator.validate(zip(files, true)).problems()).containsExactly(
+                new BundleProblem(unused, 0, null, BundleProblemCode.UNUSED_ATTACHMENT, null));
+    }
+
+    @Test
+    @DisplayName("an attachment is not called unused while a record that may name it could not be read")
+    void unusedAttachmentsWaitForEveryRecord() throws IOException {
+        Map<String, String> files = goodFiles();
+        files.put("document.jsonl", "not json\n");
+
+        assertThat(validator.validate(zip(files, true)).problems()).extracting(BundleProblem::code)
+                .contains(BundleProblemCode.NOT_JSON).doesNotContain(BundleProblemCode.UNUSED_ATTACHMENT);
+    }
+
+    @Test
+    @DisplayName("a NUL character goes from ids, references, names and values alike; an escaped backslash before u0000 "
+            + "is text and stays")
+    void nulCharactersAreDropped() throws IOException {
+        Map<String, String> files = goodFiles();
+        files.put("person.jsonl", """
+                {"id":"p\\u00001","full_name":"Layla\\u0000\\u0000 Haddad","extra":{"cus\\u0000tom":"C:\\\\u0000"}}
+                {"id":"p2","full_name":"Omar Said"}
+                """);
+        Path bundle = zip(files, true);
+        assertThat(validator.validate(bundle).problems()).isEmpty();
+
+        Map<String, JsonNode> people = new LinkedHashMap<>();
+        validator.forEachRecord(Files.newByteChannel(bundle), (entity, line, record) -> {
+            if (entity.equals("person")) {
+                people.put(record.get("id").asString(), record);
+            }
+        });
+        assertThat(people).containsKey("p1");
+        assertThat(people.get("p1").get("full_name").asString()).isEqualTo("Layla Haddad");
+        assertThat(people.get("p1").at("/extra/custom").asString()).isEqualTo("C:\\u0000");
+    }
+
+    @Test
+    @DisplayName("two ids only a NUL character told apart are a duplicate, not a check that cannot finish")
+    void nulCharactersNeverHideADuplicate() throws IOException {
+        Map<String, String> files = goodFiles();
+        files.put("person.jsonl", """
+                {"id":"p1","full_name":"Layla Haddad"}
+                {"id":"p1\\u0000","full_name":"Omar Said"}
+                """);
+
+        assertThat(validator.validate(zip(files, true)).problems()).extracting(BundleProblem::code)
+                .contains(BundleProblemCode.DUPLICATE_ID);
+    }
+
     private static String manifest(Map<String, Long> counts) {
         StringBuilder files = new StringBuilder();
         counts.forEach((entity, count) -> files.append(files.isEmpty() ? "" : ",")

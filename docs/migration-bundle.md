@@ -82,6 +82,12 @@ logged. It checks:
   references);
 - every attachment is present, with the size and SHA-256 its records state, read no further than that size, so a highly
   compressed entry is never inflated in full;
+- every file in the zip is used: one the manifest does not name (`UNLISTED_FILE`), or an attachment no record names
+  (`UNUSED_ATTACHMENT`), is a problem rather than data dropped without a word. What macOS and Windows add to a zip made
+  by hand (`__MACOSX/`, `.DS_Store`, `Thumbs.db`) is passed over. Unused attachments are looked for only when every
+  record could be read, since an unread one may name them;
+- a NUL character, which JSON allows and Postgres refuses, is dropped from ids, field names and values alike before
+  any of the above, so two ids or names it alone told apart are reported as duplicates;
 - paths that are absolute or climb out (`..`), and any name the zip holds twice, are refused;
 - a manifest is at most 1 MB and a record line at most 4 MB.
 

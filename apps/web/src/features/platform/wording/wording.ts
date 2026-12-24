@@ -7,13 +7,13 @@ export const platformWording = defineWording(
   {
     subtitle: {
       kind: "description",
-      text: "The sentences people read on screens, in emails and in reports. An edit is saved as a draft; nothing changes for anyone until it is published, and an earlier release can be put back at any time.",
+      text: "The sentences people read on screens, in emails and in reports. An edit is saved for approval; nothing changes for anyone until another super admin approves it, and an earlier release can be put back at any time.",
     },
     draftsBanner: { kind: "help", text: "Only super admins see drafts. Everyone else reads release {version}." },
-    cannotPublish: { kind: "banner", text: "You can save drafts, not publish them." },
+    cannotPublish: { kind: "banner", text: "You can save drafts, not approve them." },
     legend: {
       kind: "help",
-      text: "Shipped: the text that came with the release. Edited: published here. Draft: saved here, not yet published.",
+      text: "Shipped: the text that came with the release. Edited: published here. Waiting for approval: you wrote it, and another super admin has to approve it. To approve: someone else wrote it, and you can.",
     },
     searchHelp: {
       kind: "help",
@@ -54,6 +54,20 @@ export const platformWording = defineWording(
       kind: "help",
       text: "Only these words are yours to change; the email around them stays as it is.",
     },
+    waitingForApproval: {
+      kind: "banner",
+      text: "Another super admin has to approve this before anyone reads it. You can still change it.",
+    },
+    toApprove: {
+      kind: "banner",
+      text: "{writer} wrote this and it needs approval. If you change it, it becomes yours and someone else has to approve it.",
+    },
+    noOtherApprover: {
+      kind: "banner",
+      text: "You are the only super admin, so nobody can approve what you save. It waits until there is a second one.",
+    },
+    ownDrafts: { kind: "help", text: "You wrote these, so another super admin has to approve them." },
+    nothingToApprove: { kind: "description", text: "There is nothing from anyone else for you to approve." },
     publishBody: {
       kind: "dialog",
       text: "Each screen draws the new wording the next time it renders after fetching it: a page loaded from now on fetches it straight away, a tab already open within five minutes or when it is next shown. Emails and reports use it from the next one sent. Release {version} can be put back at any time.",
@@ -62,7 +76,7 @@ export const platformWording = defineWording(
       kind: "dialog",
       text: "Every text goes back to how release {version} left it, on each screen the next time it renders after fetching it: straight away for a page loaded from now on, within five minutes or when next shown for a tab already open. Drafts are kept, and release {live} can be put live again.",
     },
-    draftSaved: { kind: "toast", text: "Draft saved. Nobody else sees it until it is published." },
+    draftSaved: { kind: "toast", text: "Saved for approval. Nobody reads it until another super admin approves it." },
     draftDiscarded: { kind: "toast", text: "Draft discarded." },
     published: { kind: "toast", text: "Release {version} published. Screens pick it up as they load, or within five minutes." },
     moved: { kind: "toast", text: "Release {version} is live. Screens pick it up as they load, or within five minutes." },

@@ -37,6 +37,11 @@ public class PlatformAccess {
         return !roles.findPlatformActionNames(userId).isEmpty();
     }
 
+    /** How many active people besides this one hold the action: an approval needs one. */
+    public int countOthersHolding(UUID userId, PlatformAction action) {
+        return roles.countOthersHoldingPlatformAction(userId, action.name());
+    }
+
     /**
      * Skips a name this build does not know rather than failing on it: a migration seeding a new platform
      * action lands while older instances are still serving, and this runs on every login, refresh and /me.
