@@ -7,20 +7,21 @@ import { useWording } from "../../../../lib/wording/useWording";
 import { useAuth } from "../../../auth/AuthProvider";
 import { PlatformTwoFactorRequired } from "../../components/PlatformTwoFactorRequired";
 import * as wordingApi from "../api/wordingApi";
-import { PublishWordingDialog } from "../components/PublishWordingDialog";
+import { ApproveWordingDialog } from "../components/ApproveWordingDialog";
 import { WordingReleases } from "../components/WordingReleases";
 import { WordingTexts } from "../components/WordingTexts";
 import { WordingToolbar, type WordingTab } from "../components/WordingToolbar";
 import { WORDING_PATH, WORDING_RELEASES_PATH } from "../lib/wordingLabels";
 import { platformWording } from "../wording";
 
-/** Platform → Wording: the English people read, found in a grid, drafted here and published as releases. */
+/** Platform → Wording: the English people read, found in a grid, drafted here and published once a second person approves. */
 export default function WordingPage({ tab }: { tab: WordingTab }) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const canPublish = user?.platformActions.includes("WORDING_PUBLISH") ?? false;
   const words = useWording(platformWording, ["readFailed", "readFailedBody"]);
-  const [publishing, setPublishing] = useState(false);
+  // One text's key opens the review on that draft alone; null on every draft there is to approve.
+  const [reviewing, setReviewing] = useState<{ only: string | null } | null>(null);
 
   const { data, isPending, error, refetch } = useQuery({
     queryKey: wordingApi.WORDING_ENTRIES_KEY,
@@ -33,16 +34,19 @@ export default function WordingPage({ tab }: { tab: WordingTab }) {
   });
   const nextVersion = Math.max(0, ...(releases.data ?? []).map((release) => release.version)) + 1;
 
+  // Held until the releases are read, which the dialog names, and while the drafts it lists could not be read again.
+  const canReview = canPublish && releases.isSuccess && !error;
+
   if (codeOf(error) === "PLATFORM_TWO_FACTOR_REQUIRED") return <PlatformTwoFactorRequired />;
 
   const toolbar = {
     tab,
     onTab: (next: WordingTab) => navigate(next === "texts" ? WORDING_PATH : WORDING_RELEASES_PATH),
     liveVersion: data?.liveVersion,
-    draftCount: drafts.length,
+    toApprove: drafts.filter((entry) => !entry.draft?.mine).length,
+    waiting: drafts.filter((entry) => entry.draft?.mine).length,
     canPublish,
-    // Held until the releases are read, which the dialog names, and while the drafts it lists could not be read again.
-    onPublish: releases.isSuccess && !error ? () => setPublishing(true) : undefined,
+    onReview: canReview ? () => setReviewing({ only: null }) : undefined,
   };
   const readFailed = !!error && !data && (
     <div role="alert" className="mx-auto max-w-[420px] font-sans">
@@ -62,7 +66,8 @@ export default function WordingPage({ tab }: { tab: WordingTab }) {
           loading={isPending}
           readFailed={readFailed}
           toolbar={toolbar}
-          onReview={canPublish ? () => setPublishing(true) : undefined}
+          otherApprovers={data?.otherApprovers ?? 0}
+          onApprove={canReview ? (key) => setReviewing({ only: key }) : undefined}
         />
       ) : (
         <div className="flex min-h-0 flex-1 flex-col">
@@ -79,12 +84,14 @@ export default function WordingPage({ tab }: { tab: WordingTab }) {
         </div>
       )}
 
-      {publishing && data && releases.isSuccess && drafts.length > 0 && (
-        <PublishWordingDialog
+      {reviewing && data && (
+        <ApproveWordingDialog
           drafts={drafts}
+          only={reviewing.only}
+          otherApprovers={data.otherApprovers}
           liveVersion={data.liveVersion}
           nextVersion={nextVersion}
-          onClose={() => setPublishing(false)}
+          onClose={() => setReviewing(null)}
         />
       )}
     </>

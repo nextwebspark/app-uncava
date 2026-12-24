@@ -82,13 +82,16 @@ export function WordingTexts({
   loading,
   readFailed,
   toolbar,
-  onReview,
+  otherApprovers,
+  onApprove,
 }: {
   entries: WordingEntry[] | undefined;
   loading: boolean;
   readFailed: ReactNode;
   toolbar: WordingToolbarState;
-  onReview?: () => void;
+  otherApprovers: number;
+  /** Opens the review on one draft; absent for someone who may not publish. */
+  onApprove?: (key: string) => void;
 }) {
   const words = useWording(platformWording, TEXTS);
   const panel = useAddressedPanel("text");
@@ -269,7 +272,8 @@ export function WordingTexts({
           entry={open}
           sameText={sameText}
           onOpen={panel.step}
-          onReview={onReview}
+          otherApprovers={otherApprovers}
+          onApprove={onApprove}
           onClose={panel.close}
         />
       )}

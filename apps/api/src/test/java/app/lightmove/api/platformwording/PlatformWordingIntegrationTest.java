@@ -1,6 +1,7 @@
 package app.lightmove.api.platformwording;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
@@ -46,6 +47,8 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
     private static final String DRAFT = """
             {"text":%s,"note":"%s"}
             """;
+
+    private String approverToken;
 
     @Autowired Wording wording;
     @Autowired PlatformConfigReload reload;
@@ -93,10 +96,11 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
         assertThat(drafted.get("status").asString()).isEqualTo("SHIPPED");
         assertThat(bundle().get("texts").size()).isZero();
 
-        JsonNode release = expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Toast reads as Reports\"}"));
+        JsonNode release = approve("Toast reads as Reports");
         assertThat(release.get("version").asInt()).isEqualTo(2);
         assertThat(release.get("live").asBoolean()).isTrue();
-        assertThat(release.get("publishedBy").asString()).isEqualTo("Alok Kumar");
+        assertThat(release.get("publishedBy").asString()).isEqualTo("Dana Aboud");
+        assertThat(release.get("changes").get(0).get("writtenBy").asString()).isEqualTo("Alok Kumar");
         assertThat(release.get("changes").get(0).get("from").asString())
                 .isEqualTo("{name} archived. It stays in Reports.");
         reload.recheck();
@@ -111,6 +115,78 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
         assertThat(toast.get("lastChangedVersion").asInt()).isEqualTo(2);
         assertThat(getJson(admin, WORDING + "/entries/" + TOAST + "/history").get(0).get("note").asString())
                 .isEqualTo("Toast reads as Reports");
+        assertThat(getJson(admin, WORDING + "/entries/" + TOAST + "/history").get(0).get("writtenBy").asString())
+                .isEqualTo("Alok Kumar");
+    }
+
+    @Test
+    @DisplayName("nobody approves wording they wrote, until someone else has saved it last")
+    void aWriterCannotApproveTheirOwnDraft() throws Exception {
+        String writer = superAdmin();
+        expect(200, putJson(writer, draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "Shorter")));
+
+        JsonNode asWriter = getJson(writer, WORDING + "/entries");
+        assertThat(asWriter.get("otherApprovers").asInt()).isEqualTo(othersThan("owner@" + domain));
+        assertThat(entryOf(asWriter, TOAST).get("draft").get("mine").asBoolean()).isTrue();
+        MvcResult refused = postJson(writer, WORDING + "/releases", approvalOf("Mine", asWriter, TOAST));
+        assertThat(refused.getResponse().getStatus()).isEqualTo(403);
+        assertThat(codeOf(refused)).isEqualTo("WORDING_NEEDS_ANOTHER_APPROVER");
+        assertThat(body(refused).get("keys").get(0).asString()).isEqualTo(TOAST);
+        assertThat(getJson(writer, WORDING + "/entries").get("liveVersion").asInt()).isEqualTo(1);
+
+        String second = approver();
+        assertThat(entryOf(getJson(second, WORDING + "/entries"), TOAST).get("draft").get("mine").asBoolean()).isFalse();
+        expect(200, putJson(second, draftOf(TOAST), DRAFT.formatted("\"{name} is now archived.\"", "")));
+        expectRefused(403, "WORDING_NEEDS_ANOTHER_APPROVER", postJson(second, WORDING + "/releases",
+                approvalOf("Mine now", getJson(second, WORDING + "/entries"), TOAST)));
+
+        JsonNode release = expect(201, postJson(writer, WORDING + "/releases",
+                approvalOf("Theirs", getJson(writer, WORDING + "/entries"), TOAST)));
+        assertThat(release.get("changes").get(0).get("writtenBy").asString()).isEqualTo("Dana Aboud");
+    }
+
+    @Test
+    @DisplayName("only the drafts the approver read are published: one saved since is refused, one not named stays a draft")
+    void onlyTheDraftsReadArePublished() throws Exception {
+        String writer = superAdmin();
+        String approver = approver();
+        expect(200, putJson(writer, draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "")));
+        JsonNode asRead = getJson(approver, WORDING + "/entries");
+        expect(200, putJson(writer, draftOf(TOAST), DRAFT.formatted("\"{name} is gone for good.\"", "")));
+        expect(200, putJson(writer, draftOf(EMPTY), DRAFT.formatted("\"Nothing here yet.\"", "")));
+
+        MvcResult refused = postJson(approver, WORDING + "/releases", approvalOf("Read earlier", asRead, TOAST));
+        assertThat(refused.getResponse().getStatus()).isEqualTo(409);
+        assertThat(codeOf(refused)).isEqualTo("WORDING_DRAFTS_MOVED_ON");
+        assertThat(body(refused).get("keys").get(0).asString()).isEqualTo(TOAST);
+
+        JsonNode now = getJson(approver, WORDING + "/entries");
+        JsonNode release = expect(201, postJson(approver, WORDING + "/releases", approvalOf("Read now", now, TOAST)));
+        assertThat(release.get("changes").size()).isEqualTo(1);
+        JsonNode after = getJson(approver, WORDING + "/entries");
+        assertThat(entryOf(after, TOAST).get("draft").isNull()).isTrue();
+        assertThat(entryOf(after, EMPTY).get("draft").get("text").asString()).isEqualTo("Nothing here yet.");
+        expectRefused(409, "WORDING_DRAFTS_MOVED_ON",
+                postJson(approver, WORDING + "/releases", approvalOf("Again", now, TOAST)));
+        expectRefused(400, "VALIDATION_FAILED",
+                postJson(approver, WORDING + "/releases", "{\"note\":\"None\",\"drafts\":[]}"));
+        expectRefused(400, "VALIDATION_FAILED", postJson(approver, WORDING + "/releases", "{\"note\":\"None\"}"));
+    }
+
+    @Test
+    @DisplayName("who wrote a published text is never rewritten, and only an erased account empties it")
+    void aWriterOnRecordIsKept() throws Exception {
+        expect(200, putJson(superAdmin(), draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "")));
+        approve("Shorter");
+
+        assertThatThrownBy(() -> db.update("DELETE FROM app_lm_platform_wording_release_writer"))
+                .hasStackTraceContaining("append-only");
+        assertThatThrownBy(() -> db.update("""
+                UPDATE app_lm_platform_wording_release_writer
+                SET written_by = (SELECT id FROM app_lm_user WHERE email = ?)
+                """, "approver@" + domain)).hasStackTraceContaining("append-only");
+        db.update("UPDATE app_lm_platform_wording_release_writer SET written_by = NULL");
+        assertThat(getJson(approver(), WORDING + "/releases/2").get("changes").get(0).get("writtenBy").isNull()).isTrue();
     }
 
     @Test
@@ -118,7 +194,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
     void aReleaseRollsBackAndForward() throws Exception {
         String admin = superAdmin();
         expect(200, putJson(admin, draftOf(EMPTY), DRAFT.formatted("\"Positions you're seated on show here.\"", "")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Shorter\"}"));
+        approve("Shorter");
 
         JsonNode back = expect(200, putJson(admin, WORDING + "/live", "{\"version\":1,\"reason\":\"Too terse\"}"));
         reload.recheck();
@@ -173,7 +249,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
     void resetAndDiscard() throws Exception {
         String admin = superAdmin();
         expect(200, putJson(admin, draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Shorter\"}"));
+        approve("Shorter");
 
         JsonNode reset = expect(200, putJson(admin, draftOf(TOAST), DRAFT.formatted("null", "Back to what shipped")));
         assertThat(reset.get("draft").get("text").isNull()).isTrue();
@@ -184,12 +260,10 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
         expectRefused(404, "NOT_FOUND",
                 mvc.perform(delete(draftOf(EMPTY)).header("Authorization", bearer(admin))).andReturn());
 
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Back\"}"));
+        approve("Back");
         reload.recheck();
         assertThat(wording.text(TOAST)).isEqualTo("{name} archived. It stays in Reports.");
         assertThat(wording.text(EMPTY)).startsWith("Positions you're on appear here.");
-        expectRefused(409, "WORDING_NOTHING_TO_PUBLISH",
-                postJson(admin, WORDING + "/releases", "{\"note\":\"Nothing\"}"));
     }
 
     @Test
@@ -203,7 +277,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
 
         assertThat(entryOf(getJson(admin, WORDING + "/entries"), TOAST).get("draft").get("outdated").asBoolean())
                 .isTrue();
-        expectRefused(409, "WORDING_DRAFT_OUTDATED", postJson(admin, WORDING + "/releases", "{\"note\":\"Try\"}"));
+        expectRefused(409, "WORDING_DRAFT_OUTDATED", approval("Try"));
     }
 
     @Test
@@ -230,7 +304,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
         String admin = superAdmin();
         expect(200, putJson(admin, draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "")));
         expect(200, putJson(admin, draftOf(EMAIL), DRAFT.formatted("\"{inviter} invited you to {workspace}.\"", "")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Two\"}"));
+        approve("Two");
         reload.recheck();
 
         MvcResult first = mvc.perform(get("/api/v1/wording")).andReturn();
@@ -259,7 +333,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
                 .isEqualTo("REPORTS");
         expect(200, putJson(admin, draftOf(DETAILS_HEADING), DRAFT.formatted("\"Profile\"", "Shorter")));
         expect(200, putJson(admin, draftOf(LOCATION), DRAFT.formatted("\"Based in\"", "")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Report labels\"}"));
+        approve("Report labels");
         reload.recheck();
 
         String body = new String(DocxPackage.read(standardTemplate.branded(ReportAccent.DEFAULT))
@@ -278,7 +352,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
         expect(200, putJson(admin, draftOf(VERIFY_SUBJECT), DRAFT.formatted("\"Confirm your email for Uncava\"", "")));
         expect(200, putJson(admin, draftOf(VERIFY_BODY),
                 DRAFT.formatted("\"Hi {firstName} — confirm this address & you are 100% set up.\"", "Shorter")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Verification email\"}"));
+        approve("Verification email");
         reload.recheck();
 
         EmailMessage email = emailTemplates.buildVerificationEmail("nadia@example.com", "Nadia Haddad", "https://x.test/v");
@@ -316,11 +390,11 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
     void draftsThatChangeNothingAreNamed() throws Exception {
         String admin = superAdmin();
         expect(200, putJson(admin, draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Shorter\"}"));
+        approve("Shorter");
         expect(200, putJson(admin, draftOf(TOAST), DRAFT.formatted("null", "Back to what shipped")));
         expect(200, putJson(admin, WORDING + "/live", "{\"version\":1,\"reason\":\"Shipped again\"}"));
 
-        MvcResult refused = postJson(admin, WORDING + "/releases", "{\"note\":\"Nothing new\"}");
+        MvcResult refused = approval("Nothing new");
 
         assertThat(refused.getResponse().getStatus()).isEqualTo(409);
         JsonNode problem = body(refused);
@@ -376,7 +450,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
         assertThat(mvc.perform(delete(draftOf("test.no.longer.shipped")).header("Authorization", bearer(admin)))
                 .andReturn().getResponse().getStatus()).isEqualTo(204);
         expect(200, putJson(admin, draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"With a stray draft\"}"));
+        approve("With a stray draft");
 
         assertThat(db.queryForObject("SELECT count(*) FROM app_lm_platform_wording_draft", Integer.class)).isZero();
     }
@@ -386,13 +460,13 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
     void aPublishAfterARollBackBuildsOnTheLiveRelease() throws Exception {
         String admin = superAdmin();
         expect(200, putJson(admin, draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Toast\"}"));
+        approve("Toast");
         expect(200, putJson(admin, draftOf(EMPTY), DRAFT.formatted("\"Nothing here yet.\"", "")));
-        expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Empty state\"}"));
+        approve("Empty state");
         expect(200, putJson(admin, WORDING + "/live", "{\"version\":2,\"reason\":\"Empty state read badly\"}"));
 
         expect(200, putJson(admin, draftOf(CLIENTS), DRAFT.formatted("\"No {units} yet.\"", "")));
-        JsonNode release = expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Clients\"}"));
+        JsonNode release = approve("Clients");
         reload.recheck();
 
         assertThat(release.get("version").asInt()).isEqualTo(4);
@@ -416,7 +490,7 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
                 .isEqualTo("SHIPPED_TEXT_CHANGED");
 
         expect(200, putJson(admin, draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "Still right")));
-        JsonNode release = expect(201, postJson(admin, WORDING + "/releases", "{\"note\":\"Checked\"}"));
+        JsonNode release = approve("Checked");
 
         assertThat(release.get("changes").get(0).get("to").asString()).isEqualTo("{name} is archived.");
         assertThat(entryOf(getJson(admin, WORDING + "/entries"), TOAST).get("status").asString()).isEqualTo("EDITED");
@@ -434,6 +508,49 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
         } finally {
             db.execute("ALTER TABLE app_lm_platform_wording_release_away RENAME TO app_lm_platform_wording_release");
         }
+    }
+
+    /** A second super admin, since nobody approves what they wrote themselves. */
+    private String approver() throws Exception {
+        if (approverToken == null) {
+            String address = "approver@" + domain;
+            createWorkspace(verifiedUser("Dana Aboud", address), "Platform Approver Firm");
+            grantSuperAdmin(address);
+            approverToken = login(address);
+        }
+        return approverToken;
+    }
+
+    private JsonNode approve(String note) throws Exception {
+        return expect(201, approval(note));
+    }
+
+    /** The second super admin approving every draft as it stands. */
+    private MvcResult approval(String note) throws Exception {
+        JsonNode list = getJson(approver(), WORDING + "/entries");
+        List<String> drafted = new ArrayList<>();
+        list.get("entries").forEach(entry -> {
+            if (!entry.get("draft").isNull()) {
+                drafted.add(entry.get("key").asString());
+            }
+        });
+        return postJson(approver(), WORDING + "/releases", approvalOf(note, list, drafted.toArray(String[]::new)));
+    }
+
+    private String approvalOf(String note, JsonNode asRead, String... keys) {
+        List<Map<String, String>> drafts = new ArrayList<>();
+        for (String key : keys) {
+            drafts.add(Map.of("key", key, "updatedAt", entryOf(asRead, key).get("draft").get("updatedAt").asString()));
+        }
+        return json.writeValueAsString(Map.of("note", note, "drafts", drafts));
+    }
+
+    /** The context is shared, so other suites' super admins count too. */
+    private int othersThan(String email) {
+        return db.queryForObject("""
+                SELECT count(DISTINCT held.user_id) FROM app_lm_user_platform_role held
+                JOIN app_lm_user u ON u.id = held.user_id WHERE u.status = 'ACTIVE' AND u.email <> ?
+                """, Integer.class, email);
     }
 
     private JsonNode bundle() throws Exception {

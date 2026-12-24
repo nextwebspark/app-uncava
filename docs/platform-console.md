@@ -116,12 +116,12 @@ The call path every prompt goes through is `docs/llm-guardrails.md`. The second 
 
 ## Wording
 
-`core/wording` serves, `platformwording` manages; V287. The whole of it is [platform-wording.md](platform-wording.md).
+`core/wording` serves, `platformwording` manages; V287, V292. The whole of it is [platform-wording.md](platform-wording.md).
 
 - **Shipped text is code**: a catalogue the release ships, generated for the screens from the SPA's wording modules.
   No edit means the shipped text serves.
-- **Drafts, then releases.** A draft changes nothing anyone reads; publishing makes every draft the next release,
-  and the `live` label names the one that serves. Publish and a move of the label need `WORDING_PUBLISH` and a fresh
+- **Drafts, then releases.** A draft changes nothing anyone reads; a second super admin approves it, which makes it the
+  next release, and nobody approves what they wrote. The `live` label names the one that serves. Publish and a move of the label need `WORDING_PUBLISH` and a fresh
   code, and every instance reloads within seconds (`core/reload`).
 - **What an edit must keep**: the shipped text's placeholders exactly, plain text with no link, none of the
   never-on-screen words, and the text's limit.

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Icon, ICONS } from "../../../../components/layout/Icon";
 import { Popover } from "../../../../components/ui/Popover";
-import { TOOLBAR_GHOST, TOOLBAR_PRIMARY, TOOLBAR_ROW, ToolbarLabel, ToolbarViewSwitch } from "../../../../components/ui/Toolbar";
+import { TOOLBAR_GHOST, TOOLBAR_OUTLINE, TOOLBAR_PRIMARY, TOOLBAR_ROW, ToolbarLabel, ToolbarViewSwitch } from "../../../../components/ui/Toolbar";
+import { cn } from "../../../../lib/cn";
 import { useWording } from "../../../../lib/wording/useWording";
 import { platformWording } from "../wording";
 
@@ -18,10 +19,13 @@ export interface WordingToolbarState {
   tab: WordingTab;
   onTab: (tab: WordingTab) => void;
   liveVersion: number | undefined;
-  draftCount: number;
+  /** Drafts someone else wrote, which the reader may approve. */
+  toApprove: number;
+  /** Drafts the reader wrote, which someone else has to. */
+  waiting: number;
   canPublish: boolean;
   /** Absent while the releases are still being read. */
-  onPublish: (() => void) | undefined;
+  onReview: (() => void) | undefined;
 }
 
 /** The bar over Wording, laid out as Strategy's and In universe's: views, search and filter, then the actions. */
@@ -29,9 +33,10 @@ export function WordingToolbar({
   tab,
   onTab,
   liveVersion,
-  draftCount,
+  toApprove,
+  waiting,
   canPublish,
-  onPublish,
+  onReview,
   search,
   columns,
 }: WordingToolbarState & { search?: ReactNode; columns?: ReactNode }) {
@@ -59,12 +64,17 @@ export function WordingToolbar({
           )}
         </Popover>
         {columns}
-        {draftCount > 0 &&
+        {toApprove + waiting > 0 &&
           (canPublish ? (
-            <button type="button" disabled={!onPublish} onClick={onPublish} className={TOOLBAR_PRIMARY}>
-              <Icon d={ICONS.check} size={15} className="flex-none" />
-              <ToolbarLabel>Review and publish</ToolbarLabel>{" "}
-              <span className="font-u-num text-note">{draftCount}</span>
+            <button
+              type="button"
+              disabled={!onReview}
+              onClick={onReview}
+              className={toApprove > 0 ? TOOLBAR_PRIMARY : cn(TOOLBAR_OUTLINE, "disabled:cursor-not-allowed disabled:opacity-50")}
+            >
+              <Icon d={toApprove > 0 ? ICONS.check : ICONS.clock} size={15} className="flex-none" />
+              <ToolbarLabel>{toApprove > 0 ? "Review and approve" : "Waiting for approval"}</ToolbarLabel>{" "}
+              <span className="font-u-num text-note">{toApprove || waiting}</span>
             </button>
           ) : (
             <span className="text-note text-u-text2">{words.cannotPublish()}</span>
