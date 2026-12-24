@@ -27,7 +27,8 @@ COPY fonts.lock /tmp/fonts.lock
 
 # Carlito and Caladea (Calibri's and Cambria's metrics), Liberation and Noto come with the base image: the build fails
 # if a release drops one. Open Sans, Poppins and Arbutus Slab come from google/fonts at one commit, each file checked
-# against fonts.lock, with each family's OFL licence beside it.
+# against fonts.lock, with each family's OFL licence beside it. GitHub answers 429 to a busy shared runner, which failed
+# the build outright: each download is tried again, waiting as long as its Retry-After says.
 RUN set -eu; \
     for font in 'Carlito-*' 'Caladea-*' 'LiberationSans-*' 'NotoSans*'; do \
         find /usr/share/fonts -name "$font" | grep -q . || { echo "the base image no longer ships $font" >&2; exit 1; }; \
@@ -36,7 +37,7 @@ RUN set -eu; \
     mkdir -p "$target"; \
     while read -r sha256 name path; do \
         case "$sha256" in ''|'#'*) continue ;; esac; \
-        curl -fsSLg --proto '=https' --tlsv1.2 -o "$target/$name" \
+        curl -fsSLg --proto '=https' --tlsv1.2 --retry 6 --retry-max-time 180 -o "$target/$name" \
             "https://raw.githubusercontent.com/google/fonts/${GOOGLE_FONTS_COMMIT}/${path}"; \
         echo "$sha256  $target/$name" | sha256sum -c --quiet -; \
     done < /tmp/fonts.lock; \
