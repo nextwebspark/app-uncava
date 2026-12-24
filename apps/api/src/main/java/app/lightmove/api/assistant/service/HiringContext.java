@@ -1,9 +1,8 @@
 package app.lightmove.api.assistant.service;
 
-import app.lightmove.api.assistant.model.HiringSide;
 import app.lightmove.api.common.persona.model.HiringCompanyProfile;
 import app.lightmove.api.common.persona.model.HiringPersona;
-import app.lightmove.api.workspace.constant.WorkspaceMode;
+import app.lightmove.api.universe.model.HiringSide;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -45,8 +44,8 @@ final class HiringContext {
     }
 
     static String render(HiringSide side) {
-        if (side.firm().mode() == WorkspaceMode.AGENCY) {
-            HiringCompanyProfile agency = side.firm().profile();
+        if (side.runByAgency()) {
+            HiringCompanyProfile agency = side.firmProfile();
             String summary = agency.persona() == null ? null : flattened(agency.persona().summary());
             String framing = AGENCY_FRAMING.formatted(
                     flattened(agency.name()), summary == null ? "" : " (" + summary + ")");

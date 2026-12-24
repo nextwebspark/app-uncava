@@ -86,7 +86,7 @@ class PersonConsentIntegrationTest extends FlowTestSupport {
                 .isEqualTo("consent");
         assertThat(db.queryForList("select metadata ->> 'changed' from app_lm_audit_event where workspace_id = ?::uuid"
                 + " and metadata ->> 'section' = 'candidatePrivacy' order by id", String.class, workspace))
-                .containsExactly("controllerName,privacyContactEmail,noticeUrl,privacyMode,marketing");
+                .containsExactly("controllerName,privacyContactEmail,noticeUrl,trackConsent,marketing");
     }
 
     @Test
@@ -196,6 +196,29 @@ class PersonConsentIntegrationTest extends FlowTestSupport {
         assertThat(body(call(get("/api/v1/candidates?view=consent_refused"), null).andReturn())
                 .at("/viewCounts/consentRefused").asInt()).isEqualTo(1);
         assertThat(kinds()).contains("CONSENT_ANSWERED");
+    }
+
+    @Test
+    @DisplayName("an objector's older page takes a no and sends nothing back, and refuses a yes")
+    void anObjectorsOlderPageTakesNoYesAndSendsNothing() throws Exception {
+        call(put("/api/v1/workspace/candidate-privacy"), CONSENT_MODE).andExpect(status().isOk());
+        ask(person, "keep_on_file", "marketing").andExpect(status().isOk());
+        String token = tokenOf(emailTo("noor@example.com"));
+        JsonNode page = body(mvc.perform(get("/api/v1/privacy/links/" + token)).andExpect(status().isOk())
+                .andReturn());
+        db.update("update app_lm_person set do_not_contact = true, do_not_contact_source = 'OPTED_OUT_BY_EMAIL'"
+                + " where id = ?::uuid", UUID.fromString(person));
+        long sentBefore = email.sent().size();
+
+        assertThat(codeOf(answer(token, consentIdOf(page, "keep_on_file"), "given", consentIdOf(page, "marketing"),
+                "declined").andExpect(status().isConflict()).andReturn())).isEqualTo("PERSON_OBJECTION_HELD");
+        answer(token, consentIdOf(page, "marketing"), "declined", null, null).andExpect(status().isNoContent());
+
+        assertThat(db.queryForObject("select status from app_lm_person_consent where id = ?::uuid", String.class,
+                UUID.fromString(consentIdOf(page, "marketing")))).isEqualTo("DECLINED");
+        assertThat(db.queryForObject("select status from app_lm_person_consent where id = ?::uuid", String.class,
+                UUID.fromString(consentIdOf(page, "keep_on_file")))).isEqualTo("REQUESTED");
+        assertThat(email.sent()).hasSize((int) sentBefore);
     }
 
     @Test
@@ -445,7 +468,7 @@ class PersonConsentIntegrationTest extends FlowTestSupport {
     }
 
     @Test
-    @DisplayName("a keep-on-file consent in force holds someone out of the retention review; asking does not")
+    @DisplayName("a keep-on-file consent in force holds someone out of the retention review; an unanswered ask, three months")
     void retentionHonoursConsent() throws Exception {
         call(put("/api/v1/workspace/candidate-privacy"), CONSENT_MODE).andExpect(status().isOk());
         db.update("update app_lm_project set archived_at = now(), archived_by = ?::uuid where id = ?::uuid",
@@ -458,7 +481,11 @@ class PersonConsentIntegrationTest extends FlowTestSupport {
 
         ask(person, "keep_on_file").andExpect(status().isOk());
         emailTo("noor@example.com");
-        assertThat(dueCount()).as("a request is no activity").isEqualTo(1);
+        // E1 (#1475): asked and not answered holds them three months from the request, though a request is no activity.
+        assertThat(dueCount()).as("an unanswered ask holds them").isZero();
+        db.update("update app_lm_person_consent set requested_at = now() - interval '4 months' where person_id = ?::uuid",
+                UUID.fromString(person));
+        assertThat(dueCount()).as("a request is no activity: past its three months, they are due").isEqualTo(1);
 
         call(post("/api/v1/candidates/" + person + "/consents/recorded"), """
                 {"purpose":"keep_on_file","answer":"given","answeredOn":"%s"}""".formatted(today()))

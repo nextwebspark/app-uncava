@@ -9,15 +9,16 @@ import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.storage.service.DocumentStore;
 import app.lightmove.api.core.tenant.WorkspaceScope;
 import app.lightmove.api.migration.constant.BundleState;
+import app.lightmove.api.migration.constant.DiscardReason;
 import app.lightmove.api.migration.dto.BundleUploadResponse;
 import app.lightmove.api.migration.model.BundleParts;
+import app.lightmove.api.migration.model.DiscardedBundle;
 import app.lightmove.api.migration.model.HeldBundle;
 import app.lightmove.api.migration.model.Migration;
 import app.lightmove.api.migration.model.MigrationCheckQueued;
 import app.lightmove.api.migration.model.StoredPart;
 import app.lightmove.api.migration.repository.MigrationPartRepository;
 import app.lightmove.api.migration.repository.MigrationRepository;
-import app.lightmove.api.migration.repository.StagedRecordRepository;
 import app.lightmove.api.workspace.service.SandboxWorkspaces;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.ByteArrayInputStream;
@@ -46,7 +47,7 @@ public class MigrationBundleUpload {
 
     private final MigrationRepository migrations;
     private final MigrationPartRepository parts;
-    private final StagedRecordRepository staged;
+    private final MigrationBundleDiscard bundles;
     private final MigrationService service;
     private final SandboxWorkspaces firms;
     private final DocumentStore store;
@@ -56,33 +57,34 @@ public class MigrationBundleUpload {
     private final LightMoveProperties properties;
 
     /**
-     * Throws away the last upload, its parts and whatever it staged, and opens a new one.
+     * Throws away the last upload, its parts and whatever it staged, and opens a new one. The staged records go under
+     * the row lock: deleted after it, a slow start once took what a second upload had staged meanwhile.
      *
      * @throws ApiException {@code MIGRATION_CHECK_RUNNING}, {@code MIGRATION_BUNDLE_TOO_LARGE},
      *                      {@code MIGRATION_FIRM_NOT_ELIGIBLE}
      */
-    public BundleUploadResponse start(UUID operatorId, UUID migrationId, String fileName, long sizeBytes) {
+    public BundleUploadResponse start(UUID operatorId, UUID migrationId, String fileName, long sizeBytes,
+                                      HttpServletRequest httpRequest) {
         if (sizeBytes > properties.migration().maxBundleSize().toBytes()) {
             throw ApiException.of(ErrorCode.MIGRATION_BUNDLE_TOO_LARGE);
         }
         Migration migration = service.require(migrationId);
         firms.requireEligibleFirm(migration.firmWorkspaceId());
         UUID uploadId = UUID.randomUUID();
-        HeldBundle replaced = transactions.execute(status -> {
-            HeldBundle held = lock(migrationId);
+        DiscardedBundle replaced = WorkspaceScope.call(migration.firmWorkspaceId(), () -> transactions.execute(status -> {
+            HeldBundle held = service.lock(migrationId);
             if (held.state().isBeingChecked()) {
                 throw ApiException.of(ErrorCode.MIGRATION_CHECK_RUNNING);
             }
-            parts.deleteAll(migrationId);
+            DiscardedBundle discarded = bundles.discard(migration, held);
             migrations.startUpload(migrationId, uploadId, fileName.strip(), sizeBytes, operatorId);
-            return held;
-        });
+            return discarded;
+        }));
+        bundles.record(migration, replaced, DiscardReason.REPLACED, operatorId, httpRequest);
         // Only the upload this one replaced: another start racing this one deletes its own predecessor, never ours.
-        if (replaced != null && replaced.uploadId() != null) {
-            deleteStored(migration, migration.uploadPrefix(replaced.uploadId()));
+        if (replaced.held().uploadId() != null) {
+            deleteStored(migration, migration.uploadPrefix(replaced.held().uploadId()));
         }
-        WorkspaceScope.run(migration.firmWorkspaceId(), () -> transactions.executeWithoutResult(status ->
-                staged.deleteAll(migration.firmWorkspaceId(), migrationId)));
         return new BundleUploadResponse(uploadId, MigrationSettings.PART_SIZE_BYTES,
                 new BundleParts(sizeBytes).count());
     }
@@ -116,11 +118,12 @@ public class MigrationBundleUpload {
             throw new UncheckedIOException("A migration part could not be stored", unstored);
         }
         StoredPart part = new StoredPart(partNumber, bytes.length, key);
-        List<String> replaced = transactions.execute(status -> lock(migrationId).isUploading(uploadId)
-                ? parts.record(migrationId, part).stream().toList()
-                : null);
+        List<String> replaced = transactions.execute(status ->
+                migrations.lockBundle(migrationId).filter(held -> held.isUploading(uploadId)).isPresent()
+                        ? parts.record(migrationId, part).stream().toList()
+                        : null);
         if (replaced == null) {
-            // Finished or replaced while this part was stored: these bytes are read by nobody.
+            // Finished, replaced or deleted while this part was stored: these bytes are read by nobody.
             deleteStored(migration, key);
             throw ApiException.of(ErrorCode.MIGRATION_UPLOAD_NOT_OPEN);
         }
@@ -135,7 +138,7 @@ public class MigrationBundleUpload {
     public void finish(UUID operatorId, UUID migrationId, UUID uploadId, HttpServletRequest httpRequest) {
         Migration migration = service.require(migrationId);
         Integer partCount = transactions.execute(status -> {
-            if (!lock(migrationId).isUploading(uploadId) || !isUploading(migration, uploadId)) {
+            if (!service.lock(migrationId).isUploading(uploadId) || !isUploading(migration, uploadId)) {
                 throw ApiException.of(ErrorCode.MIGRATION_UPLOAD_NOT_OPEN);
             }
             List<StoredPart> arrived = parts.inOrder(migrationId);
@@ -154,10 +157,6 @@ public class MigrationBundleUpload {
                 .detail("parts", partCount)
                 .from(httpRequest)
                 .record();
-    }
-
-    private HeldBundle lock(UUID migrationId) {
-        return migrations.lockBundle(migrationId).orElseThrow(() -> ApiException.of(ErrorCode.NOT_FOUND));
     }
 
     private static boolean isUploading(Migration migration, UUID uploadId) {

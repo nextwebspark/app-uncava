@@ -14,12 +14,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.JsonNode;
 
 /**
- * The write tools: listed with honest hints, answered by the same gate as the public API's writes — the key's write
- * scope, the workspace's switch for AI apps (apart from its switch for keys), the caller's seat — and never offered to
- * an OAuth connection, whose consent cannot grant a write yet.
+ * The write tools: listed with honest hints, answered by the same gate as the public API's writes — the key's or the
+ * consent's write scope, the workspace's switch for AI apps (apart from its switch for keys), the caller's seat.
  */
 @IntegrationTest
 class McpWriteToolsIntegrationTest extends McpFlowSupport {
@@ -148,18 +148,58 @@ class McpWriteToolsIntegrationTest extends McpFlowSupport {
     }
 
     @Test
-    @DisplayName("an OAuth connection is told it cannot write rather than sent to ask for a scope no consent grants")
-    void oauthIsNotSteppedUpToAWrite() throws Exception {
+    @DisplayName("an OAuth connection without the change is sent to ask for it, only where the workspace takes changes")
+    void oauthIsSteppedUpToAWrite() throws Exception {
         String admin = adminOf(domain);
         String finance = project(admin, "Chief Financial Officer");
         String candidateId = mapped(admin, finance, capture(admin, finance, "ACWA Power"), "Layla Haddad");
-        allowWrites(admin, false, true);
         String token = connect(registerClient(), admin, "candidates:read").get("access_token").asText();
 
         assertThat(refusalOf(tool(token, "uncava_move_candidate_stage", """
                 {"positionId":"%s","candidateId":"%s","stage":"declined"}""".formatted(finance, candidateId))))
-                .startsWith("This connection lacks candidates:write.");
+                .as("no consent would grant it, so asking again would only loop")
+                .isEqualTo("This workspace does not allow changes through this connection. An admin of the "
+                        + "workspace can allow them");
+
+        allowWrites(admin, false, true);
+        MvcResult stepUp = mvc.perform(call(token, """
+                {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"uncava_move_candidate_stage",
+                 "arguments":{"positionId":"%s","candidateId":"%s","stage":"declined"}}}"""
+                .formatted(finance, candidateId))).andReturn();
+        assertThat(stepUp.getResponse().getStatus()).isEqualTo(403);
+        assertThat(stepUp.getResponse().getHeader("WWW-Authenticate"))
+                .contains("error=\"insufficient_scope\"", "scope=\"candidates:write\"");
         assertThat(spaCandidate(admin, finance, candidateId).get("triageStatus").asText()).isEqualTo("inUniverse");
+    }
+
+    @Test
+    @DisplayName("an OAuth connection's change lands as its person's, and stops when the admin turns AI changes off")
+    void oauthWritesAsItsPerson() throws Exception {
+        String admin = adminOf(domain);
+        String finance = project(admin, "Chief Financial Officer");
+        String candidateId = mapped(admin, finance, capture(admin, finance, "ACWA Power"), "Layla Haddad");
+        allowWrites(admin, false, true);
+        String token = connect(registerClient(), admin, "candidates:write").get("access_token").asText();
+        assertThat(resultOf(tool(token, "uncava_whoami", "{}")).get("scopes").toString())
+                .as("a change brings its read, as a key's does")
+                .isEqualTo("[\"candidates:read\",\"candidates:write\"]");
+
+        assertThat(resultOf(tool(token, "uncava_move_candidate_stage", """
+                {"positionId":"%s","candidateId":"%s","stage":"declined"}""".formatted(finance, candidateId)))
+                .get("fullName").asText()).isEqualTo("Layla Haddad");
+        assertThat(spaCandidate(admin, finance, candidateId).get("triageStatus").asText()).isEqualTo("declined");
+        assertThat(db.queryForObject("""
+                select count(*) from app_lm_audit_event
+                where event_type = 'CAPABILITY_CALL' and metadata->>'via' = 'MCP_OAUTH' and outcome = 'SUCCESS'
+                  and actor_user_id = ?::uuid and target_id = ?""", Integer.class,
+                sessionTokens.decode(admin).getSubject(), finance)).isEqualTo(1);
+
+        allowWrites(admin, false, false);
+        assertThat(refusalOf(tool(token, "uncava_move_candidate_stage", """
+                {"positionId":"%s","candidateId":"%s","stage":"inUniverse"}""".formatted(finance, candidateId))))
+                .isEqualTo("This workspace does not allow changes through this connection. An admin of the "
+                        + "workspace can allow them");
+        assertThat(spaCandidate(admin, finance, candidateId).get("triageStatus").asText()).isEqualTo("declined");
     }
 
     private void allowWrites(String admin, boolean publicApi, boolean mcp) throws Exception {

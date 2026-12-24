@@ -9,7 +9,7 @@ import app.lightmove.api.candidate.model.SuppressionAddition;
 import app.lightmove.api.candidate.model.SuppressionKey;
 import app.lightmove.api.candidate.model.WorkspaceSuppression;
 import app.lightmove.api.candidate.repository.WorkspaceSuppressionRepository;
-import app.lightmove.api.common.constant.ApiValueEnum;
+import app.lightmove.api.core.constant.ApiValueEnum;
 import app.lightmove.api.core.audit.constant.ProjectEventType;
 import app.lightmove.api.core.audit.service.AuditService;
 import app.lightmove.api.core.crypto.model.KeyedHash;
@@ -24,6 +24,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
@@ -106,6 +107,11 @@ public class SuppressionListService {
         return new SuppressionAddition(toResponses(rows), added);
     }
 
+    @Transactional(readOnly = true)
+    public Optional<SuppressionReason> reasonOf(UUID workspaceId, UUID suppressionId) {
+        return suppressions.findByIdAndWorkspaceId(suppressionId, workspaceId).map(WorkspaceSuppression::getReason);
+    }
+
     /** Lifts an entry: the person may be filed again from then on. */
     @Transactional
     public void remove(UUID userId, UUID workspaceId, UUID suppressionId, HttpServletRequest httpRequest) {
@@ -119,7 +125,7 @@ public class SuppressionListService {
                 .record();
     }
 
-    private static List<SuppressionKey> keysOf(AddSuppressionRequest request) {
+    static List<SuppressionKey> keysOf(AddSuppressionRequest request) {
         List<SuppressionKey> keys = new ArrayList<>();
         if (request.linkedinUrl() != null && !request.linkedinUrl().isBlank()) {
             SuppressionKey profile = SuppressionKey.ofProfileUrlOrNull(withScheme(request.linkedinUrl().strip()));

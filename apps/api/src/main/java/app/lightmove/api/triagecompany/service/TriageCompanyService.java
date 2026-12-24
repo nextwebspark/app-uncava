@@ -1,9 +1,10 @@
 package app.lightmove.api.triagecompany.service;
 
-import app.lightmove.api.common.constant.ApiValueEnum;
 import app.lightmove.api.core.audit.constant.ProjectEventType;
 import app.lightmove.api.core.audit.service.AuditService;
 import app.lightmove.api.core.config.LightMoveProperties;
+import app.lightmove.api.core.constant.ApiValueEnum;
+import app.lightmove.api.core.constant.SortDirection;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.stream.ProjectStreamKind;
@@ -12,12 +13,7 @@ import app.lightmove.api.core.text.service.LikePatterns;
 import app.lightmove.api.core.text.service.LinkedInUrls;
 import app.lightmove.api.customcolumn.constant.CustomColumnTarget;
 import app.lightmove.api.customcolumn.service.CustomColumnService;
-import app.lightmove.api.project.repository.ProjectRepository;
-import app.lightmove.api.strategy.constant.CompanySortField;
-import app.lightmove.api.strategy.constant.SortDirection;
-import app.lightmove.api.strategy.model.CompanyRow;
-import app.lightmove.api.strategy.model.CompanyScope;
-import app.lightmove.api.strategy.service.ApolloCompanyQueryService;
+import app.lightmove.api.project.service.ProjectLookup;
 import app.lightmove.api.strategy.service.StrategyService;
 import app.lightmove.api.triagecompany.constant.TriageCompanySource;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
@@ -38,6 +34,10 @@ import app.lightmove.api.triagecompany.model.TriageCompanyRenamed;
 import app.lightmove.api.triagecompany.model.TriageCompanyWorked;
 import app.lightmove.api.triagecompany.repository.TriageCompanyRepository;
 import app.lightmove.api.triagecompany.repository.TriageCompanyWriter;
+import app.lightmove.api.companyuniverse.constant.CompanySortField;
+import app.lightmove.api.companyuniverse.model.CompanyRow;
+import app.lightmove.api.companyuniverse.model.CompanyScope;
+import app.lightmove.api.companyuniverse.service.ApolloCompanyQueryService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Comparator;
 import java.util.List;
@@ -49,6 +49,7 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -60,6 +61,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class TriageCompanyService {
 
     /** The doors a caller may supply a company through. {@code STRATEGY} is the server's to write. */
@@ -73,7 +75,7 @@ public class TriageCompanyService {
 
     private final TriageCompanyRepository triaged;
     private final TriageCompanyWriter writer;
-    private final ProjectRepository projects;
+    private final ProjectLookup projects;
     private final StrategyService strategy;
     private final CustomColumnService customColumns;
     private final AuditService audit;
@@ -451,16 +453,7 @@ public class TriageCompanyService {
         events.publishEvent(new TriageCompanyWorked(projectId, triageCompanyId));
 
         if (request.status() != null) {
-            TriageCompanyStatus status = TriageCompanyStatus.fromValue(request.status());
-            if (status == null) {
-                throw new ApiException(ErrorCode.VALIDATION_FAILED, "Unknown status: " + request.status());
-            }
-            TriageCompanyStatus from = company.getStatus();
-            company.moveTo(status);
-            if (from != status || request.executiveIds() != null) {
-                events.publishEvent(new TriageCompanyMoved(projectId, triageCompanyId, from, status, userId,
-                        request.executiveIds() == null ? null : Set.copyOf(request.executiveIds())));
-            }
+            moveHeld(company, TriageCompanyStatus.require(request.status()), request.executiveIds(), userId);
         }
         if (request.noExecutiveFound() != null) {
             if (request.noExecutiveFound()) {
@@ -477,6 +470,17 @@ public class TriageCompanyService {
                 .detailIfPresent("noExecutiveFound", Objects.toString(request.noExecutiveFound(), null))
                 .record();
         return TriageCompanyResponseMapper.toDto(company);
+    }
+
+    /** The single move's own step, for a caller already holding the transaction; null names nobody. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void moveHeld(TriageCompany company, TriageCompanyStatus status, List<UUID> executiveIds, UUID userId) {
+        TriageCompanyStatus from = company.getStatus();
+        company.moveTo(status);
+        if (from != status || executiveIds != null) {
+            events.publishEvent(new TriageCompanyMoved(company.getProjectId(), company.getId(), from, status, userId,
+                    executiveIds == null ? null : Set.copyOf(executiveIds)));
+        }
     }
 
     /**
@@ -568,8 +572,16 @@ public class TriageCompanyService {
         if (executivesRemoved > expectedExecutives) {
             throw ApiException.withProperty(ErrorCode.TRIAGE_COMPANY_HAS_EXECUTIVES, "count", executivesRemoved);
         }
+        removeHeld(company, executivesRemoved, userId, workspaceId, httpRequest);
+    }
+
+    /** The single removal's own step, for a caller already holding the lock and the transaction. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void removeHeld(TriageCompany company, long executivesRemoved, UUID userId, UUID workspaceId,
+                           HttpServletRequest httpRequest) {
+        UUID projectId = company.getProjectId();
         if (executivesRemoved > 0) {
-            events.publishEvent(new TriageCompanyRemoved(projectId, workspaceId, triageCompanyId, userId));
+            events.publishEvent(new TriageCompanyRemoved(projectId, workspaceId, company.getId(), userId));
             stream.publish(projectId, ProjectStreamKind.CANDIDATE_MOVED);
         }
         delete(company, executivesRemoved, userId, workspaceId, httpRequest);

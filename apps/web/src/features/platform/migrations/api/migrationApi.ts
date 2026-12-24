@@ -25,6 +25,11 @@ export function createMigration(migration: CreateMigration): Promise<Migration> 
   return request<Migration>("/platform/migrations", { method: "POST", body: migration });
 }
 
+/** Asks a fresh two-factor code first: its export, staged records and sandbox go with it. */
+export function deleteMigration(migrationId: string): Promise<void> {
+  return request<void>(base(migrationId), { method: "DELETE" });
+}
+
 /** Asks a fresh two-factor code first: the file holds the firm's people. Throws away the last upload. */
 export function startUpload(migrationId: string, fileName: string, sizeBytes: number): Promise<BundleUpload> {
   return request<BundleUpload>(`${base(migrationId)}/uploads`, { method: "POST", body: { fileName, sizeBytes } });

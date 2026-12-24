@@ -45,7 +45,7 @@ version, the time and who (`dpa_version`, `dpa_accepted_at`, `dpa_accepted_by`, 
 | P5. Outreach | executives | sequences, emails both ways, attachments, meetings booked |
 | P6. Notetaker | executives and consultants on the call | recordings' transcripts, call notes, suggested changes, live copilot lines |
 | P7. Client access | client representatives | name, email, the mandates they read |
-| P8. Reports and exports | executives | the position report (including diversity counts), CSV and workspace exports |
+| P8. Reports and exports | executives | the position report (including diversity counts), CSV and workspace exports; the confidential report the firm sends its client, with the person's photo on the cover where the record holds one, filed in Documents |
 | P9. Public API and MCP | executives | read-only, by scope, to recipients the firm chooses |
 
 **Sub-processors:** [subprocessors.md](subprocessors.md). **Transfers:** to the US for all of the above ([tia.md](tia.md)).
@@ -68,5 +68,6 @@ version, the time and who (`dpa_version`, `dpa_accepted_at`, `dpa_accepted_by`, 
 
 **Measures not yet in place** (also in [dpia.md](dpia.md) §5): automated backups and point-in-time recovery are off;
 humans can be granted direct access to every tenant (`ops/cloudsql/grant-db-user.sh`, gap G1); no Data Access audit
-logs on Cloud SQL, GCS or Secret Manager; no alert on any audit event; Vertex AI at `global` ([residency-adr.md](residency-adr.md) §1); the
-`DATA_PROTECTION_ENABLED`, `SUPPRESSION_LIST_ENABLED` and `RETENTION_ENABLED` controls are off in production.
+logs on Cloud SQL, GCS or Secret Manager; no alert on any audit event; Vertex AI at `global` ([residency-adr.md](residency-adr.md) §1); `RETENTION_ENABLED` is off in
+production, so nothing is purged on schedule yet (#1486). `DATA_PROTECTION_ENABLED` and `SUPPRESSION_LIST_ENABLED` are on
+(confirmed 2026-12-11).

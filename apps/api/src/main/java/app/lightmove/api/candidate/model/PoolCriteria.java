@@ -1,6 +1,7 @@
 package app.lightmove.api.candidate.model;
 
 import app.lightmove.api.candidate.constant.CandidateSource;
+import app.lightmove.api.candidate.constant.PoolConsentFilter;
 import app.lightmove.api.candidate.constant.PoolContactFilter;
 import app.lightmove.api.candidate.constant.PoolExperienceBand;
 import app.lightmove.api.candidate.constant.PoolPresence;
@@ -9,8 +10,8 @@ import app.lightmove.api.candidate.constant.PoolSortDirection;
 import app.lightmove.api.candidate.constant.PoolSortField;
 import app.lightmove.api.candidate.constant.PoolView;
 import app.lightmove.api.candidate.constant.TagMatch;
-import app.lightmove.api.common.constant.ApiValueEnum;
 import app.lightmove.api.common.constant.Seniority;
+import app.lightmove.api.core.constant.ApiValueEnum;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
 import java.util.LinkedHashSet;
@@ -21,6 +22,7 @@ import java.util.UUID;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import lombok.Builder;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.util.MultiValueMap;
 
 /**
@@ -31,6 +33,7 @@ import org.springframework.util.MultiValueMap;
  * {@code ownerUserIds}; {@code seniorityUnrecorded} adds people with no seniority to {@code seniorities}.
  */
 @Builder(toBuilder = true)
+@NamedInterface(name = "api", propagate = false)
 public record PoolCriteria(
         String query,
         PoolView view,
@@ -54,6 +57,7 @@ public record PoolCriteria(
         Set<CandidateSource> sources,
         Set<PoolRecencyBand> added,
         Set<PoolPresence> doNotContact,
+        Set<PoolConsentFilter> consent,
         PoolSortField sort,
         boolean ascending
 ) {
@@ -85,6 +89,7 @@ public record PoolCriteria(
         sources = setOf(sources);
         added = setOf(added);
         doNotContact = setOf(doNotContact);
+        consent = setOf(consent);
         sort = sort == null ? PoolSortField.ACTIVITY : sort;
     }
 
@@ -132,6 +137,7 @@ public record PoolCriteria(
                 .sources(enums(CandidateSource.class, params.get("source"), "source"))
                 .added(added)
                 .doNotContact(enums(PoolPresence.class, params.get("doNotContact"), "do-not-contact filter"))
+                .consent(enums(PoolConsentFilter.class, params.get("consent"), "consent filter"))
                 .sort(sortField)
                 .ascending(sortDirection == PoolSortDirection.ASC)
                 .build();

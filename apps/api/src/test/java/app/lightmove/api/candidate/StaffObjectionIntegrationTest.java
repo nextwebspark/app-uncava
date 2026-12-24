@@ -1,6 +1,7 @@
 package app.lightmove.api.candidate;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -173,6 +174,78 @@ class StaffObjectionIntegrationTest extends FlowTestSupport {
     }
 
     @Test
+    @DisplayName("an admin lifting the last objection entry holding them clears do not contact too")
+    void liftingTheLastEntryClearsDoNotContact() throws Exception {
+        mark(admin, true).andExpect(status().isOk());
+        List<String> entries = new ArrayList<>();
+        for (JsonNode entry : body(call(admin, get("/api/v1/workspace/suppressions"), null)
+                .andExpect(status().isOk()).andReturn())) {
+            entries.add(entry.get("id").asText());
+        }
+        assertThat(entries).as("their profile and their address").hasSize(2);
+
+        call(admin, delete("/api/v1/workspace/suppressions/" + entries.get(0)), null)
+                .andExpect(status().isNoContent());
+        assertThat(db.queryForObject("select do_not_contact from app_lm_person where id = ?::uuid", Boolean.class,
+                person)).as("the other entry still holds them").isTrue();
+
+        call(admin, delete("/api/v1/workspace/suppressions/" + entries.get(1)), null)
+                .andExpect(status().isNoContent());
+        assertThat(db.queryForObject("select do_not_contact_source from app_lm_person where id = ?::uuid",
+                String.class, person)).isNull();
+        assertThat(activityKinds()).contains("DO_NOT_CONTACT_CLEARED");
+    }
+
+    @Test
+    @DisplayName("an admin's objection entry for someone on file is their objection: contact stops, as marking does")
+    void anObjectionEntryStopsContactWithWhoeverItHolds() throws Exception {
+        call(admin, post("/api/v1/workspace/suppressions"), """
+                {"email":"Noor@Example.com","reason":"objected"}""").andExpect(status().isCreated());
+
+        // Outreach reads do not contact, never the list: an entry that left the flag alone left them emailable.
+        assertThat(db.queryForObject("select do_not_contact_source from app_lm_person where id = ?::uuid",
+                String.class, person)).isEqualTo("RECORDED_BY_TEAM");
+        assertThat(activityKinds()).containsOnlyOnce("OBJECTION_RECORDED");
+        assertThat(db.queryForList("select kind || ':' || reason from app_lm_workspace_suppression"
+                + " where workspace_id = ?::uuid", String.class, workspace))
+                .containsExactlyInAnyOrder("EMAIL:OBJECTED", "PROFILE_SLUG:OBJECTED");
+        assertThat(codeOf(mark(admin, false).andExpect(status().isConflict()).andReturn()))
+                .isEqualTo("PERSON_OBJECTION_HELD");
+    }
+
+    @Test
+    @DisplayName("an entry for another reason never marks whoever it holds")
+    void anotherReasonsEntryMarksNobody() throws Exception {
+        call(admin, post("/api/v1/workspace/suppressions"), """
+                {"linkedinUrl":"https://www.linkedin.com/in/noor-haddad/","reason":"manual"}""")
+                .andExpect(status().isCreated());
+
+        assertThat(db.queryForObject("select do_not_contact from app_lm_person where id = ?::uuid", Boolean.class,
+                person)).isFalse();
+        assertThat(activityKinds()).doesNotContain("OBJECTION_RECORDED");
+    }
+
+    @Test
+    @DisplayName("an objection the list no longer matches, once their address changed, is still lifted only by an admin")
+    void anObjectionOutlivesItsKeys() throws Exception {
+        mark(admin, true).andExpect(status().isOk());
+        db.update("update app_lm_person set linkedin_url = null, profile_slug = null where id = ?::uuid", person);
+        db.update("update app_lm_person_contact set value = 'noor@newco.com', value_key = 'noor@newco.com'"
+                + " where person_id = ?::uuid and channel = 'EMAIL'", person);
+        inviteAndAccept(admin, "Mira Member", "mira@" + domain, "MEMBER");
+        String member = login("mira@" + domain);
+
+        assertThat(codeOf(mark(member, false).andExpect(status().isConflict()).andReturn()))
+                .isEqualTo("PERSON_OBJECTION_HELD");
+        assertThat(db.queryForObject("select do_not_contact from app_lm_person where id = ?::uuid", Boolean.class,
+                person)).isTrue();
+
+        mark(admin, false).andExpect(status().isOk());
+        assertThat(db.queryForObject("select do_not_contact from app_lm_person where id = ?::uuid", Boolean.class,
+                person)).isFalse();
+    }
+
+    @Test
     @DisplayName("a suppression list this deployment cannot read refuses the mark, and nothing changes")
     void anUnreadableListRefusesTheMark() throws Exception {
         call(admin, post("/api/v1/workspace/suppressions"), """
@@ -202,6 +275,7 @@ class StaffObjectionIntegrationTest extends FlowTestSupport {
         assertThat(line.get(header.indexOf("Asked by"))).isEmpty();
         assertThat(line.get(header.indexOf("Answered on"))).isNotEmpty();
         assertThat(line.get(header.indexOf("Answered"))).isEqualTo("Recorded by the team: Sam Lee");
+        assertThat(line.get(header.indexOf("Recorded by"))).isEqualTo("Sam Lee");
     }
 
     private ResultActions mark(String caller, boolean doNotContact) throws Exception {

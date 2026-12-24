@@ -1,6 +1,6 @@
 package app.lightmove.api.core.security.apikey;
 
-import app.lightmove.api.common.constant.ApiValueEnum;
+import app.lightmove.api.core.constant.ApiValueEnum;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
 import java.util.List;
@@ -8,7 +8,7 @@ import java.util.Optional;
 
 /**
  * What a key may read or change, and {@link #MCP_USE}, where it may reach it from. V250's CHECK lists the same tokens.
- * A write scope is a key's alone for now: an OAuth client is offered only {@link #oauthScopes()}, the reads.
+ * An OAuth client is offered {@link #oauthScopes()}: its writes only where the deployment takes MCP writes.
  */
 public enum ApiKeyScope implements ApiValueEnum {
 
@@ -19,7 +19,10 @@ public enum ApiKeyScope implements ApiValueEnum {
     /** Executives' emails and phone numbers — personal data, so never implied by {@link #CANDIDATES_READ}. */
     CANDIDATE_CONTACTS_READ("candidates.contacts:read"),
 
-    /** Executives' packages — personal data, so never implied by {@link #CANDIDATES_READ}. */
+    /**
+     * Executives' packages — personal data, so never implied by {@link #CANDIDATES_READ} — and the pay a position
+     * offers.
+     */
     CANDIDATE_COMPENSATION_READ("candidates.compensation:read"),
 
     /**
@@ -67,6 +70,15 @@ public enum ApiKeyScope implements ApiValueEnum {
     /** Tags and untags the talent pool's people. Implies {@link #PEOPLE_READ}. */
     PEOPLE_WRITE("people:write"),
 
+    /** An executive's meetings on the team's calendars, and the free times on the caller's own calendar. */
+    MEETINGS_READ("meetings:read"),
+
+    /**
+     * Books, moves and cancels a call on the caller's own calendar: the executive receives the invite, so it reaches
+     * someone outside Uncava. A person's, never a workspace key's own. Implies {@link #MEETINGS_READ}.
+     */
+    MEETINGS_WRITE("meetings:write"),
+
     /**
      * Opens the MCP server to a key, opt-in, and reads nothing by itself. Never an OAuth scope: an MCP client's token is
      * for the MCP server already.
@@ -77,9 +89,18 @@ public enum ApiKeyScope implements ApiValueEnum {
             .filter(scope -> scope != MCP_USE)
             .toList();
 
-    /** What the consent screen draws today; a scope it cannot name is never offered, so never granted unseen. */
+    /**
+     * What the consent screen draws, a row per subject with its read and its change; a scope it cannot name is never
+     * offered, so never granted unseen. No {@link #DOCUMENTS_WRITE}: no MCP tool files a document.
+     */
     private static final List<ApiKeyScope> OAUTH_SCOPES = List.of(PROJECTS_READ, COMPANIES_READ, CANDIDATES_READ,
-            CANDIDATE_CONTACTS_READ, CANDIDATE_COMPENSATION_READ, CANDIDATE_DEMOGRAPHICS_READ);
+            CANDIDATE_CONTACTS_READ, CANDIDATE_COMPENSATION_READ, CANDIDATE_DEMOGRAPHICS_READ, TASKS_READ,
+            MEETINGS_READ, PEOPLE_READ, NOTES_READ, DOCUMENTS_READ, PROJECTS_WRITE, COMPANIES_WRITE, CANDIDATES_WRITE,
+            TASKS_WRITE, MEETINGS_WRITE, PEOPLE_WRITE, NOTES_WRITE);
+
+    private static final List<ApiKeyScope> OAUTH_READ_SCOPES = OAUTH_SCOPES.stream()
+            .filter(scope -> !scope.isWrite())
+            .toList();
 
     private final String value;
 
@@ -107,6 +128,7 @@ public enum ApiKeyScope implements ApiValueEnum {
             case DOCUMENTS_WRITE -> Optional.of(DOCUMENTS_READ);
             case NOTES_WRITE -> Optional.of(NOTES_READ);
             case PEOPLE_WRITE -> Optional.of(PEOPLE_READ);
+            case MEETINGS_WRITE -> Optional.of(MEETINGS_READ);
             default -> Optional.empty();
         };
     }
@@ -116,8 +138,13 @@ public enum ApiKeyScope implements ApiValueEnum {
         return DATA_SCOPES;
     }
 
-    /** What an OAuth client may ask for and a consent may grant: the reads the consent screen draws. */
+    /** What an OAuth client may ever ask for and a consent grant, in the consent screen's order. */
     public static List<ApiKeyScope> oauthScopes() {
         return OAUTH_SCOPES;
+    }
+
+    /** What an OAuth client is offered today: the reads alone where the deployment takes no MCP writes. */
+    public static List<ApiKeyScope> oauthScopes(boolean writesOffered) {
+        return writesOffered ? OAUTH_SCOPES : OAUTH_READ_SCOPES;
     }
 }

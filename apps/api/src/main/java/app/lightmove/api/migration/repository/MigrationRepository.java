@@ -39,6 +39,12 @@ public class MigrationRepository {
               LEFT JOIN app_lm_user stepper ON stepper.id = m.last_step_by_user_id
             """;
 
+    private static final String ABANDONED = """
+            (m.bundle_state = 'NONE' AND m.bundle_upload_id IS NOT NULL
+             OR m.bundle_state = 'UPLOADING' AND m.last_step_at < :idleSince
+                AND NOT EXISTS (SELECT 1 FROM app_lm_migration_part p
+                                 WHERE p.migration_id = m.id AND p.stored_at >= :idleSince))""";
+
     private final JdbcClient jdbc;
     private final ObjectMapper json;
 
@@ -82,11 +88,61 @@ public class MigrationRepository {
 
     /** Held until the caller's transaction ends, so an upload's start, parts and finish are taken one at a time. */
     public Optional<HeldBundle> lockBundle(UUID migrationId) {
-        return jdbc.sql("SELECT bundle_state, bundle_upload_id FROM app_lm_migration WHERE id = :id FOR UPDATE")
+        return jdbc.sql("""
+                        SELECT bundle_state, bundle_upload_id, bundle_size_bytes FROM app_lm_migration
+                         WHERE id = :id FOR UPDATE""")
                 .param("id", migrationId)
                 .query((row, index) -> new HeldBundle(BundleState.valueOf(row.getString("bundle_state")),
-                        row.getObject("bundle_upload_id", UUID.class)))
+                        row.getObject("bundle_upload_id", UUID.class),
+                        row.getObject("bundle_size_bytes", Long.class)))
                 .optional();
+    }
+
+    /** Back to no export. The upload's id stays, naming its stored parts, until they are deleted. */
+    public void closeUpload(UUID migrationId) {
+        jdbc.sql("""
+                        UPDATE app_lm_migration
+                           SET bundle_state = 'NONE', bundle_file_name = NULL, bundle_size_bytes = NULL,
+                               bundle_sha256 = NULL, uploaded_by_user_id = NULL, uploaded_at = NULL, report = NULL,
+                               checked_at = NULL, check_attempts = 0, check_claimed_at = NULL
+                         WHERE id = :id
+                        """)
+                .param("id", migrationId)
+                .update();
+    }
+
+    /** Its stored parts are gone. Nothing changes if another upload has started since. */
+    public void forgetClosedUpload(UUID migrationId, UUID uploadId) {
+        jdbc.sql("""
+                        UPDATE app_lm_migration SET bundle_upload_id = NULL
+                         WHERE id = :id AND bundle_state = 'NONE' AND bundle_upload_id = :upload
+                        """)
+                .param("id", migrationId)
+                .param("upload", uploadId)
+                .update();
+    }
+
+    /** Uploads neither finished nor sent a part since {@code idleSince}, and closed ones whose parts are still stored. */
+    public List<Migration> withAbandonedUpload(Instant idleSince) {
+        return jdbc.sql(COLUMNS + " WHERE " + ABANDONED)
+                .param("idleSince", Timestamp.from(idleSince))
+                .query(this::migrationOf)
+                .list();
+    }
+
+    /** Asked again under the row lock, which a part or a new upload may have reached first. */
+    public boolean isUploadAbandoned(UUID migrationId, Instant idleSince) {
+        return Boolean.TRUE.equals(jdbc.sql("SELECT EXISTS (SELECT 1 FROM app_lm_migration m WHERE m.id = :id AND "
+                        + ABANDONED + ")")
+                .param("id", migrationId)
+                .param("idleSince", Timestamp.from(idleSince))
+                .query(Boolean.class)
+                .single());
+    }
+
+    /** Its parts and staged records go with it (V266's cascades). */
+    public void delete(UUID migrationId) {
+        jdbc.sql("DELETE FROM app_lm_migration WHERE id = :id").param("id", migrationId).update();
     }
 
     public void startUpload(UUID migrationId, UUID uploadId, String fileName, long sizeBytes, UUID uploadedBy) {
@@ -182,6 +238,24 @@ public class MigrationRepository {
                 .param("attempt", claim.attempt())
                 .param("upload", claim.uploadId())
                 .update() > 0;
+    }
+
+    /**
+     * Lets go of a check that did not finish, by dating its last touch {@code touchedAt}: it goes stale from there and
+     * is taken again, or given up, as any stale one is. Never back to queued, nor its attempt taken back: the check
+     * that stopped could then pass for the one that took it next.
+     */
+    public void releaseCheck(CheckClaim claim, Instant touchedAt) {
+        jdbc.sql("""
+                        UPDATE app_lm_migration SET check_claimed_at = :touchedAt
+                         WHERE id = :id AND bundle_state = 'CHECKING' AND check_attempts = :attempt
+                           AND bundle_upload_id = :upload
+                        """)
+                .param("touchedAt", Timestamp.from(touchedAt))
+                .param("id", claim.migrationId())
+                .param("attempt", claim.attempt())
+                .param("upload", claim.uploadId())
+                .update();
     }
 
     /** Only while this check still holds it: a check that lost its claim writes nothing. */

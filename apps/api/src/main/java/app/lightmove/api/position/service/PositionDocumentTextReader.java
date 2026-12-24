@@ -5,6 +5,7 @@ import app.lightmove.api.core.config.PositionExtractionSettings;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
 import java.util.List;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 
 /**
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
  * <p>The format is decided by the bytes' own signature, never the declared content type.
  */
 @Service
+@NamedInterface(name = "api", propagate = false)
 public class PositionDocumentTextReader {
 
     private final List<PositionDocumentFormatReader> formatReaders;
@@ -34,6 +36,11 @@ public class PositionDocumentTextReader {
                             + "Shorten it to the role description and attach it again.");
         }
         return trimmed;
+    }
+
+    /** The whole text, for a reader that must take contacts out before it holds the text to its share of a prompt. */
+    public String readWhole(byte[] content) {
+        return textOf(content);
     }
 
     /** The text's first {@code maxCharacters}, for a reader that holds each file to its own share of a prompt. */

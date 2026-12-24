@@ -25,6 +25,7 @@ import {
   type ParsedContactSectionForm,
 } from "../../candidates/lib/candidateForm";
 import { useContactLookup } from "../lib/useContactLookup";
+import { contactLookupWording } from "../wording";
 
 type Channel = "email" | "phone";
 
@@ -34,6 +35,8 @@ interface ChannelFind {
   pending: boolean;
   disabled: boolean;
   needsProfile: boolean;
+  /** The workspace's lookup is off (#1480): the button stays, disabled, with why. */
+  turnedOff: boolean;
   reason?: string;
   onFind: () => void;
 }
@@ -51,12 +54,15 @@ export function ContactDetailsDialog({
   projectId,
   candidate,
   lookupOffered,
+  lookupOffReason = null,
   onSaved,
   onClose,
 }: {
   projectId: string;
   candidate: Candidate;
   lookupOffered: boolean;
+  /** Set while the workspace's lookup is off, which draws the Find buttons disabled with it. */
+  lookupOffReason?: string | null;
   onSaved: (saved: Candidate) => void;
   onClose: () => void;
 }) {
@@ -72,7 +78,7 @@ export function ContactDetailsDialog({
   };
   const email = useContactLookup("email", projectId, candidate.id, found, toast);
   const phone = useContactLookup("phone", projectId, candidate.id, found, toast);
-  const prices = shownPricesOf(useBillingRead(lookupOffered).data);
+  const prices = shownPricesOf(useBillingRead(lookupOffered && !lookupOffReason).data);
   const contacts = candidate.contacts;
   const editing = form.formState.isDirty;
   const finding = email.isPending || phone.isPending;
@@ -85,7 +91,7 @@ export function ContactDetailsDialog({
         phones: contactInputsOf(parsed.phones),
       }),
     onSuccess: (saved) => {
-      toast("Contact saved");
+      toast(contactLookupWording.text("contactDetailsDialog.contactSavedToast"));
       onSaved(saved);
       onClose();
     },
@@ -101,9 +107,12 @@ export function ContactDetailsDialog({
       label: held ? "Find more" : `Find ${channel}`,
       price: prices?.[channel],
       pending: lookup.isPending,
-      disabled: !hasProfile || editing || (finding && !lookup.isPending),
+      disabled: lookupOffReason !== null || !hasProfile || editing || (finding && !lookup.isPending),
       needsProfile: !hasProfile,
-      reason: !hasProfile
+      turnedOff: lookupOffReason !== null,
+      reason: lookupOffReason
+        ? lookupOffReason
+        : !hasProfile
         ? "Add their LinkedIn profile URL so Uncava can find contacts"
         : editing
           ? "Save or cancel your changes first"
@@ -357,12 +366,14 @@ function EmptyChannel({
 }) {
   const words = CHANNEL_WORDS[channel];
   const hint = lookedUp
-    ? "A lookup found none. Type one in if you have it."
+    ? contactLookupWording.text("contactDetailsDialog.aLookupFoundNoneType")
     : !find
-      ? "Type one in to keep it on their record."
-      : find.needsProfile
-        ? "Type one in. Uncava can find one once their LinkedIn profile URL is added."
-        : "Type one in, or find it with Uncava.";
+      ? contactLookupWording.text("contactDetailsDialog.typeOneInToKeep")
+      : find.turnedOff
+        ? contactLookupWording.text("contactDetailsDialog.typeOneIn")
+        : find.needsProfile
+        ? contactLookupWording.text("contactDetailsDialog.typeOneInUncavaCan")
+        : contactLookupWording.text("contactDetailsDialog.typeOneInOrFind");
   return (
     <div className="flex flex-col gap-3 rounded-u-chip border border-dashed border-u-border-strong px-4 py-3.5 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">

@@ -19,17 +19,17 @@ import app.lightmove.api.outreach.model.OutreachEnrollment;
 import app.lightmove.api.outreach.model.OutreachMessage;
 import app.lightmove.api.outreach.model.OutreachSequence;
 import app.lightmove.api.outreach.model.PreparedSend;
+import app.lightmove.api.outreach.model.SenderContext;
 import app.lightmove.api.outreach.model.SendingWindow;
 import app.lightmove.api.outreach.model.SentEmail;
 import app.lightmove.api.outreach.model.SequenceStep;
 import app.lightmove.api.outreach.model.SequenceTokens;
-import app.lightmove.api.outreach.model.SenderContext;
 import app.lightmove.api.outreach.repository.MailboxConnectionRepository;
 import app.lightmove.api.outreach.repository.OutreachEnrollmentClaims;
 import app.lightmove.api.outreach.repository.OutreachEnrollmentRepository;
 import app.lightmove.api.outreach.repository.OutreachMessageRepository;
 import app.lightmove.api.outreach.repository.OutreachSequenceRepository;
-import app.lightmove.api.project.repository.ProjectRepository;
+import app.lightmove.api.project.service.ProjectLookup;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -66,7 +66,7 @@ public class OutreachSendService {
     private final CandidateOutreachService people;
     private final OutreachPersonalisation personalisation;
     private final OutreachOutcomes outcomes;
-    private final ProjectRepository projects;
+    private final ProjectLookup projects;
     private final MailboxGateway gateway;
     private final TransactionTemplate transactions;
     private final AuditService audit;
@@ -136,6 +136,15 @@ public class OutreachSendService {
             log.error("Outreach email for enrollment {} was sent but could not be recorded; keeping its thread "
                     + "so a reply is still heard", prepared.enrollmentId(), failed);
             claims.recordDelivered(prepared.enrollmentId(), sent, now);
+            // The footer reached them, so the notice is recorded even though the send's own record failed.
+            try {
+                transactions.executeWithoutResult(status -> enrollments.findById(prepared.enrollmentId())
+                        .ifPresent(enrollment -> privacy.recordFooterDelivered(enrollment.getWorkspaceId(),
+                                enrollment.getPersonId(), enrollment.getSenderUserId(), prepared.footer(), now)));
+            } catch (RuntimeException untold) {
+                log.error("Outreach email for enrollment {} told its person, which could not be recorded",
+                        prepared.enrollmentId(), untold);
+            }
         }
     }
 
@@ -149,7 +158,7 @@ public class OutreachSendService {
             enrollment.releaseClaim();
             return null;
         }
-        if (projects.existsByIdAndArchivedAtIsNotNull(enrollment.getProjectId())) {
+        if (projects.isArchived(enrollment.getProjectId())) {
             outcomes.stop(enrollment, OutreachStopReason.POSITION_ARCHIVED, null, now, null);
             return null;
         }
@@ -263,12 +272,8 @@ public class OutreachSendService {
             people.recordEmailSent(enrollment.getSenderUserId(), enrollment.getProjectId(), enrollment.getCandidateId(),
                     sequence.getId(), sequence.getName(), prepared.step() + 1, message.getId());
         }
-        if (prepared.footer() != null && prepared.footer().givesNotice()) {
-            privacy.recordToldByOutreach(enrollment.getWorkspaceId(), enrollment.getPersonId(),
-                    enrollment.getSenderUserId(), now);
-        }
-        privacy.recordUncavaNoticeDelivered(enrollment.getWorkspaceId(), enrollment.getPersonId(), prepared.footer(),
-                now);
+        privacy.recordFooterDelivered(enrollment.getWorkspaceId(), enrollment.getPersonId(),
+                enrollment.getSenderUserId(), prepared.footer(), now);
         audit.projectEvent(ProjectEventType.OUTREACH_EMAIL_SENT, enrollment.getSenderUserId(),
                         enrollment.getWorkspaceId(), enrollment.getProjectId(), null)
                 .detail("sequenceId", sequence.getId().toString())

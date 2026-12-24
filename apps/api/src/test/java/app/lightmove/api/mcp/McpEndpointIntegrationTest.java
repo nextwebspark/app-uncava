@@ -62,13 +62,23 @@ class McpEndpointIntegrationTest extends McpFlowSupport {
                         "uncava_link_to_screen", "uncava_list_columns", "uncava_list_tags",
                         "uncava_list_company_notes", "uncava_list_executive_notes", "uncava_add_company_note",
                         "uncava_add_executive_note", "uncava_set_executive_fields", "uncava_set_company_fields",
-                        "uncava_tag_person", "uncava_untag_person");
+                        "uncava_tag_person", "uncava_untag_person", "uncava_list_meetings",
+                        "uncava_find_meeting_slots", "uncava_book_meeting", "uncava_reschedule_meeting",
+                        "uncava_cancel_meeting", "uncava_update_task", "uncava_cancel_task",
+                        "uncava_revise_company_note", "uncava_pin_company_note", "uncava_revise_executive_note",
+                        "uncava_pin_executive_note", "uncava_assign_person_owner", "uncava_mark_do_not_contact",
+                        "uncava_add_people_to_position", "uncava_get_brief", "uncava_get_hiring_context",
+                        "uncava_get_exclusions");
         assertThat(tools.valueStream().filter(tool -> tool.at("/annotations/readOnlyHint").asBoolean())
                 .map(tool -> tool.get("name").asText()))
                 .as("every tool but the writes reads and changes nothing")
-                .hasSize(18).noneMatch(name -> name.startsWith("uncava_change_") || name.startsWith("uncava_move_")
+                .hasSize(23).noneMatch(name -> name.startsWith("uncava_change_") || name.startsWith("uncava_move_")
                         || name.startsWith("uncava_add_") || name.startsWith("uncava_create_")
-                        || name.startsWith("uncava_set_"));
+                        || name.startsWith("uncava_set_") || name.startsWith("uncava_book_")
+                        || name.startsWith("uncava_reschedule_") || name.startsWith("uncava_cancel_")
+                        || name.startsWith("uncava_update_") || name.startsWith("uncava_revise_")
+                        || name.startsWith("uncava_pin_") || name.startsWith("uncava_assign_")
+                        || name.startsWith("uncava_mark_"));
         assertThat(context.getBeanNamesForType(StatelessToolCallbackConverterAutoConfiguration.class))
                 .as("no ToolCallback bean is ever converted into a tool").isEmpty();
 
@@ -130,7 +140,8 @@ class McpEndpointIntegrationTest extends McpFlowSupport {
             assertThat(metadata.get("resource").asText()).as(path).isEqualTo(identity.resourceUrl());
             assertThat(metadata.get("authorization_servers").toString()).isEqualTo("[\"" + identity.issuer() + "\"]");
             assertThat(metadata.get("scopes_supported").toString())
-                    .contains("projects:read", "candidates.contacts:read").doesNotContain("mcp:use");
+                    .contains("projects:read", "candidates.contacts:read", "candidates:write")
+                    .doesNotContain("mcp:use");
             assertThat(metadata.get("bearer_methods_supported").toString()).isEqualTo("[\"header\"]");
             assertThat(metadata.has("tls_client_certificate_bound_access_tokens")).isFalse();
         }

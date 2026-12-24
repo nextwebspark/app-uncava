@@ -1,6 +1,6 @@
 package app.lightmove.api.candidate.constant;
 
-import app.lightmove.api.common.constant.ApiValueEnum;
+import app.lightmove.api.core.constant.ApiValueEnum;
 import java.util.Locale;
 import java.util.regex.Pattern;
 import lombok.Getter;
@@ -18,6 +18,10 @@ public enum PersonDocumentCategory implements ApiValueEnum {
     REFERENCE("reference"),
     CERTIFICATE("certificate"),
     ASSESSMENT("assessment"),
+    /** What proves a consent recorded by hand (#1474). */
+    CONSENT_EVIDENCE("consent_evidence"),
+    /** A confidential report Uncava made for a position; never guessed from a file name. */
+    CONFIDENTIAL_REPORT("confidential_report"),
     OTHER("other");
 
     private static final Pattern CV_WORDS = Pattern.compile("(^|[^a-z])(cv|resume|résumé|curriculum)([^a-z]|$)");

@@ -4,7 +4,7 @@ import app.lightmove.api.migration.constant.MappingKind;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** One answer of a migration's Map step (V267): proposed while {@code decidedAt} is null, then an operator's. */
+/** One answer of a migration's Map step (V293): proposed while {@code decidedAt} is null, then an operator's. */
 public record MigrationMapping(MappingKind kind, String sourceKey, @Nullable String target,
                                @Nullable String targetDetail, @Nullable String decidedByName,
                                @Nullable Instant decidedAt) {

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class SandboxWorkspaces {
 
     private final WorkspaceRepository workspaces;
@@ -58,6 +60,14 @@ public class SandboxWorkspaces {
             log.info("{} sandbox workspaces of purged workspace {} deleted for purging", live.size(), firmWorkspaceId);
         }
         return live.size();
+    }
+
+    /** With its migration, deleted for purging at once as above. One already deleted with its firm is left alone. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void deleteSandbox(UUID sandboxWorkspaceId, Instant now) {
+        workspaces.findById(sandboxWorkspaceId)
+                .filter(sandbox -> sandbox.isSandbox() && !sandbox.isDeleted())
+                .ifPresent(sandbox -> sandbox.delete(sandbox.getCreatedBy(), now, Duration.ZERO, null));
     }
 
     /** A firm a migration may load into: live, not deleted, and not itself a sandbox. */

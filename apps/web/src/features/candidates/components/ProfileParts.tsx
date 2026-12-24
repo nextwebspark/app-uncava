@@ -7,6 +7,7 @@ import { cn } from "../../../lib/cn";
 import { toBrowsableUrl } from "../../../lib/url";
 import { SectionEditButton } from "./ProfileSectionForm";
 import { FITTING_PILL, LEFT_OUT_PILL, useFittingCount } from "../../../lib/useFittingCount";
+import { candidatesWording } from "../wording";
 
 /**
  * The pieces an executive's profile panel is drawn from, shared by the candidate drawer and by
@@ -109,16 +110,16 @@ export function PersonHeaderLayout({
           {processLine !== undefined && (
             <div className={cn("mt-2.5 flex h-7 min-w-0 items-center gap-2", processLineClassName)}>{processLine}</div>
           )}
-          <div className={contactsClassName}>
-            <HeaderContacts
-              contacts={contacts}
-              onEditContacts={onEditContacts}
-              onShowContacts={onShowContacts}
-              onWriteEmail={onWriteEmail}
-              emailNote={emailNote}
-              phoneActions={phoneActions}
-            />
-          </div>
+        </div>
+        <div className={contactsClassName}>
+          <HeaderContacts
+            contacts={contacts}
+            onEditContacts={onEditContacts}
+            onShowContacts={onShowContacts}
+            onWriteEmail={onWriteEmail}
+            emailNote={emailNote}
+            phoneActions={phoneActions}
+          />
         </div>
         {children}
       </div>
@@ -225,7 +226,9 @@ function AddContactLink({ label, onClick }: { label: string; onClick: () => void
 
 function HeaderEmployerLine({ employer, location }: { employer: HeaderEmployer; location: string }) {
   if (!employer.name && !location) {
-    return <p className="mt-1 truncate font-mono text-meta text-u-text3">No employer or location recorded</p>;
+    return <p className="mt-1 truncate font-mono text-meta text-u-text3">
+      {candidatesWording.text("profileParts.noEmployerOrLocationRecorded")}
+    </p>;
   }
   return (
     <p className="mt-1 flex min-w-0 items-center gap-1.5 font-mono text-meta text-u-text3">

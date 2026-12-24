@@ -1,10 +1,12 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormError, useToast } from "../../../../components/ui";
 import { ConfirmDialog } from "../../../../components/ui/ConfirmDialog";
 import { messageFor } from "../../../../lib/errorCodes";
 import { saveBlob } from "../../../../lib/saveBlob";
 import * as poolApi from "../../api/poolApi";
+import { DataRequestFields, dataRequestOf, referenceProblemOf } from "./DataRequestFields";
+import { candidatesWording } from "../../wording";
 
 /**
  * Export personal data (`Candidates.dc.html`'s dialog, GDPR Art. 15 and 20): an admin downloads one zip of everything
@@ -22,13 +24,21 @@ export function SubjectAccessExportDialog({
 }) {
   const toast = useToast();
   const [error, setError] = useState<string | null>(null);
+  const [reference, setReference] = useState("");
+  const [typedReceivedOn, setTypedReceivedOn] = useState<string | null>(null);
+  const preview = useQuery({
+    queryKey: poolApi.SUBJECT_ACCESS_PREVIEW_KEY(personId),
+    queryFn: ({ signal }) => poolApi.getSubjectAccessPreview(personId, signal),
+    staleTime: 0,
+  });
+  const receivedOn = typedReceivedOn ?? preview.data?.requestedOn ?? "";
   const exporting = useMutation({
     mutationFn: async () => {
-      const file = await poolApi.exportSubjectAccess(personId);
+      const file = await poolApi.exportSubjectAccess(personId, dataRequestOf(reference, receivedOn));
       saveBlob(file, subjectAccessFileName(fullName, new Date()));
     },
     onSuccess: () => {
-      toast(`Exported everything held on ${fullName} — recorded in the audit log`);
+      toast(candidatesWording.text("subjectAccessExportDialog.exportedEverythingHeldOnRecordedToast", { fullName }));
       onClose();
     },
     onError: (failure) => setError(messageFor(failure)),
@@ -41,14 +51,12 @@ export function SubjectAccessExportDialog({
       title={`Export everything held on ${fullName}`}
       confirmLabel="Download"
       pending={exporting.isPending}
+      confirmDisabled={referenceProblemOf(reference, fullName) !== undefined}
       onConfirm={() => exporting.mutate()}
       onClose={onClose}
     >
       <FormError message={error} />
-      <p>
-        One zip file to answer their request for a copy of their data: a readable page, the same data as JSON, and the
-        latest file of each document.
-      </p>
+      <p>{candidatesWording.text("subjectAccessExportDialog.oneZipFileToAnswer")}</p>
       <span className="type-label mt-1 text-u-text3">What&apos;s in it</span>
       <ul aria-label="What's in it" className="list-disc space-y-0.5 ps-5">
         {CONTENTS.map((line) => (
@@ -59,7 +67,17 @@ export function SubjectAccessExportDialog({
         <b className="font-semibold text-u-text">Check it before you send it.</b> Notes and call transcripts can
         mention other people. Remove their details where they are not needed.
       </p>
-      <p className="text-meta text-u-text3">Recorded in the audit log. Only admins can export a person&apos;s data.</p>
+      <DataRequestFields
+        fullName={fullName}
+        reference={reference}
+        receivedOn={receivedOn}
+        prefilled={typedReceivedOn === null && Boolean(preview.data?.requestedOn)}
+        onReferenceChange={setReference}
+        onReceivedOnChange={setTypedReceivedOn}
+      />
+      <p className="text-meta text-u-text3">
+        {candidatesWording.text("subjectAccessExportDialog.recordedInTheAuditLog")}
+      </p>
     </ConfirmDialog>
   );
 }

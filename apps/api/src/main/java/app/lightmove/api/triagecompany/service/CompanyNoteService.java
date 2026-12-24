@@ -1,16 +1,16 @@
 package app.lightmove.api.triagecompany.service;
 
-import app.lightmove.api.common.constant.ApiValueEnum;
 import app.lightmove.api.common.constant.NoteFormat;
 import app.lightmove.api.core.audit.constant.ProjectEventType;
 import app.lightmove.api.core.audit.service.AuditService;
+import app.lightmove.api.core.constant.ApiValueEnum;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.security.model.User;
 import app.lightmove.api.core.security.rbac.WorkspaceAccess;
 import app.lightmove.api.core.security.rbac.WorkspaceAction;
 import app.lightmove.api.core.security.repository.UserRepository;
-import app.lightmove.api.project.repository.ProjectRepository;
+import app.lightmove.api.project.service.ProjectLookup;
 import app.lightmove.api.triagecompany.constant.CompanyNoteKind;
 import app.lightmove.api.triagecompany.dto.CompanyNoteResponse;
 import app.lightmove.api.triagecompany.dto.WriteCompanyNoteRequest;
@@ -31,6 +31,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,13 +43,14 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class CompanyNoteService {
 
     private static final String COMPANY_TARGET = "triageCompanyId";
 
     private final CompanyNoteRepository notes;
     private final TriageCompanyRepository companies;
-    private final ProjectRepository projects;
+    private final ProjectLookup projects;
     private final UserRepository users;
     private final WorkspaceAccess workspaceAccess;
     private final AuditService audit;
@@ -74,12 +76,13 @@ public class CompanyNoteService {
         return toDto(note, usersOf(List.of(note)), true);
     }
 
+    /** A revision naming no kind keeps the note's own, as a person's note does. */
     @Transactional
     public CompanyNoteResponse revise(UUID userId, UUID workspaceId, UUID projectId, UUID triageCompanyId,
                                       UUID noteId, WriteCompanyNoteRequest request, HttpServletRequest httpRequest) {
         requireCompany(workspaceId, projectId, triageCompanyId);
-        CompanyNoteKind kind = kindOf(request);
         CompanyNote note = requireEditable(userId, workspaceId, projectId, triageCompanyId, noteId);
+        CompanyNoteKind kind = ApiValueEnum.parse(CompanyNoteKind.class, request.kind(), note.getKind(), "note kind");
         note.revise(kind, request.body().strip(), formatOf(request), userId);
         record(ProjectEventType.COMPANY_NOTE_EDITED, userId, workspaceId, note, httpRequest);
         return toDto(note, usersOf(List.of(note)), true);

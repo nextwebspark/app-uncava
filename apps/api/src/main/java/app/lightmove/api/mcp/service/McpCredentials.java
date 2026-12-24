@@ -16,6 +16,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.InvalidBearerTokenException;
@@ -64,13 +65,18 @@ public class McpCredentials {
                 key.workspaceId(), dataScopesAmong(key::holds), null, key.keyId(), key.serviceUserId()));
     }
 
-    /** The granted scopes, as an array or a space-separated string; anything this build does not know is dropped. */
+    /**
+     * The granted scopes, as an array or a space-separated string, each change bringing its read as a key's does: the
+     * consent screen ticks it, and a client stepping up may ask for the change alone. Anything this build does not know
+     * is dropped.
+     */
     private static Set<ApiKeyScope> scopesOf(Object claim) {
         Collection<?> tokens = claim instanceof Collection<?> list ? list
                 : claim instanceof String text ? Arrays.asList(text.trim().split("\\s+"))
                 : Set.of();
         Set<String> granted = tokens.stream().map(String::valueOf).collect(Collectors.toSet());
         return ApiKeyScope.oauthScopes().stream().filter(scope -> granted.contains(scope.value()))
+                .flatMap(scope -> Stream.concat(Stream.of(scope), scope.impliedRead().stream()))
                 .collect(Collectors.toUnmodifiableSet());
     }
 

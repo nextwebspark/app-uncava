@@ -1,6 +1,9 @@
 package app.lightmove.api.notification.service;
 
-import app.lightmove.api.common.time.service.DateTimeFormats;
+import static app.lightmove.api.core.email.constant.EmailWording.DAILY_DIGEST_GONE_QUIET_BODY;
+import static app.lightmove.api.core.email.constant.EmailWording.DAILY_DIGEST_NOTE;
+
+import app.lightmove.api.core.time.service.DateTimeFormats;
 import app.lightmove.api.core.email.constant.EmailCardStyle;
 import app.lightmove.api.core.email.constant.EmailTone;
 import app.lightmove.api.core.email.render.EmailAction;
@@ -9,11 +12,11 @@ import app.lightmove.api.core.email.render.EmailCard;
 import app.lightmove.api.core.email.render.EmailChip;
 import app.lightmove.api.core.email.render.EmailChips;
 import app.lightmove.api.core.email.render.EmailContent;
-import app.lightmove.api.core.email.render.EmailNote;
 import app.lightmove.api.core.email.render.EmailParagraph;
 import app.lightmove.api.core.email.render.EmailPhrase;
 import app.lightmove.api.core.email.render.EmailRow;
 import app.lightmove.api.core.email.render.EmailSectionTitle;
+import app.lightmove.api.core.email.service.EmailWords;
 import app.lightmove.api.notification.model.DigestBuckets;
 import app.lightmove.api.notification.model.DigestMention;
 import app.lightmove.api.task.model.DueDigestLine;
@@ -48,6 +51,7 @@ public class TaskDigestComposer {
     private static final int PICKS = 3;
 
     private final NotificationLinks links;
+    private final EmailWords words;
 
     /** {@code mentions} are the ones to name, newest first; {@code unreadMentions} counts them all. */
     public EmailContent compose(DigestBuckets buckets, DateTimeFormats formats, List<DigestMention> mentions,
@@ -78,8 +82,8 @@ public class TaskDigestComposer {
                 blocks.add(EmailParagraph.of("%s", EmailPhrase.plain(summary)));
             }
             blocks.add(new EmailChips(List.of(
-                    new EmailChip(late.size(), "overdue", EmailTone.SIGNAL, links.myTasks()),
-                    new EmailChip(dueToday.size(), "due today", EmailTone.ACCENT, links.myTasks()),
+                    new EmailChip(late.size(), "overdue", EmailTone.SIGNAL, links.myTasks("overdue")),
+                    new EmailChip(dueToday.size(), "due today", EmailTone.ACCENT, links.myTasks("today")),
                     new EmailChip(unreadMentions, unreadMentions == 1 ? "mention" : "mentions", EmailTone.NEUTRAL,
                             links.home()))));
             List<EmailRow> picks = picks();
@@ -113,8 +117,7 @@ public class TaskDigestComposer {
             if (!stale.isEmpty()) {
                 blocks.add(new EmailSectionTitle("Gone quiet · " + DigestBuckets.STALE_AFTER_DAYS + "+ days",
                         EmailTone.NEUTRAL, null));
-                blocks.add(EmailParagraph.of("Still relevant? Close it or give it a new date in Uncava and it "
-                        + "leaves this email."));
+                blocks.add(words.paragraph(DAILY_DIGEST_GONE_QUIET_BODY));
                 blocks.add(new EmailCard(EmailCardStyle.QUIET, null, null, null, stale.stream().limit(STALE_ROWS)
                         .map(line -> EmailRow.of(nameOf(line), line.title() + " · " + positionOf(line)
                                         + " · was due " + formats.date(line.dueAt()), linkOf(line))
@@ -126,8 +129,7 @@ public class TaskDigestComposer {
                 blocks.add(new EmailCard(EmailCardStyle.PLAIN, null, null, null, comingUpRows(), null));
             }
             blocks.add(new EmailAction("Open my tasks", links.myTasks()));
-            blocks.add(EmailNote.of("A digest goes each weekday morning there is something on your list. Change it "
-                    + "or turn it off in Settings → Notifications."));
+            blocks.add(words.note(DAILY_DIGEST_NOTE));
             return new EmailContent(headlineOf(late.size(), dueToday.size(), unreadMentions), blocks);
         }
 
@@ -138,13 +140,15 @@ public class TaskDigestComposer {
             if (!dueToday.isEmpty()) {
                 DueDigestLine first = dueToday.getFirst();
                 sentences.add("First up: " + first.title() + " with " + nameOf(first)
-                        + (buckets.isCarriedFromWeekend(first) ? ", carried from " + weekdayOf(first)
+                        + (buckets.isCarriedFromDayOff(first) ? ", carried from " + weekdayOf(first)
                                 : " at " + formats.time(first.dueAt())) + ".");
             }
-            if (positions.size() > 1 && positions.getFirst().late() * 2 > late.size()) {
-                sentences.add(positions.getFirst().late() + " of the " + late.size() + " sit on "
-                        + positions.getFirst().title() + ".");
-            }
+            // The cards are ordered by rows still to act on, so the position holding most late work is looked for,
+            // not read off the first card: one whose late work has all gone quiet sorts last.
+            positions.stream().max(Comparator.comparingInt(PositionGroup::late))
+                    .filter(most -> positions.size() > 1 && most.late() * 2 > late.size())
+                    .ifPresent(most -> sentences.add(most.late() + " of the " + late.size() + " sit on "
+                            + most.title() + "."));
             if (!late.isEmpty()) {
                 long oldest = buckets.daysLate(late.getFirst());
                 sentences.add(oldest == 1 ? "The oldest is a day late." : "The oldest has waited " + oldest + " days.");
@@ -210,7 +214,7 @@ public class TaskDigestComposer {
             if (!dueToday.isEmpty()) {
                 DueDigestLine first = dueToday.getFirst();
                 picks.add(EmailRow.of(first.title() + " · " + nameOf(first), positionOf(first), linkOf(first))
-                        .withDetail(buckets.isCarriedFromWeekend(first) ? "Carried from " + weekdayOf(first)
+                        .withDetail(buckets.isCarriedFromDayOff(first) ? "Carried from " + weekdayOf(first)
                                 : "Due at " + formats.time(first.dueAt()) + " today")
                         .withBadge("Today", EmailTone.ACCENT));
                 picked.add(conversationKeyOf(first));
@@ -254,12 +258,12 @@ public class TaskDigestComposer {
                                     + formats.date(day.getKey()),
                             countOf(day.getValue().size(), "task") + " · " + countOf((int) day.getValue().stream()
                                     .map(DueDigestLine::projectId).distinct().count(), "position"),
-                            links.myTasks()))
+                            links.myTasks("upcoming")))
                     .toList();
         }
 
         private String clockOf(DueDigestLine line) {
-            return buckets.isCarriedFromWeekend(line) ? weekdayOf(line).substring(0, 3) : formats.time(line.dueAt());
+            return buckets.isCarriedFromDayOff(line) ? weekdayOf(line).substring(0, 3) : formats.time(line.dueAt());
         }
 
         private String weekdayOf(DueDigestLine line) {

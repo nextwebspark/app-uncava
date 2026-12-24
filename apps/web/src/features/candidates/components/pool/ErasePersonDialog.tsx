@@ -1,19 +1,24 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Icon, ICONS } from "../../../../components/layout/Icon";
-import { Field, FormError, Input, useToast } from "../../../../components/ui";
+import { Button, Field, FormError, Input, Modal, useToast } from "../../../../components/ui";
 import { ConfirmDialog } from "../../../../components/ui/ConfirmDialog";
+import { copyText } from "../../../../lib/clipboard";
 import { confirmationNameMatches } from "../../../../lib/confirmationName";
 import { codeOf, messageFor } from "../../../../lib/errorCodes";
+import { saveBlob } from "../../../../lib/saveBlob";
 import * as poolApi from "../../api/poolApi";
-import type { PersonErasurePreview } from "../../api/types";
+import type { PersonErasureConfirmation, PersonErasurePreview } from "../../api/types";
+import { DataRequestFields, dataRequestOf, referenceProblemOf } from "./DataRequestFields";
+import { candidatesWording } from "../../wording";
 
 const SEND_IN_FLIGHT = "PERSON_ERASE_SEND_IN_FLIGHT";
 
 /**
  * Deleting a person for good (`Candidates.dc.html`'s Delete person permanently), an admin's: what goes is read from
  * the server first, so the counts are the ones about to be deleted, and the name is typed back before the button
- * wakes. Refused while an email to them is sending, which would land after the delete.
+ * wakes. Refused while an email to them is sending, which would land after the delete. Once deleted, the letter
+ * confirming it to them is offered once, since nothing keeps it.
  */
 export function ErasePersonDialog({
   personId,
@@ -27,24 +32,23 @@ export function ErasePersonDialog({
   onErased: () => void;
 }) {
   const queryClient = useQueryClient();
-  const toast = useToast();
   const [typed, setTyped] = useState("");
   const [suppress, setSuppress] = useState(true);
+  const [reference, setReference] = useState("");
+  const [typedReceivedOn, setTypedReceivedOn] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [letter, setLetter] = useState<PersonErasureConfirmation | null>(null);
   const preview = useQuery({
     queryKey: poolApi.ERASE_PREVIEW_KEY(personId),
     queryFn: ({ signal }) => poolApi.getErasePreview(personId, signal),
     staleTime: 0,
+    enabled: letter === null,
   });
+  const receivedOn = typedReceivedOn ?? preview.data?.requestedOn ?? "";
   const erasing = useMutation({
-    mutationFn: () => poolApi.erasePerson(personId, typed, suppress),
-    onSuccess: () => {
-      queryClient.removeQueries({ queryKey: poolApi.PERSON_RECORD_KEY(personId) });
-      void queryClient.invalidateQueries({ queryKey: poolApi.POOL_KEY });
-      toast.success(`${fullName} was deleted permanently`);
-      onErased();
-    },
+    mutationFn: () => poolApi.erasePerson(personId, typed, suppress, dataRequestOf(reference, receivedOn)),
+    onSuccess: setLetter,
     onError: (failure) => {
       if (codeOf(failure) === SEND_IN_FLIGHT) {
         setSending(true);
@@ -57,24 +61,37 @@ export function ErasePersonDialog({
 
   const isBlocked = sending || preview.data?.blockedBy === SEND_IN_FLIGHT;
 
+  if (letter) {
+    const handleDone = () => {
+      queryClient.removeQueries({ queryKey: poolApi.PERSON_RECORD_KEY(personId) });
+      void queryClient.invalidateQueries({ queryKey: poolApi.POOL_KEY });
+      onErased();
+    };
+    return <ErasureLetterModal fullName={fullName} letter={letter} onDone={handleDone} />;
+  }
+
   return (
     <ConfirmDialog
       open
       title={`Delete ${fullName} permanently?`}
       confirmLabel="Delete permanently"
       pending={erasing.isPending}
-      confirmDisabled={preview.isPending || preview.isError || !confirmationNameMatches(fullName, typed)}
+      confirmDisabled={
+        preview.isPending ||
+        preview.isError ||
+        !confirmationNameMatches(fullName, typed) ||
+        referenceProblemOf(reference, fullName) !== undefined
+      }
       onConfirm={() => erasing.mutate()}
       onClose={onClose}
     >
       <FormError message={error ?? (preview.isError ? messageFor(preview.error) : null)} />
-      <p>
-        Everything Uncava holds about them goes, on every position and for everyone in the workspace. This cannot be
-        undone.
-      </p>
+      <p>{candidatesWording.text("erasePersonDialog.everythingUncavaHoldsAboutThem")}</p>
       <span className="type-label mt-1 text-u-text3">What goes</span>
       {preview.data && <WhatGoes preview={preview.data} />}
-      <p className="text-note text-u-text3">With them: their profile, contacts, tags, timeline and AI readings.</p>
+      <p className="text-note text-u-text3">
+        {candidatesWording.text("erasePersonDialog.withThemTheirProfileContacts")}
+      </p>
       <label className="mt-1 flex cursor-pointer items-start gap-2.5 rounded-u-card border border-u-border p-2.5">
         <input
           type="checkbox"
@@ -87,11 +104,18 @@ export function ErasePersonDialog({
             Add to the suppression list so they&apos;re never added again
           </span>
           <span className="text-note text-u-text3">
-            Their LinkedIn profile and email addresses are kept as one-way hashes. Every way in checks them first, and
-            an admin can remove the entry.
+            {candidatesWording.text("erasePersonDialog.theirLinkedinProfileAndEmailAddresses")}
           </span>
         </span>
       </label>
+      <DataRequestFields
+        fullName={fullName}
+        reference={reference}
+        receivedOn={receivedOn}
+        prefilled={typedReceivedOn === null && Boolean(preview.data?.requestedOn)}
+        onReferenceChange={setReference}
+        onReceivedOnChange={setTypedReceivedOn}
+      />
       <p className="mt-1">
         Type <b className="font-semibold text-u-text">{fullName}</b> to confirm.
       </p>
@@ -111,11 +135,58 @@ export function ErasePersonDialog({
           </span>
         </div>
       )}
-      <p className="text-note text-u-text3">
-        The audit log records the deletion, never their name. Copies in Uncava&apos;s backups are not restored and age
-        out with them.
-      </p>
+      <p className="text-note text-u-text3">{candidatesWording.text("erasePersonDialog.theAuditLogRecordsThe")}</p>
     </ConfirmDialog>
+  );
+}
+
+/** The letter exists only in this response, so only its own button closes the dialog. */
+function ErasureLetterModal({
+  fullName,
+  letter,
+  onDone,
+}: {
+  fullName: string;
+  letter: PersonErasureConfirmation;
+  onDone: () => void;
+}) {
+  const toast = useToast();
+
+  const handleCopy = async () => {
+    toast(
+      (await copyText(letter.text))
+        ? candidatesWording.text("erasePersonDialog.letterCopiedToast")
+        : candidatesWording.text("erasePersonDialog.couldntCopyDownloadItInsteadToast"),
+    );
+  };
+
+  const handleDownload = () => saveBlob(new Blob([letter.html], { type: "text/html" }), letter.fileName);
+
+  return (
+    <Modal
+      open
+      onClose={onDone}
+      dismissible={false}
+      title={`${fullName} was deleted permanently`}
+      footer={<Button onClick={onDone}>Done</Button>}
+    >
+      <div className="flex flex-col gap-3 text-body text-u-text2">
+        <p>{candidatesWording.text("erasePersonDialog.sendThemTheConfirmationLetter")}</p>
+        <div className="flex gap-2">
+          <Button type="button" variant="secondary" size="sm" onClick={handleDownload}>
+            <Icon d={ICONS.download} size={14} />
+            Download letter
+          </Button>
+          <Button type="button" variant="secondary" size="sm" onClick={handleCopy}>
+            <Icon d={ICONS.copy} size={14} />
+            Copy as text
+          </Button>
+        </div>
+        <p role="note" className="rounded-u-card border border-u-accent/35 bg-u-accent-tint px-3 py-2">
+          <b className="font-semibold text-u-text">Nothing keeps this letter.</b> Save or copy it before you close.
+        </p>
+      </div>
+    </Modal>
   );
 }
 

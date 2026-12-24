@@ -40,6 +40,7 @@ import {
   WhatsAppLink,
   type PhoneReach,
 } from "./PhoneActions";
+import { contactLookupWording } from "../wording";
 
 /**
  * The Contact section: one row per channel with its Find button. The pencil edits every line in place and Save writes
@@ -50,6 +51,7 @@ export function ContactPanel({
   candidate,
   canWrite,
   lookupOffered,
+  lookupOffReason = null,
   onSaved,
   editing = false,
   onDone,
@@ -60,6 +62,8 @@ export function ContactPanel({
   canWrite: boolean;
   /** False where no provider is configured, which is when the buttons do not exist at all. */
   lookupOffered: boolean;
+  /** Set while the workspace's lookup is off (#1480): the buttons stay, disabled, with it. */
+  lookupOffReason?: string | null;
   onSaved: (saved: Candidate) => void;
   /** True while the section's pencil is open. */
   editing?: boolean;
@@ -85,6 +89,7 @@ export function ContactPanel({
       candidate={candidate}
       canWrite={canWrite}
       lookupOffered={lookupOffered}
+      lookupOffReason={lookupOffReason}
       onSaved={onSaved}
     />
   );
@@ -95,12 +100,14 @@ function ContactReadView({
   candidate,
   canWrite,
   lookupOffered,
+  lookupOffReason,
   onSaved,
 }: {
   projectId: string;
   candidate: Candidate;
   canWrite: boolean;
   lookupOffered: boolean;
+  lookupOffReason: string | null;
   onSaved: (saved: Candidate) => void;
 }) {
   const toast = useToast();
@@ -110,12 +117,16 @@ function ContactReadView({
 
   const email = useContactLookup("email", projectId, candidate.id, onSaved, toast);
   const phone = useContactLookup("phone", projectId, candidate.id, onSaved, toast);
-  const prices = shownPricesOf(useBillingRead(mayLookUp).data);
+  const prices = shownPricesOf(useBillingRead(mayLookUp && !lookupOffReason).data);
   const makingPrimary = useMutation({
     mutationFn: ({ channel, value }: { channel: "email" | "phone"; value: string }) =>
       candidatesApi.replaceContacts(projectId, candidate.id, contactsWithPrimary(contacts, channel, value)),
     onSuccess: (saved, { channel }) => {
-      toast(`Primary ${channel} set`);
+      toast(
+        channel === "email"
+          ? contactLookupWording.text("contactPanel.primaryEmailSetToast")
+          : contactLookupWording.text("contactPanel.primaryPhoneSetToast"),
+      );
       onSaved(saved);
     },
     onError: (error) => toast.error(messageFor(error)),
@@ -136,6 +147,7 @@ function ContactReadView({
             price={prices?.email}
             held={contacts.emails.length > 0}
             hasProfile={hasProfile}
+            offReason={lookupOffReason}
             pending={email.isPending}
             disabled={phone.isPending}
             onFind={email.find}
@@ -150,6 +162,7 @@ function ContactReadView({
             price={prices?.phone}
             held={contacts.phones.length > 0}
             hasProfile={hasProfile}
+            offReason={lookupOffReason}
             pending={phone.isPending}
             disabled={email.isPending}
             onFind={phone.find}
@@ -293,7 +306,7 @@ function ContactSectionEditor({
         phones: contactInputsOf(parsed.phones),
       }),
     onSuccess: (saved) => {
-      toast("Contact saved");
+      toast(contactLookupWording.text("contactPanel.contactSavedToast"));
       onDone(saved);
     },
     onError: (error) => setSubmitError(messageFor(error)),
@@ -505,6 +518,7 @@ function FindButton({
   price,
   held,
   hasProfile,
+  offReason,
   pending,
   disabled,
   onFind,
@@ -513,18 +527,26 @@ function FindButton({
   price: number | undefined;
   held: boolean;
   hasProfile: boolean;
+  offReason: string | null;
   pending: boolean;
   disabled: boolean;
   onFind: () => void;
 }) {
   const label = held ? "Find more" : `Find ${channel}`;
+  const note =
+    offReason ??
+    (!hasProfile
+      ? contactLookupWording.text("contactPanel.addTheirLinkedinProfileUrl")
+      : price !== undefined
+        ? creditsLabel(price)
+        : null);
   return (
     <div className="flex flex-col items-end gap-1">
       <Button
         type="button"
         variant="secondary"
         loading={pending}
-        disabled={disabled || !hasProfile}
+        disabled={disabled || !hasProfile || offReason !== null}
         onClick={onFind}
         title={held ? "Your entry is kept" : undefined}
         className={cn("gap-1.5 whitespace-nowrap px-2.5 py-1.5 text-[12px]")}
@@ -532,11 +554,7 @@ function FindButton({
         {!pending && <Icon d={ICONS.search} size={13} />}
         {pending ? "Finding…" : label}
       </Button>
-      {hasProfile ? (
-        price !== undefined && <span className="text-end font-mono text-[10px] text-u-text3">{creditsLabel(price)}</span>
-      ) : (
-        <span className="text-end font-mono text-[10px] text-u-text3">Add their LinkedIn profile URL so Uncava can find contacts</span>
-      )}
+      {note && <span className="text-end font-mono text-[10px] text-u-text3">{note}</span>}
     </div>
   );
 }

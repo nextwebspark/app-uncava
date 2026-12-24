@@ -1,5 +1,6 @@
 import { ApiRequestError } from "./apiClient";
 import { AutosaveFailedError } from "./useAutosave";
+import { defineWording, type WordingEntrySpec } from "./wording/wording";
 
 /** The terms tick's words when left unticked, on every door that asks (#928). */
 export const TERMS_REQUIRED_MESSAGE = "Tick the box to accept the Terms and Privacy Policy.";
@@ -26,6 +27,7 @@ export type ApiErrorCode =
   | "REGISTRATION_EXPIRED"
   | "TERMS_VERSION_OUTDATED"
   | "DPA_ACCEPTANCE_REQUIRED"
+  | "DPA_VERSION_OUTDATED"
   | "REFRESH_TOKEN_INVALID"
   | "REFRESH_TOKEN_REUSED"
   | "CURRENT_PASSWORD_INVALID"
@@ -51,6 +53,15 @@ export type ApiErrorCode =
   | "EVAL_CALIBRATION_INCOMPLETE"
   | "EVAL_JUDGE_CHECK_IN_PROGRESS"
   | "PLATFORM_SETTING_NOT_CHANGED"
+  | "WORDING_PLACEHOLDERS_CHANGED"
+  | "WORDING_FORBIDDEN_WORD"
+  | "WORDING_NOTHING_TO_PUBLISH"
+  | "WORDING_NEEDS_ANOTHER_APPROVER"
+  | "WORDING_DRAFTS_MOVED_ON"
+  | "WORDING_DRAFT_OUTDATED"
+  | "WORDING_DRAFTS_CHANGE_NOTHING"
+  | "WORDING_ALREADY_LIVE"
+  | "WORDING_RELEASE_BREAKS_RULES"
   | "SUBPROCESSOR_NOTICE_CLOSED"
   | "MIGRATION_FIRM_NOT_ELIGIBLE"
   | "MIGRATION_UPLOAD_NOT_OPEN"
@@ -76,6 +87,7 @@ export type ApiErrorCode =
   | "CLIENT_ALREADY_EXISTS"
   | "PROJECT_LAST_LEAD"
   | "BULK_ADD_SCOPE_TOO_LARGE"
+  | "TRIAGE_BULK_SCOPE_TOO_LARGE"
   | "TRIAGE_COMPANY_ALREADY_HELD"
   | "TRIAGE_COMPANY_NOT_EDITABLE"
   | "TRIAGE_COMPANY_HAS_EXECUTIVES"
@@ -91,6 +103,33 @@ export type ApiErrorCode =
   | "DOCUMENT_PDF_UNAVAILABLE"
   | "DOCUMENT_PDF_NOT_CONVERTIBLE"
   | "DOCUMENT_PDF_FORMAT_UNSUPPORTED"
+  | "REPORT_LOGO_UNREADABLE"
+  | "REPORT_LOGO_TOO_LARGE"
+  | "REPORT_TEMPLATE_NOT_WORD"
+  | "REPORT_TEMPLATE_TOO_LARGE"
+  | "REPORT_TEMPLATE_HAS_MACROS"
+  | "REPORT_TEMPLATE_UNREADABLE"
+  | "REPORT_TEMPLATE_TAGS_UNKNOWN"
+  | "REPORT_TEMPLATE_TAGS_BROKEN"
+  | "REPORT_TEMPLATE_NOT_READY"
+  | "REPORT_TEMPLATE_BEING_READ"
+  | "REPORT_TEMPLATE_TAGGED_BY_HAND"
+  | "REPORT_TEMPLATE_NOT_PUBLISHED"
+  | "REPORT_TEMPLATE_LIMIT"
+  | "REPORT_TEMPLATE_STALE"
+  | "CONFIDENTIAL_REPORT_IN_PROGRESS"
+  | "CONFIDENTIAL_REPORT_TEMPLATE_UNAVAILABLE"
+  | "CONFIDENTIAL_REPORT_TEMPLATE_GONE"
+  | "CONFIDENTIAL_REPORT_TEMPLATE_BROKEN"
+  | "CONFIDENTIAL_REPORT_TEMPLATE_CHANGED"
+  | "CONFIDENTIAL_REPORT_NOT_READY"
+  | "CONFIDENTIAL_REPORT_NOT_SETTLED"
+  | "CONFIDENTIAL_REPORT_STALE"
+  | "CONFIDENTIAL_REPORT_ALREADY_CREATED"
+  | "CONFIDENTIAL_REPORT_ATTACHMENT_PROTECTED"
+  | "CONFIDENTIAL_REPORT_ATTACHMENT_TOO_LONG"
+  | "CONFIDENTIAL_REPORT_ATTACHMENT_UNREADABLE"
+  | "CONFIDENTIAL_REPORT_PDF_TOO_LARGE"
   | "EMAIL_IMAGE_UNREADABLE"
   | "EMAIL_IMAGE_TOO_LARGE"
   | "EMAIL_SIGNATURE_NOT_FOUND"
@@ -106,6 +145,7 @@ export type ApiErrorCode =
   | "PERSON_BACKGROUND_STALE"
   | "CANDIDATE_ASSESSMENT_NO_CRITERIA"
   | "CANDIDATE_ASSESSMENT_NOTHING_OPEN"
+  | "CANDIDATE_ASSESSMENT_NOTHING_NEW"
   | "ASSESSMENT_UNCONFIRMED_SCORES"
   | "ASSESSMENT_DRAFT_ALREADY_DECIDED"
   | "AI_ASSESSMENT_DISABLED"
@@ -145,6 +185,8 @@ export type ApiErrorCode =
   | "PERSON_ERASE_SEND_IN_FLIGHT"
   | "SUPPRESSION_UNAVAILABLE"
   | "CANDIDATE_PRIVACY_NOT_SET_UP"
+  | "CONSENT_EVIDENCE_IN_USE"
+  | "CONSENT_PROOF_LOCKED"
   | "PRIVACY_NOTICE_NO_EMAIL"
   | "PRIVACY_NOTICE_RECENTLY_SENT"
   | "PRIVACY_NOTICE_DAILY_LIMIT"
@@ -171,6 +213,7 @@ export type ApiErrorCode =
   | "CUSTOM_COLUMN_LIMIT_REACHED"
   | "POSITION_DOCUMENT_UNREADABLE"
   | "CONTACT_LOOKUP_UNAVAILABLE"
+  | "CONTACT_LOOKUP_TURNED_OFF"
   | "CONTACT_LOOKUP_NO_CREDITS"
   | "CONTACT_LOOKUP_FAILED"
   | "CONTACT_LOOKUP_NO_PROFILE"
@@ -285,6 +328,7 @@ export type ApiErrorCode =
   | "API_KEY_LIMIT_REACHED"
   | "API_KEY_READS_NOTHING"
   | "ASSISTANT_CHANGES_ALREADY_CONFIRMED"
+  | "ASSISTANT_DISABLED"
   | "WEBHOOK_ENDPOINT_LIMIT_REACHED"
   | "WEBHOOK_SIGNING_UNAVAILABLE"
   | "OAUTH_GRANT_NOT_FOUND"
@@ -319,6 +363,7 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   API_KEY_NOT_FOUND: "That key no longer exists. Reload to see the current list.",
   API_KEY_LIMIT_REACHED: "You have the most API keys allowed. Revoke one you no longer use.",
   ASSISTANT_CHANGES_ALREADY_CONFIRMED: "These changes were already confirmed, from here or another tab.",
+  ASSISTANT_DISABLED: "The assistant is turned off for now. Contact Uncava support to turn it back on.",
   WEBHOOK_ENDPOINT_LIMIT_REACHED: "This workspace already has as many webhook endpoints as it may. Delete one first.",
   WEBHOOK_SIGNING_UNAVAILABLE: "Webhooks can't be signed here yet, so none can be added. Ask Uncava support.",
   API_KEY_READS_NOTHING: "Choose what the key may read as well as MCP access.",
@@ -330,6 +375,7 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   REGISTRATION_EXPIRED: "This sign-up has expired. Sign in again to start over.",
   TERMS_VERSION_OUTDATED: "Our terms changed again while this was open. Reload the page to read them.",
   DPA_ACCEPTANCE_REQUIRED: DPA_REQUIRED_MESSAGE,
+  DPA_VERSION_OUTDATED: "The Data Processing Agreement has changed. Reload the page to read the current version.",
   EMAIL_NOT_VERIFIED: "Verify your email address to continue.",
   ACCOUNT_SUSPENDED: "This account has been suspended.",
   EMAIL_NOT_WORK_ADDRESS: "Use your work email — the domain identifies your organization.",
@@ -357,6 +403,18 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   EVAL_CALIBRATION_INCOMPLETE: "Label every pair before checking the judge.",
   EVAL_JUDGE_CHECK_IN_PROGRESS: "The judge is being checked already.",
   PLATFORM_SETTING_NOT_CHANGED: "That value is already on its default.",
+  WORDING_PLACEHOLDERS_CHANGED: "Keep the words in braces exactly as written.",
+  WORDING_FORBIDDEN_WORD: "That word can't appear on screen. Say it in the product's own words.",
+  WORDING_NOTHING_TO_PUBLISH: "There are no drafts to publish.",
+  WORDING_NEEDS_ANOTHER_APPROVER: "You wrote some of this, so another super admin has to approve it.",
+  WORDING_DRAFTS_MOVED_ON:
+    "Some of these changed after you opened them. They are shown as they are now, unticked: read them again.",
+  WORDING_DRAFT_OUTDATED:
+    "Some drafts were written against wording that has since changed. Open them, check them and save them again.",
+  WORDING_DRAFTS_CHANGE_NOTHING: "These drafts already say what serves now. Discard them, or change one first.",
+  WORDING_ALREADY_LIVE: "That release is already live.",
+  WORDING_RELEASE_BREAKS_RULES:
+    "That release has wording the rules no longer allow. Publish a release that fixes it instead of putting it live.",
   SUBPROCESSOR_NOTICE_CLOSED: "This change has already taken effect, so it can no longer be objected to.",
   MIGRATION_FIRM_NOT_ELIGIBLE: "That workspace cannot take a migration.",
   MIGRATION_UPLOAD_NOT_OPEN: "This upload is no longer open. Choose the file again.",
@@ -384,6 +442,47 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   DOCUMENT_PDF_NOT_CONVERTIBLE:
     "This file couldn't be turned into a PDF. It may be password-protected or damaged. Download the original instead.",
   DOCUMENT_PDF_FORMAT_UNSUPPORTED: "Only Word, ODT and RTF documents can be downloaded as a PDF.",
+  REPORT_LOGO_UNREADABLE: "That logo couldn't be read. Upload a PNG or JPEG.",
+  REPORT_LOGO_TOO_LARGE: "That logo is over 2 MB. Save a smaller copy and upload it again.",
+  REPORT_TEMPLATE_NOT_WORD:
+    "A PDF can't be filled in. Open the template in Word and save it as a Word Document (.docx), or ask whoever made it for the Word file.",
+  REPORT_TEMPLATE_TOO_LARGE:
+    "That template is over 10 MB. Most of its size is its pictures: in Word, compress them (File › Compress Pictures) and upload the file again.",
+  REPORT_TEMPLATE_HAS_MACROS:
+    "Uncava doesn't take Word files with macros. In Word, save a copy as a Word Document (.docx) and upload that.",
+  REPORT_TEMPLATE_UNREADABLE: "That Word file couldn't be opened. Save it again in Word and upload the copy.",
+  REPORT_TEMPLATE_TAGS_UNKNOWN:
+    "Some of the template's tags aren't ones Uncava fills. Fix them in Word and upload it again.",
+  REPORT_TEMPLATE_TAGS_BROKEN:
+    "The template's tags don't pair up. Check each {{#…}} has its {{/…}}, then upload it again.",
+  REPORT_TEMPLATE_NOT_READY: "This template isn't ready yet. Confirm what's flagged, or read it again.",
+  REPORT_TEMPLATE_BEING_READ: "This template is still being read. Try again when it's done.",
+  REPORT_TEMPLATE_TAGGED_BY_HAND:
+    "This template carries its own tags. Change them in Word and replace the file.",
+  REPORT_TEMPLATE_NOT_PUBLISHED: "Publish this template before making it the default.",
+  REPORT_TEMPLATE_LIMIT: "Your workspace has reached the limit for report templates. Delete one to upload another.",
+  REPORT_TEMPLATE_STALE: "This template changed since you opened it. Reload it to see the latest.",
+  CONFIDENTIAL_REPORT_IN_PROGRESS: "A draft of this report is still being made. It will be ready in a moment.",
+  CONFIDENTIAL_REPORT_TEMPLATE_UNAVAILABLE: "That template isn't published yet. Pick another, or Standard.",
+  CONFIDENTIAL_REPORT_TEMPLATE_GONE:
+    "The template this draft was written for has been deleted. Start a new draft in another template.",
+  CONFIDENTIAL_REPORT_TEMPLATE_BROKEN:
+    "This template no longer draws a report: its file needs replacing. Use another template meanwhile.",
+  CONFIDENTIAL_REPORT_TEMPLATE_CHANGED:
+    "The template changed since this draft was written. Its parts are updated: check them and create again.",
+  CONFIDENTIAL_REPORT_NOT_READY: "This report's draft isn't here: it expired, or a new one is being made.",
+  CONFIDENTIAL_REPORT_NOT_SETTLED:
+    "Pick a value wherever the sources disagree, and give the candidate a name, before creating the report.",
+  CONFIDENTIAL_REPORT_STALE: "This draft changed since you opened it. Reload it to see the latest.",
+  CONFIDENTIAL_REPORT_ALREADY_CREATED: "This report has been created and is in Documents.",
+  CONFIDENTIAL_REPORT_ATTACHMENT_PROTECTED:
+    "An attached PDF is password-protected, so it can't be added to the report's PDF. Untick it, or upload a copy without the password.",
+  CONFIDENTIAL_REPORT_ATTACHMENT_TOO_LONG:
+    "An attached document runs over 60 pages, more than the report's PDF can carry. Untick it, or upload a shorter copy.",
+  CONFIDENTIAL_REPORT_ATTACHMENT_UNREADABLE:
+    "An attached document couldn't be read, so it can't be added to the report's PDF. Untick it, or upload it again.",
+  CONFIDENTIAL_REPORT_PDF_TOO_LARGE:
+    "With these attachments the report's PDF would be too large. Untick some and try again.",
   EMAIL_IMAGE_UNREADABLE: "That picture could not be read. Use a JPEG or PNG.",
   EMAIL_IMAGE_TOO_LARGE: "That picture is too large. Use one under 5 MB.",
   EMAIL_SIGNATURE_NOT_FOUND: "That signature no longer exists. Pick another, or send without one.",
@@ -400,8 +499,8 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   CANDIDATE_TAG_EXISTS: "Your team already has that tag.",
   CANDIDATE_TAG_RETIRED: "That tag is retired. Restore it in Settings to use it again.",
   CANDIDATE_ASSESSMENT_STALE: "Someone saved this assessment after you opened it. Reload to keep your changes over theirs.",
-  ASSESSMENT_UNCONFIRMED_SCORES: "Confirm, change or clear every AI draft before you submit this assessment.",
-  ASSESSMENT_DRAFT_ALREADY_DECIDED: "That AI draft has already been confirmed, changed or cleared. Reload to see it.",
+  ASSESSMENT_UNCONFIRMED_SCORES: "Keep, change or clear every AI draft before you submit this assessment.",
+  ASSESSMENT_DRAFT_ALREADY_DECIDED: "Someone has already decided one of these AI drafts. Review the ones still waiting.",
   PERSON_BACKGROUND_STALE: "This profile changed after you opened it. Reload to see the changes.",
   RANKING_SCENARIO_STALE: "Someone saved this scenario after you opened it. Reload to keep your changes over theirs.",
   RANKING_BRIEF_CHANGED: "The brief's competencies changed since you opened this. Reload to see them.",
@@ -418,6 +517,8 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
     "The brief has no competencies to assess against yet. Add them in the position's Assessment Criteria step.",
   CANDIDATE_ASSESSMENT_NOTHING_OPEN:
     "Every score and section is already your team's. There is nothing left for the AI to draft.",
+  CANDIDATE_ASSESSMENT_NOTHING_NEW:
+    "Nothing has been filed since the AI last drafted this assessment. Add a note, log a call or upload a document first.",
   AI_ASSESSMENT_DISABLED: "This workspace has turned off AI-drafted assessments. An admin can turn them on in Settings.",
   AI_UNAVAILABLE: "The AI could not answer just now. Try again in a moment.",
   PIPELINE_STAGE_NOT_EMPTY: "This stage still has statuses. Retire them with the stage, or retire them first.",
@@ -446,6 +547,8 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   SUPPRESSION_UNAVAILABLE: "Your workspace's suppression list can't be checked right now, so nobody can be added. Contact Uncava support.",
   CANDIDATE_PRIVACY_NOT_SET_UP:
     "An admin needs to fill in your firm's privacy details in Settings → Data & retention before notices can go.",
+  CONSENT_EVIDENCE_IN_USE: "This file proves a consent, so it stays while the consent does.",
+  CONSENT_PROOF_LOCKED: "This note proves a consent answer, so it stays as written. Record a new answer to correct it.",
   PRIVACY_NOTICE_NO_EMAIL: "There's no email address on file for this person.",
   PRIVACY_NOTICE_RECENTLY_SENT: "This person was sent a privacy notice in the last 14 days.",
   PRIVACY_NOTICE_DAILY_LIMIT: "Your workspace has sent today's privacy emails. Try again tomorrow.",
@@ -462,6 +565,8 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   TRIAGE_COMPANY_NOT_EDITABLE:
     "This company came from the market export, so its details are not yours to edit.",
   CONTACT_LOOKUP_UNAVAILABLE: "Contact lookup isn't switched on for your workspace. Contact Uncava support to turn it on.",
+  CONTACT_LOOKUP_TURNED_OFF:
+    "Contact lookup is turned off for this workspace. An admin can turn it on in Settings → Data & retention.",
   // Distinct from a failure on purpose: nothing was written, so the same button works once the
   // account is topped up.
   CONTACT_LOOKUP_NO_CREDITS: "Your workspace has used this period's contact lookup credits. Ask an admin to top them up.",
@@ -551,6 +656,7 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   NOT_A_MEMBER: "That workspace isn't available to you any more.",
   NOT_FOUND: "That item no longer exists. Reload to see the latest.",
   TRIAGE_COMPANY_ALREADY_HELD: "This position already has a company with that name.",
+  TRIAGE_BULK_SCOPE_TOO_LARGE: "More companies are ticked than one change can take. Untick some, then try again.",
   TRIAGE_COMPANY_HAS_EXECUTIVES:
     "Executives are mapped at this company, so nothing was removed. Check who is there, then try again.",
   IMPORT_FILE_UNREADABLE: "That file couldn't be read as a table. Check it has a header row, then try again.",
@@ -570,6 +676,19 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   OAUTH_GRANT_NOT_FOUND: "That app is already disconnected. Reload to see the current list.",
   TASK_PRESET_EXISTS: "Your team already has that preset.",
 };
+
+/** Every message above is the shipped text of an error a super admin may reword (Platform → Wording), by its code. */
+const errorWording = defineWording(
+  "errors",
+  { page: "Errors" },
+  Object.fromEntries(
+    Object.entries(MESSAGES).map(([code, text]) => [code, { kind: "error", text: text as string, area: code } satisfies WordingEntrySpec]),
+  ),
+);
+
+function errorMessageOf(code: string): string | undefined {
+  return errorWording.has(code) ? errorWording.text(code) : undefined;
+}
 
 /**
  * Everything the server can reject about an email address, all of which belong under the email field
@@ -595,6 +714,7 @@ export const DETAIL_ALLOWED: ReadonlySet<ApiErrorCode> = new Set<ApiErrorCode>([
   "VALIDATION_FAILED",
   "CONFLICT",
   "BULK_ADD_SCOPE_TOO_LARGE",
+  "TRIAGE_BULK_SCOPE_TOO_LARGE",
   "FILE_TOO_LARGE",
   "REQUEST_TOO_LARGE",
   "IMPORT_TOO_MANY_ROWS",
@@ -623,7 +743,7 @@ const GENERIC_MESSAGE = "Something went wrong. Try again.";
 export function messageFor(error: unknown): string {
   if (error instanceof AutosaveFailedError) return UNSAVED_CHANGES_MESSAGE;
   if (!(error instanceof ApiRequestError)) return GENERIC_MESSAGE;
-  const known = MESSAGES[error.code as ApiErrorCode];
+  const known = errorMessageOf(error.code);
   if (known) return known;
   const namedField = firstFieldError(error);
   if (namedField) return namedField;
@@ -656,7 +776,7 @@ function unexpectedFailureMessage(correlationId: string | undefined): string {
 
 /** The sentence for a code that arrived without a response, such as a redirect's `?error=`. */
 export function messageForCode(code: string): string {
-  return MESSAGES[code as ApiErrorCode] ?? GENERIC_MESSAGE;
+  return errorMessageOf(code) ?? GENERIC_MESSAGE;
 }
 
 /** The code of a failed request, if it was one — for switching on special-cased failures. */

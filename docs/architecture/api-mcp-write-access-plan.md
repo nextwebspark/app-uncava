@@ -755,7 +755,7 @@ Drawn in `uncava-design` (#27), for approval before any screen is built:
 - Settings → Webhooks, admin only.
 - The assistant's confirm card for proposed changes, what was made and refused, and the handoff link.
 
-OAuth stays read-only, so the consent screen needs no new drawing.
+OAuth stayed read-only then, so the consent screen needed no new drawing (drawn later, increment 20).
 
 ### Increment 12 (built): links into Uncava for what a key or an agent may not do
 
@@ -830,12 +830,91 @@ OAuth stays read-only, so the consent screen needs no new drawing.
   - The scope notes describe only what is built: no company edit or removal, no executive profile edit.
   - Dates use the app's own format.
 
+### Increment 18 (built): meetings, the first effect outside
+
+- **Five capabilities** (`MeetingCapabilities`, over `MeetingService`, the service Book a call uses):
+  `meetings.list`, `meetings.slots`, `meetings.book`, `meetings.reschedule` and `meetings.cancel`. They are offered
+  on REST (`PublicMeetingsController`) and MCP: `McpMeetingTools` for the reads, and `McpMeetingWriteTools` for the
+  writes, behind `MCP_WRITES_ENABLED`.
+- **The drawer's rules hold.** The call is made from the caller's own connected mailbox, at a time that is free. It
+  goes to an address on file: the first one, unless another on file is named. Do not contact and restricted
+  processing are refused. Only the holder of a call booked in Uncava may move or cancel it. A booking takes an
+  `Idempotency-Key`, so a retry sends no second invite.
+- **A person's calendar.** A workspace key holds none, so the slots read and every write need
+  `Uncava-On-Behalf-Of` on REST. Over MCP they are refused.
+- **Departures from §5.4 and §5.5:**
+  - The scopes are `meetings:read` and `meetings:write` (V290), not `outreach:read` and `outreach:send`. A key
+    granted for calls must never gain email sending when that scope is built.
+  - Over MCP, a booking runs at once instead of waiting as a pending action for approval in Uncava. It is still
+    behind the deployment switch, the workspace's AI-apps switch, a key-only scope and a personal key. The three
+    write tools are `openWorldHint: true`, so a client that asks before an outside effect asks. Sending email keeps
+    the pending-action design.
+- **The assistant** gets these through proposals with the confirm card, never directly; not yet built.
+
+### Increment 19 (built): changing what is already there
+
+- **Nine capabilities**, each over the service its screen uses, on REST and over MCP (`McpTaskEditTools`,
+  `McpNoteEditTools` and `McpPersonEditTools`, behind `MCP_WRITES_ENABLED`):
+  - `tasks.update` and `tasks.cancel` (`tasks:write`): the drawer's edit and Cancel.
+  - `companies.notes.revise`, `companies.notes.pin`, `candidates.notes.revise` and `candidates.notes.pin`
+    (`notes:write`).
+  - `people.assign_owner`, `people.mark_do_not_contact` (`people:write`, `CANDIDATE_POOL_MANAGE`).
+  - `people.add_to_position` (`people:write` with `candidates:write`, and the position's `WORK_EXECUTE`).
+- **A change sends only what changes.** A task keeps every field not sent; at least one is required. A note's
+  revision replaces its text as plain text, and keeps its kind unless named. An executive's note also keeps when it
+  happened and the meeting it records.
+- **A person's act stays a person's.** Tasks, notes and putting people on a position refuse a workspace key acting
+  as itself (`API_KEY_ON_BEHALF_OF_REQUIRED`). REST names the member with `Uncava-On-Behalf-Of`; MCP refuses.
+- **One way only for do not contact.** The API sets the mark and never clears it. With data protection on, setting it
+  records the person's objection (B16), exactly as the screen does. Clearing reopens contact, and may
+  be refused while an objection is on file, so it stays on screen.
+- **Not built, and why:**
+  - `candidates.update` (title, employer, location): the screen's save replaces the whole record, contacts and
+    career included. A merge over it from a partial body risks wiping what the caller never read. It needs a narrow
+    service method first.
+  - `candidates.set_exit_reason`: the workspace's exit reasons cannot be read through the API or MCP yet, so a
+    caller has no reason id to send. An exit-reason read comes first. `uncava_change_candidate_status` has the same
+    gap for statuses that ask for a reason.
+  - `projects.update`: the only field the position's own update takes is the target date, which is already
+    `projects.set_target_date`. Title, client and stage live in the position brief.
+
+### Increment 20 (built): AI apps connected through OAuth make changes (uncava-design #43)
+
+- **The consent screen draws a Read and a Change box per subject.** Personal data and every change start unticked; a
+  ticked change ticks its read. No change is offered for documents, contacts, compensation or background, and
+  Meetings carries a "Sends invites" mark once its change is ticked.
+- **The server decides, not the screen.** `ApiKeyScope.oauthScopes()` now holds the writes MCP has tools for (V291
+  widens the client CHECK and the clients holding V115's reads). At consent, `WorkspaceBoundConsentProvider` takes every
+  write off unless `MCP_WRITES_ENABLED` is on and the workspace allows changes through AI apps; the framework's consent
+  customizer cannot, since the grant's scopes are fixed before it runs. A granted change brings its read when the token
+  is read (`McpCredentials`), as a key's does. With the deployment switch off, no write is advertised in
+  `scopes_supported` or asked for.
+- **Step-up covers writes.** A connection calling a write it was not granted is answered `403 insufficient_scope`
+  naming the scope, as a missing read is, except where the workspace takes no changes from AI apps: no consent would
+  grant it, so the tool answers why in a result instead of sending the client round a loop.
+- **Workspace off at consent.** The Change column is hidden and a note says an admin can allow changes in Settings →
+  API keys; the person connects again after that. The gate still reads the switch on every call.
+
+### Increment 21 (built): what a search starts from (#844)
+
+- **Three reads over the assistant's own layer.** `universe`'s `MandateContextToolkit` reads the brief, who is hiring
+  and the companies to leave out; `MandateCapabilities` serves them as `projects.brief`, `projects.hiring_context` and
+  `projects.exclusions`. The assistant's `readMandateBrief` narrows the same `ReadableMandateBrief`, so neither door can
+  read a brief field the other's allowlist refuses.
+- **Staff only.** All three ask `WORK_EXECUTE`, though they only read: a client seat holds `WORK_VIEW`, and the brief's
+  business context and the persona the firm keeps on its client are not that client's to read.
+- **No new scope.** The brief and the hiring side ride `projects:read`, the exclusions `companies:read`, and the pay
+  offered `candidates.compensation:read`. Keys and connections made before gain them without a new consent, so the
+  scopes' on-screen words name them.
+- **A decline has no recorded reason.** The product keeps none, so the tool points to the company's notes
+  (`notes:read`) instead of answering an empty field.
+- **Left out:** the same client's other positions (a position is seen only by the people on it) and the client
+  record's own off-limits note, which the assistant does not read either.
+
 ### Next increments, in order
 
-1. **Screens.** Write scopes in Settings → API keys, the workspace switches, write scopes on the consent screen, and
-   OAuth writes with step-up. All need mockups first.
-2. **Notes.** Company and person notes need a decision first. Notes are documented as never leaving through the API
+1. **Notes.** Company and person notes need a decision first. Notes are documented as never leaving through the API
    today (`docs/public-api.md`), so a `notes:read` scope changes a promise customers were given. `notes:write` alone is
    the smaller step. Move scopes onto the catalog table at the same time.
-3. **The assistant's card** (with its mockup), its playbook and eval cases; then more capabilities on its surface.
-4. **Phases 2–6** as written in §7.
+2. **The assistant's card** (with its mockup), its playbook and eval cases; then more capabilities on its surface.
+3. **Phases 2–6** as written in §7.

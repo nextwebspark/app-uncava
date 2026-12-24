@@ -1,5 +1,7 @@
 package app.lightmove.api.mcp.service;
 
+import app.lightmove.api.core.capability.CapabilitySurface;
+import app.lightmove.api.core.capability.ExternalWritePolicy;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.security.apikey.ApiKeyScope;
 import app.lightmove.api.core.security.apikey.PublicApiProblemWriter;
@@ -23,9 +25,10 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * The MCP spec's step-up: an OAuth token calling a tool it lacks a scope for is answered 403 {@code insufficient_scope},
- * naming the scopes, so its client can authorize again for them. An API key cannot step up — its owner edits it — so it
- * passes on to the tool guard, which answers with a result naming the scope. Reads the body the request-limit filter
- * buffered, so the transport still reads it whole.
+ * naming the scopes, so its client can authorize again for them. An API key cannot step up — its owner edits it — so
+ * it passes on to the tool guard, which answers with a result naming the scope; so does a change in a workspace that
+ * takes none from AI apps, which no consent would grant, so asking again would only loop. Reads the body the
+ * request-limit filter buffered, so the transport still reads it whole.
  */
 @RequiredArgsConstructor
 public class McpScopeStepUpFilter extends OncePerRequestFilter {
@@ -34,6 +37,7 @@ public class McpScopeStepUpFilter extends OncePerRequestFilter {
     private final JsonMapper json;
     private final String resourceMetadataUrl;
     private final PublicApiProblemWriter problems;
+    private final ExternalWritePolicy writePolicy;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
@@ -48,7 +52,9 @@ public class McpScopeStepUpFilter extends OncePerRequestFilter {
         // A name no tool carries passes on: the transport answers it as an unknown tool, and nothing is served.
         Set<ApiKeyScope> needed = toolName == null ? Set.of() : tools.scopesOf(toolName).orElse(Set.of());
         // A scope no consent can grant is nothing to step up to: the guard answers it in a result instead.
-        if (needed.stream().allMatch(caller::holds) || !ApiKeyScope.oauthScopes().containsAll(needed)) {
+        if (needed.stream().allMatch(caller::holds) || !ApiKeyScope.oauthScopes().containsAll(needed)
+                || needed.stream().anyMatch(ApiKeyScope::isWrite)
+                && !writePolicy.allowsWrites(caller.workspaceId(), CapabilitySurface.MCP)) {
             chain.doFilter(request, response);
             return;
         }

@@ -14,7 +14,10 @@ public record MigrationSettings(
         @DefaultValue(MigrationSettings.DEFAULT_CHECK_TICK) Duration checkTick,
 
         /** A check whose instance stopped touching it this long ago is taken again by another. */
-        @DefaultValue(MigrationSettings.DEFAULT_CHECK_STALE_AFTER) Duration checkStaleAfter
+        @DefaultValue(MigrationSettings.DEFAULT_CHECK_STALE_AFTER) Duration checkStaleAfter,
+
+        /** An upload no part has arrived for in this long, and nobody finished, is thrown away. */
+        @DefaultValue(MigrationSettings.DEFAULT_ABANDONED_UPLOAD_AFTER) Duration abandonedUploadAfter
 ) {
 
     /** Each part of an upload is this size, the last one at most: well under Cloud Run's 32 MiB request limit. */
@@ -23,9 +26,11 @@ public record MigrationSettings(
     static final String DEFAULT_MAX_BUNDLE_SIZE = "2GB";
     static final String DEFAULT_CHECK_TICK = "30s";
     static final String DEFAULT_CHECK_STALE_AFTER = "15m";
+    static final String DEFAULT_ABANDONED_UPLOAD_AFTER = "24h";
 
     public static MigrationSettings defaults() {
         return new MigrationSettings(DataSize.parse(DEFAULT_MAX_BUNDLE_SIZE),
-                DurationStyle.detectAndParse(DEFAULT_CHECK_TICK), DurationStyle.detectAndParse(DEFAULT_CHECK_STALE_AFTER));
+                DurationStyle.detectAndParse(DEFAULT_CHECK_TICK), DurationStyle.detectAndParse(DEFAULT_CHECK_STALE_AFTER),
+                DurationStyle.detectAndParse(DEFAULT_ABANDONED_UPLOAD_AFTER));
     }
 }

@@ -13,6 +13,7 @@ import app.lightmove.api.core.security.apikey.ApiKeyScope;
 import app.lightmove.api.core.security.rbac.ProjectAction;
 import app.lightmove.api.publicapi.dto.PublicNewTask;
 import app.lightmove.api.publicapi.dto.PublicTask;
+import app.lightmove.api.publicapi.dto.PublicTaskChange;
 import app.lightmove.api.publicapi.dto.PublicTaskStatusChange;
 import app.lightmove.api.publicapi.dto.PublicTasks;
 import app.lightmove.api.task.dto.CreateTaskRequest;
@@ -24,6 +25,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
+import org.springframework.modulith.NamedInterface;
 
 /**
  * The tasks on a position's executives, through the service the screens use: an assignee must be on the position's
@@ -32,11 +34,14 @@ import org.jspecify.annotations.Nullable;
  */
 @Capabilities
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class TaskCapabilities {
 
     public static final String LIST = "tasks.list";
     public static final String CREATE = "tasks.create";
     public static final String CHANGE_STATUS = "tasks.change_status";
+    public static final String UPDATE = "tasks.update";
+    public static final String CANCEL = "tasks.cancel";
 
     private final TaskService tasks;
 
@@ -56,19 +61,42 @@ public class TaskCapabilities {
                         null, null), origin));
     }
 
-    /** The task must be this position's: a route naming one position never changes another's task. */
     @Capability(name = CHANGE_STATUS, scope = ApiKeyScope.TASKS_WRITE, action = ProjectAction.WORK_EXECUTE,
             risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
     public PublicTask changeStatus(CapabilityCaller caller, UUID projectId, UUID taskId, PublicTaskStatusChange change,
                                    @Nullable HttpServletRequest origin) {
+        requireChangeableTask(caller, projectId, taskId);
+        return PublicTask.of(tasks.update(caller.actorUserId(), caller.workspaceId(), taskId,
+                new UpdateTaskRequest(null, null, null, null, null, change.status()), origin));
+    }
+
+    /** The task's title, kind, assignee, due time or detail, as its drawer edits them; the rest is kept. */
+    @Capability(name = UPDATE, scope = ApiKeyScope.TASKS_WRITE, action = ProjectAction.WORK_EXECUTE,
+            risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
+    public PublicTask update(CapabilityCaller caller, UUID projectId, UUID taskId, PublicTaskChange change,
+                             @Nullable HttpServletRequest origin) {
+        requireChangeableTask(caller, projectId, taskId);
+        return PublicTask.of(tasks.update(caller.actorUserId(), caller.workspaceId(), taskId,
+                new UpdateTaskRequest(change.title(), change.kind(), change.assigneeUserId(), change.dueAt(),
+                        change.detail(), null), origin));
+    }
+
+    /** Cancels the task; cancelling one already cancelled changes nothing. */
+    @Capability(name = CANCEL, scope = ApiKeyScope.TASKS_WRITE, action = ProjectAction.WORK_EXECUTE,
+            risk = CapabilityRisk.UPDATE, surfaces = {PUBLIC_API, MCP})
+    public void cancel(CapabilityCaller caller, UUID projectId, UUID taskId, @Nullable HttpServletRequest origin) {
+        requireChangeableTask(caller, projectId, taskId);
+        tasks.cancel(caller.actorUserId(), caller.workspaceId(), taskId, origin);
+    }
+
+    /**
+     * The task must be this position's: a route naming one position never changes another's task. And a task is its
+     * people's to change, so a workspace key acting as itself has no place among them.
+     */
+    private void requireChangeableTask(CapabilityCaller caller, UUID projectId, UUID taskId) {
         if (!projectId.equals(tasks.projectOf(caller.workspaceId(), taskId))) {
             throw ApiException.of(ErrorCode.NOT_FOUND);
         }
-        // A task is its people's to change; a workspace key acting as itself has no place among them.
-        if (caller.actsForWorkspace()) {
-            throw ApiException.of(ErrorCode.API_KEY_ON_BEHALF_OF_REQUIRED);
-        }
-        return PublicTask.of(tasks.update(caller.actorUserId(), caller.workspaceId(), taskId,
-                new UpdateTaskRequest(null, null, null, null, null, change.status()), origin));
+        caller.requirePerson();
     }
 }

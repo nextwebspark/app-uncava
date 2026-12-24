@@ -16,11 +16,15 @@ import { applyStoredTheme } from "./features/theme/useTheme";
 import { DateTimeBoundary } from "./lib/datetime/DateTimeBoundary";
 import { redrawFaviconOnColorSchemeChange } from "./lib/favicon";
 import { markOverviewsStale } from "./lib/overviewQueries";
+import { WordingRefresh } from "./lib/wording/WordingRefresh";
+import { restoreStoredWording } from "./lib/wording/wordingStore";
 import "./styles/global.css";
 
 // Before the first paint, so a dark-mode user is not flashed a white login screen on the way in.
 applyStoredTheme();
 redrawFaviconOnColorSchemeChange();
+// Before the first paint too, so a screen opens on the reworded text this browser last saw, not the shipped one.
+restoreStoredWording();
 
 const queryClient: QueryClient = new QueryClient({
   mutationCache: new MutationCache({ onSuccess: () => markOverviewsStale(queryClient) }),
@@ -38,6 +42,7 @@ const queryClient: QueryClient = new QueryClient({
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
+      <WordingRefresh />
       <BrowserRouter>
         {/* Inside the router, because AuthProvider's children navigate. */}
         <AuthProvider>
@@ -56,6 +61,8 @@ createRoot(document.getElementById("root")!).render(
             {/* Over every signed-in screen, the signup steps and the extension's pairing included, until changed
                 terms are accepted: beside the routes rather than in each guard, so no route is added without it. */}
             <TermsUpdateSheet />
+            {/* DpaUpdateSheet is hidden for now: admins are not asked to re-accept the DPA after sign-in. Mount it
+                here, after the terms sheet, to bring the prompt back. */}
           </ToastProvider>
         </AuthProvider>
       </BrowserRouter>

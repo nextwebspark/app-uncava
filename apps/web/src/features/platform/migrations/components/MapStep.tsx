@@ -9,7 +9,8 @@ import {
   choiceOf,
   choiceValue,
   dryRunTitle,
-  FIELD_OPTIONS,
+  fieldOptions,
+  fieldsFootnote,
   MAP_TABS,
   type MapTab,
   progressLabel,
@@ -22,6 +23,7 @@ import {
   withSamplesKept,
 } from "../lib/mapLabels";
 import { formatCount, sourceLabel } from "../lib/migrationLabels";
+import { mapWording } from "../wording";
 
 const FIELD_GRID = "grid min-w-[560px] grid-cols-[minmax(240px,1.4fr)_minmax(200px,1fr)] items-center gap-3 px-4";
 const STAGE_GRID =
@@ -115,7 +117,7 @@ export function MapStep({ migration }: { migration: Migration }) {
         <span className="flex-1 text-xs text-u-text3">{progressLabel(mapping)}</span>
         <span title={dryRunTitle(mapping)}>
           <Button size="sm" disabled>
-            Start the dry run
+            {mapWording.text("startDryRun")}
           </Button>
         </span>
       </div>
@@ -123,10 +125,7 @@ export function MapStep({ migration }: { migration: Migration }) {
       <div role="tabpanel" id="map-panel" aria-labelledby={`map-tab-${tab}`}>
       {tab === "fields" && (
         <MapTable label="Fields" grid={FIELD_GRID} headings={[`Field in ${source}`, "Comes in as"]}
-          footnote={"A field you keep out still travels with the record, so nothing is lost; it can be given a home later."
-            + (mapping.fieldsNotShown > 0
-              ? ` ${formatCount(mapping.fieldsNotShown)} more ${mapping.fieldsNotShown === 1 ? "field is" : "fields are"} not listed and travel with their records.`
-              : "")}>
+          footnote={fieldsFootnote(mapping)}>
           {mapping.fields.map((row) => (
             <MapRow key={row.sourceKey} grid={FIELD_GRID} refusal={refusalOf("FIELD", row)}>
               <div className="min-w-0">
@@ -135,7 +134,7 @@ export function MapStep({ migration }: { migration: Migration }) {
               </div>
               <Select aria-label={row.label} density="compact" value={row.target ?? "KEEP"}
                 onChange={(event) => choose({ kind: "FIELD", sourceKey: row.sourceKey, target: event.target.value })}>
-                {FIELD_OPTIONS.map((option) => (
+                {fieldOptions().map((option) => (
                   <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </Select>
@@ -147,7 +146,7 @@ export function MapStep({ migration }: { migration: Migration }) {
       {tab === "stages" && (
         <MapTable label="Stages" grid={STAGE_GRID}
           headings={[`Status in ${source}`, "Candidates", "Uncava stage", "Reason for leaving"]}
-          footnote="Stages are this workspace's own, from Settings → Pipeline stages. A status with no stage blocks the dry run.">
+          footnote={mapWording.text("stagesFootnote")}>
           {mapping.stages.map((row) => (
             <StageRow key={row.sourceKey} row={row} mapping={mapping} refusal={refusalOf("STAGE", row)}
               onChoose={choose} />
@@ -157,7 +156,7 @@ export function MapStep({ migration }: { migration: Migration }) {
 
       {tab === "people" && (
         <MapTable label="People" grid={PEOPLE_GRID} headings={[`User in ${source}`, "Their records", "In Uncava"]}
-          footnote="An address is read here to match a colleague, and never stored. A former colleague has no account and cannot sign in: their name is kept on what they wrote.">
+          footnote={mapWording.text("peopleFootnote")}>
           {mapping.people.map((row) => (
             <MapRow key={row.sourceKey} grid={PEOPLE_GRID} refusal={refusalOf("USER", row)}>
               <div className="min-w-0">
@@ -201,7 +200,7 @@ export function MapStep({ migration }: { migration: Migration }) {
                   <option key={label} value={`EXISTING|${label}`}>{label}</option>
                 ))}
                 <option value="NEW|">New tag</option>
-                <option value="SKIP|">Skip, keep in the record only</option>
+                <option value="SKIP|">{mapWording.text("skipTag")}</option>
               </Select>
             </MapRow>
           ))}

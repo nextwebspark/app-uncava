@@ -1,11 +1,13 @@
 package app.lightmove.api.migration.service;
 
+import app.lightmove.api.candidate.dto.CandidateTagResponse;
 import app.lightmove.api.candidate.dto.ExitReasonResponse;
 import app.lightmove.api.candidate.model.CandidateStatusDefinition;
 import app.lightmove.api.candidate.model.PipelineCatalog;
-import app.lightmove.api.candidate.repository.CandidateTagRepository;
 import app.lightmove.api.candidate.service.CandidatePipelineCatalog;
+import app.lightmove.api.candidate.service.CandidateTagService;
 import app.lightmove.api.candidate.service.ExitReasonService;
+import app.lightmove.api.core.security.membership.WorkspaceMember;
 import app.lightmove.api.core.security.rbac.WorkspaceAccess;
 import app.lightmove.api.core.security.repository.UserRepository;
 import app.lightmove.api.core.tenant.WorkspaceScope;
@@ -13,7 +15,6 @@ import app.lightmove.api.migration.model.FirmCatalogue;
 import app.lightmove.api.migration.model.FirmMember;
 import app.lightmove.api.migration.model.FirmReason;
 import app.lightmove.api.migration.model.FirmStatus;
-import app.lightmove.api.workspace.model.WorkspaceMember;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -22,8 +23,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * The firm's own catalogue, read in its scope for the Map step. Reading the pipeline seeds the firm's default one if it
- * has none yet, exactly as the firm's own first look would.
+ * The firm's own catalogue, read in its scope for the Map step. Reading the pipeline and the tags seeds the firm's
+ * default ones if it has none yet, exactly as the firm's own first look would.
  */
 @Service
 @RequiredArgsConstructor
@@ -31,7 +32,7 @@ public class FirmMappingCatalogue {
 
     private final CandidatePipelineCatalog pipelines;
     private final ExitReasonService exitReasons;
-    private final CandidateTagRepository tags;
+    private final CandidateTagService tags;
     private final WorkspaceAccess access;
     private final UserRepository users;
     private final TransactionTemplate transactions;
@@ -55,9 +56,9 @@ public class FirmMappingCatalogue {
                 .map(user -> new FirmMember(user.getId(), user.getFullName(), user.getEmail()))
                 .sorted(Comparator.comparing(FirmMember::name, String.CASE_INSENSITIVE_ORDER))
                 .toList();
-        List<String> liveTags = tags.findByWorkspaceIdOrderByLabelAsc(firmWorkspaceId).stream()
-                .filter(tag -> !tag.isRetired())
-                .map(tag -> tag.getLabel())
+        List<String> liveTags = tags.catalog(firmWorkspaceId).stream()
+                .filter(tag -> !tag.retired())
+                .map(CandidateTagResponse::label)
                 .toList();
         return new FirmCatalogue(statuses, members, liveTags);
     }

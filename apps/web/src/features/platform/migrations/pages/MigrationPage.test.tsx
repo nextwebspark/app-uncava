@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "../../../../components/ui";
+import { ApiRequestError } from "../../../../lib/apiClient";
 import * as migrationApi from "../api/migrationApi";
 import { mappingFixture, migration } from "./migrationFixtures";
 import MigrationPage from "./MigrationPage";
@@ -19,6 +20,7 @@ vi.mock("../api/migrationApi", async (importOriginal) => ({
   finishUpload: vi.fn(),
   getMapping: vi.fn(),
   decideMapping: vi.fn(),
+  deleteMigration: vi.fn(),
 }));
 
 const renderPage = () =>
@@ -28,6 +30,7 @@ const renderPage = () =>
         <ToastProvider>
           <Routes>
             <Route path="/platform/migrations/:migrationId" element={<MigrationPage />} />
+            <Route path="/platform/migrations" element={<h1>The list</h1>} />
           </Routes>
         </ToastProvider>
       </QueryClientProvider>
@@ -100,5 +103,39 @@ describe("One migration", () => {
     expect(await screen.findByRole("list", { name: "Migration steps" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Upload/ }));
     expect(screen.getByText("Drop the firm's export here")).toBeInTheDocument();
+  });
+
+  it("deletes only once confirmed, then goes back to the list", async () => {
+    const user = userEvent.setup();
+    vi.mocked(migrationApi.getMigration).mockResolvedValue(migration());
+    vi.mocked(migrationApi.deleteMigration).mockResolvedValue();
+    renderPage();
+
+    await user.click(await screen.findByRole("button", { name: "Delete migration" }));
+    const dialog = screen.getByRole("dialog", { name: "Delete M-0012?" });
+    expect(within(dialog).getByText(/export, everything read from it and the sandbox are deleted/)).toBeInTheDocument();
+    expect(within(dialog).getByText("The firm's own workspace, Meridian Search Partners, does not change.")).toBeInTheDocument();
+    expect(migrationApi.deleteMigration).not.toHaveBeenCalled();
+
+    await user.click(within(dialog).getByRole("button", { name: "Delete migration" }));
+
+    expect(await screen.findByText("The list")).toBeInTheDocument();
+    expect(screen.getByText("M-0012 was deleted")).toBeInTheDocument();
+    expect(migrationApi.deleteMigration).toHaveBeenCalledWith("m12");
+  });
+
+  it("stays open and says why when the migration could not be deleted", async () => {
+    const user = userEvent.setup();
+    vi.mocked(migrationApi.getMigration).mockResolvedValue(migration());
+    vi.mocked(migrationApi.deleteMigration).mockRejectedValue(
+      new ApiRequestError({ code: "CONFLICT", detail: "", status: 409, correlationId: "c" }),
+    );
+    renderPage();
+
+    await user.click(await screen.findByRole("button", { name: "Delete migration" }));
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Delete migration" }));
+
+    expect(await within(screen.getByRole("dialog")).findByRole("alert")).toBeInTheDocument();
+    expect(screen.queryByText("The list")).not.toBeInTheDocument();
   });
 });

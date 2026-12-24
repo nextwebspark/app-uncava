@@ -340,6 +340,10 @@ export interface PersonNote {
   recordingId?: string | null;
   /** How the call or WhatsApp message went; with one the body may be empty. */
   outcome?: NoteOutcome | null;
+  /** It proves a consent answer still standing (V280): kept as written, so `editable` is false. */
+  lockedAsConsentProof?: boolean;
+  /** The answer it proves, where it is a consent proof (V280). */
+  consentProof?: "all_roles" | "this_role" | "declined" | null;
 }
 
 export interface WritePersonNotePayload {
@@ -581,9 +585,7 @@ export type PoolView =
   | "active"
   | "unplaced"
   | "not_notified"
-  | "consent_asked"
-  | "consent_ending"
-  | "consent_refused";
+  | "notice_outdated";
 export type PoolSortField =
   | "name"
   | "title"
@@ -624,6 +626,8 @@ export interface PoolFilters {
   sources: CandidateSource[];
   added: PoolRecencyBand[];
   doNotContact: PoolPresence[];
+  /** Where their consent answers stand across every position (V280); the values are any-of. */
+  consent: PoolConsentFilter[];
   sort: PoolSortField;
   direction: "asc" | "desc";
 }
@@ -656,6 +660,8 @@ export interface PoolRow {
   tagIds: string[];
   ownerUserId: string | null;
   lastActivity: PersonTimelineEntry | null;
+  /** Their consent colour (#1475); null while data protection is off. */
+  consentTone: ConsentStandingTone | null;
 }
 
 export interface PoolPage {
@@ -709,16 +715,91 @@ export interface PersonPrivacy {
   basisSetAt: string | null;
   notifiedAt: string | null;
   noticeChannel: PrivacyNoticeChannel | null;
+  /**
+   * The firm's notice version they were last told under (#1474), or Uncava's standard notice edition; null where the
+   * firm had its own link and no published version then.
+   */
+  noticeVersion: string | null;
+  /** The version in force now, the standard notice's edition included; null on an own link with no version. */
+  currentNoticeVersion: string | null;
   /** When their own stop link set the do not contact that stands now; null otherwise. */
   optedOutAt: string | null;
   /** One row per purpose asked about or answered (#1267); a purpose never asked has none. */
   consents: PersonConsent[];
-  /** Their basis in force is Consent, but no consent to keep them on file is in force. Warns, never blocks. */
+  /** Their basis in force is Consent, but no consent to keep them on file, or for a position, is in force. Warns. */
   consentWarning: boolean;
+  /** Their consent colour, and when the retention review lists them from (#1475); null outside consent mode. */
+  standing: ConsentStanding | null;
 }
 
-export type ConsentPurpose = "keep_on_file" | "share_with_client" | "marketing";
-export type ConsentStatus = "requested" | "given" | "declined" | "withdrawn" | "expired";
+export type ConsentStandingTone = "do_not_contact" | "keep_on_file" | "for_a_position" | "asked" | "no_consent";
+
+/** The Consent filter's tokens (V280): a yes for all roles, for named roles only, nothing, an open ask, a no. */
+export type PoolConsentFilter = "all_roles" | "named_roles" | "none" | "asked" | "declined";
+
+export interface ConsentStanding {
+  tone: ConsentStandingTone;
+  /** The day the retention review lists them from once nothing holds them; null while an open position does. */
+  reviewFrom: string | null;
+  heldWhileOpen: boolean;
+  /** Where their answers leave them across every position (V280). */
+  choice: ConsentChoiceStanding;
+  /** The positions a yes to named roles stands on. */
+  thisRolePositionIds: string[];
+}
+
+/**
+ * The answer a colleague records (V280): yes to every role (kept on file), yes to the named roles only, a no that
+ * stops all contact, or none, taking back a yes recorded by mistake.
+ */
+export type ConsentChoice = "all_roles" | "this_role" | "declined" | "none";
+
+/** Where a person's answers leave them; a no outranks a yes to every role, then named roles, then an open request. */
+export type ConsentChoiceStanding = "declined" | "all_roles" | "this_role" | "asked" | "none";
+
+/** `PUT /candidates/{personId}/consent`: the choice, and the note and consent evidence files that prove it. */
+export interface RecordConsentChoicePayload {
+  choice: ConsentChoice;
+  /** The positions it is about; at least one for `this_role`. */
+  projectIds?: string[];
+  note: {
+    /** Also how the answer came: a call, a meeting, an email, a message, or written down. */
+    kind: PersonNoteKind;
+    /** Markdown; may hold the evidence's pictures and files. */
+    body: string;
+    /** When they answered; now when left out. */
+    occurredAt?: string;
+  };
+  /** Their consent evidence documents, at most 10. */
+  documentIds?: string[];
+  /** Emails them a confirmation of a yes. */
+  emailCopy?: boolean;
+}
+
+/** One candidate's standing on a position (V280); the deciding answer's fields are null where none decides. */
+export interface PositionConsentRow {
+  candidateId: string;
+  personId: string;
+  standing: ConsentChoiceStanding;
+  answeredAt: string | null;
+  channel: ConsentChannel | null;
+  /** When a yes runs out, or an open request lapses; null for a yes lasting while the position is open. */
+  endsAt: string | null;
+  /** The note proving the deciding answer. */
+  noteId: string | null;
+}
+
+export interface PositionConsents {
+  /** False: the firm does not track consent, so nothing is drawn. */
+  trackConsent: boolean;
+  rows: PositionConsentRow[];
+}
+
+export type ConsentPurpose = "keep_on_file" | "mandate" | "share_with_client" | "marketing";
+/** How an answer reached the firm (#1474); `privacy_page` is the person's own page, never recorded by hand. */
+export type ConsentChannel = "privacy_page" | "email" | "phone" | "meeting" | "message" | "in_writing";
+/** `cleared`: an answer recorded by mistake and taken back (V280), which was never given. */
+export type ConsentStatus = "requested" | "given" | "declined" | "withdrawn" | "expired" | "cleared";
 export type ConsentAnswer = "given" | "declined" | "withdrawn";
 
 /** Where one purpose stands for a person (#1267). `requestOpenUntil` is set while a request, or a renewal, waits. */
@@ -734,6 +815,17 @@ export interface PersonConsent {
   answeredVia: "page" | "by_hand" | null;
   validUntil: string | null;
   clientNamed: boolean;
+  channel: ConsentChannel | null;
+  /** One of the person's documents proving a recorded answer (#1474); staff-only, as the drawer is. */
+  evidenceDocumentId: string | null;
+  /** Their words, proving a recorded answer. */
+  evidenceText: string | null;
+  /** The firm's notice version the person had when they answered. */
+  noticeVersion: string | null;
+  /** The note proving a choice recorded since V280. */
+  evidenceNoteId: string | null;
+  /** Their consent evidence files proving a choice recorded since V280. */
+  evidenceDocumentIds: string[];
 }
 
 export type ConsentRequestSkipReason =
@@ -872,7 +964,15 @@ export interface MapToPositionResult {
 }
 
 /** What a person's document is; the server's `PersonDocumentCategory` tokens. */
-export type PersonDocumentCategory = "cv" | "cover_letter" | "reference" | "certificate" | "assessment" | "other";
+export type PersonDocumentCategory =
+  | "cv"
+  | "cover_letter"
+  | "reference"
+  | "certificate"
+  | "assessment"
+  | "confidential_report"
+  | "other"
+  | "consent_evidence";
 
 /** One file of a person's document. */
 export interface PersonDocumentVersion {
@@ -935,6 +1035,28 @@ export interface PersonErasurePreview {
   tasks: number;
   /** The error code the erasure would answer right now (`PERSON_ERASE_SEND_IN_FLIGHT`), or null. */
   blockedBy: string | null;
+  /** ISO day they last asked for deletion from their privacy page, if lately; prefills Received on. */
+  requestedOn: string | null;
+}
+
+/** The request an export or an erasure answers, as the admin logs it; both optional, both on the audit line. */
+export interface DataRequestDetails {
+  requestReference: string | null;
+  /** ISO yyyy-MM-dd. */
+  requestReceivedOn: string | null;
+}
+
+/** The letter confirming an erasure to the person (`POST /candidates/{id}/erase`): never stored, so this is its only copy. */
+export interface PersonErasureConfirmation {
+  fileName: string;
+  html: string;
+  text: string;
+}
+
+/** For the export dialog (`GET /candidates/{id}/subject-access-preview`). */
+export interface SubjectAccessPreview {
+  /** ISO day they last asked for a copy from their privacy page, if lately; prefills Received on. */
+  requestedOn: string | null;
 }
 
 /** What the Add form's LinkedIn lookup answered. Only `found` carries a profile, only `held` an executive. */

@@ -1,14 +1,21 @@
 import { describe, expect, it } from "vitest";
 import type { ConsentContext } from "../api/types";
 import {
+  asksForChanges,
+  CONSENT_ROWS,
+  changeSummary,
   clientLogoOf,
   clientSubtitle,
   consentOutcomeOf,
-  grantedSummary,
+  grantedScopes,
   initialScopes,
+  offeredRows,
   outcomeOf,
   readClientRequest,
+  readSummary,
   refusalMessage,
+  toggleChange,
+  toggleRead,
 } from "./consentRequest";
 
 describe("readClientRequest", () => {
@@ -36,10 +43,51 @@ describe("readClientRequest", () => {
 });
 
 describe("initialScopes", () => {
-  it("ticks what was asked for except personal data, which the person opts into", () => {
+  it("ticks the reads asked for except personal data, which the person opts into, and never a change", () => {
     expect(
-      initialScopes(["candidates.contacts:read", "projects:read", "candidates:read", "candidates.compensation:read"]),
+      initialScopes([
+        "candidates.contacts:read",
+        "projects:read",
+        "candidates:read",
+        "candidates.compensation:read",
+        "notes:read",
+        "tasks:write",
+      ]),
     ).toEqual(["projects:read", "candidates:read"]);
+  });
+});
+
+describe("offeredRows and asksForChanges", () => {
+  it("offers a row for its read or its change, and tells whether anything was asked to change", () => {
+    expect(offeredRows(["projects:read", "tasks:write"]).map(({ label }) => label)).toEqual(["Positions", "Tasks"]);
+    expect(asksForChanges(["projects:read", "tasks:read"])).toBe(false);
+    expect(asksForChanges(["projects:read", "tasks:write"])).toBe(true);
+  });
+
+  it("offers no change to documents or to any personal read but notes", () => {
+    const changeable = CONSENT_ROWS.filter(({ change }) => change !== null).map(({ label }) => label);
+    expect(changeable).toEqual(["Positions", "Companies", "Executives", "Tasks", "Meetings", "Talent pool", "Notes"]);
+  });
+});
+
+describe("toggleRead and toggleChange", () => {
+  const tasks = CONSENT_ROWS.find(({ label }) => label === "Tasks")!;
+
+  it("ticks a change's read with it, and clears the change with its read", () => {
+    const changed = toggleChange([], tasks);
+    expect(changed).toEqual(["tasks:read", "tasks:write"]);
+    expect(toggleChange(changed, tasks)).toEqual(["tasks:read"]);
+    expect(toggleRead(changed, tasks)).toEqual([]);
+    expect(toggleRead([], tasks)).toEqual(["tasks:read"]);
+  });
+});
+
+describe("grantedScopes", () => {
+  it("sends reads then changes, only what was asked for, and no change where the workspace refuses them", () => {
+    const ticked = ["tasks:write", "projects:read", "tasks:read", "notes:read"] as const;
+    const requested = ["projects:read", "tasks:read", "tasks:write"] as const;
+    expect(grantedScopes(ticked, requested, true)).toEqual(["projects:read", "tasks:read", "tasks:write"]);
+    expect(grantedScopes(ticked, requested, false)).toEqual(["projects:read", "tasks:read"]);
   });
 });
 
@@ -51,12 +99,15 @@ describe("outcomeOf", () => {
   });
 });
 
-describe("grantedSummary", () => {
-  it("lists what was granted in the scopes' own order", () => {
-    expect(grantedSummary(["candidates:read", "projects:read", "companies:read"])).toBe(
+describe("readSummary and changeSummary", () => {
+  it("lists what was granted in the rows' own order, a change reading what it changes too", () => {
+    expect(readSummary(["candidates:read", "projects:read", "companies:read"])).toBe(
       "positions, companies and executives",
     );
-    expect(grantedSummary(["projects:read"])).toBe("positions");
+    expect(readSummary(["projects:read"])).toBe("positions");
+    expect(readSummary(["projects:read", "notes:write"])).toBe("positions and notes");
+    expect(changeSummary(["projects:read"])).toBeNull();
+    expect(changeSummary(["tasks:write", "notes:write", "tasks:read"])).toBe("tasks and notes");
   });
 });
 

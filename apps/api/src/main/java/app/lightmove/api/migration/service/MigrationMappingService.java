@@ -221,7 +221,7 @@ public class MigrationMappingService {
             return true;
         }
         return kind == MappingKind.STAGE && held.targetDetail() == null
-                && firm.status(held.target()).map(FirmStatus::offersReasons).orElse(true);
+                && firm.status(held.target()).map(FirmStatus::offersReasons).orElseThrow();
     }
 
     private MigrationMappingResponse responseOf(StagedSource source, FirmCatalogue firm,

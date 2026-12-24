@@ -20,10 +20,12 @@ import { ICONS } from "./Icon";
 import { positionTabs } from "./mobile/mobileTabs";
 import { PositionQuickActions } from "./mobile/PositionQuickActions";
 import { type SidebarGroup } from "./Sidebar";
+import * as strategyApi from "../../features/strategy/api/strategyApi";
 import * as triageApi from "../../features/triage/api/triageApi";
 import { OFFERED_TRIAGE_STAGES } from "../../features/triage/lib/triageStages";
 import { ProjectBreadcrumb } from "./Topbar";
 import { usePositionsOrigin } from "../../features/projects/lib/positionsOrigin";
+import { appShellWording } from "./wording";
 
 /**
  * Tabs whose own content scrolls, so the shell must not. They need a *definite* height to size that
@@ -89,6 +91,15 @@ export function ProjectLayout() {
   const { user } = useAuth();
   const isStaff = project ? canExecuteProjectWork(project, user?.id, user?.workspace?.roles) : false;
 
+  // Docked for staff alone (every assistant route asks WORK_EXECUTE), in either mode, until Strategy's read says the
+  // switch is off: waiting for the read would snap a remembered panel in late on every cold visit, the common case.
+  const mayDockAssistant = isStrategyTab && isStaff;
+  const { data: strategy } = useQuery({
+    queryKey: strategyApi.STRATEGY_KEY(projectId ?? ""),
+    queryFn: () => strategyApi.getStrategy(projectId!),
+    enabled: mayDockAssistant,
+  });
+
   if (!project) {
     if (isPending) {
       return (
@@ -102,7 +113,7 @@ export function ProjectLayout() {
     return (
       <NotFoundPage
         title="We couldn't open that position"
-        body="It may have been deleted, or you may not be on its team. Ask the mandate's lead if you think you should have access."
+        body={appShellWording.text("projectLayout.itMayHaveBeenDeleted")}
       />
     );
   }
@@ -165,7 +176,7 @@ export function ProjectLayout() {
       navGroups={groups.filter((group) => group.items.length > 0)}
       navBackLink={{ to: origin.path, label: origin.label, title: `Back to ${origin.label}`, icon: ICONS.back }}
       assistantContext={`${project.clientName} · ${project.positionTitle}`}
-      assistantProjectId={isStrategyTab ? project.id : null}
+      assistantProjectId={mayDockAssistant && strategy?.assistantOffered !== false ? project.id : null}
       /* Wider than the mockups' 1160px on purpose — see WorkspaceLayout for the reasoning. */
       contentClassName={cn(
         fullBleed ? "flex min-h-full w-full flex-col" : "mx-auto max-w-[1440px] px-4 pb-[60px] pt-5 sm:px-7 sm:pt-7",
@@ -186,7 +197,9 @@ export function ProjectLayout() {
           onClose={() => setConfirmingArchive(false)}
           onArchived={() => {
             setConfirmingArchive(false);
-            toast.success(`${project.positionTitle} archived`);
+            toast.success(appShellWording.text("projectLayout.archivedToast", {
+              positionTitle: project.positionTitle,
+            }));
             navigate(origin.path.startsWith("/clients") ? "/" : origin.path);
           }}
         />

@@ -363,3 +363,10 @@ Each PR can ship on its own, and company mode never regresses.
   2. Found a second workspace as In-house. Business units are name-only with no Apollo search, and the labels are unchanged.
   3. As admin, switch the mode in Settings. The labels flip, and records and positions are intact.
 - **Regression:** `cd e2e && PROFILE=e2e ./run-all.sh`. Existing workspaces are `COMPANY`, so the current matrix must stay green unchanged.
+
+## Not a mode: the privacy jurisdiction (#1479, removed in V286)
+
+Where a firm is regulated was once a separate setting beside its privacy details (V267), holding a UAE firm's Track
+consent on. V286 removed it: Track consent is the firm's own switch everywhere, and neither the mode nor any screen
+branches on a country. Firms the jurisdiction had held on keep tracking consent until they turn it off.
+The details are in `gdpr/consent-requests-1267.md`.

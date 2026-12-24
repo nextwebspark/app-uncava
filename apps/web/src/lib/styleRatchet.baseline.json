@@ -206,7 +206,7 @@
     "arbitraryText": 4
   },
   "features/contactlookup/components/ContactPanel.tsx": {
-    "arbitraryText": 7
+    "arbitraryText": 6
   },
   "features/customcolumns/components/CustomFieldsFieldset.tsx": {
     "arbitraryText": 1
@@ -224,9 +224,6 @@
   "features/oauth/components/ConsentOutcomes.tsx": {
     "arbitraryRadius": 1,
     "arbitraryText": 1
-  },
-  "features/oauth/components/ScopeChoices.tsx": {
-    "arbitraryText": 3
   },
   "features/oauth/components/WorkspacePicker.tsx": {
     "arbitraryText": 4,
@@ -686,9 +683,6 @@
   },
   "features/triage/pages/TriageStagePage.tsx": {
     "arbitraryText": 1
-  },
-  "features/workspace/components/InviteTeamForm.tsx": {
-    "arbitraryText": 3
   },
   "features/workspace/components/MembersList.tsx": {
     "arbitraryRadius": 1,

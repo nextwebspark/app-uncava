@@ -2,17 +2,18 @@ package app.lightmove.api.candidate.service;
 
 import app.lightmove.api.candidate.constant.AiEnrichTrigger;
 import app.lightmove.api.candidate.constant.AiRunScope;
+import app.lightmove.api.candidate.constant.CandidateFiling;
 import app.lightmove.api.candidate.constant.CandidateSource;
 import app.lightmove.api.candidate.constant.ContactChannel;
 import app.lightmove.api.candidate.constant.ContactSource;
 import app.lightmove.api.candidate.constant.PersonActivityKind;
 import app.lightmove.api.candidate.constant.ProfileClaim;
-import app.lightmove.api.candidate.dto.CandidateListCriteria;
 import app.lightmove.api.candidate.dto.AddedByResponse;
 import app.lightmove.api.candidate.dto.CandidateExitReasonResponse;
+import app.lightmove.api.candidate.dto.CandidateListCriteria;
 import app.lightmove.api.candidate.dto.CandidateResponse;
-import app.lightmove.api.candidate.dto.ChangeExitReasonRequest;
 import app.lightmove.api.candidate.dto.CandidatesResponse;
+import app.lightmove.api.candidate.dto.ChangeExitReasonRequest;
 import app.lightmove.api.candidate.dto.HeldCandidateResponse;
 import app.lightmove.api.candidate.dto.MapPeopleToPositionResponse;
 import app.lightmove.api.candidate.dto.SaveCandidateRequest;
@@ -29,6 +30,7 @@ import app.lightmove.api.candidate.model.CandidateContact;
 import app.lightmove.api.candidate.model.CandidateContactState;
 import app.lightmove.api.candidate.model.CandidateDetails;
 import app.lightmove.api.candidate.model.CandidateDossier;
+import app.lightmove.api.candidate.model.CandidateEmail;
 import app.lightmove.api.candidate.model.CandidateProfile;
 import app.lightmove.api.candidate.model.CandidateSearchMatches;
 import app.lightmove.api.candidate.model.CandidateStatusDefinition;
@@ -38,24 +40,28 @@ import app.lightmove.api.candidate.model.ExitReason;
 import app.lightmove.api.candidate.model.ResearchedCandidate;
 import app.lightmove.api.candidate.model.ResearchedEmployer;
 import app.lightmove.api.candidate.model.ResearchedFiling;
+import app.lightmove.api.candidate.model.FiledCandidate;
 import app.lightmove.api.candidate.model.FoundEmails;
 import app.lightmove.api.candidate.model.FoundPhones;
 import app.lightmove.api.candidate.model.InferredBackground;
 import app.lightmove.api.candidate.model.Person;
 import app.lightmove.api.candidate.model.PersonPhoto;
 import app.lightmove.api.candidate.model.PipelineCatalog;
+import app.lightmove.api.candidate.model.ResearchedCandidate;
+import app.lightmove.api.candidate.model.ResearchedEmployer;
+import app.lightmove.api.candidate.model.ResearchedFiling;
 import app.lightmove.api.candidate.model.StoredPhoto;
 import app.lightmove.api.candidate.repository.CandidateListFilter;
 import app.lightmove.api.candidate.repository.CandidateRepository;
 import app.lightmove.api.candidate.repository.PersonPhotoRepository;
 import app.lightmove.api.candidate.repository.PersonRepository;
-import app.lightmove.api.common.constant.ApiValueEnum;
 import app.lightmove.api.common.location.model.InternationalPhone;
 import app.lightmove.api.common.location.service.PhoneNumbers;
 import app.lightmove.api.core.audit.constant.ProjectEventType;
 import app.lightmove.api.core.audit.service.AuditService;
 import app.lightmove.api.core.config.CompanyListSettings;
 import app.lightmove.api.core.config.LightMoveProperties;
+import app.lightmove.api.core.constant.ApiValueEnum;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.llm.model.PromptVersionRef;
@@ -70,7 +76,7 @@ import app.lightmove.api.core.text.service.LikePatterns;
 import app.lightmove.api.core.text.service.LinkedInUrls;
 import app.lightmove.api.customcolumn.constant.CustomColumnTarget;
 import app.lightmove.api.customcolumn.service.CustomColumnService;
-import app.lightmove.api.project.repository.ProjectRepository;
+import app.lightmove.api.project.service.ProjectLookup;
 import app.lightmove.api.triagecompany.constant.TriageCompanySource;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.dto.TriageCompanyResponse;
@@ -88,8 +94,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
@@ -97,6 +103,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -108,6 +115,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Slf4j
+@NamedInterface(name = "api", propagate = false)
 public class CandidateService {
 
     /**
@@ -123,7 +131,7 @@ public class CandidateService {
     private final PersonActivityRecorder activity;
     private final PersonNoteService personNotes;
     private final PersonPhotoRepository photos;
-    private final ProjectRepository projects;
+    private final ProjectLookup projects;
     private final TriageCompanyService triage;
     private final CustomColumnService customColumns;
     private final AuditService audit;
@@ -148,7 +156,7 @@ public class CandidateService {
     public CandidateService(CandidateRepository candidates, PersonRepository people, PersonMatcher matcher,
                             PersonActivityRecorder activity, PersonNoteService personNotes,
                             PersonPhotoRepository photos,
-                            ProjectRepository projects, TriageCompanyService triage,
+                            ProjectLookup projects, TriageCompanyService triage,
                             CustomColumnService customColumns, AuditService audit,
                             ApplicationEventPublisher events, ProjectStreamPublisher stream,
                             CandidateRequestReader requests, CandidateResponseMapper responses,
@@ -414,6 +422,13 @@ public class CandidateService {
     @Transactional
     public CandidateResponse add(UUID userId, UUID workspaceId, UUID projectId,
                                  SaveCandidateRequest request, HttpServletRequest httpRequest) {
+        return addFiled(userId, workspaceId, projectId, request, httpRequest).candidate();
+    }
+
+    /** {@link #add}, saying whether the person was founded or already held. */
+    @Transactional
+    public FiledCandidate addFiled(UUID userId, UUID workspaceId, UUID projectId,
+                                   SaveCandidateRequest request, HttpServletRequest httpRequest) {
         projects.requireInWorkspace(projectId, workspaceId);
         CandidateSource source = requests.resolveSource(request.source());
         UUID triageCompanyId = requests.companyOf(projectId, request, null);
@@ -445,6 +460,7 @@ public class CandidateService {
         Filed filed = file(userId, workspaceId, projectId, triageCompanyId, source, status, reason,
                 request.exitNote(), details, known);
         Candidate candidate = filed.candidate();
+        CandidateFiling filing = filed.personWasKnown() ? CandidateFiling.NEW_MAPPING : CandidateFiling.NEW_PERSON;
         candidate.describeCustomFields(customColumns.applyTo(projectId, CustomColumnTarget.CANDIDATE,
                 candidate.getCustomFields(), request.customFields()));
 
@@ -457,14 +473,15 @@ public class CandidateService {
                         userId, AiEnrichTrigger.CAPTURE));
             } else {
                 events.publishEvent(new CandidateCapturedEvent(candidate.getId(), projectId,
-                        details.linkedinUrl()));
+                        details.linkedinUrl(), filing));
             }
         }
         if (research.isPresent()) {
             lookedUp.fileOnto(userId, workspaceId, projectId, candidate, research.get(), details.linkedinUrl());
         } else if (lookedUpProfile && !candidate.getPerson().isResearched()) {
             // Held no longer (past its window, or looked up on another instance): researched behind the save instead.
-            events.publishEvent(new CandidateCapturedEvent(candidate.getId(), projectId, details.linkedinUrl()));
+            events.publishEvent(new CandidateCapturedEvent(candidate.getId(), projectId, details.linkedinUrl(),
+                    filing));
         }
         if (researchedEmployer.isPresent()) {
             stream.publish(projectId, ProjectStreamKind.COMPANY_CAPTURED);
@@ -479,7 +496,7 @@ public class CandidateService {
             added.detail("exitReasonId", reason.getId().toString());
         }
         added.record();
-        return responses.toDto(candidate);
+        return new FiledCandidate(responses.toDto(candidate), filing);
     }
 
     /**
@@ -1026,12 +1043,32 @@ public class CandidateService {
         if (person.hasAskedForEmails()) {
             return responses.toDto(candidate);
         }
-        person.recordFoundEmails(found);
+        FoundEmails kept = withoutSuppressed(person, found);
+        person.recordFoundEmails(kept);
         activity.record(candidate, userId, PersonActivityKind.CONTACT_FOUND,
                 PersonActivityDetails.of("channel", ContactChannel.EMAIL)
-                        .and("found", found.emails().size()).and("via", found.source()));
+                        .and("found", kept.emails().size()).and("via", found.source()));
         stream.publish(projectId, ProjectStreamKind.CANDIDATE_ENRICHED);
         return responses.toDto(candidate);
+    }
+
+    /**
+     * A lookup never adds an address the suppression list holds — an objector's, found again on someone the list does
+     * not yet match — as an edit adding it is refused; one the person already holds stays theirs.
+     */
+    private FoundEmails withoutSuppressed(Person person, FoundEmails found) {
+        Set<String> suppressed = suppression.suppressedEmailsOf(person.getWorkspaceId(),
+                found.emails().stream().map(CandidateEmail::address).toList());
+        if (suppressed.isEmpty()) {
+            return found;
+        }
+        Set<String> held = person.emailContacts().stream()
+                .map(contact -> CandidateContact.keyOf(ContactChannel.EMAIL, contact.getValue()))
+                .collect(Collectors.toSet());
+        return new FoundEmails(found.source(), found.emails().stream()
+                .filter(email -> !suppressed.contains(email.address())
+                        || held.contains(CandidateContact.keyOf(ContactChannel.EMAIL, email.address())))
+                .toList());
     }
 
     /** The phone half of {@link #applyFoundEmails}. */

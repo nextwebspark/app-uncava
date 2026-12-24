@@ -1,6 +1,7 @@
 import { isLinkedInProfileUrl } from "../../../lib/linkedinUrls";
 import { formatInstantDate, formatInstantDateTime } from "../../../lib/datetime";
 import type { RetentionErased, SuppressionKind, SuppressionReason } from "../api/dataRetentionApi";
+import { settingsWording } from "../wording";
 
 /**
  * Settings → Data & retention's words (`Settings.dc.html`, `data`), worked out from the period alone so every
@@ -14,34 +15,87 @@ export function periodLabel(months: number | null): string {
 }
 
 export function retentionNote(months: number | null): string {
-  if (months === null) {
-    return "Retention is off: candidates are kept until someone deletes them. You can still delete anyone from Candidates.";
-  }
-  const period = `${months} months`;
-  return `Nobody is deleted without review. Whoever passes ${period} waits under Due for deletion until an admin deletes them or keeps them for another ${period}.`;
+  return months === null ? settingsWording.text("dataRetention.retentionIsOffCandidatesStay") : settingsWording.text("dataRetention.nobodyIsDeletedWithoutYour");
 }
 
-/** The rule that deletes without review (#1490); an admin's Keep holds against it for good. */
-export function neverContactedNote(months: number): string {
-  const period = months === 1 ? "1 month" : `${months} months`;
-  return `Separately, anyone never contacted and with no consent is deleted automatically ${period} after they were added — unless they're on a live position, restricted, or you chose Keep. This applies whatever you choose above.`;
+/** In consent mode each consent standing keeps its own clock (#1475), and the period goes unused. */
+export function consentClocksNote(): string {
+  return settingsWording.text("dataRetention.consentClocksNote");
+}
+
+function monthsPhrase(months: number): string {
+  return months === 1 ? "1 month" : `${months} months`;
+}
+
+/** Who the never-contacted rule (#1490) reaches; an admin's Keep holds against it for good. */
+export function neverContactedDescription(months: number): string {
+  return `Added over ${monthsPhrase(months)} ago, never contacted, no consent, and on no live position.`;
+}
+
+export function neverContactedSummary(total: number): string {
+  return total === 0 ? settingsWording.text("dataRetention.nobodyMatchesToday") : settingsWording.text("dataRetention.matchToday", {
+    peopleCount: peopleCount(total),
+  });
+}
+
+export function neverContactedAutoNote(autoErase: boolean): string {
+  return autoErase
+    ? settingsWording.text("dataRetention.onEveryNightAnyoneWho")
+    : settingsWording.text("dataRetention.offNobodyIsDeletedUnless");
+}
+
+export function neverContactedDeleteTitle(count: number): string {
+  return count === 1
+    ? "Delete 1 never-contacted candidate permanently?"
+    : `Delete ${count} never-contacted candidates permanently?`;
+}
+
+/** The number typed back before a bulk delete: digits only, so "1,200" and " 1200 " both read as 1200. */
+export function typedCountMatches(expected: number, typed: string): boolean {
+  const digits = typed.replace(/[\s,]/g, "");
+  return /^\d+$/.test(digits) && Number(digits) === expected;
+}
+
+export function neverContactedErasedToast(result: { erased: number; sendInFlight: number; remaining: number }): string {
+  const deleted =
+    result.erased === 1 ? "1 candidate deleted permanently" : `${result.erased} candidates deleted permanently`;
+  const left: string[] = [];
+  if (result.sendInFlight > 0) left.push(`${peopleCount(result.sendInFlight)} still being emailed, kept`);
+  if (result.remaining > 0) left.push(`${peopleCount(result.remaining)} still match`);
+  return left.length === 0 ? deleted : `${deleted} · ${left.join(", ")}`;
 }
 
 export function dueSubtitle(savedMonths: number | null): string {
-  if (savedMonths === null) return "Retention is off, so nobody becomes due.";
-  const period = `${savedMonths} months`;
-  return `Untouched for ${period} and in no live position. Delete them, or keep them for another ${period}.`;
+  if (savedMonths === null) return settingsWording.text("dataRetention.retentionIsOffSoNobody");
+  return settingsWording.text("dataRetention.dueSubtitle", { savedMonths });
+}
+
+/** The Due for deletion row on the retention card, beside its count. */
+export function dueSummary(savedMonths: number | null, total: number): string {
+  if (savedMonths === null) return settingsWording.text("dataRetention.retentionIsOffSoNobody");
+  return total === 0 ? settingsWording.text("dataRetention.nobodyIsDue") : settingsWording.text("dataRetention.dueSummary", {
+    savedMonths,
+  });
 }
 
 export function dueEmptyBody(savedMonths: number | null): string {
-  if (savedMonths === null) {
-    return "Retention is off, so nobody becomes due. Choose a period above to start reviewing.";
-  }
-  return `Candidates untouched for ${savedMonths} months and in no live position appear here for you to review. Nothing is deleted until you say so.`;
+  return savedMonths === null ? settingsWording.text("dataRetention.retentionIsOffChooseA") : settingsWording.text("dataRetention.nothingIsDeletedUntilYou");
+}
+
+export function suppressionSummary(count: number): string {
+  if (count === 0) return "No entries";
+  return count === 1 ? "1 entry" : `${count} entries`;
 }
 
 export function savedToast(months: number | null): string {
-  return months === null ? "Retention turned off" : `Candidates are now kept for ${months} months untouched`;
+  return months === null ? settingsWording.text("dataRetention.retentionTurnedOff") : settingsWording.text("dataRetention.candidatesAreNowKeptFor", {
+    months,
+  });
+}
+
+/** The positions a due person was on, none of them live, or they would not be due. */
+export function positionsPhrase(count: number): string {
+  return count === 1 ? "1 position, none live" : `${count} positions, none live`;
 }
 
 export function peopleCount(count: number): string {
@@ -123,9 +177,13 @@ export function suppressionReasonLabel(reason: SuppressionReason): string {
 }
 
 export function suppressionRemoveBody(reason: SuppressionReason): string {
-  return reason === "erased"
-    ? "This entry came from a permanent deletion. Once it goes, anyone can add that person again — from the browser plugin, an import or by hand."
-    : "Anyone can then add this person again — from the browser plugin, an import or by hand.";
+  if (reason === "erased") {
+    return settingsWording.text("dataRetention.thisEntryCameFromA");
+  }
+  if (reason === "objected") {
+    return settingsWording.text("dataRetention.theyObjectedToBeingContacted");
+  }
+  return settingsWording.text("dataRetention.anyoneCanThenAddThis");
 }
 
 /** The client's half of the server's rule: a member profile link, `https://` optional. */
@@ -134,7 +192,7 @@ export function linkedinProfileProblem(value: string): string | null {
   if (!trimmed) return null;
   return isLinkedInProfileUrl(trimmed)
     ? null
-    : "Paste a LinkedIn profile link, such as linkedin.com/in/name";
+    : settingsWording.text("dataRetention.pasteALinkedinProfileLink");
 }
 
 /** "1.4 GB", "318 MB", "54 KB": an export runs from a few kilobytes to gigabytes. */

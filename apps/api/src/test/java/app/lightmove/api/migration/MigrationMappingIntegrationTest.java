@@ -1,6 +1,7 @@
 package app.lightmove.api.migration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
@@ -34,6 +35,22 @@ class MigrationMappingIntegrationTest extends MigrationFlowSupport {
 
         expectRefused(409, "MIGRATION_NOT_CHECKED", mvc.perform(get(MIGRATIONS + "/" + migrationId + "/mapping")
                 .header("Authorization", bearer(platform))).andReturn());
+    }
+
+    @Test
+    @DisplayName("deleting a migration takes its answers with it")
+    void deletingAMigrationTakesItsAnswers() throws Exception {
+        String platform = superAdmin();
+        Firm firm = firm("Gone Map Partners", "gone");
+        String migrationId = checkedMigration(platform, workspaceIdOf(firm.email()), firm.email());
+        getJson(platform, MIGRATIONS + "/" + migrationId + "/mapping");
+        String held = "SELECT count(*) FROM app_lm_migration_mapping WHERE migration_id = '" + migrationId + "'";
+        assertThat(count(held)).isPositive();
+
+        expect(204, mvc.perform(delete(MIGRATIONS + "/" + migrationId).header("Authorization", bearer(platform)))
+                .andReturn());
+
+        assertThat(count(held)).isZero();
     }
 
     @Test

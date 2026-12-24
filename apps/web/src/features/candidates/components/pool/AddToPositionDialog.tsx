@@ -8,7 +8,11 @@ import * as projectsApi from "../../../projects/api/projectsApi";
 import type { Project } from "../../../projects/api/types";
 import { CANDIDATES_KEY_PREFIX } from "../../api/candidatesApi";
 import * as poolApi from "../../api/poolApi";
-import type { MapToPositionResult } from "../../api/types";
+import type { MapToPositionResult, PersonRecord } from "../../api/types";
+import { lacksConsentForNewPosition } from "../../lib/consentStanding";
+import { useConsentTracking } from "../../lib/useConsentTracking";
+import { useWorkablePositions } from "../../lib/usePoolLookups";
+import { candidatesWording } from "../../wording";
 
 /**
  * Adds the people named to a position as Identified, from the selection bar or one person's drawer.
@@ -22,6 +26,7 @@ export function AddToPositionDialog({
   targetName,
   alreadyInByPosition,
   positions,
+  withoutConsentFor,
   onDone,
 }: {
   open: boolean;
@@ -32,6 +37,11 @@ export function AddToPositionDialog({
   /** How many of the people each position already holds. */
   alreadyInByPosition: Map<string, number>;
   positions: Project[];
+  /**
+   * #1476, warn-only: how many of those added to the position would have no consent for it, in consent mode; absent or
+   * 0 draws nothing.
+   */
+  withoutConsentFor?: (projectId: string) => number;
   onDone?: () => void;
 }) {
   const queryClient = useQueryClient();
@@ -45,6 +55,7 @@ export function AddToPositionDialog({
   const target = targetName ?? `${personIds.length} ${personIds.length === 1 ? "person" : "people"}`;
   const alreadyIn = chosen ? (alreadyInByPosition.get(chosen) ?? 0) : 0;
   const toAdd = personIds.length - alreadyIn;
+  const withoutConsent = chosen && withoutConsentFor ? withoutConsentFor(chosen) : 0;
 
   const adding = useMutation({
     mutationFn: (projectId: string) => poolApi.addToPosition(projectId, personIds),
@@ -83,11 +94,10 @@ export function AddToPositionDialog({
       }
     >
       <p className="mb-3 text-[13px]/[1.55] text-u-text2">
-        They are added as Identified and appear on that position&apos;s In universe page. Their notes, contacts and
-        history come with them.
+        {candidatesWording.text("addToPositionDialog.theyAreAddedAsIdentified")}
       </p>
       {positions.length === 0 && (
-        <p className="text-[13px] text-u-text3">You are not on any position you can add people to.</p>
+        <p className="text-[13px] text-u-text3">{candidatesWording.text("addToPositionDialog.youAreNotOnAny")}</p>
       )}
       <div
         ref={keys.ref}
@@ -131,7 +141,38 @@ export function AddToPositionDialog({
             ` ${alreadyIn === 1 ? "1 is" : `${alreadyIn} are`} already in this position and ${alreadyIn === 1 ? "stays as is" : "stay as they are"}.`}
         </p>
       )}
+      {chosen && withoutConsent > 0 && (
+        <p role="note" className="mt-2 rounded-u-chip bg-u-signal-tint px-3 py-2 text-note text-u-text2">
+          <b className="text-u-signal">No consent yet.</b>{" "}
+          {personIds.length === 1
+            ? "They haven't agreed to be considered for this role or for all roles."
+            : `${withoutConsent} of ${toAdd} haven't agreed to be considered for this role or for all roles.`}{" "}
+          Adding them isn&apos;t blocked: ask them for consent once they&apos;re on it.
+        </p>
+      )}
     </Modal>
+  );
+}
+
+/** One person's Add to position, from their Candidates drawer or a position's record. */
+export function AddPersonToPositionDialog({ person, onClose }: { person: PersonRecord; onClose: () => void }) {
+  const positions = useWorkablePositions();
+  const tracking = useConsentTracking();
+  const isOn = (projectId: string) => person.positions.some((position) => position.projectId === projectId);
+  return (
+    <AddToPositionDialog
+      open
+      onClose={onClose}
+      personIds={[person.personId]}
+      targetName={person.fullName}
+      alreadyInByPosition={new Map(person.positions.map((position) => [position.projectId, 1]))}
+      positions={positions}
+      withoutConsentFor={
+        tracking.on && lacksConsentForNewPosition(person.privacy.standing?.tone)
+          ? (projectId) => (isOn(projectId) ? 0 : 1)
+          : undefined
+      }
+    />
   );
 }
 

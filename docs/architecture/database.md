@@ -941,7 +941,8 @@ V266 is the migration console's first part (`docs/migration-console.md`, `docs/d
 (`firm_workspace_id`), its sandbox (`sandbox_workspace_id`), the migration's own `SERVICE` account (one per migration),
 the source system and label, and the uploaded bundle's state (`NONE`, `UPLOADING`, `QUEUED`, `CHECKING`, `PASSED`,
 `PROBLEMS`, `FAILED`), name, size, SHA-256 and the check's `report` (counts and problems by place and code, never a
-value), with the check's claim (`check_attempts`, `check_claimed_at`). `ref_number` gives the console's `M-0012`.
+value), with the check's claim (`check_attempts`, `check_claimed_at`). `ref_number` gives the console's `M-0012`. In `NONE`,
+a `bundle_upload_id` names an upload thrown away whose stored parts are still to be deleted (`AbandonedUploadSweeper`).
 `app_lm_migration_part` records each arrived part of an upload by number, size and `storage_key`, a key of its own per
 PUT under the firm's documents (`ws/{firm}/migrations/{id}/bundle/{uploadId}/`), recorded under the migration's row
 lock so the bytes a check reads never change. The `ON DELETE CASCADE`s on `firm_workspace_id` and `sandbox_for` never
@@ -951,7 +952,188 @@ table (M3): every record of a checked bundle as JSON, under the firm's `workspac
 reason. `app_lm_workspace.sandbox_for` names the firm a migration's sandbox stands in for. It seeds the
 `MIGRATION_MANAGE` platform action to `SUPER_ADMIN`.
 
-V267 is the migration console's Map step (`docs/migration-console.md`, M4). `app_lm_migration_mapping` is console data
+V267 adds `app_lm_workspace_candidate_privacy.jurisdiction` (#1479, epic #1467 phase 4; `UAE`, `UAE_DIFC`, `UAE_ADGM`,
+`EU`, `UK`, `KSA`, `QATAR`, `OTHER`, null until chosen). Which of them hold a workspace in consent mode is
+`lightmove.data-protection.consent-mode-jurisdictions`, never the column (B13: the UAE's three until counsel answers).
+It sets `UAE` on every workspace whose company country is the United Arab Emirates (any case), and nothing else: the
+mode follows the deployment's list when the settings are read, and the firm's basis and choices stay its own. A
+workspace founded since is seeded the same way (`CandidatePrivacySeeding`, on `WorkspaceFounded`).
+
+V268 is the consent record (#1474). `app_lm_person_consent` takes the purpose `MANDATE` (consent for one position),
+and its position check covers it with the share (`app_lm_person_consent_position_chk`). Both the consent and its event
+gain `answered_channel`/`channel` (`PRIVACY_PAGE`, `EMAIL`, `PHONE`, `MEETING`, `MESSAGE`, `IN_WRITING`),
+`evidence_document_id` (on the consent a foreign key to the person's document, `ON DELETE SET NULL`; on the event none,
+since V223's trigger forbids updating it), `evidence_text` (≤ 4,000) and `notice_version`. Person documents gain the
+category `CONSENT_EVIDENCE`. `app_lm_workspace_privacy_notice_version` holds each version of the firm's notice published
+(unique per workspace, forced RLS), and `app_lm_person.privacy_notice_version` the version a person was last told
+under.
+
+V269 dates every consent for a position (#1475) that was given before its position was archived and never dated:
+`valid_until = archived_at + 12 months`, as `PositionCloseConsents` does on every archive since.
+V270 is a firm's own wording for a privacy email (#1477): `app_lm_workspace_privacy_email_template` (workspace, `kind`
+`CONSENT_RENEWAL`, subject ≤ 200, body ≤ 4,000, who last edited it), unique per workspace and kind, under forced RLS.
+No row is Uncava's default wording; the frame around the words is never stored.
+
+V271 is the admin's contact lookup switch (#1480): `app_lm_workspace.contact_lookup_enabled`, `NOT NULL DEFAULT true`
+for every workspace. A jurisdiction on `lightmove.data-protection.contact-lookup-blocked-jurisdictions` reads as off
+whatever it says, applied when it is read, so the column never records the deployment's rule.
+
+V272 is `app_lm_report_settings` (docs/confidential-reports.md): how a workspace brands the built-in Standard
+confidential report template. One row per workspace (`workspace_id` unique, cascade), written on the first save and
+absent before it, which reads as the defaults: `accent_colour` (`#RRGGBB`, upper case, CHECK; default `#1F2A37`),
+`show_credit_line` (default true), and a print logo as `print_logo_storage_key` (under `ws/{workspace}/report-settings/`),
+`print_logo_content_type` (PNG or JPEG), `print_logo_file_name`, `print_logo_width_px` and `print_logo_height_px`, all
+present or all null (CHECK). No account column: who changed it is `REPORT_BRANDING_UPDATED` in the audit trail. Forced
+RLS on its `workspace_id`. Seeds `REPORT_TEMPLATE_MANAGE` to the workspace ADMIN role.
+
+V273 is `app_lm_confidential_report` (docs/confidential-reports.md): the latest confidential report on one person for
+one position (unique `project_id, person_id`; `workspace_id`, `project_id`, `person_id`, `candidate_id` cascade). `template`
+(`STANDARD`), `cv_version_id` (the CV the draft read, `SET NULL`), `status` (`QUEUED` · `RUNNING` · `REVIEW` · `CREATED` ·
+`FAILED`) with `failure` (`CV_UNREADABLE` · `AI_UNAVAILABLE` · `PROCESSING_RESTRICTED` · `STOPPED_UNEXPECTEDLY`, only when
+failed; CHECK), `draft` jsonb (`ReportDraft`, null only while queued, running or failed; CHECK), `person_document_id` (the
+document it was created as, `SET NULL`), `requested_by` (`SET NULL`), `ai_allowed` (whether AI was on at start, where
+the budget was spent; the worker asks the model only where it was and still is), `ai_read_cv` and `ai_wrote_evaluation`
+(set wherever the model was asked for either read, drafted or failed, never cleared, for the subject access export),
+and the worker's claim columns (EvalRunWorker's idiom): `claim_token` on every write, `heartbeat_at` beaten before each
+model call, `claims` (a stale claim taken again, three at most). Indexed on `person_id`, `candidate_id` and, where set,
+`cv_version_id`, `person_document_id` and `requested_by`, so a delete of any of their rows never scans the table, and
+on `(workspace_id, created_at)` where queued or running for the claim. Forced RLS on its `workspace_id`;
+`app_lm_workspaces_with_confidential_reports_due(stale_before)` is the worker's walk (`SECURITY DEFINER`, ids out).
+`app_lm_person_document.category` gains `CONFIDENTIAL_REPORT`.
+
+V274 adds the documents a confidential report's PDF carries after its last page (docs/confidential-reports.md,
+"Attachments"): `app_lm_report_settings.default_attachments` (jsonb array of `PersonDocumentCategory` names, default
+`["CV"]`, CHECK: an array within CV · COVER_LETTER · REFERENCE · CERTIFICATE · ASSESSMENT · OTHER), the categories a new
+draft ticks; and `app_lm_confidential_report.attachments` (jsonb array, default `[]`, CHECK), the versions pinned at
+Create as `{documentId, versionId, fileName}`, kept through a new draft until the next Create. No foreign key: a
+version deleted since is read as gone, and its file name still names it. The draft's own choice is
+`draft.attachments`, document ids in order.
+
+V275 lets a created confidential report hold no draft (`app_lm_confidential_report_draft_chk` now allows `CREATED`
+with a null `draft`), adds `draft_changed_at` (backfilled from `updated_at`, then set by every write the application
+makes, never by a foreign key a deletion clears) and indexes `(workspace_id, draft_changed_at)` where `REVIEW` or
+`FAILED`: a draft unchanged for 30 days expires (`ConfidentialReportDraftExpiry`), going with its row where none was
+ever created, alone where one was.
+
+V276 is the uploaded report templates (docs/confidential-reports.md, "Uploaded templates"):
+`app_lm_report_template` (workspace, name ≤ 120, `status` DRAFT · READY, `language`, `default_attachments` jsonb as
+V274's, `current_version_id` (SET NULL), `created_by` (SET NULL)) and `app_lm_report_template_version` (workspace,
+template (cascade), `version_no` unique per template, file name, size, sha256, `original_storage_key` (the cleaned
+upload), `tagged_storage_key`, `tagged_by_hand`, `read_status` QUEUED · READING · READ · FAILED with `read_failure`,
+`hint`, `outline` jsonb (paragraph order), `mapping` jsonb (`TemplateMapping`), `font_warnings`, `requested_by`, and the
+worker's claim columns; READ requires a tagged copy and a mapping, CHECK). Forced RLS on both; their files under
+`ws/{workspace}/report-templates/`. `app_lm_report_settings.default_template_id` (SET NULL) is the template new reports
+start in. `app_lm_workspaces_with_report_templates_due(stale_before)` is the reading worker's walk.
+
+V277 lets a confidential report be written in an uploaded template (docs/confidential-reports.md, "Reports in an
+uploaded template"): `app_lm_confidential_report.template` allows `UPLOADED`, `template_version_id` pins the version
+it started in (SET NULL, so a deleted template leaves the draft and Create refuses), indexed where set, and
+`ai_wrote_template_parts` (default false) is the subject access export's third AI use.
+
+V278 tidies the confidential report tables before they reach main: their unique constraints take the `_uk` suffix
+(`app_lm_confidential_report_person_uk`, which `GlobalExceptionHandler` answers as in progress,
+`app_lm_report_settings_workspace_uk`, `app_lm_report_template_version_no_uk`); a report pins a template version only
+when it is written in an uploaded template (`app_lm_confidential_report_template_version_chk`); and
+`app_lm_workspaces_with_confidential_report_drafts_expired(cutoff)` (`SECURITY DEFINER`, ids out) is the draft expiry's
+walk, any draft in review or failed and unchanged since the cutoff, wider than its delete and revert.
+
+V279 turns V216's defaults back to `true` for `ai_draft_assessments` and `ai_enrich_automatically`: a workspace founded
+from here on starts with both on; existing workspaces keep what they have.
+
+V280 is consent as four answers a colleague records (all roles, this role, declined, none), proved by a note: both
+consent status checks allow `CLEARED` (a yes recorded by mistake, taken back; it hides nobody and unlocks its proof);
+`app_lm_person_consent` gains `evidence_note_id` (FK to the person's note, SET NULL) and `evidence_document_ids`
+(`uuid[]`, at most 10, the person's consent evidence files), and its event the same two with no foreign key (V223's
+trigger forbids the update a SET NULL would be), the ids GIN-indexed for the document delete's check. A note or file
+named by an event of a consent not cleared is locked (`CONSENT_PROOF_LOCKED`, `CONSENT_EVIDENCE_IN_USE`).
+`app_lm_workspace_candidate_privacy.track_consent` (default false, backfilled from `privacy_mode = 'CONSENT'`)
+replaces the mode, which is still written beside it until the next release drops it; `consent_renewal_days` is
+backfilled to a fixed 30, `keep_on_file_months` left as the admin chose. V246's client view widens:
+`client_hidden_reason` allows `OBJECTED`, an objection to contact hides the person from every client, and
+`app_lm_client_hidden_reason` reads the latest answer across the position's share and its consent for that position
+(the row's own status when answered, else its latest answering event); the person trigger also fires on
+`do_not_contact`/`do_not_contact_source`, the consent trigger on `MANDATE` rows and `answered_at`, and the backfill
+moves everyone the wider rule reaches.
+
+V281 turns contact lookup back on (`contact_lookup_enabled = true`) for every workspace an admin had switched off,
+with the deployment's blocked-jurisdiction list emptied the same day (2026-12-07); the column default stays true.
+
+V282 is the admin's switch for the never-contacted rule (#1490): `app_lm_workspace.never_contacted_auto_erase`, `NOT NULL
+DEFAULT false` for every workspace, existing and new. Off, `NeverContactedErasure`'s daily pass skips the workspace and
+only an admin's Delete erases anyone on that rule.
+
+V283 is the privacy requests list (`docs/gdpr/privacy-requests.md`): `app_lm_privacy_request`, one row per request a
+person made about their data — `requested_right` (COPY, DELETION, CORRECTION, OTHER), `source` (PRIVACY_PAGE, LOGGED),
+`received_on` and `due_on` (a month later), the firm's `reference` (≤ 40), who logged it, and `answered_at` /
+`answered_by` / `answered_how` (EXPORTED, ERASED, MARKED), set together. `person_id` is `ON DELETE SET NULL`: an erasure
+answers the person's open rows first, and the answered row stays as proof. A partial unique index keeps one open row
+per person and kind. Forced row-level security; `app_lm_workspaces_with_privacy_requests_due(date, date)` names the
+workspaces the reminder scan walks (open, not yet reminded, due between the dates). Seeds the `PRIVACY_REQUEST_MANAGE`
+action for ADMIN. Backfills the page's copy and deletion requests of the last 92 days from the timeline, open and
+counted as reminded. Adds `PRIVACY_REQUEST_DUE` to the notification kinds.
+
+V284 fills each workspace's candidate privacy with its firm (`docs/gdpr/privacy-notices-923.md`): a blank
+`controller_name` takes the workspace's name, a blank `privacy_contact_email` the address of its earliest-joined active
+admin; a workspace with no row gains one. A saved value is never overwritten, `notice_url` is never guessed, and a
+deleted workspace is skipped. A workspace founded since is filled at founding (`CandidatePrivacySeeding`).
+
+V285 gives every workspace a random `privacy_notice_key` (32 hex, unique, filled by the column default for every
+existing row) naming its page of Uncava's standard privacy notice, `/privacy-notice/:key`
+(`docs/gdpr/hosted-privacy-notice.md`). Not the slug or the id, so the public page reveals nothing about which firms use
+Uncava; not a credential, since the page is public. `app_lm_workspace` carries no row-level security, so the public
+endpoint finds the workspace by it and then opens `WorkspaceScope` for the rest.
+
+V286 simplifies candidate privacy to a name, a contact, a notice and one consent switch. A workspace its jurisdiction
+held in consent mode (`UAE`, `UAE_DIFC`, `UAE_ADGM`) gets `track_consent` on in its own row, so nothing changes for it
+until it turns the switch off. Before every `default_lawful_basis` becomes `LEGITIMATE_INTEREST` (the only basis the
+card saves), each person with no basis of their own in a firm whose default was another is given that default as
+their own, so nobody's basis changes after they were told it. A firm's own link that no version names gets one, named
+for the day V286 ran. `jurisdiction` and `app_lm_workspace_privacy_email_template` are no longer read (the renewal
+email is always Uncava's wording); both are dropped in a later release, once no running revision reads them, and
+`default_lawful_basis` can go with them. A changed own notice link now writes its own
+`app_lm_workspace_privacy_notice_version` row, named by the day (`2026-12-13`, then `-2`), and so does the next save
+of a link no version names.
+
+V287 adds the platform wording (`docs/platform-wording.md`), four platform tables, and seeds `WORDING_MANAGE` and
+`WORDING_PUBLISH` for `SUPER_ADMIN`. `app_lm_platform_wording_draft`: one unpublished edit per text (`key`, the
+catalogue's; `text`, null to put the shipped text back; `shipped_sha256` of the shipped text it was written against;
+`note`, `updated_by`, `updated_at`). `app_lm_platform_wording_release`: every published release (`version`; `overrides`,
+the full set of edited texts it serves, `{key: {text, shippedSha256}}`; `changes`, `[{key, from, to}]`; `note`, who and
+when). Release 1 is seeded empty: the shipped wording, so a roll back can always reach it. `app_lm_platform_wording_label`
+(`live` → version) and `app_lm_platform_wording_label_move` (every move, with its reason) mirror V235's production
+label. Releases and moves are append-only by trigger, an UPDATE of the author column alone let through for account
+erasure, and `harden.sql` step 2f takes UPDATE and DELETE from the runtime role besides. No workspace and no reference
+into a tenant table. The catalogue of texts, their kinds and limits is code (`wording/*.catalogue.json`), never data.
+
+V288 adds `filing` to `app_lm_import_enrichment_item`: what the row's filing created (`NEW_PERSON`, `NEW_MAPPING`,
+`HELD_MAPPING`), as the import knew it, so research naming a suppressed profile takes back only that
+(`SuppressedProfileResearch`, #1694). Null for a company row, and for a row queued before V288, which counts as held.
+
+V289 gives `app_lm_assistant_turn` what an answer's model rounds took and what its person thought of it
+(`docs/assistant-tools.md`): `rounds`, `context_tokens` (the first round's prompt), `peak_context_tokens` (the largest
+round's) and `cached_tokens` (the prompt tokens the provider read from its cache, summed over the rounds). `rounds` is
+null only on a turn answered before V289; the three token columns are also null where the provider reported no usage
+(`context_tokens` where the first round reported none); and `feedback` (`HELPFUL`/`UNHELPFUL`, checked),
+`feedback_reason` (≤ 500) and `feedback_at`, set together by the asker alone. No new table, so row-level security is
+the turn's own.
+
+V290 widens the key scope CHECK to `meetings:read` and `meetings:write` (keys only): an executive's meetings, and
+booking, moving and cancelling a call from the caller's own calendar (`MeetingCapabilities`).
+
+V291 widens `app_lm_oauth_client`'s scope CHECK from V217's reads to every scope the consent screen draws: the reads
+of tasks, meetings, people, notes and documents, and the writes of positions, companies, executives, tasks, meetings,
+people and notes (no `documents:write`: no MCP tool files a document). A client on file holding V115's five reads is
+given the new list, so stepping up to a write is not refused as a scope it never registered for. A grant still holds
+only what its person ticks, and no write the deployment's or the workspace's switch refuses
+(`WorkspaceBoundConsentProvider`).
+
+V292 adds `app_lm_platform_wording_release_writer` (`version`, `key`, `written_by`): who wrote each text a wording release
+changed, beside the release's `published_by`, who approved it and may not be the same person
+(`WordingPublicationService`, `docs/platform-wording.md`). Append-only by V287's trigger function, an UPDATE that empties
+`written_by` alone let through for account erasure, and by `harden.sql` step 2f, so **re-run `harden.sql` after V292
+deploys**. No foreign key to the release, which `harden.sql` gives to `postgres`. A release older than V292 has no rows.
+
+V293 is the migration console's Map step (`docs/migration-console.md`, M4). `app_lm_migration_mapping` is console data
 with no `workspace_id`: per migration, one row for each source status, user, tag and person `extra` key
 (`kind` `STAGE`, `USER`, `TAG`, `FIELD`; `source_key` the status label, the source user's or tag's id, or the key),
 its `target` and `target_detail` (a status and reason key, `MEMBER` and a user id, a tag's label, a person field),

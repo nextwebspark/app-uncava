@@ -3,6 +3,13 @@
  * source-id map that makes a re-run idempotent, placeholders for authors who never joined, rich-text conversion and
  * the bundle format's validator. Phase 2 adds the platform console's migrations (docs/migration-console.md): a
  * migration with its own service account and sandbox, its bundle uploaded in parts, checked where it is stored and
- * staged under the firm's workspace. It writes through the feature services, never their tables; none depends back.
+ * staged under the firm's workspace, then mapped onto the firm's own pipeline, people and tags. It writes through the feature services, never their tables; none depends back.
  */
+@ApplicationModule(allowedDependencies = {
+        "candidate :: api",
+        "dataimport :: api",
+        "workspace :: api"
+})
 package app.lightmove.api.migration;
+
+import org.springframework.modulith.ApplicationModule;

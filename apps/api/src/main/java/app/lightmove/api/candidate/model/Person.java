@@ -261,6 +261,13 @@ public class Person extends BaseEntity {
     private PrivacyNoticeChannel privacyNoticeChannel;
 
     /**
+     * The version of the firm's notice in force at that telling (V268, #1474), or the standard notice's edition (V285);
+     * null where the firm had its own link and no published version.
+     */
+    @Column(name = "privacy_notice_version")
+    private String privacyNoticeVersion;
+
+    /**
      * The workspace's tags this person holds (V98), by id, so a rename reaches everyone at once. Who
      * tagged them, and when, is the timeline's.
      */
@@ -830,6 +837,11 @@ public class Person extends BaseEntity {
      * Do not contact as the person's own objection (B16): replaces the team's own flag, so the consent register and
      * the drawer read the objection; an objection already standing is kept as first recorded.
      */
+    /** An objection stands: do not contact set by one of the person's own doors or recorded as theirs by the team. */
+    public boolean hasRecordedObjection() {
+        return doNotContactSource != null;
+    }
+
     public boolean markObjection(ContactStopKind source, UUID setBy, Instant now) {
         if (doNotContact && doNotContactSource != null) {
             return false;
@@ -897,12 +909,13 @@ public class Person extends BaseEntity {
     }
 
     /** The latest telling wins; an earlier one marked by hand after a later email never winds the date back. */
-    public void recordNotified(Instant at, PrivacyNoticeChannel channel) {
+    public void recordNotified(Instant at, PrivacyNoticeChannel channel, String noticeVersion) {
         if (privacyNotifiedAt != null && privacyNotifiedAt.isAfter(at)) {
             return;
         }
         this.privacyNotifiedAt = at;
         this.privacyNoticeChannel = channel;
+        this.privacyNoticeVersion = noticeVersion;
     }
 
     /**
@@ -910,12 +923,13 @@ public class Person extends BaseEntity {
      * email is still the latest telling — a colleague who marked them told since keeps their mark.
      */
     public boolean withdrawRefusedNotice(Instant sentAt, Instant previouslyNotifiedAt,
-                                         PrivacyNoticeChannel previousChannel) {
+                                         PrivacyNoticeChannel previousChannel, String previousNoticeVersion) {
         if (privacyNoticeChannel != PrivacyNoticeChannel.PRIVACY_EMAIL || !sentAt.equals(privacyNotifiedAt)) {
             return false;
         }
         this.privacyNotifiedAt = previouslyNotifiedAt;
         this.privacyNoticeChannel = previousChannel;
+        this.privacyNoticeVersion = previousNoticeVersion;
         return true;
     }
 

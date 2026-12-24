@@ -2,12 +2,15 @@ package app.lightmove.api.publicapi.controller;
 
 import app.lightmove.api.core.security.apikey.ApiKeyPrincipal;
 import app.lightmove.api.publicapi.capability.CapabilityCallers;
+import app.lightmove.api.publicapi.capability.MandateCapabilities;
 import app.lightmove.api.publicapi.capability.ReadCapabilities;
 import app.lightmove.api.publicapi.capability.Versioned;
 import app.lightmove.api.publicapi.dto.PublicCandidate;
 import app.lightmove.api.publicapi.dto.PublicCompany;
 import app.lightmove.api.publicapi.dto.PublicCompanyDetail;
+import app.lightmove.api.publicapi.dto.PublicExclusions;
 import app.lightmove.api.publicapi.dto.PublicPage;
+import app.lightmove.api.publicapi.dto.PublicPositionBrief;
 import app.lightmove.api.publicapi.dto.PublicPositionSummary;
 import app.lightmove.api.publicapi.dto.PublicProblem;
 import app.lightmove.api.publicapi.dto.PublicProject;
@@ -53,6 +56,7 @@ public class PublicProjectsController {
     private static final String NOT_FOUND = "No such position in the key's workspace (NOT_FOUND)";
 
     private final ReadCapabilities capabilities;
+    private final MandateCapabilities mandates;
     private final CapabilityCallers callers;
     private final PublicApiReadAudit audit;
 
@@ -165,6 +169,42 @@ public class PublicProjectsController {
         PublicPositionSummary summary = capabilities.summary(callers.of(key, request), projectId);
         audit.record(key, projectId, request, 1);
         return summary;
+    }
+
+    @GetMapping("/{projectId}/brief")
+    @Tag(name = "Projects")
+    @Operation(operationId = "getProjectBrief", summary = "Read a position's brief",
+            description = "Needs `projects:read`, and for a personal key a seat that works the position. The role, its "
+                    + "place and reporting line, what it is responsible for and what executives are assessed on. "
+                    + "`compensation` is filled only with `candidates.compensation:read`. The brief's internal notes "
+                    + "are never sent.")
+    @ApiResponse(responseCode = "200", description = "The brief; blank where nothing has been written")
+    @ApiResponse(responseCode = "404", description = NOT_FOUND,
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
+    public PublicPositionBrief brief(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                                     @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                                     HttpServletRequest request) {
+        PublicPositionBrief brief = mandates.brief(callers.of(key, request), projectId);
+        audit.record(key, projectId, request, 1);
+        return brief;
+    }
+
+    @GetMapping("/{projectId}/exclusions")
+    @Tag(name = "Companies")
+    @Operation(operationId = "getExclusions", summary = "Read the companies to leave out of a position",
+            description = "Needs `companies:read`, and for a personal key a seat that works the position. Its "
+                    + "off-limits list, and the companies it declined, up to 500 in name order. For more, page through "
+                    + "the companies route at stage `declined` and keep the rows whose own `stage` is `declined`: it "
+                    + "also lists companies still in play that have a declined executive.")
+    @ApiResponse(responseCode = "200", description = "The companies to leave out")
+    @ApiResponse(responseCode = "404", description = NOT_FOUND,
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = PublicProblem.class)))
+    public PublicExclusions exclusions(@Parameter(hidden = true) @AuthenticationPrincipal ApiKeyPrincipal key,
+                                       @Parameter(description = "The position's id") @PathVariable UUID projectId,
+                                       HttpServletRequest request) {
+        PublicExclusions exclusions = mandates.exclusions(callers.of(key, request), projectId);
+        audit.record(key, projectId, request, exclusions.rowCount());
+        return exclusions;
     }
 
     @GetMapping("/{projectId}/candidates/{candidateId}")

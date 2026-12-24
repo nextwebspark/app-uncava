@@ -4,13 +4,13 @@ import app.lightmove.api.common.constant.DefaultCurrency;
 import app.lightmove.api.common.location.service.Currencies;
 import app.lightmove.api.common.persona.model.HiringPersona;
 import app.lightmove.api.common.persona.model.PersonaSeed;
-import app.lightmove.api.common.time.constant.DateFormatStyle;
-import app.lightmove.api.common.time.constant.TimeFormatStyle;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.persistence.model.BaseEntity;
+import app.lightmove.api.core.tenant.WorkspaceMode;
+import app.lightmove.api.core.time.constant.DateFormatStyle;
+import app.lightmove.api.core.time.constant.TimeFormatStyle;
 import app.lightmove.api.workspace.constant.CalendarSync;
-import app.lightmove.api.workspace.constant.WorkspaceMode;
 import app.lightmove.api.workspace.constant.WorkspaceStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -28,6 +28,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import org.springframework.modulith.NamedInterface;
 
 /**
  * The tenant. Every piece of business data in LightMove hangs off exactly one of these, and every
@@ -37,6 +38,7 @@ import org.hibernate.type.SqlTypes;
 @Table(name = "app_lm_workspace")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NamedInterface(name = "api", propagate = false)
 public class Workspace extends BaseEntity {
 
     public static final int DEFAULT_RECENTLY_APPROACHED_DAYS = 90;
@@ -69,12 +71,12 @@ public class Workspace extends BaseEntity {
     @Column(name = "calendar_sync", nullable = false, length = 16)
     private CalendarSync calendarSync = CalendarSync.RECALL;
 
-    /** #922's switches (V216): off for a workspace founded since, on for the ones that existed before. */
+    /** #922's switches (V216): on for a new workspace (V279) until an admin turns one off. */
     @Column(name = "ai_draft_assessments", nullable = false)
-    private boolean aiDraftAssessments;
+    private boolean aiDraftAssessments = true;
 
     @Column(name = "ai_enrich_automatically", nullable = false)
-    private boolean aiEnrichAutomatically;
+    private boolean aiEnrichAutomatically = true;
 
     /** How far back a teammate's approach warns before outreach (V222); 0 turns the warning off. */
     @Column(name = "recently_approached_days", nullable = false)
@@ -143,6 +145,14 @@ public class Workspace extends BaseEntity {
     @Column(name = "mcp_writes_allowed", nullable = false)
     private boolean mcpWritesAllowed;
 
+    /** Whether Find email and Find phone may run (V271). */
+    @Column(name = "contact_lookup_enabled", nullable = false)
+    private boolean contactLookupEnabled = true;
+
+    /** Whether the daily pass erases this workspace's never-contacted without review (V282); off unless an admin chose. */
+    @Column(name = "never_contacted_auto_erase", nullable = false)
+    private boolean neverContactedAutoErase;
+
     @Column(name = "created_by", nullable = false)
     private UUID createdBy;
 
@@ -171,14 +181,18 @@ public class Workspace extends BaseEntity {
     @Column(name = "purged_at", insertable = false, updatable = false)
     private Instant purgedAt;
 
-    /** The data processing agreement the founder accepted for the firm (#928); null where none was asked. */
-    @Column(name = "dpa_accepted_at", updatable = false)
+    /**
+     * The data processing agreement accepted for the firm (#928): by the founder, or by an admin once a version the
+     * workspace never accepted is published (#1332, B18). Null where none was ever asked; earlier versions are in the
+     * audit trail.
+     */
+    @Column(name = "dpa_accepted_at")
     private Instant dpaAcceptedAt;
 
-    @Column(name = "dpa_version", updatable = false, length = 32)
+    @Column(name = "dpa_version", length = 32)
     private String dpaVersion;
 
-    @Column(name = "dpa_accepted_by", updatable = false)
+    @Column(name = "dpa_accepted_by")
     private UUID dpaAcceptedBy;
 
     public static Workspace create(String name, String slug, String emailDomain, UUID createdBy,
@@ -213,7 +227,12 @@ public class Workspace extends BaseEntity {
         return sandboxFor != null;
     }
 
-    /** Only as the workspace is founded: a new version of the agreement asks the workspaces created after it. */
+    /** A migration's sandbox holds the firm's own data under the firm's agreement, so it is never asked itself. */
+    public boolean owesDpaAcceptance(String currentVersion) {
+        return currentVersion != null && !isSandbox() && !currentVersion.equals(dpaVersion);
+    }
+
+    /** At founding, or an admin accepting a version the workspace has not (#1332); always through an audited path. */
     public void recordDpaAcceptance(String version, UUID acceptedBy, Instant acceptedAt) {
         this.dpaVersion = Objects.requireNonNull(version, "version");
         this.dpaAcceptedBy = acceptedBy;
@@ -246,6 +265,16 @@ public class Workspace extends BaseEntity {
     public void changeExternalWrites(boolean publicApi, boolean mcp) {
         this.publicApiWritesAllowed = publicApi;
         this.mcpWritesAllowed = mcp;
+    }
+
+    /** The one write of the contact lookup switch, so every change passes the audited path that calls it. */
+    public void changeContactLookup(boolean enabled) {
+        this.contactLookupEnabled = enabled;
+    }
+
+    /** The one write of the never-contacted switch, so every change passes the audited path that calls it. */
+    public void changeNeverContactedAutoErase(boolean enabled) {
+        this.neverContactedAutoErase = enabled;
     }
 
     /** The one write of the AI switches, so every change passes the audited path that calls it. */

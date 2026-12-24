@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Button, useToast } from "../../../components/ui";
 import { ActionMenu, MenuItem, MenuSeparator } from "../../../components/ui/ActionMenu";
+import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { DrawerFooter } from "../../../components/ui/Drawer";
 import { CollapsibleSection } from "../../../components/ui/CollapsibleSection";
 import { DetailGrid, DetailPill, DetailTile } from "../../../components/ui/DetailList";
@@ -12,7 +13,7 @@ import { cn } from "../../../lib/cn";
 import { messageFor } from "../../../lib/errorCodes";
 import { formatInstantDate } from "../../../lib/format";
 import { toBrowsableUrl } from "../../../lib/url";
-import * as contactLookupApi from "../../contactlookup/api/contactLookupApi";
+import { useContactLookupConfig } from "../../contactlookup/lib/useContactLookupConfig";
 import { ContactDetailsDialog } from "../../contactlookup/components/ContactDetailsDialog";
 import { ContactsReadDialog } from "../../contactlookup/components/ContactsReadDialog";
 import { ContactChannels } from "../../contactlookup/components/ContactPanel";
@@ -37,6 +38,7 @@ import { CopilotTab } from "../../outreach/components/copilot/CopilotTab";
 import { MeetingsSection } from "../../outreach/components/MeetingsSection";
 import { DrawerOutreachTimeline } from "../../outreach/components/DrawerOutreachTimeline";
 import { NoteComposerModal } from "../../outreach/components/NoteComposerModal";
+import { PositionConsentButton } from "./consent/PositionConsentControls";
 import * as runApi from "../../outreach/api/runApi";
 import { liveCopilotOf, useNotetaker } from "../../outreach/lib/useNotetaker";
 import { NextActionModal, type NextActionTarget } from "../../tasks/components/NextActionModal";
@@ -66,6 +68,8 @@ import { careerSummary } from "../lib/careerTimeline";
 import { compensationFoldSummary, scrollToFold } from "../lib/profileFolds";
 import { useBackgroundSuggestion } from "../lib/useBackgroundSuggestion";
 import { useScorecardEditor, type ScorecardEditor } from "../lib/useScorecardEditor";
+import type { LiveTally } from "../lib/scorecardScoring";
+import { PANEL_LOOK } from "./assessment/assessmentVocabulary";
 import { useChangeCandidateStatus } from "../lib/useChangeCandidateStatus";
 import { usePersonDocuments } from "../lib/usePersonDocuments";
 import { isContactNote } from "../lib/noteKinds";
@@ -106,6 +110,7 @@ import {
 } from "./PersonSections";
 import { ActivityTimeline } from "./activity/ActivityTimeline";
 import { PersonTagsSection } from "./PersonTagsSection";
+import { AddPersonToPositionDialog } from "./pool/AddToPositionDialog";
 import {
   cornerButtonCount,
   RecordCornerControls,
@@ -119,12 +124,12 @@ import { ProfileSectionForm, SectionEditButton, SectionEditor } from "./ProfileS
 import { AiActionButton } from "./AiActionButton";
 import { AiInferredBadge } from "./AiInferredBadge";
 import { focusNoteComposer } from "../../notes/lib/focusNoteComposer";
+import { candidatesWording } from "../wording";
 
 /** What a pencil opens: one of the form's sections, or the mandate's own columns. */
 type EditableSection = Exclude<ProfileFormSection, "note"> | "columns";
 
 const TAB_ID_PREFIX = "executive-drawer";
-const SUBMIT_BLOCKED_ID = "assessment-submit-blocked";
 
 /**
  * One executive, read first and edited a section at a time; each save is still a full replace, so a section can only
@@ -180,15 +185,7 @@ export function CandidateProfile({
     queryFn: ({ signal }) => getConversation(projectId, candidate.id, signal),
     enabled: canWrite,
   });
-  /**
-   * Whether this deployment looks contacts up. A deployment fact, not a row one, so it is read once
-   * and kept — and a refused or failed read means no buttons rather than buttons that cannot work.
-   */
-  const lookupConfig = useQuery({
-    queryKey: contactLookupApi.CONTACT_LOOKUP_CONFIG_KEY,
-    queryFn: ({ signal }) => contactLookupApi.getContactLookupConfig(signal),
-    staleTime: Infinity,
-  });
+  const lookup = useContactLookupConfig();
   const body = useRef<HTMLDivElement>(null);
   const [editing, setEditing] = useState<EditableSection | null>(null);
   const offeredTabs = canWrite ? POSITION_STAFF_TABS : POSITION_CLIENT_TABS;
@@ -249,6 +246,7 @@ export function CandidateProfile({
   }, []);
   const [log, setLog] = useState<{ kind: PersonNoteKind; meetingId: string | null } | null>(null);
   const [enrolling, setEnrolling] = useState(false);
+  const [addingToPosition, setAddingToPosition] = useState(false);
   const candidateOutreach = useQuery({
     queryKey: runApi.CANDIDATE_OUTREACH_KEY(projectId, candidate.id),
     queryFn: ({ signal }) => runApi.getCandidateOutreach(projectId, candidate.id, signal),
@@ -300,6 +298,8 @@ export function CandidateProfile({
     queryFn: ({ signal }) => poolApi.getPerson(candidate.personId, signal),
     enabled: canWrite,
   });
+  // Offered once the person record is read: that read is the Candidates page's permission, and names their positions.
+  const addToPosition = personRecord.data ? () => setAddingToPosition(true) : undefined;
   const mailbox = useMailbox(canWrite);
   const doNotContact = Boolean(personRecord.data?.doNotContact);
   const emailWritable = canWrite && mailbox.data?.offered === true && !doNotContact;
@@ -385,7 +385,7 @@ export function CandidateProfile({
   const saveInternational = useMutation({
     mutationFn: (phone: CandidatePhone) => candidatesApi.savePhoneInternational(projectId, candidate.id, phone.number),
     onSuccess: (saved) => {
-      toast("Number saved with its country code");
+      toast(candidatesWording.text("candidateProfile.numberSavedWithItsCountryToast"));
       onSaved(saved);
     },
     onError: (error) => toast.error(messageFor(error)),
@@ -483,7 +483,7 @@ export function CandidateProfile({
   // local state such as an open tag picker resets when the window crosses 1280px.
   const onPage = stepper?.frame === "page";
   const takenByRail = onPage ? "xl:hidden" : undefined;
-  const stepHeld = editing !== null ? "Save or cancel your edit first" : undefined;
+  const stepHeld = editing !== null ? candidatesWording.text("candidateProfile.saveOrCancelYourEdit") : undefined;
   const nextActionBar = (className: string, emptyAsLink = false) => (
     <NextActionBar
       emptyAsLink={emptyAsLink}
@@ -499,7 +499,7 @@ export function CandidateProfile({
     />
   );
 
-  const statusControls = (pickerClassName: string) => (
+  const statusControls = (pickerClassName: string, withConsent = false) => (
     <>
       {canWrite ? (
         <StatusPicker
@@ -519,7 +519,10 @@ export function CandidateProfile({
           className={statusStyle(candidate.status, candidate).className}
         />
       )}
-      {canWrite && isOutOfProcess(candidate.status, catalog) ? (
+      {canWrite && withConsent && (
+        <PositionConsentButton projectId={projectId} personId={candidate.personId} />
+      )}
+      {canWrite && isOutOfProcess(candidate.status, catalog) && (
         <ExitReasonPill
           projectId={projectId}
           candidateId={candidate.id}
@@ -528,8 +531,6 @@ export function CandidateProfile({
           given={exitReasons.data?.find((given) => given.candidateId === candidate.id) ?? null}
           className="min-w-0"
         />
-      ) : (
-        <StageLine candidate={candidate} />
       )}
     </>
   );
@@ -538,7 +539,11 @@ export function CandidateProfile({
       layout={layout}
       className={className}
       emailHeldBy={
-        doNotContact ? "Do not contact is set" : candidate.contacts.emails.length === 0 ? "No email address yet" : undefined
+        doNotContact
+          ? candidatesWording.text("candidateProfile.doNotContactIsSet")
+          : candidate.contacts.emails.length === 0
+            ? candidatesWording.text("candidateProfile.noEmailAddressYet")
+            : undefined
       }
       onWriteEmail={mailbox.data?.offered === true ? () => setContactWindow("email") : undefined}
       onAddNote={startNote}
@@ -547,6 +552,7 @@ export function CandidateProfile({
       onAddToSequence={mailbox.data?.offered === true ? () => setEnrolling(true) : undefined}
       sequenceHeldBy={sequenceHeldBy}
       onSetNextAction={() => openNextAction(null)}
+      onAddToPosition={addToPosition}
       onRemove={onRemove && (() => onRemove(candidate))}
     />
   );
@@ -568,7 +574,7 @@ export function CandidateProfile({
         linkedinUrl={candidate.linkedinUrl}
         nameAction={pencil("identity", "details")}
         title={candidate.title}
-        processLine={statusControls("min-w-[140px] max-w-[60%]")}
+        processLine={statusControls("min-w-[140px] max-w-[60%]", true)}
         processLineClassName={takenByRail}
         contacts={candidate.contacts}
         onEditContacts={canWrite ? () => setContactWindow("details") : undefined}
@@ -596,7 +602,8 @@ export function CandidateProfile({
         <ContactDetailsDialog
           projectId={projectId}
           candidate={candidate}
-          lookupOffered={lookupConfig.data?.enabled === true}
+          lookupOffered={lookup.offered}
+          lookupOffReason={lookup.offReason}
           onSaved={onSaved}
           onClose={() => setContactWindow(null)}
         />
@@ -624,6 +631,9 @@ export function CandidateProfile({
           source={`From ${candidate.fullName}'s profile`}
           onClose={() => setEnrolling(false)}
         />
+      )}
+      {addingToPosition && personRecord.data && (
+        <AddPersonToPositionDialog person={personRecord.data} onClose={() => setAddingToPosition(false)} />
       )}
       {drawerTabs.length > 1 ? (
         <DrawerTabBar
@@ -658,7 +668,7 @@ export function CandidateProfile({
               section="identity"
               candidate={candidate}
               save={replace}
-              doneMessage="Details saved"
+              doneMessage={candidatesWording.text("candidateProfile.detailsSavedToast")}
               onDone={finish}
               onCancel={() => setEditing(null)}
             >
@@ -716,7 +726,7 @@ export function CandidateProfile({
                     section="summary"
                     candidate={candidate}
                     save={replace}
-                    doneMessage="Summary saved"
+                    doneMessage={candidatesWording.text("candidateProfile.summarySavedToast")}
                     onDone={finish}
                     onCancel={() => setEditing(null)}
                   >
@@ -746,7 +756,7 @@ export function CandidateProfile({
                     section="experience"
                     candidate={candidate}
                     save={replace}
-                    doneMessage="Experience saved"
+                    doneMessage={candidatesWording.text("candidateProfile.experienceSavedToast")}
                     onDone={finish}
                     onCancel={() => setEditing(null)}
                   >
@@ -801,7 +811,7 @@ export function CandidateProfile({
                     gender: background.data?.gender ?? "",
                   }}
                   alsoSave={saveBackground}
-                  doneMessage="Background saved"
+                  doneMessage={candidatesWording.text("candidateProfile.backgroundSavedToast")}
                   onDone={finishBackground}
                   onCancel={() => setEditing(null)}
                 >
@@ -858,7 +868,9 @@ export function CandidateProfile({
                       role="alert"
                       className="mt-3 flex flex-col items-start gap-2 rounded-xl border border-u-border bg-u-bg p-4 text-note text-u-text2"
                     >
-                      <span>Couldn't load the background. {messageFor(background.error)}</span>
+                      <span>
+                        {candidatesWording.text("candidateProfile.couldntLoadTheBackground")} {messageFor(background.error)}
+                      </span>
                       <button
                         type="button"
                         onClick={() => void background.refetch()}
@@ -887,7 +899,7 @@ export function CandidateProfile({
                     section="compensation"
                     candidate={candidate}
                     save={replace}
-                    doneMessage="Compensation updated"
+                    doneMessage={candidatesWording.text("candidateProfile.compensationUpdatedToast")}
                     onDone={finish}
                     onCancel={() => setEditing(null)}
                     footer="plain"
@@ -1088,7 +1100,19 @@ export function CandidateProfile({
             />
           </div>
           <div {...panelProps("assessment")}>
-            {assessmentOpened && <AssessmentTab projectId={projectId} editor={scorecard} />}
+            {assessmentOpened && (
+              <AssessmentTab
+                projectId={projectId}
+                editor={scorecard}
+                report={{
+                  candidateId: candidate.id,
+                  candidateName: candidate.fullName,
+                  positionTitle: outlet?.project.positionTitle ?? "this position",
+                  compensation: candidate.compensation,
+                  onOpenDocuments: () => chooseTab("documents"),
+                }}
+              />
+            )}
           </div>
           <div {...panelProps("activity")} className="pb-4">
             <ActivityTimeline
@@ -1135,6 +1159,7 @@ export function CandidateProfile({
             onAddNote={startNote}
             onSetNextAction={() => openNextAction(null)}
             onBookCall={startCall}
+            onAddToPosition={addToPosition}
             onRemove={onRemove && (() => onRemove(candidate))}
           />
         )}
@@ -1167,6 +1192,7 @@ export function CandidateProfile({
               reach={canWrite ? phoneReach : undefined}
               lastCall={conversation.data?.keyDates.lastCall}
               onEditContacts={canWrite ? () => setContactWindow("details") : undefined}
+              onAddToPosition={addToPosition}
             />
           }
         />
@@ -1200,55 +1226,91 @@ export function CandidateProfile({
 }
 
 /**
- * The Assessment tab's own foot: the scorecard saved as a draft, or reviewed and submitted — never while an AI draft
- * is still unconfirmed (#1469), with how many are left and a way to the first.
+ * The Assessment tab's own foot, one primary action at a time: Review the AI drafts while any wait (#1469), then Submit
+ * assessment, asked once over the totals; once submitted and unchanged, who reviewed it and when, and no button.
  */
 function ScorecardFooterActions({ scorecard }: { scorecard: ScorecardEditor }) {
+  const [isConfirming, setConfirming] = useState(false);
+  const saved = scorecard.saved.data;
   const pending = scorecard.pendingDrafts.length;
-  const isBlocked = pending > 0;
+  if (!saved) return null;
+  if (scorecard.isSubmitted) {
+    return (
+      <span className="ms-auto flex min-w-0 items-center gap-1.5 text-note text-u-text2">
+        <Icon d={ICONS.check} size={13} className="flex-none text-u-direct" />
+        <span className="truncate">
+          <span className="font-semibold text-u-direct">Reviewed</span> · {saved.reviewedByName ?? "Someone"} ·{" "}
+          {formatInstantDate(saved.reviewedAt)}
+        </span>
+      </span>
+    );
+  }
+  const primaryPlace = cn(!scorecard.isDirty && "ms-auto");
   return (
     <>
-      {isBlocked && (
-        <div className="ms-auto flex min-w-0 flex-col items-end">
-          <span id={SUBMIT_BLOCKED_ID} className="text-note font-medium whitespace-nowrap text-u-text2">
-            {pending} AI {pending === 1 ? "draft" : "drafts"} still to confirm
-          </span>
-          <button
-            type="button"
-            onClick={scorecard.showNextToConfirm}
-            className="text-note font-semibold whitespace-nowrap text-u-accent hover:underline"
-          >
-            Next to confirm
-          </button>
-        </div>
-      )}
       {scorecard.isDirty && (
-        <Button type="button" variant="ghost" className={cn(!isBlocked && "ms-auto")} onClick={scorecard.discard}>
-          Discard
+        <>
+          <Button type="button" variant="ghost" className="ms-auto" disabled={scorecard.isBusy} onClick={scorecard.discard}>
+            Discard
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={scorecard.isBusy}
+            loading={scorecard.isSaving && !scorecard.savingReviewed}
+            onClick={() => scorecard.save(false)}
+          >
+            Save draft
+          </Button>
+        </>
+      )}
+      {pending > 0 ? (
+        <Button type="button" className={primaryPlace} disabled={scorecard.isBusy} onClick={scorecard.openReview}>
+          <Icon d={ICONS.sparkle} size={13} />
+          Review {pending} AI {pending === 1 ? "draft" : "drafts"}
+        </Button>
+      ) : (
+        <Button type="button" className={primaryPlace} disabled={scorecard.isBusy} onClick={() => setConfirming(true)}>
+          Submit assessment
         </Button>
       )}
-      <Button
-        type="button"
-        variant="secondary"
-        className={cn("whitespace-nowrap", !scorecard.isDirty && !isBlocked && "ms-auto")}
-        disabled={!scorecard.isDirty || scorecard.isBusy || !scorecard.saved.data}
-        loading={scorecard.isSaving && !scorecard.savingReviewed}
-        onClick={() => scorecard.save(false)}
+      <ConfirmDialog
+        open={isConfirming}
+        title="Submit assessment"
+        confirmLabel="Submit assessment"
+        tone="primary"
+        pending={scorecard.savingReviewed}
+        onConfirm={() => scorecard.save(true, () => setConfirming(false))}
+        onClose={() => setConfirming(false)}
       >
-        Save draft
-      </Button>
-      <Button
-        type="button"
-        className="whitespace-nowrap"
-        disabled={isBlocked || scorecard.isBusy || !scorecard.saved.data}
-        loading={scorecard.savingReviewed}
-        title={isBlocked ? "Confirm every AI draft before you submit" : undefined}
-        aria-describedby={isBlocked ? SUBMIT_BLOCKED_ID : undefined}
-        onClick={() => scorecard.save(true)}
-      >
-        Mark reviewed & submit
-      </Button>
+        <SubmitSummary tally={scorecard.tally} />
+        <p>{candidatesWording.text("candidateProfile.yourTeamSeesItAs")}</p>
+      </ConfirmDialog>
     </>
+  );
+}
+
+function SubmitSummary({ tally }: { tally: LiveTally | null }) {
+  if (!tally) return null;
+  const unscored = tally.criteriaCount - tally.scoredCount;
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-u-control bg-u-raised px-3 py-2.5">
+      <span>
+        <span className="text-lead font-semibold text-u-text">{tally.overall}</span>
+        <span className="text-note text-u-text3"> / 100 overall</span>
+      </span>
+      {tally.panels
+        .filter((panel) => panel.criteria.length > 0)
+        .map((panel) => (
+          <span key={panel.panel} className={cn("text-note", PANEL_LOOK[panel.panel].text)}>
+            {PANEL_LOOK[panel.panel].label} {panel.points}/{panel.share}
+          </span>
+        ))}
+      <span className="w-full text-meta text-u-text3">
+        {tally.scoredCount} of {tally.criteriaCount} criteria scored
+        {unscored > 0 && ` — ${unscored === 1 ? "the unscored one earns" : "an unscored one earns"} nothing`}
+      </span>
+    </div>
   );
 }
 
@@ -1257,11 +1319,13 @@ function MoreActionsMenu({
   onAddNote,
   onSetNextAction,
   onBookCall,
+  onAddToPosition,
   onRemove,
 }: {
   onAddNote: () => void;
   onSetNextAction: () => void;
   onBookCall: () => void;
+  onAddToPosition?: () => void;
   onRemove?: () => void;
 }) {
   const closingThen = (close: () => void, act: () => void) => () => {
@@ -1281,6 +1345,11 @@ function MoreActionsMenu({
           <MenuItem icon={ICONS.phoneCall} onSelect={closingThen(close, onBookCall)}>
             Book a meeting
           </MenuItem>
+          {onAddToPosition && (
+            <MenuItem icon={ICONS.position} onSelect={closingThen(close, onAddToPosition)}>
+              Add to position
+            </MenuItem>
+          )}
           {onRemove && (
             <>
               <MenuSeparator />
@@ -1316,7 +1385,7 @@ function ColumnsEditor({
   const saving = useMutation({
     mutationFn: () => save({ customFields: values }),
     onSuccess: (saved) => {
-      toast("Columns saved");
+      toast(candidatesWording.text("candidateProfile.columnsSavedToast"));
       onDone(saved);
     },
     onError: (failure) => setError(messageFor(failure)),
@@ -1405,18 +1474,4 @@ function scrollToOutreachSection(section: OutreachPart): () => void {
   };
   timer = window.setTimeout(find, 0);
   return () => window.clearTimeout(timer);
-}
-
-/** In process: the stage they are at, and how long since their status last changed. */
-function StageLine({ candidate }: { candidate: Candidate }) {
-  if (!candidate.pipelineStage) return null;
-  const days = candidate.statusChangedAt
-    ? Math.max(0, Math.floor((Date.now() - new Date(candidate.statusChangedAt).getTime()) / 86_400_000))
-    : null;
-  return (
-    <span className="min-w-0 truncate font-mono text-meta text-u-text3">
-      {candidate.pipelineStage.label}
-      {days !== null && ` · ${days === 1 ? "1 day" : `${days} days`} at this status`}
-    </span>
-  );
 }

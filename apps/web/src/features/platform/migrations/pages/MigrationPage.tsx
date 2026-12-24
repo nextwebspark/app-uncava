@@ -1,19 +1,21 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { NotFoundPage } from "../../../../app/NotFoundPage";
 import { Icon, ICONS } from "../../../../components/layout/Icon";
-import { FormError, LinesSkeleton } from "../../../../components/ui";
+import { Button, FormError, LinesSkeleton, useToast } from "../../../../components/ui";
 import { codeOf, messageFor } from "../../../../lib/errorCodes";
 import { PlatformTwoFactorRequired } from "../../components/PlatformTwoFactorRequired";
 import { usePlatformPageCrumb } from "../../platformCrumb";
 import * as migrationApi from "../api/migrationApi";
 import { CheckStep } from "../components/CheckStep";
+import { DeleteMigrationDialog } from "../components/DeleteMigrationDialog";
 import { MapStep } from "../components/MapStep";
 import { MigrationStepper } from "../components/MigrationStepper";
 import { StagePill } from "../components/StagePill";
 import { UploadStep } from "../components/UploadStep";
 import { currentStepOf, isBeingChecked, MIGRATIONS_PATH, sourceLabel, stepIndex, type StepKey } from "../lib/migrationLabels";
+import { migrationPageWording } from "../wording";
 
 /** How often a page waiting on a check asks again. */
 const CHECK_POLL_MS = 5000;
@@ -21,6 +23,10 @@ const CHECK_POLL_MS = 5000;
 /** One migration (`Platform.dc.html`, `migrationsState=migration`): its facts and its steps. */
 export default function MigrationPage() {
   const { migrationId = "" } = useParams();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const toast = useToast();
+  const [isDeleting, setDeleting] = useState(false);
   const [openStep, setOpenStep] = useState<StepKey | null>(null);
   const query = useQuery({
     queryKey: migrationApi.MIGRATION_KEY(migrationId),
@@ -62,6 +68,9 @@ export default function MigrationPage() {
           {migration.ref}
         </span>
         <StagePill migration={migration} />
+        <Button variant="secondary" size="sm" className="ml-auto" onClick={() => setDeleting(true)}>
+          Delete migration
+        </Button>
       </div>
       <div className="mt-2 flex flex-wrap gap-x-[18px] gap-y-1.5">
         {facts.map(([label, value]) => (
@@ -81,6 +90,19 @@ export default function MigrationPage() {
       )}
       {step === "check" && <CheckStep migration={migration} onMap={() => setOpenStep("map")} />}
       {step === "map" && <MapStep migration={migration} />}
+
+      {isDeleting && (
+        <DeleteMigrationDialog
+          migration={migration}
+          onClose={() => setDeleting(false)}
+          onDeleted={() => {
+            // Exact: this page's own query would only be told the migration is gone.
+            void queryClient.invalidateQueries({ queryKey: migrationApi.MIGRATIONS_KEY, exact: true });
+            toast(migrationPageWording.text("deleted", { ref: migration.ref }));
+            navigate(MIGRATIONS_PATH, { replace: true });
+          }}
+        />
+      )}
     </div>
   );
 }

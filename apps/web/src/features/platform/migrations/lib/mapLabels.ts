@@ -1,4 +1,5 @@
 import type { MappingKind, MappingRow, MigrationMapping } from "../api/types";
+import { mapWording } from "../wording";
 import { formatCount } from "./migrationLabels";
 
 export type MapTab = "fields" | "stages" | "people" | "tags";
@@ -11,7 +12,7 @@ export const MAP_TABS: readonly { key: MapTab; label: string }[] = [
 ];
 
 /** Where a person's leftover field can come in (`FieldTarget`). A person custom field has no home yet (F11). */
-export const FIELD_OPTIONS: readonly { value: string; label: string }[] = [
+export const fieldOptions = (): readonly { value: string; label: string }[] => [
   { value: "HEADLINE", label: "Headline" },
   { value: "TITLE", label: "Title" },
   { value: "COMPANY", label: "Company" },
@@ -20,7 +21,7 @@ export const FIELD_OPTIONS: readonly { value: string; label: string }[] = [
   { value: "LINKEDIN", label: "LinkedIn" },
   { value: "LOCATION", label: "Location" },
   { value: "SUMMARY", label: "Summary" },
-  { value: "KEEP", label: "Keep in the record only" },
+  { value: "KEEP", label: mapWording.text("keepInRecord") },
 ];
 
 export const UNSET = "";
@@ -41,7 +42,16 @@ export function progressLabel(mapping: MigrationMapping): string {
 }
 
 export function dryRunTitle(mapping: MigrationMapping): string {
-  return mapping.left > 0 ? "Map every status and user first" : "The dry run comes in the next part";
+  return mapWording.text(mapping.left > 0 ? "mapFirst" : "dryRunLater");
+}
+
+/** Under the Fields tab: what becomes of a field kept out, and how many past the first 200 are not listed. */
+export function fieldsFootnote(mapping: MigrationMapping): string {
+  const footnote = mapWording.text("fieldsFootnote");
+  if (mapping.fieldsNotShown === 0) return footnote;
+  const notShown = mapping.fieldsNotShown === 1 ? mapWording.text("oneFieldNotShown")
+    : mapWording.text("fieldsNotShown", { count: formatCount(mapping.fieldsNotShown) });
+  return `${footnote} ${notShown}`;
 }
 
 /** "41,208 notes · 3,104 tasks", leaving out what a user has none of. */

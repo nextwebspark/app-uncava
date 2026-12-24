@@ -1,15 +1,8 @@
 package app.lightmove.api.assistant.tool;
 
-import app.lightmove.api.position.dto.MandateContextDto;
-import app.lightmove.api.position.dto.PositionDetailsDto;
-import app.lightmove.api.position.dto.PositionResponse;
-import app.lightmove.api.position.dto.ResponsibilityDto;
-import app.lightmove.api.position.dto.StrategicPriorityDto;
-import app.lightmove.api.position.service.PositionService;
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import app.lightmove.api.universe.model.ReadableMandateBrief;
+import app.lightmove.api.universe.service.MandateContextToolkit;
+import app.lightmove.api.universe.service.UniverseToolListener;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.model.ToolContext;
 import org.springframework.ai.tool.annotation.Tool;
@@ -23,7 +16,7 @@ public class MandateTools {
     private static final int MAX_RESPONSIBILITIES = 10;
     private static final int MAX_NARRATIVE = 600;
 
-    private final PositionService positions;
+    private final MandateContextToolkit mandates;
 
     @Tool(description = """
             Read the position this mandate is hiring for: title, seniority, department, location, \
@@ -31,62 +24,33 @@ public class MandateTools {
             instructions, so call it only when the consultant says the brief changed during this chat.""")
     public MandateBrief readMandateBrief(ToolContext toolContext) {
         AssistantToolContext context = AssistantToolContext.from(toolContext);
-        TurnRecorder recorder = context.recorder();
-        int step = recorder.startStep("Reading the position brief");
-        MandateBrief brief = summarise(positions.briefOf(context.workspaceId(), context.projectId()));
-        recorder.finishStep(step, describe(brief));
-        return brief;
+        return summarise(mandates.readBrief(context.universe(), context.recorder()));
     }
 
     /** The same summary the tool returns, for the system prompt; records no step. */
-    public MandateBrief briefOf(UUID workspaceId, UUID projectId) {
-        return summarise(positions.briefOf(workspaceId, projectId));
+    public MandateBrief briefOf(AssistantToolContext context) {
+        return summarise(mandates.readBrief(context.universe(), UniverseToolListener.NONE));
     }
 
-    static MandateBrief summarise(PositionResponse brief) {
-        PositionDetailsDto details = brief.details();
-        MandateContextDto context = brief.context();
+    private static MandateBrief summarise(ReadableMandateBrief brief) {
         return new MandateBrief(
-                details.roleTitle(),
-                details.seniority() == null ? null : details.seniority().name(),
-                details.department(),
-                details.locationCity(),
-                details.locationCountry(),
-                details.responsibilities().stream()
-                        .map(ResponsibilityDto::text)
-                        .limit(MAX_RESPONSIBILITIES)
-                        .toList(),
-                truncate(details.narrative()),
-                context.mandateReason() == null ? null : context.mandateReason().name(),
-                context.businessDriver(),
-                context.strategicPriorities().stream()
-                        .filter(StrategicPriorityDto::selected)
-                        .map(StrategicPriorityDto::name)
-                        .toList());
-    }
-
-    /** "Chief Financial Officer · Group Finance · Dubai, United Arab Emirates". */
-    static String describe(MandateBrief brief) {
-        String location = Stream.of(brief.locationCity(), brief.locationCountry())
-                .filter(MandateTools::hasText)
-                .collect(Collectors.joining(", "));
-        String described = Stream.of(brief.roleTitle(), brief.department(), location)
-                .filter(MandateTools::hasText)
-                .collect(Collectors.joining(" · "));
-        boolean drafted = !brief.responsibilities().isEmpty() || hasText(brief.narrative())
-                || hasText(brief.businessDriver());
-        return drafted ? described : described + (described.isEmpty() ? "" : " · ") + "no brief written yet";
+                brief.roleTitle(),
+                brief.seniority() == null ? null : brief.seniority().name(),
+                brief.department(),
+                brief.locationCity(),
+                brief.locationCountry(),
+                brief.responsibilities().stream().limit(MAX_RESPONSIBILITIES).toList(),
+                truncate(brief.narrative()),
+                brief.mandateReason() == null ? null : brief.mandateReason().name(),
+                brief.businessDriver(),
+                brief.strategicPriorities());
     }
 
     private static String truncate(String text) {
-        if (!hasText(text)) {
+        if (text == null || text.isBlank()) {
             return null;
         }
         String flattened = text.replaceAll("\\s+", " ").strip();
         return flattened.length() <= MAX_NARRATIVE ? flattened : flattened.substring(0, MAX_NARRATIVE) + "…";
-    }
-
-    private static boolean hasText(String value) {
-        return value != null && !value.isBlank();
     }
 }

@@ -22,12 +22,13 @@ import {
 import { CANDIDATE_SOURCE_STYLES } from "../../../candidates/lib/candidateVocabulary";
 import { careerSummary } from "../../../candidates/lib/careerTimeline";
 import { useProfileSections, type ProfileSection } from "../../../candidates/lib/useProfileSections";
-import * as contactLookupApi from "../../../contactlookup/api/contactLookupApi";
+import { useContactLookupConfig } from "../../../contactlookup/lib/useContactLookupConfig";
 import { ContactPanel } from "../../../contactlookup/components/ContactPanel";
 import type { TriageCompanyStatus } from "../../../triage/api/types";
 import { PERSON_FILING_STAGES } from "../../../triage/lib/triageStages";
 import type { PersonDetails, PersonResult } from "../../api/types";
 import { PersonLinks } from "./PersonLinks";
+import { strategyWording } from "../../wording";
 
 /**
  * A search hit read in the candidate drawer's own shape, from the page already bought, so opening it
@@ -112,7 +113,8 @@ function PersonProfile({
             <p className="mt-0.5 font-mono text-[12.5px] text-u-text2">{person.title ?? "—"}</p>
             {headline && <p className="mt-0.5 text-[12.5px] text-u-text2">{headline}</p>}
             <p className="mt-1 font-mono text-[11.5px] text-u-text3">
-              {[person.companyName, person.location].filter(Boolean).join(" · ") || "No employer or location recorded"}
+              {[person.companyName, person.location].filter(Boolean).join(" · ") ||
+                strategyWording.text("personPreviewDrawer.noEmployerOrLocationRecorded")}
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <DetailPill label={source.label} className={source.className} />
@@ -205,7 +207,9 @@ function PersonProfile({
 
       <div className="flex flex-none flex-wrap items-center gap-2 border-t border-u-border px-5 py-3">
         {person.held ? (
-          <p className="font-mono text-[12px] text-u-text3">Already mapped in this mandate.</p>
+          <p className="font-mono text-[12px] text-u-text3">
+            {strategyWording.text("personPreviewDrawer.alreadyMappedInThisMandate")}
+          </p>
         ) : (
           PERSON_FILING_STAGES.map((stage) => (
             <Button
@@ -240,12 +244,7 @@ function ContactSection({ projectId, person, fold }: { projectId: string; person
     queryFn: ({ signal }) => candidatesApi.getCandidate(projectId, candidateId ?? "", signal),
     enabled: candidateId !== null,
   });
-  const lookupConfig = useQuery({
-    queryKey: contactLookupApi.CONTACT_LOOKUP_CONFIG_KEY,
-    queryFn: ({ signal }) => contactLookupApi.getContactLookupConfig(signal),
-    staleTime: Infinity,
-    enabled: candidateId !== null,
-  });
+  const lookup = useContactLookupConfig(candidateId !== null);
 
   const availability = availabilityLine(person.details);
   if (candidateId === null && !availability) return null;
@@ -259,14 +258,15 @@ function ContactSection({ projectId, person, fold }: { projectId: string; person
         projectId={projectId}
         candidate={candidate.data}
         canWrite
-        lookupOffered={lookupConfig.data?.enabled === true}
+        lookupOffered={lookup.offered}
+        lookupOffReason={lookup.offReason}
         onSaved={(saved) => queryClient.setQueryData(candidatesApi.CANDIDATE_KEY(projectId, saved.id), saved)}
       />
     );
   } else {
     body = (
       <p className="font-mono text-[12px] text-u-text3">
-        {candidate.isError ? "Their contacts could not be loaded." : "Loading contacts…"}
+        {candidate.isError ? strategyWording.text("personPreviewDrawer.theirContactsCouldNotBe") : "Loading contacts…"}
       </p>
     );
   }

@@ -42,6 +42,11 @@ A workspace's list of people who must never be added again. Once someone is on i
   workspace's suppression list".
 - **Find executives**, **People Search** and **Add to position** leave them out and count how many were skipped.
 - Mapping a person the workspace already holds is refused when any of their stored keys is listed.
+- A Sales Navigator address (`/in/ACoAA…`) hides the profile behind it until research names it. When research names a
+  listed profile, the filing is taken back: someone that filing added is deleted, someone already on file is only
+  taken off the position it put them on, and someone already on that position keeps it. Add executive's lookup refuses
+  them.
+- **Find email** never stores a listed address.
 
 A person is matched by their **LinkedIn profile** or an **email address**, never by name or phone. A name is not
 unique, and a phone is often a switchboard.
@@ -54,7 +59,7 @@ cannot be checked against a guessed email. Each entry records its reason, an opt
 | Reason | How an entry gets there | Who |
 |---|---|---|
 | **Erased** | An erasure adds the person's profile and every email held for them. The box is ticked by default, and the Admin can untick it. | Admin, as part of an erasure |
-| **Objected** | The person objected to being processed (Art. 21). It is added by hand, or by ticking "also add to the suppression list" when restricting processing. | Admin by hand; anyone on the team through the restriction dialog |
+| **Objected** | The person objected to being processed (Art. 21). It is added by hand, or by ticking "also add to the suppression list" when restricting processing. Either way, everyone on file it matches is marked **do not contact** and their objection recorded, as when the team records one from the drawer. | Admin by hand; anyone on the team through the restriction dialog |
 | **Manual** | Any other reason, for example a person who asked by phone never to be approached. This is the default reason. | Admin |
 
 Deleting someone under the retention period never adds them to the list. Passing the period is not an objection, so
@@ -62,8 +67,9 @@ the firm may meet them again.
 
 ### Taking someone off
 
-An Admin removes an entry from the list, and that person can then be added again. Lifting a restriction leaves any
-objection entries in place; they have to be removed on their own. Every addition and removal is in the audit log.
+An Admin removes an entry from the list, and that person can then be added again. Removing the last Objected entry
+that holds someone clears their do not contact. Lifting a restriction leaves any objection entries in place, and
+contact stays stopped; they have to be removed on their own. Every addition and removal is in the audit log.
 
 ---
 
@@ -74,9 +80,11 @@ The request goes to the firm, because the firm is the controller. If it reaches 
 1. **Find the person.** Go to **Candidates** and search by name, employer or email.
 2. **Open the erasure.** As an Admin, open the person → ⋯ → **Delete person permanently…**. The dialog counts what
    will go: positions, notes, documents and files, emails, outreach runs, meetings, recordings and tasks.
-3. **Confirm.** Type the person's full name. Leave **Add to the suppression list** ticked unless the firm has a reason
-   to meet them again. With it ticked, no route can add them back later. Untick it, and they could come back through
-   the plugin or a vendor search.
+3. **Confirm.** Under **Their request**, give your own reference for it (for example `DSR-2026-014`, never their name)
+   and the day it arrived; where they asked from their privacy page, the day is already filled in. Both are optional.
+   Type the person's full name. Leave **Add to the suppression list** ticked unless the firm has a reason to meet them
+   again. With it ticked, no route can add them back later. Untick it, and they could come back through the plugin or a
+   vendor search.
 4. **Uncava deletes, in one step:**
    - the person and their profile, contacts, photo, tags, notes, documents, timeline, scorecards, interview plans,
      tasks, meetings, recordings and transcripts, emails and outreach runs, on every position in the workspace;
@@ -86,8 +94,15 @@ The request goes to the firm, because the firm is the controller. If it reaches 
    - their files are removed from storage within minutes, retried until the storage service agrees;
    - their Notetaker bots are called back and their recordings deleted at Recall, retried until Recall agrees (for up
      to Recall's own 7-day retention).
-6. **The record of it.** The audit log records that the person was erased, by whom and how much went, never their
-   name.
+6. **Send the confirmation.** Once deleted, the dialog offers the letter confirming it to them: **Download letter**
+   (a page to print or attach) or **Copy as text** (to paste into your reply). It says, in the firm's name, what was
+   deleted, what is kept and why (the suppression code, the audit record, backups ageing out), what Uncava cannot
+   reach, and who to write to with questions (the privacy contact in Settings → Candidate privacy). Nothing keeps the
+   letter: save or copy it before **Done**.
+7. **The record of it.** The audit log records that the person was erased, by whom and how much went, never their
+   name, with your reference and the day the request arrived. Settings → Security → Audit log → **Data requests**
+   shows it beside the person's own asks from their privacy page, their objections, restrictions and exports; its CSV
+   carries the same lines, so it is your record of requests answered.
 
 **It is not done while an email to the person is being sent.** The dialog says so; try again a minute later.
 
@@ -120,8 +135,10 @@ record stays readable and editable, but while it is restricted:
 Client-facing reads (the Companies grid, talent map, report and export) still show them. Whether they should is
 waiting on counsel.
 
-An **objection** to processing is a restriction with "also add to the suppression list" ticked, or an Admin's entry
-on the list with the reason Objected.
+An **objection** to processing is a restriction with "also add to the suppression list" ticked, the drawer's **Do not
+contact**, or an Admin's entry on the list with the reason Objected. Each marks the person do not contact and records
+the objection on their timeline and in the audit log. Do not contact cannot be cleared while an Objected entry holds
+them; once their email and profile have changed so that no entry matches them, only an Admin can clear it.
 
 ---
 
@@ -140,6 +157,9 @@ custom columns, scorecard and tasks, the team's notes (deleted ones too, until t
 both ways, meetings, call recordings' transcripts and suggested changes, and the timeline. It also gives the fixed
 answers the request is owed: why the data is held, who reads it, how long it is kept, the person's rights, and how
 each AI feature that touched their record works.
+
+Give your reference for the request and the day it arrived under **Their request**, as for an erasure; both go on the
+audit line.
 
 **Check it before sending.** Colleagues stay named where they wrote or did something. Notes, emails and call
 transcripts go as written and may mention other people: remove their details where the request does not need them.

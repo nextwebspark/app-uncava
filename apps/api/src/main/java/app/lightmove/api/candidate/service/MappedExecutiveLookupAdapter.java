@@ -1,12 +1,14 @@
 package app.lightmove.api.candidate.service;
 
+import app.lightmove.api.candidate.model.Candidate;
 import app.lightmove.api.candidate.model.PipelineCatalog;
 import app.lightmove.api.candidate.repository.CandidateRepository;
+import app.lightmove.api.candidate.repository.MappedExecutiveCount;
 import app.lightmove.api.candidate.repository.MovedCompanyCount;
 import app.lightmove.api.candidate.repository.SearchMatchedCandidate;
 import app.lightmove.api.core.security.rbac.ProjectAudience;
 import app.lightmove.api.core.text.model.SearchText;
-import app.lightmove.api.project.repository.ProjectRepository;
+import app.lightmove.api.project.service.ProjectLookup;
 import app.lightmove.api.triagecompany.constant.TriageCompanyStatus;
 import app.lightmove.api.triagecompany.service.MappedExecutiveLookup;
 import java.util.Collection;
@@ -32,7 +34,7 @@ import org.springframework.stereotype.Component;
 class MappedExecutiveLookupAdapter implements MappedExecutiveLookup {
 
     private final CandidateRepository candidates;
-    private final ProjectRepository projects;
+    private final ProjectLookup projects;
     private final CandidatePipelineCatalog pipeline;
 
     @Override
@@ -69,6 +71,26 @@ class MappedExecutiveLookupAdapter implements MappedExecutiveLookup {
     @Override
     public long executivesAt(UUID projectId, UUID triageCompanyId) {
         return candidates.countByProjectIdAndTriageCompanyId(projectId, triageCompanyId);
+    }
+
+    @Override
+    public Map<UUID, Long> executivesAtEach(UUID projectId, Collection<UUID> triageCompanyIds) {
+        return candidates.countByTriageCompany(projectId, triageCompanyIds).stream()
+                .collect(Collectors.toMap(MappedExecutiveCount::getTriageCompanyId, MappedExecutiveCount::getExecutives));
+    }
+
+    @Override
+    public List<UUID> executiveIdsAt(UUID projectId, UUID triageCompanyId) {
+        return candidates.findByProjectIdAndTriageCompanyIdIn(projectId, List.of(triageCompanyId)).stream()
+                .map(Candidate::getId)
+                .toList();
+    }
+
+    @Override
+    public List<UUID> executiveIdsStillAt(UUID projectId, UUID triageCompanyId, TriageCompanyStatus stage) {
+        return candidates.findByProjectIdAndTriageCompanyIdAndTriageStatus(projectId, triageCompanyId, stage).stream()
+                .map(Candidate::getId)
+                .toList();
     }
 
     @Override

@@ -35,6 +35,7 @@ import { OAuthConsentPage } from "../features/oauth/pages/OAuthConsentPage";
 import { MAILBOX_CALLBACK_PATH } from "../features/outreach/lib/mailboxPopup";
 import BookingPage from "../features/outreach/pages/BookingPage";
 import PrivacyLinkPage from "../features/privacy/pages/PrivacyLinkPage";
+import HostedPrivacyNoticePage from "../features/privacy/pages/HostedPrivacyNoticePage";
 import { MailboxCallbackPage } from "../features/outreach/pages/MailboxCallbackPage";
 import { OutreachPage } from "../features/outreach/pages/OutreachPage";
 import { SequenceEditorPage } from "../features/outreach/pages/SequenceEditorPage";
@@ -54,6 +55,9 @@ import { SettingsNotificationsPage } from "../features/settings/pages/SettingsNo
 import { SettingsTaskPresetsPage } from "../features/settings/pages/SettingsTaskPresetsPage";
 import { PipelineStagesPage } from "../features/settings/pages/PipelineStagesPage";
 import { SettingsIntegrationsPage } from "../features/settings/pages/SettingsIntegrationsPage";
+import { ReportTemplateReviewPage } from "../features/confidentialreports/pages/ReportTemplateReviewPage";
+import { ReportTemplatesPage } from "../features/confidentialreports/pages/ReportTemplatesPage";
+import { StandardBrandingPage } from "../features/confidentialreports/pages/StandardBrandingPage";
 import { SettingsWebhooksPage } from "../features/webhooks/pages/SettingsWebhooksPage";
 import { SettingsDataRetentionPage } from "../features/settings/pages/SettingsDataRetentionPage";
 import { SettingsMeetingsPage } from "../features/settings/pages/SettingsMeetingsPage";
@@ -100,6 +104,8 @@ export function AppRoutes() {
       {/* Public and unguarded: an executive opens their consultant's booking link from an email. */}
       <Route path="/book/:slug" element={<BookingPage />} />
       <Route path="/privacy/:token" element={<PrivacyLinkPage />} />
+      {/* Public: a firm's standard privacy notice, linked from every email it sends. */}
+      <Route path="/privacy-notice/:key" element={<HostedPrivacyNoticePage />} />
       {/* Where an AI app's authorize request lands. Unguarded: it shows the authorization server's error to anyone,
           and sends a signed-out visitor to sign in with the request as the return-to. */}
       <Route path="/oauth/consent" element={<OAuthConsentPage />} />
@@ -217,6 +223,9 @@ export function AppRoutes() {
           <Route path="/settings/integrations" element={<SettingsIntegrationsPage />} />
           <Route path="/settings/webhooks" element={<SettingsWebhooksPage />} />
           <Route path="/settings/data" element={<SettingsDataRetentionPage />} />
+          <Route path="/settings/report-templates" element={<ReportTemplatesPage />} />
+          <Route path="/settings/report-templates/standard" element={<StandardBrandingPage />} />
+          <Route path="/settings/report-templates/:templateId" element={<ReportTemplateReviewPage />} />
           <Route path="/settings/templates" element={<TemplateListPage scope="workspace" />} />
           <Route path="/settings/templates/new" element={<TemplateEditorPage scope="workspace" />} />
           <Route path="/settings/templates/:code" element={<TemplateEditorPage scope="workspace" />} />

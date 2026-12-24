@@ -17,6 +17,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class SuppressionGate {
 
     private final SuppressionEntries entries;
@@ -79,6 +81,25 @@ public class SuppressionGate {
                 .anyMatch(entry -> entry.getReason() == SuppressionReason.OBJECTED);
     }
 
+    /** Per person, the ids of the objection entries holding their profile or any address — one query for any number. */
+    @Transactional(readOnly = true)
+    public Map<UUID, Set<UUID>> objectionEntriesOf(UUID workspaceId, Collection<Person> people) {
+        Map<SuppressionKey, Set<UUID>> peopleByKey = new HashMap<>();
+        for (Person person : people) {
+            for (SuppressionKey key : keysOf(person)) {
+                peopleByKey.computeIfAbsent(key, held -> new HashSet<>()).add(person.getId());
+            }
+        }
+        Map<UUID, Set<UUID>> held = new HashMap<>();
+        entries.entriesFor(workspaceId, peopleByKey.keySet()).forEach((key, entry) -> {
+            if (entry.getReason() == SuppressionReason.OBJECTED) {
+                peopleByKey.get(key).forEach(personId ->
+                        held.computeIfAbsent(personId, none -> new HashSet<>()).add(entry.getId()));
+            }
+        });
+        return held;
+    }
+
     private static Set<SuppressionKey> keysOf(Person person) {
         Set<SuppressionKey> keys = new HashSet<>();
         SuppressionKey profile = SuppressionKey.ofProfileUrlOrNull(person.getLinkedinUrl());
@@ -92,6 +113,29 @@ public class SuppressionGate {
             }
         }
         return keys;
+    }
+
+    /** Which of these addresses the list holds, as they were given — one query for any number. */
+    @Transactional(readOnly = true)
+    public Set<String> suppressedEmailsOf(UUID workspaceId, Collection<String> emails) {
+        Map<SuppressionKey, Set<String>> spellingsByKey = new HashMap<>();
+        for (String email : emails) {
+            SuppressionKey key = SuppressionKey.ofEmailOrNull(email);
+            if (key != null) {
+                spellingsByKey.computeIfAbsent(key, held -> new HashSet<>()).add(email);
+            }
+        }
+        Set<String> suppressed = new HashSet<>();
+        entries.entriesFor(workspaceId, spellingsByKey.keySet()).keySet()
+                .forEach(key -> suppressed.addAll(spellingsByKey.get(key)));
+        return suppressed;
+    }
+
+    /** Whether the list holds the member profile this address names; false for one naming none. */
+    @Transactional(readOnly = true)
+    public boolean holdsProfile(UUID workspaceId, String linkedinUrl) {
+        SuppressionKey profile = SuppressionKey.ofProfileUrlOrNull(linkedinUrl);
+        return profile != null && !entries.entriesFor(workspaceId, List.of(profile)).isEmpty();
     }
 
     /** Which of these profile slugs the list holds, in every spelling they were given — one query for a page. */

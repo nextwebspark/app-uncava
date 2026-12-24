@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Limit;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,6 +46,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @RequiredArgsConstructor
+@NamedInterface(name = "api", propagate = false)
 public class PersonTimelineService {
 
     public static final int DEFAULT_PAGE_SIZE = 20;
@@ -58,7 +60,7 @@ public class PersonTimelineService {
             "text", "dueAt", "cleared", "visible", "taskId", "title", "taskKind", "assignee", "previousAssignee",
             "rule", "sequenceId", "sequence", "step", "reason", "startsAt", "viaLink", "manual", "withCompany",
             "fields", "call", "callAt", "recordingId", "reverted", "scope", "previousStartsAt", "messageId",
-            "automation", "outcome", "fromReason");
+            "automation", "outcome", "fromReason", "choice");
     /**
      * Changes to the person rather than to a position's work, read on every position they are on: a position's
      * drawer reads what it shows (the profile, the contacts, the documents), so who changed it is that position's
@@ -75,8 +77,8 @@ public class PersonTimelineService {
             PersonActivityKind.DOCUMENT_REMOVED, PersonActivityKind.DOCUMENT_VERSION_REMOVED);
     /**
      * What the Candidates page's drawer shows across every position: the person-level changes, and each position's
-     * milestones (added, removed, its stage and status). A position's notes, emails, meetings and tasks stay in that
-     * position's own drawer.
+     * milestones (added, removed, its stage and status), and every consent asked and answered. A position's notes,
+     * emails, meetings and tasks stay in that position's own drawer.
      */
     static final Set<PersonActivityKind> PERSON_WIDE_KINDS = personWideKinds();
     private static final Set<PersonActivityKind> NOTE_KINDS = TimelineGroup.NOTES.kinds();
@@ -304,7 +306,9 @@ public class PersonTimelineService {
     private static Set<PersonActivityKind> personWideKinds() {
         Set<PersonActivityKind> kinds = EnumSet.copyOf(PERSON_LEVEL_KINDS);
         kinds.addAll(EnumSet.of(PersonActivityKind.ADDED_TO_POOL, PersonActivityKind.MAPPED, PersonActivityKind.UNMAPPED,
-                PersonActivityKind.STATUS_CHANGED, PersonActivityKind.TRIAGE_STATUS_CHANGED));
+                PersonActivityKind.STATUS_CHANGED, PersonActivityKind.TRIAGE_STATUS_CHANGED,
+                PersonActivityKind.CONSENT_REQUESTED, PersonActivityKind.CONSENT_REQUEST_FAILED,
+                PersonActivityKind.CONSENT_ANSWERED, PersonActivityKind.CONSENT_EXPIRED));
         return kinds;
     }
 

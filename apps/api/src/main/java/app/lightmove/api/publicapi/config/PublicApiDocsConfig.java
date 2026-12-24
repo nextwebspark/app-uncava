@@ -148,17 +148,18 @@ public class PublicApiDocsConfig implements WebMvcConfigurer {
 
                 | Scope | Reads |
                 |---|---|
-                | `projects:read` | Positions: title, client, stage, type, dates and counts |
-                | `companies:read` | Each position's companies, a stage at a time |
+                | `projects:read` | Positions: title, brief, client, stage, type, dates and counts |
+                | `companies:read` | Each position's companies, a stage at a time, and those to leave out |
                 | `candidates:read` | Each position's executives: profile, company and status |
                 | `candidates.contacts:read` | Fills an executive's `contacts`; null without it |
-                | `candidates.compensation:read` | Fills an executive's `compensation`; null without it |
+                | `candidates.compensation:read` | Fills an executive's `compensation`, and a \
+                brief's; null without it |
                 | `candidates.demographics:read` | Fills an executive's `localNational`, `nationality` and `gender`; \
                 null without it |
 
                 An executive's seniority, local-national status, nationality, gender and years of experience are \
                 null until a person has recorded or confirmed them; `nationality` is citizenship, an ISO 3166-1 \
-                alpha-2 code. Notes and AI assessments are never sent.
+                alpha-2 code. AI assessments, and a brief's internal notes, are never sent.
 
                 ## Paging
                 List routes take `page` (from 0) and `size` (default %d, at most %d) and answer \

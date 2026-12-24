@@ -1,6 +1,6 @@
 package app.lightmove.api.triagecompany.constant;
 
-import app.lightmove.api.common.constant.ApiValueEnum;
+import app.lightmove.api.core.constant.ApiValueEnum;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
@@ -22,6 +22,11 @@ public enum TriageCompanyStatus implements ApiValueEnum {
 
     public static TriageCompanyStatus fromValue(String value) {
         return ApiValueEnum.fromValue(TriageCompanyStatus.class, value);
+    }
+
+    /** A 400 for a token no stage spells, absent included. */
+    public static TriageCompanyStatus require(String token) {
+        return ApiValueEnum.require(TriageCompanyStatus.class, token, "status");
     }
 
     public static TriageCompanyStatus parseOrInUniverse(String token) {

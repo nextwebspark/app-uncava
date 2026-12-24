@@ -1,5 +1,6 @@
 package app.lightmove.api.assistant.service;
 
+import app.lightmove.api.assistant.constant.AnswerOutcome;
 import app.lightmove.api.assistant.model.AssistantRoundFailed;
 import app.lightmove.api.assistant.model.AssistantTurn;
 import app.lightmove.api.assistant.tool.AssistantToolContext;
@@ -8,6 +9,7 @@ import app.lightmove.api.assistant.tool.ProposalTools;
 import app.lightmove.api.assistant.tool.TurnRecorder;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
+import app.lightmove.api.universe.service.HiringSideResolver;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -47,21 +49,25 @@ public class AssistantAgent {
             answer = model.ask(systemParams, toolset.forAsk(context.recorder()), history, question, context);
         } catch (AssistantRoundFailed failed) {
             log.warn("Assistant model call failed after {} tool steps", context.recorder().steps().size(), failed);
-            return whatWasFoundBeforeItFailed(context);
+            context.recorder().endedAs(failed.isPastDeadline() ? AnswerOutcome.DEADLINE : AnswerOutcome.FAILED);
+            return whatWasFoundBeforeItFailed(context, failed.isPastDeadline());
         } catch (RuntimeException failed) {
             log.warn("Assistant model call failed", failed);
             throw ApiException.of(ErrorCode.ASSISTANT_UNAVAILABLE);
         }
         if (context.recorder().askedQuestions()) {
+            context.recorder().endedAs(AnswerOutcome.ASKED);
             return ASKED_LEAD_IN;
         }
         proposalTools.proposeWhatWasFound(context);
+        context.recorder().endedAs(AnswerOutcome.ANSWERED);
         return answer;
     }
 
-    private String whatWasFoundBeforeItFailed(AssistantToolContext context) {
+    private String whatWasFoundBeforeItFailed(AssistantToolContext context, boolean pastDeadline) {
         TurnRecorder recorder = context.recorder();
         if (recorder.askedQuestions()) {
+            recorder.endedAs(AnswerOutcome.ASKED);
             return ASKED_LEAD_IN;
         }
         try {
@@ -73,12 +79,13 @@ public class AssistantAgent {
         if (recorder.proposal() == null || recorder.proposal().companies().isEmpty()) {
             throw ApiException.of(ErrorCode.ASSISTANT_UNAVAILABLE);
         }
+        recorder.endedAs(pastDeadline ? AnswerOutcome.DEADLINE : AnswerOutcome.STOPPED);
         return STOPPED_EARLY_LEAD_IN;
     }
 
     private Map<String, Object> systemParams(AssistantToolContext context) {
         return Map.of(
                 "hiring", HiringContext.render(hiringSides.resolve(context.workspaceId(), context.projectId())),
-                "brief", BriefContext.render(mandateTools.briefOf(context.workspaceId(), context.projectId())));
+                "brief", BriefContext.render(mandateTools.briefOf(context)));
     }
 }

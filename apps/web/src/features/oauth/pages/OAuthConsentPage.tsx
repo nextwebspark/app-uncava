@@ -18,14 +18,19 @@ import { ScopeChoices } from "../components/ScopeChoices";
 import { WorkspacePicker } from "../components/WorkspacePicker";
 import { returnToClient } from "../lib/clientRedirect";
 import {
-  CONSENT_SCOPES,
+  asksForChanges,
   clientSubtitle,
   consentOutcomeOf,
+  grantedScopes,
   initialScopes,
+  offeredRows,
   readClientRequest,
+  toggleChange,
+  toggleRead,
   type ClientRequest,
   type ConsentOutcome,
 } from "../lib/consentRequest";
+import { connectAppWording } from "../wording";
 
 type AuthorizeRequest = Extract<ClientRequest, { kind: "request" }>;
 
@@ -150,15 +155,16 @@ function ConsentAsk({
   );
   const [pressed, setPressed] = useState<"allow" | "deny" | null>(null);
   const workspace = eligible.find((candidate) => candidate.id === workspaceId) ?? eligible[0];
-
-  const toggle = (scope: ApiKeyScope) =>
-    setTicked((current) => (current.includes(scope) ? current.filter((each) => each !== scope) : [...current, scope]));
+  const requested = context.requestedScopes;
+  const asksChanges = asksForChanges(requested);
+  const showChanges = asksChanges && workspace.changesAllowed;
+  const toBeGranted = grantedScopes(ticked, requested, workspace.changesAllowed);
+  const grantsChanges = toBeGranted.some((scope) => scope.endsWith(":write"));
 
   const answer = async (choice: "allow" | "deny") => {
     if (pressed) return;
     setPressed(choice);
-    const granted =
-      choice === "allow" ? CONSENT_SCOPES.map(({ scope }) => scope).filter((each) => ticked.includes(each)) : [];
+    const granted = choice === "allow" ? toBeGranted : [];
     try {
       const stored = await storeAuthorizationRequest(clientRequest.params, workspace.id);
       const { redirectUri } =
@@ -176,7 +182,7 @@ function ConsentAsk({
         <ClientMark client={context} />
         <div className="min-w-0">
           <h1 className="text-[17px] font-semibold leading-[1.35] text-u-text">
-            {context.clientName} wants to read your Uncava data
+            {context.clientName} wants to read{asksChanges && " and change"} your Uncava data
           </h1>
           <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[12px] text-u-text3">
             <span>{clientSubtitle(context)}</span>
@@ -225,17 +231,41 @@ function ConsentAsk({
 
       <div className="mt-[18px]">
         <span className="type-micro-label mb-1.5 block font-mono text-u-text3">Workspace</span>
-        <WorkspacePicker workspaces={eligible} value={workspace.id} onChange={setWorkspaceId} />
+        <WorkspacePicker
+          workspaces={eligible}
+          value={workspace.id}
+          showChanges={asksChanges}
+          onChange={setWorkspaceId}
+        />
       </div>
 
       <div className="mt-[18px]">
-        <span className="type-micro-label mb-1.5 block font-mono text-u-text3">What it can read</span>
-        <ScopeChoices requested={context.requestedScopes} ticked={ticked} onToggle={toggle} />
+        <ScopeChoices
+          label={showChanges ? "What it can read and change" : "What it can read"}
+          rows={offeredRows(requested)}
+          requested={requested}
+          ticked={ticked}
+          showChanges={showChanges}
+          onToggleRead={(row) => setTicked((current) => toggleRead(current, row))}
+          onToggleChange={(row) => setTicked((current) => toggleChange(current, row))}
+        />
+        {asksChanges && !workspace.changesAllowed && (
+          <div
+            role="note"
+            className="mt-2 rounded-lg border border-dashed border-u-border-strong px-3 py-2.5 font-mono text-meta text-u-text3"
+          >
+            {connectAppWording.text("oAuthConsentPage.alsoAskedToMakeChanges", {
+              clientName: context.clientName,
+              workspaceName: workspace.name,
+            })}
+          </div>
+        )}
       </div>
 
       <div className="mt-3.5 rounded-lg border border-u-border bg-u-raised px-3 py-2.5 font-mono text-[11.5px] leading-[1.55] text-u-text3">
-        Read-only: it can't add, change or delete anything. It reaches only the positions you can open today, and loses
-        them when you do. Disconnect it any time in Settings → Connected AI apps.
+        {connectAppWording.text(
+          grantsChanges ? "oAuthConsentPage.itChangesOnlyWhatYou" : "oAuthConsentPage.readOnlyItCantAdd",
+        )}
       </div>
 
       <div className="mt-5 flex gap-2">
@@ -251,14 +281,16 @@ function ConsentAsk({
         <Button
           className="flex-1"
           loading={pressed === "allow"}
-          disabled={pressed !== null || ticked.length === 0}
+          disabled={pressed !== null || toBeGranted.length === 0}
           onClick={() => void answer("allow")}
         >
           Allow
         </Button>
       </div>
       <p className="mt-3 text-center font-mono text-[11.5px] text-u-text3">
-        Either way you go back to {context.redirectHost}.
+        {connectAppWording.text("oAuthConsentPage.eitherWayYouGoBack", {
+          redirectHost: context.redirectHost,
+        })}
       </p>
     </>
   );

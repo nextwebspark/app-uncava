@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The platform console (docs/platform-console.md) end to end, with both rollout switches on as application-e2e.yml
 # sets them: a super admin is asked for two-factor before anything opens and for a fresh code before a high-impact
-# act, then changes and resets a variable, saves a prompt version, puts it live and rolls it back; and a workspace
+# act, then changes and resets a variable, saves a prompt version, puts it live and rolls it back, approves a wording
+# edit a second super admin wrote, which the screens' public bundle then serves, and rolls it back; and a workspace
 # admin, a member and a client are told 404 on every platform route, a bad body included. Try it and eval runs
 # call the model, which this stack does not have; @IntegrationTest covers them.
 #
@@ -51,15 +52,30 @@ mutate() {
     -b "$(jar super)" -c "$(jar super)" -H "$(csrf_header super)"
 }
 
+# as_writer METHOD PATH JSON: the same as the second super admin, who writes the wording the first approves
+as_writer() {
+  http "$1" "$2" -H 'Content-Type: application/json' -d "$3" -H "$WRITER" \
+    -b "$(jar writer)" -c "$(jar writer)" -H "$(csrf_header writer)"
+}
+
+# approval NOTE KEY: approves KEY's draft as the super admin reads it now
+approval() {
+  get /platform/wording/entries -H "$SUPER"
+  printf '%s' "$LAST_BODY" | jq -c --arg n "$1" --arg k "$2" \
+    '{note:$n, drafts:[.entries[] | select(.key == $k) | {key, updatedAt:.draft.updatedAt}]}'
+}
+
 # --- the cast -------------------------------------------------------------------
 
 SUPER_EMAIL=$(new_email platsuper)
+WRITER_EMAIL=$(new_email platwriter)
 UNENROLLED_EMAIL=$(new_email platnew)
 ADMIN_EMAIL=$(new_email platadmin)
 MEMBER_EMAIL=$(new_email platmember)
 CLIENT_EMAIL=$(new_email platclient)
 
-for founder in "$SUPER_EMAIL:Noor Rahman:Platform Staff" "$UNENROLLED_EMAIL:Dana Aboud:Platform Newcomer" \
+for founder in "$SUPER_EMAIL:Noor Rahman:Platform Staff" "$WRITER_EMAIL:Omar Nasser:Platform Editors" \
+               "$UNENROLLED_EMAIL:Dana Aboud:Platform Newcomer" \
                "$ADMIN_EMAIL:Yara Haddad:Ordinary Firm"; do
   IFS=: read -r address name firm <<<"$founder"
   token=$(signup_verified "$address" "$name")
@@ -67,10 +83,12 @@ for founder in "$SUPER_EMAIL:Noor Rahman:Platform Staff" "$UNENROLLED_EMAIL:Dana
     -H "$(auth_header "$token")" >/dev/null
 done
 grant_super_admin "$SUPER_EMAIL"
+grant_super_admin "$WRITER_EMAIL"
 grant_super_admin "$UNENROLLED_EMAIL"
 
 # A token minted before the workspace existed carries no wsId, so each signs in again.
 SUPER="$(auth_header "$(login_as "$SUPER_EMAIL" super)")"
+WRITER="$(auth_header "$(login_as "$WRITER_EMAIL" writer)")"
 UNENROLLED="$(auth_header "$(login_as "$UNENROLLED_EMAIL")")"
 ADMIN="$(auth_header "$(login_as "$ADMIN_EMAIL")")"
 
@@ -177,6 +195,78 @@ check 22.3i "the two moves are audited, never the prompt's text" "2 0" \
 get /platform/prompts/recruiter-shortlist -H "$SUPER"
 check_status 22.3j "the removed shortlist verdict has no page (#1470)" 404
 
+# --- wording ---------------------------------------------------------------------
+section "22.5  a wording edit is drafted, approved by a second super admin, published to every screen and rolled back"
+
+http POST /auth/mfa/setup -H "$WRITER" -b "$(jar writer)" -c "$(jar writer)" -H "$(csrf_header writer)"
+WRITER_SECRET=$(json '.secret')
+as_writer POST /auth/mfa/enable "$(jq -nc --arg p "$PASSWORD" --arg c "$(fresh_code "$WRITER_EMAIL" "$WRITER_SECRET")" \
+  '{currentPassword:$p, code:$c}')"
+
+TEXT=errors.PROMPT_ALREADY_LIVE
+REWORDED="That version already serves."
+await_served() { # await_served EXPECTED: the publishing instance drops its copy on the notification, within a second
+  local got=""
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    get /wording
+    got=$(printf '%s' "$LAST_BODY" | jq -r --arg k "$TEXT" '.texts[$k] // ""')
+    [ "$got" = "$1" ] && break
+    sleep 1
+  done
+  printf '%s' "$got"
+}
+
+get /platform/wording/entries -H "$SUPER"
+check 22.5a "every catalogued text is listed, the error messages among them" "true" \
+  "$(printf '%s' "$LAST_BODY" | jq -r --arg k "$TEXT" '[.entries[] | select(.key == $k)] | length == 1')"
+LIVE=$(json '.liveVersion')
+
+mutate PUT "/platform/wording/drafts/$TEXT" '{"text":"Nylas already serves it.","note":"e2e"}'
+check_code 22.5b "a never-on-screen word is refused" 400 WORDING_FORBIDDEN_WORD
+mutate PUT "/platform/wording/drafts/$TEXT" "$(jq -nc --arg t "$REWORDED" '{text:$t, note:"e2e: shorter"}')"
+check_status 22.5c "a draft is saved" 200
+check 22.5d "and no screen is given it yet" "" "$(await_served "")"
+
+mutate POST /platform/wording/releases "$(approval "e2e: reworded" "$TEXT")"
+check_code 22.5l "whoever wrote it cannot approve it" 403 WORDING_NEEDS_ANOTHER_APPROVER
+READ_EARLIER=$(approval "e2e: reworded" "$TEXT")
+as_writer PUT "/platform/wording/drafts/$TEXT" "$(jq -nc --arg t "$REWORDED" '{text:$t, note:"e2e: the same, theirs"}')"
+check_status 22.5m "a second super admin saves it as theirs" 200
+mutate POST /platform/wording/releases "$READ_EARLIER"
+check_code 22.5n "an approval of what was read before that save is refused" 409 WORDING_DRAFTS_MOVED_ON
+mutate POST /platform/wording/releases "$(approval "e2e: reworded" "$TEXT")"
+check_status 22.5e "the first approves it, which publishes it as the next release" 201
+check 22.5o "and the release names who wrote it and who approved it" "Omar Nasser Noor Rahman" \
+  "$(json '.changes[0].writtenBy + " " + .publishedBy')"
+PUBLISHED=$(json '.version')
+check 22.5f "and every screen is given the new text, with no one signed in" "$REWORDED" "$(await_served "$REWORDED")"
+get /wording
+TAG=$(header etag)
+get /wording -H "If-None-Match: $TAG"
+check_status 22.5g "an unchanged copy is answered 304" 304
+
+mutate PUT /platform/wording/live "$(jq -nc --argjson v "$LIVE" '{version:$v, reason:"e2e: rolled back"}')"
+check_status 22.5h "the earlier release is put back" 200
+check 22.5i "and the shipped text serves again" "" "$(await_served "")"
+check 22.5j "the publish and the roll back are audited, never the text" "2 0" \
+  "$(sql "SELECT count(*) || ' ' || count(*) FILTER (WHERE metadata::text LIKE '%already serves%')
+          FROM app_lm_audit_event WHERE event_type IN ('WORDING_PUBLISHED', 'WORDING_ROLLED_BACK')
+            AND actor_user_id = (SELECT id FROM app_lm_user WHERE email = '$SUPER_EMAIL')")"
+check 22.5k "the release published is kept, for putting live again" "true" \
+  "$(get "/platform/wording/releases/$PUBLISHED" -H "$SUPER"; json '.live == false')"
+
+# --- a reworded screen, for the browser ---------------------------------------------
+section "22.6  a reworded screen text is published for spa/platform.mjs to read in a browser"
+
+SCREEN_TEXT=settings.settingsSecurityPage.passwordTwoFactorAuthenticationAnd
+# Stamped, so a second run on a kept stack drafts a text that differs from the one the first run left live.
+SCREEN_WORDING="Your password, two-factor sign-in and the sessions you have open ($(date +%s))"
+as_writer PUT "/platform/wording/drafts/$SCREEN_TEXT" "$(jq -nc --arg t "$SCREEN_WORDING" '{text:$t, note:"e2e"}')"
+check_status 22.6a "the Security page's line is drafted" 200
+mutate POST /platform/wording/releases "$(approval "e2e: the Security page reads in full" "$SCREEN_TEXT")"
+check_status 22.6b "and approved, left live for the browser run" 201
+printf 'PLATFORM_REWORDED_TEXT=%q\n' "$SCREEN_WORDING" >> "$RUN_DIR/platform.env"
+
 # --- everyone else --------------------------------------------------------------
 section "22.4  a workspace admin, a member and a client are told none of it exists"
 
@@ -185,6 +275,7 @@ section "22.4  a workspace admin, a member and a client are told none of it exis
 # mappings and tries every method on each; a list kept here would drift from them.
 ROUTES="
 GET /platform/prompts
+GET /platform/wording/entries
 PUT /platform/settings/$KEY
 POST /platform/workspaces/$(new_uuid)/credit-grants
 DELETE /platform/settings

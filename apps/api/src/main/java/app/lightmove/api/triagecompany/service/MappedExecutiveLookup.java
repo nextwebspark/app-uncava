@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.modulith.NamedInterface;
 
 /**
  * The seam {@code triagecompany} reads executive facts through; {@code candidate} implements it, so
@@ -17,6 +18,7 @@ import org.springframework.data.domain.Pageable;
  * data lives on the other side. Every read names its audience: an executive hidden from the client
  * neither matches a filter nor moves a sort for a client seat.
  */
+@NamedInterface(name = "api", propagate = false)
 public interface MappedExecutiveLookup {
 
     /** Case-insensitive substring match among the people listed at {@code stage}. Never asked with a blank name. */
@@ -43,6 +45,15 @@ public interface MappedExecutiveLookup {
 
     /** Everyone mapped at the company, on every stage and whoever reads it. */
     long executivesAt(UUID projectId, UUID triageCompanyId);
+
+    /** Each company's {@link #executivesAt}, in one read; a company nobody is mapped at is absent. */
+    Map<UUID, Long> executivesAtEach(UUID projectId, Collection<UUID> triageCompanyIds);
+
+    /** Everyone mapped at the company, on every stage: whom a decline carries. */
+    List<UUID> executiveIdsAt(UUID projectId, UUID triageCompanyId);
+
+    /** Everyone still listed at {@code stage}: whom any other move carries, so someone moved on their own stays. */
+    List<UUID> executiveIdsStillAt(UUID projectId, UUID triageCompanyId, TriageCompanyStatus stage);
 
     /** How many such companies each stage lists, in one read; a stage with none is absent. */
     Map<TriageCompanyStatus, Long> companyCountsWithExecutivesMoved(UUID projectId, ProjectAudience audience);

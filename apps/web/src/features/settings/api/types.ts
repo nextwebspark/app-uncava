@@ -81,6 +81,8 @@ export type ApiKeyScope =
   | "documents:write"
   | "notes:write"
   | "people:write"
+  | "meetings:read"
+  | "meetings:write"
   | "mcp:use";
 
 /** Never the secret: `tokenHint` is its first and last characters, which cannot be used. */
@@ -143,6 +145,7 @@ export type AuditLogGroup =
   | "signIn"
   | "membersAndAccess"
   | "exportsAndDownloads"
+  | "dataRequests"
   | "settings"
   | "apiKeysAndAiApps"
   | "outreach";

@@ -100,6 +100,16 @@ export class ApiRequestError extends Error {
 }
 
 /**
+ * A refusal (a 400, a 403, a 404, a 409 over a stale version) is answered the same again; only a failure of the trip —
+ * the network, a 5xx, a timeout, a rate limit — is worth asking again unchanged.
+ */
+export function isFailedTrip(error: unknown): boolean {
+  if (!(error instanceof ApiRequestError)) return true;
+  const status = error.problem.status;
+  return status >= 500 || status === 408 || status === 429;
+}
+
+/**
  * The single in-flight refresh: concurrent refreshes would replay a rotated token, which the server
  * reads as theft and revokes the whole session.
  */
@@ -349,6 +359,23 @@ async function sendWithAuth(path: string, options: RequestOptions): Promise<Resp
   }
 
   return response;
+}
+
+export interface RevalidatedAnswer<T> {
+  notModified: boolean;
+  tag: string | null;
+  body: T | null;
+}
+
+/**
+ * A public read the browser holds a copy of: sent with no token and `If-None-Match`, so an unchanged answer is a
+ * 304 with no body. A refusal throws, and the caller keeps the copy it has.
+ */
+export async function requestRevalidated<T>(path: string, tag: string | null, signal?: AbortSignal): Promise<RevalidatedAnswer<T>> {
+  const response = await fetch(`${API}${path}`, { headers: tag ? { "If-None-Match": tag } : {}, credentials: "omit", signal });
+  if (response.status === 304) return { notModified: true, tag, body: null };
+  if (!response.ok) throw new ApiRequestError(await problemFrom(response));
+  return { notModified: false, tag: response.headers.get("ETag"), body: (await response.json()) as T };
 }
 
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {

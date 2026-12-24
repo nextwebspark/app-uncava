@@ -1,38 +1,41 @@
 package app.lightmove.api.strategy.service;
 
-import app.lightmove.api.common.constant.ApiValueEnum;
 import app.lightmove.api.common.location.service.Countries;
 import app.lightmove.api.core.audit.constant.ProjectEventType;
 import app.lightmove.api.core.audit.service.AuditService;
 import app.lightmove.api.core.config.CompanyListSettings;
 import app.lightmove.api.core.config.CompanySearchSettings;
 import app.lightmove.api.core.config.LightMoveProperties;
+import app.lightmove.api.core.constant.ApiValueEnum;
+import app.lightmove.api.core.constant.SortDirection;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
-import app.lightmove.api.project.repository.ProjectRepository;
-import app.lightmove.api.strategy.constant.CompanySortField;
-import app.lightmove.api.strategy.constant.EmployeeBand;
-import app.lightmove.api.strategy.constant.RevenueBand;
-import app.lightmove.api.strategy.constant.SortDirection;
+import app.lightmove.api.core.security.rbac.ProjectAction;
+import app.lightmove.api.project.service.ProjectAccess;
+import app.lightmove.api.project.service.ProjectLookup;
 import app.lightmove.api.strategy.dto.CompanyRefDto;
-import app.lightmove.api.strategy.dto.CompanyResultDto;
 import app.lightmove.api.strategy.dto.NumericRangeDto;
 import app.lightmove.api.strategy.dto.PeopleFilterDto;
-import app.lightmove.api.strategy.dto.PutPeopleFilterRequest;
 import app.lightmove.api.strategy.dto.PutOffLimitsRequest;
+import app.lightmove.api.strategy.dto.PutPeopleFilterRequest;
 import app.lightmove.api.strategy.dto.PutStrategyFilterRequest;
 import app.lightmove.api.strategy.dto.StrategyCompaniesResponse;
 import app.lightmove.api.strategy.dto.StrategyFilterDto;
 import app.lightmove.api.strategy.dto.StrategyResponse;
-import app.lightmove.api.strategy.model.CompanyExclusion;
-import app.lightmove.api.strategy.model.CompanyRow;
-import app.lightmove.api.strategy.model.CompanyScope;
-import app.lightmove.api.strategy.model.NumericRange;
 import app.lightmove.api.strategy.model.PeopleFilter;
 import app.lightmove.api.strategy.model.Strategy;
 import app.lightmove.api.strategy.model.StrategyCompanyRef;
 import app.lightmove.api.strategy.model.StrategyFilter;
 import app.lightmove.api.strategy.repository.StrategyRepository;
+import app.lightmove.api.companyuniverse.constant.CompanySortField;
+import app.lightmove.api.companyuniverse.constant.EmployeeBand;
+import app.lightmove.api.companyuniverse.constant.RevenueBand;
+import app.lightmove.api.companyuniverse.dto.CompanyResultDto;
+import app.lightmove.api.companyuniverse.model.CompanyExclusion;
+import app.lightmove.api.companyuniverse.model.CompanyRow;
+import app.lightmove.api.companyuniverse.model.CompanyScope;
+import app.lightmove.api.companyuniverse.model.NumericRange;
+import app.lightmove.api.companyuniverse.service.ApolloCompanyQueryService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,6 +45,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,13 +55,14 @@ import org.springframework.transaction.annotation.Transactional;
  * caller supplies only the name filter, page and an allowlisted sort.
  */
 @Service
+@NamedInterface(name = "api", propagate = false)
 public class StrategyService {
 
     private static final CompanySortField DEFAULT_SORT = CompanySortField.EMPLOYEES;
     private static final SortDirection DEFAULT_DIRECTION = SortDirection.DESC;
 
     private final StrategyRepository strategies;
-    private final ProjectRepository projects;
+    private final ProjectLookup projects;
     private final StrategySearchService searches;
     private final AuditService audit;
     private final ApolloCompanyQueryService companies;
@@ -65,11 +70,14 @@ public class StrategyService {
     private final PeopleFilterReader peopleFilters;
     private final CompanyListSettings listConfig;
     private final CompanySearchSettings searchConfig;
+    private final ProjectAccess projectAccess;
+    private final boolean assistantSwitchedOn;
 
-    public StrategyService(StrategyRepository strategies, ProjectRepository projects,
+    public StrategyService(StrategyRepository strategies, ProjectLookup projects,
                            StrategySearchService searches, AuditService audit,
                            ApolloCompanyQueryService companies, TriagedCompanyLookup triagedLookup,
-                           PeopleFilterReader peopleFilters, LightMoveProperties properties) {
+                           PeopleFilterReader peopleFilters, ProjectAccess projectAccess,
+                           LightMoveProperties properties) {
         this.strategies = strategies;
         this.projects = projects;
         this.searches = searches;
@@ -77,8 +85,10 @@ public class StrategyService {
         this.companies = companies;
         this.triagedLookup = triagedLookup;
         this.peopleFilters = peopleFilters;
+        this.projectAccess = projectAccess;
         this.listConfig = properties.company().list();
         this.searchConfig = properties.company().search();
+        this.assistantSwitchedOn = properties.assistant().enabled();
     }
 
     /** Does not seed: the endpoint is WORK_VIEW, and a client's page load must not INSERT. */
@@ -115,6 +125,17 @@ public class StrategyService {
                 .detail("section", "peopleFilter")
                 .record();
         return toResponse(strategy, userId, workspaceId, projectId);
+    }
+
+    /** The companies ruled out of the mandate, as its off-limits list names them; empty where none was saved. */
+    @Transactional(readOnly = true)
+    public List<CompanyRefDto> offLimitsOf(UUID workspaceId, UUID projectId) {
+        projects.requireInWorkspace(projectId, workspaceId);
+        return strategies.findByProjectId(projectId)
+                .map(Strategy::getOffLimitsCompanies)
+                .orElseGet(List::of).stream()
+                .map(StrategyService::toDto)
+                .toList();
     }
 
     /** The stored people filter, empty for a mandate that never saved one; a search is asked from this alone. */
@@ -286,14 +307,19 @@ public class StrategyService {
         return dto == null ? null : new NumericRange(dto.min(), dto.max());
     }
 
-    /** The caller matters: the searches list hides other people's private ones. */
+    /**
+     * The caller matters: the searches list hides other people's private ones, and the assistant is offered only to
+     * someone who may ask it, which every assistant route gates {@code WORK_EXECUTE} — never a client seat.
+     */
     private StrategyResponse toResponse(Strategy strategy, UUID userId, UUID workspaceId,
                                         UUID projectId) {
         return new StrategyResponse(
                 StrategyFilterDto.of(strategy.getFilter()),
                 PeopleFilterDto.of(strategy.getPeopleFilter()),
                 strategy.getOffLimitsCompanies().stream().map(StrategyService::toDto).toList(),
-                searches.list(userId, workspaceId, projectId));
+                searches.list(userId, workspaceId, projectId),
+                assistantSwitchedOn
+                        && projectAccess.allows(userId, workspaceId, projectId, ProjectAction.WORK_EXECUTE));
     }
 
     private static CompanyRefDto toDto(StrategyCompanyRef ref) {

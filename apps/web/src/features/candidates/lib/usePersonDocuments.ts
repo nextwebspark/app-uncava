@@ -4,8 +4,10 @@ import { messageFor } from "../../../lib/errorCodes";
 import { saveBlob } from "../../../lib/saveBlob";
 import * as documentsApi from "../api/documentsApi";
 import type { DocumentScope } from "../api/documentsApi";
+import { isAnyAssessmentRead } from "../api/scorecardApi";
 import type { PersonDocument, PersonDocumentVersion, UpdatePersonDocumentPayload } from "../api/types";
 import { pdfFileNameOf } from "./documents";
+import { candidatesWording } from "../wording";
 
 /** A person's documents through one door, and every change to them; each change also adds a timeline line. */
 export function usePersonDocuments(scope: DocumentScope, enabled = true) {
@@ -20,6 +22,7 @@ export function usePersonDocuments(scope: DocumentScope, enabled = true) {
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: documentsApi.DOCUMENTS_KEY(scope) });
     void queryClient.invalidateQueries({ queryKey: documentsApi.DOCUMENT_TIMELINE_KEY(scope) });
+    void queryClient.invalidateQueries({ predicate: (query) => isAnyAssessmentRead(query.queryKey) });
   };
 
   const updating = useMutation({
@@ -31,7 +34,7 @@ export function usePersonDocuments(scope: DocumentScope, enabled = true) {
   const removing = useMutation({
     mutationFn: (documentId: string) => documentsApi.removeDocument(scope, documentId),
     onSuccess: () => {
-      toast("Document deleted — the timeline keeps a line, without its name");
+      toast(candidatesWording.text("usePersonDocuments.documentDeletedTheTimelineKeepsToast"));
       refresh();
     },
     onError: (error) => toast.error(messageFor(error)),

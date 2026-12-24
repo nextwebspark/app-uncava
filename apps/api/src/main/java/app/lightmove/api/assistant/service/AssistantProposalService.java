@@ -10,7 +10,7 @@ import app.lightmove.api.assistant.repository.AssistantThreadRepository;
 import app.lightmove.api.assistant.repository.AssistantTurnRepository;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
-import app.lightmove.api.core.security.rbac.ProjectAccess;
+import app.lightmove.api.project.service.ProjectAccess;
 import app.lightmove.api.core.security.rbac.ProjectAction;
 import app.lightmove.api.triagecompany.constant.TriageCompanySource;
 import app.lightmove.api.triagecompany.dto.AddSelectedTriageCompaniesRequest;
@@ -40,10 +40,12 @@ public class AssistantProposalService {
     private final AssistantThreadRepository threads;
     private final ProjectAccess projectAccess;
     private final TriageCompanyService triage;
+    private final AssistantSwitch assistantSwitch;
 
     @Transactional
     public TriageBulkAddResponse accept(UUID turnId, UUID userId, UUID workspaceId,
                                         AcceptProposalRequest request, HttpServletRequest httpRequest) {
+        assistantSwitch.requireOn();
         AssistantTurn turn = turns.findForUpdateByIdAndWorkspaceIdAndActorUserId(turnId, workspaceId, userId)
                 .filter(found -> found.getProposal() != null)
                 .orElseThrow(() -> ApiException.of(ErrorCode.NOT_FOUND));

@@ -22,6 +22,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.HexFormat;
@@ -29,6 +30,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.zip.ZipException;
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
 import org.apache.commons.compress.archivers.zip.ZipFile;
@@ -41,11 +43,11 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Checks a migration bundle (docs/migration-bundle.md) against {@link BundleSchema} before anything is loaded from it:
- * the manifest, every record's fields, every id unique within its entity, every reference resolving, and every
- * attachment present with the size and SHA-256 its records state. Reads the zip in place and extracts nothing. Two
- * passes, so memory holds the ids rather than the references: the first checks fields and collects ids, the second
- * resolves references. The zip is read through a seekable channel, so a bundle is checked where it is stored
- * ({@link StoredBundleChannel}) without an instance holding it.
+ * the manifest, every record's fields, every id unique within its entity, every reference resolving, every attachment
+ * present with the size and SHA-256 its records state, and no file in the zip that nothing names. Reads the zip in
+ * place and extracts nothing. Two passes, so memory holds the ids rather than the references: the first checks fields
+ * and collects ids, the second resolves references. The zip is read through a seekable channel, so a bundle is checked
+ * where it is stored ({@link StoredBundleChannel}) without an instance holding it.
  */
 @Component
 public class BundleValidator {
@@ -57,6 +59,14 @@ public class BundleValidator {
     public static final int MAX_MANIFEST_BYTES = 1024 * 1024;
     /** A file named by two records with two sizes is read no further than this: neither size can be trusted. */
     public static final long MAX_ATTACHMENT_BYTES = 2L * 1024 * 1024 * 1024;
+
+    /** Problems that leave records unread, so an attachment no record names may only be named by one of those. */
+    private static final Set<BundleProblemCode> RECORDS_UNREAD = EnumSet.of(BundleProblemCode.UNKNOWN_ENTITY,
+            BundleProblemCode.MISSING_FILE, BundleProblemCode.UNLISTED_FILE, BundleProblemCode.NOT_JSON,
+            BundleProblemCode.LINE_TOO_LONG);
+    private static final String NUL_ESCAPE = "\\u0000";
+    /** A NUL's escape whose own backslash is not escaped: {@code \\u0000} is a backslash and five characters. */
+    private static final Pattern NUL_ESCAPES = Pattern.compile("(?<!\\\\)((?:\\\\\\\\)*)\\\\u0000");
 
     private final JsonMapper json = JsonMapper.builder().enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION).build();
     private final BundleSchema schema = BundleSchema.load(json);
@@ -162,7 +172,9 @@ public class BundleValidator {
 
         Map<String, String> files = new LinkedHashMap<>();
         Map<String, Long> declared = new LinkedHashMap<>();
+        Set<String> namedPaths = new HashSet<>();
         for (Map.Entry<String, JsonNode> entry : manifest.path("files").properties()) {
+            namedPaths.add(entry.getValue().path("path").asString(""));
             if (!schema.entityNames().contains(entry.getKey())) {
                 problems.add(new BundleProblem(MANIFEST, 0, null, BundleProblemCode.UNKNOWN_ENTITY,
                         "files." + entry.getKey()));
@@ -177,6 +189,8 @@ public class BundleValidator {
             files.put(entry.getKey(), path);
             declared.put(entry.getKey(), entry.getValue().path("count").asLong(-1));
         }
+        entryNames.stream().filter(name -> isUnlisted(name, namedPaths)).sorted()
+                .forEach(name -> problems.add(new BundleProblem(name, 0, null, BundleProblemCode.UNLISTED_FILE, null)));
 
         Map<String, Set<String>> ids = new HashMap<>();
         Map<String, Long> attachments = new HashMap<>();
@@ -210,6 +224,11 @@ public class BundleValidator {
         }
 
         checkAttachments(zip, attachments, problems);
+        if (!problems.hasAny(RECORDS_UNREAD)) {
+            entryNames.stream().filter(name -> isUnusedAttachment(name, attachments.keySet())).sorted()
+                    .forEach(name -> problems.add(new BundleProblem(name, 0, null,
+                            BundleProblemCode.UNUSED_ATTACHMENT, null)));
+        }
         return problems.report(source, counts);
     }
 
@@ -243,7 +262,7 @@ public class BundleValidator {
                     problems.add(new BundleProblem(path, line, null, BundleProblemCode.LINE_TOO_LONG, null));
                     continue;
                 }
-                String content = text.toString().strip();
+                String content = withoutNul(text.toString().strip());
                 if (content.isEmpty()) {
                     continue;
                 }
@@ -325,6 +344,32 @@ public class BundleValidator {
         return null;
     }
 
+    /** Neither the manifest, a file it names nor an attachment: records nobody would load, were it let pass. */
+    private static boolean isUnlisted(String name, Set<String> namedPaths) {
+        return !name.equals(MANIFEST) && !name.startsWith(ATTACHMENTS) && !namedPaths.contains(name)
+                && !name.endsWith("/") && !isUnsafe(name) && !isDesktopLitter(name);
+    }
+
+    private static boolean isUnusedAttachment(String name, Set<String> namedByRecords) {
+        return name.startsWith(ATTACHMENTS) && !namedByRecords.contains(name.substring(ATTACHMENTS.length()))
+                && !name.endsWith("/") && !isUnsafe(name) && !isDesktopLitter(name);
+    }
+
+    /** What macOS and Windows add to a zip made by hand, which holds nothing of the firm's. */
+    private static boolean isDesktopLitter(String name) {
+        String fileName = name.substring(name.lastIndexOf('/') + 1);
+        return name.startsWith("__MACOSX/") || fileName.equals(".DS_Store") || fileName.equals("Thumbs.db");
+    }
+
+    /**
+     * JSON allows a NUL character and an old system's notes do carry one; Postgres's text and jsonb refuse it. Dropped
+     * from the line before it is parsed, so an id, a reference to it and a field's name all lose it alike, and two that
+     * become the same are caught as any other duplicate is.
+     */
+    private static String withoutNul(String line) {
+        return line.contains(NUL_ESCAPE) ? NUL_ESCAPES.matcher(line).replaceAll("$1") : line;
+    }
+
     private static boolean isUnsafe(String name) {
         return name.startsWith("/") || name.startsWith("\\") || name.contains("..") || name.contains(":");
     }
@@ -391,6 +436,7 @@ public class BundleValidator {
         static final Problems IGNORED = new Problems();
 
         private final List<BundleProblem> listed = new ArrayList<>();
+        private final Set<BundleProblemCode> codes = EnumSet.noneOf(BundleProblemCode.class);
         private long count;
 
         void add(BundleProblem problem) {
@@ -398,9 +444,14 @@ public class BundleValidator {
                 return;
             }
             count++;
+            codes.add(problem.code());
             if (listed.size() < MAX_LISTED) {
                 listed.add(problem);
             }
+        }
+
+        boolean hasAny(Set<BundleProblemCode> wanted) {
+            return codes.stream().anyMatch(wanted::contains);
         }
 
         BundleSchema.Findings at(String file, long line, @Nullable String id) {

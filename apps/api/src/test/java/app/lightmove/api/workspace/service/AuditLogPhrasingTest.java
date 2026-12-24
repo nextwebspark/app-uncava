@@ -6,12 +6,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import app.lightmove.api.core.audit.constant.AuditEventType;
 import app.lightmove.api.core.audit.constant.AuditOutcome;
 import app.lightmove.api.core.audit.constant.AuthEventType;
+import app.lightmove.api.core.audit.constant.CandidateRemovalReason;
 import app.lightmove.api.core.audit.constant.PersonErasureReason;
 import app.lightmove.api.core.audit.constant.PlatformEventType;
 import app.lightmove.api.core.audit.constant.ProjectEventType;
 import app.lightmove.api.core.audit.constant.SecurityEventType;
 import app.lightmove.api.core.audit.constant.WorkspaceEventType;
-import app.lightmove.api.workspace.constant.WorkspaceMode;
+import app.lightmove.api.core.tenant.WorkspaceMode;
 import app.lightmove.api.workspace.model.AuditLine;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -91,8 +92,27 @@ class AuditLogPhrasingTest {
         assertThat(phrase("PERSON_ERASED", Map.of("reason", PersonErasureReason.NEVER_CONTACTED.value()), null,
                 WorkspaceMode.COMPANY))
                 .isEqualTo("Automatically deleted a candidate never contacted within the retention period");
+        assertThat(phrase("PERSON_ERASED", Map.of("reason", PersonErasureReason.SUPPRESSED_PROFILE.value()), null,
+                WorkspaceMode.COMPANY))
+                .isEqualTo("Automatically deleted a candidate whose research named someone on the suppression list");
         assertThat(phrase("PERSON_ERASED", Map.of(), null, WorkspaceMode.COMPANY))
                 .isEqualTo("Permanently deleted a candidate");
+        assertThat(phrase("CANDIDATE_REMOVED", Map.of("reason", CandidateRemovalReason.SUPPRESSED_PROFILE.value()),
+                null, WorkspaceMode.COMPANY))
+                .isEqualTo("Automatically took a candidate off a position: research named someone on the suppression list");
+        assertThat(phrase("CANDIDATE_REMOVED", Map.of(), null, WorkspaceMode.COMPANY)).isEqualTo("Candidate removed");
+    }
+
+    @Test
+    @DisplayName("an export or an erasure names the request it answered, so the log doubles as the request record")
+    void dataRequestsAreNamed() {
+        assertThat(phrase("PERSON_ERASED", Map.of("requestReference", "DSR-14", "requestReceivedOn", "2026-12-01"),
+                null, WorkspaceMode.COMPANY)).isEqualTo("Permanently deleted a candidate (request DSR-14, received 1 Dec 2026)");
+        assertThat(phrase("PERSON_SUBJECT_ACCESS_EXPORTED", Map.of("requestReceivedOn", "2026-12-01"), null,
+                WorkspaceMode.COMPANY))
+                .isEqualTo("Started an export of everything held on a candidate (request received 1 Dec 2026)");
+        assertThat(phrase("PERSON_SUBJECT_ACCESS_EXPORTED", Map.of("requestReference", "SAR/7"), null,
+                WorkspaceMode.COMPANY)).isEqualTo("Started an export of everything held on a candidate (request SAR/7)");
     }
 
     @Test

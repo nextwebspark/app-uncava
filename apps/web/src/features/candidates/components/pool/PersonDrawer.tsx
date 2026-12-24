@@ -8,8 +8,9 @@ import { tabPanelProps } from "../../../../components/ui/tabPanelProps";
 import { cn } from "../../../../lib/cn";
 import { messageFor } from "../../../../lib/errorCodes";
 import * as poolApi from "../../api/poolApi";
+import type { CandidatePrivacySettings } from "../../api/candidatePrivacyApi";
 import type { DocumentScope } from "../../api/documentsApi";
-import type { PersonDocument, PersonDocumentVersion, PersonRecord } from "../../api/types";
+import type { PersonDocument, PersonDocumentVersion, PersonPosition, PersonRecord } from "../../api/types";
 import { isContactNote } from "../../lib/noteKinds";
 import { useDataProtection } from "../../lib/useDataProtection";
 import { usePersonDocuments } from "../../lib/usePersonDocuments";
@@ -30,7 +31,7 @@ import { ActivityTimeline } from "../activity/ActivityTimeline";
 import { ContactsReadDialog } from "../../../contactlookup/components/ContactsReadDialog";
 import { useProfileSections, type ProfileSection } from "../../lib/useProfileSections";
 import { scrollToFold } from "../../lib/profileFolds";
-import { AddToPositionDialog } from "./AddToPositionDialog";
+import { AddPersonToPositionDialog } from "./AddToPositionDialog";
 import { focusNoteComposer } from "../../../notes/lib/focusNoteComposer";
 import { formatInstantDate, formatInstantDateTime } from "../../../../lib/datetime";
 import { firstNameOf } from "../../../tasks/lib/team";
@@ -40,12 +41,24 @@ import { ErasePersonDialog } from "./ErasePersonDialog";
 import { RecordObjectionDialog } from "./RecordObjectionDialog";
 import { RestrictProcessingDialog } from "./RestrictProcessingDialog";
 import { SubjectAccessExportDialog } from "./SubjectAccessExportDialog";
-import { useConsentMode } from "../../lib/useConsentMode";
-import { RecordConsentDialog } from "../consent/RecordConsentDialog";
-import { RequestConsentDialog } from "../consent/RequestConsentDialog";
+import { useConsentTracking } from "../../lib/useConsentTracking";
+import {
+  CONSENT_LABELS,
+  CONSENT_SHORT_LABELS,
+  consentChipLabelOf,
+  consentChipTitleOf,
+  consentRoleOptionOf,
+  consentStateOf,
+  consentTermsOf,
+  emailCopyBlockOf,
+} from "../../lib/consentChoice";
+import { ConsentChip } from "../consent/ConsentChip";
+import { ConsentPopup } from "../consent/ConsentPopup";
+import { AskConsentByEmailDialog, askConsentPersonOf } from "../consent/AskConsentByEmailDialog";
+import type { NoteFocus } from "../PersonSections";
 import { MarkNotifiedDialog } from "./MarkNotifiedDialog";
-import { PersonPrivacySection } from "./PersonPrivacySection";
 import { SendPrivacyNoticeDialog } from "./SendPrivacyNoticeDialog";
+import { candidatesWording } from "../../wording";
 
 const TAB_ID_PREFIX = "person-drawer";
 
@@ -136,9 +149,10 @@ function PersonDrawerBody({
   const [recordingObjection, setRecordingObjection] = useState(false);
   const [noticing, setNoticing] = useState(false);
   const [markingNotified, setMarkingNotified] = useState(false);
-  const [askingConsent, setAskingConsent] = useState(false);
-  const [recordingConsent, setRecordingConsent] = useState(false);
-  const consentMode = useConsentMode();
+  const [consentScope, setConsentScope] = useState<{ projectId: string | null } | null>(null);
+  const [askingConsent, setAskingConsent] = useState<{ projectId: string | null } | null>(null);
+  const [noteFocus, setNoteFocus] = useState<NoteFocus | null>(null);
+  const tracking = useConsentTracking();
   const isAdmin = useIsWorkspaceAdmin();
   const { offered: dataProtection } = useDataProtection();
   const [nextAction, setNextAction] = useState<NextActionTarget | null>(null);
@@ -153,6 +167,29 @@ function PersonDrawerBody({
   const startNote = () => {
     onTabChange("notes");
     focusNoteComposer(`${TAB_ID_PREFIX}-panel-notes`);
+  };
+  const showNote = (noteId: string) => {
+    setConsentScope(null);
+    onTabChange("notes");
+    setNoteFocus({ noteId, at: Date.now() });
+  };
+  const titleOfPosition = (projectId: string) =>
+    person.positions.find((position) => position.projectId === projectId)?.positionTitle ?? null;
+  const consent = consentStateOf(person.privacy);
+  const consentLabel = consentChipLabelOf(consent);
+  const consentOfPosition = (position: PersonPosition) => {
+    const state = consentStateOf(person.privacy, position.projectId);
+    const label = CONSENT_LABELS[state.kind];
+    const title = position.positionTitle ?? "this position";
+    return (
+      <ConsentChip
+        kind={state.kind}
+        label={CONSENT_SHORT_LABELS[state.kind]}
+        title={[label, consentTermsOf(state)].filter(Boolean).join(" · ")}
+        ariaLabel={`Consent on ${title}: ${label}. Change or see the proof`}
+        onOpen={position.workable ? () => setConsentScope({ projectId: position.projectId }) : undefined}
+      />
+    );
   };
 
   const owning = useMutation({
@@ -169,7 +206,7 @@ function PersonDrawerBody({
 
   const refreshing = useMutation({
     mutationFn: () => poolApi.refreshResearch(person.personId),
-    onSuccess: () => toast.success("Refreshing their research — the profile updates in a minute or two"),
+    onSuccess: () => toast.success(candidatesWording.text("personDrawer.refreshingTheirResearchTheProfileToast")),
     onError: (error) => toast.error(messageFor(error)),
   });
 
@@ -177,7 +214,7 @@ function PersonDrawerBody({
     mutationFn: () => poolApi.setProcessingRestriction(person.personId, false),
     onSuccess: (record) => {
       changed(record);
-      toast.success("Restriction lifted");
+      toast.success(candidatesWording.text("personDrawer.restrictionLiftedToast"));
     },
     onError: (error) => toast.error(messageFor(error)),
   });
@@ -232,28 +269,6 @@ function PersonDrawerBody({
                       >
                         Mark as notified…
                       </MenuItem>
-                      {consentMode.on && (
-                        <>
-                          <MenuItem
-                            icon={ICONS.shield}
-                            onSelect={() => {
-                              close();
-                              setAskingConsent(true);
-                            }}
-                          >
-                            Ask for consent…
-                          </MenuItem>
-                          <MenuItem
-                            icon={ICONS.pencil}
-                            onSelect={() => {
-                              close();
-                              setRecordingConsent(true);
-                            }}
-                          >
-                            Record an answer…
-                          </MenuItem>
-                        </>
-                      )}
                       {(offersRestriction || offersExport || offersErasure) && <MenuSeparator />}
                       {!offersRestriction ? null : restriction ? (
                         <MenuItem
@@ -335,6 +350,14 @@ function PersonDrawerBody({
                 ))}
               </Select>
             </label>
+            {tracking.on && (
+              <ConsentChip
+                kind={consent.kind}
+                label={consentLabel}
+                title={`${consentChipTitleOf(consent, consentLabel, titleOfPosition)} · Click to change or see the proof`}
+                onOpen={() => setConsentScope({ projectId: null })}
+              />
+            )}
             <button
               type="button"
               aria-pressed={doNotContact !== null}
@@ -420,7 +443,7 @@ function PersonDrawerBody({
           <ContactsReadDialog
             fullName={person.fullName}
             contacts={person.contacts}
-            note={doNotContact ? "Do not contact is set — lookups are off for this person." : null}
+            note={doNotContact ? candidatesWording.text("personDrawer.doNotContactIsSet") : null}
             onClose={() => setShowingContacts(false)}
           />
         )}
@@ -447,17 +470,6 @@ function PersonDrawerBody({
       >
         {tab === "profile" && (
           <div className="py-4">
-            {dataProtection && (
-              <PersonPrivacySection
-                person={person}
-                onChanged={changed}
-                onSendNotice={() => setNoticing(true)}
-                onMarkNotified={() => setMarkingNotified(true)}
-                consentFirm={consentMode.on ? consentMode.firm : undefined}
-                onAskConsent={() => setAskingConsent(true)}
-                onRecordConsent={() => setRecordingConsent(true)}
-              />
-            )}
             <PersonProfileTab person={person} sections={sections} />
           </div>
         )}
@@ -468,12 +480,15 @@ function PersonDrawerBody({
               documents={documents}
               personName={person.fullName.split(" ")[0]}
               onPreview={openPreview}
+              noConsent={
+                tracking.on && consent.kind === "none" ? { onRecord: () => setConsentScope({ projectId: null }) } : undefined
+              }
             />
           </div>
         )}
         {tab === "notes" && (
           <div className="py-4">
-            <PersonNotesTab person={person} notes={notes} />
+            <PersonNotesTab person={person} notes={notes} focus={noteFocus} />
           </div>
         )}
         {tab === "activity" && (
@@ -486,7 +501,7 @@ function PersonDrawerBody({
               }}
               documents={documents.documents.data}
               destinations={{
-                onShowNote: () => onTabChange("notes"),
+                onShowNote: showNote,
                 onOpenTab: openTab,
                 onShowContacts: () => setShowingContacts(true),
                 onOpenMeetings: () => onTabChange("positions"),
@@ -502,6 +517,7 @@ function PersonDrawerBody({
             personName={person.fullName}
             positions={person.positions}
             onSetNextAction={setNextActionOn}
+            consentOf={tracking.on ? consentOfPosition : undefined}
             action={
               <button
                 type="button"
@@ -513,9 +529,7 @@ function PersonDrawerBody({
               </button>
             }
             empty={
-              <p className="text-note text-u-text3">
-                Not in any position right now. Everything on file stays for the next search.
-              </p>
+              <p className="text-note text-u-text3">{candidatesWording.text("personDrawer.notInAnyPositionRight")}</p>
             }
           />
         )}
@@ -568,23 +582,28 @@ function PersonDrawerBody({
           onSent={(record) => record && changed(record)}
         />
       )}
-      {askingConsent && consentMode.firm && (
-        <RequestConsentDialog
-          target={{ kind: "person", person }}
-          firm={consentMode.firm}
-          onClose={() => setAskingConsent(false)}
-          onSent={(record) => record && changed(record)}
+      {consentScope && tracking.on && tracking.firm && (
+        <PersonConsentPopup
+          person={person}
+          projectId={consentScope.projectId}
+          firm={tracking.firm}
+          onAskByEmail={
+            tracking.canAsk
+              ? () => {
+                  setAskingConsent({ projectId: consentScope.projectId });
+                  setConsentScope(null);
+                }
+              : undefined
+          }
+          onClose={() => setConsentScope(null)}
         />
       )}
-      {recordingConsent && consentMode.firm && (
-        <RecordConsentDialog
-          person={person}
-          keepOnFileMonths={consentMode.firm.keepOnFileMonths}
-          onClose={() => setRecordingConsent(false)}
-          onRecorded={(record) => {
-            changed(record);
-            setRecordingConsent(false);
-          }}
+      {askingConsent && tracking.canAsk && tracking.firm && (
+        <AskConsentByEmailDialog
+          target={{ kind: "person", person: askConsentPersonOf(person), projectId: askingConsent.projectId }}
+          firm={tracking.firm}
+          onClose={() => setAskingConsent(null)}
+          onSent={(record) => record && changed(record)}
         />
       )}
       {markingNotified && (
@@ -613,27 +632,65 @@ function PersonDrawerBody({
         />
       )}
 
-      {adding && (
-        <AddToPositionDialog
-          open
-          onClose={() => setAdding(false)}
-          personIds={[person.personId]}
-          targetName={person.fullName}
-          alreadyInByPosition={new Map(person.positions.map((position) => [position.projectId, 1]))}
-          positions={lookups.workablePositions}
-        />
-      )}
+      {adding && <AddPersonToPositionDialog person={person} onClose={() => setAdding(false)} />}
     </>
+  );
+}
+
+/** The consent popup over the drawer's person: about them across every position, or about one position's role. */
+function PersonConsentPopup({
+  person,
+  projectId,
+  firm,
+  onAskByEmail,
+  onClose,
+}: {
+  person: PersonRecord;
+  projectId: string | null;
+  firm: CandidatePrivacySettings;
+  onAskByEmail?: () => void;
+  onClose: () => void;
+}) {
+  const position = projectId ? person.positions.find((each) => each.projectId === projectId) : undefined;
+  const workable = person.positions.filter((each) => each.workable);
+  return (
+    <ConsentPopup
+      person={{ personId: person.personId, fullName: person.fullName }}
+      position={
+        position
+          ? {
+              projectId: position.projectId,
+              title: position.positionTitle ?? "Untitled position",
+              context: position.statusLabel ?? null,
+            }
+          : null
+      }
+      roles={workable.map(consentRoleOptionOf)}
+      positionCount={person.positions.length}
+      state={consentStateOf(person.privacy, position ? position.projectId : null)}
+      roleTitleOf={(id) => person.positions.find((each) => each.projectId === id)?.positionTitle ?? null}
+      terms={{
+        keepOnFileMonths: firm.keepOnFileMonths,
+        renewalDaysBefore: firm.renewalDaysBefore,
+        noticeVersion: firm.noticeVersion,
+      }}
+      replySources={(position ? [position] : workable)
+        .filter((each) => each.workable)
+        .map((each) => ({ projectId: each.projectId, candidateId: each.candidateId }))}
+      copyBlockedBy={emailCopyBlockOf(person, firm.readyForNotices)}
+      onAskByEmail={onAskByEmail}
+      onClose={onClose}
+    />
   );
 }
 
 function doNotContactTitleOf(isMarked: boolean, dataProtection: boolean): string {
   if (!isMarked) {
     return dataProtection
-      ? "Mark do not contact — they asked us to stop. Works like the stop link in our emails"
-      : "Mark do not contact — shown on every position and turns off contact lookups";
+      ? candidatesWording.text("personDrawer.markDoNotContactThey")
+      : candidatesWording.text("personDrawer.markDoNotContactShown");
   }
   return dataProtection
-    ? "Clear do not contact. If they objected, an admin lifts that from the suppression list in Settings → Data & retention first"
-    : "Clear do not contact";
+    ? candidatesWording.text("personDrawer.clearDoNotContactIf")
+    : candidatesWording.text("personDrawer.clearDoNotContact");
 }

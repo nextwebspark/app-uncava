@@ -23,6 +23,7 @@ import { useAddressedGridPaging } from "../../../../lib/useGridPaging";
 import * as poolApi from "../../api/poolApi";
 import type { PoolFilters, PoolRow, PoolSortField } from "../../api/types";
 import {
+  CONSENT_ONLY_POOL_COLUMNS,
   DEFAULT_POOL_COLUMN_VISIBILITY,
   POOL_COLUMN_PINNING,
   poolColumnsFor,
@@ -36,9 +37,11 @@ import { PeopleToolbar } from "./PeopleToolbar";
 import { SetOwnerDialog } from "./SetOwnerDialog";
 import { TagPeopleDialog } from "./TagPeopleDialog";
 import { SendPrivacyNoticeDialog } from "./SendPrivacyNoticeDialog";
-import { RequestConsentDialog } from "../consent/RequestConsentDialog";
-import { useConsentMode } from "../../lib/useConsentMode";
+import { AskConsentByEmailDialog } from "../consent/AskConsentByEmailDialog";
+import { useConsentTracking } from "../../lib/useConsentTracking";
 import { useDataProtection } from "../../lib/useDataProtection";
+import { withoutConsentOf } from "../../lib/consentStanding";
+import { candidatesWording } from "../../wording";
 
 const POOL_LAYOUT_COLUMNS = layoutColumnsOf(poolColumnsFor(new Map(), new Map()));
 const HIDEABLE_POOL_COLUMNS = hideableColumnsOf(poolColumnsFor(new Map(), new Map()));
@@ -70,7 +73,7 @@ export function PeopleView({
   const lookups = usePoolLookups();
   const queryClient = useQueryClient();
   const { offered: dataProtection } = useDataProtection();
-  const consentMode = useConsentMode();
+  const tracking = useConsentTracking();
   const paging = useAddressedGridPaging("page", 50);
   const { catalog } = usePipelineCatalog();
   const [query, setQuery] = useState(filters.q);
@@ -91,8 +94,10 @@ export function PeopleView({
     onSuccess: (sent) =>
       toast.success(
         sent === 0
-          ? "Nobody ticked has a LinkedIn profile to research"
-          : `Refreshing research for ${sent === 1 ? "1 person" : `${sent} people`} — profiles update in a minute or two`,
+          ? candidatesWording.text("peopleView.nobodyTickedHasALinkedinToast")
+          : sent === 1
+            ? candidatesWording.text("peopleView.refreshingResearchForOnePersonToast")
+            : candidatesWording.text("peopleView.refreshingResearchForProfilesUpdateToast", { sent }),
       ),
     onError: (error) => toast.error(messageFor(error)),
   });
@@ -140,8 +145,11 @@ export function PeopleView({
   const selectedIds = useMemo(() => Object.keys(rowSelection), [rowSelection]);
 
   const columns = useMemo(
-    () => poolColumnsFor(lookups.tagsById, lookups.membersByUserId),
-    [lookups.tagsById, lookups.membersByUserId],
+    () =>
+      poolColumnsFor(lookups.tagsById, lookups.membersByUserId).filter(
+        (column) => tracking.on || !CONSENT_ONLY_POOL_COLUMNS.includes(column.id ?? ""),
+      ),
+    [lookups.tagsById, lookups.membersByUserId, tracking.on],
   );
   const table = useDataGridTable<typeof poolTableFeatures, PoolRow, PoolSortField>({
     features: poolTableFeatures,
@@ -166,7 +174,7 @@ export function PeopleView({
     countries: page.data?.countries ?? [],
     catalog,
     showsPrivacyViews: dataProtection,
-    showsConsentViews: consentMode.on,
+    showsConsent: tracking.on,
   });
 
   const tickedOnPage = rows.filter((row) => rowSelection[row.personId]).length;
@@ -188,7 +196,7 @@ export function PeopleView({
         columns={
           <ColumnPicker
             variant="toolbar"
-            columns={HIDEABLE_POOL_COLUMNS}
+            columns={tracking.on ? HIDEABLE_POOL_COLUMNS : HIDEABLE_POOL_COLUMNS.filter((column) => !CONSENT_ONLY_POOL_COLUMNS.includes(column.id))}
             visibility={columnVisibility}
             defaults={DEFAULT_POOL_COLUMN_VISIBILITY}
             onChange={setColumnVisibility}
@@ -210,7 +218,7 @@ export function PeopleView({
             <EmptyState
               icon={<Icon d={ICONS.candidates} size={22} />}
               title="No candidates yet"
-              body="Everyone your team maps on a position lands here — added by hand, captured with the plugin, imported from a spreadsheet, or found by Find executives. Someone who is already here is added to the next position, never duplicated."
+              body={candidatesWording.text("peopleView.everyoneYourTeamMapsOn")}
             >
               <Link to="/positions" className="font-mono text-[12.5px] font-semibold text-u-accent hover:underline">
                 Go to your positions
@@ -227,8 +235,10 @@ export function PeopleView({
                   onLayoutChange={setLayout}
                   loading={page.isPending}
                   error={page.isError}
-                  errorMessage={page.isError ? messageFor(page.error) : "The candidates could not be loaded."}
-                  emptyMessage="Nobody matches. Loosen a filter or clear the search."
+                  errorMessage={page.isError
+                    ? messageFor(page.error)
+                    : candidatesWording.text("peopleView.theCandidatesCouldNotBe")}
+                  emptyMessage={candidatesWording.text("peopleView.nobodyMatchesLoosenAFilter")}
                   onRowClick={(row) => onOpen(row.personId)}
                   renderCard={asCards ? (row) => (
                     <PersonCard
@@ -283,7 +293,7 @@ export function PeopleView({
                     {dataProtection && (
                       <SelectionAction icon={ICONS.mail} label="Privacy notice" onClick={() => setDialog("notice")} />
                     )}
-                    {consentMode.on && (
+                    {tracking.canAsk && (
                       <SelectionAction icon={ICONS.shield} label="Ask for consent" onClick={() => setDialog("consent")} />
                     )}
                     <SelectionAction
@@ -316,6 +326,7 @@ export function PeopleView({
           targetName={selectedPeople === 1 ? (rows.find((row) => rowSelection[row.personId])?.fullName ?? null) : null}
           alreadyInByPosition={alreadyInByPositionOf(rows, rowSelection)}
           positions={lookups.workablePositions}
+          withoutConsentFor={tracking.on ? (projectId) => withoutConsentOf(rows, rowSelection, projectId) : undefined}
           onDone={() => setRowSelection(NOTHING_SELECTED)}
         />
       )}
@@ -345,8 +356,8 @@ export function PeopleView({
           }}
         />
       )}
-      {dialog === "consent" && consentMode.firm && (
-        <RequestConsentDialog
+      {dialog === "consent" && tracking.canAsk && tracking.firm && (
+        <AskConsentByEmailDialog
           target={{
             kind: "selection",
             people: selectedIds.map((personId) => ({
@@ -354,7 +365,7 @@ export function PeopleView({
               fullName: rows.find((row) => row.personId === personId)?.fullName ?? "Someone",
             })),
           }}
-          firm={consentMode.firm}
+          firm={tracking.firm}
           onClose={() => setDialog(null)}
           onSent={() => {
             setRowSelection(NOTHING_SELECTED);

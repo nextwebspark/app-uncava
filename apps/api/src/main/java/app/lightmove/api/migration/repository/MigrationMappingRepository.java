@@ -11,7 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-/** A migration's mapping (V267): a platform table, read and written from the console only. */
+/** A migration's mapping (V293): a platform table, read and written from the console only. */
 @Repository
 @RequiredArgsConstructor
 public class MigrationMappingRepository {
