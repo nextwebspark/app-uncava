@@ -35,9 +35,12 @@ export function getRelease(version: number, signal?: AbortSignal): Promise<Wordi
   return request<WordingRelease>(`/platform/wording/releases/${version}`, { signal });
 }
 
-/** The server asks for a fresh two-factor code first; the apiClient opens Confirm it's you and retries. */
-export function publish(note: string): Promise<WordingRelease> {
-  return request<WordingRelease>("/platform/wording/releases", { method: "POST", body: { note } });
+/**
+ * Approves the named drafts, each as it was read, none of them the caller's own. The server asks for a fresh two-factor
+ * code first; the apiClient opens Confirm it's you and retries.
+ */
+export function publish(note: string, drafts: { key: string; updatedAt: string }[]): Promise<WordingRelease> {
+  return request<WordingRelease>("/platform/wording/releases", { method: "POST", body: { note, drafts } });
 }
 
 export function putLive(version: number, reason: string): Promise<WordingRelease> {

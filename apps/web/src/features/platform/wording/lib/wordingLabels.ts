@@ -23,9 +23,9 @@ export const SURFACE_LABELS: Record<WordingSurface, string> = { SCREENS: "Screen
 
 export type WordingPillTone = "plain" | "edited" | "draft" | "changed" | "danger";
 
-/** What a row says of itself: a draft first, since it is what a super admin is in the middle of. */
+/** What a row says of itself: a draft first, as what the reader has to approve or is waiting on. */
 export function statusOf(entry: WordingEntry): { label: string; tone: WordingPillTone } {
-  if (entry.draft) return { label: "Draft", tone: "draft" };
+  if (entry.draft) return { label: entry.draft.mine ? "Waiting for approval" : "To approve", tone: "draft" };
   switch (entry.status) {
     case "EDITED":
       return { label: "Edited", tone: "edited" };
@@ -38,7 +38,7 @@ export function statusOf(entry: WordingEntry): { label: string; tone: WordingPil
   }
 }
 
-/** Every status a row answers to in the filter: a drafted edit is a draft and an edit both. */
+/** Every status a row answers to in the filter: a drafted edit is waiting and an edit both. */
 export function statusLabelsOf(entry: WordingEntry): string[] {
   return [...new Set([statusOf(entry).label, statusOf({ ...entry, draft: null }).label])];
 }

@@ -6707,11 +6707,25 @@
       "text": "These drafts already say what serves now. Discard them, or change one first."
     },
     {
+      "key": "errors.WORDING_DRAFTS_MOVED_ON",
+      "page": "Errors",
+      "area": "WORDING_DRAFTS_MOVED_ON",
+      "kind": "error",
+      "text": "Some of these changed after you opened them. They are shown as they are now, unticked: read them again."
+    },
+    {
       "key": "errors.WORDING_FORBIDDEN_WORD",
       "page": "Errors",
       "area": "WORDING_FORBIDDEN_WORD",
       "kind": "error",
       "text": "That word can't appear on screen. Say it in the product's own words."
+    },
+    {
+      "key": "errors.WORDING_NEEDS_ANOTHER_APPROVER",
+      "page": "Errors",
+      "area": "WORDING_NEEDS_ANOTHER_APPROVER",
+      "kind": "error",
+      "text": "You wrote some of this, so another super admin has to approve it."
     },
     {
       "key": "errors.WORDING_NOTHING_TO_PUBLISH",
@@ -8916,7 +8930,7 @@
       "page": "Platform",
       "area": "Wording",
       "kind": "banner",
-      "text": "You can save drafts, not publish them."
+      "text": "You can save drafts, not approve them."
     },
     {
       "key": "platform.wording.closestOnly",
@@ -8937,7 +8951,7 @@
       "page": "Platform",
       "area": "Wording",
       "kind": "toast",
-      "text": "Draft saved. Nobody else sees it until it is published."
+      "text": "Saved for approval. Nobody reads it until another super admin approves it."
     },
     {
       "key": "platform.wording.draftsBanner",
@@ -8965,7 +8979,7 @@
       "page": "Platform",
       "area": "Wording",
       "kind": "help",
-      "text": "Shipped: the text that came with the release. Edited: published here. Draft: saved here, not yet published."
+      "text": "Shipped: the text that came with the release. Edited: published here. Waiting for approval: you wrote it, and another super admin has to approve it. To approve: someone else wrote it, and you can."
     },
     {
       "key": "platform.wording.moveBody",
@@ -8989,11 +9003,25 @@
       "text": "No wording matches. Clear the search or pick another filter."
     },
     {
+      "key": "platform.wording.noOtherApprover",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "banner",
+      "text": "You are the only super admin, so nobody can approve what you save. It waits until there is a second one."
+    },
+    {
       "key": "platform.wording.noReleaseChanges",
       "page": "Platform",
       "area": "Wording",
       "kind": "empty-state",
       "text": "The shipped wording: nothing changed yet."
+    },
+    {
+      "key": "platform.wording.nothingToApprove",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "description",
+      "text": "There is nothing from anyone else for you to approve."
     },
     {
       "key": "platform.wording.notRewordable",
@@ -9015,6 +9043,13 @@
       "area": "Wording",
       "kind": "banner",
       "text": "Written against an older shipped text. Open it, check it and save it again before publishing."
+    },
+    {
+      "key": "platform.wording.ownDrafts",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "help",
+      "text": "You wrote these, so another super admin has to approve them."
     },
     {
       "key": "platform.wording.plainTextHint",
@@ -9084,7 +9119,14 @@
       "page": "Platform",
       "area": "Wording",
       "kind": "description",
-      "text": "The sentences people read on screens, in emails and in reports. An edit is saved as a draft; nothing changes for anyone until it is published, and an earlier release can be put back at any time."
+      "text": "The sentences people read on screens, in emails and in reports. An edit is saved for approval; nothing changes for anyone until another super admin approves it, and an earlier release can be put back at any time."
+    },
+    {
+      "key": "platform.wording.toApprove",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "banner",
+      "text": "{writer} wrote this and it needs approval. If you change it, it becomes yours and someone else has to approve it."
     },
     {
       "key": "platform.wording.unsavedEdit",
@@ -9092,6 +9134,13 @@
       "area": "Wording",
       "kind": "dialog",
       "text": "What you typed here hasn't been saved as a draft."
+    },
+    {
+      "key": "platform.wording.waitingForApproval",
+      "page": "Platform",
+      "area": "Wording",
+      "kind": "banner",
+      "text": "Another super admin has to approve this before anyone reads it. You can still change it."
     },
     {
       "key": "positions.addClientContactModal.contactAddedToThisMandateToast",

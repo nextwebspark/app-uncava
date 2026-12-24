@@ -46,8 +46,8 @@ public class PlatformWordingController {
 
     @GetMapping("/entries")
     @RequirePlatformPermission(PlatformAction.WORDING_MANAGE)
-    public WordingEntriesResponse entries() {
-        return wording.entries();
+    public WordingEntriesResponse entries(@AuthenticationPrincipal AuthPrincipal principal) {
+        return wording.entries(principal.userId());
     }
 
     @GetMapping("/entries/{key}/history")
@@ -86,6 +86,7 @@ public class PlatformWordingController {
         return wording.release(version);
     }
 
+    /** Approves another super admin's drafts: the caller's own are refused. */
     @PostMapping("/releases")
     @ResponseStatus(HttpStatus.CREATED)
     @RequireRecentTwoFactor(PlatformAction.WORDING_PUBLISH)

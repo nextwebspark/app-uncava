@@ -56,6 +56,8 @@ export type ApiErrorCode =
   | "WORDING_PLACEHOLDERS_CHANGED"
   | "WORDING_FORBIDDEN_WORD"
   | "WORDING_NOTHING_TO_PUBLISH"
+  | "WORDING_NEEDS_ANOTHER_APPROVER"
+  | "WORDING_DRAFTS_MOVED_ON"
   | "WORDING_DRAFT_OUTDATED"
   | "WORDING_DRAFTS_CHANGE_NOTHING"
   | "WORDING_ALREADY_LIVE"
@@ -402,6 +404,9 @@ const MESSAGES: Partial<Record<ApiErrorCode, string>> = {
   WORDING_PLACEHOLDERS_CHANGED: "Keep the words in braces exactly as written.",
   WORDING_FORBIDDEN_WORD: "That word can't appear on screen. Say it in the product's own words.",
   WORDING_NOTHING_TO_PUBLISH: "There are no drafts to publish.",
+  WORDING_NEEDS_ANOTHER_APPROVER: "You wrote some of this, so another super admin has to approve it.",
+  WORDING_DRAFTS_MOVED_ON:
+    "Some of these changed after you opened them. They are shown as they are now, unticked: read them again.",
   WORDING_DRAFT_OUTDATED:
     "Some drafts were written against wording that has since changed. Open them, check them and save them again.",
   WORDING_DRAFTS_CHANGE_NOTHING: "These drafts already say what serves now. Discard them, or change one first.",

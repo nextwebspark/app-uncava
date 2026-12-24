@@ -36,6 +36,6 @@ public enum PlatformAction {
     /** Read the wording people see, and save or discard a draft of a text. Changes nothing anyone reads. */
     WORDING_MANAGE,
 
-    /** Publish the drafts as a wording release, or put an earlier release back. */
+    /** Approve another super admin's drafts as a wording release, or put an earlier release back. */
     WORDING_PUBLISH
 }

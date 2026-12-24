@@ -10,6 +10,7 @@ import app.lightmove.api.core.wording.model.WordingOverride;
 import app.lightmove.api.core.wording.service.Wording;
 import app.lightmove.api.core.wording.service.WordingCatalogue;
 import app.lightmove.api.core.wording.service.WordingPlaceholders;
+import app.lightmove.api.platformwording.dto.ApprovedWordingDraft;
 import app.lightmove.api.platformwording.dto.PublishWordingRequest;
 import app.lightmove.api.platformwording.dto.PutWordingLiveRequest;
 import app.lightmove.api.platformwording.dto.WordingReleaseResponse;
@@ -18,20 +19,25 @@ import app.lightmove.api.platformwording.model.WordingDraft;
 import app.lightmove.api.platformwording.model.WordingRelease;
 import app.lightmove.api.platformwording.repository.PlatformWordingRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * Publishing the drafts as the next release, and moving the live label: each with its record and the reload in one
- * transaction, so no instance reloads before it commits.
+ * Publishing the approved drafts as the next release, and moving the live label: each with its record and the reload in
+ * one transaction, so no instance reloads before it commits.
  */
 @Service
 @RequiredArgsConstructor
@@ -46,20 +52,22 @@ public class WordingPublicationService {
     private final TransactionTemplate transactions;
     private final AuditService audit;
 
+    /**
+     * Publishing is the approval, so nobody publishes a draft they wrote, and only the drafts named are published, each
+     * as its approver read it.
+     */
     public WordingReleaseResponse publish(UUID userId, PublishWordingRequest request, HttpServletRequest httpRequest) {
         String note = request.note().strip();
         discardDraftsOfDroppedTexts(userId, httpRequest);
         Published published = transactions.execute(status -> {
             repository.lock();
-            List<WordingDraft> drafts = repository.draftsLockedForPublish();
-            if (drafts.isEmpty()) {
-                throw ApiException.of(ErrorCode.WORDING_NOTHING_TO_PUBLISH);
-            }
+            List<WordingDraft> drafts = approvedDrafts(userId, request.drafts());
             int live = repository.liveVersion();
             Map<String, WordingOverride> overrides = new TreeMap<>(repository.release(live)
                     .map(WordingRelease::overrides)
                     .orElse(Map.of()));
             List<WordingChange> changes = new ArrayList<>();
+            Map<String, UUID> writers = new HashMap<>();
             List<String> outdated = new ArrayList<>();
             for (WordingDraft draft : drafts) {
                 // A text dropped by a release deployed since the discard above: it goes with the others.
@@ -83,6 +91,7 @@ public class WordingPublicationService {
                 }
                 if (!Objects.equals(before, after)) {
                     changes.add(new WordingChange(entry.key(), from, to));
+                    writers.put(entry.key(), draft.writerId());
                 }
             }
             if (!outdated.isEmpty()) {
@@ -97,10 +106,13 @@ public class WordingPublicationService {
             }
             int version = repository.nextVersion();
             repository.insertRelease(version, overrides, changes, note, userId);
+            repository.insertWriters(version, writers);
             repository.moveLive(live, version, userId, null);
             repository.removeDrafts(drafts.stream().map(WordingDraft::key).toList());
             reload.bump(Wording.SCOPE);
-            return new Published(live, version, changes.stream().map(WordingChange::key).toList());
+            return new Published(live, version, changes.stream().map(WordingChange::key).toList(),
+                    writers.values().stream().filter(Objects::nonNull).distinct().map(UUID::toString).sorted()
+                            .toList());
         });
         audit.event(PlatformEventType.WORDING_PUBLISHED)
                 .actor(userId)
@@ -108,6 +120,7 @@ public class WordingPublicationService {
                 .detail("fromVersion", published.from())
                 .detail("changeCount", published.keys().size())
                 .detail("keys", String.join(",", published.keys().stream().limit(AUDITED_KEYS).toList()))
+                .detail("writtenBy", String.join(",", published.writers()))
                 .detail("note", note)
                 .from(httpRequest)
                 .record();
@@ -205,11 +218,33 @@ public class WordingPublicationService {
                 .record());
     }
 
-    private WordingReleaseResponse releaseResponse(int version) {
-        int live = repository.liveVersion();
-        return repository.release(version).map(release -> WordingReleaseResponse.of(release, live)).orElseThrow();
+    private List<WordingDraft> approvedDrafts(UUID approverId, List<ApprovedWordingDraft> approved) {
+        Map<String, Instant> asRead = new HashMap<>();
+        approved.forEach(draft -> asRead.put(draft.key(), draft.updatedAt()));
+        List<WordingDraft> drafts = repository.draftsLockedForPublish(asRead.keySet());
+        // A draft of a text the release no longer ships is discarded rather than published, so it is not unread.
+        Set<String> unread = asRead.keySet().stream().filter(key -> catalogue.entry(key).isPresent())
+                .collect(Collectors.toCollection(TreeSet::new));
+        drafts.stream().filter(draft -> draft.updatedAt().equals(asRead.get(draft.key()))).map(WordingDraft::key)
+                .forEach(unread::remove);
+        if (!unread.isEmpty()) {
+            throw ApiException.withProperty(ErrorCode.WORDING_DRAFTS_MOVED_ON, "keys", List.copyOf(unread));
+        }
+        List<String> own = drafts.stream().filter(draft -> approverId.equals(draft.writerId())).map(WordingDraft::key)
+                .toList();
+        if (!own.isEmpty()) {
+            throw ApiException.withProperty(ErrorCode.WORDING_NEEDS_ANOTHER_APPROVER, "keys", own);
+        }
+        return drafts;
     }
 
-    private record Published(int from, int version, List<String> keys) {
+    private WordingReleaseResponse releaseResponse(int version) {
+        int live = repository.liveVersion();
+        return repository.release(version)
+                .map(release -> WordingReleaseResponse.of(release, live, repository.writersOf(version)))
+                .orElseThrow();
+    }
+
+    private record Published(int from, int version, List<String> keys, List<String> writers) {
     }
 }
