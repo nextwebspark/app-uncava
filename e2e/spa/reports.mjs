@@ -309,7 +309,7 @@ try {
   // ---------------------------------------------------------------- the side panel
   await step("R1.9", "a projects-list row opens the side panel with progress and phrased activity", async () => {
     const project = (await api("/projects", { token })).body.find((p) => p.id === PROJECT);
-    await page.goto(`${WEB}/`);
+    await page.goto(`${WEB}/positions`);
     await page.locator('[role="row"]').filter({ hasText: TITLE }).first().click();
     const drawer = page.getByRole("dialog", { name: new RegExp(TITLE) });
     await drawer.waitFor({ timeout: 10000 });

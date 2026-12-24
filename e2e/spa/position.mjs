@@ -161,6 +161,7 @@ try {
   if (!PROJECT) throw new Error("no mandate was created — every later case depends on it");
 
   await step("P1.3", "the list row opens the side panel, and Open position lands on the brief", async () => {
+    await page.goto(`${WEB}/positions`);
     await page.locator('[role="row"]').filter({ hasText: TITLE }).first().click();
     const drawer = page.getByRole("dialog", { name: new RegExp(TITLE) });
     await drawer.waitFor({ timeout: 10000 });

@@ -179,7 +179,7 @@ check_status 19.10 "the lead reads the report" 200
 REPORT="$LAST_BODY"
 rj() { printf '%s' "$REPORT" | jq -r "$1" 2>/dev/null; }
 
-check 19.11 "it has a head and the four chapters" "head,progress,market,remuneration,diversity" \
+check 19.11 "it has a head, the four chapters and the AI-assisted flag" "head,progress,market,remuneration,diversity,aiAssisted" \
   "$(rj '[keys_unsorted[]] | join(",")')"
 check 19.12 "the universe is the in-universe and shortlisted companies, never the declined" "3" \
   "$(rj '.head.universeCount')"

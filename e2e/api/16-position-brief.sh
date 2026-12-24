@@ -50,12 +50,11 @@ new_project "$(jq -nc --arg c "$CLIENT_ID" \
 check_code N16.1.5 "a mapping mandate refuses a separate mapping target" 400 VALIDATION_FAILED
 check N16.1.6 "…naming the field" "true" "$(json '.fieldErrors | has("mappingTargetDate")')"
 
-# 100 days from 1 Jan; 60% of them is 60 days, which lands on 2 March.
 new_project "$(jq -nc --arg c "$CLIENT_ID" \
-  '{clientId:$c, positionTitle:"Search Defaulted Target", projectType:"SEARCH",
+  '{clientId:$c, positionTitle:"Search Without Target", projectType:"SEARCH",
     startDate:"2027-01-01", deliveryDate:"2027-04-11"}')"
 check_status N16.1.7 "a search with a window and no mapping target is created" 201
-check N16.1.8 "…its mapping target defaulted to 60% of the window" "2027-03-02" "$(json '.mappingTargetDate')"
+check N16.1.8 "…its mapping target left unset, never defaulted" "null" "$(json '.mappingTargetDate')"
 
 new_project "$(jq -nc --arg c "$CLIENT_ID" \
   '{clientId:$c, positionTitle:"Search Explicit Target", projectType:"SEARCH",
