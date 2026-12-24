@@ -1,5 +1,6 @@
 import { formatInstantDate, formatInstantDateTime } from "../../../../lib/datetime/format";
 import type { BundleProblem, BundleProblemCode, BundleState, Migration, MigrationSource } from "../api/types";
+import { migrationWording } from "../wording";
 
 export const MIGRATIONS_PATH = "/platform/migrations";
 
@@ -125,35 +126,8 @@ export function recordsSummary(migration: Migration): string {
   return parts.join(" · ");
 }
 
-const PROBLEMS: Record<BundleProblemCode, string> = {
-  NOT_A_BUNDLE: "Not a zip file",
-  UNSAFE_PATH: "A path that leaves the bundle",
-  DUPLICATE_ENTRY: "The same file appears twice in the zip",
-  MISSING_MANIFEST: "No manifest.json",
-  MANIFEST_TOO_LARGE: "The manifest is larger than 1 MB",
-  UNKNOWN_ENTITY: "Not a kind of record the format has",
-  MISSING_FILE: "The manifest names a file the zip does not hold",
-  UNLISTED_FILE: "The zip holds this file, but the manifest does not name it",
-  COUNT_MISMATCH: "The manifest's count is not the number of records",
-  NOT_JSON: "Not a JSON record",
-  LINE_TOO_LONG: "A record longer than 4 MB",
-  MISSING_FIELD: "Missing",
-  UNKNOWN_FIELD: "Not a field this record has; put it in extra",
-  WRONG_TYPE: "The wrong kind of value",
-  NOT_ALLOWED_VALUE: "Not one of the values the field takes",
-  TOO_SHORT: "Shorter than the field takes",
-  TOO_LONG: "Longer than the field takes",
-  BAD_FORMAT: "Not in the field's format: a date and time with its offset, or a date",
-  DUPLICATE_ID: "The same id appears twice",
-  UNRESOLVED_REFERENCE: "Points at no record in the bundle",
-  MISSING_ATTACHMENT: "Its file is not in attachments/",
-  UNUSED_ATTACHMENT: "No record names this file",
-  ATTACHMENT_SIZE_MISMATCH: "Its file in attachments/ is a different size",
-  ATTACHMENT_CHECKSUM_MISMATCH: "Its file in attachments/ has a different checksum",
-};
-
 export function problemLabel(code: BundleProblemCode): string {
-  return PROBLEMS[code] ?? code;
+  return migrationWording.has(code) ? migrationWording.text(code) : code;
 }
 
 /** The check's report as a CSV: file, line, record, field and the problem. Never a value, as on screen. */
