@@ -9,13 +9,31 @@ export const platformWording = defineWording(
       kind: "description",
       text: "The sentences people read on screens, in emails and in reports. An edit is saved as a draft; nothing changes for anyone until it is published, and an earlier release can be put back at any time.",
     },
-    draftsBanner: { kind: "banner", text: "Only super admins see drafts. Everyone else still reads release {version}." },
+    draftsBanner: { kind: "help", text: "Only super admins see drafts. Everyone else reads release {version}." },
     cannotPublish: { kind: "banner", text: "You can save drafts, not publish them." },
     legend: {
       kind: "help",
       text: "Shipped: the text that came with the release. Edited: published here. Draft: saved here, not yet published.",
     },
+    searchHelp: {
+      kind: "help",
+      text: "Copy a sentence from any screen, email or report and paste it into the search, names and numbers included. Enter opens the first match.",
+    },
     noMatch: { kind: "empty-state", text: "No wording matches. Clear the search or pick another filter." },
+    notRewordable: {
+      kind: "empty-state",
+      text: "No text here says that. Buttons, tabs, menus, field labels and column headings are part of the app and can't be reworded here.",
+    },
+    hiddenByFilters: { kind: "empty-state", text: "Nothing matches with these filters. Clearing them shows {texts}." },
+    closestOnly: {
+      kind: "help",
+      text: "No text says exactly that, so these are the closest. Buttons, tabs, menus, field labels and column headings can't be reworded here.",
+    },
+    sameTextElsewhere: {
+      kind: "help",
+      text: "The same words are also shown in these places. Each is edited on its own.",
+    },
+    unsavedEdit: { kind: "dialog", text: "What you typed here hasn't been saved as a draft." },
     plainTextHint: {
       kind: "help",
       text: "Plain text only: no links or formatting. Words in braces are filled in for each reader; keep each one exactly as written.",

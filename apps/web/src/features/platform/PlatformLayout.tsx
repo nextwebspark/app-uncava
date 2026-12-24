@@ -32,7 +32,7 @@ export function PlatformLayout() {
       mobileTabs={workspaceTabs(isPureClient(user?.workspace?.roles ?? []))}
       mobileTitle="Uncava platform"
       contentClassName={
-        section?.grid && pathname === section.to
+        section?.grid && (section.gridThroughout || pathname === section.to)
           ? "flex h-full w-full flex-col"
           : cn("mx-auto px-4 pb-[60px] pt-5 sm:px-7 sm:pt-7", widthOf(section, pathname))
       }

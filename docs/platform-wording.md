@@ -120,10 +120,25 @@ none. Mockup: `../uncava-design/PlatformWording.dc.html`.
 
 ## The console
 
-- **Platform → Wording** (`features/platform/wording`): the grid (search, Page, Kind, All · Edited · Drafts · Shipped text
-  changed, Screens · Emails · Reports), the editor drawer (an email's text previewed in its frame with a sample
-  reader's details), Review and publish, and Releases. Publishing and moving a
-  release go through `PlatformStepUp` like every high-impact platform act.
+- **Platform → Wording** (`features/platform/wording`): the texts in the shared `DataGrid`, under the toolbar Strategy
+  and In universe use (`WordingToolbar`: Texts · Releases, search, Filter, Columns, Review and publish with the number
+  of drafts). Every column filters, sorts, resizes, drags to a new place, freezes and hides from its header, and the
+  browser remembers the layout; Shown in, Changed by and Key start hidden (`lib/wordingColumns.tsx`). A phone gets cards.
+  A row opens the editor drawer (an email's text previewed in its frame with a sample reader's details).
+- **One person can do all of it.** Whoever holds `WORDING_PUBLISH` publishes their own drafts: the review is a list of
+  every change, a required note and a fresh two-factor code (`PlatformStepUp`), not a second person's approval. Save and
+  review saves the draft and opens that review, which publishes every draft waiting, not only this one.
+- **The search takes what a person read** (`lib/wordingSearch.ts`, in the browser over the whole list): a sentence copied
+  from a screen finds its text with the names and numbers filled in, `{unitLower}` answers to "business unit" and
+  "client", curly quotes, ellipses, dashes, case and spacing are levelled, and a longer paste finds each text inside it.
+  Best match first until a column is sorted: the same text, the phrase, a paste holding the text, every word, then a page, area or key. With
+  nothing saying it, the closest texts are listed as such (one slip of a letter allowed). Enter opens the first.
+  `wordingSearch.test.ts` pastes every shipped screen text that fills words in and fails unless it is in the first ten.
+- **An empty result says why**: the filters are hiding matches (clearing them keeps the search), or no text says it, since
+  buttons, tabs, menus, field labels and column headings stay in code.
+- **The editor** inserts a word in braces at the cursor, draws one with no sample as what it holds (`[reset date]`), lists
+  the other texts that say exactly the same (each is edited on its own), and asks before closing or leaving
+  the page drops what was typed (the browser's Back is not caught, as everywhere in the app).
 
 ## The reports' side (`confidentialreport`)
 

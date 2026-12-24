@@ -27,7 +27,8 @@ export function PublishWordingDialog({
   const queryClient = useQueryClient();
   const toast = useToast();
   const words = useWording(platformWording, TEXTS);
-  const [note, setNote] = useState("");
+  // One change's own reason is the release's, until it is written over.
+  const [note, setNote] = useState(drafts.length === 1 ? (drafts[0].draft?.note ?? "") : "");
   const [formError, setFormError] = useState<string | null>(null);
 
   const publish = useMutation({
