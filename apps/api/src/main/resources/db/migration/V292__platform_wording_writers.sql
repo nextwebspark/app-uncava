@@ -8,7 +8,8 @@ CREATE TABLE app_lm_platform_wording_release_writer (
     PRIMARY KEY (version, key)
 );
 
--- V287's function, with the writers held to the same terms: only an erased account's reference may be emptied.
+-- V287's function, with the writers held to the same terms: only an erased account's reference may be emptied. Read
+-- through to_jsonb: NEW.written_by would fail on the other two tables, which have no such column.
 CREATE OR REPLACE FUNCTION app_lm_platform_wording_is_append_only() RETURNS trigger AS $$
 BEGIN
     IF TG_OP = 'UPDATE' THEN
@@ -21,7 +22,7 @@ BEGIN
             RETURN NEW;
         END IF;
         IF TG_TABLE_NAME = 'app_lm_platform_wording_release_writer'
-           AND NEW.written_by IS NULL
+           AND to_jsonb(NEW) -> 'written_by' = 'null'::jsonb
            AND (to_jsonb(NEW) - 'written_by') = (to_jsonb(OLD) - 'written_by') THEN
             RETURN NEW;
         END IF;

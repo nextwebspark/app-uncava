@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -110,7 +111,8 @@ public class WordingPublicationService {
             repository.removeDrafts(drafts.stream().map(WordingDraft::key).toList());
             reload.bump(Wording.SCOPE);
             return new Published(live, version, changes.stream().map(WordingChange::key).toList(),
-                    writers.values().stream().filter(Objects::nonNull).distinct().map(UUID::toString).sorted().toList());
+                    writers.values().stream().filter(Objects::nonNull).distinct().map(UUID::toString).sorted()
+                            .toList());
         });
         audit.event(PlatformEventType.WORDING_PUBLISHED)
                 .actor(userId)
@@ -220,12 +222,13 @@ public class WordingPublicationService {
         Map<String, Instant> asRead = new HashMap<>();
         approved.forEach(draft -> asRead.put(draft.key(), draft.updatedAt()));
         List<WordingDraft> drafts = repository.draftsLockedForPublish(asRead.keySet());
-        Set<String> unread = new TreeSet<>(asRead.keySet());
+        // A draft of a text the release no longer ships is discarded rather than published, so it is not unread.
+        Set<String> unread = asRead.keySet().stream().filter(key -> catalogue.entry(key).isPresent())
+                .collect(Collectors.toCollection(TreeSet::new));
         drafts.stream().filter(draft -> draft.updatedAt().equals(asRead.get(draft.key()))).map(WordingDraft::key)
                 .forEach(unread::remove);
         if (!unread.isEmpty()) {
-            throw ApiException.withProperty(ErrorCode.WORDING_DRAFTS_MOVED_ON, "keys",
-                    unread.stream().filter(key -> catalogue.entry(key).isPresent()).toList());
+            throw ApiException.withProperty(ErrorCode.WORDING_DRAFTS_MOVED_ON, "keys", List.copyOf(unread));
         }
         List<String> own = drafts.stream().filter(draft -> approverId.equals(draft.writerId())).map(WordingDraft::key)
                 .toList();

@@ -174,6 +174,34 @@ class PlatformWordingIntegrationTest extends PositionTemplateFlowSupport {
     }
 
     @Test
+    @DisplayName("a release and a label move still refuse a rewrite as append-only")
+    void aReleaseIsStillAppendOnly() throws Exception {
+        expect(200, putJson(superAdmin(), draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "Shorter")));
+        approve("Shorter");
+
+        assertThatThrownBy(() -> db.update("UPDATE app_lm_platform_wording_release SET note = 'Other'"))
+                .hasStackTraceContaining("append-only");
+        assertThatThrownBy(() -> db.update("UPDATE app_lm_platform_wording_label_move SET reason = 'Other'"))
+                .hasStackTraceContaining("append-only");
+    }
+
+    @Test
+    @DisplayName("an approval naming only texts the release no longer ships has nothing to publish")
+    void anApprovalOfDroppedTextsHasNothingToPublish() throws Exception {
+        expectRefused(409, "WORDING_NOTHING_TO_PUBLISH", postJson(approver(), WORDING + "/releases", """
+                {"note":"Gone","drafts":[{"key":"no.longer.shipped","updatedAt":"2026-12-01T10:00:00Z"}]}"""));
+    }
+
+    @Test
+    @DisplayName("a draft whose writer's account is erased may be approved by anyone")
+    void anErasedWritersDraftMayBeApproved() throws Exception {
+        expect(200, putJson(superAdmin(), draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "Shorter")));
+        db.update("UPDATE app_lm_platform_wording_draft SET updated_by = NULL");
+
+        assertThat(approve("Shorter").get("changes").get(0).get("writtenBy").isNull()).isTrue();
+    }
+
+    @Test
     @DisplayName("who wrote a published text is never rewritten, and only an erased account empties it")
     void aWriterOnRecordIsKept() throws Exception {
         expect(200, putJson(superAdmin(), draftOf(TOAST), DRAFT.formatted("\"{name} is archived.\"", "")));
