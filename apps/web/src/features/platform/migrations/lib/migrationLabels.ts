@@ -133,6 +133,7 @@ const PROBLEMS: Record<BundleProblemCode, string> = {
   MANIFEST_TOO_LARGE: "The manifest is larger than 1 MB",
   UNKNOWN_ENTITY: "Not a kind of record the format has",
   MISSING_FILE: "The manifest names a file the zip does not hold",
+  UNLISTED_FILE: "The zip holds this file, but the manifest does not name it",
   COUNT_MISMATCH: "The manifest's count is not the number of records",
   NOT_JSON: "Not a JSON record",
   LINE_TOO_LONG: "A record longer than 4 MB",
@@ -146,6 +147,7 @@ const PROBLEMS: Record<BundleProblemCode, string> = {
   DUPLICATE_ID: "The same id appears twice",
   UNRESOLVED_REFERENCE: "Points at no record in the bundle",
   MISSING_ATTACHMENT: "Its file is not in attachments/",
+  UNUSED_ATTACHMENT: "No record names this file",
   ATTACHMENT_SIZE_MISMATCH: "Its file in attachments/ is a different size",
   ATTACHMENT_CHECKSUM_MISMATCH: "Its file in attachments/ has a different checksum",
 };

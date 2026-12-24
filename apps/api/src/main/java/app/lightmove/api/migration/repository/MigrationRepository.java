@@ -184,6 +184,24 @@ public class MigrationRepository {
                 .update() > 0;
     }
 
+    /**
+     * Lets go of a check that did not finish, by dating its last touch {@code touchedAt}: it goes stale from there and
+     * is taken again, or given up, as any stale one is. Never back to queued, nor its attempt taken back: the check
+     * that stopped could then pass for the one that took it next.
+     */
+    public void releaseCheck(CheckClaim claim, Instant touchedAt) {
+        jdbc.sql("""
+                        UPDATE app_lm_migration SET check_claimed_at = :touchedAt
+                         WHERE id = :id AND bundle_state = 'CHECKING' AND check_attempts = :attempt
+                           AND bundle_upload_id = :upload
+                        """)
+                .param("touchedAt", Timestamp.from(touchedAt))
+                .param("id", claim.migrationId())
+                .param("attempt", claim.attempt())
+                .param("upload", claim.uploadId())
+                .update();
+    }
+
     /** Only while this check still holds it: a check that lost its claim writes nothing. */
     public boolean finishCheck(CheckClaim claim, BundleState outcome, @Nullable String sha256,
                                @Nullable BundleReport report) {

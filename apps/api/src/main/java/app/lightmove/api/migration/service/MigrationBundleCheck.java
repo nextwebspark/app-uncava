@@ -26,16 +26,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.node.ArrayNode;
-import tools.jackson.databind.node.ObjectNode;
-import tools.jackson.databind.node.StringNode;
 
 /**
  * One claimed check (docs/migration-console.md): the bundle's SHA-256, then {@link BundleValidator}'s report, then, for a
  * bundle with no problems, every record into staging under the firm's workspace. Read where it is stored, part by part.
  * Every part read and every staging batch touches the claim, so a long check is never taken as stale; a check whose
- * claim was taken anyway, or whose upload was replaced, stops at its next touch and writes nothing more.
+ * claim was taken anyway, or whose upload was replaced, stops at its next touch and writes nothing more. A failure to
+ * read or write goes to {@link MigrationCheckWorker}, which knows whether another attempt is worth making.
  */
 @Slf4j
 @Service
@@ -43,6 +40,8 @@ import tools.jackson.databind.node.StringNode;
 public class MigrationBundleCheck {
 
     static final int STAGING_BATCH = 500;
+    /** A record may be 4 MB, and 500 of those held at once took the instance's whole heap. */
+    static final int STAGING_BATCH_CHARS = 8 * 1024 * 1024;
 
     private final MigrationRepository migrations;
     private final MigrationPartRepository parts;
@@ -78,10 +77,6 @@ public class MigrationBundleCheck {
         } catch (FirmGone gone) {
             log.warn("Migration {} check stopped: its firm's workspace is no longer live", claim.migrationId());
             migrations.finishCheck(claim, BundleState.FAILED, null, null);
-        } catch (RuntimeException failed) {
-            // The class only, never the message: a failed insert's message can quote the record it carried.
-            log.warn("Migration {} bundle check failed: {}", claim.migrationId(), failed.getClass().getName());
-            migrations.finishCheck(claim, BundleState.FAILED, null, null);
         }
     }
 
@@ -98,11 +93,14 @@ public class MigrationBundleCheck {
             });
             List<StagedRecordDraft> batch = new ArrayList<>(STAGING_BATCH);
             long[] count = {0};
+            long[] heldChars = {0};
             validator.forEachRecord(open(migration, keys, claim), (entity, line, record) -> {
-                batch.add(new StagedRecordDraft(entity, record.path("id").asString(), line,
-                        withoutNul(record).toString()));
-                if (batch.size() == STAGING_BATCH) {
+                String payload = record.toString();
+                batch.add(new StagedRecordDraft(entity, record.path("id").asString(), line, payload));
+                heldChars[0] += payload.length();
+                if (batch.size() == STAGING_BATCH || heldChars[0] >= STAGING_BATCH_CHARS) {
                     count[0] += flush(migration, claim, batch);
+                    heldChars[0] = 0;
                 }
             });
             count[0] += flush(migration, claim, batch);
@@ -139,25 +137,6 @@ public class MigrationBundleCheck {
         if (!Boolean.TRUE.equals(live)) {
             throw new FirmGone();
         }
-    }
-
-    /**
-     * Postgres's jsonb refuses a NUL character, which JSON allows and an old system's notes do carry: the one character
-     * staging drops (as {@code PersonVendorRecordStore} does), rather than failing the whole check on it.
-     */
-    static JsonNode withoutNul(JsonNode node) {
-        if (node.isString()) {
-            String text = node.asString();
-            return text.indexOf('\u0000') < 0 ? node : StringNode.valueOf(text.replace("\u0000", ""));
-        }
-        if (node instanceof ObjectNode object) {
-            object.propertyNames().forEach(name -> object.set(name, withoutNul(object.get(name))));
-        } else if (node instanceof ArrayNode array) {
-            for (int index = 0; index < array.size(); index++) {
-                array.set(index, withoutNul(array.get(index)));
-            }
-        }
-        return node;
     }
 
     private String sha256Of(Migration migration, List<String> keys, CheckClaim claim) {
