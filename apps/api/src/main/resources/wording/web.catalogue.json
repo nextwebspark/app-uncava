@@ -8926,6 +8926,174 @@
       "text": "{fullName} moved to {stageLabel} · {statusLabel}"
     },
     {
+      "key": "platform.migrations.ATTACHMENT_CHECKSUM_MISMATCH",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Its file in attachments/ has a different checksum"
+    },
+    {
+      "key": "platform.migrations.ATTACHMENT_SIZE_MISMATCH",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Its file in attachments/ is a different size"
+    },
+    {
+      "key": "platform.migrations.BAD_FORMAT",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Not in the field's format: a date and time with its offset, or a date"
+    },
+    {
+      "key": "platform.migrations.COUNT_MISMATCH",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "The manifest's count is not the number of records"
+    },
+    {
+      "key": "platform.migrations.DUPLICATE_ENTRY",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "The same file appears twice in the zip"
+    },
+    {
+      "key": "platform.migrations.DUPLICATE_ID",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "The same id appears twice"
+    },
+    {
+      "key": "platform.migrations.LINE_TOO_LONG",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "A record longer than 4 MB"
+    },
+    {
+      "key": "platform.migrations.MANIFEST_TOO_LARGE",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "The manifest is larger than 1 MB"
+    },
+    {
+      "key": "platform.migrations.MISSING_ATTACHMENT",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Its file is not in attachments/"
+    },
+    {
+      "key": "platform.migrations.MISSING_FIELD",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Missing"
+    },
+    {
+      "key": "platform.migrations.MISSING_FILE",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "The manifest names a file the zip does not hold"
+    },
+    {
+      "key": "platform.migrations.MISSING_MANIFEST",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "No manifest.json"
+    },
+    {
+      "key": "platform.migrations.NOT_A_BUNDLE",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Not a zip file"
+    },
+    {
+      "key": "platform.migrations.NOT_ALLOWED_VALUE",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Not one of the values the field takes"
+    },
+    {
+      "key": "platform.migrations.NOT_JSON",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Not a JSON record"
+    },
+    {
+      "key": "platform.migrations.TOO_LONG",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Longer than the field takes"
+    },
+    {
+      "key": "platform.migrations.TOO_SHORT",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Shorter than the field takes"
+    },
+    {
+      "key": "platform.migrations.UNKNOWN_ENTITY",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Not a kind of record the format has"
+    },
+    {
+      "key": "platform.migrations.UNKNOWN_FIELD",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Not a field this record has; put it in extra"
+    },
+    {
+      "key": "platform.migrations.UNLISTED_FILE",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "The zip holds this file, but the manifest does not name it"
+    },
+    {
+      "key": "platform.migrations.UNRESOLVED_REFERENCE",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "Points at no record in the bundle"
+    },
+    {
+      "key": "platform.migrations.UNSAFE_PATH",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "A path that leaves the bundle"
+    },
+    {
+      "key": "platform.migrations.UNUSED_ATTACHMENT",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "No record names this file"
+    },
+    {
+      "key": "platform.migrations.WRONG_TYPE",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "error",
+      "text": "The wrong kind of value"
+    },
+    {
       "key": "platform.wording.cannotPublish",
       "page": "Platform",
       "area": "Wording",

@@ -194,7 +194,7 @@
   "features/platform/migrations/components/CheckStep.tsx": 6,
   "features/platform/migrations/components/NewMigrationDialog.tsx": 5,
   "features/platform/migrations/components/UploadStep.tsx": 2,
-  "features/platform/migrations/lib/migrationLabels.ts": 21,
+  "features/platform/migrations/lib/migrationLabels.ts": 1,
   "features/platform/migrations/pages/migrationFixtures.ts": 2,
   "features/platform/migrations/pages/MigrationsPage.tsx": 2,
   "features/platform/PlatformUnavailable.tsx": 1,

@@ -61,17 +61,22 @@ recorded part keys once, when it claims:
 3. **`BundleValidator`**, as in [migration-bundle.md](migration-bundle.md). Attachments are read in the order the zip
    stores them, so no part is fetched twice.
 4. **Staging (M3).** A bundle with no problems has every record written to `app_lm_migration_staged_record` under the
-   firm's workspace, in its `WorkspaceScope`, 500 to a transaction, replacing whatever an earlier attempt staged. Each
-   row holds the record as JSON, its entity, source id and line, and waits as `PENDING`. Every staging transaction
+   firm's workspace, in its `WorkspaceScope`, at most 500 records or about 8 MB to a
+   transaction, replacing whatever an earlier attempt staged. Each row holds the record as JSON, its entity, source id
+   and line, and waits as `PENDING`. Every staging transaction
    first holds the firm's row `FOR SHARE` and checks it is still live, so a deletion or the purge waits for the batch
    rather than people's records landing in a workspace on its way out; a firm gone ends the check `FAILED`.
 
 The check touches its claim with every part it reads and in every staging transaction, and each touch and its finish
 name the attempt and the upload it claimed: a check whose claim another instance took, or whose upload was replaced,
-stops at its next touch and writes nothing. A NUL character in a record, which JSON allows and Postgres's jsonb
-refuses, is dropped as the record is staged. A check that stops touching it for `check-stale-after` (15 minutes) is taken
-again by another instance, and one taken three times is given up as `FAILED`. A bundle with problems is `PROBLEMS`:
-the page shows the first 500 by file, line, record id, field and code, never a value, and nothing is staged.
+stops at its next touch and writes nothing.
+
+A check that stops on an error (the bucket or the database not answering) is taken again a minute later, and one whose
+instance shuts down, as a deploy does, is let go at once for another to take. A check that stops touching its claim for
+`check-stale-after` (15 minutes) is taken again by another instance. One taken three times is given up as
+`FAILED`.
+
+A bundle with problems is `PROBLEMS`: the page shows the first 500 by file, line, record id, field and code, never a value, and nothing is staged.
 
 ## Data held
 
