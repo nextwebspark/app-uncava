@@ -941,7 +941,8 @@ V266 is the migration console's first part (`docs/migration-console.md`, `docs/d
 (`firm_workspace_id`), its sandbox (`sandbox_workspace_id`), the migration's own `SERVICE` account (one per migration),
 the source system and label, and the uploaded bundle's state (`NONE`, `UPLOADING`, `QUEUED`, `CHECKING`, `PASSED`,
 `PROBLEMS`, `FAILED`), name, size, SHA-256 and the check's `report` (counts and problems by place and code, never a
-value), with the check's claim (`check_attempts`, `check_claimed_at`). `ref_number` gives the console's `M-0012`.
+value), with the check's claim (`check_attempts`, `check_claimed_at`). `ref_number` gives the console's `M-0012`. In `NONE`,
+a `bundle_upload_id` names an upload thrown away whose stored parts are still to be deleted (`AbandonedUploadSweeper`).
 `app_lm_migration_part` records each arrived part of an upload by number, size and `storage_key`, a key of its own per
 PUT under the firm's documents (`ws/{firm}/migrations/{id}/bundle/{uploadId}/`), recorded under the migration's row
 lock so the bytes a check reads never change. The `ON DELETE CASCADE`s on `firm_workspace_id` and `sandbox_for` never

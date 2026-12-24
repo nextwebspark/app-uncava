@@ -8,6 +8,7 @@ import * as migrationApi from "../api/migrationApi";
 import type { Migration } from "../api/types";
 import { fileFacts, isBeingChecked } from "../lib/migrationLabels";
 import { uploadBundle } from "../lib/uploadBundle";
+import { migrationPageWording } from "../wording";
 
 /** Upload (`PlatformMigrations.dc.html`, `upload`): the firm's export, sent in parts, then checked. */
 export function UploadStep({ migration, onCheck }: { migration: Migration; onCheck: () => void }) {
@@ -71,8 +72,7 @@ export function UploadStep({ migration, onCheck }: { migration: Migration; onChe
         </div>
       )}
       <p className="font-mono text-xs text-u-text3">
-        The file is kept encrypted for this migration and deleted 30 days after it goes live. Nobody outside Uncava's
-        migration team can open it.
+        {migrationPageWording.text("exportKept")}
       </p>
     </div>
   );

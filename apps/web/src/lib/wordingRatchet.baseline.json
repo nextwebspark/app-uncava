@@ -193,7 +193,7 @@
   "features/platform/evals/pages/judgeFixtures.ts": 20,
   "features/platform/migrations/components/CheckStep.tsx": 6,
   "features/platform/migrations/components/NewMigrationDialog.tsx": 5,
-  "features/platform/migrations/components/UploadStep.tsx": 2,
+  "features/platform/migrations/components/UploadStep.tsx": 1,
   "features/platform/migrations/lib/migrationLabels.ts": 1,
   "features/platform/migrations/pages/migrationFixtures.ts": 2,
   "features/platform/migrations/pages/MigrationsPage.tsx": 2,

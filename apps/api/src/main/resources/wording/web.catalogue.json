@@ -8926,6 +8926,34 @@
       "text": "{fullName} moved to {stageLabel} · {statusLabel}"
     },
     {
+      "key": "platform.migrationPage.deleted",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "toast",
+      "text": "{ref} was deleted"
+    },
+    {
+      "key": "platform.migrationPage.deleteWhatGoes",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "dialog",
+      "text": "The firm's export, everything read from it and the sandbox are deleted. This cannot be undone."
+    },
+    {
+      "key": "platform.migrationPage.deleteWhatStays",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "dialog",
+      "text": "The firm's own workspace, {firm}, does not change."
+    },
+    {
+      "key": "platform.migrationPage.exportKept",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "help",
+      "text": "The file is kept encrypted for this migration until another file replaces it or the migration is deleted. Nobody outside Uncava's migration team can open it."
+    },
+    {
       "key": "platform.migrations.ATTACHMENT_CHECKSUM_MISMATCH",
       "page": "Platform",
       "area": "Migrations",

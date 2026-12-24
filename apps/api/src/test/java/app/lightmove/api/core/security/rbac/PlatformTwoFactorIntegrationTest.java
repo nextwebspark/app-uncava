@@ -2,6 +2,7 @@ package app.lightmove.api.core.security.rbac;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -155,6 +156,20 @@ class PlatformTwoFactorIntegrationTest extends BillingFlowSupport {
         stepUp(admin, freshCode(admin, secret));
 
         assertThat(as(admin, publish).getResponse().getStatus()).isEqualTo(201);
+    }
+
+    @Test
+    @DisplayName("deleting a migration, which nobody can take back, asks for a fresh code first")
+    void deletingAMigrationAsksForAFreshCode() throws Exception {
+        Session admin = superAdminSession();
+        String secret = enrol(admin);
+        MockHttpServletRequestBuilder delete = delete("/api/v1/platform/migrations/" + UUID.randomUUID());
+
+        expectRefused(403, "PLATFORM_STEP_UP_REQUIRED", as(admin, delete));
+
+        stepUp(admin, freshCode(admin, secret));
+
+        expectRefused(404, "NOT_FOUND", as(admin, delete));
     }
 
     @Test

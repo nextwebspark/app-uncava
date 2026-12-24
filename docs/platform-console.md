@@ -49,7 +49,7 @@ The call path every prompt goes through is `docs/llm-guardrails.md`. The second 
   action, and the `/platform` chunk is lazy, so tenant users never download it; the server refuses regardless.
 - **Two-factor.** With `lightmove.platform.require-two-factor` on, a super admin without a factor is answered
   `PLATFORM_TWO_FACTOR_REQUIRED` and shown Set up two-factor. High-impact acts (a sub-processor change published, a variable change or reset, a
-  prompt put live or rolled back, a wording release published or moved, a credit grant, an invoiced subscription, a firm's export uploaded) also need a code entered within the
+  prompt put live or rolled back, a wording release published or moved, a credit grant, an invoiced subscription, a firm's export uploaded, a migration deleted) also need a code entered within the
   last ten minutes (`PLATFORM_STEP_UP_REQUIRED`, the Confirm it's you dialog).
 
 ## Variables
@@ -171,6 +171,8 @@ parts and the check are [migration-console.md](migration-console.md); the plan i
   `PUT …/uploads/{uploadId}/parts/{n}` and `POST …/uploads/{uploadId}/finish`, audited `MIGRATION_BUNDLE_UPLOADED`.
 - **Check**: `MigrationCheckWorker` validates the bundle where it is stored and stages its records under the firm's
   workspace. The page shows the counts and the first 500 problems by file, line, record id and field.
+- **Delete** (`DELETE …/{id}`, `MIGRATION_MANAGE` and a fresh code): the export, its staged records, the migration and its
+  sandbox; audited `MIGRATION_DELETED`. An export replaced, deleted or abandoned is `MIGRATION_BUNDLE_DISCARDED`.
 
 ## Nothing outside the database
 
