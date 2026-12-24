@@ -149,10 +149,13 @@ ADMIN_PROJECTS=$(json 'length')
 check R6.1 "an admin sees every mandate in the workspace" "true" "$(test "$ADMIN_PROJECTS" -ge 3 && echo true || echo false)"
 
 get /projects -H "$(auth_header "$MEMBER_TOKEN")"
-check R6.2 "a staff member sees them all too, seat or no seat" "$ADMIN_PROJECTS" "$(json 'length')"
+check R6.2 "a staff member with no seat sees none" "0" "$(json 'length')"
+
+get /projects -H "$(auth_header "$MEMBER2_TOKEN")"
+check R6.2a "a staff member seated on one sees that one alone" "$LED_PROJECT_ID" "$(json '[.[].id] | join(",")')"
 
 get /projects -H "$(auth_header "$DUAL_TOKEN")"
-check R6.3 "so does the dual-role member — CLIENT does not narrow staff" "$ADMIN_PROJECTS" "$(json 'length')"
+check R6.3 "nor does the dual-role member, seated nowhere either" "0" "$(json 'length')"
 
 get /projects -H "$(auth_header "$CLIENT_TOKEN")"
 check R6.4 "the pure client sees ONLY the mandate they are seated on" "1" "$(json 'length')"

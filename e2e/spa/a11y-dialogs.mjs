@@ -65,7 +65,7 @@ try {
   const page = await context.newPage();
 
   console.log("\n── New position (modal) ──");
-  await page.goto(`${WEB}/`, { waitUntil: "networkidle" });
+  await page.goto(`${WEB}/positions`, { waitUntil: "networkidle" });
   const opener = page.getByRole("button", { name: "New position" }).first();
   await opener.click();
   await page.getByRole("dialog", { name: "New position" }).waitFor();

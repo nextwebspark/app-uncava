@@ -171,6 +171,18 @@ const openAccordion = async (label) => {
 // The header div also carries role=button, so Reset has to be matched as a real <button>.
 const resetButton = () => page.locator('[aria-label="Filters"] button').filter({ hasText: /^Reset$/ }).first();
 const sortHeader = (name) => page.locator('[role="columnheader"] button').filter({ hasText: new RegExp(`^${name}`, "i") }).first();
+/** A column header opens its menu, and the menu sorts. */
+const sortBy = async (name, direction) => {
+  await sortHeader(name).click();
+  await page.getByRole("button", { name: new RegExp(`^Sort ${direction}`) }).click();
+  await page.waitForTimeout(2000);
+};
+/** "$1.5B" as a number, so an order can be read off the cells; a blank is NaN. */
+const moneyOf = (text) => {
+  const [, figure, unit] = text.match(/^\$([\d.,]+)([KMBT]?)$/i) ?? [];
+  return figure ? Number(figure.replace(/,/g, "")) * { "": 1, K: 1e3, M: 1e6, B: 1e9, T: 1e12 }[unit.toUpperCase()] : NaN;
+};
+const inOrder = (values, precedes) => values.length > 1 && values.every((value, i) => i === 0 || precedes(values[i - 1], value));
 const toastText = async () => (await page.locator('[role="status"]').first().innerText().catch(() => "(no toast)")).trim();
 
 /** Wipe the mandate's saved filter server-side and reload, so every case starts at the whole universe. */
@@ -349,8 +361,7 @@ try {
   section("S5  sorting runs on the server, in both directions");
   await step("S5.1", "the Company header sorts alphabetically", async () => {
     await freshFilter();
-    await sortHeader("COMPANY").click();
-    await page.waitForTimeout(2000);
+    await sortBy("COMPANY", "ascending");
     const names = await columnValues("COMPANY");
     // Expected comes from the database, not from JS. localeCompare is ICU and Postgres sorts in its
     // own collation; the two disagree on punctuation, so a name beginning with ' or " or # made this
@@ -363,15 +374,16 @@ try {
   });
   await step("S5.2", "an ascending revenue sort buries the blanks", async () => {
     await freshFilter();
-    const header = sortHeader("REVENUE");
-    await header.click(); await page.waitForTimeout(1800);   // descending
-    const descending = await columnValues("REVENUE");
-    await header.click(); await page.waitForTimeout(1800);   // ascending
-    const ascending = await columnValues("REVENUE");
-    check("S5.2a", "descending revenue opens on real figures", false, descending[0] === "—");
+    await sortBy("REVENUE", "descending");
+    const descending = (await columnValues("REVENUE")).slice(0, 5);
+    await sortBy("REVENUE", "ascending");
+    const ascending = (await columnValues("REVENUE")).slice(0, 5);
+    // A NaN compares false both ways, so a blank among them fails the order too.
+    check("S5.2a", `descending revenue opens on real figures, largest first (${descending.join(", ")})`, true,
+      inOrder(descending.map(moneyOf), (a, b) => a >= b));
     // Apollo publishes a figure on one row in ten; without NULLS LAST this is nine pages of blanks.
-    check("S5.2b", "ascending revenue does not open on the nine-in-ten blank rows", false, ascending[0] === "—");
-    note("S5.2c", `revenue ascending opens on ${ascending.slice(0, 3).join(", ")}`);
+    check("S5.2b", `ascending revenue opens on the smallest figures, not the nine-in-ten blank rows (${ascending.join(", ")})`, true,
+      inOrder(ascending.map(moneyOf), (a, b) => a <= b) && moneyOf(ascending[0]) < moneyOf(descending[0]));
     await shot("sort-revenue-asc");
   });
   await step("S5.3", "a sort change returns to page 1", async () => {
@@ -379,8 +391,7 @@ try {
     await page.getByRole("button", { name: "Next page" }).click();
     await page.waitForTimeout(1500);
     const onPageTwo = (await barText()).startsWith(`${PAGE_SIZE + 1} - `);
-    await sortHeader("COMPANY").click();
-    await page.waitForTimeout(2000);
+    await sortBy("COMPANY", "ascending");
     check("S5.3", "changing the sort returns to page 1", true, onPageTwo && (await barText()).startsWith(`${pageRange(1)} `));
   });
 
