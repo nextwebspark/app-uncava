@@ -10,4 +10,14 @@ import org.springframework.modulith.NamedInterface;
 @NamedInterface(name = "api", propagate = false)
 public record CandidateStatusChanged(UUID workspaceId, UUID projectId, UUID candidateId, UUID personId,
                                      String fromStatus, String toStatus, String toLabel, boolean outOfProcess,
-                                     UUID changedBy) {}
+                                     UUID changedBy) {
+
+    /** They now hold the position: V163's Placed, whatever the workspace calls it. */
+    public boolean isPlacement() {
+        return CandidateStatusDefinition.PLACED_KEY.equals(toStatus);
+    }
+
+    public boolean undoesPlacement() {
+        return CandidateStatusDefinition.PLACED_KEY.equals(fromStatus) && !isPlacement();
+    }
+}

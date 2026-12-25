@@ -119,7 +119,7 @@ public class CandidatePoolService {
 
     @Transactional(readOnly = true)
     public long sizeOf(UUID workspaceId) {
-        return people.countByWorkspaceId(workspaceId);
+        return pool.size(workspaceId);
     }
 
     /**

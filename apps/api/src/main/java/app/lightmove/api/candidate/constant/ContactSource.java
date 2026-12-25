@@ -24,7 +24,7 @@ public enum ContactSource {
 
     public static ContactSource ofDoor(CandidateSource door) {
         return switch (door) {
-            case MANUAL -> MANUAL;
+            case MANUAL, COMPANY_CONTACT -> MANUAL;
             case CSV -> CSV;
             case EXTENSION -> EXTENSION;
             case AI_SOURCED -> AI_SOURCED;

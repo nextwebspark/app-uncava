@@ -1,6 +1,7 @@
 package app.lightmove.api.project.service;
 
 import app.lightmove.api.core.security.rbac.ProjectAction;
+import app.lightmove.api.project.constant.ProjectStage;
 import app.lightmove.api.project.model.Project;
 import app.lightmove.api.project.model.ProjectMember;
 import app.lightmove.api.project.repository.ProjectMemberRepository;
@@ -49,6 +50,11 @@ public class ProjectLookup {
 
     public List<Project> findAllById(Iterable<UUID> projectIds) {
         return projects.findAllById(projectIds);
+    }
+
+    /** Of the workspace's clients, those with a position still being worked. */
+    public Set<UUID> clientIdsWithLivePosition(UUID workspaceId) {
+        return projects.findClientIdsWithLivePosition(workspaceId, List.of(ProjectStage.DELIVERED, ProjectStage.CLOSED));
     }
 
     /** Every position this member row holds a seat on. */

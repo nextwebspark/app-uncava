@@ -237,6 +237,11 @@ class CandidateRequestReader {
     }
 
     CandidateSource resolveSource(String token) {
-        return ApiValueEnum.parse(CandidateSource.class, token, CandidateSource.MANUAL, "candidate source");
+        CandidateSource source = ApiValueEnum.parse(CandidateSource.class, token, CandidateSource.MANUAL,
+                "candidate source");
+        if (source == CandidateSource.COMPANY_CONTACT) {
+            throw new ApiException(ErrorCode.VALIDATION_FAILED, "A company's page is no door onto a position");
+        }
+        return source;
     }
 }

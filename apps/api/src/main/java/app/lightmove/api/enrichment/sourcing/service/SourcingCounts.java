@@ -89,14 +89,15 @@ public class SourcingCounts {
 
     private CompanyCount companyCount(SourcingCompany company, SearchCriteria criteria, boolean counted) {
         if (company.linkedinSlug() == null || !counted) {
-            return new CompanyCount(company.triageCompanyId(), company.companyName(), company.linkedinSlug() != null,
-                    0, 0, 0);
+            return new CompanyCount(company.triageCompanyId(), company.companyName(), company.domain(),
+                    company.linkedinSlug() != null, 0, 0, 0);
         }
         List<String> countries = criteria.countriesFor(company);
         long match = live.count(company.employer(), TitleTier.of(criteria.words()), countries);
         long onFile = Math.min(match, cache.onFile(live, company.employer(), criteria.words(), countries));
         long toBuy = Math.min(criteria.perCompany(), match - onFile);
-        return new CompanyCount(company.triageCompanyId(), company.companyName(), true, match, onFile, toBuy);
+        return new CompanyCount(company.triageCompanyId(), company.companyName(), company.domain(), true, match, onFile,
+                toBuy);
     }
 
     private static <T> Future<T> submit(ExecutorService pool, Callable<T> count) {

@@ -5,12 +5,15 @@ import app.lightmove.api.common.location.service.Countries;
 import app.lightmove.api.common.persona.model.HiringPersona;
 import app.lightmove.api.common.persona.model.PersonaSeed;
 import app.lightmove.api.core.persistence.model.BaseEntity;
+import app.lightmove.api.project.constant.CompanyRelationship;
+import app.lightmove.api.project.constant.OffLimitsMode;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -50,7 +53,7 @@ public class Client extends BaseEntity {
     @Column(name = "hq_country", length = 64)
     private String hqCountry;
 
-    /** Snapshotted on a DB pick and left alone by the drawer's edit; null for a custom record. */
+    /** Snapshotted on a DB pick; the Companies page may correct it. */
     @Column(name = "hq_city")
     private String hqCity;
 
@@ -61,7 +64,7 @@ public class Client extends BaseEntity {
     @Column(length = 160)
     private String domain;
 
-    /** Free text — distinct from Strategy's off-limits company list. */
+    /** Free text, and why {@link #offLimits()} holds — distinct from Strategy's off-limits company list. */
     @Setter
     @Column(name = "off_limits_note")
     private String offLimitsNote;
@@ -84,6 +87,35 @@ public class Client extends BaseEntity {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "persona", nullable = false)
     private HiringPersona persona = HiringPersona.empty();
+
+    /** V293: where the agency stands with the company. A position opened makes it an active client. */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private CompanyRelationship relationship = CompanyRelationship.PROSPECT;
+
+    @Column(name = "relationship_set_at", nullable = false)
+    private Instant relationshipSetAt = Instant.now();
+
+    /** Who keeps the relationship. It changes nobody's access. */
+    @Column(name = "owner_user_id")
+    private UUID ownerUserId;
+
+    @Column(name = "client_since")
+    private LocalDate clientSince;
+
+    /** Companies of the workspace sharing it, whatever its case, are one group. */
+    @Column(name = "group_name", length = 160)
+    private String groupName;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "off_limits_mode", nullable = false, length = 16)
+    private OffLimitsMode offLimitsMode = OffLimitsMode.NONE;
+
+    @Column(name = "off_limits_until")
+    private LocalDate offLimitsUntil;
+
+    @Column(name = "off_limits_covers_group", nullable = false)
+    private boolean offLimitsCoversGroup;
 
     @Column(name = "created_by", nullable = false)
     private UUID createdBy;
@@ -121,6 +153,7 @@ public class Client extends BaseEntity {
         client.hqCountry = Countries.nameOf(hqCountry);
         client.domain = domain;
         client.createdBy = createdBy;
+        client.ownerUserId = createdBy;
         return client;
     }
 
@@ -138,8 +171,53 @@ public class Client extends BaseEntity {
         }
     }
 
+    /** The Companies page's edit: the company's own facts, a null one left as it is. */
+    public void describe(CompanyBasics basics) {
+        this.name = basics.name().trim();
+        this.sector = patched(basics.sector(), this.sector);
+        this.hqCity = basics.hqCity() == null ? this.hqCity : Countries.cityOf(basics.hqCity());
+        if (companySource == null) {
+            this.hqCountry = basics.hqCountry() == null ? this.hqCountry : Countries.nameOf(basics.hqCountry());
+            this.domain = patched(basics.domain(), this.domain);
+        }
+    }
+
     public void describePersona(HiringPersona persona) {
         this.persona = persona == null ? HiringPersona.empty() : persona;
+    }
+
+    public void stand(CompanyRelationship relationship, LocalDate clientSince, Instant at) {
+        if (this.relationship != relationship) {
+            this.relationship = relationship;
+            this.relationshipSetAt = at;
+        }
+        this.clientSince = clientSince;
+    }
+
+    public void ownedBy(UUID ownerUserId) {
+        this.ownerUserId = ownerUserId;
+    }
+
+    public void joinGroup(String groupName) {
+        this.groupName = groupName == null || groupName.isBlank() ? null : groupName.trim();
+    }
+
+    public OffLimitsTerm offLimits() {
+        return new OffLimitsTerm(offLimitsMode, offLimitsUntil, offLimitsCoversGroup);
+    }
+
+    public void putOffLimits(OffLimitsTerm term) {
+        this.offLimitsMode = term.mode();
+        this.offLimitsUntil = term.until();
+        this.offLimitsCoversGroup = term.coversGroup();
+    }
+
+    /** A position with the company makes it an active client, off-limits for sourcing at least while the search runs. */
+    public void takeOnPosition(LocalDate today, Instant at) {
+        stand(CompanyRelationship.ACTIVE_CLIENT, clientSince == null ? today : clientSince, at);
+        if (offLimitsMode == OffLimitsMode.NONE) {
+            putOffLimits(OffLimitsTerm.whileLive(offLimitsCoversGroup));
+        }
     }
 
     public boolean isArchived() {

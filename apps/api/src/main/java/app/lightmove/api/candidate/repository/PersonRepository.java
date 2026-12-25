@@ -1,5 +1,6 @@
 package app.lightmove.api.candidate.repository;
 
+import app.lightmove.api.candidate.model.CompanyContact;
 import app.lightmove.api.candidate.model.Person;
 import app.lightmove.api.candidate.model.PersonEmailKey;
 import app.lightmove.api.core.error.constant.ErrorCode;
@@ -18,8 +19,6 @@ import org.springframework.data.jpa.repository.Query;
 public interface PersonRepository extends JpaRepository<Person, UUID> {
 
     Optional<Person> findByIdAndWorkspaceId(UUID id, UUID workspaceId);
-
-    long countByWorkspaceId(UUID workspaceId);
 
     boolean existsByIdAndWorkspaceId(UUID id, UUID workspaceId);
 
@@ -60,4 +59,14 @@ public interface PersonRepository extends JpaRepository<Person, UUID> {
               and lower(c.companyName) = lower(:employerName)
             """)
     List<Person> findNamedAtEmployer(UUID workspaceId, String fullName, String employerName);
+
+    @Query("""
+            select new app.lightmove.api.candidate.model.CompanyContact(p.id, p.fullName, p.title, p.doNotContact,
+                case when exists (select 1 from p.contacts k where k.channel = 'EMAIL')
+                     then true else false end,
+                case when exists (select 1 from p.contacts k where k.channel = 'PHONE')
+                     then true else false end)
+            from Person p where p.workspaceId = :workspaceId and p.id in :personIds
+            """)
+    List<CompanyContact> findCompanyContacts(UUID workspaceId, Collection<UUID> personIds);
 }

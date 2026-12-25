@@ -21,6 +21,11 @@ public class ClientLookup {
         return clients.findByIdAndWorkspaceId(clientId, workspaceId);
     }
 
+    /** Every record of the workspace, archived ones too. */
+    public List<Client> findAllOfWorkspace(UUID workspaceId) {
+        return clients.findByWorkspaceIdOrderByNameAsc(workspaceId);
+    }
+
     public List<Client> findAllById(Iterable<UUID> clientIds) {
         return clients.findAllById(clientIds);
     }

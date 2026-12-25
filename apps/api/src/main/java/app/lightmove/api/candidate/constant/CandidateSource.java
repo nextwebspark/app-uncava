@@ -33,7 +33,13 @@ public enum CandidateSource implements ApiValueEnum {
     AI_SOURCED("ai_sourced"),
 
     /** Ticked on a page of Strategy's People mode: the search hit is the research, like {@link #AI_SOURCED}. */
-    PEOPLE_SEARCH("people_search");
+    PEOPLE_SEARCH("people_search"),
+
+    /**
+     * Added on a company's page as someone who works there. Never a mapping's door, and until a position maps them
+     * they are no candidate: the Candidates page leaves them out.
+     */
+    COMPANY_CONTACT("company_contact");
 
     private final String value;
 

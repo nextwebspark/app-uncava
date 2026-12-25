@@ -30,7 +30,9 @@ final class SubjectAccessStatements {
                 name + " holds this record and decides how it is used. Uncava provides the software it is kept in.",
                 name + " uses this record for executive search: to find and assess people for the positions it is"
                         + " asked to fill" + (firm.agency() ? " for its clients" : "") + ", and to approach them"
-                        + " about those positions.",
+                        + " about those positions."
+                        + (firm.agency() ? " It also keeps in touch with people at the companies it works for, or"
+                                + " would like to." : ""),
                 recipientsOf(firm, positions, mappedProjectIds),
                 firm.retentionMonths() == null
                         ? name + " keeps records until they are deleted."
@@ -84,6 +86,7 @@ final class SubjectAccessStatements {
                 + " professional profiles.");
         sources.put("people_search", "Found through People Search, in a people-search provider's index of public"
                 + " professional profiles.");
+        sources.put("company_contact", "Added by someone on the team as a person who works at a company the team knows.");
         sources.put("contactout", "ContactOut, a provider of professional profiles and contact details.");
         sources.put("brightdata", "Bright Data, a provider of public professional profiles.");
         sources.put("harvestapi", "HarvestAPI, which reads public professional profiles.");

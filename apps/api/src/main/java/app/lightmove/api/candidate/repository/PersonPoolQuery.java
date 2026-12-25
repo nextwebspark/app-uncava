@@ -130,6 +130,11 @@ public class PersonPoolQuery {
             CASE p.seniority_level WHEN 'BOARD' THEN 0 WHEN 'C_SUITE' THEN 1 WHEN 'N_MINUS_1' THEN 2
                                    WHEN 'N_MINUS_2' THEN 3 WHEN 'N_MINUS_3' THEN 4 END""";
 
+    /** Someone added on a company's page is that company's contact, and no candidate until a position maps them. */
+    private static final String IS_CANDIDATE = """
+            (%1$s.source <> 'COMPANY_CONTACT'
+             OR EXISTS (SELECT 1 FROM app_lm_project_candidate m WHERE m.person_id = %1$s.id))""";
+
     private final NamedParameterJdbcTemplate jdbc;
 
     public List<UUID> page(UUID workspaceId, UUID callerId, PoolCriteria criteria, int offset, int limit) {
@@ -166,12 +171,19 @@ public class PersonPoolQuery {
                 + " count(*) FILTER (WHERE " + CONSENT_ENDING + ") AS consent_ending,"
                 + " count(*) FILTER (WHERE " + CONSENT_REFUSED + ") AS consent_refused,"
                 + " count(*) FILTER (WHERE " + NOTICE_OUTDATED + ") AS notice_outdated,"
-                + " (SELECT count(*) FROM app_lm_person q WHERE q.workspace_id = :workspaceId) AS pool"
+                + " (SELECT count(*) FROM app_lm_person q WHERE q.workspace_id = :workspaceId AND "
+                + IS_CANDIDATE.formatted("q") + ") AS pool"
                 + " FROM app_lm_person p WHERE " + where;
         return jdbc.queryForObject(sql, params, (row, index) -> new PoolViewCounts(row.getLong("everyone"),
                 row.getLong("mine"), row.getLong("active"), row.getLong("unplaced"), row.getLong("not_notified"),
                 row.getLong("consent_asked"), row.getLong("consent_ending"), row.getLong("consent_refused"),
                 row.getLong("notice_outdated"), row.getLong("pool")));
+    }
+
+    public long size(UUID workspaceId) {
+        Long found = jdbc.queryForObject("SELECT count(*) FROM app_lm_person p WHERE p.workspace_id = :workspaceId AND "
+                + IS_CANDIDATE.formatted("p"), Map.of("workspaceId", workspaceId), Long.class);
+        return found == null ? 0 : found;
     }
 
     /** The countries the pool's people are recorded in, for the filter's list. */
@@ -194,6 +206,7 @@ public class PersonPoolQuery {
     private static String whereOf(PoolCriteria criteria, Map<String, Object> params, boolean withView) {
         List<String> clauses = new ArrayList<>();
         clauses.add("p.workspace_id = :workspaceId");
+        clauses.add(IS_CANDIDATE.formatted("p"));
         if (criteria.query() != null) {
             params.put("like", likeOf(criteria.query()));
             params.put("emailLike", likeOf(criteria.query().toLowerCase(Locale.ROOT)));

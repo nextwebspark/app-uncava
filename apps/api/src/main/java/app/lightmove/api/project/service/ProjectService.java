@@ -189,6 +189,7 @@ public class ProjectService {
         ProjectTimeline timeline = ProjectTimeline.resolve(request.projectType(), request.startDate(),
                 request.deliveryDate(), request.mappingTargetDate());
         Client client = clientFor(userId, workspaceId, request);
+        client.takeOnPosition(LocalDate.now(clock), clock.instant());
 
         Project project = projects.save(Project.create(workspaceId, client.getId(),
                 request.positionTitle(), request.targetDate(), request.projectType(), timeline, userId));
@@ -262,7 +263,10 @@ public class ProjectService {
         Project project = projects.lockToArchive(projectId, workspaceId)
                 .orElseThrow(() -> ApiException.of(ErrorCode.NOT_FOUND));
         if (project.isArchived()) {
-            requireLiveClient(project.getClientId(), workspaceId);
+            Client client = requireLiveClient(project.getClientId(), workspaceId);
+            if (!project.getStage().isDone()) {
+                client.takeOnPosition(LocalDate.now(clock), clock.instant());
+            }
         }
         if (project.restore()) {
             events.publishEvent(new ProjectRestored(workspaceId, projectId, userId));
