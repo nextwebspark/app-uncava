@@ -16,6 +16,7 @@ import { TruncatedText } from "../../../components/ui/TruncatedText";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { NetworkMark } from "../../../components/ui/NetworkMark";
 import { formatMoney, joined } from "../../../lib/format";
+import { SourcingFlag } from "../../companies/components/SourcingFlag";
 import type { CompanyResult, CompanySortField } from "../api/types";
 
 /**
@@ -50,10 +51,13 @@ export const companyColumns = helper.columns([
     cell: (info) => (
       <span className="flex min-w-0 items-center gap-2.5">
         <CompanyLogo name={info.getValue()} logo={info.row.original.logoUrl} size={28} />
-        <TruncatedText
-          value={info.getValue()}
-          className="font-sans text-[13px] font-medium text-u-text"
-        />
+        <span className="flex min-w-0 flex-col items-start">
+          <TruncatedText
+            value={info.getValue()}
+            className="max-w-full font-sans text-[13px] font-medium text-u-text"
+          />
+          <SourcingFlag company={info.row.original} />
+        </span>
       </span>
     ),
   }),

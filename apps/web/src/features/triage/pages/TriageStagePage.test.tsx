@@ -606,7 +606,7 @@ describe("TriageStagePage", () => {
     vi.mocked(sourcingApi.getSuggestions).mockResolvedValue({ companies: [] });
     vi.mocked(sourcingApi.countSearch).mockResolvedValue({
       counted: true,
-      companies: [{ triageCompanyId: "u1", companyName: "ACWA Power", searchable: true, match: 4, onFile: 1, toBuy: 3 }],
+      companies: [{ triageCompanyId: "u1", companyName: "ACWA Power", domain: null, searchable: true, match: 4, onFile: 1, toBuy: 3 }],
       levels: [],
       words: [{ word: "Treasury", count: 2 }],
       match: 4,

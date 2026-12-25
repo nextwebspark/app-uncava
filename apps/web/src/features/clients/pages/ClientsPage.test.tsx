@@ -75,15 +75,4 @@ describe("ClientsPage — named by the workspace's mode", () => {
     expect(await screen.findByText("Add your first business unit")).toBeInTheDocument();
     expect(screen.getByText("Business units")).toBeInTheDocument();
   });
-
-  it("calls an agency's clients clients", async () => {
-    currentUser = aUser({ workspace: aWorkspace({ mode: "AGENCY" }) });
-
-    renderPage();
-
-    expect(await screen.findByText("Add your first client")).toBeInTheDocument();
-    expect(screen.getByText("Clients")).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /new client/i }).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/business unit/i)).not.toBeInTheDocument();
-  });
 });

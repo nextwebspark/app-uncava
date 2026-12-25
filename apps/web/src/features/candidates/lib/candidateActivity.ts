@@ -27,6 +27,7 @@ export const DOORS: Record<string, string> = {
   EXTENSION: "Captured with the plugin",
   AI_SOURCED: "Found by Find executives",
   PEOPLE_SEARCH: "Filed from a people search",
+  COMPANY_CONTACT: "Added in Companies",
 };
 
 const VENDORS: Record<string, string> = {

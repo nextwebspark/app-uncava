@@ -24,6 +24,9 @@ vi.mock("../api/sourcingApi", async (importOriginal) => ({
   getSuggestions: vi.fn(),
   addSuggested: vi.fn(),
 }));
+vi.mock("../../auth/AuthProvider", () => ({
+  useAuth: () => ({ user: { id: "u1", workspace: { id: "w1", roles: ["MEMBER"], mode: "COMPANY" } } }),
+}));
 vi.mock("../../../lib/countries", () => import("../../../test/countries"));
 
 const SAVED: SavedCriteria = {
@@ -155,6 +158,7 @@ function countedAt(...companies: [string, string][]) {
     companies: companies.map(([triageCompanyId, companyName]) => ({
       triageCompanyId,
       companyName,
+      domain: null,
       searchable: true,
       match: 6,
       onFile: 0,
@@ -193,7 +197,7 @@ describe("FindExecutivesPanel", () => {
     vi.mocked(sourcingApi.saveCriteria).mockImplementation(async (_, criteria) => ({ ...SAVED, criteria }));
     vi.mocked(sourcingApi.countSearch).mockResolvedValue({
       counted: true,
-      companies: [{ triageCompanyId: "c1", companyName: "Harbour Group", searchable: true, match: 6, onFile: 0, toBuy: 3 }],
+      companies: [{ triageCompanyId: "c1", companyName: "Harbour Group", domain: null, searchable: true, match: 6, onFile: 0, toBuy: 3 }],
       levels: [],
       words: [{ word: "Treasury", count: 2 }],
       match: 6,

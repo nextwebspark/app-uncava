@@ -57,7 +57,7 @@ export type UpdatePersonBackgroundPayload = Omit<PersonBackground, "version"> & 
 export type CandidateBackgroundField = "yearsExperience" | "seniority";
 
 /** Which door a profile came through. Only `manual` is reachable today. */
-export type CandidateSource = "manual" | "csv" | "extension" | "ai_sourced" | "people_search";
+export type CandidateSource = "manual" | "csv" | "extension" | "ai_sourced" | "people_search" | "company_contact";
 
 /** One post in a career history. Free-text period, because that is the precision sources publish. */
 export interface CandidateCareerEntry {

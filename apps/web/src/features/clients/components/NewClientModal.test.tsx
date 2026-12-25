@@ -99,20 +99,3 @@ describe("NewClientModal — an in-house business unit", () => {
     expect(screen.queryByRole("button", { name: "Create business unit" })).not.toBeInTheDocument();
   });
 });
-
-describe("NewClientModal — an agency's client", () => {
-  beforeEach(() => {
-    session.mode = "AGENCY";
-  });
-
-  it("searches the company database", async () => {
-    const user = userEvent.setup();
-    renderModal();
-
-    await user.type(screen.getByPlaceholderText("Search company database…"), "meri");
-
-    await waitFor(() =>
-      expect(companiesApi.searchCompanies).toHaveBeenCalledWith("meri", undefined, expect.anything()),
-    );
-  });
-});

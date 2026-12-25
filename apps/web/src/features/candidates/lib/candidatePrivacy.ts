@@ -49,6 +49,7 @@ const NOTICE_SOURCES: Record<CandidateSource, string> = {
   extension: "your public professional profile",
   ai_sourced: "a search of public professional profiles",
   people_search: "a search of public professional profiles",
+  company_contact: "our own research",
 };
 
 /** `PrivacyNoticeWording.basisOf`, word for word. */

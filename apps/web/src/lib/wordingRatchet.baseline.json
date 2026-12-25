@@ -234,7 +234,7 @@
   "features/privacy/lib/consentPageCopy.ts": 63,
   "features/privacy/lib/hostedNoticeCopy.ts": 48,
   "features/privacy/lib/hostedNoticeFixtures.ts": 1,
-  "features/privacy/lib/privacyPageCopy.ts": 39,
+  "features/privacy/lib/privacyPageCopy.ts": 38,
   "features/privacy/pages/HostedPrivacyNoticePage.tsx": 6,
   "features/privacy/pages/PrivacyLinkPage.tsx": 17,
   "features/projects/components/AddClientContactModal.tsx": 2,

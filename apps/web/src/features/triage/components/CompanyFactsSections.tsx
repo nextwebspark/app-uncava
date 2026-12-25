@@ -33,18 +33,35 @@ export function CompanyFactsSections({
 }) {
   return (
     <>
-      <DrawerSection title="About">
-        <ExpandableText text={company.shortDescription ?? emptyDescription} />
-      </DrawerSection>
-
-      <DrawerSection title="Scale snapshot">
-        <DetailGrid>
-          <DetailTile label="Revenue" value={formatMoney(company.annualRevenue)} />
-          <DetailTile label="Employees" value={company.numEmployees?.toLocaleString() ?? null} />
-          <DetailTile label="Founded" value={company.foundedYear?.toString() ?? null} />
-          <DetailTile label="Sector" value={company.industry} />
-        </DetailGrid>
-      </DrawerSection>
+      <CompanyAboutSection company={company} emptyDescription={emptyDescription} />
+      <CompanyScaleSection company={company} />
     </>
+  );
+}
+
+export function CompanyAboutSection({
+  company,
+  emptyDescription = companiesWording.text("companyFactsSections.noDescriptionWasCapturedFor"),
+}: {
+  company: Pick<CompanyFacts, "shortDescription">;
+  emptyDescription?: string;
+}) {
+  return (
+    <DrawerSection title="About">
+      <ExpandableText text={company.shortDescription ?? emptyDescription} />
+    </DrawerSection>
+  );
+}
+
+export function CompanyScaleSection({ company }: { company: CompanyFacts }) {
+  return (
+    <DrawerSection title="Scale snapshot">
+      <DetailGrid>
+        <DetailTile label="Revenue" value={formatMoney(company.annualRevenue)} />
+        <DetailTile label="Employees" value={company.numEmployees?.toLocaleString() ?? null} />
+        <DetailTile label="Founded" value={company.foundedYear?.toString() ?? null} />
+        <DetailTile label="Sector" value={company.industry} />
+      </DetailGrid>
+    </DrawerSection>
   );
 }

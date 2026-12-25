@@ -24,7 +24,7 @@ import * as strategyApi from "../../features/strategy/api/strategyApi";
 import * as triageApi from "../../features/triage/api/triageApi";
 import { OFFERED_TRIAGE_STAGES } from "../../features/triage/lib/triageStages";
 import { ProjectBreadcrumb } from "./Topbar";
-import { usePositionsOrigin } from "../../features/projects/lib/positionsOrigin";
+import { isHiringRegistry, usePositionsOrigin } from "../../features/projects/lib/positionsOrigin";
 import { appShellWording } from "./wording";
 
 /**
@@ -160,7 +160,7 @@ export function ProjectLayout() {
           clientName={project.clientName}
           positionTitle={project.positionTitle}
           // The crumb says Positions, so it leads to a list of them, never the business units it might have come from.
-          positionsHref={origin.path.startsWith("/clients") ? "/" : origin.path}
+          positionsHref={isHiringRegistry(origin.path) ? "/" : origin.path}
         />
       }
       topbarActions={
@@ -200,7 +200,7 @@ export function ProjectLayout() {
             toast.success(appShellWording.text("projectLayout.archivedToast", {
               positionTitle: project.positionTitle,
             }));
-            navigate(origin.path.startsWith("/clients") ? "/" : origin.path);
+            navigate(isHiringRegistry(origin.path) ? "/" : origin.path);
           }}
         />
       )}

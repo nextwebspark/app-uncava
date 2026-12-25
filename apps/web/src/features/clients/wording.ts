@@ -4,12 +4,6 @@ export const unitsWording = defineWording(
   "units",
   { page: "Business units" },
   {
-    "agencyClientView.whatThisClientDoesUncavas": {
-      kind: "help",
-      area: "Agency client view",
-      text: "What this client does — Uncava's assistant tailors research for its positions to it.",
-    },
-    "agencyClientView.clientSavedToast": { kind: "toast", area: "Agency client view", text: "Client saved" },
     "clientArchive.archivedToast": { kind: "toast", area: "Client archive", text: "{name} archived" },
     "clientArchive.itLeavesTheListAnd": {
       kind: "dialog",
@@ -109,7 +103,6 @@ export const unitsWording = defineWording(
       area: "Company picker",
       text: "No company found for “{query}”.",
     },
-    "companyPicker.enterTheCompanyName": { kind: "error", area: "Company picker", text: "Enter the company name" },
     "newClientModal.isAnArchivedRestoreIt": {
       kind: "error",
       area: "New client modal",
@@ -141,20 +134,10 @@ export const unitsWording = defineWording(
       area: "New client modal",
       text: "Enter a valid work email address.",
     },
-    "newClientModal.searchTheCompanyDatabaseFirst": {
-      kind: "dialog",
-      area: "New client modal",
-      text: "Search the company database first — or add a {unitLower} that isn't listed.",
-    },
     "newClientModal.nameTheUnitItIsAdded": {
       kind: "dialog",
       area: "New client modal",
       text: "Name the {unitLower} — it is added to your organisation.",
-    },
-    "newClientModal.isAlreadyAToast": {
-      kind: "toast",
-      area: "New client modal",
-      text: "{name} is already a {unitLower}",
     },
     "clientsPage.youMayNoLongerHave": {
       kind: "empty-state",

@@ -4,9 +4,6 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as companiesApi from "../../strategy/api/companiesApi";
 import type { CompanySuggestion } from "../../strategy/api/types";
-import { createClientPayloadFor } from "../api/clientsApi";
-import type { Client } from "../api/types";
-import type { CompanyPick } from "../lib/companyPick";
 import { CompanyPicker } from "./CompanyPicker";
 
 vi.mock("../../../lib/countries", () => import("../../../test/countries"));
@@ -27,10 +24,6 @@ const MERIDIAN: CompanySuggestion = {
   numEmployees: 4200,
 };
 
-/**
- * The one company step both entrances into client creation share. What matters here is what a row
- * carries — the mark, the name, where it is, what it does — and that only an id ever leaves on a pick.
- */
 describe("CompanyPicker", () => {
   const renderPicker = (props: Partial<Parameters<typeof CompanyPicker>[0]> = {}) => {
     const onPick = vi.fn();
@@ -95,38 +88,6 @@ describe("CompanyPicker", () => {
     expect(onPick).toHaveBeenCalledWith({ source: "universe", company: MERIDIAN });
   });
 
-  it("refuses a company already on the books rather than picking it twice", async () => {
-    const user = userEvent.setup();
-    const onRejectExisting = vi.fn();
-    const onPick = renderPicker({
-      existingClients: [onTheBooks("c1", "Meridian Energy Group", null)],
-      onRejectExisting,
-    });
-
-    await user.type(screen.getByPlaceholderText("Search company database…"), "Meridian");
-    await user.click(await screen.findByText("Meridian Energy Group"));
-
-    expect(onRejectExisting).toHaveBeenCalledWith("Meridian Energy Group");
-    expect(onPick).not.toHaveBeenCalled();
-  });
-
-  // Matched on the name alone, a record renamed since it was picked left its company offered, and picking it filed
-  // that company a second time.
-  it("refuses a company a renamed record was picked as, naming the record as it is called now", async () => {
-    const user = userEvent.setup();
-    const onRejectExisting = vi.fn();
-    const onPick = renderPicker({
-      existingClients: [onTheBooks("c1", "Meridian", "apollo-1")],
-      onRejectExisting,
-    });
-
-    await user.type(screen.getByPlaceholderText("Search company database…"), "Meridian");
-    await user.click(await screen.findByText("Meridian Energy Group"));
-
-    expect(onRejectExisting).toHaveBeenCalledWith("Meridian");
-    expect(onPick).not.toHaveBeenCalled();
-  });
-
   // A refused read is not an empty universe: "no company found" over a failure is what sends a user to
   // the escape hatch to file a duplicate of a company Apollo is holding.
   it("says it could not reach the database rather than that nothing matched", async () => {
@@ -171,67 +132,12 @@ describe("CompanyPicker", () => {
 
     await user.type(screen.getByPlaceholderText("Search company database…"), "Northwind");
     await user.click(await screen.findByText(/None of these/));
-    await user.type(screen.getByPlaceholderText("e.g. meridian.ae"), "northwind.ae");
-    await user.click(screen.getByRole("button", { name: "Use this company" }));
 
     expect(onPick).toHaveBeenCalledWith({
       source: "custom",
       name: "Northwind",
-      domain: "northwind.ae",
+      domain: "",
       hqCountry: "",
     });
   });
 });
-
-/**
- * A universe pick posts an id and nothing the client saw: the server re-resolves the canonical name and
- * domain, so a client cannot be filed under a name of its own choosing.
- */
-describe("createClientPayloadFor", () => {
-  it("sends only the account id for a universe pick", () => {
-    const pick: CompanyPick = { source: "universe", company: MERIDIAN };
-
-    expect(createClientPayloadFor(pick)).toEqual({
-      company: { apolloAccountId: "apollo-1" },
-      sector: "oil & energy",
-    });
-  });
-
-  it("sends the typed record for a custom pick, and drops an empty domain", () => {
-    const pick: CompanyPick = { source: "custom", name: "Northwind", domain: "", hqCountry: "" };
-
-    expect(createClientPayloadFor(pick)).toEqual({
-      customName: "Northwind",
-      customDomain: undefined,
-      hqCountry: undefined,
-    });
-  });
-
-  it("sends the country a typed record was given — a universe pick brings its own", () => {
-    const pick: CompanyPick = {
-      source: "custom",
-      name: "Northwind",
-      domain: "",
-      hqCountry: "United Arab Emirates",
-    };
-
-    expect(createClientPayloadFor(pick).hqCountry).toBe("United Arab Emirates");
-  });
-});
-
-function onTheBooks(id: string, name: string, apolloAccountId: string | null): Client {
-  return {
-    id,
-    name,
-    apolloAccountId,
-    type: "RETAINED",
-    sector: null,
-    hqCountry: null,
-    hqCity: null,
-    logoUrl: null,
-    activeMandates: 0,
-    deliveredMandates: 0,
-    contacts: [],
-    viewers: { active: 0, invited: 0 },
-  };
-}

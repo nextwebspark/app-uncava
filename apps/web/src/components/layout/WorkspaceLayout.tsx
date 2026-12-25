@@ -9,7 +9,7 @@ import { liveClients } from "../../features/clients/lib/filtering";
 import * as projectsApi from "../../features/projects/api/projectsApi";
 import { isActive } from "../../features/projects/lib/filtering";
 import * as workspaceApi from "../../features/workspace/api/workspaceApi";
-import { useWorkspaceVocabulary } from "../../features/workspace/lib/vocabulary";
+import { useWorkspaceMode, useWorkspaceVocabulary } from "../../features/workspace/lib/vocabulary";
 import { AppShell } from "./AppShell";
 import { ICONS } from "./Icon";
 import { workspaceTabs } from "./mobile/mobileTabs";
@@ -17,7 +17,7 @@ import { type SidebarGroup } from "./Sidebar";
 import { WorkspaceBreadcrumb } from "./Topbar";
 
 /** Screens that draw their own toolbar and rail edge to edge and scroll inside, as Strategy does. */
-const FULL_BLEED_ROUTES = ["/candidates/*", "/dashboards"];
+const FULL_BLEED_ROUTES = ["/candidates/*", "/companies", "/dashboards"];
 
 /**
  * The app shell: topbar, the workspace sidebar with live counts, and the main panel the routed page
@@ -42,6 +42,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const roles = user?.workspace?.roles ?? [];
   const clientOnly = isPureClient(roles);
   const vocabulary = useWorkspaceVocabulary();
+  const isAgency = useWorkspaceMode() === "AGENCY";
   const { pathname, search } = useLocation();
   // Back on Positions from elsewhere in the shell, the list keeps the stage and search it was left with.
   const listSearch = pathname === "/positions" ? search : "";
@@ -87,7 +88,12 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           label: "Workspace",
           items: [
             { to: "/candidates", label: "Candidates", icon: ICONS.candidates, count: poolSize },
-            { to: "/clients", label: vocabulary.units, icon: ICONS.clients, count: clients && liveClients(clients).length },
+            {
+              ...(isAgency
+                ? { to: "/companies", label: "Companies", icon: ICONS.building }
+                : { to: "/clients", label: vocabulary.units, icon: ICONS.clients }),
+              count: clients && liveClients(clients).length,
+            },
             { to: "/team", label: "Team", icon: ICONS.team, count: members?.length },
             { to: "/settings", label: "Settings", icon: ICONS.settings },
           ],
@@ -100,6 +106,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     "/candidates": "Candidates",
     "/tasks": "My tasks",
     "/clients": vocabulary.units,
+    "/companies": "Companies",
     "/team": "Team",
   };
 

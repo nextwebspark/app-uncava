@@ -38,6 +38,7 @@ export interface SourcingConfig {
 export interface CompanyCount {
   triageCompanyId: string;
   companyName: string;
+  domain: string | null;
   searchable: boolean;
   match: number;
   onFile: number;

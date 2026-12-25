@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { ProjectLayout } from "../components/layout/ProjectLayout";
 import { SettingsLanding, SettingsLayout } from "../components/layout/SettingsLayout";
 import { WorkspaceLayout } from "../components/layout/WorkspaceLayout";
@@ -27,6 +27,7 @@ import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
 import { WorkspaceDashboardsPage } from "../features/dashboards/pages/WorkspaceDashboardsPage";
 import { MyTasksPage } from "../features/tasks/pages/MyTasksPage";
 import { ClientsPage } from "../features/clients/pages/ClientsPage";
+import { CompaniesPage } from "../features/companies/pages/CompaniesPage";
 import { MCP_GUIDE_PATH } from "../features/docs/lib/paths";
 import { McpGuidePage } from "../features/docs/pages/McpGuidePage";
 import { ExtensionConnectPage } from "../features/extension/pages/ExtensionConnectPage";
@@ -67,6 +68,7 @@ import { SettingsSignaturesPage } from "../features/signatures/pages/SettingsSig
 import { SettingsEmailTemplatesPage } from "../features/emailtemplates/pages/SettingsEmailTemplatesPage";
 import { SettingsSecurityPage } from "../features/settings/pages/SettingsSecurityPage";
 import { SettingsWorkspacesPage } from "../features/settings/pages/SettingsWorkspacesPage";
+import { useWorkspaceMode } from "../features/workspace/lib/vocabulary";
 import { TriageStagePage } from "../features/triage/pages/TriageStagePage";
 import { StrategyPage } from "../features/strategy/pages/StrategyPage";
 import { TemplateEditorPage } from "../features/templates/pages/TemplateEditorPage";
@@ -154,7 +156,8 @@ export function AppRoutes() {
           <Route path="/candidates" element={<CandidatesPage />} />
           <Route path="/dashboards" element={<WorkspaceDashboardsPage />} />
           <Route path="/tasks" element={<MyTasksPage />} />
-          <Route path="/clients" element={<ClientsPage />} />
+          <Route path="/companies" element={<CompaniesOrUnits />} />
+          <Route path="/clients" element={<UnitsOrCompanies />} />
           <Route path="/team" element={<TeamPage />} />
         </Route>
       </Route>
@@ -289,6 +292,18 @@ export { homeFor };
 function PositionsRedirect() {
   const { search } = useLocation();
   return <Navigate to={`/positions${search}`} replace />;
+}
+
+/** An agency keeps its clients on Companies, an in-house firm its business units; a link to the other's page is followed. */
+function CompaniesOrUnits() {
+  return useWorkspaceMode() === "AGENCY" ? <CompaniesPage /> : <Navigate to="/clients" replace />;
+}
+
+function UnitsOrCompanies() {
+  const [params] = useSearchParams();
+  const opened = params.get("client");
+  if (useWorkspaceMode() !== "AGENCY") return <ClientsPage />;
+  return <Navigate to={opened ? `/companies?company=${encodeURIComponent(opened)}` : "/companies"} replace />;
 }
 
 function UnknownAddress() {

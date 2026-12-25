@@ -62,7 +62,7 @@ const AGENCY_VOCABULARY: WorkspaceVocabulary = Object.freeze({
   unitExplainer: "A client is a company you search for — its contacts and open positions live here.",
   hiringCompanyPossessive: "your client's",
   sectorStarterTag: "Client's sector",
-  hiringProfileHint: "add sectors to this client's persona under Clients",
+  hiringProfileHint: "add sectors to this client's persona under Companies",
   firmPersonaHint: "What your firm does — Uncava's assistant uses it to tailor research to you.",
   positionSharer: null,
   ownFirm: "Agency",

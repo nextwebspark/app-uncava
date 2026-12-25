@@ -66,13 +66,19 @@ export function usePositionsOrigin(projectId: string | undefined): PositionsOrig
   return { path, label: labelOf(path, units) };
 }
 
+/** The business units in-house or an agency's Companies: where a position may be opened from, but no list of positions. */
+export function isHiringRegistry(path: string): boolean {
+  return ["/clients", "/companies"].includes(path.split(/[?#]/)[0]);
+}
+
 function listPathOf(pathname: string): boolean {
-  return pathname === POSITIONS || pathname === "/clients";
+  return pathname === POSITIONS || isHiringRegistry(pathname);
 }
 
 function labelOf(path: string, units: string): string {
   const pathname = path.split(/[?#]/)[0];
   if (pathname === "/clients") return units;
+  if (pathname === "/companies") return "Companies";
   return "Positions";
 }
 

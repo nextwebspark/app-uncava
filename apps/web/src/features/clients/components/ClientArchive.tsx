@@ -78,7 +78,7 @@ export function ClientDrawerActions({
  * The warning before a record is put away. While any of its positions is live it names them and goes no further —
  * archiving those is their leads' call — and otherwise asks for the name typed back.
  */
-function ArchiveClientDialog({
+export function ArchiveClientDialog({
   client,
   onClose,
   onArchived,

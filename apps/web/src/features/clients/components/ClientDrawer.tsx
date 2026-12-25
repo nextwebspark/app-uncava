@@ -15,11 +15,10 @@ import {
 import { messageFor } from "../../../lib/errorCodes";
 import { formatDate } from "../../../lib/format";
 import { STAGE_ORDER } from "../../projects/lib/filtering";
-import { useWorkspaceMode, useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
+import { useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
 import * as clientsApi from "../api/clientsApi";
 import type { ClientDetail, ClientMandate } from "../api/types";
 import { openPositionsLabel } from "../lib/openPositions";
-import { AgencyClientView } from "./AgencyClientView";
 import { ClientMark } from "./ClientMark";
 import { ClientArchivedNotice, ClientDrawerActions } from "./ClientArchive";
 import { NoteEditor } from "../../notes/components/NoteEditor";
@@ -36,9 +35,9 @@ import { usePositionsOriginState } from "../../projects/lib/positionsOrigin";
 import { unitsWording } from "../wording";
 
 /**
- * The client record drawer (`Clients.dc.html`): an agency's client as a company panel, an in-house
- * business unit as its record — either way its persona, its people with an inline invite, and its positions, one of
- * which can be opened into a read-only sub-view without leaving.
+ * An in-house business unit's record (`Clients.dc.html`): its persona, its people with an inline invite, and its
+ * positions, one of which can be opened into a read-only sub-view without leaving. An agency's client opens on its
+ * Companies page.
  */
 export function ClientDrawer({
   clientId,
@@ -50,9 +49,6 @@ export function ClientDrawer({
   onNewMandate: () => void;
 }) {
   const vocabulary = useWorkspaceVocabulary();
-  // An agency's client is a company, so it opens as the company panels do: wide, the company view.
-  const isAgency = useWorkspaceMode() === "AGENCY";
-  const RecordView = isAgency ? AgencyClientView : ClientRecordView;
   const [mandateId, setMandateId] = useState<string | null>(null);
 
   // Always land on the record view: reopening a client (or switching to another) must not resurrect the
@@ -70,7 +66,7 @@ export function ClientDrawer({
   const mandate = client?.mandates.find((m) => m.id === mandateId) ?? null;
 
   return (
-    <Drawer open={clientId !== null} onClose={onClose} wide={isAgency} label={client?.name ?? vocabulary.unit}>
+    <Drawer open={clientId !== null} onClose={onClose} label={client?.name ?? vocabulary.unit}>
       {!client ? (
         <DrawerSkeleton />
       ) : mandate ? (
@@ -78,7 +74,7 @@ export function ClientDrawer({
       ) : (
         // Keyed on the client id so a refetch of the same client (e.g. after inviting a rep) does not
         // remount and clobber unsaved detail edits — only switching clients re-seeds the form.
-        <RecordView
+        <ClientRecordView
           key={client.id}
           client={client}
           onClose={onClose}

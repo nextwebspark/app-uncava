@@ -108,7 +108,7 @@ export function SettingsGeneralPage() {
           </span>
         )}
         <div className={pick ? undefined : "mb-4"}>
-          <CompanyPicker label="Organization" pick={pick} onPick={setPick} asksCustomDetails={false} />
+          <CompanyPicker label="Organization" pick={pick} onPick={setPick} />
           {pickedAnotherCompany && (
             <p className="mt-1.5 font-mono text-[11.5px] text-u-text3">
               {settingsWording.text("settingsGeneralPage.savingFillsThePersonasSectors")}

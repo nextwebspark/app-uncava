@@ -1,14 +1,11 @@
 import { keepPreviousData, useQuery, type QueryKey } from "@tanstack/react-query";
 import { useState } from "react";
-import { Button, Field, Input, Spinner } from "../../../components/ui";
-import { CountryField } from "../../../components/ui/CountryField";
+import { Field, Input, Spinner } from "../../../components/ui";
 import { CompanyLogo } from "../../../components/ui/CompanyLogo";
 import { searchCompanies } from "../../strategy/api/companiesApi";
 import type { CompanySuggestion } from "../../strategy/api/types";
 import { useDebouncedValue } from "../../../lib/useComboboxList";
-import type { Client } from "../api/types";
 import {
-  clientHolding,
   companyLocation,
   pickedCompanyLogo,
   pickedCompanyName,
@@ -35,36 +32,26 @@ const WORKSPACE_COMPANY_SEARCH: CompanySearchSource = {
 };
 
 /**
- * The company step of an agency's New-client modal, also Settings' and signup's firm picker (which pass a `source`),
- * over `/companies/search`. A company the market lacks is offered only once the search has settled.
+ * The firm's own company, over `/companies/search` or the `source` given. A company the market lacks is taken by the
+ * name typed, offered only once the search has settled.
  */
 export function CompanyPicker({
   pick,
   onPick,
-  existingClients,
-  onRejectExisting,
   error,
   autoFocus,
   label = "Company",
   source = WORKSPACE_COMPANY_SEARCH,
-  asksCustomDetails = true,
 }: {
   pick: CompanyPick | null;
   onPick: (pick: CompanyPick | null) => void;
-  /** The records already on the books — a row one of them holds, by company or name, shows a CLIENT badge and refuses the pick. */
-  existingClients?: readonly Client[];
-  /** How the caller reports a refused pick, given the holding record's name; without one the row is simply inert. */
-  onRejectExisting?: (name: string) => void;
   /** A refusal the caller owns — "nothing picked yet". Rendered by `Field`, like every other error. */
   error?: string;
   autoFocus?: boolean;
   label?: string;
   source?: CompanySearchSource;
-  /** False takes "None of these" as the typed name alone, with no domain/country form. */
-  asksCustomDetails?: boolean;
 }) {
   const [query, setQuery] = useState("");
-  const [customOpen, setCustomOpen] = useState(false);
   const trimmed = query.trim();
   const debounced = useDebouncedValue(trimmed);
 
@@ -85,30 +72,6 @@ export function CompanyPicker({
   // query has not started, so a query of its own would otherwise read as a search that found nothing.
   const isSettled = debounced === trimmed;
   const isAnswered = isSettled && !isFetching && !isError;
-
-  const holderOf = (hit: CompanySuggestion) => (existingClients ? clientHolding(existingClients, hit) : undefined);
-
-  const handlePickHit = (hit: CompanySuggestion) => {
-    const holder = holderOf(hit);
-    if (holder) {
-      onRejectExisting?.(holder.name);
-      return;
-    }
-    onPick({ source: "universe", company: hit });
-  };
-
-  const handleAddCustom = () => {
-    if (asksCustomDetails) {
-      setCustomOpen(true);
-      return;
-    }
-    onPick({ source: "custom", name: trimmed, domain: "", hqCountry: "" });
-  };
-
-  const handleConfirmCustom = (name: string, domain: string, hqCountry: string) => {
-    setCustomOpen(false);
-    onPick({ source: "custom", name, domain, hqCountry });
-  };
 
   if (pick) {
     return (
@@ -168,8 +131,7 @@ export function CompanyPicker({
               <SuggestionRow
                 key={hit.apolloAccountId}
                 company={hit}
-                alreadyClient={!!holderOf(hit)}
-                onSelect={() => handlePickHit(hit)}
+                onSelect={() => onPick({ source: "universe", company: hit })}
               />
             ))}
           {/* A refused read is not an empty universe. Saying "no company found" over a failure sends
@@ -192,7 +154,7 @@ export function CompanyPicker({
           {!isFetching && (
             <button
               type="button"
-              onClick={handleAddCustom}
+              onClick={() => onPick({ source: "custom", name: trimmed, domain: "", hqCountry: "" })}
               className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left font-mono text-[11.5px] text-u-accent hover:bg-u-raised"
             >
               ＋ None of these — add “{trimmed}” as a new company
@@ -200,28 +162,12 @@ export function CompanyPicker({
           )}
         </div>
       )}
-
-      {customOpen && (
-        <NewCompanyForm
-          initialName={trimmed}
-          onCancel={() => setCustomOpen(false)}
-          onConfirm={handleConfirmCustom}
-        />
-      )}
     </>
   );
 }
 
 /** One row of the universe: the mark, the name, where it is, and what it does — in that order of weight. */
-function SuggestionRow({
-  company,
-  alreadyClient,
-  onSelect,
-}: {
-  company: CompanySuggestion;
-  alreadyClient: boolean;
-  onSelect: () => void;
-}) {
+function SuggestionRow({ company, onSelect }: { company: CompanySuggestion; onSelect: () => void }) {
   return (
     <button
       type="button"
@@ -240,74 +186,7 @@ function SuggestionRow({
           <span className="block truncate font-mono text-[10px] text-u-text3">{company.industry}</span>
         )}
       </span>
-      {alreadyClient ? (
-        <span className="rounded-md bg-u-direct-tint px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-u-direct">
-          Existing
-        </span>
-      ) : (
-        <span className="font-mono text-[11px] text-u-accent">Select →</span>
-      )}
+      <span className="font-mono text-[11px] text-u-accent">Select →</span>
     </button>
-  );
-}
-
-/** The escape hatch's own form: a company the market does not carry, named and optionally domained. */
-function NewCompanyForm({
-  initialName,
-  onCancel,
-  onConfirm,
-}: {
-  initialName: string;
-  onCancel: () => void;
-  onConfirm: (name: string, domain: string, hqCountry: string) => void;
-}) {
-  const [name, setName] = useState(initialName);
-  const [domain, setDomain] = useState("");
-  const [hqCountry, setHqCountry] = useState("");
-  const [error, setError] = useState<string | null>(null);
-
-  const handleConfirm = () => {
-    if (!name.trim()) {
-      setError(unitsWording.text("companyPicker.enterTheCompanyName"));
-      return;
-    }
-    onConfirm(name.trim(), domain.trim(), hqCountry.trim());
-  };
-
-  return (
-    <div className="mt-4 rounded-lg border border-u-border bg-u-raised p-3.5">
-      <div className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-u-text3">
-        New company record
-      </div>
-      <Field label="Company name" error={error ?? undefined}>
-        <Input
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
-            setError(null);
-          }}
-          invalid={!!error}
-          placeholder="e.g. Meridian Energy Group"
-          autoFocus
-        />
-      </Field>
-      <Field label="Domain · optional, helps us match the company">
-        <Input
-          value={domain}
-          onChange={(event) => setDomain(event.target.value)}
-          placeholder="e.g. meridian.ae"
-        />
-      </Field>
-      {/* A universe pick brings its own country; a typed record has none, and its brief opens at it. */}
-      <Field label="Country · optional">
-        <CountryField listId="new-client-country" value={hqCountry} onChange={setHqCountry} />
-      </Field>
-      <div className="flex justify-end gap-2">
-        <Button variant="secondary" onClick={onCancel}>
-          Cancel
-        </Button>
-        <Button onClick={handleConfirm}>Use this company</Button>
-      </div>
-    </div>
   );
 }
