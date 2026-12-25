@@ -61,11 +61,3 @@ export function companyContext(company: Pick<CompanyRow, "industry" | "city" | "
 export function clientSinceLabel(clientSince: string | null): string | null {
   return clientSince && `client since ${formatMonthYear(clientSince)}`;
 }
-
-export function countedCompanies(count: number): string {
-  return count === 1 ? "1 company" : `${count.toLocaleString()} companies`;
-}
-
-export function countedPeople(count: number): string {
-  return count === 1 ? "1 person" : `${count.toLocaleString()} people`;
-}

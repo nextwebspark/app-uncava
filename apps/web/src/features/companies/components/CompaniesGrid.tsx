@@ -1,20 +1,17 @@
-import type { ReactNode } from "react";
-import { useEffect, useMemo, useState } from "react";
+import type { ColumnVisibilityState, OnChangeFn } from "@tanstack/react-table";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Avatar } from "../../../components/ui";
-import { ColumnPicker, hideableColumnsOf } from "../../../components/ui/ColumnPicker";
 import { CompanyLogo } from "../../../components/ui/CompanyLogo";
 import { DataGrid } from "../../../components/ui/DataGrid";
 import { PaginationBar } from "../../../components/ui/PaginationBar";
 import { useAddressedGridPaging } from "../../../lib/useGridPaging";
-import { useColumnVisibility } from "../../../lib/useColumnVisibility";
 import { useDataGridTable } from "../../../lib/useDataGridTable";
-import { EMPTY_GRID_LAYOUT, layoutColumnsOf, useGridLayout } from "../../../lib/useGridLayout";
+import { layoutColumnsOf, useGridLayout, type GridLayout } from "../../../lib/useGridLayout";
 import { useGridSort, WORKSPACE_SCOPE } from "../../../lib/useGridSort";
 import { isBelowTableWidth } from "../../../lib/viewport";
 import type { CompanyRow } from "../api/types";
 import {
   COMPANY_COLUMN_PINNING,
-  COMPANY_COLUMN_VISIBILITY,
   COMPANY_SORT_FIELDS,
   companyColumns,
   companyTableFeatures,
@@ -27,20 +24,16 @@ import {
   companyPeopleTableFeatures,
   type CompanyPeopleSortField,
 } from "../lib/companyPeopleColumns";
-import { contactDate, countedCompanies, countedPeople, lastContactLabel } from "../lib/companyLabels";
+import { contactDate, lastContactLabel } from "../lib/companyLabels";
 import type { CompanyDialogKind } from "../lib/companyDialog";
 import type { PersonAtCompany } from "../lib/companyViews";
 import { companyDirectoryWording } from "../wording";
 import { RelationshipChip } from "./CompanyChips";
 import { CompanyRowActions } from "./CompanyRowActions";
 
-const HIDEABLE_COMPANY_COLUMNS = hideableColumnsOf(companyColumns(() => null));
-const COMPANY_LAYOUT_COLUMNS = layoutColumnsOf(companyColumns(() => null));
 const PEOPLE_LAYOUT_COLUMNS = layoutColumnsOf(COMPANY_PEOPLE_COLUMNS);
 
 export interface ListFrame {
-  /** The search and the Companies | People switch, drawn first in the list's own strip. */
-  controls: ReactNode;
   /** Drawn in place of the rows when none match. */
   empty: ReactNode;
   /** What the rows answer: a change of it starts again at the first page. */
@@ -50,24 +43,26 @@ export interface ListFrame {
 export function CompaniesGrid({
   frame,
   companies,
+  columnVisibility,
+  onColumnVisibilityChange,
+  layout,
+  onLayoutChange,
   onOpen,
   onDialog,
 }: {
   frame: ListFrame;
   companies: CompanyRow[];
+  columnVisibility: ColumnVisibilityState;
+  onColumnVisibilityChange: OnChangeFn<ColumnVisibilityState>;
+  layout: GridLayout;
+  onLayoutChange: (layout: GridLayout) => void;
   onOpen: (companyId: string) => void;
   onDialog: (company: CompanyRow, kind: CompanyDialogKind) => void;
 }) {
   const [sort, setSort] = useGridSort<CompanySortField>("companyDirectory", WORKSPACE_SCOPE, COMPANY_SORT_FIELDS, {
-    field: "name",
+    field: "status",
     direction: "asc",
   });
-  const [columnVisibility, setColumnVisibility] = useColumnVisibility(
-    "companyDirectory",
-    WORKSPACE_SCOPE,
-    COMPANY_COLUMN_VISIBILITY,
-  );
-  const [layout, setLayout] = useGridLayout("companyDirectory", COMPANY_LAYOUT_COLUMNS);
   const [asCards] = useState(isBelowTableWidth);
   const paging = usePagesOf(companies.length, `${frame.question}:${sort.field}:${sort.direction}`);
   const columns = useMemo(
@@ -83,38 +78,15 @@ export function CompaniesGrid({
     sort,
     onSortChange: setSort,
     columnVisibility,
-    onColumnVisibilityChange: setColumnVisibility,
+    onColumnVisibilityChange,
     layout,
-    onLayoutChange: setLayout,
+    onLayoutChange,
     pagination: paging.pagination,
     onPaginationChange: paging.onPaginationChange,
   });
 
   return (
-    <ListShell
-      controls={frame.controls}
-      count={countedCompanies(companies.length)}
-      columns={
-        <ColumnPicker
-          variant="toolbar"
-          columns={HIDEABLE_COMPANY_COLUMNS}
-          visibility={columnVisibility}
-          defaults={COMPANY_COLUMN_VISIBILITY}
-          onChange={setColumnVisibility}
-          onResetLayout={() => setLayout(EMPTY_GRID_LAYOUT)}
-        />
-      }
-      footer={
-        <PaginationBar
-          page={paging.page}
-          size={paging.size}
-          totalCount={companies.length}
-          onPage={paging.setPage}
-          onSize={paging.setSize}
-          autoHide
-        />
-      }
-    >
+    <ListShell paging={paging} rowCount={companies.length}>
       {companies.length === 0 ? (
         frame.empty
       ) : (
@@ -122,7 +94,7 @@ export function CompaniesGrid({
           table={table}
           label="Companies"
           layout={layout}
-          onLayoutChange={setLayout}
+          onLayoutChange={onLayoutChange}
           // The page answers the pending and refused reads before it draws this.
           loading={false}
           error={false}
@@ -170,20 +142,7 @@ export function CompanyPeopleGrid({
   });
 
   return (
-    <ListShell
-      controls={frame.controls}
-      count={countedPeople(people.length)}
-      footer={
-        <PaginationBar
-          page={paging.page}
-          size={paging.size}
-          totalCount={people.length}
-          onPage={paging.setPage}
-          onSize={paging.setSize}
-          autoHide
-        />
-      }
-    >
+    <ListShell paging={paging} rowCount={people.length}>
       {people.length === 0 ? (
         frame.empty
       ) : (
@@ -214,30 +173,28 @@ function usePagesOf(rowCount: number, question: string) {
 }
 
 function ListShell({
-  controls,
-  columns,
-  count,
-  footer,
+  paging,
+  rowCount,
   children,
 }: {
-  controls: ReactNode;
-  columns?: ReactNode;
-  count: string;
-  footer: ReactNode;
+  paging: ReturnType<typeof usePagesOf>;
+  rowCount: number;
   children: ReactNode;
 }) {
+  const [onPhone] = useState(isBelowTableWidth);
   return (
     <>
-      <div className="flex flex-none flex-wrap items-center gap-2">
-        {controls}
-        <div className="ms-auto flex items-center gap-3">
-          {/* A phone draws cards, which have no columns to choose. */}
-          <span className="hidden md:contents">{columns}</span>
-          <span className="text-note text-u-text3">{count}</span>
-        </div>
-      </div>
       <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-      {footer}
+      {rowCount > 0 && (
+        <PaginationBar
+          page={paging.page}
+          size={paging.size}
+          totalCount={rowCount}
+          onPage={paging.setPage}
+          onSize={paging.setSize}
+          autoHide={onPhone}
+        />
+      )}
     </>
   );
 }

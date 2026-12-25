@@ -135,13 +135,13 @@ function CompanyDrawerBody({
         linkedinUrl={facts?.companyLinkedinUrl ?? null}
         context={[company.industry, company.city, company.country]}
         badges={
-          <>
+          <span className="flex basis-full flex-wrap gap-1.5">
             <DetailPill
               label={RELATIONSHIPS[company.relationship].label}
               className={RELATIONSHIPS[company.relationship].className}
             />
             {company.offLimits && <DetailPill label="No sourcing" className="bg-u-raised text-u-text2" />}
-          </>
+          </span>
         }
         byline={<Byline company={company} />}
         cornerActions={

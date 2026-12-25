@@ -97,12 +97,14 @@ describe("CompaniesPage", () => {
     vi.mocked(workspaceApi.members).mockReset().mockResolvedValue([]);
   });
 
-  it("counts what the workspace holds, and lists it", async () => {
+  it("lists what the workspace holds, its live clients first", async () => {
     open();
 
-    expect(await screen.findByText("Prospects, clients and past clients · 2 companies · 1 person")).toBeInTheDocument();
     const listed = await grid();
-    expect(within(listed).getByText("Gulf Marine Holding")).toBeInTheDocument();
+    expect(within(listed).getAllByText(/^(Meridian Energy|Gulf Marine Holding)$/).map((name) => name.textContent)).toEqual([
+      "Meridian Energy",
+      "Gulf Marine Holding",
+    ]);
     expect(within(listed).getByText("Live mandate")).toBeInTheDocument();
   });
 
@@ -135,7 +137,7 @@ describe("CompaniesPage", () => {
     open();
     await grid();
 
-    await user.type(screen.getByRole("textbox", { name: "Search companies" }), "Northwind");
+    await user.type(screen.getByRole("searchbox", { name: "Search companies" }), "Northwind");
     const nothing = (await screen.findAllByText("No company matches “Northwind”"))[0];
     expect(nothing).toBeInTheDocument();
     await user.click(screen.getAllByRole("button", { name: "Add this company" })[0]);
@@ -176,6 +178,7 @@ describe("CompaniesPage", () => {
     open();
 
     expect(await screen.findByText("Couldn't load your companies")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Add company" })).not.toBeInTheDocument();
     expect(screen.queryByText("No companies yet")).not.toBeInTheDocument();
 
     vi.mocked(directoryApi.companies).mockResolvedValue([gulf]);

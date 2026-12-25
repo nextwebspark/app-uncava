@@ -43,7 +43,7 @@ export const COMPANY_VIEWS: readonly CompanyView[] = [
     key: "prospects",
     label: "Prospects",
     shortLabel: "Prospects",
-    icon: "position",
+    icon: "myProjects",
     needsAttention: false,
   },
   {

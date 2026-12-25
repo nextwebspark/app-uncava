@@ -3,10 +3,13 @@ import { useCallback, useMemo, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Button, EmptyState, TableSkeleton } from "../../../components/ui";
-import { SegmentedControl } from "../../../components/ui/SegmentedControl";
+import { ColumnPicker, hideableColumnsOf } from "../../../components/ui/ColumnPicker";
 import { OVERVIEW_QUERY } from "../../../lib/overviewQueries";
 import { useAddressedPanel } from "../../../lib/useAddressedPanel";
 import { useAddressedSearch } from "../../../lib/useAddressedSearch";
+import { useColumnVisibility } from "../../../lib/useColumnVisibility";
+import { EMPTY_GRID_LAYOUT, layoutColumnsOf, useGridLayout } from "../../../lib/useGridLayout";
+import { WORKSPACE_SCOPE } from "../../../lib/useGridSort";
 import { useAuth } from "../../auth/AuthProvider";
 import { PersonDrawer } from "../../candidates/components/pool/PersonDrawer";
 import {
@@ -23,31 +26,27 @@ import * as directoryApi from "../api/companyDirectoryApi";
 import type { CompanyRow } from "../api/types";
 import { AddCompanyDialog } from "../components/AddCompanyDialog";
 import { CompaniesGrid, CompanyPeopleGrid, type ListFrame } from "../components/CompaniesGrid";
+import { CompaniesToolbar, type Listed } from "../components/CompaniesToolbar";
 import { CompanyDialogs } from "../components/CompanyDialogs";
 import { CompanyDrawer } from "../components/CompanyDrawer";
 import { CompanyViewChips, CompanyViewRail } from "../components/CompanyViewRail";
+import { COMPANY_COLUMN_VISIBILITY, companyColumns } from "../lib/companyColumns";
 import type { CompanyDialogKind, CompanyDialogTarget } from "../lib/companyDialog";
 import { companyTabOf, type CompanyTab } from "../lib/companyTabs";
 import {
   COMPANY_VIEW_KEYS,
   COMPANY_VIEWS,
   companyViewOf,
-  describeView,
   inView,
   peopleAt,
   searchCompanyRows,
   viewCounts,
   type CompanyViewKey,
 } from "../lib/companyViews";
-import { countedCompanies, countedPeople } from "../lib/companyLabels";
 import { companyDirectoryWording } from "../wording";
 
-type Listed = "companies" | "people";
-
-const LISTED = [
-  { value: "companies", label: "Companies" },
-  { value: "people", label: "People" },
-] as const;
+const HIDEABLE_COMPANY_COLUMNS = hideableColumnsOf(companyColumns(() => null));
+const COMPANY_LAYOUT_COLUMNS = layoutColumnsOf(companyColumns(() => null));
 
 const NO_COMPANIES: CompanyRow[] = [];
 
@@ -70,6 +69,12 @@ export function CompaniesPage() {
   const [dialog, setDialog] = useState<CompanyDialogTarget | null>(null);
   const [adding, setAdding] = useState<string | null>(null);
   const [newPositionFor, setNewPositionFor] = useState<string | null>(null);
+  const [columnVisibility, setColumnVisibility] = useColumnVisibility(
+    "companyDirectory",
+    WORKSPACE_SCOPE,
+    COMPANY_COLUMN_VISIBILITY,
+  );
+  const [layout, setLayout] = useGridLayout("companyDirectory", COMPANY_LAYOUT_COLUMNS);
 
   const directory = useQuery({
     queryKey: directoryApi.COMPANIES_KEY,
@@ -93,10 +98,6 @@ export function CompaniesPage() {
   const shownPeople = useMemo(
     () => peopleAt(contacts.data ?? [], inThisView, query),
     [contacts.data, inThisView, query],
-  );
-  const peopleCount = useMemo(
-    () => peopleAt(contacts.data ?? [], companies.filter((company) => !company.archivedAt), "").length,
-    [contacts.data, companies],
   );
   const views = COMPANY_VIEWS.filter((offered) => offered.key !== "archived" || counts.archived > 0 || view === "archived");
 
@@ -129,27 +130,37 @@ export function CompaniesPage() {
     [],
   );
 
-  const addButton = (
-    <Button size="sm" onClick={() => setAdding("")} aria-label="Add company">
-      <Icon d={ICONS.plus} size={15} />
-      <span className="hidden sm:inline">Add company</span>
-    </Button>
+  const heading = <h1 className="sr-only">Companies</h1>;
+  const toolbar = (onAdd?: () => void) => (
+    <CompaniesToolbar
+      listed={listed}
+      onListedChange={switchTo}
+      query={query}
+      onQuery={setQuery}
+      onQueryBlur={flushQuery}
+      columns={
+        listed === "companies" && (
+          <ColumnPicker
+            variant="toolbar"
+            columns={HIDEABLE_COMPANY_COLUMNS}
+            visibility={columnVisibility}
+            defaults={COMPANY_COLUMN_VISIBILITY}
+            onChange={setColumnVisibility}
+            onResetLayout={() => setLayout(EMPTY_GRID_LAYOUT)}
+          />
+        )
+      }
+      onAdd={onAdd}
+    />
   );
-  const header = (subtitle: string, action: boolean) => (
-    <header className="flex flex-none items-center gap-4 border-b border-u-border px-4 py-3 sm:px-6 sm:py-4">
-      <div className="min-w-0">
-        <h1 className="text-title font-medium text-u-text">Companies</h1>
-        <p className="truncate text-note text-u-text3">{subtitle}</p>
-      </div>
-      {action && <div className="ms-auto flex-none">{addButton}</div>}
-    </header>
-  );
+  const startAdding = () => setAdding("");
 
   if (directory.isPending || contacts.isPending) {
     return (
       <>
-        {header(companyDirectoryWording.text("page.subtitle"), true)}
-        <div className="p-4">
+        {heading}
+        {toolbar(startAdding)}
+        <div className="p-2">
           <TableSkeleton columns={["Company", "Status", "Owner", "Decision-makers", "Last contact"]} />
         </div>
       </>
@@ -158,7 +169,8 @@ export function CompaniesPage() {
   if (directory.isError || contacts.isError) {
     return (
       <>
-        {header(companyDirectoryWording.text("page.subtitle"), false)}
+        {heading}
+        {toolbar()}
         <EmptyState
           icon={<Icon d={ICONS.building} size={24} />}
           title={companyDirectoryWording.text("page.couldntLoadTitle")}
@@ -182,22 +194,6 @@ export function CompaniesPage() {
   const search = query.trim();
   const frame: ListFrame = {
     question: `${view}:${listed}:${search}`,
-    controls: (
-      <>
-        <label className="flex w-full items-center gap-2 rounded-u-control border border-u-border-strong bg-u-surface px-2.5 py-1.5 sm:w-[300px]">
-          <Icon d={ICONS.search} size={14} className="flex-none text-u-text3" />
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onBlur={flushQuery}
-            placeholder={listed === "people" ? "Search people…" : "Search companies…"}
-            aria-label={listed === "people" ? "Search people" : "Search companies"}
-            className="w-full bg-transparent text-body text-u-text outline-none placeholder:text-u-text3"
-          />
-        </label>
-        <SegmentedControl label="Show" options={LISTED} value={listed} onChange={switchTo} />
-      </>
-    ),
     empty:
       listed === "people" ? (
         <NobodyShown query={search} />
@@ -208,37 +204,42 @@ export function CompaniesPage() {
 
   return (
     <>
-      {header(
-        [companyDirectoryWording.text("page.subtitle"), countedCompanies(counts.all), countedPeople(peopleCount)].join(" · "),
-        companies.length > 0,
-      )}
+      {heading}
       {companies.length === 0 ? (
         <EmptyState
           icon={<Icon d={ICONS.building} size={24} />}
           title={companyDirectoryWording.text("page.noCompaniesYetTitle")}
           body={companyDirectoryWording.text("page.noCompaniesYet")}
         >
-          <Button onClick={() => setAdding("")}>
+          <Button onClick={startAdding}>
             <Icon d={ICONS.plus} size={15} />
             Add company
           </Button>
         </EmptyState>
       ) : (
-        <div className="flex min-h-0 flex-1">
-          <CompanyViewRail views={views} counts={counts} active={view} onChange={setView} />
-          <section aria-label={current.label} className="flex min-w-0 flex-1 flex-col gap-3 px-3 py-3 sm:px-4 sm:py-4">
-            <CompanyViewChips views={views} counts={counts} active={view} onChange={setView} />
-            <div className="hidden flex-none sm:block">
-              <h2 className="text-subhead font-medium text-u-text">{current.label}</h2>
-              <p className="text-note text-u-text3">{describeView(view)}</p>
-            </div>
-            {listed === "people" ? (
-              <CompanyPeopleGrid frame={frame} people={shownPeople} onOpenPerson={personPanel.open} />
-            ) : (
-              <CompaniesGrid frame={frame} companies={shownCompanies} onOpen={companyPanel.open} onDialog={openDialogFor} />
-            )}
-          </section>
-        </div>
+        <>
+          {toolbar(startAdding)}
+          <div className="flex min-h-0 flex-1">
+            <CompanyViewRail views={views} counts={counts} active={view} onChange={setView} />
+            <section aria-label={current.label} className="flex min-w-0 flex-1 flex-col gap-3 p-2">
+              <CompanyViewChips views={views} counts={counts} active={view} onChange={setView} />
+              {listed === "people" ? (
+                <CompanyPeopleGrid frame={frame} people={shownPeople} onOpenPerson={personPanel.open} />
+              ) : (
+                <CompaniesGrid
+                  frame={frame}
+                  companies={shownCompanies}
+                  columnVisibility={columnVisibility}
+                  onColumnVisibilityChange={setColumnVisibility}
+                  layout={layout}
+                  onLayoutChange={setLayout}
+                  onOpen={companyPanel.open}
+                  onDialog={openDialogFor}
+                />
+              )}
+            </section>
+          </div>
+        </>
       )}
 
       {/* One panel at a time: a person opened from a company's drawer covers it, and closing them returns to it. */}

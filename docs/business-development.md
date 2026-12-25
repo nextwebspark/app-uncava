@@ -13,6 +13,9 @@ client seat reaches none of it either (`CLIENT_RECORD_MANAGE`).
 The page takes the place of Clients in an agency; an old `/clients?client=` link opens the same record on it. In-house
 workspaces keep `/clients` as it was.
 
+- **One row above the list**, as Strategy and In universe have (`CompaniesToolbar`): Companies | People, the search,
+  Columns, Add company. The topbar names the page, so it draws no heading of its own. Live clients are listed first,
+  then prospects, then past clients.
 - **A company is the client record.** `app_lm_client` carries the relationship, owner, group and off-limits term (V293),
   so a prospect, a client and a past client are one row that never moves or is copied. `project` owns it
   (`CompanyRelationshipService`); `businessdevelopment` owns the people at the company and its placements.

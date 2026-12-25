@@ -202,7 +202,6 @@ export const companyDirectoryWording = defineWording(
     "offLimits.dateHasPassed": { kind: "error", area: "Off-limits", text: "Choose a date that hasn't passed" },
     "offLimits.reasonTooLong": { kind: "error", area: "Off-limits", text: "Shorten this a little" },
     "drawer.personaExample": { kind: "help", area: "Company drawer", text: "For example Saudi Arabia's largest private hospital operator, expanding into outpatient care" },
-    "page.subtitle": { kind: "description", area: "Companies page", text: "Prospects, clients and past clients" },
     "offLimits.modeWhileLive": { kind: "help", area: "Off-limits", text: "While a search is live" },
     "group.linkToAGroup": { kind: "help", area: "Group", text: "Link to a group" },
   },

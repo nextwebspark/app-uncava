@@ -1,7 +1,7 @@
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Chip } from "../../../components/ui/Chip";
 import { cn } from "../../../lib/cn";
-import type { CompanyView, CompanyViewKey } from "../lib/companyViews";
+import { describeView, type CompanyView, type CompanyViewKey } from "../lib/companyViews";
 
 interface CompanyViewChoice {
   views: readonly CompanyView[];
@@ -22,6 +22,7 @@ export function CompanyViewRail({ views, counts, active, onChange }: CompanyView
               <button
                 type="button"
                 aria-current={view.key === active ? "true" : undefined}
+                title={describeView(view.key)}
                 onClick={() => onChange(view.key)}
                 className={cn(
                   "flex w-full items-center gap-2 rounded-u-control px-2 py-1.5 text-start text-body transition",

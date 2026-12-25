@@ -3627,13 +3627,6 @@
       "text": "Open a company and add the people who decide who it hires through."
     },
     {
-      "key": "companyDirectory.page.subtitle",
-      "page": "Companies",
-      "area": "Companies page",
-      "kind": "description",
-      "text": "Prospects, clients and past clients"
-    },
-    {
       "key": "companyDirectory.page.trySearchingByCompany",
       "page": "Companies",
       "area": "Companies page",
