@@ -109,6 +109,8 @@ its logic text, or listed as leaving nothing on a person.
 | `app_lm_meeting_recording` | Included | `recordings`, with transcript, suggested changes and the live reading |
 | `app_lm_interview_plan` | Included | `interviewPlans` |
 | `app_lm_task` | Included | `tasks` |
+| `app_lm_company_person` | Included | `companies`: each company the firm lists them at, and their part there (V293) |
+| `app_lm_placement` | Included | `placements`: each role the firm placed them in, its start date and guarantee (V293) |
 | `app_lm_meeting_live_line` | Excluded | the lines streamed during a call, deleted when it ends; the transcript is in `recordings` |
 | `app_lm_meeting_copilot_viewer` | Excluded | which colleagues watched the live copilot: staff ids only |
 | `app_lm_note_mention` | Excluded | which colleagues a note mentioned: staff ids only; the note itself is in `notes` |

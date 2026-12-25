@@ -1,0 +1,55 @@
+# Business development
+
+An **agency** workspace's side of the work that is not a search: the companies it works for or wants to, the people who
+decide there, and what it has agreed with them. The mockups are `../uncava-design/BusinessDevelopment.dc.html` and the
+pages it links; the module is being built in phases on `bd-development`, and only **Companies** is built so far.
+
+An in-house (`COMPANY`) workspace has none of it: no nav item, `/companies` goes to its business units, and every
+`/api/v1/business-development/**` route answers the 404 of a route that does not exist (`AgencyOnlyInterceptor`). A
+client seat reaches none of it either (`CLIENT_RECORD_MANAGE`).
+
+## Companies
+
+The page takes the place of Clients in an agency; an old `/clients?client=` link opens the same record on it. In-house
+workspaces keep `/clients` as it was.
+
+- **A company is the client record.** `app_lm_client` carries the relationship, owner, group and off-limits term (V293),
+  so a prospect, a client and a past client are one row that never moves or is copied. `project` owns it
+  (`CompanyRelationshipService`); `businessdevelopment` owns the people at the company and its placements.
+- **Its facts are the universe's.** Add company searches the same company database Strategy does and stores the id and a
+  snapshot. A company typed in by hand has facts of the agency's own, editable in Edit company; a picked one does not.
+- **Status** is Prospect, Active client or Past client. A live search makes a company an active client; twelve months
+  without one makes it a past client (`QuietClientSweep`, nightly). A status chosen by hand holds until then.
+- **Views**: All, Mine, Prospects, Active clients, Past clients, Archived (once there is one), and under Needs
+  attention, Gone quiet (90 days since anyone called, met or wrote; never contacted is not quiet) and Off-limits ending
+  soon (within 90 days).
+- **People** are the workspace's own `Person` rows with a part in the decision (`app_lm_company_person`): decision-maker,
+  champion, influencer or other. Someone already in the pool is offered before a second record is made. They are not
+  mapped to any position, are found on Candidates with the source "Company contact", and are in a subject-access export.
+- **Contact is read, never kept**: last contact, meetings in twelve months, who knows them and the Activity tab are the
+  same calls, meetings, emails and messages the people's own records hold (`CompanyContactQuery`).
+
+### Off-limits
+
+It covers **sourcing only**: a firm may always pitch to a company it cannot recruit from, so every sentence about it opens
+with "You can pitch for work here".
+
+- A term is *while a search is live*, *until a date*, or none, with a reason, for the company or its whole group.
+  `OffLimitsReader` answers what holds today; a group's term reaches every company in it.
+- A **placement** (`app_lm_placement`) may set it for twelve months from its start date, and then moves and clears the
+  date with it. Marking a candidate Placed files the placement itself (`PlacementFollower`), and moving them off Placed
+  removes it, handing the term back to the position's placement before it if that year still runs; an earlier one is typed
+  in on the Positions tab.
+- **It is a warning, never a block.** `SourcingFlag` draws it in Strategy's results, a position's companies and Find
+  executives, matching on the company database id, then the website, then the name. A client seat is not told of it.
+
+### Groups
+
+Companies of one workspace that share a group name, whatever its case, are one group. Link to a group names it and picks
+who is in it; the drawer draws the group with each company's status.
+
+## Left for later phases
+
+Deals and the pipeline (2), commercials and Won (3), logging activity (4), campaigns (5, 6), keep in touch, the dashboard
+and proposals (7). Until then the page draws no Open deals column, no Deals tab (Positions stands in, with the
+placements) and no New deal, Ask for an intro or Find email.

@@ -154,6 +154,9 @@ contacted (#1490), and only where both `RETENTION_ENABLED` and `DATA_PROTECTION_
 | `app_lm_meeting_live_line` | spoken lines | the live copilot | until the call ends | call end | `NotetakerService` |
 | `app_lm_meeting_copilot_viewer` | user | who watches the copilot | with the recording | erasure | cascade |
 | `app_lm_task` | person, staff | next actions | with the person | erasure | cascade |
+| `app_lm_client` | the colleague who owns the company; the company's own facts | the companies an agency works with, a firm's business units (V293) | while the workspace lasts; a removed member stops owning it | the owner removed, workspace purge | `ProjectMemberDetachment` |
+| `app_lm_company_person` | person, their part in the company's decisions | who the team knows at a company (V293) | with the person or the company | erasure, taken off the company | cascade |
+| `app_lm_placement` | person, who filed it; the role and its dates | the placements a firm made, which its off-limits and guarantee dates run from (V293) | with the company; an erased person's keeps its role and dates, and no name | erasure (the link), removal | set null |
 | `app_lm_note_mention` | user | @mentions | with the note | note purge | cascade |
 | `app_lm_notification` | recipient, actor, person, names | the bell | 90 days past read or archived ⚖️; unread kept | read, archived, the recipient's account deletion | `RetentionSweeper` |
 | `app_lm_notification_digest` | user | one digest a day | 90 days past sending ⚖️ | sent, account deletion | `RetentionSweeper` |

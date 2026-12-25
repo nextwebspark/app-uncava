@@ -19,7 +19,7 @@ by an admin:
 |---|---|---|
 | Sub-unit | "Business unit" / "Hiring manager" (unchanged) | "Client" / "Client contact" |
 | Creating one | Name only, with the org-structure list from `Clients.dc.html`. No global search | Search the global company universe (Apollo), or type a company that isn't listed |
-| Client drawer and grid | Name and notes (unchanged) | The full company card: logo, industry, HQ, website, LinkedIn, headcount, off-limits, plus a **client persona** |
+| Client drawer and grid | Name and notes (unchanged) | The **Companies** page (`docs/business-development.md`), which holds the full company card and the **client persona** |
 | AI persona | The business unit's persona, falling back to the workspace persona per field, with the firm as parent group (#1048 below) | The project's **client persona** is the hiring context; the agency's own persona is one short line |
 
 **Decisions confirmed with you:**
@@ -179,7 +179,10 @@ There is no central vocabulary today. The strings are inlined in about 15 files.
 
 ## Phase 4: Agency client screens
 
-> **Drawer and persona built** (PR #565): the agency drawer is `AgencyClientView` (the company panel, persona,
+> **Superseded for agencies by the Companies page** (`docs/business-development.md`): `/clients` sends an agency to
+> `/companies`, and `NewClientModal` and `ClientDrawer` are the business units' alone.
+>
+> **Drawer and persona built** (PR #565): the agency drawer was `AgencyClientView` (the company panel, persona,
 > contacts, positions), the persona is V85 (V86 below was folded into it), and the assistant reads the
 > mandate's client at an agency. **New client / New position built**: an in-house New client names a unit
 > through `BusinessUnitCombobox` with no universe search, and an agency New position offers the database
