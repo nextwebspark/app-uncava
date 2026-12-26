@@ -33,7 +33,7 @@ const mappingRow = (overrides: Partial<MappingRow>): MappingRow => ({
   sourceKey: "",
   label: "",
   count: 0,
-  secondCount: 0,
+  taskCount: 0,
   email: null,
   samples: [],
   target: null,
@@ -57,7 +57,7 @@ export const mappingFixture = (overrides: Partial<MigrationMapping> = {}): Migra
     mappingRow({ sourceKey: "Rejected - Client", label: "Rejected - Client", count: 512, target: "clientRejected", left: true }),
   ],
   people: [
-    mappingRow({ sourceKey: "u1", label: "Yara Haddad", email: "yara.haddad@meridiansearch.com", count: 41208, secondCount: 3104,
+    mappingRow({ sourceKey: "u1", label: "Yara Haddad", email: "yara.haddad@meridiansearch.com", count: 41208, taskCount: 3104,
       target: "MEMBER", targetDetail: "user-yara", matchedByEmail: true }),
     mappingRow({ sourceKey: "u2", label: "Leila Mansour", email: "leila.mansour@meridiansearch.com", count: 18402, target: "FORMER_COLLEAGUE" }),
   ],
@@ -76,8 +76,5 @@ export const mappingFixture = (overrides: Partial<MigrationMapping> = {}): Migra
   memberOptions: [{ userId: "user-yara", name: "Yara Haddad" }, { userId: "user-omar", name: "Omar Said" }],
   tagOptions: ["Board ready", "Passive"],
   fieldsNotShown: 0,
-  mapped: 7,
-  total: 9,
-  left: 2,
   ...overrides,
 });

@@ -1,4 +1,4 @@
-import type { MappingKind, MappingRow, MigrationMapping } from "../api/types";
+import type { MappingAnswer, MappingKind, MappingRow, MigrationMapping } from "../api/types";
 import { mapWording } from "../wording";
 import { formatCount } from "./migrationLabels";
 
@@ -37,12 +37,18 @@ export function tabCount(rows: MappingRow[]): { text: string; isLeft: boolean } 
   return left > 0 ? { text: `${left} to map`, isLeft: true } : { text: String(rows.length), isLeft: false };
 }
 
+function leftOf(mapping: MigrationMapping): number {
+  return MAP_TABS.flatMap((tab) => mapping[tab.key]).filter((row) => row.left).length;
+}
+
 export function progressLabel(mapping: MigrationMapping): string {
-  return `Mapped ${mapping.mapped} of ${mapping.total}${mapping.left > 0 ? ` · ${mapping.left} left` : ""}`;
+  const total = MAP_TABS.reduce((sum, tab) => sum + mapping[tab.key].length, 0);
+  const left = leftOf(mapping);
+  return `Mapped ${total - left} of ${total}${left > 0 ? ` · ${left} left` : ""}`;
 }
 
 export function dryRunTitle(mapping: MigrationMapping): string {
-  return mapWording.text(mapping.left > 0 ? "mapFirst" : "dryRunLater");
+  return mapWording.text(leftOf(mapping) > 0 ? "mapFirst" : "dryRunLater");
 }
 
 /** Under the Fields tab: what becomes of a field kept out, and how many past the first 200 are not listed. */
@@ -58,7 +64,7 @@ export function fieldsFootnote(mapping: MigrationMapping): string {
 export function recordsLabel(row: MappingRow): string {
   const parts: string[] = [];
   if (row.count > 0) parts.push(`${formatCount(row.count)} ${row.count === 1 ? "note" : "notes"}`);
-  if (row.secondCount > 0) parts.push(`${formatCount(row.secondCount)} ${row.secondCount === 1 ? "task" : "tasks"}`);
+  if (row.taskCount > 0) parts.push(`${formatCount(row.taskCount)} ${row.taskCount === 1 ? "task" : "tasks"}`);
   return parts.length > 0 ? parts.join(" · ") : "—";
 }
 
@@ -75,24 +81,11 @@ export function choiceOf(value: string): { target: string; targetDetail: string 
   return { target, targetDetail: detail === "" ? null : detail };
 }
 
-/**
- * A choice applied to the held mapping before the server answers, so a select never snaps back while it saves. The
- * counts wait for the answer.
- */
-export function withChoice(mapping: MigrationMapping, kind: MappingKind, sourceKey: string, target: string,
-  targetDetail: string | null): MigrationMapping {
+/** One row given a new answer, whole from the server or only the choice while it saves; every other row is left alone. */
+export function withAnswer(mapping: MigrationMapping, kind: MappingKind, sourceKey: string,
+  answer: Partial<MappingAnswer>): MigrationMapping {
   const tab = TAB_OF_KIND[kind];
-  return {
-    ...mapping,
-    [tab]: mapping[tab].map((row) => (row.sourceKey === sourceKey ? { ...row, target, targetDetail } : row)),
-  };
+  return { ...mapping, [tab]: mapping[tab].map((row) => (row.sourceKey === sourceKey ? { ...row, ...answer } : row)) };
 }
 
-/** A choice's answer carries no samples, so the ones already drawn are kept. */
-export function withSamplesKept(answer: MigrationMapping, held: MigrationMapping | undefined): MigrationMapping {
-  if (!held) return answer;
-  const samples = new Map(held.fields.map((row) => [row.sourceKey, row.samples]));
-  return { ...answer, fields: answer.fields.map((row) => ({ ...row, samples: samples.get(row.sourceKey) ?? row.samples })) };
-}
-
-const TAB_OF_KIND: Record<MappingKind, MapTab> = { FIELD: "fields", STAGE: "stages", USER: "people", TAG: "tags" };
+const TAB_OF_KIND: Record<MappingKind, MapTab> = { FIELD: "fields", STATUS: "stages", USER: "people", TAG: "tags" };

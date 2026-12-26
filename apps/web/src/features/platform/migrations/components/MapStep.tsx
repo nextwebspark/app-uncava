@@ -19,8 +19,7 @@ import {
   tabCount,
   UNSET,
   UNSET_LABEL,
-  withChoice,
-  withSamplesKept,
+  withAnswer,
 } from "../lib/mapLabels";
 import { formatCount, sourceLabel } from "../lib/migrationLabels";
 import { mapWording } from "../wording";
@@ -42,33 +41,37 @@ export function MapStep({ migration }: { migration: Migration }) {
   const [refusals, setRefusals] = useState<Record<string, string>>({});
   const key = migrationApi.MIGRATION_MAPPING_KEY(migration.id);
   const query = useQuery({ queryKey: key, queryFn: ({ signal }) => migrationApi.getMapping(migration.id, signal) });
-  // Each choice is shown at once and saved behind it. Only the latest choice's answer is applied: an earlier one may
-  // land after it. Choices that overlapped, or one refused, are reconciled with one read once all have settled.
-  const latestChoice = useRef(0);
-  const inFlight = useRef(0);
+  // Each choice is shown at once and saved behind it, one at a time and in order. Its answer is its own row's, and is
+  // passed over when that row has been answered again since; one refused is put right by a read once all have settled.
+  const latestChoice = useRef<Record<string, number>>({});
   const needsRead = useRef(false);
+  const saving = ["save-mapping", migration.id];
   const decide = useMutation({
+    mutationKey: saving,
+    scope: { id: saving.join(":") },
     mutationFn: ({ choice }: { choice: MappingChoice; sequence: number }) =>
       migrationApi.decideMapping(migration.id, choice),
-    onMutate: ({ choice }) => {
-      inFlight.current += 1;
-      if (inFlight.current > 1) needsRead.current = true;
-      queryClient.setQueryData<MigrationMapping>(key, (held) => held && withChoice(held, choice.kind, choice.sourceKey,
-        choice.target, choice.targetDetail ?? null));
+    onMutate: async ({ choice }) => {
+      // A read already on its way would put the answer from before this choice back on the screen.
+      if (queryClient.isFetching({ queryKey: key }) > 0) {
+        needsRead.current = true;
+        await queryClient.cancelQueries({ queryKey: key });
+      }
+      queryClient.setQueryData<MigrationMapping>(key, (held) => held && withAnswer(held, choice.kind, choice.sourceKey,
+        { target: choice.target, targetDetail: choice.targetDetail ?? null }));
     },
     onSuccess: (answer, { choice, sequence }) => {
-      if (sequence === latestChoice.current) {
-        queryClient.setQueryData<MigrationMapping>(key, (held) => withSamplesKept(answer, held));
-      }
-      setRefusals((held) => without(held, refusalKey(choice)));
+      if (sequence !== latestChoice.current[choiceKey(choice)]) return;
+      queryClient.setQueryData<MigrationMapping>(key, (held) =>
+        held && withAnswer(held, choice.kind, choice.sourceKey, answer));
+      setRefusals((held) => without(held, choiceKey(choice)));
     },
     onError: (error, { choice }) => {
       needsRead.current = true;
-      setRefusals((held) => ({ ...held, [refusalKey(choice)]: messageFor(error) }));
+      setRefusals((held) => ({ ...held, [choiceKey(choice)]: messageFor(error) }));
     },
     onSettled: () => {
-      inFlight.current -= 1;
-      if (inFlight.current === 0 && needsRead.current) {
+      if (needsRead.current && queryClient.isMutating({ mutationKey: saving }) === 1) {
         needsRead.current = false;
         void queryClient.invalidateQueries({ queryKey: key });
       }
@@ -80,8 +83,9 @@ export function MapStep({ migration }: { migration: Migration }) {
   const mapping = query.data;
   const source = sourceLabel(migration.source);
   const choose = (choice: MappingChoice) => {
-    latestChoice.current += 1;
-    decide.mutate({ choice, sequence: latestChoice.current });
+    const sequence = (latestChoice.current[choiceKey(choice)] ?? 0) + 1;
+    latestChoice.current[choiceKey(choice)] = sequence;
+    decide.mutate({ choice, sequence });
   };
   const refusalOf = (kind: MappingChoice["kind"], row: MappingRow) => refusals[`${kind}:${row.sourceKey}`];
 
@@ -148,7 +152,7 @@ export function MapStep({ migration }: { migration: Migration }) {
           headings={[`Status in ${source}`, "Candidates", "Uncava stage", "Reason for leaving"]}
           footnote={mapWording.text("stagesFootnote")}>
           {mapping.stages.map((row) => (
-            <StageRow key={row.sourceKey} row={row} mapping={mapping} refusal={refusalOf("STAGE", row)}
+            <StageRow key={row.sourceKey} row={row} mapping={mapping} refusal={refusalOf("STATUS", row)}
               onChoose={choose} />
           ))}
         </MapTable>
@@ -240,7 +244,7 @@ function StageRow({ row, mapping, refusal, onChoose }: {
       <span className="text-note text-u-text2">{formatCount(row.count)}</span>
       <Select aria-label={`Stage for ${row.label}`} density="compact" invalid={row.target === null || !status}
         value={status ? status.key : UNSET}
-        onChange={(event) => onChoose({ kind: "STAGE", sourceKey: row.sourceKey, target: event.target.value })}>
+        onChange={(event) => onChoose({ kind: "STATUS", sourceKey: row.sourceKey, target: event.target.value })}>
         {!status && <option value={UNSET}>{UNSET_LABEL}</option>}
         {mapping.stageOptions.map((stage) => (
           <optgroup key={stage.key} label={stage.label}>
@@ -253,7 +257,7 @@ function StageRow({ row, mapping, refusal, onChoose }: {
       {reasons.length > 0 && status ? (
         <Select aria-label={`Reason for ${row.label}`} density="compact" invalid={!reason}
           value={reason ? reason.key : UNSET}
-          onChange={(event) => onChoose({ kind: "STAGE", sourceKey: row.sourceKey, target: status.key,
+          onChange={(event) => onChoose({ kind: "STATUS", sourceKey: row.sourceKey, target: status.key,
             targetDetail: event.target.value })}>
           {!reason && <option value={UNSET}>{UNSET_LABEL}</option>}
           {reasons.map((reason) => (
@@ -306,7 +310,7 @@ function MapRow({ grid, refusal, children }: { grid: string; refusal: string | u
   );
 }
 
-function refusalKey(choice: MappingChoice): string {
+function choiceKey(choice: MappingChoice): string {
   return `${choice.kind}:${choice.sourceKey}`;
 }
 

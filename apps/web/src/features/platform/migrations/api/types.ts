@@ -97,26 +97,30 @@ export interface BundleUpload {
   parts: number;
 }
 
-export type MappingKind = "STAGE" | "USER" | "TAG" | "FIELD";
+export type MappingKind = "STATUS" | "USER" | "TAG" | "FIELD";
 
-/** Mirrors `MappingRowResponse`: one source value and its answer. `left` is a row the dry run waits on. */
-export interface MappingRow {
-  sourceKey: string;
-  /** A status or tag as the source names it, a user's name, or a field's key. */
-  label: string;
-  /** Candidacies of a status, notes a user wrote, people with a tag or a field. */
-  count: number;
-  /** Tasks a user was given; 0 elsewhere. */
-  secondCount: number;
-  /** A source user's address, read from the export to match and never kept. */
-  email: string | null;
-  samples: string[];
+/** Mirrors `MappingAnswerResponse`, which a saved choice answers. `left` is an answer the dry run waits on. */
+export interface MappingAnswer {
   target: string | null;
   targetDetail: string | null;
   matchedByEmail: boolean;
   left: boolean;
   decidedByName: string | null;
   decidedAt: string | null;
+}
+
+/** Mirrors `MappingRowResponse`: one source value beside its answer. */
+export interface MappingRow extends MappingAnswer {
+  sourceKey: string;
+  /** A status or tag as the source names it, a user's name, or a field's key. */
+  label: string;
+  /** Candidacies of a status, notes a user wrote, people with a tag or a field. */
+  count: number;
+  /** Tasks a user was given; 0 elsewhere. */
+  taskCount: number;
+  /** A source user's address, read from the export to match and never kept. */
+  email: string | null;
+  samples: string[];
 }
 
 export interface MappingReasonOption {
@@ -153,9 +157,6 @@ export interface MigrationMapping {
   tagOptions: string[];
   /** Fields past the first 200, which still travel with their records. */
   fieldsNotShown: number;
-  mapped: number;
-  total: number;
-  left: number;
 }
 
 export interface MappingChoice {

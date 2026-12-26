@@ -124,8 +124,9 @@ kept in the record, they travel with it. A tag given to no person waits for its 
 (Phase 6) and is not listed.
 
 A status or user with no answer, a status that offers reasons with none chosen, or an answer the firm no longer offers
-is left, and **the dry run waits on what is left**. A choice is checked against the firm's catalogue before it is kept,
-and audited `MIGRATION_MAPPING_CHANGED` with its keys. A source user's address is read from staging to match and to
+is left, and **the dry run waits on what is left**. A choice is checked against the firm's catalogue and the export
+before it is kept, answered with its own row alone (the page's read passes over the whole of staging, a choice never
+does), and audited `MIGRATION_MAPPING_CHANGED` with its keys. A source user's address is read from staging to match and to
 show, and is never written anywhere. A person custom field has no home yet (F11), so the mockup's "New custom field" is
 not offered; a field kept in the record travels with it.
 

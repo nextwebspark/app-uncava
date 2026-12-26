@@ -10,8 +10,10 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Stream;
 import java.util.zip.ZipOutputStream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -89,8 +91,7 @@ class MigrationMappingIntegrationTest extends MigrationFlowSupport {
         assertThat(row(mapping.get("fields"), "Personal email").get("samples").toString())
                 .contains("khalid.alharbi@…").doesNotContain("example.com");
 
-        assertThat(mapping.get("left").asInt()).isEqualTo(2);
-        assertThat(mapping.get("total").asInt()).isEqualTo(mapping.get("mapped").asInt() + 2);
+        assertThat(leftIn(mapping)).isEqualTo(2);
         assertThat(mapping.get("memberOptions").toString()).doesNotContain("@");
         assertThat(mapping.at("/stageOptions/0/statuses/0/key").asString()).isNotBlank();
     }
@@ -105,22 +106,36 @@ class MigrationMappingIntegrationTest extends MigrationFlowSupport {
         String mapping = MIGRATIONS + "/" + migrationId + "/mapping";
         getJson(platform, mapping);
 
-        expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, "STAGE", "Client Interview 2",
+        expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, "STATUS", "Client Interview 2",
                 "noSuchStatus", null));
-        expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, "STAGE", "Not interested",
+        expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, "STATUS", "Not interested",
                 "notInterested", "anotherOffer"));
         expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, "USER", "u2", "MEMBER",
                 UUID.randomUUID().toString()));
-        expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, "STAGE", "Never in the export",
+        expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, "STATUS", "Never in the export",
                 "identified", null));
 
-        expect(200, decide(platform, mapping, "STAGE", "Client Interview 2", "identified", null));
-        JsonNode answered = expect(200, decide(platform, mapping, "STAGE", "Not interested", "notInterested",
+        for (String kind : List.of("USER", "TAG", "FIELD")) {
+            String target = Map.of("USER", "UNNAMED", "TAG", "NEW", "FIELD", "KEEP").get(kind);
+            expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, kind, "Never in the export",
+                    target, null));
+        }
+        expectRefused(400, "MIGRATION_MAPPING_INVALID", decide(platform, mapping, "TAG", "t3", "NEW", null));
+
+        expect(200, decide(platform, mapping, "STATUS", "Client Interview 2", "identified", null));
+        assertThat(expect(200, decide(platform, mapping, "STATUS", "Not interested", "notInterested", null))
+                .get("left").asBoolean()).as("still waiting for its reason").isTrue();
+        JsonNode answered = expect(200, decide(platform, mapping, "STATUS", "Not interested", "notInterested",
                 "timing"));
 
-        assertThat(answered.get("left").asInt()).isZero();
-        assertThat(row(answered.get("stages"), "Not interested").get("decidedByName").asString())
-                .isEqualTo("Alok Kumar");
+        assertThat(answered.get("targetDetail").asString()).isEqualTo("timing");
+        assertThat(answered.get("left").asBoolean()).isFalse();
+        assertThat(answered.get("decidedByName").asString()).isEqualTo("Alok Kumar");
+        assertThat(leftIn(getJson(platform, mapping))).isZero();
+        assertThat(expect(200, decide(platform, mapping, "USER", "u1", "MEMBER", userIdOf(firm.email())))
+                .get("matchedByEmail").asBoolean()).isTrue();
+        expect(200, decide(platform, mapping, "FIELD", "customText7", "SUMMARY", null));
+        expect(200, decide(platform, mapping, "TAG", "t2", "SKIP", null));
         assertThat(db.queryForObject("""
                 SELECT string_agg(metadata::text, ' ') FROM app_lm_audit_event
                  WHERE event_type = 'MIGRATION_MAPPING_CHANGED' AND target_id = ?""", String.class, migrationId))
@@ -189,6 +204,13 @@ class MigrationMappingIntegrationTest extends MigrationFlowSupport {
 
     private String userIdOf(String email) {
         return db.queryForObject("SELECT id::text FROM app_lm_user WHERE email = ?", String.class, email);
+    }
+
+    private static long leftIn(JsonNode mapping) {
+        return Stream.of("fields", "stages", "people", "tags")
+                .flatMap(tab -> mapping.get(tab).valueStream())
+                .filter(row -> row.get("left").asBoolean())
+                .count();
     }
 
     private static JsonNode row(JsonNode rows, String sourceKey) {

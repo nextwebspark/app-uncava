@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiRequestError } from "../../../../lib/apiClient";
 import * as migrationApi from "../api/migrationApi";
+import type { MappingAnswer, MigrationMapping } from "../api/types";
 import { mappingFixture, migration } from "../pages/migrationFixtures";
 import { MapStep } from "./MapStep";
 
@@ -11,6 +12,11 @@ vi.mock("../api/migrationApi", async (importOriginal) => ({
   getMapping: vi.fn(),
   decideMapping: vi.fn(),
 }));
+
+const answer = (overrides: Partial<MappingAnswer>): MappingAnswer => ({
+  target: null, targetDetail: null, matchedByEmail: false, left: false, decidedByName: "Noor Rahman",
+  decidedAt: "2026-12-01T09:00:00Z", ...overrides,
+});
 
 const renderStep = () =>
   render(
@@ -47,7 +53,8 @@ describe("The Map step", () => {
   });
 
   it("asks a reason only where the chosen status offers them, and saves each choice as it is made", async () => {
-    vi.mocked(migrationApi.decideMapping).mockResolvedValue(mappingFixture({ left: 1, mapped: 8 }));
+    vi.mocked(migrationApi.decideMapping).mockResolvedValue(answer({ target: "clientRejected",
+      targetDetail: "technicalFit" }));
     renderStep();
     fireEvent.click(await screen.findByRole("tab", { name: /Stages/ }));
 
@@ -60,7 +67,7 @@ describe("The Map step", () => {
 
     await waitFor(() =>
       expect(migrationApi.decideMapping).toHaveBeenCalledWith("m12", {
-        kind: "STAGE",
+        kind: "STATUS",
         sourceKey: "Rejected - Client",
         target: "clientRejected",
         targetDetail: "technicalFit",
@@ -102,6 +109,55 @@ describe("The Map step", () => {
 
     // The save never answers here: the select moves on the choice alone.
     await waitFor(() => expect(select).toHaveValue("UNNAMED|"));
+  });
+
+  it("saves choices one at a time, and an answer never undoes a later choice on its row or another's", async () => {
+    const answers: ((saved: MappingAnswer) => void)[] = [];
+    vi.mocked(migrationApi.decideMapping).mockImplementation(() => new Promise((resolve) => answers.push(resolve)));
+    renderStep();
+    fireEvent.click(await screen.findByRole("tab", { name: /People/ }));
+    const leila = screen.getByLabelText("Leila Mansour in Uncava");
+    const yara = screen.getByLabelText("Yara Haddad in Uncava");
+
+    fireEvent.change(leila, { target: { value: "UNNAMED|" } });
+    fireEvent.change(leila, { target: { value: "MEMBER|user-omar" } });
+    fireEvent.change(yara, { target: { value: "FORMER_COLLEAGUE|" } });
+    await waitFor(() => expect(answers).toHaveLength(1));
+
+    answers[0](answer({ target: "UNNAMED" }));
+    await waitFor(() => expect(answers).toHaveLength(2));
+    expect(leila).toHaveValue("MEMBER|user-omar");
+    expect(yara).toHaveValue("FORMER_COLLEAGUE|");
+
+    answers[1](answer({ target: "MEMBER", targetDetail: "user-omar" }));
+    await waitFor(() => expect(answers).toHaveLength(3));
+    answers[2](answer({ target: "FORMER_COLLEAGUE" }));
+    await waitFor(() => expect(screen.queryByText("Matched by email")).not.toBeInTheDocument());
+    expect(leila).toHaveValue("MEMBER|user-omar");
+    expect(migrationApi.getMapping).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps a choice made while a refused one is being read back, and reads again after it", async () => {
+    const reads: ((mapping: MigrationMapping) => void)[] = [];
+    vi.mocked(migrationApi.getMapping)
+      .mockResolvedValueOnce(mappingFixture())
+      .mockImplementation(() => new Promise((resolve) => reads.push(resolve)));
+    vi.mocked(migrationApi.decideMapping)
+      .mockRejectedValueOnce(
+        new ApiRequestError({ code: "MIGRATION_MAPPING_INVALID", detail: "", status: 400, correlationId: "c" }))
+      .mockResolvedValue(answer({ target: "FORMER_COLLEAGUE" }));
+    renderStep();
+    fireEvent.click(await screen.findByRole("tab", { name: /People/ }));
+    const yara = screen.getByLabelText("Yara Haddad in Uncava");
+
+    fireEvent.change(screen.getByLabelText("Leila Mansour in Uncava"), { target: { value: "UNNAMED|" } });
+    await waitFor(() => expect(reads).toHaveLength(1));
+    fireEvent.change(yara, { target: { value: "FORMER_COLLEAGUE|" } });
+    await waitFor(() => expect(yara).toHaveValue("FORMER_COLLEAGUE|"));
+    reads[0](mappingFixture());
+
+    await waitFor(() => expect(reads).toHaveLength(2));
+    expect(yara).toHaveValue("FORMER_COLLEAGUE|");
   });
 
   it("asks again where the held answer is one the workspace no longer offers", async () => {

@@ -4,7 +4,7 @@
 CREATE TABLE app_lm_migration_mapping (
     migration_id       uuid         NOT NULL REFERENCES app_lm_migration (id) ON DELETE CASCADE,
     kind               varchar(16)  NOT NULL CONSTRAINT app_lm_migration_mapping_kind_chk
-        CHECK (kind IN ('STAGE', 'USER', 'TAG', 'FIELD')),
+        CHECK (kind IN ('STATUS', 'USER', 'TAG', 'FIELD')),
     source_key         varchar(300) NOT NULL,
     target             varchar(64),
     target_detail      varchar(200),

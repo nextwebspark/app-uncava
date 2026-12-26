@@ -1135,7 +1135,7 @@ deploys**. No foreign key to the release, which `harden.sql` gives to `postgres`
 
 V293 is the migration console's Map step (`docs/migration-console.md`, M4). `app_lm_migration_mapping` is console data
 with no `workspace_id`: per migration, one row for each source status, user, tag and person `extra` key
-(`kind` `STAGE`, `USER`, `TAG`, `FIELD`; `source_key` the status label, the source user's or tag's id, or the key),
+(`kind` `STATUS`, `USER`, `TAG`, `FIELD`; `source_key` the status label, the source user's or tag's id, or the key),
 its `target` and `target_detail` (a status and reason key, `MEMBER` and a user id, a tag's label, a person field),
 and who decided it and when (null while only proposed). Keyed by `(migration_id, kind, source_key)`, so a new upload
 keeps its answers. No source user's address is kept.

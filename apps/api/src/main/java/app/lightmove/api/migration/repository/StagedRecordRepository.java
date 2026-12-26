@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -25,6 +26,9 @@ public class StagedRecordRepository {
 
     private static final RowMapper<SourceValueCount> COUNTED = (row, index) ->
             new SourceValueCount(row.getString("value"), row.getLong("count"));
+
+    private static final RowMapper<StagedUser> USER = (row, index) ->
+            new StagedUser(row.getString("source_id"), row.getString("name"), row.getString("email"));
 
     private final JdbcTemplate jdbc;
 
@@ -65,14 +69,50 @@ public class StagedRecordRepository {
                  GROUP BY value ORDER BY count DESC, value""", COUNTED, workspaceId, migrationId);
     }
 
+    public boolean holdsCandidacyStatus(UUID workspaceId, UUID migrationId, String status) {
+        return exists("""
+                SELECT 1 FROM app_lm_migration_staged_record
+                 WHERE workspace_id = ? AND migration_id = ? AND entity = 'candidacy'
+                   AND coalesce(nullif(btrim(payload ->> 'status'), ''), btrim(payload ->> 'stage')) = ?""",
+                workspaceId, migrationId, status);
+    }
+
+    public boolean holdsPersonTag(UUID workspaceId, UUID migrationId, String tagId) {
+        return exists("""
+                SELECT 1 FROM app_lm_migration_staged_record tag
+                 WHERE tag.workspace_id = ? AND tag.migration_id = ? AND tag.entity = 'tag' AND tag.source_id = ?
+                   AND EXISTS (SELECT 1 FROM app_lm_migration_staged_record tagging
+                                WHERE tagging.migration_id = tag.migration_id AND tagging.entity = 'tagging'
+                                  AND tagging.payload ->> 'target_entity' = 'person'
+                                  AND tagging.payload ->> 'tag_id' = tag.source_id)""",
+                workspaceId, migrationId, tagId);
+    }
+
+    public boolean holdsPersonExtraKey(UUID workspaceId, UUID migrationId, String key) {
+        return exists("""
+                SELECT 1 FROM app_lm_migration_staged_record
+                 WHERE workspace_id = ? AND migration_id = ? AND entity = 'person'
+                   AND jsonb_typeof(payload -> 'extra') = 'object' AND jsonb_exists(payload -> 'extra', ?)""", workspaceId, migrationId, key);
+    }
+
+    private boolean exists(String query, Object... parameters) {
+        return Boolean.TRUE.equals(jdbc.queryForObject("SELECT EXISTS (" + query + ")", Boolean.class, parameters));
+    }
+
+    public Optional<StagedUser> user(UUID workspaceId, UUID migrationId, String sourceId) {
+        return jdbc.query("""
+                SELECT source_id, payload ->> 'name' AS name, payload ->> 'email' AS email
+                  FROM app_lm_migration_staged_record
+                 WHERE workspace_id = ? AND migration_id = ? AND entity = 'user' AND source_id = ?""", USER,
+                workspaceId, migrationId, sourceId).stream().findFirst();
+    }
+
     public List<StagedUser> users(UUID workspaceId, UUID migrationId) {
         return jdbc.query("""
                 SELECT source_id, payload ->> 'name' AS name, payload ->> 'email' AS email
                   FROM app_lm_migration_staged_record
                  WHERE workspace_id = ? AND migration_id = ? AND entity = 'user' AND btrim(source_id) <> ''
-                 ORDER BY lower(payload ->> 'name'), source_id""",
-                (row, index) -> new StagedUser(row.getString("source_id"), row.getString("name"),
-                        row.getString("email")), workspaceId, migrationId);
+                 ORDER BY lower(payload ->> 'name'), source_id""", USER, workspaceId, migrationId);
     }
 
     /** How many records of an entity each source user is named on, by the field that names them. */

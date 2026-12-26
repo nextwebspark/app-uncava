@@ -7,6 +7,7 @@ import app.lightmove.api.core.security.rbac.RequireRecentTwoFactor;
 import app.lightmove.api.migration.dto.BundleUploadResponse;
 import app.lightmove.api.migration.dto.CreateMigrationRequest;
 import app.lightmove.api.migration.dto.DecideMappingRequest;
+import app.lightmove.api.migration.dto.MappingAnswerResponse;
 import app.lightmove.api.migration.dto.MigrationFirmResponse;
 import app.lightmove.api.migration.dto.MigrationMappingResponse;
 import app.lightmove.api.migration.dto.PlatformMigrationResponse;
@@ -117,10 +118,10 @@ public class PlatformMigrationController {
 
     @PutMapping("/{migrationId}/mapping")
     @RequirePlatformPermission(PlatformAction.MIGRATION_MANAGE)
-    public MigrationMappingResponse decideMapping(@AuthenticationPrincipal AuthPrincipal principal,
-                                                  @PathVariable UUID migrationId,
-                                                  @Valid @RequestBody DecideMappingRequest request,
-                                                  HttpServletRequest httpRequest) {
+    public MappingAnswerResponse decideMapping(@AuthenticationPrincipal AuthPrincipal principal,
+                                               @PathVariable UUID migrationId,
+                                               @Valid @RequestBody DecideMappingRequest request,
+                                               HttpServletRequest httpRequest) {
         return mappings.decide(principal.userId(), migrationId, request, httpRequest);
     }
 }
