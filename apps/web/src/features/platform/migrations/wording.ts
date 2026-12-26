@@ -50,3 +50,30 @@ export const migrationPageWording = defineWording(
     deleted: { kind: "toast", text: "{ref} was deleted" },
   },
 );
+
+/** The Map step: what each tab says under its table, and why the dry run waits. */
+export const mapWording = defineWording(
+  "platform.migrationMap",
+  { page: "Platform", area: "Migrations" },
+  {
+    keepInRecord: { kind: "description", text: "Keep in the record only" },
+    skipTag: { kind: "description", text: "Skip, keep in the record only" },
+    fieldsFootnote: {
+      kind: "help",
+      text: "A field you keep out still travels with the record, so nothing is lost; it can be given a home later.",
+    },
+    oneFieldNotShown: { kind: "help", text: "1 more field is not listed and travels with its record." },
+    fieldsNotShown: { kind: "help", text: "{count} more fields are not listed and travel with their records." },
+    stagesFootnote: {
+      kind: "help",
+      text: "Stages are this workspace's own, from Settings → Pipeline stages. A status with no stage blocks the dry run.",
+    },
+    peopleFootnote: {
+      kind: "help",
+      text: "An address is read here to match a colleague, and never stored. A former colleague has no account and cannot sign in: their name is kept on what they wrote.",
+    },
+    startDryRun: { kind: "description", text: "Start the dry run" },
+    mapFirst: { kind: "help", text: "Map every status and user first" },
+    dryRunLater: { kind: "help", text: "The dry run comes in the next part" },
+  },
+);

@@ -1075,7 +1075,9 @@ the firm's workspace that nobody is a member of (`SandboxWorkspaces`). The firm'
 behind a fresh code, checked where it is stored (`MigrationCheckWorker`, `StoredBundleChannel`, `BundleValidator`)
 and staged under the firm's workspace (`app_lm_migration_staged_record`). The page shows what the bundle holds and
 its problems by place, never a value. Deleting a migration (`MigrationDeletion`, a fresh code) takes its export, staged
-records and sandbox, and `AbandonedUploadSweeper` throws away an upload nobody finished. Mapping, the dry run, the firm's review and go-live follow in Phase 2's later
+records and sandbox, and `AbandonedUploadSweeper` throws away an upload nobody finished. Once the
+check passes, the Map step (`MigrationMappingService`, `app_lm_migration_mapping`, V293) answers every source field,
+status, user and tag from the firm's own catalogue. The dry run, the firm's review and go-live follow in Phase 2's later
 parts.
 
 

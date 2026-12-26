@@ -5755,6 +5755,20 @@
       "text": "That workspace cannot take a migration."
     },
     {
+      "key": "errors.MIGRATION_MAPPING_INVALID",
+      "page": "Errors",
+      "area": "MIGRATION_MAPPING_INVALID",
+      "kind": "error",
+      "text": "That is not a choice this workspace offers."
+    },
+    {
+      "key": "errors.MIGRATION_NOT_CHECKED",
+      "page": "Errors",
+      "area": "MIGRATION_NOT_CHECKED",
+      "kind": "error",
+      "text": "Map once the file has passed its check."
+    },
+    {
       "key": "errors.MIGRATION_PART_INVALID",
       "page": "Errors",
       "area": "MIGRATION_PART_INVALID",
@@ -8924,6 +8938,76 @@
       "area": "Pipeline writes",
       "kind": "toast",
       "text": "{fullName} moved to {stageLabel} · {statusLabel}"
+    },
+    {
+      "key": "platform.migrationMap.dryRunLater",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "help",
+      "text": "The dry run comes in the next part"
+    },
+    {
+      "key": "platform.migrationMap.fieldsFootnote",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "help",
+      "text": "A field you keep out still travels with the record, so nothing is lost; it can be given a home later."
+    },
+    {
+      "key": "platform.migrationMap.fieldsNotShown",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "help",
+      "text": "{count} more fields are not listed and travel with their records."
+    },
+    {
+      "key": "platform.migrationMap.keepInRecord",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "description",
+      "text": "Keep in the record only"
+    },
+    {
+      "key": "platform.migrationMap.mapFirst",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "help",
+      "text": "Map every status and user first"
+    },
+    {
+      "key": "platform.migrationMap.oneFieldNotShown",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "help",
+      "text": "1 more field is not listed and travels with its record."
+    },
+    {
+      "key": "platform.migrationMap.peopleFootnote",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "help",
+      "text": "An address is read here to match a colleague, and never stored. A former colleague has no account and cannot sign in: their name is kept on what they wrote."
+    },
+    {
+      "key": "platform.migrationMap.skipTag",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "description",
+      "text": "Skip, keep in the record only"
+    },
+    {
+      "key": "platform.migrationMap.stagesFootnote",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "help",
+      "text": "Stages are this workspace's own, from Settings → Pipeline stages. A status with no stage blocks the dry run."
+    },
+    {
+      "key": "platform.migrationMap.startDryRun",
+      "page": "Platform",
+      "area": "Migrations",
+      "kind": "description",
+      "text": "Start the dry run"
     },
     {
       "key": "platform.migrationPage.deleted",

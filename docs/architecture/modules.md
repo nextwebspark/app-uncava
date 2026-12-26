@@ -25,13 +25,13 @@ Each module may depend only on the layers below it. Its `package-info.java` list
 | 1 | `common` (shared vocabulary; open, → core) · `billing` · `platformsettings` · `platformwording` · `promptregistry` |
 | 2 | `companyuniverse` (the Apollo company universe) · `positiontemplate` · `geocoding` · `prompteval` |
 | 3 | `workspace` |
-| 4 | `account` · `project` · `migration` · `subprocessor` |
+| 4 | `account` · `project` · `subprocessor` |
 | 5 | `customcolumn` · `strategy` · `position` |
 | 6 | `triagecompany` |
 | 7 | `candidate` |
 | 8 | `pairing` · `report` · `enrichment` · `outreach` · `webhook` |
 | 9 | `dataimport` · `retention` · `task` · `dataexport` · `talentmap` · `dashboard` · `universe` (the toolkits the assistant and MCP share, #842, #844) |
-| 10 | `notification` · `notetaker` · `publicapi` · `privacynotice` · `startpage` |
+| 10 | `migration` · `notification` · `notetaker` · `publicapi` · `privacynotice` · `startpage` |
 | 11 | `mcp` · `assistant` · `confidentialreport` |
 
 `core` and `common` are the shared kernel: `@Modulithic(sharedModules = {"core", "common"})` on

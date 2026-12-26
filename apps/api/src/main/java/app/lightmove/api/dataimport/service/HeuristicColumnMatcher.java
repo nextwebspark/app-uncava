@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
+import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
 
 /**
@@ -27,6 +28,7 @@ import org.springframework.stereotype.Service;
  * it is unreachable. A header matching nothing becomes a custom column, never dropped.
  */
 @Service
+@NamedInterface(name = "api", propagate = false)
 public class HeuristicColumnMatcher {
 
     private static final Pattern DIACRITICS = Pattern.compile("\\p{M}+");

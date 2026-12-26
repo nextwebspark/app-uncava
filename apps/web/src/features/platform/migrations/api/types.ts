@@ -96,3 +96,72 @@ export interface BundleUpload {
   partSizeBytes: number;
   parts: number;
 }
+
+export type MappingKind = "STATUS" | "USER" | "TAG" | "FIELD";
+
+/** Mirrors `MappingAnswerResponse`, which a saved choice answers. `left` is an answer the dry run waits on. */
+export interface MappingAnswer {
+  target: string | null;
+  targetDetail: string | null;
+  matchedByEmail: boolean;
+  left: boolean;
+  decidedByName: string | null;
+  decidedAt: string | null;
+}
+
+/** Mirrors `MappingRowResponse`: one source value beside its answer. */
+export interface MappingRow extends MappingAnswer {
+  sourceKey: string;
+  /** A status or tag as the source names it, a user's name, or a field's key. */
+  label: string;
+  /** Candidacies of a status, notes a user wrote, people with a tag or a field. */
+  count: number;
+  /** Tasks a user was given; 0 elsewhere. */
+  taskCount: number;
+  /** A source user's address, read from the export to match and never kept. */
+  email: string | null;
+  samples: string[];
+}
+
+export interface MappingReasonOption {
+  key: string;
+  label: string;
+}
+
+export interface MappingStatusOption {
+  key: string;
+  label: string;
+  outOfProcess: boolean;
+  reasons: MappingReasonOption[];
+}
+
+export interface MappingStageOption {
+  key: string;
+  label: string;
+  statuses: MappingStatusOption[];
+}
+
+export interface MappingMemberOption {
+  userId: string;
+  name: string;
+}
+
+/** Mirrors `MigrationMappingResponse`. */
+export interface MigrationMapping {
+  fields: MappingRow[];
+  stages: MappingRow[];
+  people: MappingRow[];
+  tags: MappingRow[];
+  stageOptions: MappingStageOption[];
+  memberOptions: MappingMemberOption[];
+  tagOptions: string[];
+  /** Fields past the first 200, which still travel with their records. */
+  fieldsNotShown: number;
+}
+
+export interface MappingChoice {
+  kind: MappingKind;
+  sourceKey: string;
+  target: string;
+  targetDetail?: string | null;
+}

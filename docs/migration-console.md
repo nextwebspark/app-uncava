@@ -10,7 +10,8 @@ A migration runs **Upload → Check → Map → Dry run → Customer review → 
 | Part | Steps | Status |
 |---|---|---|
 | 1 | New migration, Upload, Check, staging | This doc |
-| 2 | Map (fields, stages, people, tags); workbooks and LinkedIn Recruiter exports | Not started |
+| 2a | Map: fields, stages, people, tags | This doc |
+| 2b | Workbooks and LinkedIn Recruiter exports | Not started |
 | 3 | Dry run into the sandbox, the reconcile report, the firm's review and sign-off | Not started |
 | 4 | The firm's permission, and the load into its live workspace | Not started |
 
@@ -100,6 +101,35 @@ An upload cannot be resumed, so nothing is lost that could have been used.
 `MIGRATION_DELETED`, `ABANDONED`), the state it was in, its size and how many staged records went. An abandoned one names
 no operator.
 
+## Map
+
+Once the check has passed, the Map step (`MigrationMappingService`, `GET`/`PUT /api/v1/platform/migrations/{id}/mapping`)
+gives every source value an answer before the dry run loads anything. Its rows come from staging, read in the firm's
+scope; its choices from the firm's own catalogue (`FirmMappingCatalogue`): its live statuses and the reasons for
+leaving each offers, its active staff, its live tags. Reading them seeds the firm's default pipeline and tags if it has
+none, as the firm's own first look would. Answers are kept in `app_lm_migration_mapping` (V293), keyed by the source value, so
+a new upload of a corrected export keeps them.
+
+| Tab | One row per | Comes in as | Proposed |
+|---|---|---|---|
+| Fields | key people's `extra` holds, with up to 3 samples (an address or phone shortened) | a person field, or kept in the record only | the spreadsheet import's header matcher, when certain; else kept |
+| Stages | candidacy status (its stage where it has none), with how many | a live status, and a reason for leaving when the status offers any | the status with the same label |
+| People | source user, with their notes and tasks | a member, a former colleague (F3), or nobody named (the migration's own account) | the member with the same address ("Matched by email"); else a former colleague |
+| Tags | source tag, with the people given it | one of the firm's tags, a new one, or none | the tag with the same label; else a new one |
+
+A proposal is kept until an operator answers, and follows the firm's catalogue until then: a colleague who has since
+joined, or a tag since made, is proposed on the next look. An operator's answer is never replaced. A field key longer
+than 300 characters, or blank, is not listed, and only the first 200 keys are (the rest are counted); like any field
+kept in the record, they travel with it. A tag given to no person waits for its home with companies and positions
+(Phase 6) and is not listed.
+
+A status or user with no answer, a status that offers reasons with none chosen, or an answer the firm no longer offers
+is left, and **the dry run waits on what is left**. A choice is checked against the firm's catalogue and the export
+before it is kept, answered with its own row alone (the page's read passes over the whole of staging, a choice never
+does), and audited `MIGRATION_MAPPING_CHANGED` with its keys. A source user's address is read from staging to match and to
+show, and is never written anywhere. A person custom field has no home yet (F11), so the mockup's "New custom field" is
+not offered; a field kept in the record travels with it.
+
 ## Data held
 
 The export and its staged records are the firm's people's data, held for the firm as its processor. Both are under
@@ -118,7 +148,8 @@ deletion, so a firm restored in its grace period keeps its sandbox.
 ## Not built yet
 
 - Workbooks and LinkedIn Recruiter exports (part 2). Upload takes a bundle `.zip` only.
-- Mapping, the dry run, the review, permission and go-live (parts 2 to 4).
+- Creating a missing status from the Map step (F22): an operator picks one of the firm's.
+- The dry run, the review, permission and go-live (parts 3 and 4).
 - Deleting the export and its staging 30 days after go-live (part 4). Until then a new upload, deleting the migration or
   the firm's purge is what deletes them: a checked export nobody deletes stays.
 - Refusing to delete a migration that is live (part 4): what it loaded names its records and its account.
