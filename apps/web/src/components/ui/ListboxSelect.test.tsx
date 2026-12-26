@@ -69,4 +69,25 @@ describe("ListboxSelect", () => {
     expect(valuesFor("abu brazil")).toEqual([]);
     expect(valuesFor("  ")).toEqual(["America/Sao_Paulo", "Asia/Dubai"]);
   });
+
+  it("names an inline one with the choice it holds, and says what choosing means under the list", async () => {
+    const user = userEvent.setup();
+    render(
+      <ListboxSelect
+        variant="inline"
+        aria-label="Status"
+        value="open"
+        options={[
+          { value: "open", label: "Open", swatch: "bg-u-direct" },
+          { value: "done", label: "Done", swatch: "bg-u-text3" },
+        ]}
+        onChange={() => {}}
+        footnote="It also closes by itself."
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Status: Open" }));
+    expect(screen.getByRole("listbox", { name: "Status" })).toBeInTheDocument();
+    expect(screen.getByText("It also closes by itself.")).toBeInTheDocument();
+  });
 });

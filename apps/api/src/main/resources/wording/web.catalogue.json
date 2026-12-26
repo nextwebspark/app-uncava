@@ -3102,6 +3102,615 @@
       "text": "{max} rows can be ticked at once"
     },
     {
+      "key": "companyDirectory.addCompany.addedToast",
+      "page": "Companies",
+      "area": "Add company",
+      "kind": "toast",
+      "text": "{name} added"
+    },
+    {
+      "key": "companyDirectory.addCompany.chooseOrAddByHand",
+      "page": "Companies",
+      "area": "Add company",
+      "kind": "help",
+      "text": "Choose a company, or add it by hand."
+    },
+    {
+      "key": "companyDirectory.addCompany.couldntFindIt",
+      "page": "Companies",
+      "area": "Add company",
+      "kind": "empty-state",
+      "text": "We couldn't find that company."
+    },
+    {
+      "key": "companyDirectory.addCompany.couldntSearch",
+      "page": "Companies",
+      "area": "Add company",
+      "kind": "error",
+      "text": "Couldn't search the company database. Try again in a moment."
+    },
+    {
+      "key": "companyDirectory.addCompany.typeAtLeast",
+      "page": "Companies",
+      "area": "Add company",
+      "kind": "help",
+      "text": "Type at least {min} characters to search the company database."
+    },
+    {
+      "key": "companyDirectory.addPerson.addedToast",
+      "page": "Companies",
+      "area": "Add a person",
+      "kind": "toast",
+      "text": "{name} added to {company}"
+    },
+    {
+      "key": "companyDirectory.addPerson.emailNotValid",
+      "page": "Companies",
+      "area": "Add a person",
+      "kind": "error",
+      "text": "That doesn't look like a valid email"
+    },
+    {
+      "key": "companyDirectory.addPerson.emailTooLong",
+      "page": "Companies",
+      "area": "Add a person",
+      "kind": "error",
+      "text": "That email is too long"
+    },
+    {
+      "key": "companyDirectory.addPerson.linkedNotDoubled",
+      "page": "Companies",
+      "area": "Add a person",
+      "kind": "help",
+      "text": "If this person is already in Uncava, for example as a candidate, we'll link them instead of adding them twice."
+    },
+    {
+      "key": "companyDirectory.addPerson.nameTooLong",
+      "page": "Companies",
+      "area": "Add a person",
+      "kind": "error",
+      "text": "A name must be 200 characters or fewer"
+    },
+    {
+      "key": "companyDirectory.addPerson.phoneTooLong",
+      "page": "Companies",
+      "area": "Add a person",
+      "kind": "error",
+      "text": "That phone number is too long"
+    },
+    {
+      "key": "companyDirectory.addPerson.titleTooLong",
+      "page": "Companies",
+      "area": "Add a person",
+      "kind": "error",
+      "text": "That job title is too long"
+    },
+    {
+      "key": "companyDirectory.addPlacement.addedForYou",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "help",
+      "text": "Placements from your searches are added for you when a candidate is marked as placed. Use this for earlier ones."
+    },
+    {
+      "key": "companyDirectory.addPlacement.choosePerson",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "error",
+      "text": "Choose the person, or type their name"
+    },
+    {
+      "key": "companyDirectory.addPlacement.chooseStartDate",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "error",
+      "text": "Choose the start date"
+    },
+    {
+      "key": "companyDirectory.addPlacement.enterMonths",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "error",
+      "text": "Enter a number of months"
+    },
+    {
+      "key": "companyDirectory.addPlacement.personNoLongerHere",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "description",
+      "text": "No longer in Uncava"
+    },
+    {
+      "key": "companyDirectory.addPlacement.removedToast",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "toast",
+      "text": "Placement removed"
+    },
+    {
+      "key": "companyDirectory.addPlacement.removingIt",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "dialog",
+      "text": "{name} stays in Uncava. If this placement set the company's off-limits date, that ends too."
+    },
+    {
+      "key": "companyDirectory.addPlacement.roleTooLong",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "error",
+      "text": "That role is too long"
+    },
+    {
+      "key": "companyDirectory.addPlacement.savedToast",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "toast",
+      "text": "Placement saved"
+    },
+    {
+      "key": "companyDirectory.addPlacement.setOffLimits",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "help",
+      "text": "Set off-limits for 12 months from the start date"
+    },
+    {
+      "key": "companyDirectory.addPlacement.upToMonths",
+      "page": "Companies",
+      "area": "Add a placement",
+      "kind": "error",
+      "text": "Up to {max} months"
+    },
+    {
+      "key": "companyDirectory.drawer.addedByHand",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "empty-state",
+      "text": "Added by hand, so there is no company profile to show."
+    },
+    {
+      "key": "companyDirectory.drawer.couldntLoad",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "error",
+      "text": "Couldn't open this company. Try again."
+    },
+    {
+      "key": "companyDirectory.drawer.noActivity",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "empty-state",
+      "text": "Nothing yet. Contact with the people mapped here appears by itself."
+    },
+    {
+      "key": "companyDirectory.drawer.nobodyKnowsThem",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "empty-state",
+      "text": "Nobody here has been in touch with this company yet."
+    },
+    {
+      "key": "companyDirectory.drawer.nobodyMapped",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "empty-state",
+      "text": "Nobody mapped yet. Add the people who decide who this company hires through."
+    },
+    {
+      "key": "companyDirectory.drawer.noPlacements",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "empty-state",
+      "text": "No placements recorded yet."
+    },
+    {
+      "key": "companyDirectory.drawer.noteSavedToast",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "toast",
+      "text": "Note saved"
+    },
+    {
+      "key": "companyDirectory.drawer.personaExample",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "help",
+      "text": "For example Saudi Arabia's largest private hospital operator, expanding into outpatient care"
+    },
+    {
+      "key": "companyDirectory.drawer.removedPersonToast",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "toast",
+      "text": "{name} removed from {company}"
+    },
+    {
+      "key": "companyDirectory.drawer.removingAPerson",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "dialog",
+      "text": "They come off this company only. Their own record in Uncava stays."
+    },
+    {
+      "key": "companyDirectory.drawer.whatAppearsHere",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "help",
+      "text": "All calls, meetings, emails and messages with {name}, newest first."
+    },
+    {
+      "key": "companyDirectory.drawer.whatThisClientDoes",
+      "page": "Companies",
+      "area": "Company drawer",
+      "kind": "help",
+      "text": "What this client does. Uncava's assistant reads it when you work on their positions."
+    },
+    {
+      "key": "companyDirectory.editCompany.cityTooLong",
+      "page": "Companies",
+      "area": "Edit company",
+      "kind": "error",
+      "text": "That city is too long"
+    },
+    {
+      "key": "companyDirectory.editCompany.countryTooLong",
+      "page": "Companies",
+      "area": "Edit company",
+      "kind": "error",
+      "text": "That country is too long"
+    },
+    {
+      "key": "companyDirectory.editCompany.enterName",
+      "page": "Companies",
+      "area": "Edit company",
+      "kind": "error",
+      "text": "Enter the company name"
+    },
+    {
+      "key": "companyDirectory.editCompany.groupTooLong",
+      "page": "Companies",
+      "area": "Edit company",
+      "kind": "error",
+      "text": "That group name is too long"
+    },
+    {
+      "key": "companyDirectory.editCompany.industryTooLong",
+      "page": "Companies",
+      "area": "Edit company",
+      "kind": "error",
+      "text": "That industry is too long"
+    },
+    {
+      "key": "companyDirectory.editCompany.nameTooLong",
+      "page": "Companies",
+      "area": "Edit company",
+      "kind": "error",
+      "text": "That name is too long"
+    },
+    {
+      "key": "companyDirectory.editCompany.savedToast",
+      "page": "Companies",
+      "area": "Edit company",
+      "kind": "toast",
+      "text": "{name} saved"
+    },
+    {
+      "key": "companyDirectory.group.coversEveryCompany",
+      "page": "Companies",
+      "area": "Group",
+      "kind": "help",
+      "text": "When off-limits covers the whole group, it covers every company in this list."
+    },
+    {
+      "key": "companyDirectory.group.followsTheGroup",
+      "page": "Companies",
+      "area": "Group",
+      "kind": "help",
+      "text": "Sourcing off-limits can follow the group. Change what it covers with Edit under Off-limits."
+    },
+    {
+      "key": "companyDirectory.group.linkToAGroup",
+      "page": "Companies",
+      "area": "Group",
+      "kind": "help",
+      "text": "Link to a group"
+    },
+    {
+      "key": "companyDirectory.group.nameIt",
+      "page": "Companies",
+      "area": "Group",
+      "kind": "error",
+      "text": "Name the group"
+    },
+    {
+      "key": "companyDirectory.group.noOtherCompany",
+      "page": "Companies",
+      "area": "Group",
+      "kind": "empty-state",
+      "text": "No other company of yours matches that."
+    },
+    {
+      "key": "companyDirectory.group.notPartOfOne",
+      "page": "Companies",
+      "area": "Group",
+      "kind": "empty-state",
+      "text": "Not part of a group yet."
+    },
+    {
+      "key": "companyDirectory.group.savedToast",
+      "page": "Companies",
+      "area": "Group",
+      "kind": "toast",
+      "text": "Group saved"
+    },
+    {
+      "key": "companyDirectory.offLimits.dateHasPassed",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "error",
+      "text": "Choose a date that hasn't passed"
+    },
+    {
+      "key": "companyDirectory.offLimits.ended",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "description",
+      "text": "You can pitch for work here. Off-limits ended on {date}, so you can source from it again."
+    },
+    {
+      "key": "companyDirectory.offLimits.modeWhileLive",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "help",
+      "text": "While a search is live"
+    },
+    {
+      "key": "companyDirectory.offLimits.noneAgreed",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "description",
+      "text": "You can pitch for work here, and source from it too."
+    },
+    {
+      "key": "companyDirectory.offLimits.reasonTooLong",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "error",
+      "text": "Shorten this a little"
+    },
+    {
+      "key": "companyDirectory.offLimits.researchersCanSource",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "description",
+      "text": "Researchers can source from {name} again."
+    },
+    {
+      "key": "companyDirectory.offLimits.researchersSeeAWarning",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "description",
+      "text": "Researchers see a warning on people at {where}. You can still pitch for work."
+    },
+    {
+      "key": "companyDirectory.offLimits.savedToast",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "toast",
+      "text": "Off-limits saved for {name}"
+    },
+    {
+      "key": "companyDirectory.offLimits.startsWithASearch",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "description",
+      "text": "You can pitch for work here. It goes off-limits for sourcing when a search goes live{where}."
+    },
+    {
+      "key": "companyDirectory.offLimits.throughTheGroup",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "description",
+      "text": "You can pitch for work here. Off-limits for sourcing {how}, through {company} in the same group."
+    },
+    {
+      "key": "companyDirectory.offLimits.untilADate",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "description",
+      "text": "You can pitch for work here. Off-limits for sourcing until {date}{where}{from}."
+    },
+    {
+      "key": "companyDirectory.offLimits.whileASearchIsLive",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "description",
+      "text": "You can pitch for work here. Off-limits for sourcing while a search is live{where}."
+    },
+    {
+      "key": "companyDirectory.offLimits.whileLive",
+      "page": "Companies",
+      "area": "Off-limits",
+      "kind": "help",
+      "text": "Starts when a position goes live. If the search closes without a placement, it ends the same day."
+    },
+    {
+      "key": "companyDirectory.page.companiesAppearHere",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Companies appear here when they need attention."
+    },
+    {
+      "key": "companyDirectory.page.couldntLoad",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Check your connection and try again. Nothing has been lost."
+    },
+    {
+      "key": "companyDirectory.page.couldntLoadTitle",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Couldn't load your companies"
+    },
+    {
+      "key": "companyDirectory.page.itMayNotBeHere",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "It may not be in Companies yet."
+    },
+    {
+      "key": "companyDirectory.page.nobodyMatchesTitle",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Nobody matches “{query}”"
+    },
+    {
+      "key": "companyDirectory.page.noCompaniesInThisView",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "No company has this status yet."
+    },
+    {
+      "key": "companyDirectory.page.noCompaniesYet",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Add the companies you work for and the ones you want to. Their people, positions and off-limits stay in one place."
+    },
+    {
+      "key": "companyDirectory.page.noCompaniesYetTitle",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "No companies yet"
+    },
+    {
+      "key": "companyDirectory.page.noCompanyMatchesTitle",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "No company matches “{query}”"
+    },
+    {
+      "key": "companyDirectory.page.noPeopleTitle",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Nobody mapped here yet"
+    },
+    {
+      "key": "companyDirectory.page.nothingHereTitle",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Nothing here right now"
+    },
+    {
+      "key": "companyDirectory.page.openACompanyToAdd",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Open a company and add the people who decide who it hires through."
+    },
+    {
+      "key": "companyDirectory.page.trySearchingByCompany",
+      "page": "Companies",
+      "area": "Companies page",
+      "kind": "empty-state",
+      "text": "Try their company's name, or clear the search."
+    },
+    {
+      "key": "companyDirectory.sourcing.offLimitsUntil",
+      "page": "Companies",
+      "area": "Sourcing flag",
+      "kind": "help",
+      "text": "Off-limits for sourcing until {date}. You can still pitch for work here."
+    },
+    {
+      "key": "companyDirectory.sourcing.offLimitsWhileLive",
+      "page": "Companies",
+      "area": "Sourcing flag",
+      "kind": "help",
+      "text": "Off-limits for sourcing while a search is live there. You can still pitch for work here."
+    },
+    {
+      "key": "companyDirectory.status.changedToast",
+      "page": "Companies",
+      "area": "Status",
+      "kind": "toast",
+      "text": "{name} is now {status}"
+    },
+    {
+      "key": "companyDirectory.status.changesByItself",
+      "page": "Companies",
+      "area": "Status",
+      "kind": "help",
+      "text": "It also changes by itself: a live search makes an active client, 12 months without one a past client."
+    },
+    {
+      "key": "companyDirectory.views.active",
+      "page": "Companies",
+      "area": "Views",
+      "kind": "description",
+      "text": "Companies with a live or recent mandate"
+    },
+    {
+      "key": "companyDirectory.views.all",
+      "page": "Companies",
+      "area": "Views",
+      "kind": "description",
+      "text": "Every prospect, client and past client in this workspace"
+    },
+    {
+      "key": "companyDirectory.views.archived",
+      "page": "Companies",
+      "area": "Views",
+      "kind": "description",
+      "text": "Companies put away, with their history kept"
+    },
+    {
+      "key": "companyDirectory.views.mine",
+      "page": "Companies",
+      "area": "Views",
+      "kind": "description",
+      "text": "Companies you own"
+    },
+    {
+      "key": "companyDirectory.views.off-limits",
+      "page": "Companies",
+      "area": "Views",
+      "kind": "description",
+      "text": "Clients we can recruit from again within 3 months"
+    },
+    {
+      "key": "companyDirectory.views.past",
+      "page": "Companies",
+      "area": "Views",
+      "kind": "description",
+      "text": "No live mandate in the last 12 months"
+    },
+    {
+      "key": "companyDirectory.views.prospects",
+      "page": "Companies",
+      "area": "Views",
+      "kind": "description",
+      "text": "Companies we are pursuing but have not worked for"
+    },
+    {
+      "key": "companyDirectory.views.quiet",
+      "page": "Companies",
+      "area": "Views",
+      "kind": "description",
+      "text": "Companies with no touchpoint in 90 days or more"
+    },
+    {
       "key": "confidentialReports.confidentialReportCard.aNewDraftForThe",
       "page": "Confidential reports",
       "area": "Confidential report card",
@@ -14330,20 +14939,6 @@
       "text": "The templates could not be loaded. Refresh to try again."
     },
     {
-      "key": "units.agencyClientView.clientSavedToast",
-      "page": "Business units",
-      "area": "Agency client view",
-      "kind": "toast",
-      "text": "Client saved"
-    },
-    {
-      "key": "units.agencyClientView.whatThisClientDoesUncavas",
-      "page": "Business units",
-      "area": "Agency client view",
-      "kind": "help",
-      "text": "What this client does — Uncava's assistant tailors research for its positions to it."
-    },
-    {
       "key": "units.clientArchive.archivedToast",
       "page": "Business units",
       "area": "Client archive",
@@ -14526,13 +15121,6 @@
       "text": "Couldn't reach the company database. Try again."
     },
     {
-      "key": "units.companyPicker.enterTheCompanyName",
-      "page": "Business units",
-      "area": "Company picker",
-      "kind": "error",
-      "text": "Enter the company name"
-    },
-    {
       "key": "units.companyPicker.noCompanyFoundFor",
       "page": "Business units",
       "area": "Company picker",
@@ -14575,13 +15163,6 @@
       "text": "Enter a valid work email address."
     },
     {
-      "key": "units.newClientModal.isAlreadyAToast",
-      "page": "Business units",
-      "area": "New client modal",
-      "kind": "toast",
-      "text": "{name} is already a {unitLower}"
-    },
-    {
       "key": "units.newClientModal.isAlreadyAUnit",
       "page": "Business units",
       "area": "New client modal",
@@ -14601,13 +15182,6 @@
       "area": "New client modal",
       "kind": "dialog",
       "text": "Name the {unitLower} — it is added to your organisation."
-    },
-    {
-      "key": "units.newClientModal.searchTheCompanyDatabaseFirst",
-      "page": "Business units",
-      "area": "New client modal",
-      "kind": "dialog",
-      "text": "Search the company database first — or add a {unitLower} that isn't listed."
     },
     {
       "key": "units.newClientModal.thatNameIsTooLong",

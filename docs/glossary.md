@@ -14,6 +14,12 @@ changes. Copy no mockup draws — toasts, errors, banners, empty states — foll
 | **Uncava** | the product | LightMove |
 | **Position** | a project: one open role, end to end | project (mandate where a mockup says it) |
 | **Business unit** / **Client** | who a position is for — in-house / agency | a literal either way: `useWorkspaceVocabulary().unit` |
+| **Companies** | an agency's page of prospects, clients and past clients, and the people who decide there; in-house, **Business units** | Clients, accounts, CRM |
+| **Prospect** / **Active client** / **Past client** | where a company stands with the agency; Uncava moves it when a search opens, or none has for a year | lead, account, customer |
+| **Decision-maker** / **Champion** / **Influencer** | the part a person plays in what their company buys | stakeholder, buyer |
+| **Off-limits** | a company nobody may be sourced from, by agreement. It never stops a pitch, so say so first: "You can pitch for work here" | blocked, banned, do not contact |
+| **Group** | companies under one parent, as the agency links them | parent account, hierarchy |
+| **Gone quiet** | a company nobody has called, met or written to in 90 days | stale, dormant, cold |
 | **Hiring manager** / **Client contact** | the people there who read the work | a literal either way: `useWorkspaceVocabulary().contact` |
 | **Company** / **Agency** | the workspace's own firm, as an email signature names it — in-house / agency | a literal either way: `useWorkspaceVocabulary().ownFirm` |
 | **Executive** | a person mapped at a company on a position | — |

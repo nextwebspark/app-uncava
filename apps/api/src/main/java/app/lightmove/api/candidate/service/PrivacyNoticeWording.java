@@ -14,7 +14,7 @@ public final class PrivacyNoticeWording {
 
     public static String sourceOf(CandidateSource source) {
         return switch (source) {
-            case MANUAL -> "our own research";
+            case MANUAL, COMPANY_CONTACT -> "our own research";
             case CSV -> "a list our team imported from its own research";
             case EXTENSION -> "your public professional profile";
             case AI_SOURCED, PEOPLE_SEARCH -> "a search of public professional profiles";

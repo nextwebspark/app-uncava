@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Skeleton } from "../../../components/ui/Skeleton";
 import { cn } from "../../../lib/cn";
+import { SourcingFlag } from "../../companies/components/SourcingFlag";
 import type { CompanyCount, CompanyProgress, CompanySuggestions, SuggestedPerson } from "../api/sourcingApi";
 import { stepLineOf } from "../lib/searchProgress";
 import { titleLevelOf } from "../lib/suggestionReasons";
@@ -33,6 +34,7 @@ const STATUS_NOTE: Partial<Record<CompanyStatus, string>> = {
  */
 export function CompanyResults({
   companyName,
+  domain,
   status,
   step,
   count,
@@ -49,6 +51,7 @@ export function CompanyResults({
   onSearchAgain,
 }: {
   companyName: string;
+  domain: string | null;
   status: CompanyStatus;
   /** The step a company being searched has reached. */
   step?: CompanyProgress;
@@ -99,6 +102,7 @@ export function CompanyResults({
     >
       <div className="flex flex-wrap items-center gap-2.5 bg-u-sunken px-3 py-2.5">
         <span className="text-body font-semibold text-u-text">{companyName}</span>
+        <SourcingFlag company={{ companyName, website: domain }} />
         {count && status === "unsearched" && (
           <span className="font-mono text-note text-u-text3">
             {sourcingWording.text("companyResults.matchToBuyAlreadyOn", {

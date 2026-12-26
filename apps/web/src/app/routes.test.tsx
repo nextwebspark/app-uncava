@@ -9,6 +9,7 @@ import { ASSISTANT_OPEN_KEY } from "../features/assistant/assistantStorage";
 import { AuthProvider } from "../features/auth/AuthProvider";
 import * as authApi from "../features/auth/api/authApi";
 import * as clientsApi from "../features/clients/api/clientsApi";
+import * as directoryApi from "../features/companies/api/companyDirectoryApi";
 import * as consentApi from "../features/oauth/api/oauthConsentApi";
 import * as evalApi from "../features/platform/evals/api/evalApi";
 import * as variableApi from "../features/platform/variables/api/variableApi";
@@ -31,6 +32,12 @@ vi.mock("../features/projects/api/projectsApi", async (importOriginal) => ({
 vi.mock("../features/clients/api/clientsApi", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../features/clients/api/clientsApi")>()),
   clients: vi.fn(),
+}));
+vi.mock("../features/companies/api/companyDirectoryApi", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../features/companies/api/companyDirectoryApi")>()),
+  companies: vi.fn().mockResolvedValue([]),
+  companyPeople: vi.fn().mockResolvedValue([]),
+  companyDetail: vi.fn().mockReturnValue(new Promise(() => {})),
 }));
 vi.mock("../features/strategy/api/strategyApi", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../features/strategy/api/strategyApi")>()),
@@ -257,14 +264,41 @@ describe("routes — the nav names the registry by the workspace's mode", () => 
   });
 
   it.each([
-    ["COMPANY", "Business units"],
-    ["AGENCY", "Clients"],
-  ] as const)("a %s workspace's nav offers %s", async (mode, label) => {
+    ["COMPANY", "Business units", "/clients"],
+    ["AGENCY", "Companies", "/companies"],
+  ] as const)("a %s workspace's nav offers %s", async (mode, label, href) => {
     vi.mocked(authApi.me).mockResolvedValue(userWith(["ADMIN"], mode));
 
     renderAt("/");
 
-    expect(await screen.findByRole("link", { name: new RegExp(`^${label}`) })).toHaveAttribute("href", "/clients");
+    expect(await screen.findByRole("link", { name: new RegExp(`^${label}`) })).toHaveAttribute("href", href);
+  });
+
+  // Links to a client record are in emails and bookmarks already; they open the same record on the page it moved to.
+  it("opens an agency's old client link on the Companies page", async () => {
+    vi.mocked(authApi.me).mockResolvedValue(userWith(["ADMIN"], "AGENCY"));
+
+    renderAt("/clients?client=c1");
+
+    await waitFor(() => expect(screen.getByTestId("pathname").textContent).toBe("/companies"));
+    expect(await screen.findByRole("heading", { name: "Companies" })).toBeInTheDocument();
+  });
+
+  it("sends an in-house workspace from Companies to its business units", async () => {
+    vi.mocked(authApi.me).mockResolvedValue(userWith(["ADMIN"], "COMPANY"));
+
+    renderAt("/companies");
+
+    await waitFor(() => expect(screen.getByTestId("pathname").textContent).toBe("/clients"));
+  });
+
+  it("keeps a client representative off Companies", async () => {
+    vi.mocked(authApi.me).mockResolvedValue(userWith(["CLIENT"], "AGENCY"));
+
+    renderAt("/companies");
+
+    await waitFor(() => expect(screen.getByTestId("pathname").textContent).not.toBe("/companies"));
+    expect(directoryApi.companies).not.toHaveBeenCalled();
   });
 });
 

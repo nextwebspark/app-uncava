@@ -16,9 +16,12 @@ import { unitsWording } from "../wording";
 
 export function ClientPositions({
   client,
+  headed = true,
   onOpenMandate,
 }: {
   client: ClientDetail;
+  /** False where the caller's own section already says "Open positions". */
+  headed?: boolean;
   onOpenMandate: (mandateId: string) => void;
 }) {
   const vocabulary = useWorkspaceVocabulary();
@@ -26,7 +29,7 @@ export function ClientPositions({
   const archived = client.mandates.filter((mandate) => mandate.archivedAt);
   return (
     <>
-      <SectionLabel className="mt-[18px]">Open positions</SectionLabel>
+      {headed && <SectionLabel className="mt-[18px]">Open positions</SectionLabel>}
       {live.length === 0 ? (
         <p className="py-2 font-mono text-[12px] text-u-text3">
           {archived.length > 0 || client.archivedAt

@@ -9,7 +9,7 @@
 
 import { appendFileSync, mkdirSync } from "node:fs";
 import { chromium } from "playwright";
-import { payloadFor } from "./responsive-fixtures.mjs";
+import { payloadFor, USER } from "./responsive-fixtures.mjs";
 
 const WEB = process.argv[2] ?? process.env.WEB ?? "http://localhost:5173";
 
@@ -31,6 +31,10 @@ const ROUTES = [
   { path: "/", name: "home" },
   { path: "/positions", name: "positions" },
   { path: "/clients", name: "clients" },
+  { path: "/companies", name: "companies", agency: true },
+  { path: "/companies?show=people", name: "companies-people", agency: true },
+  { path: "/companies?company=co-1", name: "companies-drawer", agency: true },
+  { path: "/companies?company=co-1&tab=positions", name: "companies-placements", agency: true },
   { path: "/team", name: "team" },
   { path: "/settings/profile", name: "settings-profile" },
   { path: "/settings/security", name: "settings-security" },
@@ -81,7 +85,12 @@ const check = (id, what, expected, actual) => {
 };
 
 /** `signedIn: false` refuses the refresh, which is what puts the app on the signed-out screens. */
-async function stubApi(context, { signedIn = true } = {}) {
+/** Who each kind of route is opened as: only an agency's workspace has Companies. */
+const SESSIONS = { anonymous: { signedIn: false }, authenticated: {}, agency: { agency: true } };
+
+const sessionFor = (route) => (route.anonymous ? "anonymous" : route.agency ? "agency" : "authenticated");
+
+async function stubApi(context, { signedIn = true, agency = false } = {}) {
   await context.route("**/api/v1/**", async (route) => {
     const { pathname, search } = new URL(route.request().url());
 
@@ -94,11 +103,11 @@ async function stubApi(context, { signedIn = true } = {}) {
       return;
     }
 
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify(payloadFor(pathname, search)),
-    });
+    const payload =
+      agency && pathname.endsWith("/auth/me")
+        ? { ...USER, workspace: { ...USER.workspace, mode: "AGENCY" } }
+        : payloadFor(pathname, search);
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(payload) });
   });
 }
 
@@ -111,19 +120,19 @@ try {
   for (const viewport of VIEWPORTS) {
     console.log(`\n── ${viewport.name} (${viewport.width}x${viewport.height}) ──`);
 
-    const contexts = { anonymous: null, authenticated: null };
-    for (const [kind, signedIn] of [["anonymous", false], ["authenticated", true]]) {
+    const contexts = {};
+    for (const [kind, session] of Object.entries(SESSIONS)) {
       const created = await browser.newContext({
         viewport: { width: viewport.width, height: viewport.height },
         deviceScaleFactor: 1,
       });
-      await stubApi(created, { signedIn });
+      await stubApi(created, session);
       contexts[kind] = created;
     }
 
     let crash = null;
     const pages = {};
-    for (const kind of ["anonymous", "authenticated"]) {
+    for (const kind of Object.keys(SESSIONS)) {
       pages[kind] = await contexts[kind].newPage();
       pages[kind].on("pageerror", (error) => {
         crash ??= String(error).split("\n")[0];
@@ -131,7 +140,7 @@ try {
     }
 
     for (const route of ROUTES) {
-      const page = pages[route.anonymous ? "anonymous" : "authenticated"];
+      const page = pages[sessionFor(route)];
       crash = null;
       await page.goto(`${WEB}${route.path}`, { waitUntil: "networkidle" });
       await page.waitForTimeout(350);
@@ -171,7 +180,7 @@ try {
       });
     }
 
-    for (const kind of ["anonymous", "authenticated"]) await contexts[kind].close();
+    for (const kind of Object.keys(SESSIONS)) await contexts[kind].close();
   }
 
   console.log("\n── nav: rail on a desktop, bottom bar and More on a phone ──");

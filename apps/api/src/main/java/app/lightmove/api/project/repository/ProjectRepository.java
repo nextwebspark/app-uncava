@@ -2,6 +2,7 @@ package app.lightmove.api.project.repository;
 
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
+import app.lightmove.api.project.constant.ProjectStage;
 import app.lightmove.api.project.model.Project;
 import jakarta.persistence.LockModeType;
 import java.util.Collection;
@@ -49,4 +50,9 @@ public interface ProjectRepository extends JpaRepository<Project, UUID> {
     List<Project> findByWorkspaceIdAndClientIdOrderByCreatedAtDesc(UUID workspaceId, UUID clientId);
 
     List<Project> findByWorkspaceIdAndClientIdAndArchivedAtIsNull(UUID workspaceId, UUID clientId);
+
+    @Query("""
+            select distinct p.clientId from Project p
+            where p.workspaceId = :workspaceId and p.archivedAt is null and p.stage not in :doneStages""")
+    Set<UUID> findClientIdsWithLivePosition(UUID workspaceId, Collection<ProjectStage> doneStages);
 }

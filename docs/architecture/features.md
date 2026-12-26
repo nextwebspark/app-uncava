@@ -6,6 +6,9 @@ Migrating a firm's data in from another platform (research, gaps, phase tracker)
 
 ## Product and features
 
+An agency's Companies page (prospects, clients, off-limits, placements; `businessdevelopment`, V293):
+`docs/business-development.md`.
+
 Multi-tenant SaaS for executive search and talent mapping.
 
 A **Workspace** is the tenant. It holds **Members** whose membership carries a *set* of workspace roles

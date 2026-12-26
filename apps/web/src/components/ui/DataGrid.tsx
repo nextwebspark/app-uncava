@@ -425,6 +425,8 @@ export function DataGrid<TFeatures extends TableFeatures, TData extends RowData>
       onClick={
         onRowClick
           ? (event) => {
+              // A pick from a cell's own menu bubbles here though the menu is portalled out of the row, and opened it.
+              if (!event.currentTarget.contains(event.target as Node)) return;
               if (event.target instanceof Element && event.target.closest(NESTED_CONTROL)) return;
               onRowClick(row.original);
             }

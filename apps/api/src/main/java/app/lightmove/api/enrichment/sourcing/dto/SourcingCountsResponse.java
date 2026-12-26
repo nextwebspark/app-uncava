@@ -13,9 +13,12 @@ import java.util.UUID;
 public record SourcingCountsResponse(boolean counted, List<CompanyCount> companies, List<LevelCount> levels,
                                      List<WordCount> words, long match, long onFile, long toBuy) {
 
-    /** {@code searchable} is false for a company with no LinkedIn page, which no search can key on. */
-    public record CompanyCount(UUID triageCompanyId, String companyName, boolean searchable, long match, long onFile,
-                               long toBuy) {}
+    /**
+     * {@code searchable} is false for a company with no LinkedIn page, which no search can key on; {@code domain} is
+     * its website's, null when unknown.
+     */
+    public record CompanyCount(UUID triageCompanyId, String companyName, String domain, boolean searchable, long match,
+                               long onFile, long toBuy) {}
 
     public record LevelCount(SearchLevel level, long count) {}
 

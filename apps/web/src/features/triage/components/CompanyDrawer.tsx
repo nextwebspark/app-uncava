@@ -10,6 +10,7 @@ import { TabList } from "../../../components/ui/TabList";
 import { tabPanelProps } from "../../../components/ui/tabPanelProps";
 import { messageFor } from "../../../lib/errorCodes";
 import { formatInstantDate } from "../../../lib/format";
+import { SourcingFlag } from "../../companies/components/SourcingFlag";
 import { CustomFieldsFieldset } from "../../customcolumns/components/CustomFieldsFieldset";
 import type { CustomColumn, CustomFieldValues } from "../../customcolumns/api/types";
 import * as companyNotesApi from "../api/companyNotesApi";
@@ -165,6 +166,7 @@ export function CompanyDrawer({
               className={SOURCE_STYLES[company.source].className}
             />
             <DetailPill label={stageByStatus(company.status).label} />
+            <SourcingFlag company={company} />
             {company.noExecutiveFound && (
               <span title="Researched — nobody suitable found. Adding an executive here clears this.">
                 <DetailPill label="No executive found" />

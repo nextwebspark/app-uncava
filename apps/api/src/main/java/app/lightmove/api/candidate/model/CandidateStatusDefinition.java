@@ -33,7 +33,7 @@ public class CandidateStatusDefinition extends BaseEntity {
 
     public static final int MAX_LABEL = 40;
 
-    private static final String PLACED_KEY = "placed";
+    static final String PLACED_KEY = "placed";
 
     /** Pipeline order: stage first, then the status within it. */
     public static final Comparator<CandidateStatusDefinition> PIPELINE_ORDER =

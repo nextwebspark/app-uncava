@@ -24,16 +24,19 @@ export function categoryLabel(category: PrivacyCategory): string {
   return CATEGORIES[category] ?? category;
 }
 
+const OWN_RESEARCH = "Our own research.";
+
 const SOURCES: Record<string, string> = {
-  manual: "Our own research.",
+  manual: OWN_RESEARCH,
   csv: "A list our team put together from its own research.",
   extension: "Your public professional profile.",
   ai_sourced: "A search of public professional profiles.",
   people_search: "A search of public professional profiles.",
+  company_contact: OWN_RESEARCH,
 };
 
 export function sourceSentence(source: string | null): string {
-  return (source && SOURCES[source]) || "Our own research.";
+  return (source && SOURCES[source]) || OWN_RESEARCH;
 }
 
 export function basisSentence(basis: PrivacyPage["lawfulBasis"]): string {

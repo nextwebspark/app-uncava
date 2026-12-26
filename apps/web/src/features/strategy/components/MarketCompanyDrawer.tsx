@@ -5,6 +5,7 @@ import { DetailGrid, DetailPill, DetailTile, DrawerSection } from "../../../comp
 import { Drawer } from "../../../components/ui/Drawer";
 import { cn } from "../../../lib/cn";
 import { formatDate, formatMoney } from "../../../lib/format";
+import { SourcingFlag } from "../../companies/components/SourcingFlag";
 import { CompanyFactsSections } from "../../triage/components/CompanyFactsSections";
 import type { TriageCompanyStatus } from "../../triage/api/types";
 import { OFFERED_TRIAGE_STAGES } from "../../triage/lib/triageStages";
@@ -50,6 +51,7 @@ export function MarketCompanyDrawer({
         website={company.website}
         linkedinUrl={company.companyLinkedinUrl}
         context={[company.industry, company.companyCity, company.companyCountry]}
+        badges={<SourcingFlag company={company} />}
         onClose={onClose}
       />
 

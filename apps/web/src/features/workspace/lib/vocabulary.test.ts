@@ -13,4 +13,9 @@ describe("vocabularyFor", () => {
     expect(vocabulary.units).toBe("Clients");
     expect(vocabulary.contactsLower).toBe("client contacts");
   });
+
+  it("calls an agency's records companies, since a prospect is one and no client yet", () => {
+    expect(vocabularyFor("AGENCY").recordsLower).toBe("companies");
+    expect(vocabularyFor("COMPANY").recordsLower).toBe("business units");
+  });
 });

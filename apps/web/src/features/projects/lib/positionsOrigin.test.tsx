@@ -33,6 +33,7 @@ const renderFrom = (entry: string) =>
       <Routes>
         <Route path="/positions" element={<OpenLink />} />
         <Route path="/clients" element={<OpenLink />} />
+        <Route path="/companies" element={<OpenLink />} />
         <Route
           path="/candidates"
           element={
@@ -53,6 +54,7 @@ describe("the list a position was opened from", () => {
     ["/positions?stage=allstages&q=cfo", "Positions"],
     ["/positions", "Positions"],
     ["/clients", "Clients"],
+    ["/companies", "Companies"],
   ])("returns to %s, filters and all, and names it", async (from, label) => {
     renderFrom(from);
     await userEvent.click(screen.getByRole("link", { name: "Open" }));

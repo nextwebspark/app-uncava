@@ -147,6 +147,100 @@ const CLIENTS = [
   },
 ];
 
+const AGENCY_COMPANY = (i) => ({
+  id: `co-${i}`,
+  name: `Gulf Industrial Holdings & Logistics Company ${i}`,
+  logoUrl: null,
+  industry: "Industrial Manufacturing & Engineering Services",
+  city: "Abu Dhabi",
+  country: "United Arab Emirates",
+  domain: "gulf-industrial-holdings-and-logistics.example.com",
+  apolloAccountId: null,
+  groupName: "Gulf Industrial Holdings & Logistics Group",
+  relationship: "ACTIVE_CLIENT",
+  clientSince: "2019-04-01",
+  owner: { userId: "user-1", name: "Ada Lovelace-Kensington", avatarUrl: null },
+  decisionMakerNames: ["Noura Al Mansoori", "Khalid bin Abdulrahman Al Rahman"],
+  decisionMakerCount: 4,
+  lastContact: { kind: "MEETING", at: "2026-05-02T09:00:00Z" },
+  goneQuiet: true,
+  meetingsInYear: 128,
+  offLimits: {
+    until: "2027-03-01",
+    endingSoon: true,
+    groupCompanyName: "Gulf Industrial Holdings & Logistics Company 12",
+  },
+  archivedAt: null,
+});
+const AGENCY_COMPANIES = Array.from({ length: 12 }, (_, i) => AGENCY_COMPANY(i + 1));
+const AGENCY_PEOPLE = AGENCY_COMPANIES.map(({ id }, i) => ({
+  companyId: id,
+  personId: `contact-${i + 1}`,
+  fullName: "Khalid bin Abdulrahman Al Rahman",
+  title: "Group Chief Human Resources & Transformation Officer",
+  decisionRole: "DECISION_MAKER",
+  placedByUs: true,
+  lastContact: null,
+  hasEmail: true,
+  hasPhone: true,
+  doNotContact: true,
+}));
+const AGENCY_COMPANY_DETAIL = {
+  company: AGENCY_COMPANIES[0],
+  offLimitsTerm: {
+    mode: "UNTIL",
+    until: "2027-03-01",
+    coversGroup: true,
+    reason: "Agreed with the board alongside the retained search programme.",
+    placementRole: "Group Chief Financial Officer",
+  },
+  colleagues: [
+    {
+      colleague: { userId: "user-1", name: "Ada Lovelace-Kensington", avatarUrl: null },
+      meetings: 128,
+      lastContactAt: "2026-05-02T09:00:00Z",
+    },
+  ],
+  placements: ["Group Chief Financial Officer", null].map((roleTitle, i) => ({
+    id: `placement-${i + 1}`,
+    personId: "contact-1",
+    personName: "Khalid bin Abdulrahman Al Rahman",
+    roleTitle,
+    startDate: "2026-03-01",
+    guaranteeMonths: 12,
+    guaranteeUntil: "2027-03-01",
+    projectId: null,
+  })),
+};
+
+const AGENCY_CLIENT = {
+  id: "co-1",
+  name: AGENCY_COMPANIES[0].name,
+  apolloAccountId: null,
+  sector: AGENCY_COMPANIES[0].industry,
+  hqCountry: "United Arab Emirates",
+  hqCity: "Abu Dhabi",
+  logoUrl: null,
+  domain: AGENCY_COMPANIES[0].domain,
+  offLimitsNote: null,
+  notes: null,
+  notesFormat: "markdown",
+  persona: { summary: null, sectors: [], competitors: [], geographies: [], notes: null },
+  activeMandates: 1,
+  deliveredMandates: 0,
+  representatives: [],
+  mandates: [
+    {
+      id: "proj-1",
+      positionTitle: "Group Chief Human Resources & Transformation Officer",
+      stage: "MAPPING",
+      health: "ON_TRACK",
+      leadName: "Ada Lovelace-Kensington",
+      targetDate: "2026-09-30",
+    },
+  ],
+};
+
 const COMPANY = (i) => ({
   apolloAccountId: `apollo-${i}`,
   companyName: `Gulf Industrial Holdings Company ${i}`,
@@ -691,6 +785,11 @@ const ROUTES = [
       markets: ["United Arab Emirates", "Saudi Arabia"],
     },
   ],
+  ["/business-development/companies/co-1", AGENCY_COMPANY_DETAIL],
+  ["/business-development/companies", AGENCY_COMPANIES],
+  ["/business-development/people", AGENCY_PEOPLE],
+  ["/business-development/companies/co-1/activity", []],
+  ["/clients/co-1", AGENCY_CLIENT],
   ["/companies/search", { companies: [] }],
   ["/auth/refresh", { accessToken: "stub-access-token", expiresIn: 900 }],
   ["/auth/me", USER],

@@ -393,6 +393,7 @@ export function FindExecutivesPanel({
                 <CompanyResults
                   key={company.triageCompanyId}
                   companyName={company.companyName}
+                  domain={company.domain}
                   status={status}
                   step={stepOf(run, company.triageCompanyId)}
                   count={counts?.counted ? company : undefined}

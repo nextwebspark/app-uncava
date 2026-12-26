@@ -44,7 +44,7 @@ export function ClientDrawerActions({
       {mayArchive &&
         (archived ? (
           <Button variant="secondary" loading={restoring.isPending} onClick={() => restoring.mutate()}>
-            Restore {vocabulary.unitLower}
+            Restore {vocabulary.recordLower}
           </Button>
         ) : (
           <Button variant="ghost" className="-ms-3.5" onClick={() => setConfirming(true)}>
@@ -78,7 +78,7 @@ export function ClientDrawerActions({
  * The warning before a record is put away. While any of its positions is live it names them and goes no further —
  * archiving those is their leads' call — and otherwise asks for the name typed back.
  */
-function ArchiveClientDialog({
+export function ArchiveClientDialog({
   client,
   onClose,
   onArchived,
@@ -105,7 +105,7 @@ function ArchiveClientDialog({
     <ConfirmDialog
       open
       title={`Archive ${client.name}?`}
-      confirmLabel={`Archive ${vocabulary.unitLower}`}
+      confirmLabel={`Archive ${vocabulary.recordLower}`}
       pending={archiving.isPending}
       confirmDisabled={livePositions.length > 0 || !confirmationNameMatches(client.name, typed)}
       onConfirm={() => archiving.mutate()}
@@ -135,7 +135,7 @@ function ArchiveClientDialog({
           <ul className="flex list-disc flex-col gap-1.5 ps-5">
             <li>
               {unitsWording.text("clientArchive.itLeavesTheListAnd", {
-                unitsLower: vocabulary.unitsLower,
+                unitsLower: vocabulary.recordsLower,
               })}
             </li>
             <li>
@@ -174,7 +174,7 @@ export function ClientArchivedNotice({ client, className }: { client: ClientDeta
       <Icon d={ICONS.archive} size={15} className="mt-0.5 flex-none text-u-text3" />
       <span>
         <b className="font-semibold text-u-text">Archived{when ? ` ${when}` : ""}{by}.</b> Hidden from the{" "}
-        {vocabulary.unitsLower} list and the New position picker.
+        {vocabulary.recordsLower} list and the New position picker.
       </span>
     </div>
   );

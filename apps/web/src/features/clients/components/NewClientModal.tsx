@@ -3,23 +3,20 @@ import { useMemo, useState } from "react";
 import { Button, Field, FormError, Input, Modal, useToast } from "../../../components/ui";
 import { isValidEmail } from "../../../lib/email";
 import { messageFor } from "../../../lib/errorCodes";
-import { useWorkspaceMode, useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
+import { useWorkspaceVocabulary } from "../../workspace/lib/vocabulary";
 import * as clientsApi from "../api/clientsApi";
 import type { Client } from "../api/types";
-import type { CompanyPick } from "../lib/companyPick";
 import { liveClients } from "../lib/filtering";
 import { BusinessUnitCombobox } from "./BusinessUnitCombobox";
-import { CompanyPicker } from "./CompanyPicker";
 import { unitsWording } from "../wording";
 
 /** Mirrors `@Size(max = 160)` on CreateClientRequest.customName. */
 const MAX_UNIT_NAME_LENGTH = 160;
 
 /**
- * The New-client modal (Clients.dc.html). An agency picks the company from the database through
- * {@link CompanyPicker}, or adds one it does not carry; an in-house workspace names a business unit of
- * its own firm, which the company database has no row for. Either then adds an optional primary
- * contact, who is invited as a representative immediately.
+ * An in-house workspace's New-business-unit modal (Clients.dc.html): a name, since the company database has no row for
+ * a department, and an optional primary contact, who is invited as a representative immediately. An agency adds a
+ * company on its Companies page instead.
  */
 export function NewClientModal({
   open,
@@ -35,13 +32,11 @@ export function NewClientModal({
   const queryClient = useQueryClient();
   const toast = useToast();
   const vocabulary = useWorkspaceVocabulary();
-  const isAgency = useWorkspaceMode() === "AGENCY";
   const holdersByName = useMemo(
     () => new Map(clients.map((client) => [client.name.toLowerCase(), client])),
     [clients],
   );
 
-  const [pick, setPick] = useState<CompanyPick | null>(null);
   const [unitName, setUnitName] = useState("");
   const [contactName, setContactName] = useState("");
   const [contactPosition, setContactPosition] = useState("");
@@ -60,7 +55,7 @@ export function NewClientModal({
     : trimmedUnitName.length > MAX_UNIT_NAME_LENGTH
       ? unitsWording.text("newClientModal.thatNameIsTooLong", { limit: MAX_UNIT_NAME_LENGTH })
       : undefined;
-  const isReady = isAgency ? pick !== null : trimmedUnitName !== "" && !unitNameError;
+  const isReady = trimmedUnitName !== "" && !unitNameError;
 
   const create = useMutation({
     mutationFn: () => {
@@ -72,10 +67,7 @@ export function NewClientModal({
           }
         : null;
 
-      return clientsApi.createClient({
-        ...(isAgency ? clientsApi.createClientPayloadFor(pick!) : { customName: trimmedUnitName }),
-        primaryContact,
-      });
+      return clientsApi.createClient({ customName: trimmedUnitName, primaryContact });
     },
     onSuccess: (client) => {
       void queryClient.invalidateQueries({ queryKey: clientsApi.CLIENTS_KEY });
@@ -92,11 +84,6 @@ export function NewClientModal({
     },
     onError: (mutationError) => setError(messageFor(mutationError)),
   });
-
-  const handlePick = (next: CompanyPick | null) => {
-    setPick(next);
-    setError(null);
-  };
 
   const submit = () => {
     setError(null);
@@ -121,7 +108,7 @@ export function NewClientModal({
       onClose={onClose}
       title={`New ${vocabulary.unitLower}`}
       footer={
-        // The actions arrive with the pick: until a company is chosen there is nothing to create.
+        // The actions arrive with the name: until there is one there is nothing to create.
         isReady && (
           <>
             <Button variant="secondary" onClick={onClose}>
@@ -135,36 +122,21 @@ export function NewClientModal({
       }
     >
       <p className="-mt-2 mb-4 font-mono text-[11.5px] text-u-text3">
-        {isAgency
-          ? unitsWording.text("newClientModal.searchTheCompanyDatabaseFirst", { unitLower: vocabulary.unitLower })
-          : unitsWording.text("newClientModal.nameTheUnitItIsAdded", { unitLower: vocabulary.unitLower })}
+        {unitsWording.text("newClientModal.nameTheUnitItIsAdded", { unitLower: vocabulary.unitLower })}
       </p>
       <FormError message={error} />
 
-      {isAgency ? (
-        <CompanyPicker
-          pick={pick}
-          onPick={handlePick}
-          existingClients={clients}
-          onRejectExisting={(name) => toast(unitsWording.text("newClientModal.isAlreadyAToast", {
-            name,
-            unitLower: vocabulary.unitLower,
-          }))}
-          autoFocus
+      <Field label={vocabulary.unit} error={trimmedUnitName ? unitNameError : undefined}>
+        <BusinessUnitCombobox
+          value={unitName}
+          clients={liveClients(clients)}
+          invalid={!!trimmedUnitName && !!unitNameError}
+          onChange={(name) => {
+            setUnitName(name);
+            setError(null);
+          }}
         />
-      ) : (
-        <Field label={vocabulary.unit} error={trimmedUnitName ? unitNameError : undefined}>
-          <BusinessUnitCombobox
-            value={unitName}
-            clients={liveClients(clients)}
-            invalid={!!trimmedUnitName && !!unitNameError}
-            onChange={(name) => {
-              setUnitName(name);
-              setError(null);
-            }}
-          />
-        </Field>
-      )}
+      </Field>
 
       {isReady && (
         <>

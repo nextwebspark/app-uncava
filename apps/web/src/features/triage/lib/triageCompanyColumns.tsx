@@ -22,6 +22,7 @@ import {
 import { TruncatedText } from "../../../components/ui/TruncatedText";
 import { cn } from "../../../lib/cn";
 import { formatInstantDate, formatMoney } from "../../../lib/format";
+import { SourcingFlag } from "../../companies/components/SourcingFlag";
 import type { Candidate, CandidateStatus } from "../../candidates/api/types";
 import { CandidateAvatar } from "../../candidates/components/CandidateAvatar";
 import { StatusPicker } from "../../candidates/components/StatusPicker";
@@ -146,10 +147,13 @@ const BUILT_IN_COLUMNS = helper.columns([
           className="flex w-full min-w-0 items-center gap-2.5 text-start"
         >
           <CompanyLogo name={company.companyName} logo={company.logoUrl} size={28} />
-          <TruncatedText
-            value={name}
-            className="font-sans text-[13px] font-medium text-u-text transition group-hover:text-u-accent"
-          />
+          <span className="flex min-w-0 flex-col items-start">
+            <TruncatedText
+              value={name}
+              className="max-w-full font-sans text-[13px] font-medium text-u-text transition group-hover:text-u-accent"
+            />
+            <SourcingFlag company={company} />
+          </span>
         </button>
       );
     },

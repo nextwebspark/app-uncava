@@ -9,6 +9,7 @@ import { useDataGridTable } from "../../../lib/useDataGridTable";
 import { isBelowTableWidth } from "../../../lib/viewport";
 import type { GridLayout } from "../../../lib/useGridLayout";
 import type { GridSort } from "../../../lib/useGridSort";
+import { SourcingFlag } from "../../companies/components/SourcingFlag";
 import type { Candidate, CandidateStatus } from "../../candidates/api/types";
 import { StatusPicker } from "../../candidates/components/StatusPicker";
 import type { CustomColumn } from "../../customcolumns/api/types";
@@ -293,6 +294,7 @@ function TriageLineCard({
               <span className="block truncate text-body font-semibold text-u-text">{company.companyName}</span>
               {place && <span className="block truncate text-meta text-u-text3">{place}</span>}
             </span>
+            <SourcingFlag company={company} />
             <Icon d={ICONS.chevronRight} size={16} className="flex-none text-u-text3" />
           </button>
         ) : (
