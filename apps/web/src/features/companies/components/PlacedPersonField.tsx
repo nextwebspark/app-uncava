@@ -4,7 +4,9 @@ import { Field, Input } from "../../../components/ui";
 import { cn } from "../../../lib/cn";
 import { useComboboxList, useDebouncedValue } from "../../../lib/useComboboxList";
 import { listPool, POOL_PAGE_KEY } from "../../candidates/api/poolApi";
+import type { PoolRow } from "../../candidates/api/types";
 import { NO_POOL_FILTERS } from "../../candidates/lib/poolFilters";
+import type { CompanyPerson } from "../api/types";
 
 const MIN_QUERY_LENGTH = 2;
 const MATCHES_SHOWN = 6;
@@ -15,12 +17,20 @@ export interface PlacedPerson {
   name: string;
 }
 
+interface OfferedPerson extends PlacedPerson {
+  personId: string;
+  detail: string | null;
+}
+
 export function PlacedPersonField({
   value,
+  people,
   error,
   onChange,
 }: {
   value: PlacedPerson;
+  /** Who the company already lists: offered first, since some are no candidate and the search would not find them. */
+  people: readonly CompanyPerson[];
   error?: string;
   onChange: (person: PlacedPerson) => void;
 }) {
@@ -34,17 +44,17 @@ export function PlacedPersonField({
     enabled: searching,
     placeholderData: keepPreviousData,
   });
-  const people = searching ? (search.data?.people ?? []) : [];
+  const offered = searching ? offeredFor(settled, people, search.data?.people ?? []) : [];
   const list = useComboboxList({
-    optionCount: people.length,
+    optionCount: offered.length,
     onCommit: (index) => {
-      const person = people[index];
-      if (person) onChange({ personId: person.personId, name: person.fullName });
+      const person = offered[index];
+      if (person) onChange({ personId: person.personId, name: person.name });
     },
     // The box is its own answer too, so Enter on a typed name must not take the person under it.
     autoHighlightFirst: false,
   });
-  const open = list.open && people.length > 0;
+  const open = list.open && offered.length > 0;
 
   return (
     <div className="relative">
@@ -70,10 +80,10 @@ export function PlacedPersonField({
         <ul
           id={listId}
           role="listbox"
-          aria-label="Candidates"
+          aria-label="People"
           className="absolute inset-x-0 top-full z-20 -mt-3 max-h-56 overflow-auto rounded-u-control border border-u-border-strong bg-u-surface py-1 shadow-u-e3"
         >
-          {people.map((person, index) => (
+          {offered.map((person, index) => (
             <li
               key={person.personId}
               id={`${listId}-${index}`}
@@ -83,9 +93,9 @@ export function PlacedPersonField({
               onMouseEnter={() => list.setActive(index)}
               className={cn("cursor-pointer px-3 py-1.5", index === list.active && "bg-u-raised")}
             >
-              <span className="block truncate text-note font-medium text-u-text">{person.fullName}</span>
+              <span className="block truncate text-note font-medium text-u-text">{person.name}</span>
               <span className="block truncate text-meta text-u-text3">
-                {[person.title, person.companyName].filter(Boolean).join(" · ") || "No role recorded"}
+                {person.detail || "No role recorded"}
               </span>
             </li>
           ))}
@@ -93,4 +103,24 @@ export function PlacedPersonField({
       )}
     </div>
   );
+}
+
+function offeredFor(
+  query: string,
+  here: readonly CompanyPerson[],
+  candidates: readonly PoolRow[],
+): OfferedPerson[] {
+  const needle = query.toLowerCase();
+  const listed = here.filter((person) => person.fullName.toLowerCase().includes(needle));
+  const known = new Set(listed.map((person) => person.personId));
+  return [
+    ...listed.map(({ personId, fullName, title }) => ({ personId, name: fullName, detail: title })),
+    ...candidates
+      .filter((person) => !known.has(person.personId))
+      .map(({ personId, fullName, title, companyName }) => ({
+        personId,
+        name: fullName,
+        detail: [title, companyName].filter(Boolean).join(" · "),
+      })),
+  ].slice(0, MATCHES_SHOWN);
 }

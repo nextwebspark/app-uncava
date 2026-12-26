@@ -29,6 +29,7 @@ import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.core.security.model.User;
 import app.lightmove.api.core.security.rbac.ProjectAction;
 import app.lightmove.api.core.security.repository.UserRepository;
+import app.lightmove.api.core.time.service.WorkspaceCalendar;
 import app.lightmove.api.project.model.Client;
 import app.lightmove.api.project.model.OffLimitsTerm;
 import app.lightmove.api.project.service.ClientLookup;
@@ -70,6 +71,7 @@ public class CompanyDirectoryService {
     private final CompanyContactService contacts;
     private final OffLimitsReader offLimits;
     private final UserRepository users;
+    private final WorkspaceCalendar calendar;
     private final Clock clock;
 
     /** Archived ones too, marked: the page lists them apart, to be restored. */
@@ -85,16 +87,13 @@ public class CompanyDirectoryService {
         CompanyRowResponse row = rowsOf(workspaceId, List.of(company), companies.findAllOfWorkspace(workspaceId))
                 .getFirst();
         List<PlacementResponse> placed = placementsOf(callerId, workspaceId, companyId);
-        return new CompanyDetailResponse(row, termOf(company, placementOfTerm(workspaceId, companyId, placed)), colleaguesOf(workspaceId, companyId), placed);
+        return new CompanyDetailResponse(row, termOf(company, placed), colleaguesOf(workspaceId, companyId), placed);
     }
 
-    /** Everyone at every live company. */
+    /** Everyone at every company, an archived one's too: its drawer still says who they were. */
     @Transactional(readOnly = true)
     public List<CompanyPersonResponse> people(UUID workspaceId) {
-        Set<UUID> live = companies.findAllOfWorkspace(workspaceId).stream()
-                .filter(company -> !company.isArchived()).map(Client::getId).collect(Collectors.toSet());
-        return peopleOf(workspaceId, companyPeople.findByWorkspaceIdOrderByCreatedAtAsc(workspaceId).stream()
-                .filter(person -> live.contains(person.getCompanyId())).toList());
+        return peopleOf(workspaceId, companyPeople.findByWorkspaceIdOrderByCreatedAtAsc(workspaceId));
     }
 
     @Transactional(readOnly = true)
@@ -212,25 +211,22 @@ public class CompanyDirectoryService {
                 .toList();
     }
 
-    private String placementOfTerm(UUID workspaceId, UUID companyId, List<PlacementResponse> placed) {
-        Set<UUID> setting = placements.findByWorkspaceIdAndCompanyIdAndSettingOffLimitsTrue(workspaceId, companyId)
-                .stream().map(Placement::getId).collect(Collectors.toSet());
-        return placed.stream().filter(placement -> setting.contains(placement.id()))
-                .map(PlacementResponse::roleTitle).filter(Objects::nonNull).findFirst().orElse(null);
-    }
-
-    private static OffLimitsTermResponse termOf(Client company, String placementRole) {
-        OffLimitsTerm term = company.offLimits();
+    /** The role is read off {@code placed}, whose title is already withheld from whoever is not on its position. */
+    private OffLimitsTermResponse termOf(Client company, List<PlacementResponse> placed) {
+        LocalDate today = calendar.today(company.getWorkspaceId());
+        List<Placement> setting = placements.findByWorkspaceIdAndCompanyIdAndSettingOffLimitsTrue(
+                company.getWorkspaceId(), company.getId());
+        OffLimitsTerm term = offLimits.termOf(company, setting, today);
+        String placementRole = offLimits.placementSetting(company, setting, today)
+                .flatMap(from -> placed.stream().filter(placement -> placement.id().equals(from.getId())).findFirst())
+                .map(PlacementResponse::roleTitle).orElse(null);
         return new OffLimitsTermResponse(term.mode(), term.until(), term.coversGroup(), company.getOffLimitsNote(),
                 placementRole);
     }
 
     private Map<UUID, RunningOffLimits> runningAmong(UUID workspaceId, List<Client> all) {
-        return offLimits.running(all, projects.clientIdsWithLivePosition(workspaceId), today());
-    }
-
-    private LocalDate today() {
-        return LocalDate.now(clock.withZone(ZoneOffset.UTC));
+        return offLimits.running(all, placements.findByWorkspaceIdAndSettingOffLimitsTrue(workspaceId),
+                projects.clientIdsWithLivePosition(workspaceId), calendar.today(workspaceId));
     }
 
     private Client require(UUID workspaceId, UUID companyId) {

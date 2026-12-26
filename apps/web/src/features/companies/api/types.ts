@@ -171,6 +171,8 @@ export interface AddCompanyPersonPayload {
 export interface AddPlacementPayload {
   personId?: string;
   personName?: string;
+  /** "Somebody else", where the name typed is already known at the company. */
+  addAsNewPerson?: boolean;
   roleTitle: string;
   startDate: string;
   guaranteeMonths: number;

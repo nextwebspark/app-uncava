@@ -3,16 +3,24 @@ package app.lightmove.api.businessdevelopment;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import app.lightmove.api.IntegrationTest;
+import app.lightmove.api.candidate.model.SubjectAccessSection;
+import app.lightmove.api.candidate.model.SubjectAccessSubject;
+import app.lightmove.api.candidate.service.SubjectAccessContributor;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
+import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.JsonNode;
 
 /** Placements: filed by a candidate marked Placed or typed in, and the off-limits year each one sets. */
 @IntegrationTest
 class CompanyPlacementIntegrationTest extends CompaniesFlowSupport {
+
+    @Autowired List<SubjectAccessContributor> subjectAccess;
 
     private String companyId;
     private String positionId;
@@ -96,6 +104,83 @@ class CompanyPlacementIntegrationTest extends CompaniesFlowSupport {
     }
 
     @Test
+    @DisplayName("a candidate taken off the position takes the placement, the listing and the off-limits year with them")
+    void removedFromThePosition() throws Exception {
+        String omar = addAt(positionId, "Omar Haddad", "placed").get("id").asText();
+        assertThat(detail(companyId).get("placements").size()).isEqualTo(1);
+
+        assertThat(remove(admin, "/api/v1/projects/" + positionId + "/candidates/" + omar).getResponse().getStatus())
+                .isEqualTo(204);
+
+        JsonNode after = detail(companyId);
+        assertThat(after.get("placements").size()).isZero();
+        assertThat(after.at("/offLimitsTerm/mode").asText()).isEqualTo("WHILE_LIVE");
+        assertThat(ok(admin, "/api/v1/business-development/people").size()).isZero();
+    }
+
+    @Test
+    @DisplayName("a placement filed as an agency is taken back even after the workspace turned in-house")
+    void takenBackAfterTheModeChanged() throws Exception {
+        String omar = addAt(positionId, "Omar Haddad", "placed").get("id").asText();
+        write(admin, "PUT", "/api/v1/workspace/mode", "{\"mode\":\"COMPANY\"}");
+        moveTo(positionId, omar, "engaged");
+        write(admin, "PUT", "/api/v1/workspace/mode", "{\"mode\":\"AGENCY\"}");
+
+        assertThat(detail(companyId).get("placements").size()).isZero();
+    }
+
+    @Test
+    @DisplayName("what was agreed by hand before a placement holds again once the placement falls through")
+    void givesBackTheTermAgreedByHand() throws Exception {
+        LocalDate agreed = today().plusMonths(2);
+        for (String term : new String[] {"{\"mode\":\"UNTIL\",\"until\":\"%s\"}".formatted(agreed), "{\"mode\":\"NONE\"}"}) {
+            write(admin, "PUT", COMPANIES + "/" + companyId + "/off-limits", term);
+            String omar = addAt(positionId, "Omar Haddad", "placed").get("id").asText();
+            assertThat(row(companyId).at("/offLimits/until").asText()).isEqualTo(today().plusMonths(12).toString());
+
+            remove(admin, "/api/v1/projects/" + positionId + "/candidates/" + omar);
+
+            JsonNode after = detail(companyId).get("offLimitsTerm");
+            assertThat(term).contains("\"" + after.get("mode").asText() + "\"");
+            assertThat(after.get("until").asText("")).isIn("", agreed.toString());
+        }
+        assertThat(row(companyId).get("offLimits").isNull()).isTrue();
+    }
+
+    @Test
+    @DisplayName("a start date corrected to over a year ago ends the off-limits year with it")
+    void aStartLongPastSetsNothing() throws Exception {
+        addAt(positionId, "Omar Haddad", "placed");
+        String placement = detail(companyId).at("/placements/0/id").asText();
+
+        JsonNode moved = body(write(admin, "PUT", COMPANIES + "/" + companyId + "/placements/" + placement, """
+                {"roleTitle":"Group CFO","startDate":"%s","guaranteeMonths":12}""".formatted(today().minusMonths(14))));
+
+        assertThat(moved.at("/offLimitsTerm/mode").asText()).isEqualTo("WHILE_LIVE");
+        assertThat(moved.at("/offLimitsTerm/placementRole").isNull()).isTrue();
+        assertThat(moved.at("/company/offLimits/until").isNull()).isTrue();
+    }
+
+    @Test
+    @DisplayName("a name already listed at the company is asked about, and either answer is taken")
+    void asksAboutANamesake() throws Exception {
+        String northgate = company("Northgate");
+        String omar = person(northgate, "Omar Haddad", "DECISION_MAKER");
+        String url = COMPANIES + "/" + northgate + "/placements";
+        String placed = "{%s,\"roleTitle\":\"COO\",\"startDate\":\"2024-03-01\",\"guaranteeMonths\":12}";
+
+        MvcResult asked = write(admin, "POST", url, placed.formatted("\"personName\":\"omar haddad\""));
+        assertThat(codeOf(asked)).isEqualTo("CANDIDATE_POSSIBLE_DUPLICATE");
+        assertThat(body(asked).at("/personIds/0").asText()).isEqualTo(omar);
+
+        JsonNode same = body(write(admin, "POST", url, placed.formatted("\"personId\":\"" + omar + "\"")));
+        assertThat(same.at("/placements/0/personId").asText()).isEqualTo(omar);
+        assertThat(ok(admin, "/api/v1/business-development/people").size()).isEqualTo(1);
+        write(admin, "POST", url, placed.formatted("\"personName\":\"Omar Haddad\",\"addAsNewPerson\":true"));
+        assertThat(ok(admin, "/api/v1/business-development/people").size()).isEqualTo(2);
+    }
+
+    @Test
     @DisplayName("an earlier placement is typed in, sets off-limits only when asked, and sets nothing once its year is up")
     void typesInAnEarlierOne() throws Exception {
         String northgate = company("Northgate");
@@ -130,13 +215,24 @@ class CompanyPlacementIntegrationTest extends CompaniesFlowSupport {
         assertThat(seen.at("/placements/0/personName").asText()).isEqualTo("Omar Haddad");
         assertThat(seen.at("/placements/0/roleTitle").isNull()).isTrue();
         assertThat(seen.at("/offLimitsTerm/placementRole").isNull()).isTrue();
+
+        String url = COMPANIES + "/" + companyId + "/placements/" + seen.at("/placements/0/id").asText();
+        assertThat(write(sara, "PUT", url, """
+                {"roleTitle":"Overwritten","startDate":"2026-01-01","guaranteeMonths":6}""").getResponse().getStatus())
+                .isEqualTo(403);
+        assertThat(remove(sara, url).getResponse().getStatus()).isEqualTo(403);
+        assertThat(detail(companyId).at("/placements/0/roleTitle").asText()).isEqualTo("Group CFO");
+        assertThat(write(researcherOn(positionId, "omar"), "PUT", url, """
+                {"roleTitle":"Group CFO","startDate":"2026-01-01","guaranteeMonths":6}""").getResponse().getStatus())
+                .as("a colleague on the position").isEqualTo(200);
     }
 
     @Test
     @DisplayName("an erased person leaves the placement's role and dates, with no name on them")
     void anErasureKeepsTheHistory() throws Exception {
-        addAt(positionId, "Omar Haddad", "placed");
-        db.update("DELETE FROM app_lm_person WHERE workspace_id = ?::uuid", workspaceId);
+        String omar = addAt(positionId, "Omar Haddad", "placed").get("personId").asText();
+        assertThat(write(admin, "POST", "/api/v1/candidates/" + omar + "/erase", "{\"confirmName\":\"Omar Haddad\"}")
+                .getResponse().getStatus()).isEqualTo(200);
 
         JsonNode placement = detail(companyId).at("/placements/0");
         assertThat(placement.get("personName").isNull()).isTrue();
@@ -144,7 +240,23 @@ class CompanyPlacementIntegrationTest extends CompaniesFlowSupport {
         assertThat(ok(admin, "/api/v1/business-development/people").size()).isZero();
     }
 
-    private static LocalDate today() {
-        return LocalDate.now(ZoneOffset.UTC);
+    @Test
+    @DisplayName("a subject access export says which companies list the person and where they were placed")
+    void isInTheSubjectAccessExport() throws Exception {
+        String omar = addAt(positionId, "Omar Haddad", "placed").get("personId").asText();
+        SubjectAccessContributor companies = subjectAccess.stream()
+                .filter(contributor -> contributor.tables().contains("app_lm_placement")).findFirst().orElseThrow();
+
+        inWorkspace(() -> {
+            List<SubjectAccessSection> held = companies.contributionOf(new SubjectAccessSubject(
+                    UUID.fromString(workspaceId), UUID.fromString(omar), List.of())).sections();
+            assertThat(held).extracting(SubjectAccessSection::key).containsExactly("companies", "placements");
+            assertThat(held.getFirst().rows()).singleElement().satisfies(listed -> assertThat(listed)
+                    .containsEntry("company_name", "Meridian Utilities").containsEntry("decision_role", "OTHER")
+                    .doesNotContainKey("workspace_id"));
+            assertThat(held.getLast().rows()).singleElement().satisfies(placed -> assertThat(placed)
+                    .containsEntry("company_name", "Meridian Utilities").containsEntry("role_title", "Group CFO")
+                    .containsKey("start_date").doesNotContainKey("sets_off_limits"));
+        });
     }
 }

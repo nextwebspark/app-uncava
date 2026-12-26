@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Avatar, Drawer, DrawerSkeleton } from "../../../components/ui";
 import { CompanyDrawerHeader } from "../../../components/ui/CompanyDrawerHeader";
@@ -64,6 +65,8 @@ export function CompanyDrawer({
     enabled: companyId !== null,
   });
   const failure = detail.error ?? client.error;
+  // Held here so a half-written note outlives a look at another tab, or at a person whose panel covers this one.
+  const [note, setNote] = useState<{ companyId: string; draft: string | null } | null>(null);
 
   return (
     <Drawer open={companyId !== null} onClose={onClose} wide label={detail.data?.company.name ?? "Company"}>
@@ -76,6 +79,8 @@ export function CompanyDrawer({
           onTabChange={onTabChange}
           companies={companies}
           people={people.filter((person) => person.companyId === companyId)}
+          noteDraft={note?.companyId === detail.data.company.id ? note.draft : null}
+          onNoteDraftChange={(draft) => setNote({ companyId: detail.data.company.id, draft })}
           actions={actions}
           onClose={onClose}
         />
@@ -96,6 +101,8 @@ function CompanyDrawerBody({
   onTabChange,
   companies,
   people,
+  noteDraft,
+  onNoteDraftChange,
   actions,
   onClose,
 }: {
@@ -105,6 +112,8 @@ function CompanyDrawerBody({
   onTabChange: (tab: CompanyTab) => void;
   companies: readonly CompanyRow[];
   people: readonly CompanyPerson[];
+  noteDraft: string | null;
+  onNoteDraftChange: (draft: string | null) => void;
   actions: CompanyDrawerActions;
   onClose: () => void;
 }) {
@@ -166,7 +175,9 @@ function CompanyDrawerBody({
         {tab === "overview" && (
           <CompanyOverviewTab detail={detail} client={client} facts={facts} companies={companies} actions={actions} />
         )}
-        {tab === "notes" && <CompanyNotesTab client={client} readOnly={archived} />}
+        {tab === "notes" && (
+          <CompanyNotesTab client={client} unsaved={noteDraft} onUnsavedChange={onNoteDraftChange} readOnly={archived} />
+        )}
         {tab === "people" && <CompanyPeopleTab company={company} client={client} people={people} actions={actions} />}
         {tab === "positions" && <CompanyPositionsTab detail={detail} client={client} actions={actions} />}
         {tab === "activity" && <CompanyActivityTab company={company} onOpenPerson={actions.onOpenPerson} />}

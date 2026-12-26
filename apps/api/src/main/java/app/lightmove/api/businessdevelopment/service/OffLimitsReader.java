@@ -1,7 +1,9 @@
 package app.lightmove.api.businessdevelopment.service;
 
+import app.lightmove.api.businessdevelopment.model.Placement;
 import app.lightmove.api.businessdevelopment.model.RunningOffLimits;
 import app.lightmove.api.project.model.Client;
+import app.lightmove.api.project.model.OffLimitsTerm;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.Comparator;
@@ -9,6 +11,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -16,7 +20,9 @@ import org.springframework.stereotype.Component;
 
 /**
  * Which companies are off-limits for sourcing today. A company's own term counts, and so does one of its group's that
- * covers the whole group; of several, the one with the latest date is the one to show.
+ * covers the whole group; of several, the one with the latest date is the one to show. A placement's year is read off
+ * the placement each time, never written onto the company, so it moves and ends with it and the term agreed by hand is
+ * still there beneath.
  */
 @Component
 class OffLimitsReader {
@@ -27,12 +33,16 @@ class OffLimitsReader {
     private static final Comparator<RunningTerm> LONGEST_DATE_FIRST = Comparator.comparing(RunningTerm::until,
             Comparator.nullsFirst(Comparator.naturalOrder())).reversed();
 
-    Map<UUID, RunningOffLimits> running(Collection<Client> companies, Set<UUID> withLivePosition, LocalDate today) {
-        List<RunningTerm> terms = companies.stream()
-                .filter(company -> company.offLimits().isRunning(withLivePosition.contains(company.getId()), today))
-                .map(company -> new RunningTerm(company, withLivePosition.contains(company.getId()),
-                        dateStillAhead(company, today)))
-                .toList();
+    /** {@code setting} are the placements that make their company off-limits. */
+    Map<UUID, RunningOffLimits> running(Collection<Client> companies, Collection<Placement> setting,
+                                        Set<UUID> withLivePosition, LocalDate today) {
+        Map<UUID, List<Placement>> settingAt = setting.stream().collect(Collectors.groupingBy(Placement::getCompanyId));
+        List<RunningTerm> terms = companies.stream().map(company -> {
+            OffLimitsTerm term = termOf(company, settingAt.getOrDefault(company.getId(), List.of()), today);
+            boolean searchIsLive = withLivePosition.contains(company.getId());
+            return term.isRunning(searchIsLive, today)
+                    ? new RunningTerm(company, searchIsLive, dateStillAhead(term, today)) : null;
+        }).filter(Objects::nonNull).toList();
         Map<UUID, RunningTerm> own = terms.stream()
                 .collect(Collectors.toMap(term -> term.company().getId(), term -> term));
         Map<String, List<RunningTerm>> coveringGroup = terms.stream()
@@ -48,6 +58,21 @@ class OffLimitsReader {
             }
         }
         return running;
+    }
+
+    /** The company's own term today, its group's aside: the later of the date agreed by hand and its placements'. */
+    OffLimitsTerm termOf(Client company, Collection<Placement> settingHere, LocalDate today) {
+        return placementSetting(company, settingHere, today)
+                .map(placement -> OffLimitsTerm.until(placement.offLimitsUntil(), company.isOffLimitsCoversGroup()))
+                .orElseGet(company::offLimits);
+    }
+
+    /** The placement whose year is the company's term today; empty while the one agreed by hand is. */
+    Optional<Placement> placementSetting(Client company, Collection<Placement> settingHere, LocalDate today) {
+        LocalDate agreed = company.getOffLimitsUntil();
+        return settingHere.stream().max(Comparator.comparing(Placement::offLimitsUntil))
+                .filter(latest -> !latest.offLimitsUntil().isBefore(today))
+                .filter(latest -> agreed == null || latest.offLimitsUntil().isAfter(agreed));
     }
 
     private static RunningTerm longest(RunningTerm own, List<RunningTerm> covering) {
@@ -72,9 +97,8 @@ class OffLimitsReader {
     }
 
     /** Null once passed: a live search is then all that keeps the term running. */
-    private static LocalDate dateStillAhead(Client company, LocalDate today) {
-        LocalDate until = company.getOffLimitsUntil();
-        return until == null || until.isBefore(today) ? null : until;
+    private static LocalDate dateStillAhead(OffLimitsTerm term, LocalDate today) {
+        return term.until() == null || term.until().isBefore(today) ? null : term.until();
     }
 
     private record RunningTerm(Client company, boolean searchIsLive, LocalDate until) {}

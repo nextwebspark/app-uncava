@@ -15,9 +15,10 @@ export function offLimitsHolding(
 ): OffLimitsCompany | undefined {
   const domain = websiteDomain(company.website);
   const name = company.companyName.trim().toLowerCase();
+  const unidentified = offLimits.filter((held) => !held.apolloAccountId || !company.apolloAccountId);
   return (
     offLimits.find((held) => held.apolloAccountId !== null && held.apolloAccountId === company.apolloAccountId) ??
-    offLimits.find((held) => held.domain !== null && held.domain === domain) ??
-    offLimits.find((held) => held.companyName.trim().toLowerCase() === name)
+    unidentified.find((held) => held.domain !== null && held.domain === domain) ??
+    unidentified.find((held) => held.companyName.trim().toLowerCase() === name)
   );
 }

@@ -13,6 +13,8 @@ public interface PlacementRepository extends JpaRepository<Placement, UUID> {
 
     List<Placement> findByWorkspaceIdAndCompanyIdOrderByStartDateDesc(UUID workspaceId, UUID companyId);
 
+    List<Placement> findByWorkspaceIdAndSettingOffLimitsTrue(UUID workspaceId);
+
     List<Placement> findByWorkspaceIdAndCompanyIdAndSettingOffLimitsTrue(UUID workspaceId, UUID companyId);
 
     Optional<Placement> findByIdAndWorkspaceIdAndCompanyId(UUID id, UUID workspaceId, UUID companyId);

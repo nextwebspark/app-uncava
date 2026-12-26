@@ -8,14 +8,13 @@ import app.lightmove.api.businessdevelopment.dto.SetOffLimitsRequest;
 import app.lightmove.api.businessdevelopment.repository.PlacementRepository;
 import app.lightmove.api.core.error.constant.ErrorCode;
 import app.lightmove.api.core.error.model.ApiException;
+import app.lightmove.api.core.time.service.WorkspaceCalendar;
 import app.lightmove.api.project.constant.OffLimitsMode;
 import app.lightmove.api.project.model.Client;
 import app.lightmove.api.project.model.OffLimitsTerm;
 import app.lightmove.api.project.service.CompanyRelationshipService;
 import jakarta.servlet.http.HttpServletRequest;
-import java.time.Clock;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -29,12 +28,12 @@ public class CompanyRecordService {
     private final CompanyRelationshipService relationships;
     private final CompanyDirectoryService directory;
     private final PlacementRepository placements;
-    private final Clock clock;
+    private final WorkspaceCalendar calendar;
 
     @Transactional
     public CompanyDetailResponse add(UUID userId, UUID workspaceId, AddCompanyRequest request,
                                      HttpServletRequest httpRequest) {
-        refuseFutureStart(request.clientSince());
+        refuseFutureStart(workspaceId, request.clientSince());
         Client added = relationships.register(userId, workspaceId, request.details(), request.city(),
                 request.standing(), httpRequest);
         return directory.companyDetail(userId, workspaceId, added.getId());
@@ -43,7 +42,7 @@ public class CompanyRecordService {
     @Transactional
     public CompanyDetailResponse edit(UUID userId, UUID workspaceId, UUID companyId, EditCompanyRequest request,
                                       HttpServletRequest httpRequest) {
-        refuseFutureStart(request.clientSince());
+        refuseFutureStart(workspaceId, request.clientSince());
         relationships.amend(userId, workspaceId, companyId, request.basics(), request.standing(), httpRequest);
         return directory.companyDetail(userId, workspaceId, companyId);
     }
@@ -51,8 +50,9 @@ public class CompanyRecordService {
     @Transactional
     public CompanyDetailResponse setOffLimits(UUID userId, UUID workspaceId, UUID companyId,
                                               SetOffLimitsRequest request, HttpServletRequest httpRequest) {
-        relationships.putOffLimits(userId, workspaceId, companyId, termOf(request), request.reason(), httpRequest);
-        // Agreed by hand from here on: no placement moves it or takes it back.
+        OffLimitsTerm term = termOf(workspaceId, request);
+        relationships.putOffLimits(userId, workspaceId, companyId, term, request.reason(), httpRequest);
+        // Agreed by hand from here on: no placement made before it adds to it.
         placements.findByWorkspaceIdAndCompanyIdAndSettingOffLimitsTrue(workspaceId, companyId)
                 .forEach(placement -> placement.setOffLimits(false));
         return directory.companyDetail(userId, workspaceId, companyId);
@@ -70,9 +70,9 @@ public class CompanyRecordService {
         return directory.companyDetail(userId, workspaceId, companyId);
     }
 
-    private OffLimitsTerm termOf(SetOffLimitsRequest request) {
+    private OffLimitsTerm termOf(UUID workspaceId, SetOffLimitsRequest request) {
         if (request.mode() == OffLimitsMode.UNTIL) {
-            if (request.until() == null || request.until().isBefore(today())) {
+            if (request.until() == null || request.until().isBefore(calendar.today(workspaceId))) {
                 throw ApiException.withField(ErrorCode.VALIDATION_FAILED, "until", "Choose a date that hasn't passed");
             }
             return OffLimitsTerm.until(request.until(), request.forWholeGroup());
@@ -81,15 +81,11 @@ public class CompanyRecordService {
                 : OffLimitsTerm.NONE;
     }
 
-    private void refuseFutureStart(LocalDate clientSince) {
-        // A day of grace: the caller's today may be ahead of UTC's.
-        if (clientSince != null && clientSince.isAfter(today().plusDays(1))) {
+    private void refuseFutureStart(UUID workspaceId, LocalDate clientSince) {
+        // A day of grace: the caller's today may be ahead of the workspace's.
+        if (clientSince != null && clientSince.isAfter(calendar.today(workspaceId).plusDays(1))) {
             throw ApiException.withField(ErrorCode.VALIDATION_FAILED, "clientSince",
                     "Choose a date that isn't in the future");
         }
-    }
-
-    private LocalDate today() {
-        return LocalDate.now(clock.withZone(ZoneOffset.UTC));
     }
 }

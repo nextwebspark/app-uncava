@@ -22,6 +22,8 @@ public class Placement extends BaseEntity {
 
     public static final int DEFAULT_GUARANTEE_MONTHS = 12;
 
+    private static final int OFF_LIMITS_MONTHS = 12;
+
     @Column(name = "workspace_id", nullable = false, updatable = false)
     private UUID workspaceId;
 
@@ -43,7 +45,7 @@ public class Placement extends BaseEntity {
     @Column(name = "guarantee_months", nullable = false)
     private short guaranteeMonths;
 
-    /** The company's off-limits date is this placement's: it moves with the start date, and goes if this does. */
+    /** Whether it makes the company off-limits through {@link #offLimitsUntil}; a term set by hand since ends that. */
     @Column(name = "sets_off_limits", nullable = false)
     private boolean settingOffLimits;
 
@@ -70,6 +72,10 @@ public class Placement extends BaseEntity {
 
     public void setOffLimits(boolean settingOffLimits) {
         this.settingOffLimits = settingOffLimits;
+    }
+
+    public LocalDate offLimitsUntil() {
+        return startDate.plusMonths(OFF_LIMITS_MONTHS);
     }
 
     public LocalDate guaranteeUntil() {

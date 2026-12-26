@@ -5,7 +5,6 @@ import app.lightmove.api.businessdevelopment.dto.AddCompanyPersonRequest;
 import app.lightmove.api.businessdevelopment.dto.CompanyPersonResponse;
 import app.lightmove.api.businessdevelopment.model.CompanyPerson;
 import app.lightmove.api.businessdevelopment.repository.CompanyPersonRepository;
-import app.lightmove.api.candidate.model.CompanyContact;
 import app.lightmove.api.candidate.model.NewCompanyContact;
 import app.lightmove.api.candidate.service.CompanyContactService;
 import app.lightmove.api.core.audit.constant.ProjectEventType;
@@ -15,7 +14,6 @@ import app.lightmove.api.core.error.model.ApiException;
 import app.lightmove.api.project.model.Client;
 import app.lightmove.api.project.service.ClientLookup;
 import jakarta.servlet.http.HttpServletRequest;
-import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,6 +26,7 @@ public class CompanyPeopleService {
 
     private final ClientLookup companies;
     private final CompanyPersonRepository companyPeople;
+    private final CompanyPersonFiling filing;
     private final CompanyContactService contacts;
     private final CompanyDirectoryService directory;
     private final AuditService audit;
@@ -40,11 +39,8 @@ public class CompanyPeopleService {
         if (request.existingPersonId() != null) {
             personId = contacts.requireFileable(workspaceId, request.existingPersonId());
         } else {
-            if (!request.isSomebodyElse()) {
-                refuseNamesakeAt(workspaceId, companyId, request.fullName());
-            }
-            personId = contacts.file(userId, workspaceId, new NewCompanyContact(request.fullName(), request.title(),
-                    company.getName(), request.email(), request.phone()), request.isSomebodyElse());
+            personId = filing.file(userId, workspaceId, companyId, new NewCompanyContact(request.fullName(),
+                    request.title(), company.getName(), request.email(), request.phone()), request.isSomebodyElse());
         }
         CompanyPerson listed = companyPeople.findByWorkspaceIdAndCompanyIdAndPersonId(workspaceId, companyId, personId)
                 .orElse(null);
@@ -67,18 +63,6 @@ public class CompanyPeopleService {
     public void remove(UUID userId, UUID workspaceId, UUID companyId, UUID personId, HttpServletRequest httpRequest) {
         companyPeople.delete(require(workspaceId, companyId, personId));
         record(ProjectEventType.COMPANY_PERSON_REMOVED, userId, workspaceId, companyId, personId, httpRequest);
-    }
-
-    /** The workspace's own duplicate question reads positions, and nobody here need be on one. */
-    private void refuseNamesakeAt(UUID workspaceId, UUID companyId, String fullName) {
-        List<UUID> here = companyPeople.findByWorkspaceIdAndCompanyId(workspaceId, companyId).stream()
-                .map(CompanyPerson::getPersonId).toList();
-        List<UUID> namesakes = contacts.contactsOf(workspaceId, here).stream()
-                .filter(person -> person.fullName().equalsIgnoreCase(fullName.trim()))
-                .map(CompanyContact::personId).toList();
-        if (!namesakes.isEmpty()) {
-            throw ApiException.withProperty(ErrorCode.CANDIDATE_POSSIBLE_DUPLICATE, "personIds", namesakes);
-        }
     }
 
     private CompanyPerson require(UUID workspaceId, UUID companyId, UUID personId) {

@@ -14,13 +14,11 @@ import app.lightmove.api.project.model.OffLimitsTerm;
 import app.lightmove.api.project.repository.ClientRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Clock;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.modulith.NamedInterface;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 /** The agency's side of a company record: where it stands, who owns it, its group and its off-limits term. */
@@ -74,7 +72,10 @@ public class CompanyRelationshipService {
         return client;
     }
 
-    /** {@code companyIds} become the whole of {@code clientId}'s group; a company left out of it leaves it. */
+    /**
+     * {@code companyIds} become the whole of {@code clientId}'s group; a company left out of it leaves it. An archived
+     * one, which nobody is offered, stays with the group and takes its new name.
+     */
     @Transactional
     public Client regroup(UUID userId, UUID workspaceId, UUID clientId, String groupName, List<UUID> companyIds,
                           HttpServletRequest httpRequest) {
@@ -82,34 +83,12 @@ public class CompanyRelationshipService {
         List<Client> members = companyIds.stream().distinct().map(id -> require(workspaceId, id)).toList();
         if (client.getGroupName() != null) {
             clients.findByWorkspaceIdAndGroupNameIgnoreCase(workspaceId, client.getGroupName())
-                    .forEach(member -> member.joinGroup(null));
+                    .forEach(member -> member.joinGroup(member.isArchived() ? groupName : null));
         }
         client.joinGroup(groupName);
         members.forEach(member -> member.joinGroup(groupName));
         recordUpdated(userId, client, "group", httpRequest);
         return client;
-    }
-
-    /**
-     * Off-limits through {@code until}, on a placement's account. A later date already agreed is never shortened, unless
-     * {@code replacing}, the date being that placement's own; false when the company's term was left as it was.
-     */
-    @Transactional(propagation = Propagation.MANDATORY)
-    public boolean extendOffLimits(UUID workspaceId, UUID clientId, LocalDate until, boolean replacing) {
-        Client client = require(workspaceId, clientId);
-        LocalDate agreed = client.getOffLimitsUntil();
-        if (!replacing && agreed != null && !agreed.isBefore(until)) {
-            return false;
-        }
-        client.putOffLimits(OffLimitsTerm.until(until, client.isOffLimitsCoversGroup()));
-        return true;
-    }
-
-    /** The placement that set the date never happened: the company is back to off-limits while a search is live. */
-    @Transactional(propagation = Propagation.MANDATORY)
-    public void withdrawOffLimitsDate(UUID workspaceId, UUID clientId) {
-        Client client = require(workspaceId, clientId);
-        client.putOffLimits(OffLimitsTerm.whileLive(client.isOffLimitsCoversGroup()));
     }
 
     private void stand(Client client, CompanyStanding standing) {

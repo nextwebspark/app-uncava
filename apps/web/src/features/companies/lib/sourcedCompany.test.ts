@@ -30,6 +30,13 @@ describe("a sourced company held off-limits", () => {
     expect(offLimitsHolding([meridian], { companyName: " meridian " })).toBe(meridian);
   });
 
+  it("is not matched by name when each is a different row of the database", () => {
+    const meridian = held({ apolloAccountId: "a1" });
+
+    expect(offLimitsHolding([meridian], { apolloAccountId: "a2", companyName: "Meridian" })).toBeUndefined();
+    expect(offLimitsHolding([meridian], { companyName: "Meridian" })).toBe(meridian);
+  });
+
   it("is not matched on what both lack", () => {
     expect(offLimitsHolding([held({})], { apolloAccountId: null, website: null, companyName: "Another" })).toBeUndefined();
   });

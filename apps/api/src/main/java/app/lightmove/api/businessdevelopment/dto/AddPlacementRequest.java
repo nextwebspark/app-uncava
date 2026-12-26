@@ -9,7 +9,10 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.UUID;
 
-/** An earlier placement: someone picked from the workspace's people ({@code personId}), or a name typed in. */
+/**
+ * An earlier placement: someone picked from the workspace's people ({@code personId}), or a name typed in.
+ * {@code addAsNewPerson} answers the possible-duplicate question with "that is somebody else".
+ */
 public record AddPlacementRequest(
         UUID personId,
 
@@ -29,8 +32,14 @@ public record AddPlacementRequest(
         Integer guaranteeMonths,
 
         /** Off-limits for sourcing for twelve months from the start date. */
-        Boolean setOffLimits
+        Boolean setOffLimits,
+
+        Boolean addAsNewPerson
 ) {
+
+    public boolean isSomebodyElse() {
+        return Boolean.TRUE.equals(addAsNewPerson);
+    }
 
     public PlacementTerms terms() {
         return new PlacementTerms(roleTitle, startDate, guaranteeMonths);

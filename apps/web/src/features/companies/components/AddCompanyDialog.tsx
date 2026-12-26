@@ -64,7 +64,8 @@ export function AddCompanyDialog({
   });
 
   const pick = (company: CompanySuggestion) => {
-    form.setValue("name", company.companyName);
+    // A pick draws none of these fields, so a bad website typed before it would refuse the form with nothing to see.
+    form.reset({ ...form.getValues(), name: company.companyName, website: "", industry: "", city: "", country: "" });
     setSource({ kind: "picked", company });
   };
   const typeIn = (name: string) => {
@@ -115,9 +116,15 @@ export function AddCompanyDialog({
             <PickedCompany company={source.company} onChange={searchAgain} />
           ) : (
             <>
-              <Field label="Company" error={form.formState.errors.name?.message} action={<SearchAgain onClick={searchAgain} />}>
-                <Input {...form.register("name")} invalid={!!form.formState.errors.name} />
-              </Field>
+              {/* Beside the field, not its `action`: a button inside the label is what a click on the label presses. */}
+              <div className="relative">
+                <Field label="Company" error={form.formState.errors.name?.message}>
+                  <Input {...form.register("name")} invalid={!!form.formState.errors.name} />
+                </Field>
+                <span className="absolute end-0 top-0">
+                  <SearchAgain onClick={searchAgain} />
+                </span>
+              </div>
               <OwnFactsFields form={form} />
               <IndustryAndCityFields form={form} />
             </>

@@ -1140,6 +1140,11 @@ of a company: `relationship` (`PROSPECT` / `ACTIVE_CLIENT` / `PAST_CLIENT`) and 
 reason). The backfill reads each record's positions: a live one, or one closed within a year, is an active client, off-limits
 while live. Two staff-only tenant tables, row-level security in the same file: `app_lm_company_person` (a `Person` and their
 part in what the company buys; `listed_by_placement_id` marks one a placement listed, who leaves with it) and
-`app_lm_placement` (role, start date, guarantee, whether the off-limits date is its own; unique per person and position,
-`person_id` null once the person is erased). An agency's candidates already at Placed get one, dated the day they were marked.
+`app_lm_placement` (role, start date, guarantee, and `sets_off_limits`: its year counts towards the company's off-limits
+date, which is worked out on read and never copied to the company; unique per person and position, `person_id` null once
+the person is erased). An agency's candidates already at Placed get one, dated the day they were marked.
 `app_lm_person.source` gains `COMPANY_CONTACT`.
+
+V294 dates V293's backfilled active clients from their record rather than from the deploy: the nightly sweep counts a
+year from the later of `relationship_set_at` and the last live search, so every one of them would otherwise have stayed
+active for a year after release, however long ago its last search closed.

@@ -268,6 +268,7 @@ export function CompaniesPage() {
       <CompanyDialogs
         target={dialog}
         companies={companies}
+        people={contacts.data}
         onClose={() => setDialog(null)}
         onArchived={() => setDialog(null)}
       />

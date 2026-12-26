@@ -130,10 +130,14 @@ public class PersonPoolQuery {
             CASE p.seniority_level WHEN 'BOARD' THEN 0 WHEN 'C_SUITE' THEN 1 WHEN 'N_MINUS_1' THEN 2
                                    WHEN 'N_MINUS_2' THEN 3 WHEN 'N_MINUS_3' THEN 4 END""";
 
-    /** Someone added on a company's page is that company's contact, and no candidate until a position maps them. */
+    /**
+     * Someone added on a company's page is that company's contact, and no candidate until a position maps them. Taken
+     * off every company they are listed here, or no screen would show a person the workspace still holds.
+     */
     private static final String IS_CANDIDATE = """
             (%1$s.source <> 'COMPANY_CONTACT'
-             OR EXISTS (SELECT 1 FROM app_lm_project_candidate m WHERE m.person_id = %1$s.id))""";
+             OR EXISTS (SELECT 1 FROM app_lm_project_candidate m WHERE m.person_id = %1$s.id)
+             OR NOT EXISTS (SELECT 1 FROM app_lm_company_person k WHERE k.person_id = %1$s.id))""";
 
     private final NamedParameterJdbcTemplate jdbc;
 

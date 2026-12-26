@@ -2,6 +2,8 @@ package app.lightmove.api.businessdevelopment.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import app.lightmove.api.businessdevelopment.model.Placement;
+import app.lightmove.api.businessdevelopment.model.PlacementTerms;
 import app.lightmove.api.businessdevelopment.model.RunningOffLimits;
 import app.lightmove.api.project.model.Client;
 import app.lightmove.api.project.model.OffLimitsTerm;
@@ -77,10 +79,35 @@ class OffLimitsReaderTest {
         assertThat(running(List.of(holding, water), holding)).containsOnlyKeys(holding.getId());
     }
 
+    @Test
+    @DisplayName("a placement keeps its company off-limits for a year, unless a later date was agreed by hand")
+    void aPlacementsYearCounts() {
+        Client placedAt = company("Placed at", null, OffLimitsTerm.NONE);
+        Client agreedLonger = company("Agreed longer", null, OffLimitsTerm.until(TODAY.plusMonths(20), false));
+        Client longAgo = company("Long ago", null, OffLimitsTerm.whileLive(false));
+        Placement latest = startedOn(placedAt, TODAY.minusMonths(1));
+        List<Placement> setting = List.of(startedOn(placedAt, TODAY.minusMonths(6)), latest,
+                startedOn(agreedLonger, TODAY), startedOn(longAgo, TODAY.minusMonths(13)));
+
+        Map<UUID, RunningOffLimits> running = reader.running(List.of(placedAt, agreedLonger, longAgo), setting, Set.of(),
+                TODAY);
+
+        assertThat(running).containsOnlyKeys(placedAt.getId(), agreedLonger.getId());
+        assertThat(running.get(placedAt.getId()).until()).isEqualTo(TODAY.plusMonths(11));
+        assertThat(reader.placementSetting(placedAt, setting.subList(0, 2), TODAY)).contains(latest);
+        assertThat(running.get(agreedLonger.getId()).until()).isEqualTo(TODAY.plusMonths(20));
+        assertThat(reader.termOf(longAgo, setting.subList(3, 4), TODAY)).isEqualTo(OffLimitsTerm.whileLive(false));
+    }
+
     private Map<UUID, RunningOffLimits> running(List<Client> companies, Client... withLivePosition) {
         Set<UUID> live = Arrays.stream(withLivePosition).map(Client::getId)
                 .collect(Collectors.toSet());
-        return reader.running(companies, live, TODAY);
+        return reader.running(companies, List.of(), live, TODAY);
+    }
+
+    private static Placement startedOn(Client company, LocalDate start) {
+        return Placement.of(company.getWorkspaceId(), company.getId(), UUID.randomUUID(), null,
+                new PlacementTerms("Group CFO", start, 12), UUID.randomUUID());
     }
 
     private static Client company(String name, String groupName, OffLimitsTerm term) {

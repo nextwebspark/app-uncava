@@ -9,7 +9,6 @@ import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -126,8 +125,19 @@ class CompaniesFlowIntegrationTest extends CompaniesFlowSupport {
                 .asText()).isEqualTo("CHAMPION");
         assertThat(remove(admin, personUrl).getResponse().getStatus()).isEqualTo(204);
         assertThat(ok(admin, "/api/v1/business-development/people").size()).isZero();
-        assertThat(read(admin, "/api/v1/candidates/" + omar.get("personId").asText()).getResponse().getStatus())
-                .isEqualTo(200);
+        assertThat(ok(admin, "/api/v1/candidates").at("/people/0/personId").asText())
+                .as("listed at no company, they are found among the candidates").isEqualTo(omar.get("personId").asText());
+        assertThat(ok(admin, "/api/v1/candidates/count").get("count").asInt()).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("an archived company still says who the team knew there")
+    void anArchivedCompanyKeepsItsPeople() throws Exception {
+        String id = company("Northgate");
+        person(id, "Omar Haddad", "DECISION_MAKER");
+        archiveCompany(id, "Northgate");
+
+        assertThat(ok(admin, "/api/v1/business-development/people").at("/0/companyId").asText()).isEqualTo(id);
     }
 
     @Test
@@ -231,6 +241,21 @@ class CompaniesFlowIntegrationTest extends CompaniesFlowSupport {
     }
 
     @Test
+    @DisplayName("an archived company stays in its group when the group is saved, and takes its new name")
+    void anArchivedCompanyStaysInItsGroup() throws Exception {
+        String holding = company("Meridian Holding");
+        String utilities = company("Meridian Utilities", ",\"groupName\":\"Meridian\"");
+        write(admin, "PUT", COMPANIES + "/" + holding + "/group", """
+                {"groupName":"Meridian","companyIds":["%s"]}""".formatted(utilities));
+        archiveCompany(utilities, "Meridian Utilities");
+
+        write(admin, "PUT", COMPANIES + "/" + holding + "/group", """
+                {"groupName":"Meridian Group","companyIds":[]}""");
+
+        assertThat(row(utilities).get("groupName").asText()).isEqualTo("Meridian Group");
+    }
+
+    @Test
     @DisplayName("an off-limits date must be given and must not have passed")
     void refusesAPassedDate() throws Exception {
         String id = company("Northgate");
@@ -257,7 +282,7 @@ class CompaniesFlowIntegrationTest extends CompaniesFlowSupport {
     }
 
     @Test
-    @DisplayName("a year without a live search makes an active client a past one, and a status set by hand since stands")
+    @DisplayName("a year without a live search makes an active client a past one")
     void quietClientsBecomePast() throws Exception {
         String id = company("Northgate");
         String position = positionAt(id, "CFO");
@@ -273,6 +298,24 @@ class CompaniesFlowIntegrationTest extends CompaniesFlowSupport {
     }
 
     @Test
+    @DisplayName("a company marked an active client by hand stays one for a year, however old its last search")
+    void aStatusSetByHandStands() throws Exception {
+        String id = company("Northgate");
+        String position = positionAt(id, "CFO");
+        db.update("UPDATE app_lm_project SET archived_at = now() - interval '3 years', archived_by = created_by "
+                + "WHERE id = ?::uuid", position);
+        for (String status : new String[] {"PAST_CLIENT", "ACTIVE_CLIENT"}) {
+            write(admin, "PUT", COMPANIES + "/" + id, """
+                    {"name":"Northgate","relationship":"%s"}""".formatted(status));
+        }
+
+        sweep.retireAt(Instant.now().plus(Duration.ofDays(300)));
+        assertThat(row(id).get("relationship").asText()).isEqualTo("ACTIVE_CLIENT");
+        sweep.retireAt(Instant.now().plus(Duration.ofDays(400)));
+        assertThat(row(id).get("relationship").asText()).isEqualTo("PAST_CLIENT");
+    }
+
+    @Test
     @DisplayName("a colleague who leaves the firm owns no company any more")
     void aLeaverOwnsNothing() throws Exception {
         String sara = member("sara");
@@ -283,9 +326,5 @@ class CompaniesFlowIntegrationTest extends CompaniesFlowSupport {
         assertThat(remove(admin, "/api/v1/members/" + memberIdOf(admin, "sara@" + domain)).getResponse().getStatus())
                 .isLessThan(300);
         assertThat(row(id).get("owner").isNull()).isTrue();
-    }
-
-    private static LocalDate today() {
-        return LocalDate.now(ZoneOffset.UTC);
     }
 }

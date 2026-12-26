@@ -6,9 +6,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import app.lightmove.api.candidate.PipelineFlowSupport;
+import app.lightmove.api.core.time.model.DateTimePreferences;
 import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.JsonNode;
 
@@ -16,6 +18,11 @@ import tools.jackson.databind.JsonNode;
 abstract class CompaniesFlowSupport extends PipelineFlowSupport {
 
     static final String COMPANIES = "/api/v1/business-development/companies";
+
+    /** Its own day, which is a day ahead of UTC's for four hours of every evening there. */
+    static LocalDate today() {
+        return LocalDate.now(DateTimePreferences.STANDARD.zone());
+    }
 
     void agency(String name) throws Exception {
         String address = "alok@" + domain;
@@ -46,6 +53,12 @@ abstract class CompaniesFlowSupport extends PipelineFlowSupport {
                 .formatted(fullName, decisionRole));
         assertThat(added.getResponse().getStatus()).as(added.getResponse().getContentAsString()).isEqualTo(201);
         return body(added).get("personId").asText();
+    }
+
+    void archiveCompany(String companyId, String name) throws Exception {
+        MvcResult archived = write(admin, "POST", "/api/v1/clients/" + companyId + "/archive", """
+                {"confirmName":"%s"}""".formatted(name));
+        assertThat(archived.getResponse().getStatus()).as(archived.getResponse().getContentAsString()).isEqualTo(200);
     }
 
     MvcResult read(String token, String url) throws Exception {

@@ -54,7 +54,8 @@ export function CompanyPositionsTab({
                 key={placement.id}
                 companyId={company.id}
                 placement={placement}
-                readOnly={archived}
+                // Its title is withheld from whoever is not on its position, and so is changing it.
+                readOnly={archived || placement.roleTitle === null}
                 onEdit={() => actions.onDialog("placement", placement)}
               />
             ))}

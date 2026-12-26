@@ -4,14 +4,13 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { Field, FormError, Input, Modal, useToast } from "../../../components/ui";
-import { ApiRequestError } from "../../../lib/apiClient";
 import { isValidEmail } from "../../../lib/email";
-import { codeOf } from "../../../lib/errorCodes";
 import { fieldErrorsFrom } from "../../../lib/formErrors";
 import { PossibleDuplicateDialog } from "../../candidates/components/PossibleDuplicateDialog";
 import * as directoryApi from "../api/companyDirectoryApi";
 import type { AddCompanyPersonPayload, CompanyRow } from "../api/types";
 import { DECISION_ROLES } from "../lib/companyLabels";
+import { namesakesIn } from "../lib/namesakes";
 import { companyDirectoryWording } from "../wording";
 import { ChoiceChips, DialogActions, DialogNote, FIELD_PAIR } from "./DialogParts";
 
@@ -68,14 +67,9 @@ export function AddPersonDialog({
       onAdded?.();
     },
     onError: (error, payload) => {
-      if (codeOf(error) === "CANDIDATE_POSSIBLE_DUPLICATE" && error instanceof ApiRequestError) {
-        const personIds = error.problem.personIds ?? [];
-        if (personIds.length > 0) {
-          setNamesakes({ payload, personIds });
-          return;
-        }
-      }
-      setNamesakes(null);
+      const personIds = namesakesIn(error);
+      setNamesakes(personIds.length > 0 ? { payload, personIds } : null);
+      if (personIds.length > 0) return;
       const { fields, formMessage } = fieldErrorsFrom(error, FIELD_NAMES);
       for (const [name, message] of Object.entries(fields)) form.setError(name as keyof PersonFormValues, { message });
       setRefusal(formMessage);

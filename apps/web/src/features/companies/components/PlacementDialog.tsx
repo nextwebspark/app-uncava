@@ -6,8 +6,10 @@ import { z } from "zod";
 import { ConsentCheckbox, Field, FormError, Input, Modal, useToast } from "../../../components/ui";
 import { DateInput } from "../../../components/ui/DateInput";
 import { fieldErrorsFrom } from "../../../lib/formErrors";
+import { PossibleDuplicateDialog } from "../../candidates/components/PossibleDuplicateDialog";
 import * as directoryApi from "../api/companyDirectoryApi";
-import type { CompanyRow, Placement } from "../api/types";
+import type { AddPlacementPayload, CompanyPerson, CompanyRow, Placement } from "../api/types";
+import { namesakesIn } from "../lib/namesakes";
 import { companyDirectoryWording } from "../wording";
 import { DialogActions, DialogNote, FIELD_PAIR } from "./DialogParts";
 import { PlacedPersonField, type PlacedPerson } from "./PlacedPersonField";
@@ -27,6 +29,7 @@ const placementSchema = z.object({
 });
 
 type PlacementFormValues = z.infer<typeof placementSchema>;
+type WhoWasPlaced = Pick<AddPlacementPayload, "personId" | "personName" | "addAsNewPerson">;
 
 const FIELD_NAMES: Record<string, keyof PlacementFormValues | "person"> = {
   roleTitle: "roleTitle",
@@ -39,10 +42,12 @@ const FIELD_NAMES: Record<string, keyof PlacementFormValues | "person"> = {
 /** An earlier placement written down, or one already held corrected: who was placed never changes, only the terms. */
 export function PlacementDialog({
   company,
+  people,
   placement,
   onClose,
 }: {
   company: Pick<CompanyRow, "id" | "name">;
+  people: readonly CompanyPerson[];
   placement: Placement | null;
   onClose: () => void;
 }) {
@@ -62,23 +67,24 @@ export function PlacementDialog({
   });
   const { errors } = form.formState;
 
+  const [namesakes, setNamesakes] = useState<{ values: PlacementFormValues; personIds: string[] } | null>(null);
   const saving = useMutation({
-    mutationFn: ({ setOffLimits, ...values }: PlacementFormValues) => {
-      const terms = { ...values, guaranteeMonths: Number(values.guaranteeMonths) };
+    mutationFn: ({ values, who }: { values: PlacementFormValues; who: WhoWasPlaced }) => {
+      const { setOffLimits, ...own } = values;
+      const terms = { ...own, guaranteeMonths: Number(own.guaranteeMonths) };
       return placement
         ? directoryApi.editPlacement(company.id, placement.id, terms)
-        : directoryApi.addPlacement(company.id, {
-            ...terms,
-            ...(person.personId ? { personId: person.personId } : { personName: person.name.trim() }),
-            setOffLimits,
-          });
+        : directoryApi.addPlacement(company.id, { ...terms, ...who, setOffLimits });
     },
     onSuccess: () => {
       directoryApi.refreshCompanies(queryClient);
       toast.success(companyDirectoryWording.text("addPlacement.savedToast"));
       onClose();
     },
-    onError: (error) => {
+    onError: (error, { values }) => {
+      const personIds = namesakesIn(error);
+      setNamesakes(personIds.length > 0 ? { values, personIds } : null);
+      if (personIds.length > 0) return;
       const { fields, formMessage } = fieldErrorsFrom(error, FIELD_NAMES);
       const { person: refusedPerson, ...own } = fields;
       setPersonError(refusedPerson);
@@ -91,9 +97,27 @@ export function PlacementDialog({
     setPersonError(unnamed ? companyDirectoryWording.text("addPlacement.choosePerson") : undefined);
     setRefusal(null);
     void form.handleSubmit((values) => {
-      if (!unnamed) saving.mutate(values);
+      if (!unnamed) {
+        saving.mutate({ values, who: person.personId ? { personId: person.personId } : { personName: person.name.trim() } });
+      }
     })();
   };
+
+  if (namesakes) {
+    const { values, personIds } = namesakes;
+    const personName = person.name.trim();
+    return (
+      <PossibleDuplicateDialog
+        fullName={personName}
+        employerName={company.name}
+        personIds={personIds}
+        isSaving={saving.isPending}
+        onUseExisting={(personId) => saving.mutate({ values, who: { personId } })}
+        onAddAsNew={() => saving.mutate({ values, who: { personName, addAsNewPerson: true } })}
+        onClose={() => setNamesakes(null)}
+      />
+    );
+  }
 
   return (
     <Modal
@@ -113,7 +137,7 @@ export function PlacementDialog({
             <Input value={placement.personName ?? companyDirectoryWording.text("addPlacement.personNoLongerHere")} disabled readOnly />
           </Field>
         ) : (
-          <PlacedPersonField value={person} error={personError} onChange={setPerson} />
+          <PlacedPersonField value={person} people={people} error={personError} onChange={setPerson} />
         )}
         <Field label="Role" error={errors.roleTitle?.message}>
           <Input {...form.register("roleTitle")} invalid={!!errors.roleTitle} placeholder="For example Group CFO" />

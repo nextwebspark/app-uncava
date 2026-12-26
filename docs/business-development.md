@@ -27,8 +27,10 @@ workspaces keep `/clients` as it was.
   attention, Gone quiet (90 days since anyone called, met or wrote; never contacted is not quiet) and Off-limits ending
   soon (within 90 days).
 - **People** are the workspace's own `Person` rows with a part in the decision (`app_lm_company_person`): decision-maker,
-  champion, influencer or other. Someone already in the pool is offered before a second record is made. They are not
-  mapped to any position, are found on Candidates with the source "Company contact", and are in a subject-access export.
+  champion, influencer or other. A name already known there asks "same person?" before a second record is made, for a
+  person and for a placement alike (`CompanyPersonFiling`). They are mapped to no position, so Candidates lists them only
+  once they are on one, or are listed at no company any more (source "Company contact"). They are in a subject-access
+  export. An archived company keeps its people; the grid draws them with their company.
 - **Contact is read, never kept**: last contact, meetings in twelve months, who knows them and the Activity tab are the
   same calls, meetings, emails and messages the people's own records hold (`CompanyContactQuery`).
 
@@ -38,13 +40,20 @@ It covers **sourcing only**: a firm may always pitch to a company it cannot recr
 with "You can pitch for work here".
 
 - A term is *while a search is live*, *until a date*, or none, with a reason, for the company or its whole group.
-  `OffLimitsReader` answers what holds today; a group's term reaches every company in it.
-- A **placement** (`app_lm_placement`) may set it for twelve months from its start date, and then moves and clears the
-  date with it. Marking a candidate Placed files the placement itself (`PlacementFollower`), and moving them off Placed
-  removes it, handing the term back to the position's placement before it if that year still runs; an earlier one is typed
-  in on the Positions tab.
+  `OffLimitsReader` answers what holds today, by the workspace's own calendar (`WorkspaceCalendar`); a group's term
+  reaches every company in it.
+- A **placement** (`app_lm_placement`) may set twelve months from its start date (`sets_off_limits`). That year is read
+  off the placement every time and never written on the company, so the later of it and the term agreed by hand holds, and
+  editing or removing the placement leaves the agreed term as it was. Setting a term by hand ends what earlier placements
+  set.
+- Marking a candidate Placed files the placement itself (`PlacementFollower`); moving them off Placed, or off the
+  position, takes it back. An earlier one is typed in on the Positions tab, which is also how an agency that was an
+  in-house team adds the placements made before it switched: changing a workspace's kind files nothing.
+- A placement made on a position is changed or removed only by somebody who works that position; anyone else sees it
+  without its title.
 - **It is a warning, never a block.** `SourcingFlag` draws it in Strategy's results, a position's companies and Find
-  executives, matching on the company database id, then the website, then the name. A client seat is not told of it.
+  executives, matching on the company database id, and by website then name only where either side has none. A client seat
+  is not told of it.
 
 ### Groups
 

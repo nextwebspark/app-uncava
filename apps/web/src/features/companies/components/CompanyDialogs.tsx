@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Modal } from "../../../components/ui";
 import { messageFor } from "../../../lib/errorCodes";
 import * as directoryApi from "../api/companyDirectoryApi";
-import type { CompanyRow } from "../api/types";
+import type { CompanyPerson, CompanyRow } from "../api/types";
 import type { CompanyDialogTarget } from "../lib/companyDialog";
 import { AddPersonDialog } from "./AddPersonDialog";
 import { EditCompanyDialog } from "./EditCompanyDialog";
@@ -13,11 +13,13 @@ import { PlacementDialog } from "./PlacementDialog";
 export function CompanyDialogs({
   target,
   companies,
+  people,
   onClose,
   onArchived,
 }: {
   target: CompanyDialogTarget | null;
   companies: readonly CompanyRow[];
+  people: readonly CompanyPerson[];
   onClose: () => void;
   onArchived: () => void;
 }) {
@@ -33,7 +35,14 @@ export function CompanyDialogs({
     case "group":
       return <LinkGroupDialog company={company} companies={companies} onClose={onClose} />;
     case "placement":
-      return <PlacementDialog company={company} placement={target.placement ?? null} onClose={onClose} />;
+      return (
+        <PlacementDialog
+          company={company}
+          people={people.filter((person) => person.companyId === company.id)}
+          placement={target.placement ?? null}
+          onClose={onClose}
+        />
+      );
   }
 }
 

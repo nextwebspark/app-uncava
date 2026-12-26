@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -36,6 +36,12 @@ vi.mock("../../strategy/api/companiesApi", async (importOriginal) => ({
 vi.mock("../../workspace/api/workspaceApi", async (importOriginal) => ({
   ...(await importOriginal<typeof workspaceApi>()),
   members: vi.fn(),
+}));
+
+vi.mock("../../notes/components/NoteEditor", () => ({
+  NoteEditor: ({ value, onChange, ariaLabel }: { value: string; onChange: (body: string) => void; ariaLabel: string }) => (
+    <textarea aria-label={ariaLabel} value={value} onChange={(event) => onChange(event.target.value)} />
+  ),
 }));
 
 const gulf = companyRow();
@@ -162,6 +168,93 @@ describe("CompaniesPage", () => {
       ),
     );
     await waitFor(() => expect(screen.getByTestId("address")).toHaveTextContent("company=c9"));
+  });
+
+  it("adds a company picked after a website nobody can now see was typed wrong", async () => {
+    vi.mocked(companiesApi.searchCompanies).mockResolvedValue({
+      companies: [
+        {
+          apolloAccountId: "a7",
+          companyName: "Northwind Trading",
+          industry: "Retail",
+          companyCity: "Dubai",
+          companyCountry: "United Arab Emirates",
+          numEmployees: 900,
+          logoUrl: null,
+          website: null,
+        },
+      ],
+    });
+    vi.mocked(directoryApi.addCompany).mockResolvedValue(companyDetail(companyRow({ id: "c9", name: "Northwind Trading" })));
+    const user = userEvent.setup();
+    open();
+    await grid();
+
+    await user.click(screen.getByRole("button", { name: "Add company" }));
+    await user.type(await screen.findByPlaceholderText("Search by name or website"), "Northwind");
+    await user.click(await screen.findByRole("button", { name: "Add “Northwind” by hand" }));
+    await user.click(within(screen.getByRole("dialog")).getByText("Company"));
+    expect(screen.getByRole("textbox", { name: "Company" })).toHaveValue("Northwind");
+    await user.type(screen.getByLabelText(/^Website/), "not a website");
+    await user.click(screen.getByRole("button", { name: "Search instead" }));
+    await user.click(await screen.findByRole("button", { name: /^Northwind Trading/ }));
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Add company" }));
+
+    await waitFor(() =>
+      expect(directoryApi.addCompany).toHaveBeenCalledWith(expect.objectContaining({ apolloAccountId: "a7" })),
+    );
+  });
+
+  it("keeps a half-written note through another tab and a person opened over the company", async () => {
+    const user = userEvent.setup();
+    open("/companies?company=c1&tab=notes");
+
+    await user.type(await screen.findByRole("textbox", { name: "Company notes" }), "Prefers a call");
+    await user.click(screen.getByRole("tab", { name: /People/ }));
+    await user.click(await screen.findByRole("button", { name: /Omar Rahman.*Group CEO/ }));
+    await waitFor(() => expect(screen.getByTestId("address")).toHaveTextContent("person=p1"));
+    await user.keyboard("{Escape}");
+    await user.click(await screen.findByRole("tab", { name: "Notes" }));
+
+    expect(await screen.findByRole("textbox", { name: "Company notes" })).toHaveValue("Prefers a call");
+  });
+
+  it("says who was known at an archived company, only once it is opened", async () => {
+    const closed = companyRow({ id: "c3", name: "Old Harbour", archivedAt: "2026-01-02T00:00:00Z" });
+    vi.mocked(directoryApi.companies).mockResolvedValue([gulf, closed]);
+    vi.mocked(directoryApi.companyPeople).mockResolvedValue([
+      companyPerson({ companyId: "c3", personId: "p3", fullName: "Huda Saleh" }),
+    ]);
+    vi.mocked(directoryApi.companyDetail).mockResolvedValue(companyDetail(closed));
+    open("/companies?show=people");
+    expect(await screen.findByText("Nobody mapped here yet")).toBeInTheDocument();
+    cleanup();
+
+    open("/companies?company=c3&tab=people");
+    expect(await screen.findByRole("button", { name: /Huda Saleh/ })).toBeInTheDocument();
+  });
+
+  it("offers to change a placement only to somebody who may see its title", async () => {
+    const placement = {
+      id: "pl1",
+      personId: "p1",
+      personName: "Omar Rahman",
+      roleTitle: null,
+      startDate: "2026-03-01",
+      guaranteeMonths: 12,
+      guaranteeUntil: "2027-03-01",
+      projectId: "pr1",
+    };
+    vi.mocked(directoryApi.companyDetail).mockResolvedValue(
+      companyDetail(gulf, {
+        placements: [placement, { ...placement, id: "pl2", personName: "Huda Saleh", roleTitle: "Group COO" }],
+      }),
+    );
+    open("/companies?company=c1&tab=positions");
+
+    expect(await screen.findByRole("button", { name: "Huda Saleh placement options" })).toBeInTheDocument();
+    expect(screen.getByText("Omar Rahman")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Omar Rahman placement options" })).not.toBeInTheDocument();
   });
 
   it("opens a company in its drawer from the address", async () => {
