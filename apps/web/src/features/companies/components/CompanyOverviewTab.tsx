@@ -13,17 +13,20 @@ import {
   type CompanyFacts,
 } from "../../triage/components/CompanyFactsSections";
 import type { CompanyColleague, CompanyDetail, CompanyRow } from "../api/types";
+import type { CompanySection } from "../lib/companyForm";
 import { groupOf } from "../lib/companyGroups";
 import { contactDate } from "../lib/companyLabels";
 import { offLimitsSentence } from "../lib/offLimitsSentence";
 import { companyDirectoryWording } from "../wording";
 import type { CompanyDrawerActions } from "./CompanyDrawer";
+import { CompanySectionEditor } from "./CompanySectionEditor";
 
 export function CompanyOverviewTab({
   detail,
   client,
   facts,
   companies,
+  editing,
   actions,
 }: {
   detail: CompanyDetail;
@@ -31,13 +34,25 @@ export function CompanyOverviewTab({
   /** The company database's row; null for a company typed in by hand, or one the database has since dropped. */
   facts: CompanyFacts | null;
   companies: readonly CompanyRow[];
+  editing: CompanySection | null;
   actions: CompanyDrawerActions;
 }) {
   const { company, offLimitsTerm, colleagues } = detail;
   const archived = company.archivedAt !== null;
+  const isClient = company.relationship !== "PROSPECT";
   return (
     <>
       <ClientArchivedNotice client={client} className="mt-4" />
+      {editing === "details" && (
+        <DrawerSection title="Details">
+          <CompanySectionEditor
+            section="details"
+            company={company}
+            companies={companies}
+            onDone={actions.onEditDone}
+          />
+        </DrawerSection>
+      )}
       {facts ? (
         <CompanyAboutSection company={facts} />
       ) : (
@@ -50,7 +65,11 @@ export function CompanyOverviewTab({
 
       <DrawerSection
         title="Off-limits"
-        action={!archived && <SectionAction label="Edit" onClick={() => actions.onDialog("off-limits")} />}
+        action={
+          !archived && (
+            <SectionAction label="Edit" aria-label="Edit off-limits" onClick={() => actions.onDialog("off-limits")} />
+          )
+        }
       >
         <div className="flex items-start gap-2.5 rounded-u-control bg-u-raised px-3.5 py-2.5 text-note text-u-text">
           <Icon d={ICONS.shield} size={14} className="mt-0.5 flex-none text-u-text2" />
@@ -66,7 +85,28 @@ export function CompanyOverviewTab({
       <WhoKnowsThem company={company} colleagues={colleagues} />
       {facts && <CompanyScaleSection company={facts} />}
 
-      <DrawerSection title="Relationship">
+      <DrawerSection
+        title="Relationship"
+        action={
+          !archived &&
+          isClient &&
+          editing === null && (
+            <SectionAction
+              label="Edit"
+              aria-label="Edit client since"
+              onClick={() => actions.onEdit("relationship")}
+            />
+          )
+        }
+      >
+        {isClient && editing === "relationship" && (
+          <CompanySectionEditor
+            section="relationship"
+            company={company}
+            companies={companies}
+            onDone={actions.onEditDone}
+          />
+        )}
         <DetailGrid>
           <DetailTile label="Owner" value={company.owner?.name ?? null} emptyLabel="Nobody" />
           <DetailTile
@@ -179,9 +219,18 @@ function Dot({ className }: { className: string }) {
   return <span aria-hidden="true" className={cn("size-1.5 flex-none rounded-full", className)} />;
 }
 
-export function SectionAction({ label, onClick }: { label: string; onClick: () => void }) {
+export function SectionAction({
+  label,
+  onClick,
+  "aria-label": ariaLabel,
+}: {
+  label: string;
+  onClick: () => void;
+  /** Says what it edits, where the label is only "Edit" and the heading beside it says the rest. */
+  "aria-label"?: string;
+}) {
   return (
-    <button type="button" onClick={onClick} className="text-note font-medium text-u-accent hover:underline">
+    <button type="button" aria-label={ariaLabel} onClick={onClick} className="text-note font-medium text-u-accent hover:underline">
       {label}
     </button>
   );

@@ -40,11 +40,12 @@ export const companyDirectoryWording = defineWording(
       text: "Choose a company, or add it by hand.",
     },
     "addCompany.addedToast": { kind: "toast", area: "Add company", text: "{name} added" },
-    "editCompany.statusChangesByItself": {
+    "status.changesByItself": {
       kind: "help",
-      area: "Edit company",
-      text: "Status changes by itself: a live search makes a company an active client, and 12 months without one makes it a past client. What you choose here holds until then.",
+      area: "Status",
+      text: "It also changes by itself: a live search makes an active client, 12 months without one a past client.",
     },
+    "status.changedToast": { kind: "toast", area: "Status", text: "{name} is now {status}" },
     "editCompany.savedToast": { kind: "toast", area: "Edit company", text: "{name} saved" },
     "offLimits.whileLive": {
       kind: "help",

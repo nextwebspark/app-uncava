@@ -316,6 +316,56 @@ class CompaniesFlowIntegrationTest extends CompaniesFlowSupport {
     }
 
     @Test
+    @DisplayName("a status changed on its own keeps every other fact, and Undo brings back a client-since date")
+    void changesTheStatusAlone() throws Exception {
+        String id = company("Northgate", ",\"city\":\"Dubai\",\"groupName\":\"North Group\"");
+        write(admin, "PUT", COMPANIES + "/" + id + "/status", """
+                {"relationship":"ACTIVE_CLIENT","clientSince":"2024-05-01"}""");
+
+        JsonNode past = body(write(admin, "PUT", COMPANIES + "/" + id + "/status", """
+                {"relationship":"PAST_CLIENT"}""")).get("company");
+        assertThat(past.get("relationship").asText()).isEqualTo("PAST_CLIENT");
+        assertThat(past.get("clientSince").asText()).isEqualTo("2024-05-01");
+        assertThat(past.get("city").asText()).isEqualTo("Dubai");
+        assertThat(past.get("groupName").asText()).isEqualTo("North Group");
+
+        write(admin, "PUT", COMPANIES + "/" + id + "/status", """
+                {"relationship":"PROSPECT"}""");
+        assertThat(row(id).get("clientSince").isNull()).as("a prospect has never been a client").isTrue();
+        write(admin, "PUT", COMPANIES + "/" + id + "/status", """
+                {"relationship":"PAST_CLIENT","clientSince":"2024-05-01"}""");
+        assertThat(row(id).get("clientSince").asText()).isEqualTo("2024-05-01");
+
+        assertThat(codeOf(write(admin, "PUT", COMPANIES + "/" + id + "/status", """
+                {"relationship":"ACTIVE_CLIENT","clientSince":"%s"}""".formatted(today().plusDays(3)))))
+                .isEqualTo("VALIDATION_FAILED");
+        assertThat(body(write(admin, "PUT", COMPANIES + "/" + id + "/status", "{}"))
+                .at("/fieldErrors/relationship").asText()).isEqualTo("Choose a status");
+        assertThat(codeOf(write(admin, "PUT", COMPANIES + "/00000000-0000-0000-0000-000000000001/status", """
+                {"relationship":"PROSPECT"}"""))).isEqualTo("NOT_FOUND");
+    }
+
+    @Test
+    @DisplayName("an owner is set and cleared on its own, and is always somebody on the team")
+    void setsTheOwnerAlone() throws Exception {
+        String saraId = ok(member("sara"), "/api/v1/auth/me").get("id").asText();
+        String id = company("Northgate", ",\"city\":\"Dubai\"");
+        String owner = COMPANIES + "/" + id + "/owner";
+
+        JsonNode owned = body(write(admin, "PUT", owner, "{\"ownerUserId\":\"" + saraId + "\"}")).get("company");
+        assertThat(owned.at("/owner/name").asText()).isEqualTo("sara");
+        assertThat(owned.get("city").asText()).isEqualTo("Dubai");
+
+        JsonNode stranger = body(write(admin, "PUT", owner,
+                "{\"ownerUserId\":\"00000000-0000-0000-0000-000000000001\"}"));
+        assertThat(stranger.at("/fieldErrors/ownerUserId").asText()).isNotEmpty();
+        assertThat(row(id).at("/owner/name").asText()).isEqualTo("sara");
+
+        write(admin, "PUT", owner, "{\"ownerUserId\":null}");
+        assertThat(row(id).get("owner").isNull()).isTrue();
+    }
+
+    @Test
     @DisplayName("a colleague who leaves the firm owns no company any more")
     void aLeaverOwnsNothing() throws Exception {
         String sara = member("sara");

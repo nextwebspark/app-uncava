@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,6 +8,8 @@ import { companyDetail, companyPerson, companyRow } from "../../../test/fixtures
 import * as clientsApi from "../../clients/api/clientsApi";
 import * as companiesApi from "../../strategy/api/companiesApi";
 import * as workspaceApi from "../../workspace/api/workspaceApi";
+import type { Member } from "../../workspace/api/types";
+import { pickStatus } from "../../../test/pickStatus";
 import * as directoryApi from "../api/companyDirectoryApi";
 import { CompaniesPage } from "./CompaniesPage";
 
@@ -23,6 +25,9 @@ vi.mock("../api/companyDirectoryApi", async (importOriginal) => ({
   companyDetail: vi.fn(),
   companyActivity: vi.fn(),
   addCompany: vi.fn(),
+  editCompany: vi.fn(),
+  changeCompanyStatus: vi.fn(),
+  setCompanyOwner: vi.fn(),
 }));
 vi.mock("../../clients/api/clientsApi", async (importOriginal) => ({
   ...(await importOriginal<typeof clientsApi>()),
@@ -80,6 +85,9 @@ describe("CompaniesPage", () => {
     vi.mocked(directoryApi.companyDetail).mockReset().mockResolvedValue(companyDetail(gulf));
     vi.mocked(directoryApi.companyActivity).mockReset().mockResolvedValue([]);
     vi.mocked(directoryApi.addCompany).mockReset();
+    vi.mocked(directoryApi.editCompany).mockReset();
+    vi.mocked(directoryApi.changeCompanyStatus).mockReset();
+    vi.mocked(directoryApi.setCompanyOwner).mockReset();
     vi.mocked(clientsApi.clients).mockReset().mockResolvedValue([]);
     vi.mocked(clientsApi.client).mockReset().mockResolvedValue({
       id: "c1",
@@ -263,6 +271,110 @@ describe("CompaniesPage", () => {
     const drawer = await screen.findByRole("dialog", { name: "Gulf Marine Holding" });
     expect(await within(drawer).findByText("You can pitch for work here, and source from it too.")).toBeInTheDocument();
     expect(within(drawer).getByRole("tab", { name: /People/ })).toBeInTheDocument();
+  });
+
+  it("changes a status from the list, and Undo puts back the date it was a client since", async () => {
+    const client = companyRow({ id: "c2", name: "Meridian Energy", relationship: "ACTIVE_CLIENT", clientSince: "2024-02-01" });
+    const lapsed = { ...client, relationship: "PROSPECT" as const, clientSince: null };
+    vi.mocked(directoryApi.companies).mockResolvedValueOnce([gulf, client]).mockResolvedValue([gulf, lapsed]);
+    vi.mocked(directoryApi.changeCompanyStatus).mockResolvedValue(companyDetail(lapsed));
+    const user = userEvent.setup();
+    open("/companies?view=active");
+    await grid();
+
+    await pickStatus(/^Status of Meridian Energy: Active client$/, "Prospect");
+
+    expect(directoryApi.changeCompanyStatus).toHaveBeenCalledWith("c2", { relationship: "PROSPECT", clientSince: undefined });
+    expect(await screen.findByText("Meridian Energy is now a prospect")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Status of Meridian Energy/ })).not.toBeInTheDocument();
+    expect(screen.getByTestId("address")).not.toHaveTextContent("company=");
+
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(directoryApi.changeCompanyStatus).toHaveBeenLastCalledWith("c2", {
+      relationship: "ACTIVE_CLIENT",
+      clientSince: "2024-02-01",
+    });
+  });
+
+  it("changes the status and the owner from the open company, as a person's panel does", async () => {
+    vi.mocked(workspaceApi.members).mockResolvedValue([
+      { userId: "u1", fullName: "Lena Haddad", roles: ["ADMIN"] },
+      { userId: "u2", fullName: "Sam Okafor", roles: ["MEMBER"] },
+    ] as Member[]);
+    const sams = companyRow({ owner: { userId: "u2", name: "Sam Okafor", avatarUrl: null } });
+    vi.mocked(directoryApi.changeCompanyStatus).mockResolvedValue(companyDetail({ ...gulf, relationship: "PAST_CLIENT" }));
+    vi.mocked(directoryApi.setCompanyOwner).mockResolvedValue(companyDetail(sams));
+    open("/companies?company=c1");
+    const drawer = await screen.findByRole("dialog", { name: "Gulf Marine Holding" });
+
+    await within(drawer).findByRole("button", { name: "Owner: Lena Haddad (you)" });
+    await pickStatus(/^Owner:/, "Sam Okafor", drawer);
+    expect(directoryApi.setCompanyOwner).toHaveBeenCalledWith("c1", "u2");
+    await pickStatus(/^Status:/, "Past client", drawer);
+    expect(directoryApi.changeCompanyStatus).toHaveBeenCalledWith("c1", expect.objectContaining({ relationship: "PAST_CLIENT" }));
+  });
+
+  it("opens the details for editing from the row's menu, and saves them without the status its form was opened with", async () => {
+    vi.mocked(directoryApi.companyDetail).mockResolvedValue(companyDetail(gulf));
+    vi.mocked(directoryApi.changeCompanyStatus).mockImplementation(async () => {
+      const active = companyDetail({ ...gulf, relationship: "ACTIVE_CLIENT" });
+      vi.mocked(directoryApi.companyDetail).mockResolvedValue(active);
+      return active;
+    });
+    vi.mocked(directoryApi.editCompany).mockResolvedValue(companyDetail({ ...gulf, name: "Gulf Marine Group" }));
+    const user = userEvent.setup();
+    open();
+    await grid();
+
+    await user.click(screen.getByRole("button", { name: "Gulf Marine Holding options" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Edit company" }));
+    const drawer = await screen.findByRole("dialog", { name: "Gulf Marine Holding" });
+    const name = await within(drawer).findByRole("textbox", { name: "Name" });
+    await user.clear(name);
+    await user.type(name, "Gulf Marine Group");
+    await user.click(within(drawer).getByRole("tab", { name: "Notes" }));
+    await pickStatus(/^Status:/, "Active client", drawer);
+    await within(drawer).findByRole("button", { name: "Status: Active client" });
+    await user.click(within(drawer).getByRole("tab", { name: "Overview" }));
+    await user.click(within(drawer).getByRole("button", { name: "Save" }));
+
+    await waitFor(() =>
+      expect(directoryApi.editCompany).toHaveBeenCalledWith(
+        "c1",
+        expect.objectContaining({ name: "Gulf Marine Group", relationship: "ACTIVE_CLIENT" }),
+      ),
+    );
+    await waitFor(() => expect(screen.getByTestId("address")).not.toHaveTextContent("edit="));
+  });
+
+  it("edits since when a client was one, where the panel says it", async () => {
+    const client = companyRow({ relationship: "ACTIVE_CLIENT", clientSince: "2024-02-01" });
+    vi.mocked(directoryApi.companyDetail).mockResolvedValue(companyDetail(client));
+    vi.mocked(directoryApi.editCompany).mockResolvedValue(companyDetail(client));
+    const user = userEvent.setup();
+    open("/companies?company=c1");
+    const drawer = await screen.findByRole("dialog", { name: "Gulf Marine Holding" });
+
+    await user.click(await within(drawer).findByRole("button", { name: "Edit client since" }));
+    fireEvent.change(within(drawer).getByLabelText(/^Client since/), { target: { value: "2023-05-01" } });
+    await user.click(within(drawer).getByRole("button", { name: "Save" }));
+
+    await waitFor(() =>
+      expect(directoryApi.editCompany).toHaveBeenCalledWith("c1", expect.objectContaining({ clientSince: "2023-05-01" })),
+    );
+  });
+
+  it("offers nothing to change on an archived company", async () => {
+    const closed = companyRow({ archivedAt: "2026-01-02T00:00:00Z" });
+    vi.mocked(directoryApi.companies).mockResolvedValue([closed]);
+    vi.mocked(directoryApi.companyDetail).mockResolvedValue(companyDetail(closed));
+    open("/companies?view=archived&company=c1&edit=details");
+
+    const drawer = await screen.findByRole("dialog", { name: "Gulf Marine Holding" });
+    expect(await within(drawer).findByText("Owned by", { exact: false })).toBeInTheDocument();
+    expect(within(drawer).queryByRole("button", { name: /^(Status|Owner)/ })).not.toBeInTheDocument();
+    expect(within(drawer).queryByRole("textbox", { name: "Name" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Status of/ })).not.toBeInTheDocument();
   });
 
   it("says the companies could not be read rather than that there are none", async () => {

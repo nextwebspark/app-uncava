@@ -6,7 +6,6 @@ import { DateInput } from "../../../components/ui/DateInput";
 import { FacetCombobox } from "../../../components/ui/FacetCombobox";
 import { ListboxSelect } from "../../../components/ui/ListboxSelect";
 import { todayKey } from "../../../lib/datetime";
-import type { Colleague } from "../api/types";
 import { RELATIONSHIP_ORDER, RELATIONSHIPS } from "../lib/companyLabels";
 import type { CompanyFormValues } from "../lib/companyForm";
 import { useOwnerOptions } from "../lib/useOwnerOptions";
@@ -52,20 +51,46 @@ export function IndustryAndCityFields({ form }: { form: CompanyForm }) {
   );
 }
 
-/** Where the company stands with the agency: its status, since when, who owns it and the group it belongs to. */
-export function StandingFields({
-  form,
-  owner,
-  groupNames,
-}: {
-  form: CompanyForm;
-  /** Who holds it now, offered though they have left the team. */
-  owner: Colleague | null;
-  groupNames: readonly string[];
-}) {
+export function ClientSinceField({ form }: { form: CompanyForm }) {
+  return (
+    <Field label="Client since · optional" error={form.formState.errors.clientSince?.message}>
+      <Controller
+        control={form.control}
+        name="clientSince"
+        render={({ field }) => <DateInput value={field.value} max={todayKey()} onChange={field.onChange} />}
+      />
+    </Field>
+  );
+}
+
+export function GroupField({ form, groupNames }: { form: CompanyForm; groupNames: readonly string[] }) {
   const listId = useId();
-  const owners = useOwnerOptions(owner);
-  const { errors } = form.formState;
+  const error = form.formState.errors.groupName;
+  return (
+    <Field label="Part of a group · optional" error={error?.message}>
+      <Controller
+        control={form.control}
+        name="groupName"
+        render={({ field }) => (
+          <FacetCombobox
+            listId={listId}
+            noun="groups"
+            value={field.value}
+            options={groupNames.map((name) => ({ value: name, label: name }))}
+            allowFreeText
+            invalid={!!error}
+            placeholder="Parent company"
+            onChange={field.onChange}
+          />
+        )}
+      />
+    </Field>
+  );
+}
+
+/** Where a company being added stands with the agency: its status, since when, who owns it and its group. */
+export function StandingFields({ form, groupNames }: { form: CompanyForm; groupNames: readonly string[] }) {
+  const owners = useOwnerOptions(null);
   const isClient = form.watch("relationship") !== "PROSPECT";
   return (
     <>
@@ -86,33 +111,8 @@ export function StandingFields({
             )}
           />
         </LabelledGroup>
-        {isClient && (
-          <Field label="Client since · optional" error={errors.clientSince?.message}>
-            <Controller
-              control={form.control}
-              name="clientSince"
-              render={({ field }) => <DateInput value={field.value} max={todayKey()} onChange={field.onChange} />}
-            />
-          </Field>
-        )}
-        <Field label="Part of a group · optional" error={errors.groupName?.message}>
-          <Controller
-            control={form.control}
-            name="groupName"
-            render={({ field }) => (
-              <FacetCombobox
-                listId={listId}
-                noun="groups"
-                value={field.value}
-                options={groupNames.map((name) => ({ value: name, label: name }))}
-                allowFreeText
-                invalid={!!errors.groupName}
-                placeholder="Parent company"
-                onChange={field.onChange}
-              />
-            )}
-          />
-        </Field>
+        {isClient && <ClientSinceField form={form} />}
+        <GroupField form={form} groupNames={groupNames} />
       </div>
     </>
   );

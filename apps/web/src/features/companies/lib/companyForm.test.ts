@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { companyRow } from "../../../test/fixtures/companyDirectory";
-import { addPayloadOf, companyFormSchema, companyValuesOf, editPayloadOf, newCompanyValues } from "./companyForm";
+import { addPayloadOf, companyFormSchema, companyValuesOf, editPayloadOf, newCompanyValues, sectionPayloadOf } from "./companyForm";
 
 const typed = { ...newCompanyValues("u1"), name: "Harbour Group", city: "Dubai", clientSince: "2024-02-01" };
 
@@ -41,6 +41,23 @@ describe("company form", () => {
       clientSince: "2024-02-01",
       ownerUserId: "u1",
       groupName: "Meridian",
+    });
+  });
+
+  it("saves a section over the company as it is now, not as it was when the form opened", () => {
+    const opened = companyValuesOf(companyRow({ relationship: "PROSPECT", groupName: null }));
+    const now = companyRow({ relationship: "PAST_CLIENT", clientSince: "2020-01-01", owner: null });
+
+    expect(sectionPayloadOf(now, "details", { ...opened, name: "Gulf Marine Group", groupName: "Gulf" })).toMatchObject({
+      name: "Gulf Marine Group",
+      groupName: "Gulf",
+      relationship: "PAST_CLIENT",
+      clientSince: "2020-01-01",
+      ownerUserId: null,
+    });
+    expect(sectionPayloadOf(now, "relationship", { ...opened, name: "Not this", clientSince: "2021-06-01" })).toMatchObject({
+      name: "Gulf Marine Holding",
+      clientSince: "2021-06-01",
     });
   });
 

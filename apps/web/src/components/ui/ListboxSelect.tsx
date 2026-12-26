@@ -10,12 +10,20 @@ export interface ListboxOption<T extends string> {
   detail?: string;
   /** More words a search matches beyond the label and detail (a zone's id, its countries). */
   keywords?: string;
+  /** The background class of a dot before the label, as a status carries. */
+  swatch?: string;
 }
 
 export interface ListboxGroup<T extends string> {
   label?: string;
   options: ListboxOption<T>[];
 }
+
+const TRIGGER = {
+  field: "flex w-full min-w-0 items-center gap-2 rounded-[6px] border bg-u-raised px-3 py-2.5 text-[13px] text-u-text",
+  inline:
+    "inline-flex h-7 min-w-0 max-w-full items-center gap-1.5 rounded-u-control border bg-u-surface px-2 text-meta font-medium text-u-text",
+} as const;
 
 /**
  * A select drawn as the status and currency pickers are: a button reading as the choice held, opening a portalled
@@ -30,6 +38,8 @@ export function ListboxSelect<T extends string>({
   noMatch = "Nothing matches",
   invalid,
   disabled,
+  variant = "field",
+  footnote,
   width = 300,
   className,
   "aria-label": ariaLabel,
@@ -43,6 +53,10 @@ export function ListboxSelect<T extends string>({
   noMatch?: string;
   invalid?: boolean;
   disabled?: boolean;
+  /** `inline` changes a fact where it is shown: small, and named with the choice it holds, as the status picker is. */
+  variant?: keyof typeof TRIGGER;
+  /** A line under the choices, for what choosing one means. */
+  footnote?: ReactNode;
   width?: number;
   className?: string;
   "aria-label": string;
@@ -55,19 +69,20 @@ export function ListboxSelect<T extends string>({
 
   return (
     <Popover
-      label={ariaLabel}
+      label={variant === "inline" && held ? `${ariaLabel}: ${held.label}` : ariaLabel}
       hasPopup="listbox"
       placement="auto"
       width={width}
       disabled={disabled}
       triggerClassName={cn(
-        "flex w-full min-w-0 items-center gap-2 rounded-[6px] border bg-u-raised px-3 py-2.5 text-[13px] text-u-text",
+        TRIGGER[variant],
         "outline-none transition hover:border-u-text3 focus-visible:border-u-accent disabled:opacity-60",
         invalid ? "border-u-offlimits" : "border-u-border-strong",
         className,
       )}
       trigger={(open) => (
         <>
+          {held?.swatch && <Swatch className={held.swatch} />}
           <span className="flex min-w-0 flex-1 items-baseline gap-1.5 text-start">
             {held ? <OptionText option={held} /> : <span className="truncate text-u-text3">—</span>}
           </span>
@@ -80,21 +95,30 @@ export function ListboxSelect<T extends string>({
       )}
     >
       {(close) => (
-        <OptionList
-          value={value}
-          groups={groups}
-          searchable={searchable}
-          searchPlaceholder={searchPlaceholder}
-          noMatch={noMatch}
-          label={ariaLabel}
-          onPick={(picked) => {
-            close();
-            if (picked !== value) onChange(picked);
-          }}
-        />
+        <>
+          <OptionList
+            value={value}
+            groups={groups}
+            searchable={searchable}
+            searchPlaceholder={searchPlaceholder}
+            noMatch={noMatch}
+            label={ariaLabel}
+            onPick={(picked) => {
+              close();
+              if (picked !== value) onChange(picked);
+            }}
+          />
+          {footnote && (
+            <p className="mt-1.5 border-t border-u-border px-2 pb-1 pt-2 text-meta text-u-text3">{footnote}</p>
+          )}
+        </>
       )}
     </Popover>
   );
+}
+
+function Swatch({ className }: { className: string }) {
+  return <span aria-hidden="true" className={cn("size-[7px] flex-none self-center rounded-full", className)} />;
 }
 
 function OptionText<T extends string>({ option }: { option: ListboxOption<T> }): ReactNode {
@@ -185,6 +209,7 @@ function OptionList<T extends string>({
           isHeld && "font-medium text-u-text",
         )}
       >
+        {option.swatch && <Swatch className={option.swatch} />}
         <span className="min-w-0 flex-1 truncate">
           {option.label}
           {option.detail && <span className="ms-1.5 font-mono text-meta font-normal text-u-text3">{option.detail}</span>}

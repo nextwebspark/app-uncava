@@ -7,6 +7,9 @@ export interface WorkspaceVocabulary {
   units: string;
   unitLower: string;
   unitsLower: string;
+  /** The record itself, where a prospect is one too: an agency lists companies, not all of them clients. */
+  recordLower: string;
+  recordsLower: string;
   contact: string;
   contacts: string;
   contactLower: string;
@@ -33,6 +36,8 @@ const COMPANY_VOCABULARY: WorkspaceVocabulary = Object.freeze({
   units: "Business units",
   unitLower: "business unit",
   unitsLower: "business units",
+  recordLower: "business unit",
+  recordsLower: "business units",
   contact: "Hiring manager",
   contacts: "Hiring managers",
   contactLower: "hiring manager",
@@ -54,6 +59,8 @@ const AGENCY_VOCABULARY: WorkspaceVocabulary = Object.freeze({
   units: "Clients",
   unitLower: "client",
   unitsLower: "clients",
+  recordLower: "company",
+  recordsLower: "companies",
   contact: "Client contact",
   contacts: "Client contacts",
   contactLower: "client contact",

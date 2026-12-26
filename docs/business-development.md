@@ -20,7 +20,13 @@ workspaces keep `/clients` as it was.
   so a prospect, a client and a past client are one row that never moves or is copied. `project` owns it
   (`CompanyRelationshipService`); `businessdevelopment` owns the people at the company and its placements.
 - **Its facts are the universe's.** Add company searches the same company database Strategy does and stores the id and a
-  snapshot. A company typed in by hand has facts of the agency's own, editable in Edit company; a picked one does not.
+  snapshot. A company typed in by hand has a website and country of the agency's own to edit; a picked one does not.
+- **A fact is changed where it is read, as on a person's panel** (#1796): the status is a dropdown in the list and in the
+  panel's header (`CompanyStatusPicker`, `PUT …/status`, with an Undo that gives a client its date back), the owner a
+  dropdown beside it (`PUT …/owner`). The pencil on the name opens name, industry, city and group in place, and Edit on
+  Relationship opens the client-since date (`CompanySectionEditor`, `?edit=`); both send the whole record, their own
+  fields over the company as it is held then. There is no Edit company dialog: the row's ⋯ opens the panel at the same
+  fields, and Archive company is on that menu, for an admin. An archived company offers none of it.
 - **Status** is Prospect, Active client or Past client. A live search makes a company an active client; twelve months
   without one makes it a past client (`QuietClientSweep`, nightly). A status chosen by hand holds until then.
 - **Views**: All, Mine, Prospects, Active clients, Past clients, Archived (once there is one), and under Needs

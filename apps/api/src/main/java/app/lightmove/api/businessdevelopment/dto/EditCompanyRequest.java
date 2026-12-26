@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.UUID;
 
-/** The Edit company dialog, whole: it holds every field and submits every field, so an empty one is cleared. */
+/** The company, whole: the panel sends every field with whichever section was edited, so an empty one is cleared. */
 public record EditCompanyRequest(
         @NotBlank(message = "A name is required")
         @Size(max = 160, message = "That name is too long")

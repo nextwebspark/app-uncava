@@ -1,9 +1,11 @@
 package app.lightmove.api.businessdevelopment.service;
 
 import app.lightmove.api.businessdevelopment.dto.AddCompanyRequest;
+import app.lightmove.api.businessdevelopment.dto.ChangeCompanyStatusRequest;
 import app.lightmove.api.businessdevelopment.dto.CompanyDetailResponse;
 import app.lightmove.api.businessdevelopment.dto.EditCompanyRequest;
 import app.lightmove.api.businessdevelopment.dto.LinkGroupRequest;
+import app.lightmove.api.businessdevelopment.dto.SetCompanyOwnerRequest;
 import app.lightmove.api.businessdevelopment.dto.SetOffLimitsRequest;
 import app.lightmove.api.businessdevelopment.repository.PlacementRepository;
 import app.lightmove.api.core.error.constant.ErrorCode;
@@ -44,6 +46,22 @@ public class CompanyRecordService {
                                       HttpServletRequest httpRequest) {
         refuseFutureStart(workspaceId, request.clientSince());
         relationships.amend(userId, workspaceId, companyId, request.basics(), request.standing(), httpRequest);
+        return directory.companyDetail(userId, workspaceId, companyId);
+    }
+
+    @Transactional
+    public CompanyDetailResponse changeStatus(UUID userId, UUID workspaceId, UUID companyId,
+                                              ChangeCompanyStatusRequest request, HttpServletRequest httpRequest) {
+        refuseFutureStart(workspaceId, request.clientSince());
+        relationships.changeStatus(userId, workspaceId, companyId, request.relationship(), request.clientSince(),
+                httpRequest);
+        return directory.companyDetail(userId, workspaceId, companyId);
+    }
+
+    @Transactional
+    public CompanyDetailResponse setOwner(UUID userId, UUID workspaceId, UUID companyId,
+                                          SetCompanyOwnerRequest request, HttpServletRequest httpRequest) {
+        relationships.handTo(userId, workspaceId, companyId, request.ownerUserId(), httpRequest);
         return directory.companyDetail(userId, workspaceId, companyId);
     }
 

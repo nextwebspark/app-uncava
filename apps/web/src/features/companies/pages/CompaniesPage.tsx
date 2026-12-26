@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { Icon, ICONS } from "../../../components/layout/Icon";
 import { Button, EmptyState, TableSkeleton } from "../../../components/ui";
@@ -30,8 +30,9 @@ import { CompaniesToolbar, type Listed } from "../components/CompaniesToolbar";
 import { CompanyDialogs } from "../components/CompanyDialogs";
 import { CompanyDrawer } from "../components/CompanyDrawer";
 import { CompanyViewChips, CompanyViewRail } from "../components/CompanyViewRail";
-import { COMPANY_COLUMN_VISIBILITY, companyColumns } from "../lib/companyColumns";
-import type { CompanyDialogKind, CompanyDialogTarget } from "../lib/companyDialog";
+import { COMPANY_COLUMN_VISIBILITY, COMPANY_COLUMNS } from "../lib/companyColumns";
+import type { CompanyDialogTarget } from "../lib/companyDialog";
+import { companySectionOf } from "../lib/companyForm";
 import { companyTabOf, type CompanyTab } from "../lib/companyTabs";
 import {
   COMPANY_VIEW_KEYS,
@@ -45,8 +46,8 @@ import {
 } from "../lib/companyViews";
 import { companyDirectoryWording } from "../wording";
 
-const HIDEABLE_COMPANY_COLUMNS = hideableColumnsOf(companyColumns(() => null));
-const COMPANY_LAYOUT_COLUMNS = layoutColumnsOf(companyColumns(() => null));
+const HIDEABLE_COMPANY_COLUMNS = hideableColumnsOf(COMPANY_COLUMNS);
+const COMPANY_LAYOUT_COLUMNS = layoutColumnsOf(COMPANY_COLUMNS);
 
 const NO_COMPANIES: CompanyRow[] = [];
 
@@ -63,7 +64,7 @@ export function CompaniesPage() {
     COMPANY_VIEW_KEYS,
     "all",
   );
-  const companyPanel = useAddressedPanel("company", ["tab"]);
+  const companyPanel = useAddressedPanel("company", ["tab", "edit"]);
   const personPanel = useAddressedPanel("person", ["personTab"]);
   const listed: Listed = params.get("show") === "people" ? "people" : "companies";
   const [dialog, setDialog] = useState<CompanyDialogTarget | null>(null);
@@ -125,10 +126,6 @@ export function CompaniesPage() {
     adjustAddress((address) => address.set("personTab", next));
   };
   const changeCompanyTab = (next: CompanyTab) => adjustAddress((address) => address.set("tab", next));
-  const openDialogFor = useCallback(
-    (company: CompanyRow, kind: CompanyDialogKind) => setDialog({ kind, companyId: company.id }),
-    [],
-  );
 
   const heading = <h1 className="sr-only">Companies</h1>;
   const toolbar = (onAdd?: () => void) => (
@@ -234,7 +231,8 @@ export function CompaniesPage() {
                   layout={layout}
                   onLayoutChange={setLayout}
                   onOpen={companyPanel.open}
-                  onDialog={openDialogFor}
+                  onEdit={(company) => companyPanel.open(company.id, { edit: "details" })}
+                  onDialog={(company, kind) => setDialog({ kind, companyId: company.id })}
                 />
               )}
             </section>
@@ -246,10 +244,17 @@ export function CompaniesPage() {
       <CompanyDrawer
         companyId={personPanel.value === null ? companyPanel.value : null}
         tab={companyTabOf(params.get("tab"))}
+        editing={companySectionOf(params.get("edit"))}
         onTabChange={changeCompanyTab}
         companies={companies}
         people={contacts.data}
         actions={{
+          onEdit: (section) =>
+            adjustAddress((address) => {
+              address.delete("tab");
+              address.set("edit", section);
+            }),
+          onEditDone: () => adjustAddress((address) => address.delete("edit")),
           onDialog: (kind, placement) =>
             companyPanel.value && setDialog({ kind, companyId: companyPanel.value, placement }),
           onOpenPerson: personPanel.open,
@@ -270,7 +275,6 @@ export function CompaniesPage() {
         companies={companies}
         people={contacts.data}
         onClose={() => setDialog(null)}
-        onArchived={() => setDialog(null)}
       />
       {adding !== null && (
         <AddCompanyDialog

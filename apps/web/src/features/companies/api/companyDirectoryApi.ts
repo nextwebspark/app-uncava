@@ -9,6 +9,7 @@ import type {
   CompanyDetail,
   CompanyPerson,
   CompanyRow,
+  CompanyStatusPayload,
   DecisionRole,
   EditCompanyPayload,
   EditPlacementPayload,
@@ -29,6 +30,15 @@ export const COMPANY_ACTIVITY_KEY = (companyId: string) => [...COMPANY_DIRECTORY
 
 export function refreshCompanies(queryClient: QueryClient): void {
   void queryClient.invalidateQueries({ queryKey: CLIENTS_KEY });
+}
+
+/** Draws what a change in place answered at once, rather than the old value until the list is read again. */
+export function holdCompany(queryClient: QueryClient, saved: CompanyDetail): void {
+  queryClient.setQueryData<CompanyDetail>(COMPANY_DETAIL_KEY(saved.company.id), saved);
+  queryClient.setQueryData<CompanyRow[]>(COMPANIES_KEY, (held) =>
+    held?.map((company) => (company.id === saved.company.id ? saved.company : company)),
+  );
+  refreshCompanies(queryClient);
 }
 
 /** Archived companies too, each carrying `archivedAt`; every view but Archived leaves them out. */
@@ -58,6 +68,14 @@ export function addCompany(payload: AddCompanyPayload): Promise<CompanyDetail> {
 
 export function editCompany(companyId: string, payload: EditCompanyPayload): Promise<CompanyDetail> {
   return request<CompanyDetail>(`${BASE}/companies/${companyId}`, { method: "PUT", body: payload });
+}
+
+export function changeCompanyStatus(companyId: string, payload: CompanyStatusPayload): Promise<CompanyDetail> {
+  return request<CompanyDetail>(`${BASE}/companies/${companyId}/status`, { method: "PUT", body: payload });
+}
+
+export function setCompanyOwner(companyId: string, ownerUserId: string | null): Promise<CompanyDetail> {
+  return request<CompanyDetail>(`${BASE}/companies/${companyId}/owner`, { method: "PUT", body: { ownerUserId } });
 }
 
 export function setOffLimits(companyId: string, payload: OffLimitsPayload): Promise<CompanyDetail> {

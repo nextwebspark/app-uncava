@@ -18,10 +18,30 @@ export const companyFormSchema = z.object({
 
 export type CompanyFormValues = z.infer<typeof companyFormSchema>;
 
+type CompanyFormField = keyof CompanyFormValues;
+
 /** The server's field names, which match the form's. */
-export const COMPANY_FORM_FIELDS: Record<string, keyof CompanyFormValues> = Object.fromEntries(
-  Object.keys(companyFormSchema.shape).map((name) => [name, name as keyof CompanyFormValues]),
-);
+export const COMPANY_FORM_FIELDS = sameNames(Object.keys(companyFormSchema.shape) as CompanyFormField[]);
+
+/** What the company's panel edits in place. Its status and owner are dropdowns of their own. */
+export type CompanySection = "details" | "relationship";
+
+const SECTION_FIELDS: Readonly<Record<CompanySection, readonly CompanyFormField[]>> = {
+  details: ["name", "website", "industry", "city", "country", "groupName"],
+  relationship: ["clientSince"],
+};
+
+export function companySectionOf(param: string | null): CompanySection | null {
+  return param !== null && param in SECTION_FIELDS ? (param as CompanySection) : null;
+}
+
+export function fieldsOfSection(section: CompanySection): Record<string, CompanyFormField> {
+  return sameNames(SECTION_FIELDS[section]);
+}
+
+function sameNames(fields: readonly CompanyFormField[]): Record<string, CompanyFormField> {
+  return Object.fromEntries(fields.map((name) => [name, name]));
+}
 
 export function newCompanyValues(ownerUserId: string): CompanyFormValues {
   return {
@@ -70,6 +90,19 @@ export function editPayloadOf(values: CompanyFormValues): EditCompanyPayload {
     website: values.website,
     ...standingOf(values),
   };
+}
+
+/**
+ * The section's own fields over the company as it is held now: the form was seeded when it opened, and its copy of
+ * the status would undo one changed from the dropdown since.
+ */
+export function sectionPayloadOf(
+  company: CompanyRow,
+  section: CompanySection,
+  values: CompanyFormValues,
+): EditCompanyPayload {
+  const edited = Object.fromEntries(SECTION_FIELDS[section].map((name) => [name, values[name]]));
+  return editPayloadOf({ ...companyValuesOf(company), ...edited });
 }
 
 /** A pick sends its id and its industry: the server reads the rest from the company database itself. */

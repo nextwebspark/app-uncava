@@ -1,10 +1,33 @@
 import { formatInstantDate, formatMonthYear, formatShortDate } from "../../../lib/datetime";
 import type { CompanyRelationship, CompanyRow, DecisionRole, OffLimits, Touchpoint, TouchpointKind } from "../api/types";
 
-export const RELATIONSHIPS: Readonly<Record<CompanyRelationship, { label: string; className: string }>> = {
-  PROSPECT: { label: "Prospect", className: "bg-u-accent-tint text-u-accent" },
-  ACTIVE_CLIENT: { label: "Active client", className: "bg-u-direct-tint text-u-direct" },
-  PAST_CLIENT: { label: "Past client", className: "bg-u-raised text-u-text2" },
+interface RelationshipLook {
+  label: string;
+  /** As a sentence says it: "Northgate is now a prospect". */
+  phrase: string;
+  className: string;
+  swatch: string;
+}
+
+export const RELATIONSHIPS: Readonly<Record<CompanyRelationship, RelationshipLook>> = {
+  PROSPECT: {
+    label: "Prospect",
+    phrase: "a prospect",
+    className: "bg-u-accent-tint text-u-accent",
+    swatch: "bg-u-accent",
+  },
+  ACTIVE_CLIENT: {
+    label: "Active client",
+    phrase: "an active client",
+    className: "bg-u-direct-tint text-u-direct",
+    swatch: "bg-u-direct",
+  },
+  PAST_CLIENT: {
+    label: "Past client",
+    phrase: "a past client",
+    className: "bg-u-raised text-u-text2",
+    swatch: "bg-u-text3",
+  },
 };
 
 export const RELATIONSHIP_ORDER: readonly CompanyRelationship[] = ["PROSPECT", "ACTIVE_CLIENT", "PAST_CLIENT"];

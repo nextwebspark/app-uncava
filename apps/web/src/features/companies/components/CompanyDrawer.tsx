@@ -16,6 +16,8 @@ import { ClientDrawerActions } from "../../clients/components/ClientArchive";
 import * as companiesApi from "../../strategy/api/companiesApi";
 import * as directoryApi from "../api/companyDirectoryApi";
 import type { CompanyDetail, CompanyPerson, CompanyRow, Placement } from "../api/types";
+import { SectionEditButton } from "../../candidates/components/ProfileSectionForm";
+import type { CompanySection } from "../lib/companyForm";
 import { clientSinceLabel, RELATIONSHIPS } from "../lib/companyLabels";
 import type { CompanyDialogKind } from "../lib/companyDialog";
 import type { CompanyTab } from "../lib/companyTabs";
@@ -23,11 +25,15 @@ import { CompanyActivityTab } from "./CompanyActivityTab";
 import { CompanyNotesTab } from "./CompanyNotesTab";
 import { CompanyOverviewTab } from "./CompanyOverviewTab";
 import { CompanyPeopleTab } from "./CompanyPeopleTab";
+import { CompanyOwnerPicker, CompanyStatusPicker } from "./CompanyPickers";
 import { CompanyPositionsTab } from "./CompanyPositionsTab";
+import { CompanyRowActions } from "./CompanyRowActions";
 
 const TAB_ID_PREFIX = "company-drawer";
 
 export interface CompanyDrawerActions {
+  onEdit: (section: CompanySection) => void;
+  onEditDone: () => void;
   onDialog: (kind: CompanyDialogKind, placement?: Placement) => void;
   onOpenPerson: (personId: string) => void;
   onOpenCompany: (companyId: string) => void;
@@ -38,6 +44,7 @@ export interface CompanyDrawerActions {
 export function CompanyDrawer({
   companyId,
   tab,
+  editing,
   onTabChange,
   companies,
   people,
@@ -46,6 +53,8 @@ export function CompanyDrawer({
 }: {
   companyId: string | null;
   tab: CompanyTab;
+  /** The section open for editing on Overview. */
+  editing: CompanySection | null;
   onTabChange: (tab: CompanyTab) => void;
   companies: readonly CompanyRow[];
   people: readonly CompanyPerson[];
@@ -76,6 +85,7 @@ export function CompanyDrawer({
           detail={detail.data}
           client={client.data}
           tab={tab}
+          editing={detail.data.company.archivedAt === null ? editing : null}
           onTabChange={onTabChange}
           companies={companies}
           people={people.filter((person) => person.companyId === companyId)}
@@ -98,6 +108,7 @@ function CompanyDrawerBody({
   detail,
   client,
   tab,
+  editing,
   onTabChange,
   companies,
   people,
@@ -109,6 +120,7 @@ function CompanyDrawerBody({
   detail: CompanyDetail;
   client: ClientDetail;
   tab: CompanyTab;
+  editing: CompanySection | null;
   onTabChange: (tab: CompanyTab) => void;
   companies: readonly CompanyRow[];
   people: readonly CompanyPerson[];
@@ -142,22 +154,27 @@ function CompanyDrawerBody({
         logoUrl={facts?.logoUrl ?? company.logoUrl}
         website={facts?.website ?? toBrowsableUrl(company.domain)}
         linkedinUrl={facts?.companyLinkedinUrl ?? null}
-        context={[company.industry, company.city, company.country]}
-        badges={
-          <span className="flex basis-full flex-wrap gap-1.5">
-            <DetailPill
-              label={RELATIONSHIPS[company.relationship].label}
-              className={RELATIONSHIPS[company.relationship].className}
+        nameAction={
+          !archived &&
+          editing !== "details" && (
+            <SectionEditButton
+              label="details"
+              disabled={editing !== null}
+              onClick={() => actions.onEdit("details")}
             />
-            {company.offLimits && <DetailPill label="No sourcing" className="bg-u-raised text-u-text2" />}
-          </span>
+          )
         }
-        byline={<Byline company={company} />}
+        context={[company.industry, company.city, company.country]}
+        byline={archived ? <ArchivedStanding company={company} /> : <Standing company={company} />}
         cornerActions={
           !archived && (
             <>
-              <CornerButton icon="userPlus" label="Add a person" onClick={() => actions.onDialog("person")} />
-              <CornerButton icon="pencil" label="Edit company" onClick={() => actions.onDialog("edit")} />
+              <AddPersonButton onClick={() => actions.onDialog("person")} />
+              <CompanyRowActions
+                company={company}
+                onEdit={() => actions.onEdit("details")}
+                onDialog={(kind) => actions.onDialog(kind)}
+              />
             </>
           )
         }
@@ -172,9 +189,17 @@ function CompanyDrawerBody({
         className="flex-none border-b border-u-border px-5 pt-3"
       />
       <div {...tabPanelProps(TAB_ID_PREFIX, tab)} className="min-h-0 flex-1 overflow-y-auto px-5">
-        {tab === "overview" && (
-          <CompanyOverviewTab detail={detail} client={client} facts={facts} companies={companies} actions={actions} />
-        )}
+        {/* Kept mounted, so details half typed outlive a look at another tab. */}
+        <div hidden={tab !== "overview"}>
+          <CompanyOverviewTab
+            detail={detail}
+            client={client}
+            facts={facts}
+            companies={companies}
+            editing={editing}
+            actions={actions}
+          />
+        </div>
         {tab === "notes" && (
           <CompanyNotesTab client={client} unsaved={noteDraft} onUnsavedChange={onNoteDraftChange} readOnly={archived} />
         )}
@@ -187,33 +212,48 @@ function CompanyDrawerBody({
   );
 }
 
-function Byline({ company }: { company: CompanyRow }) {
+/** Where the company stands, each fact its own dropdown, as a person's panel has them. */
+function Standing({ company }: { company: CompanyRow }) {
   const since = clientSinceLabel(company.clientSince);
   return (
-    <span className="flex flex-wrap items-center gap-1.5 text-note text-u-text3">
-      {company.owner ? (
-        <>
-          <Avatar id={company.owner.userId} name={company.owner.name} src={company.owner.avatarUrl} size="xs" />
-          Owned by <b className="font-semibold text-u-text">{company.owner.name}</b>
-        </>
-      ) : (
-        "No owner yet"
-      )}
-      {since && <span>· {since}</span>}
-    </span>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <CompanyStatusPicker company={company} />
+      <span className="flex min-w-0 items-center gap-1.5">
+        <span className="type-label text-u-text3">Owner</span>
+        <CompanyOwnerPicker company={company} />
+      </span>
+      {company.offLimits && <DetailPill label="No sourcing" className="bg-u-raised text-u-text2" />}
+      {since && <span className="text-note text-u-text3">{since}</span>}
+    </div>
   );
 }
 
-function CornerButton({ icon, label, onClick }: { icon: keyof typeof ICONS; label: string; onClick: () => void }) {
+function ArchivedStanding({ company }: { company: CompanyRow }) {
+  const { label, className } = RELATIONSHIPS[company.relationship];
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-note text-u-text3">
+      <DetailPill label={label} className={className} />
+      {company.owner && (
+        <span className="flex items-center gap-1.5">
+          <Avatar id={company.owner.userId} name={company.owner.name} src={company.owner.avatarUrl} size="xs" />
+          Owned by <b className="font-semibold text-u-text">{company.owner.name}</b>
+        </span>
+      )}
+      {clientSinceLabel(company.clientSince)}
+    </div>
+  );
+}
+
+function AddPersonButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
-      aria-label={label}
-      title={label}
+      aria-label="Add a person"
+      title="Add a person"
       onClick={onClick}
       className="rounded-md p-1.5 text-u-text3 transition hover:bg-u-raised hover:text-u-text"
     >
-      <Icon d={ICONS[icon]} size={16} />
+      <Icon d={ICONS.userPlus} size={16} />
     </button>
   );
 }

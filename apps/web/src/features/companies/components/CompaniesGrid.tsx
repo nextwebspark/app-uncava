@@ -1,5 +1,5 @@
 import type { ColumnVisibilityState, OnChangeFn } from "@tanstack/react-table";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Avatar } from "../../../components/ui";
 import { CompanyLogo } from "../../../components/ui/CompanyLogo";
 import { DataGrid } from "../../../components/ui/DataGrid";
@@ -12,8 +12,8 @@ import { isBelowTableWidth } from "../../../lib/viewport";
 import type { CompanyRow } from "../api/types";
 import {
   COMPANY_COLUMN_PINNING,
+  COMPANY_COLUMNS,
   COMPANY_SORT_FIELDS,
-  companyColumns,
   companyTableFeatures,
   type CompanySortField,
 } from "../lib/companyColumns";
@@ -29,7 +29,6 @@ import type { CompanyDialogKind } from "../lib/companyDialog";
 import type { PersonAtCompany } from "../lib/companyViews";
 import { companyDirectoryWording } from "../wording";
 import { RelationshipChip } from "./CompanyChips";
-import { CompanyRowActions } from "./CompanyRowActions";
 
 const PEOPLE_LAYOUT_COLUMNS = layoutColumnsOf(COMPANY_PEOPLE_COLUMNS);
 
@@ -48,6 +47,7 @@ export function CompaniesGrid({
   layout,
   onLayoutChange,
   onOpen,
+  onEdit,
   onDialog,
 }: {
   frame: ListFrame;
@@ -57,6 +57,7 @@ export function CompaniesGrid({
   layout: GridLayout;
   onLayoutChange: (layout: GridLayout) => void;
   onOpen: (companyId: string) => void;
+  onEdit: (company: CompanyRow) => void;
   onDialog: (company: CompanyRow, kind: CompanyDialogKind) => void;
 }) {
   const [sort, setSort] = useGridSort<CompanySortField>("companyDirectory", WORKSPACE_SCOPE, COMPANY_SORT_FIELDS, {
@@ -65,13 +66,10 @@ export function CompaniesGrid({
   });
   const [asCards] = useState(isBelowTableWidth);
   const paging = usePagesOf(companies.length, `${frame.question}:${sort.field}:${sort.direction}`);
-  const columns = useMemo(
-    () => companyColumns((company) => <CompanyRowActions company={company} onDialog={(kind) => onDialog(company, kind)} />),
-    [onDialog],
-  );
   const table = useDataGridTable<typeof companyTableFeatures, CompanyRow, CompanySortField>({
     features: companyTableFeatures,
-    columns,
+    columns: COMPANY_COLUMNS,
+    meta: { onEdit, onDialog },
     data: companies,
     getRowId: (company) => company.id,
     pinning: COMPANY_COLUMN_PINNING,

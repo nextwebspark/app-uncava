@@ -76,6 +76,10 @@ class CompanyAccessIntegrationTest extends CompaniesFlowSupport {
         assertThat(read(token, url).getResponse().getStatus()).isEqualTo(status);
         assertThat(read(token, url + "/activity").getResponse().getStatus()).isEqualTo(status);
         assertThat(write(token, "PUT", url, EDIT).getResponse().getStatus()).isEqualTo(status);
+        assertThat(write(token, "PUT", url + "/status", "{\"relationship\":\"PROSPECT\"}").getResponse().getStatus())
+                .isEqualTo(status);
+        assertThat(write(token, "PUT", url + "/owner", "{\"ownerUserId\":null}").getResponse().getStatus())
+                .isEqualTo(status);
         assertThat(write(token, "PUT", url + "/off-limits", TERM).getResponse().getStatus()).isEqualTo(status);
         assertThat(write(token, "PUT", url + "/group", GROUP).getResponse().getStatus()).isEqualTo(status);
         assertThat(write(token, "POST", url + "/people", PERSON).getResponse().getStatus()).isEqualTo(status);

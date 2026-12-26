@@ -145,6 +145,12 @@ export interface EditCompanyPayload {
   groupName: string | null;
 }
 
+export interface CompanyStatusPayload {
+  relationship: CompanyRelationship;
+  /** Left out, the company keeps the date it has. */
+  clientSince?: string | null;
+}
+
 export interface OffLimitsPayload {
   mode: OffLimitsMode;
   until: string | null;

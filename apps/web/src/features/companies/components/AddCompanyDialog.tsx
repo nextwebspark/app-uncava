@@ -129,7 +129,7 @@ export function AddCompanyDialog({
               <IndustryAndCityFields form={form} />
             </>
           )}
-          <StandingFields form={form} owner={null} groupNames={groupNamesOf(companies)} />
+          <StandingFields form={form} groupNames={groupNamesOf(companies)} />
         </>
       )}
     </Modal>

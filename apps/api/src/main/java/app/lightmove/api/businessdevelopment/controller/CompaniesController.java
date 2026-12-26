@@ -3,6 +3,7 @@ package app.lightmove.api.businessdevelopment.controller;
 import app.lightmove.api.businessdevelopment.dto.AddCompanyPersonRequest;
 import app.lightmove.api.businessdevelopment.dto.AddCompanyRequest;
 import app.lightmove.api.businessdevelopment.dto.AddPlacementRequest;
+import app.lightmove.api.businessdevelopment.dto.ChangeCompanyStatusRequest;
 import app.lightmove.api.businessdevelopment.dto.ChangeDecisionRoleRequest;
 import app.lightmove.api.businessdevelopment.dto.CompanyActivityResponse;
 import app.lightmove.api.businessdevelopment.dto.CompanyDetailResponse;
@@ -12,6 +13,7 @@ import app.lightmove.api.businessdevelopment.dto.EditCompanyRequest;
 import app.lightmove.api.businessdevelopment.dto.EditPlacementRequest;
 import app.lightmove.api.businessdevelopment.dto.LinkGroupRequest;
 import app.lightmove.api.businessdevelopment.dto.OffLimitsCompanyResponse;
+import app.lightmove.api.businessdevelopment.dto.SetCompanyOwnerRequest;
 import app.lightmove.api.businessdevelopment.dto.SetOffLimitsRequest;
 import app.lightmove.api.businessdevelopment.service.CompanyDirectoryService;
 import app.lightmove.api.businessdevelopment.service.CompanyPeopleService;
@@ -92,6 +94,25 @@ public class CompaniesController {
                                       @Valid @RequestBody EditCompanyRequest request,
                                       HttpServletRequest httpRequest) {
         return records.edit(principal.userId(), principal.requireWorkspaceId(), companyId, request, httpRequest);
+    }
+
+    @PutMapping("/companies/{companyId}/status")
+    @RequireWorkspacePermission(WorkspaceAction.CLIENT_RECORD_MANAGE)
+    public CompanyDetailResponse changeStatus(@AuthenticationPrincipal AuthPrincipal principal,
+                                              @PathVariable UUID companyId,
+                                              @Valid @RequestBody ChangeCompanyStatusRequest request,
+                                              HttpServletRequest httpRequest) {
+        return records.changeStatus(principal.userId(), principal.requireWorkspaceId(), companyId, request,
+                httpRequest);
+    }
+
+    @PutMapping("/companies/{companyId}/owner")
+    @RequireWorkspacePermission(WorkspaceAction.CLIENT_RECORD_MANAGE)
+    public CompanyDetailResponse setOwner(@AuthenticationPrincipal AuthPrincipal principal,
+                                          @PathVariable UUID companyId,
+                                          @RequestBody SetCompanyOwnerRequest request,
+                                          HttpServletRequest httpRequest) {
+        return records.setOwner(principal.userId(), principal.requireWorkspaceId(), companyId, request, httpRequest);
     }
 
     @PutMapping("/companies/{companyId}/off-limits")

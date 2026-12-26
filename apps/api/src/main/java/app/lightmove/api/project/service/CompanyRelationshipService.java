@@ -14,6 +14,7 @@ import app.lightmove.api.project.model.OffLimitsTerm;
 import app.lightmove.api.project.repository.ClientRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Clock;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -52,13 +53,31 @@ public class CompanyRelationshipService {
         if (!basics.name().trim().equalsIgnoreCase(client.getName())) {
             registrar.refuseNameHeld(workspaceId, basics.name().trim());
         }
-        // An owner who has since lost their staff role stays named until somebody chooses another.
-        if (standing.ownerUserId() != null && !standing.ownerUserId().equals(client.getOwnerUserId())) {
-            refuseNonStaffOwner(workspaceId, standing.ownerUserId());
-        }
+        refuseNewNonStaffOwner(client, standing.ownerUserId());
         client.describe(basics);
         stand(client, standing);
         recordUpdated(userId, client, "relationship", httpRequest);
+        return client;
+    }
+
+    /** Without {@code clientSince} a client keeps the date it has; a prospect never has one. */
+    @Transactional
+    public Client changeStatus(UUID userId, UUID workspaceId, UUID clientId, CompanyRelationship relationship,
+                               LocalDate clientSince, HttpServletRequest httpRequest) {
+        Client client = require(workspaceId, clientId);
+        stand(client, new CompanyStanding(relationship, clientSince == null ? client.getClientSince() : clientSince,
+                client.getOwnerUserId(), client.getGroupName()));
+        recordUpdated(userId, client, "status", httpRequest);
+        return client;
+    }
+
+    @Transactional
+    public Client handTo(UUID userId, UUID workspaceId, UUID clientId, UUID ownerUserId,
+                         HttpServletRequest httpRequest) {
+        Client client = require(workspaceId, clientId);
+        refuseNewNonStaffOwner(client, ownerUserId);
+        client.ownedBy(ownerUserId);
+        recordUpdated(userId, client, "owner", httpRequest);
         return client;
     }
 
@@ -97,6 +116,13 @@ public class CompanyRelationshipService {
                 clock.instant());
         client.ownedBy(standing.ownerUserId());
         client.joinGroup(standing.groupName());
+    }
+
+    /** An owner who has since lost their staff role stays named until somebody chooses another. */
+    private void refuseNewNonStaffOwner(Client client, UUID ownerUserId) {
+        if (ownerUserId != null && !ownerUserId.equals(client.getOwnerUserId())) {
+            refuseNonStaffOwner(client.getWorkspaceId(), ownerUserId);
+        }
     }
 
     private void refuseNonStaffOwner(UUID workspaceId, UUID ownerUserId) {

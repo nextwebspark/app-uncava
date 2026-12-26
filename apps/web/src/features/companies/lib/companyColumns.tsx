@@ -1,5 +1,4 @@
 import { createColumnHelper, tableFeatures, type ColumnPinningState, type ColumnVisibilityState } from "@tanstack/react-table";
-import type { ReactNode } from "react";
 import {
   DATA_GRID_FEATURES,
   DataGridCell,
@@ -12,12 +11,22 @@ import { cn } from "../../../lib/cn";
 import { compareDate, compareNumber, compareText } from "../../../lib/gridSortFns";
 import type { CompanyRelationship, CompanyRow } from "../api/types";
 import { DecisionMakersCell, OffLimitsChip, OwnerCell, RelationshipChip } from "../components/CompanyChips";
+import { CompanyStatusPicker } from "../components/CompanyPickers";
+import { CompanyRowActions } from "../components/CompanyRowActions";
+import type { CompanyDialogKind } from "./companyDialog";
 import { companyContext, contactDate } from "./companyLabels";
+
+/** Supplied per render through the table: baked into the columns, a new handler remounts every cell and shuts its menu. */
+interface CompanyRowHandlers {
+  onEdit: (company: CompanyRow) => void;
+  onDialog: (company: CompanyRow, kind: CompanyDialogKind) => void;
+}
 
 export const companyTableFeatures = tableFeatures({
   ...DATA_GRID_FEATURES,
   ...LOCAL_ROW_MODELS,
   columnMeta: {} as DataGridColumnLayout,
+  tableMeta: {} as CompanyRowHandlers,
 });
 
 const helper = createColumnHelper<typeof companyTableFeatures, CompanyRow>();
@@ -45,79 +54,94 @@ function offLimitsOrder(company: CompanyRow): string | null {
   return company.offLimits && (company.offLimits.until ?? "9999-01-01");
 }
 
-export function companyColumns(actions: (company: CompanyRow) => ReactNode) {
-  return helper.columns([
-    helper.accessor("name", {
-      id: "name",
-      header: "Company",
-      enableHiding: false,
-      meta: { share: 1, min: 220, sortKind: "text" },
-      sortFn: (a, b) => compareText(a.original.name, b.original.name),
-      cell: (info) => {
-        const company = info.row.original;
-        return (
-          <span className="flex min-w-0 items-center gap-2.5">
-            <CompanyLogo name={company.name} logo={company.logoUrl} size={28} />
-            <span className="min-w-0">
-              <TruncatedText value={company.name} className="block font-sans text-body font-semibold text-u-text" />
-              <TruncatedText value={companyContext(company)} className="block font-sans text-meta text-u-text3" />
-            </span>
+export const COMPANY_COLUMNS = helper.columns([
+  helper.accessor("name", {
+    id: "name",
+    header: "Company",
+    enableHiding: false,
+    meta: { share: 1, min: 220, sortKind: "text" },
+    sortFn: (a, b) => compareText(a.original.name, b.original.name),
+    cell: (info) => {
+      const company = info.row.original;
+      return (
+        <span className="flex min-w-0 items-center gap-2.5">
+          <CompanyLogo name={company.name} logo={company.logoUrl} size={28} />
+          <span className="min-w-0">
+            <TruncatedText value={company.name} className="block font-sans text-body font-semibold text-u-text" />
+            <TruncatedText value={companyContext(company)} className="block font-sans text-meta text-u-text3" />
           </span>
-        );
-      },
-    }),
-    helper.display({
-      id: "actions",
-      header: "Actions",
-      enableSorting: false,
-      enableHiding: false,
-      meta: { share: 0, min: 64, fixed: true },
-      cell: (info) => actions(info.row.original),
-    }),
-    helper.accessor("relationship", {
-      id: "status",
-      header: "Status",
-      meta: { share: 0, min: 112 },
-      sortFn: (a, b) => STATUS_RANK[a.original.relationship] - STATUS_RANK[b.original.relationship],
-      cell: (info) => <RelationshipChip relationship={info.getValue()} />,
-    }),
-    helper.display({
-      id: "owner",
-      header: "Owner",
-      enableSorting: true,
-      meta: { share: 0, min: 136, sortKind: "text" },
-      sortFn: (a, b) => compareText(a.original.owner?.name, b.original.owner?.name),
-      cell: (info) => <OwnerCell owner={info.row.original.owner} />,
-    }),
-    helper.accessor("decisionMakerCount", {
-      id: "decisionMakers",
-      header: "Decision-makers",
-      meta: { share: 0, min: 130, sortKind: "number" },
-      sortFn: (a, b) => compareNumber(a.original.decisionMakerCount, b.original.decisionMakerCount),
-      cell: (info) => <DecisionMakersCell company={info.row.original} />,
-    }),
-    helper.accessor((company) => company.lastContact?.at ?? null, {
-      id: "lastContact",
-      header: "Last contact",
-      meta: { share: 0, min: 104, sortKind: "date" },
-      sortFn: (a, b) => compareDate(a.original.lastContact?.at, b.original.lastContact?.at),
-      cell: (info) => <LastContactCell company={info.row.original} />,
-    }),
-    helper.accessor("meetingsInYear", {
-      id: "meetings",
-      header: "Meetings 12m",
-      meta: { share: 0, min: 110, sortKind: "number" },
-      sortFn: (a, b) => compareNumber(a.original.meetingsInYear, b.original.meetingsInYear),
-      cell: (info) => <DataGridCell value={String(info.getValue())} />,
-    }),
-    helper.accessor((company) => offLimitsOrder(company), {
-      id: "offLimits",
-      header: "Sourcing off-limits",
-      meta: { share: 0, min: 150, sortKind: "date" },
-      sortFn: (a, b) => compareDate(offLimitsOrder(a.original), offLimitsOrder(b.original)),
-      cell: (info) => <OffLimitsChip offLimits={info.row.original.offLimits} />,
-    }),
-  ]);
+        </span>
+      );
+    },
+  }),
+  helper.display({
+    id: "actions",
+    header: "Actions",
+    enableSorting: false,
+    enableHiding: false,
+    meta: { share: 0, min: 64, fixed: true },
+    cell: (info) => {
+      const company = info.row.original;
+      const handlers = info.table.options.meta;
+      return (
+        handlers && (
+          <CompanyRowActions
+            company={company}
+            onEdit={() => handlers.onEdit(company)}
+            onDialog={(kind) => handlers.onDialog(company, kind)}
+          />
+        )
+      );
+    },
+  }),
+  helper.accessor("relationship", {
+    id: "status",
+    header: "Status",
+    meta: { share: 0, min: 140 },
+    sortFn: (a, b) => STATUS_RANK[a.original.relationship] - STATUS_RANK[b.original.relationship],
+    cell: (info) => <StatusCell company={info.row.original} />,
+  }),
+  helper.display({
+    id: "owner",
+    header: "Owner",
+    enableSorting: true,
+    meta: { share: 0, min: 136, sortKind: "text" },
+    sortFn: (a, b) => compareText(a.original.owner?.name, b.original.owner?.name),
+    cell: (info) => <OwnerCell owner={info.row.original.owner} />,
+  }),
+  helper.accessor("decisionMakerCount", {
+    id: "decisionMakers",
+    header: "Decision-makers",
+    meta: { share: 0, min: 130, sortKind: "number" },
+    sortFn: (a, b) => compareNumber(a.original.decisionMakerCount, b.original.decisionMakerCount),
+    cell: (info) => <DecisionMakersCell company={info.row.original} />,
+  }),
+  helper.accessor((company) => company.lastContact?.at ?? null, {
+    id: "lastContact",
+    header: "Last contact",
+    meta: { share: 0, min: 104, sortKind: "date" },
+    sortFn: (a, b) => compareDate(a.original.lastContact?.at, b.original.lastContact?.at),
+    cell: (info) => <LastContactCell company={info.row.original} />,
+  }),
+  helper.accessor("meetingsInYear", {
+    id: "meetings",
+    header: "Meetings 12m",
+    meta: { share: 0, min: 110, sortKind: "number" },
+    sortFn: (a, b) => compareNumber(a.original.meetingsInYear, b.original.meetingsInYear),
+    cell: (info) => <DataGridCell value={String(info.getValue())} />,
+  }),
+  helper.accessor((company) => offLimitsOrder(company), {
+    id: "offLimits",
+    header: "Sourcing off-limits",
+    meta: { share: 0, min: 150, sortKind: "date" },
+    sortFn: (a, b) => compareDate(offLimitsOrder(a.original), offLimitsOrder(b.original)),
+    cell: (info) => <OffLimitsChip offLimits={info.row.original.offLimits} />,
+  }),
+]);
+
+function StatusCell({ company }: { company: CompanyRow }) {
+  if (company.archivedAt) return <RelationshipChip relationship={company.relationship} />;
+  return <CompanyStatusPicker company={company} aria-label={`Status of ${company.name}`} className="w-full" />;
 }
 
 function LastContactCell({ company }: { company: CompanyRow }) {
